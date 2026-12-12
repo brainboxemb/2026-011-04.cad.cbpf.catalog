@@ -124,6 +124,25 @@
     {{ with .Params.cadOwnerPath }}<a class="cad-status cad-owner-link" href="{{ printf "models/%s/" . | relURL }}">{{ $.Params.cadOwnerTitle }} · all variants</a>{{ end }}
   </div>
 
+  {{ if eq $scope "test" }}
+    {{ with index $build "review" }}
+      <aside class="cad-warning" data-cad-test-review="{{ index . "preview" }}">
+        <strong>TEST review</strong>
+        <p>Build: {{ index . "build_status" }} · Verification: {{ index . "verification_status" }}</p>
+        {{ if eq (index . "preview") "stale" }}
+          <p>Preview from an earlier source: <code>{{ index $build "built_source_sha" }}</code>. The current model did not build.</p>
+          <p><a href="https://github.com/{{ $repo }}/blob/{{ index $build "built_source_sha" }}/{{ index $build "source" }}">Source used for preview</a></p>
+        {{ else if eq (index . "preview") "unavailable" }}
+          <p>No model preview has been generated for this variant.</p>
+        {{ else }}
+          <p>Preview generated from the current source, regardless of the verification result.</p>
+        {{ end }}
+        {{ with index . "message" }}<p><code>{{ . }}</code></p>{{ end }}
+        <p>Reviewed source: <code>{{ index . "source_sha" }}</code></p>
+      </aside>
+    {{ end }}
+  {{ end }}
+
   {{ if and (eq $scope "exp") (eq $buildRef "build") }}
     <aside class="cad-warning"><strong>Local EXP verification</strong><p>The CAD files have not been published. The build links show their intended location.</p></aside>
   {{ end }}
@@ -320,7 +339,7 @@
       <dt>Physical owner</dt><dd><code>{{ index $build "owner" }}</code></dd>
       <dt>Built source</dt><dd><code>{{ index $build "built_source_sha" }}</code></dd>
       <dt>CBPF baseline</dt><dd><code>{{ default "not recorded" (index $forge "version") }}</code></dd>
-      {{ with index $forge "qualification_ref" }}<dt>CBPF qualification</dt><dd><code>{{ . }}</code></dd>{{ end }}
+      {{ with index $forge "qualification_ref" }}<dt>CBPF snapshot</dt><dd><code>{{ . }}</code></dd>{{ end }}
       {{ with index $forge "commit" }}<dt>CBPF commit</dt><dd><code>{{ . }}</code></dd>{{ end }}
       <dt>SolidCraft</dt><dd><code>{{ default "not recorded" (index $solidcraft "version") }}</code></dd>
       <dt>Runtime</dt><dd><code>{{ default "not recorded" (index $solidcraft "image") }}</code></dd>
