@@ -5,12 +5,17 @@ import cadquery as cq
 from fontTools.ttLib import TTFont
 
 
-def ruled_dovetail(x0, x1, z0, z1, a, b, c, d, y):
-    def wire(x, upper, lower):
+def drafted_dovetail(x0, x1, bottom, top, upper_half, y):
+    """Calculate parallel offset intersections independently of the CAD draft."""
+    def wire(x):
+        delta = abs(x - x0) * math.tan(math.radians(8))
+        z0, z1 = bottom - delta, top + delta
+        intercept = upper_half + 0.5 * top + delta * math.sqrt(1.25)
+        a, b = intercept - 0.5 * z1, intercept - 0.5 * z0
         return (cq.Workplane("YZ", origin=(x, y, 0))
-                .polyline([(-lower, z0), (lower, z0), (upper, z1), (-upper, z1)])
+                .polyline([(-b, z0), (b, z0), (a, z1), (-a, z1)])
                 .close().val())
-    return cq.Solid.makeLoft([wire(x0, a, b), wire(x1, c, d)], ruled=True)
+    return cq.Solid.makeLoft([wire(x0), wire(x1)], ruled=True)
 
 
 def frame(count):
@@ -40,8 +45,7 @@ def frame(count):
     for i in range(count):
         y = (i - (count - 1) / 2) * 20 * (2 if count == 2 else 1)
         for sign in (-1, 1):
-            solid = solid.cut(ruled_dovetail(sign * 22, sign * 34.2, 10, 13,
-                                             5.5, 7.0, 2.45, 3.95, y))
+            solid = solid.cut(drafted_dovetail(sign * 34.2, sign * 22, 11.55, 14, 2.1, y))
     return solid
 
 
@@ -51,8 +55,8 @@ def jaw(count):
     arm = cq.Workplane("XZ").polyline(section).close().extrude(27, both=True).edges().fillet(0.2)
     for i in range(count):
         y = (i - (count - 1) / 2) * 20 * (2 if count == 2 else 1)
-        arm = arm.union(ruled_dovetail(24, 33.2, 10.2, 13.5, 4.55, 6.2, 2.25, 3.9, y))
-    trim = cq.Workplane("XY", origin=(15.1, 0, 13)).rect(30.2, 54).extrude(0.5)
+        arm = arm.union(drafted_dovetail(33.2, 24, 11.6, 13.5, 2.25, y))
+    trim = cq.Workplane("XY", origin=(15.1, 0, 13)).rect(30.2, 54).extrude(3)
     return arm.cut(trim)
 
 

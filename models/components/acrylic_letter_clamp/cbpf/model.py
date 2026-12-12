@@ -3,12 +3,14 @@ from cbpf import *
 
 
 # Both dovetail sections widen inward in plan and downward in section.
-GUIDE_OUTER_TOP_HALF_MM = 2.7
-GUIDE_FLARE_RATIO = 0.25
 GUIDE_CUT_EXTENSION_MM = 1
 GUIDE_VERTICAL_FLARE_RATIO = 0.5
-GUIDE_CLEARANCE_MM = 0.2
-GUIDE_JOIN_OVERLAP_MM = 0.5
+GUIDE_KEY_TOP_HALF_MM = 2.25
+GUIDE_KEY_BOTTOM_BELOW_TOP_MM = 1.4
+GUIDE_KEY_TOP_OVERLAP_MM = 0.5
+GUIDE_SOCKET_TOP_HALF_MM = 2.1
+GUIDE_SOCKET_BOTTOM_BELOW_TOP_MM = 1.45
+GUIDE_SOCKET_TOP_EXTENSION_MM = 1
 WOOD_SIDE_CLEARANCE_MM = 0.2
 GRIP_HEIGHT_MM = 1.5
 GRIP_RAMP_MM = 0.5
@@ -17,7 +19,6 @@ HOOK_CLEARANCE_MM = 0.2
 HOOK_RAMP_WIDTH_MM = 1
 HOOK_RAMP_HEIGHT_MM = 1.5
 JAW_END_MARGIN_MM = 1
-DOVETAIL_COUNT = 3  # Source choice: 2 or 3 keys on each jaw.
 H_CENTER_FROM_BASELINE = 857 / 1493
 LIP_OVERLAP_MM = 2
 LIP_THICKNESS_MM = 2
@@ -32,7 +33,9 @@ class AcrylicLetterClamp:
     wood_thickness_mm = 10
     wood_length_mm = 100
     clamp_length_mm = 56
+    dovetail_count = 3
     dovetail_pitch_mm = 20
+    dovetail_taper_deg = 8
     wall_mm = 3
     underlap_mm = 4
     opening_side_margin_mm = 6
@@ -54,8 +57,9 @@ class AcrylicLetterClamp:
             brace_width_mm=self.brace_width_mm,
             clip_pad_length_mm=self.clip_pad_length_mm,
             fillet_radius_mm=self.fillet_radius_mm,
-            dovetail_count=DOVETAIL_COUNT,
+            dovetail_count=self.dovetail_count,
             dovetail_pitch_mm=self.dovetail_pitch_mm,
+            dovetail_taper_deg=self.dovetail_taper_deg,
             name="Base Frame",
         )
         jaw = ClampJaw.with_appearance("#287CBA").instance(
@@ -66,8 +70,9 @@ class AcrylicLetterClamp:
             acrylic_thickness_mm=self.acrylic_thickness_mm,
             fillet_radius_mm=self.fillet_radius_mm,
             clamp_length_mm=self.clamp_length_mm,
-            dovetail_count=DOVETAIL_COUNT,
+            dovetail_count=self.dovetail_count,
             dovetail_pitch_mm=self.dovetail_pitch_mm,
+            dovetail_taper_deg=self.dovetail_taper_deg,
             name="Right Jaw",
         )
         jaw.copy(name="Left Jaw").rotate(z=180)
@@ -101,8 +106,9 @@ class BaseClamp:
     brace_width_mm = 6
     clip_pad_length_mm = 8
     fillet_radius_mm = 0.2
-    dovetail_count = DOVETAIL_COUNT
+    dovetail_count = 3
     dovetail_pitch_mm = 20
+    dovetail_taper_deg = 8
 
     def build(self):
         body = self._build_top_clip()
@@ -218,27 +224,30 @@ class BaseClamp:
         return body - opening.extrude(cut_top - bottom)
 
     def _cut_dovetails(self, body):
-        # The wide mouth faces the central opening; the narrow tip faces outside.
-        # Insert the jaw from the central opening towards the outside.
-        inner = self.wood_width_mm / 2 - self.opening_side_margin_mm - 2
-        outer = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
-                 + GUIDE_CUT_EXTENSION_MM)
+        # YZ section at the outer edge, extruded inward with widening draft.
+        #      +-----+       narrow opening at the top
+        #     /       \\
+        #    +---------+     wider foot
+        inner = self.wood_width_mm / 2 - self.opening_side_margin_mm
+        outer = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
         top = self.wood_thickness_mm + self.wall_mm
-        lower_flare = self.wall_mm * GUIDE_VERTICAL_FLARE_RATIO
-        outer_half = GUIDE_OUTER_TOP_HALF_MM - GUIDE_CUT_EXTENSION_MM * GUIDE_FLARE_RATIO
-        inner_half = outer_half + (outer - inner) * GUIDE_FLARE_RATIO
-        for center_y in _guide_centers(self.dovetail_count, self.dovetail_pitch_mm):
-            for side in (-1, 1):
-                start = _dovetail_section(
-                    "Inner socket", side * inner, self.wood_thickness_mm, top,
-                    inner_half, inner_half + lower_flare, center_y,
-                )
-                end = _dovetail_section(
-                    "Outer socket", side * outer, self.wood_thickness_mm, top,
-                    outer_half, outer_half + lower_flare, center_y,
-                )
-                body = body - Loft([start, end])
-        return body
+        cutter = _dovetail(
+            "Socket",
+            x_mm=outer + GUIDE_CUT_EXTENSION_MM,
+            center_y_mm=-self.dovetail_pitch_mm,
+            bottom_mm=top - GUIDE_SOCKET_BOTTOM_BELOW_TOP_MM,
+            top_mm=top + GUIDE_SOCKET_TOP_EXTENSION_MM,
+            upper_half_mm=GUIDE_SOCKET_TOP_HALF_MM,
+            depth_mm=outer - inner + 3 * GUIDE_CUT_EXTENSION_MM,
+            taper_deg=self.dovetail_taper_deg,
+        )
+        body = body - cutter
+        body = body.linear_pattern(
+            cutter, count=self.dovetail_count,
+            spacing=2 * self.dovetail_pitch_mm / (self.dovetail_count - 1),
+            direction=Axis.Y,
+        )
+        return body.mirror(Plane.YZ, source=[cutter, body])
 
 
 @component
@@ -252,14 +261,14 @@ class ClampJaw:
     acrylic_thickness_mm = 3
     fillet_radius_mm = 0.2
     clamp_length_mm = 56
-    dovetail_count = DOVETAIL_COUNT
+    dovetail_count = 3
     dovetail_pitch_mm = 20
+    dovetail_taper_deg = 8
 
     def build(self):
         arm = self._build_retaining_arm()
         arm = arm.fillet(self.fillet_radius_mm, edges=Edges.ALL)
-        for center_y in _guide_centers(self.dovetail_count, self.dovetail_pitch_mm):
-            arm = arm + self._build_dovetail_key(center_y)
+        arm = self._add_dovetails(arm)
         return self._trim_key_tops(arm)
 
     def _build_retaining_arm(self):
@@ -287,23 +296,26 @@ class ClampJaw:
             self.clamp_length_mm - 2 * JAW_END_MARGIN_MM, dir=Direction.BOTH,
         )
 
-    def _build_dovetail_key(self, center_y):
-        # Stop at the opening edge: no blue shelf extends into the center.
+    def _add_dovetails(self, arm):
         inner = self.wood_width_mm / 2 - self.opening_side_margin_mm
         outer = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
-        bottom = self.wood_thickness_mm + GUIDE_CLEARANCE_MM
-        top = self.wood_thickness_mm + self.wall_mm + GUIDE_JOIN_OVERLAP_MM
-        upper_half = (GUIDE_OUTER_TOP_HALF_MM
-                      - GUIDE_JOIN_OVERLAP_MM * GUIDE_VERTICAL_FLARE_RATIO
-                      - GUIDE_CLEARANCE_MM)
-        lower_half = upper_half + (top - bottom) * GUIDE_VERTICAL_FLARE_RATIO
-        flare = (outer - inner) * GUIDE_FLARE_RATIO
-        start = _dovetail_section("Inner key", inner, bottom, top,
-                                 upper_half + flare, lower_half + flare, center_y)
-        end = _dovetail_section("Outer key", outer, bottom, top,
-                               upper_half, lower_half, center_y)
-        return Loft([start, end])
-
+        top = self.wood_thickness_mm + self.wall_mm
+        key = _dovetail(
+            "Key",
+            x_mm=outer,
+            center_y_mm=-self.dovetail_pitch_mm,
+            bottom_mm=top - GUIDE_KEY_BOTTOM_BELOW_TOP_MM,
+            top_mm=top + GUIDE_KEY_TOP_OVERLAP_MM,
+            upper_half_mm=GUIDE_KEY_TOP_HALF_MM,
+            depth_mm=outer - inner,
+            taper_deg=self.dovetail_taper_deg,
+        )
+        arm = arm + key
+        return arm.linear_pattern(
+            key, count=self.dovetail_count,
+            spacing=2 * self.dovetail_pitch_mm / (self.dovetail_count - 1),
+            direction=Axis.Y,
+        )
 
     def _trim_key_tops(self, body):
         # Leave the connection to the vertical arm, but clear the acrylic.
@@ -312,7 +324,7 @@ class ClampJaw:
         length = self.clamp_length_mm - 2 * JAW_END_MARGIN_MM
         with Sketch("Flush acrylic support", plane=Plane.XY, offset=top) as trim:
             Rectangle2D(inner, length).move(x=inner / 2)
-        return body - trim.extrude(GUIDE_JOIN_OVERLAP_MM)
+        return body - trim.extrude(self.wall_mm)
 
 
 @component
@@ -351,27 +363,19 @@ class AcrylicCharacter:
         sketch.extrude(self.thickness_mm)
 
 
-def _guide_centers(count, pitch_mm):
-    """Fixed loft layout; variable additive loft patterns are not supported."""
-    if count == 2:
-        return (-pitch_mm, pitch_mm)  # Omit the middle station.
-    if count == 3:
-        return (-pitch_mm, 0, pitch_mm)
-    raise ValueError("Choose 2 or 3 dovetails per jaw.")
-
-
-def _dovetail_section(name, x_mm, bottom_mm, top_mm,
-                      upper_half_mm, lower_half_mm, center_y_mm):
-    """Shared YZ profile for the two sections of a dovetail loft."""
+def _dovetail(name, x_mm, center_y_mm, bottom_mm, top_mm,
+              upper_half_mm, depth_mm, taper_deg):
+    """Make the common drafted trapezoid for a key or socket."""
+    lower_half = upper_half_mm + (top_mm - bottom_mm) * GUIDE_VERTICAL_FLARE_RATIO
     with Sketch(name, plane=Plane.YZ, offset=x_mm) as section:
         Path2D([
-            Start(center_y_mm - lower_half_mm, bottom_mm),
-            Right(2 * lower_half_mm),
+            Start(center_y_mm - lower_half, bottom_mm),
+            Right(2 * lower_half),
             LineTo(center_y_mm + upper_half_mm, top_mm),
             Left(2 * upper_half_mm),
             Close(),
         ])
-    return section
+    return section.extrude(depth_mm, dir=Direction.NEGATIVE, taper_deg=taper_deg)
 
 
 model = AcrylicLetterClamp()
