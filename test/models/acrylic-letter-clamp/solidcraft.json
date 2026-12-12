@@ -1433,7 +1433,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Key",
+        "name": "Male dovetail",
         "plane": {
           "origin": [
             "(((wood_width_mm / 2) + 0.2 mm) + wall_mm)",
@@ -1459,20 +1459,28 @@
       "params": {
         "points": [
           [
-            "((-dovetail_pitch_mm) - (2.25 mm + ((((wood_thickness_mm + wall_mm) + 0.5 mm) - ((wood_thickness_mm + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - opening_side_margin_mm)) * dovetail_draft_ratio)) + 0.2 mm)) * 0.5)))",
-            "((wood_thickness_mm + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - opening_side_margin_mm)) * dovetail_draft_ratio)) + 0.2 mm)"
+            "((-dovetail_pitch_mm) - (((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) - 0.1 mm) + ((((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm)) - (wood_thickness_mm + 0.2 mm)) * 0.5)))",
+            "(wood_thickness_mm + 0.2 mm)"
           ],
           [
-            "(((-dovetail_pitch_mm) - (2.25 mm + ((((wood_thickness_mm + wall_mm) + 0.5 mm) - ((wood_thickness_mm + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - opening_side_margin_mm)) * dovetail_draft_ratio)) + 0.2 mm)) * 0.5))) + (2 * (2.25 mm + ((((wood_thickness_mm + wall_mm) + 0.5 mm) - ((wood_thickness_mm + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - opening_side_margin_mm)) * dovetail_draft_ratio)) + 0.2 mm)) * 0.5))))",
-            "((wood_thickness_mm + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - opening_side_margin_mm)) * dovetail_draft_ratio)) + 0.2 mm)"
+            "(((-dovetail_pitch_mm) - (((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) - 0.1 mm) + ((((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm)) - (wood_thickness_mm + 0.2 mm)) * 0.5))) + (2 * (((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) - 0.1 mm) + ((((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm)) - (wood_thickness_mm + 0.2 mm)) * 0.5))))",
+            "(wood_thickness_mm + 0.2 mm)"
           ],
           [
-            "((-dovetail_pitch_mm) + 2.25 mm)",
-            "((wood_thickness_mm + wall_mm) + 0.5 mm)"
+            "((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) - 0.1 mm))",
+            "((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm))"
           ],
           [
-            "(((-dovetail_pitch_mm) + 2.25 mm) + (-(2 * 2.25 mm)))",
-            "((wood_thickness_mm + wall_mm) + 0.5 mm)"
+            "((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) - 0.1 mm))",
+            "(((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm)) + (((wood_thickness_mm + wall_mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm))))"
+          ],
+          [
+            "(((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) - 0.1 mm)) + (-(2 * ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) - 0.1 mm))))",
+            "(((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm)) + (((wood_thickness_mm + wall_mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm))))"
+          ],
+          [
+            "(((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) - 0.1 mm)) + (-(2 * ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) - 0.1 mm))))",
+            "((((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm)) + (((wood_thickness_mm + wall_mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm)))) + (-(((wood_thickness_mm + wall_mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) - (1.5 * dovetail_edge_land_mm)))))"
           ]
         ],
         "closed": true
@@ -1581,6 +1589,73 @@
         "target": "Body2",
         "tools": [
           "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Flat key underside",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(wood_thickness_mm + 0.2 mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "corner": [
+          "(0 mm + ((wood_width_mm + (2 * ((wall_mm + 0.2 mm) + 1 mm)))) / 2)",
+          "(0 mm + (clamp_length_mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 30
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 30,
+        "direction": "negative",
+        "operation": "new",
+        "distance": "((((opening_side_margin_mm + wall_mm) + 0.2 mm) * dovetail_draft_ratio) + 1 mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body2",
+        "tools": [
+          "Body4"
         ],
         "keep_tools": false
       }
@@ -1698,13 +1773,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 35
+        "sketch": 38
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 35,
+        "sketch": 38,
         "direction": "positive",
         "operation": "new",
         "distance": "acrylic_thickness_mm",
@@ -1757,7 +1832,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 37,
+        "occurrence": 40,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1791,7 +1866,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 34,
+        "occurrence": 37,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
