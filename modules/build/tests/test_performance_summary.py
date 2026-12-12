@@ -8,7 +8,7 @@ from cad_model_build.performance_summary import render
 
 class PerformanceSummaryTests(unittest.TestCase):
     def test_retained_promotion_proof_is_not_current_build_performance(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with TemporaryDirectory() as tmp:
             root = Path(tmp)
             proof = root / "retained-promotion/reused-promotion-evidence"
             proof.mkdir(parents=True)

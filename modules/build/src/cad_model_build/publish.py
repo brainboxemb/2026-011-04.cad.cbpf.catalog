@@ -746,6 +746,8 @@ def publish_permanent(*, repo: Path, namespace: str, source_ref: str,
         except (OSError, ValueError) as exc:
             raise PublishError("invalid stable publication decision") from exc
         reused_output = data.get("reused_publication")
+        if data.get("verification") == "reuse-pending":
+            raise PublishError("MAIN output reuse has not completed software tests")
         if data.get("verification") == "reused" or reused_output is not None:
             # There is no newly executed plan on this route. Keep the durable
             # model source and files intact, including their previous proof.

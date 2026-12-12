@@ -242,7 +242,8 @@ def main(argv=None) -> None:
             if reused_output is not None:
                 selection = replace(selection, tasks=("test",), models=())
                 selected_models = ()
-        decision = {"verification": selection.verification, "reason": reason,
+        decision = {"verification": "reuse-pending" if reused_output is not None else selection.verification,
+                    "reason": reason,
                     "reused": reused, "publication_reason": output_reason,
                     "reused_publication": None}
         path = repo / project.output_root / "stable-publication-verification.json"
