@@ -354,6 +354,10 @@ class PublishScopeTests(unittest.TestCase):
                 self.assertEqual([r["id"] for r in durable["models"]], ["box"])
                 self.assertTrue((candidate / "models/box-marked-check/model.sc").is_file())
                 self.assertEqual(len(plan["models"]), 2)
+                completed = scope / "completed-build-plan.json"
+                self.assertEqual(completed.read_bytes(), (candidate / "build-plan.json").read_bytes())
+                self.assertEqual([row["id"] for row in json.loads(completed.read_text())["models"]],
+                                 ["box", "box-marked-check"])
 
 
 class PermanentPublicationTests(unittest.TestCase):
@@ -402,7 +406,7 @@ class PermanentPublicationTests(unittest.TestCase):
                 scope.mkdir(parents=True)
                 (scope / "build-plan.json").write_text("{}")
                 decision = repo / "build/stable-publication-verification.json"
-                decision.write_text('{"verification":"baseline"}')
+                decision.write_text('{"verification":"full","reused":null}')
                 self.assertEqual(publish_permanent(**args), "commit")
                 self.assertEqual((scope / decision.name).read_text(), decision.read_text())
                 publish.assert_called_once_with(**args, full=True)
@@ -497,12 +501,108 @@ class LocalGitPublicationTests(unittest.TestCase):
                 plan = json.loads(self.show(f"{namespace}/build-plan.json"))
                 self.assertEqual(plan["source_ref"], source)
                 self.assertEqual([row["id"] for row in plan["models"]], ["a", "b"])
+                original = self.repo / "build" / namespace / "build-plan.json"
+                retained = json.loads(self.show(f"{namespace}/completed-build-plan.json"))
+                self.assertEqual(retained, json.loads(original.read_text()))
+                self.assertEqual([row["id"] for row in retained["models"]], list(ids))
+                self.assertNotIn("review_run", retained)
+                self.assertEqual(
+                    self.git(self.remote, "rev-parse",
+                             f"refs/heads/build:{namespace}/completed-build-plan.json"),
+                    self.git(self.repo, "hash-object", str(original)))
+                completion = json.loads(self.show(f"{namespace}/host-performance.json"))
+                self.assertEqual(completion["plan_sha256"], plan_digest(retained))
+                self.assertEqual(completion["variant_count"], len(ids))
                 if review is not None:
                     self.assertEqual({key: plan["review_run"][key] for key in review}, review)
                     self.assertEqual(plan["review_run"]["candidate_plan_sha256"],
                                      plan_digest(json.loads((self.repo / "build/test/build-plan.json").read_text())))
         for branch in ("main", "dev", "exp", "topic"):
             self.assertEqual(self.git(self.remote, "rev-parse", f"refs/heads/{branch}"), self.sha)
+
+    def test_stable_reuse_publishes_original_archive_or_leaves_all_scopes_unchanged(self):
+        before = self.trees()
+        scope = self.repo / "build/main"
+        self.materialize(scope, "main", "main", ("a", "b"), "candidate")
+        plan_path = scope / "build-plan.json"
+        plan = json.loads(plan_path.read_text())
+        plan["verification"] = "baseline"
+        plan_path.write_text(json.dumps(plan))
+        report = {key: plan[key] for key in ("source_sha", "forge", "solidcraft", "verification")}
+        report.update(schema=1, status="passed", variant_count=2, plan_sha256=plan_digest(plan))
+        (scope / "host-performance.json").write_text(json.dumps(report))
+        receipt = {"source_sha": "1" * 40, "verification": "full", "pull_request": 17}
+        decision = {"verification": "baseline", "reason": "exact-promotion-receipt",
+                    "reused": {"receipt": receipt, "stable_source_sha": self.sha,
+                               "run_id": 25, "run_attempt": 1}}
+        decision_path = self.repo / "build/stable-publication-verification.json"
+        decision_path.write_text(json.dumps(decision))
+
+        def publish_stable():
+            return publish_permanent(repo=self.repo, namespace="main",
+                                     source_ref="main", source_sha=self.sha)
+
+        with self.assertRaisesRegex(PublishError, "matching retained promotion evidence"):
+            publish_stable()
+        self.assertEqual(self.trees(), before)
+
+        archive = scope / "qualification"
+        archive.mkdir()
+        proof = archive / "promotion-qualification.json"
+        proof.write_text(json.dumps({**receipt, "source_sha": "2" * 40}))
+        with self.assertRaisesRegex(PublishError, "matching retained promotion evidence"):
+            publish_stable()
+        self.assertEqual(self.trees(), before)
+
+        proof.write_text(json.dumps(receipt))
+        full_plan = archive / "build-plan.json"
+        full_plan.write_text(json.dumps({"source_sha": receipt["source_sha"],
+                                         "verification": "full",
+                                         "models": [{"id": "a"}, {"id": "private-case"}]}))
+        private = archive / "models/private-case"
+        private.mkdir(parents=True)
+        (private / "model-checks.json").write_text('{"status":"passed"}')
+        for wrong in ({**decision, "reused": None},
+                      {**decision, "reused": {**decision["reused"], "stable_source_sha": "3" * 40}}):
+            decision_path.write_text(json.dumps(wrong))
+            with self.assertRaisesRegex(PublishError, "matching retained promotion evidence"):
+                publish_stable()
+            self.assertEqual(self.trees(), before)
+        decision_path.write_text(json.dumps(decision))
+        commit = publish_stable()
+        self.assertEqual(commit, self.git(self.remote, "rev-parse", "refs/heads/build"))
+        after = self.trees()
+        self.assertNotEqual(before["main"], after["main"])
+        for sibling in ("dev", "exp", "test"):
+            self.assertEqual(before[sibling], after[sibling])
+        self.assertEqual(self.show("main/qualification/promotion-qualification.json"), proof.read_text())
+        self.assertEqual(self.show("main/qualification/build-plan.json"), full_plan.read_text())
+        self.assertEqual(self.show("main/qualification/models/private-case/model-checks.json"),
+                         '{"status":"passed"}')
+        self.assertEqual(json.loads(self.show("main/stable-publication-verification.json")), decision)
+        published = json.loads(self.show("main/build-plan.json"))
+        self.assertEqual(published["verification"], "baseline")
+        self.assertEqual([row["id"] for row in published["models"]], ["a", "b"])
+
+    def test_incremental_publication_replaces_completed_plan_not_public_inventory(self):
+        scope = self.repo / "build/dev"
+        self.materialize(scope, "dev", "dev", ("a",), "first")
+        publish_permanent(repo=self.repo, namespace="dev", source_ref="dev", source_sha=self.sha)
+        first = json.loads(self.show("dev/completed-build-plan.json"))
+        self.assertEqual([row["id"] for row in first["models"]], ["a"])
+
+        shutil.rmtree(scope)
+        self.materialize(scope, "dev", "dev", ("b",), "second")
+        publish_permanent(repo=self.repo, namespace="dev", source_ref="dev", source_sha=self.sha)
+        second = json.loads(self.show("dev/completed-build-plan.json"))
+        self.assertEqual([row["id"] for row in second["models"]], ["b"])
+        public = json.loads(self.show("dev/build-plan.json"))
+        self.assertEqual([row["id"] for row in public["models"]], ["a", "b"])
+        self.assertEqual(self.show("dev/models/a/model.sc"), "first-a")
+        self.assertEqual(self.show("dev/models/b/model.sc"), "second-b")
+        report = json.loads(self.show("dev/host-performance.json"))
+        self.assertEqual(report["plan_sha256"], plan_digest(second))
+        self.assertEqual(report["variant_count"], 1)
 
     def test_exp_replaces_only_its_scope_on_real_git_remote(self):
         before = self.trees()

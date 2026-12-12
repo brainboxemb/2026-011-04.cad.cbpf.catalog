@@ -1,4 +1,4 @@
-"""Reuse only successful full promotion evidence for an identical stable tree."""
+"""Reuse successful full CAD evidence with exact promotion provenance."""
 from __future__ import annotations
 
 import json
@@ -10,11 +10,15 @@ import subprocess
 import tempfile
 
 
-from cad_model_build.plan import require_completed_build
+from cad_model_build.native import pull_runtime
+from cad_model_build.plan import plan_digest, require_completed_build
+from cad_model_build.publish import (published_main_metadata, published_main_snapshot,
+                                     require_current_main_output)
 from cad_model_build.verification_paths import load_expectations, verification_path
 
 from .history import _json
 from .items import discover_models
+from .promotion_inputs import check_published_main_inputs, unchanged_cad_inputs
 
 
 RECEIPT = "promotion-qualification.json"
@@ -22,6 +26,7 @@ BUNDLE = "promotion-evidence"
 DEV_BUNDLE = "dev-qualification-evidence"
 CANDIDATE_BUNDLE = "dev-candidate-evidence"
 DEV_REUSED = "reused-dev-qualification"
+STABLE_REUSED = "retained-promotion/reused-promotion-evidence"
 ORIGIN = "qualification-origin.json"
 EVIDENCE_FILES = ("verification-scope.json", "measurements.json",
                   "assembly-verification.json", "parameter-verification.json",
@@ -106,6 +111,35 @@ def _independent_receipt_matches(observed, expected):
             and observed == {**expected, "pull_request": None, "modules": modules})
 
 
+def _origin_matches(repo, origin, expected):
+    """Check original DEV receipt identity and any permitted source changes."""
+    if not isinstance(origin, dict):
+        return False
+    observed = origin.get("receipt")
+    if (not isinstance(observed, dict)
+            or any(type(origin.get(k)) is not int or origin[k] < 1
+                   for k in ("run_id", "run_attempt"))):
+        return False
+    kind = origin.get("kind")
+    if kind == "exact-dev-full-qualification":
+        return _independent_receipt_matches(observed, expected)
+    if kind != "unchanged-cad-inputs-dev-full-qualification":
+        return False
+    prior, target = observed.get("source_sha"), expected.get("source_sha")
+    if (not all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value)
+                for value in (prior, target))
+            or prior == target or not unchanged_cad_inputs(repo, prior, target)):
+        return False
+    try:
+        prior_tree = git(repo, "rev-parse", f"{prior}^{{tree}}")
+        target_tree = git(repo, "rev-parse", f"{target}^{{tree}}")
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return (target_tree == expected.get("source_tree")
+            and _independent_receipt_matches(
+                observed, {**expected, "source_sha": prior, "source_tree": prior_tree}))
+
+
 def _validate_joint_evidence(model_dir, motion, measurements):
     """Retain the actual complete saved-motion proof, not only nominal bodies."""
     baseline = _read_json(model_dir / "joint-baseline.json")
@@ -150,19 +184,18 @@ def validate_bundle(repo, bundle, expected, project, *, namespace=None):
     if _read_json(bundle / RECEIPT) != expected:
         raise ValueError("Promotion receipt mismatch")
     namespace = namespace or project.stable_branch
+    proof_source = expected["source_sha"]
     if (bundle / ORIGIN).exists():
         if namespace != project.stable_branch or expected.get("pull_request") is None:
             raise ValueError("Unexpected qualification origin")
         origin = _read_json(bundle / ORIGIN)
-        if (not _independent_receipt_matches(origin.get("receipt"), expected)
-                or origin.get("kind") != "exact-dev-full-qualification"
-                or any(type(origin.get(k)) is not int or origin[k] < 1
-                       for k in ("run_id", "run_attempt"))):
+        if not _origin_matches(repo, origin, expected):
             raise ValueError("Invalid independent qualification origin")
+        proof_source = origin["receipt"]["source_sha"]
         namespace = project.development_branch
     plan = _read_json(bundle / "build-plan.json")
     if (plan.get("namespace") != namespace
-            or plan.get("source_sha") != expected["source_sha"]
+            or plan.get("source_sha") != proof_source
             or plan.get("verification") != "full"
             or plan.get("forge", {}).get("version") != expected["cbpf_pin"]
             or plan.get("forge", {}).get("snapshot") != expected["cbpf_snapshot"]
@@ -186,7 +219,7 @@ def validate_bundle(repo, bundle, expected, project, *, namespace=None):
         model_id = row["id"]
         if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", model_id)
                 or row.get("verification") != "full"
-                or row.get("built_source_sha") != expected["source_sha"]):
+                or row.get("built_source_sha") != proof_source):
             raise ValueError("Invalid promotion model evidence identity")
         source = (repo / row["source"]).resolve()
         if not source.is_relative_to(repo.resolve()) or not source.is_file():
@@ -409,7 +442,7 @@ def _download_dev_bundle(repository, run, repo, project, expected):
 
 
 def reusable_dev_qualification(repo, project, modules, models):
-    """Reuse only an exact, complete, successful independent DEV qualification."""
+    """Prefer exact DEV evidence; consider earlier sources with unchanged inputs."""
     token = os.environ.get("GH_TOKEN", "")
     repository = os.environ.get("GITHUB_REPOSITORY", "")
     if not token or not repository:
@@ -423,23 +456,40 @@ def reusable_dev_qualification(repo, project, modules, models):
         url = (f"https://api.github.com/repos/{repository}/actions/workflows/ci.yml/runs"
                f"?branch={project.development_branch}&event=workflow_dispatch"
                "&status=success&per_page=100")
-        for run in _json(url, token).get("workflow_runs", []):
+        runs = _json(url, token).get("workflow_runs", [])
+        # Preserve API order within each group; never prefer an earlier source
+        # over a complete exact result.
+        runs = sorted(runs, key=lambda run:
+                      run.get("display_title") != f"Catalog qualification {source}")
+        for run in runs:
             if (run.get("event") != "workflow_dispatch"
                     or run.get("head_branch") != project.development_branch
                     or run.get("head_repository", {}).get("full_name") != repository
                     or run.get("path") != ".github/workflows/ci.yml"
-                    or run.get("display_title") != f"Catalog qualification {source}"
                     or run.get("status") != "completed"
                     or run.get("conclusion") != "success"
                     or any(type(run.get(k)) is not int or run[k] < 1
                            for k in ("id", "run_attempt"))):
                 continue
+            kind = "exact-dev-full-qualification"
+            candidate = expected
+            if run.get("display_title") != f"Catalog qualification {source}":
+                match = re.fullmatch(r"Catalog qualification ([0-9a-f]{40})",
+                                     str(run.get("display_title", "")))
+                if not match or not unchanged_cad_inputs(repo, match[1], source):
+                    continue
+                try:
+                    tree = git(repo, "rev-parse", f"{match[1]}^{{tree}}")
+                except (OSError, subprocess.SubprocessError):
+                    continue
+                candidate = {**expected, "source_sha": match[1], "source_tree": tree}
+                kind = "unchanged-cad-inputs-dev-full-qualification"
             try:
-                observed = _download_dev_bundle(repository, run, repo, project, expected)
+                observed = _download_dev_bundle(repository, run, repo, project, candidate)
             except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
                 continue
-            return {"kind": "exact-dev-full-qualification", "receipt": observed,
-                    "run_id": run["id"], "run_attempt": run["run_attempt"]}, "exact-dev-full-qualification"
+            return {"kind": kind, "receipt": observed,
+                    "run_id": run["id"], "run_attempt": run["run_attempt"]}, kind
         return None, "no-complete-exact-dev-evidence"
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
         return None, "dev-qualification-evidence-unavailable"
@@ -449,7 +499,7 @@ def retain_reused_dev_bundle(repo, project, expected, origin):
     """After the primary promotion succeeds, bind the original full proof to its PR."""
     output = repo / project.output_root
     source = output / DEV_REUSED
-    if not _independent_receipt_matches(origin.get("receipt"), expected):
+    if not _origin_matches(repo, origin, expected):
         raise ValueError("Independent receipt differs from promotion")
     validate_bundle(repo, source, origin["receipt"], project,
                     namespace=project.development_branch)
@@ -468,10 +518,10 @@ def _download_receipt(repository, run_id, run_attempt, source_sha, repo, project
                        capture_output=True, text=True)
         bundle = Path(directory)
         validate_bundle(repo, bundle, expected, project)
-        # Preserve evidence separately from the publication build's actual
-        # baseline verification-scope.json; never relabel that build as full.
-        destination = repo / project.output_root / project.stable_branch / "qualification"
-        # Install atomically so a failed copy cannot contaminate the full fallback.
+        # The CAD pipeline replaces its namespace before execution. Stage
+        # outside that namespace until the new baseline completes.
+        destination = repo / project.output_root / STABLE_REUSED
+        # Stage atomically so a failed copy cannot contaminate the full fallback.
         destination.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=destination.parent) as staging:
             staged = Path(staging) / "bundle"
@@ -480,6 +530,85 @@ def _download_receipt(repository, run_id, run_attempt, source_sha, repo, project
                 raise ValueError("Promotion evidence destination already exists")
             staged.rename(destination)
         return _read_json(bundle / RECEIPT)
+
+
+def retain_reused_promotion(repo, project, reused):
+    """Install validated full evidence only after the stable baseline succeeds."""
+    expected = reused["receipt"]
+    source_sha = reused["stable_source_sha"]
+    if (git(repo, "rev-parse", "HEAD") != source_sha
+            or git(repo, "rev-parse", "HEAD^{tree}") != expected["source_tree"]):
+        raise ValueError("Stable publication source changed after evidence selection")
+    output = repo / project.output_root
+    scope = output / project.stable_branch
+    plan = _read_json(scope / "build-plan.json")
+    if (plan.get("namespace") != project.stable_branch
+            or plan.get("source_sha") != source_sha
+            or plan.get("verification") != "baseline"):
+        raise ValueError("Reused promotion requires a completed stable baseline")
+    require_completed_build(scope, plan)
+    staged = output / STABLE_REUSED
+    destination = scope / "qualification"
+    validate_bundle(repo, staged, expected, project)
+    if destination.exists() or destination.is_symlink():
+        raise ValueError("Promotion evidence destination already exists")
+    staged.rename(destination)
+
+
+def reusable_main_output(repo, project, models, reused):
+    """Consider existing MAIN files only with already validated promotion proof."""
+    try:
+        if (reused["stable_source_sha"] != git(repo, "rev-parse", "HEAD")
+                or reused["receipt"]["source_tree"] != git(repo, "rev-parse", "HEAD^{tree}")):
+            return None, "published-main-source-mismatch"
+        if git(repo, "status", "--porcelain", "--untracked-files=all"):
+            return None, "published-main-dirty-source"
+        identity, metadata, report = published_main_metadata(repo, project)
+        if not unchanged_cad_inputs(repo, metadata.get("source_sha"), reused["stable_source_sha"]):
+            return None, "published-main-inputs-changed-or-unavailable"
+        staged = repo / project.output_root / STABLE_REUSED
+        previous_image = report.get("runtime_image")
+        full_image = _read_json(staged / "host-performance.json").get("runtime_image")
+        if (not isinstance(previous_image, dict) or not previous_image.get("repo_digests")
+                or previous_image != full_image):
+            return None, "published-main-runtime-evidence-mismatch"
+        # Only a plausible unchanged source and matching recorded runtime
+        # justify reading the model files. The full check still runs on
+        # the same immutable tree before any skip can be selected.
+        with published_main_snapshot(repo, project, identity=identity) as (scope, observed):
+            completed, reason = check_published_main_inputs(repo, scope, project, models)
+            if completed is None:
+                return None, reason
+            if (completed != metadata or observed != identity
+                    or _read_json(scope / "host-performance.json") != report):
+                return None, "published-main-metadata-mismatch"
+            evidence = {**identity, "model_source_sha": completed["source_sha"],
+                        "completed_plan_sha256": plan_digest(completed)}
+        actual_image = pull_runtime(repo, project.solidcraft.image)
+        if previous_image != actual_image:
+            return None, "published-main-runtime-changed"
+        evidence["runtime_image"] = actual_image
+        require_current_main_output(repo, project, reused["stable_source_sha"], evidence)
+        return evidence, "complete-unchanged-main-output"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError,
+            RuntimeError, subprocess.SubprocessError):
+        return None, "published-main-evidence-unavailable"
+
+
+def retain_reused_main_output(repo, project, reused, evidence):
+    """Recheck full proof and freshness after all software tests pass."""
+    if (git(repo, "rev-parse", "HEAD") != reused["stable_source_sha"]
+            or git(repo, "rev-parse", "HEAD^{tree}") != reused["receipt"]["source_tree"]):
+        raise ValueError("Stable publication source changed after evidence selection")
+    if git(repo, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("Stable source checkout changed during tests")
+    staged = repo / project.output_root / STABLE_REUSED
+    validate_bundle(repo, staged, reused["receipt"], project)
+    if _read_json(staged / "host-performance.json").get("runtime_image") != evidence["runtime_image"]:
+        raise ValueError("Retained promotion runtime differs from reused MAIN output")
+    require_current_main_output(repo, project, reused["stable_source_sha"], evidence)
+    if (repo / project.output_root / project.stable_branch / "build-plan.json").exists():
+        raise ValueError("Reused MAIN output must not have a new build plan")
 
 
 def reusable_promotion(repo, project, modules, models):

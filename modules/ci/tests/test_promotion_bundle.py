@@ -3,16 +3,21 @@ import os
 from pathlib import Path
 import tempfile
 import shutil
+import subprocess
 import unittest
 
 import yaml
 from unittest.mock import patch
 
 from cad_model_build.config import ForgePin, ProjectConfig, SolidCraftPin
-from cad_model_build.plan import plan_digest
+from cad_model_build.pipeline import _prepare_output
+from cad_model_build.plan import plan_digest, resolve_plan, write_plan
+from cad_model_build.publish import _update_scope
 from cad_model_ci.config import BuildSelection
 from cad_model_ci.items import PythonModule, discover_models
 from cad_model_ci.promotion import (BUNDLE, CANDIDATE_BUNDLE, DEV_BUNDLE, DEV_REUSED, ORIGIN, RECEIPT,
+                                    STABLE_REUSED, retain_reused_promotion, retain_reused_main_output,
+                                    reusable_main_output,
                                     receipt, retain_dev_qualification, retain_full_dev_candidate,
                                     retain_full_publication,
                                     reusable_dev_qualification, reusable_promotion, stage_bundle, validate_bundle,
@@ -515,6 +520,22 @@ class PromotionBundleTests(unittest.TestCase):
         self.assertEqual(calls, 0)
 
 
+    def complete_stable_baseline(self, source):
+        """Use the actual pipeline cleanup, then simulate successful CAD output."""
+        plan = json.loads((self.scope / "build-plan.json").read_text())
+        staged = self.output / STABLE_REUSED
+        self.assertTrue(staged.is_dir())
+        self.assertFalse((self.scope / "qualification").exists())
+        _prepare_output(self.root, self.scope)
+        self.assertFalse(self.scope.exists())
+        self.assertTrue(staged.is_dir())
+        plan.update(source_sha=source, source_ref="main", verification="baseline")
+        for row in plan["models"]:
+            row.update(built_source_sha=source, verification="baseline")
+        self.completed_plan(self.scope / "build-plan.json", plan)
+        self.write(self.model / "verification-scope.json",
+                   {"profile": "baseline", "qualification": "deferred"})
+
     def test_full_reuse_roundtrip_preserves_native_evidence_and_baseline_scope(self):
         # Exercise the actual staging/download/rebind/install implementations.
         # Only the external GitHub metadata/transport and Git identities are mocked.
@@ -587,7 +608,11 @@ class PromotionBundleTests(unittest.TestCase):
         reused, reason = publish_reuse()
         self.assertEqual(reason, "exact-promotion-receipt")
         self.assertEqual(reused["receipt"], expected)
+        self.complete_stable_baseline("target")
+        with patch("cad_model_ci.promotion.git", side_effect=["target", "tree"]):
+            retain_reused_promotion(self.root, self.project, reused)
         installed = self.scope / "qualification"
+        self.assertFalse((self.output / STABLE_REUSED).exists())
         validate_bundle(self.root, installed, expected, self.project)
         self.assertEqual(json.loads((installed / ORIGIN).read_text()), origin)
         self.assertEqual(origin["receipt"]["modules"], [])
@@ -608,6 +633,392 @@ class PromotionBundleTests(unittest.TestCase):
         self.assertIsNone(reused)
         self.assertEqual(reason, "no-successful-matching-receipt")
         self.assertFalse(installed.exists())
+
+    def test_staged_promotion_requires_successful_unchanged_baseline_and_complete_proof(self):
+        models = discover_models(self.root, self.project)
+        expected = receipt(self.project, "source", "tree", 17, (), models)
+        reused = {"receipt": expected, "stable_source_sha": "target",
+                  "run_id": 123, "run_attempt": 2}
+        stage_bundle(self.root, self.project, expected)
+        staged = self.output / STABLE_REUSED
+        staged.parent.mkdir(parents=True)
+        (self.output / BUNDLE).rename(staged)
+        self.complete_stable_baseline("target")
+        installed = self.scope / "qualification"
+        plan_path = self.scope / "build-plan.json"
+        plan = json.loads(plan_path.read_text())
+        host = self.scope / "host-performance.json"
+        report = json.loads(host.read_text())
+
+        def retain(identities=("target", "tree")):
+            with patch("cad_model_ci.promotion.git", side_effect=identities):
+                retain_reused_promotion(self.root, self.project, reused)
+
+        with self.assertRaisesRegex(ValueError, "source changed"):
+            retain(("other", "tree"))
+        with self.assertRaisesRegex(ValueError, "source changed"):
+            retain(("target", "other"))
+        self.completed_plan(plan_path, {**plan, "verification": "full"})
+        with self.assertRaisesRegex(ValueError, "stable baseline"):
+            retain()
+        self.completed_plan(plan_path, plan)
+        self.write(host, {**report, "status": "failed"})
+        with self.assertRaisesRegex(ValueError, "completion report"):
+            retain()
+        self.write(host, report)
+
+        proof = staged / "models/box/reference-comparison.json"
+        original = proof.read_bytes()
+        proof.unlink()
+        with self.assertRaises(OSError):
+            retain()
+        self.assertFalse(installed.exists())
+        proof.write_bytes(original)
+
+        self.write(staged / RECEIPT, {**expected, "source_sha": "other"})
+        with self.assertRaisesRegex(ValueError, "receipt mismatch"):
+            retain()
+        self.write(staged / RECEIPT, expected)
+        installed.mkdir()
+        with self.assertRaisesRegex(ValueError, "destination already exists"):
+            retain()
+        installed.rmdir()
+
+        # Missing staged evidence cannot be treated as a successful reuse.
+        temporary = self.output / "temporarily-absent"
+        staged.rename(temporary)
+        with self.assertRaises(OSError):
+            retain()
+        temporary.rename(staged)
+        self.assertFalse(installed.exists())
+        retain()
+        self.assertTrue(installed.is_dir())
+        self.assertFalse(staged.exists())
+        validate_bundle(self.root, installed, expected, self.project)
+
+    def report_only_fixture(self):
+        """Create real ancestor and target commits plus a complete older bundle."""
+        from cad_model_ci.promotion import git
+        git(self.root, "init", "-q")
+        git(self.root, "config", "user.email", "test@example.invalid")
+        git(self.root, "config", "user.name", "Test")
+        (self.root / ".gitignore").write_text("build/\n")
+        git(self.root, "add", "models", ".gitignore")
+        git(self.root, "commit", "-qm", "CAD inputs")
+        prior = git(self.root, "rev-parse", "HEAD")
+        prior_tree = git(self.root, "rev-parse", "HEAD^{tree}")
+        report = self.root / "docs/dhf/changes/0153-example.md"
+        report.parent.mkdir(parents=True)
+        report.write_text("A report, not a CAD input.")
+        git(self.root, "add", "docs")
+        git(self.root, "commit", "-qm", "Change report")
+        target = git(self.root, "rev-parse", "HEAD")
+        target_tree = git(self.root, "rev-parse", "HEAD^{tree}")
+
+        scope = self.output / "dev"
+        shutil.copytree(self.scope, scope)
+        path = scope / "build-plan.json"
+        plan = json.loads(path.read_text())
+        plan.update(namespace="dev", source_sha=prior)
+        for row in plan["models"]:
+            row["built_source_sha"] = prior
+        self.completed_plan(path, plan)
+        models = discover_models(self.root, self.project)
+        selection = BuildSelection("dev", None, None, ("test", "build"), verification="full")
+        with patch("cad_model_ci.promotion.git", side_effect=[prior, prior_tree]):
+            retain_dev_qualification(self.root, self.project, "dev", selection, (), models)
+        original = receipt(self.project, prior, prior_tree, None, (), models)
+        expected = receipt(self.project, target, target_tree, 17, (), models)
+        return models, original, expected
+
+    def test_main_output_reuse_checks_real_generated_scope_and_actual_runtime(self):
+        from cad_model_ci.promotion import git
+        models, original, expected = self.report_only_fixture()
+        prior, target = original["source_sha"], expected["source_sha"]
+        image = {"id": "sha256:" + "a" * 64,
+                 "repo_digests": ["example/runtime@sha256:" + "b" * 64]}
+        # Full promotion proof from the exact DEV source, using the existing
+        # validator and its independent model evidence fixture.
+        path = self.scope / "build-plan.json"
+        plan = json.loads(path.read_text())
+        plan["source_sha"] = target
+        for row in plan["models"]:
+            row["built_source_sha"] = target
+        self.completed_plan(path, plan)
+        host = path.with_name("host-performance.json")
+        self.write(host, {**json.loads(host.read_text()), "runtime_image": image})
+        stage_bundle(self.root, self.project, expected)
+        staged = self.output / STABLE_REUSED
+        staged.parent.mkdir(parents=True)
+        (self.output / BUNDLE).rename(staged)
+        shutil.rmtree(self.scope)
+        full_host = staged / "host-performance.json"
+        full_report = json.loads(full_host.read_text())
+
+        # Materialize a complete older MAIN baseline from the actual plan
+        # resolver and publisher, not the full-proof fixture's reduced plan.
+        git(self.root, "checkout", "--detach", prior)
+        candidate = self.output / "old-main"
+        baseline = resolve_plan(repo=self.root, project=self.project, models=models,
+                                selected_ids=("box",), namespace="main",
+                                source_ref="main", verification="baseline")
+        for row in baseline["models"]:
+            for name in (row["commands"], *row["native"].values(),
+                         *(item["path"] for item in row["snapshots"])):
+                if name is not None:
+                    artifact = candidate / name
+                    artifact.parent.mkdir(parents=True, exist_ok=True)
+                    artifact.write_bytes(b"fixture")
+        write_plan(candidate, baseline)
+        self.completed_plan(candidate / "build-plan.json", baseline)
+        host = candidate / "host-performance.json"
+        self.write(host, {**json.loads(host.read_text()), "runtime_image": image})
+
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        generated = root / "generated"
+        generated.mkdir()
+        remote = root / "origin.git"
+        _update_scope(worktree=generated, candidate_scope=candidate,
+                      candidate_plan=baseline, active_ids={"box"},
+                      namespace="main", full=True)
+        git(root, "init", "--bare", str(remote))
+        git(generated, "init", "-b", "build")
+        git(generated, "config", "user.email", "test@example.invalid")
+        git(generated, "config", "user.name", "Test")
+        git(generated, "add", ".")
+        git(generated, "commit", "-qm", "older published MAIN")
+        git(generated, "remote", "add", "origin", str(remote))
+        git(generated, "push", "origin", "build")
+        generated_sha = git(generated, "rev-parse", "HEAD")
+
+        merged = git(self.root, "commit-tree", expected["source_tree"], "-p", prior,
+                     "-p", target, "-m", "Promotion")
+        git(self.root, "checkout", "--detach", merged)
+        git(self.root, "remote", "add", "origin", str(remote))
+        git(self.root, "push", "origin", "HEAD:refs/heads/main")
+        reused = {"receipt": expected, "stable_source_sha": merged,
+                  "run_id": 25, "run_attempt": 1}
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+        original_files = {file.relative_to(staged): file.read_bytes()
+                          for file in staged.rglob("*") if file.is_file()}
+        remote_before = git(remote, "show-ref")
+        with patch("cad_model_ci.promotion.pull_runtime", return_value=image) as pull:
+            evidence, reason = reusable_main_output(self.root, self.project, models, reused)
+        self.assertEqual(reason, "complete-unchanged-main-output")
+        pull.assert_called_once_with(self.root, self.project.solidcraft.image)
+        self.assertEqual(evidence["model_source_sha"], prior)
+        self.assertEqual(evidence["generated_sha"], generated_sha)
+        self.assertEqual(evidence["completed_plan_sha256"], plan_digest(baseline))
+        self.assertEqual(evidence["runtime_image"], image)
+        retain_reused_main_output(self.root, self.project, reused, evidence)
+        self.assertEqual(git(remote, "show-ref"), remote_before)
+        self.assertFalse(self.scope.exists())
+        self.assertEqual({file.relative_to(staged): file.read_bytes()
+                          for file in staged.rglob("*") if file.is_file()}, original_files)
+
+        # A different full-proof image must reject before attempting a pull.
+        self.write(full_host, {**full_report, "runtime_image": None})
+        with patch("cad_model_ci.promotion.pull_runtime") as pull, \
+             patch("cad_model_ci.promotion.published_main_snapshot") as snapshot:
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-runtime-evidence-mismatch"))
+            pull.assert_not_called()
+            snapshot.assert_not_called()
+        self.write(full_host, full_report)
+        with patch("cad_model_ci.promotion.pull_runtime", return_value={**image, "id": "changed"}):
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-runtime-changed"))
+        with patch("cad_model_ci.promotion.pull_runtime", side_effect=OSError("unavailable")):
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-evidence-unavailable"))
+
+        required = staged / "models/box/reference-comparison.json"
+        original_bytes = required.read_bytes()
+        required.unlink()
+        with self.assertRaises(OSError):
+            retain_reused_main_output(self.root, self.project, reused, evidence)
+        required.write_bytes(original_bytes)
+        self.source.write_text("# dirty model")
+        with patch("cad_model_ci.promotion.pull_runtime") as pull:
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-dirty-source"))
+            pull.assert_not_called()
+        with self.assertRaisesRegex(ValueError, "checkout changed"):
+            retain_reused_main_output(self.root, self.project, reused, evidence)
+        git(self.root, "reset", "--hard", merged)
+
+        # A changed source or missing legacy metadata must fail before
+        # materializing any generated model files or acquiring Docker.
+        self.source.write_text("# new committed geometry")
+        git(self.root, "add", "models")
+        git(self.root, "commit", "-qm", "geometry change")
+        changed = git(self.root, "rev-parse", "HEAD")
+        changed_receipt = {**expected, "source_tree": git(self.root, "rev-parse", "HEAD^{tree}")}
+        with patch("cad_model_ci.promotion.published_main_snapshot") as snapshot, \
+             patch("cad_model_ci.promotion.pull_runtime") as pull:
+            self.assertEqual(reusable_main_output(
+                self.root, self.project, models,
+                {**reused, "stable_source_sha": changed, "receipt": changed_receipt}),
+                (None, "published-main-inputs-changed-or-unavailable"))
+            snapshot.assert_not_called()
+            pull.assert_not_called()
+        git(self.root, "reset", "--hard", merged)
+        (generated / "main/completed-build-plan.json").unlink()
+        git(generated, "add", "main")
+        git(generated, "commit", "-qm", "legacy output without completed plan")
+        git(generated, "push", "origin", "build")
+        with patch("cad_model_ci.promotion.published_main_snapshot") as snapshot, \
+             patch("cad_model_ci.promotion.pull_runtime") as pull:
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-evidence-unavailable"))
+            snapshot.assert_not_called()
+            pull.assert_not_called()
+
+    def test_report_only_evidence_roundtrip_preserves_original_results(self):
+        from cad_model_ci.promotion import git
+        models, original, expected = self.report_only_fixture()
+        prior, target = original["source_sha"], expected["source_sha"]
+        event = self.root / "event.json"
+        self.write(event, {"pull_request": {
+            "head": {"repo": {"full_name": "owner/repo"}, "ref": "dev", "sha": target},
+            "base": {"repo": {"full_name": "owner/repo"}, "ref": "main"}}})
+        context = {"GH_TOKEN": "token", "GITHUB_REPOSITORY": "owner/repo",
+                   "GITHUB_EVENT_NAME": "pull_request", "GITHUB_HEAD_REF": "dev",
+                   "GITHUB_BASE_REF": "main", "GITHUB_EVENT_PATH": str(event),
+                   "GITHUB_REF": "refs/pull/17/merge"}
+        run = {"id": 25, "run_attempt": 2, "event": "workflow_dispatch", "head_branch": "dev",
+               "head_repository": {"full_name": "owner/repo"}, "path": ".github/workflows/ci.yml",
+               "display_title": f"Catalog qualification {prior}", "status": "completed",
+               "conclusion": "success"}
+        archive = self.output / DEV_BUNDLE
+        plan_bytes = (archive / "build-plan.json").read_bytes()
+        original_files = {p.relative_to(archive): p.read_bytes() for p in archive.rglob("*")
+                          if p.is_file() and p.name != RECEIPT}
+        original_run = subprocess.run
+        downloads = []
+
+        def download(command, **kwargs):
+            if command[:3] != ["gh", "run", "download"]:
+                return original_run(command, **kwargs)
+            name = command[command.index("--name") + 1]
+            downloads.append(name)
+            source = {f"dev-full-qualification-{prior}-25-2": archive,
+                      f"stable-promotion-{target}-123-3": self.output / BUNDLE}[name]
+            destination = Path(command[command.index("--dir") + 1])
+            shutil.copytree(source, destination, dirs_exist_ok=True)
+
+        with patch.dict(os.environ, context, clear=True), \
+             patch("cad_model_ci.promotion._json", return_value={"workflow_runs": [run]}), \
+             patch("cad_model_ci.promotion.subprocess.run", side_effect=download):
+            origin, reason = reusable_dev_qualification(self.root, self.project, (), models)
+            self.assertEqual(reason, "unchanged-cad-inputs-dev-full-qualification")
+            self.assertEqual(origin["receipt"], original)
+            selection = BuildSelection("dev", None, None, ("test", "build"), verification="baseline")
+            write_receipt(self.root, self.project, "dev", selection, (), models, reused_dev=origin)
+        bundle = self.output / BUNDLE
+        validate_bundle(self.root, bundle, expected, self.project)
+        self.assertEqual((bundle / "build-plan.json").read_bytes(), plan_bytes)
+        self.assertEqual(json.loads((bundle / RECEIPT).read_text()), expected)
+        self.assertEqual(json.loads((bundle / ORIGIN).read_text()), origin)
+        for path, content in original_files.items():
+            self.assertEqual((bundle / path).read_bytes(), content)
+
+        # Simulate the real stable merge: the checked-out tree is the exact PR head.
+        merged = git(self.root, "commit-tree", expected["source_tree"], "-p", prior,
+                     "-p", target, "-m", "Promotion")
+        git(self.root, "update-ref", "HEAD", merged)
+        merged_pr = {"number": 17, "merged_at": "date", "merge_commit_sha": merged,
+                     "head": {"ref": "dev", "sha": target, "repo": {"full_name": "owner/repo"}},
+                     "base": {"ref": "main", "repo": {"full_name": "owner/repo"}}}
+        promotion_run = {"id": 123, "run_attempt": 3, "event": "pull_request",
+                         "head_sha": target, "head_branch": "dev",
+                         "head_repository": {"full_name": "owner/repo"},
+                         "path": ".github/workflows/ci.yml", "display_title": "CI 17/merge",
+                         "status": "completed", "conclusion": "success"}
+        with patch.dict(os.environ, context, clear=True), \
+             patch("cad_model_ci.promotion._json",
+                   side_effect=[[merged_pr], {"workflow_runs": [promotion_run]}]), \
+             patch("cad_model_ci.promotion.subprocess.run", side_effect=download):
+            reused, reason = reusable_promotion(self.root, self.project, (), models)
+        self.assertEqual(reason, "exact-promotion-receipt")
+        self.assertEqual(reused["receipt"], expected)
+        self.complete_stable_baseline(merged)
+        retain_reused_promotion(self.root, self.project, reused)
+        installed = self.scope / "qualification"
+        self.assertFalse((self.output / STABLE_REUSED).exists())
+        validate_bundle(self.root, installed, expected, self.project)
+        for path, content in original_files.items():
+            self.assertEqual((installed / path).read_bytes(), content)
+        self.assertEqual(len(downloads), 2)
+
+        for invalid in (
+            {**origin, "kind": "exact-dev-full-qualification"},
+            {**origin, "receipt": {**original, "source_tree": "0" * 40}},
+            {**origin, "receipt": {**original, "source_sha": "f" * 40}},
+            {**origin, "receipt": {**original, "models": []}},
+        ):
+            self.write(installed / ORIGIN, invalid)
+            with self.assertRaisesRegex(ValueError, "origin"):
+                validate_bundle(self.root, installed, expected, self.project)
+        self.write(installed / ORIGIN, origin)
+        # Rebinding the outer receipt to a revision with changed geometry
+        # must still fail, even though its original full archive is complete.
+        self.source.write_text("# changed geometry")
+        git(self.root, "add", "models")
+        git(self.root, "commit", "-qm", "changed geometry")
+        changed = {**expected, "source_sha": git(self.root, "rev-parse", "HEAD"),
+                   "source_tree": git(self.root, "rev-parse", "HEAD^{tree}")}
+        self.write(installed / RECEIPT, changed)
+        with self.assertRaisesRegex(ValueError, "origin"):
+            validate_bundle(self.root, installed, changed, self.project)
+        git(self.root, "reset", "--hard", merged)
+        self.write(installed / RECEIPT, expected)
+        (installed / "models/box/reference-comparison.json").unlink()
+        with self.assertRaises(OSError):
+            validate_bundle(self.root, installed, expected, self.project)
+
+    def test_report_only_reuse_prefers_exact_and_rejects_changed_inputs(self):
+        from cad_model_ci.promotion import git
+        models, original, expected = self.report_only_fixture()
+        prior, target = original["source_sha"], expected["source_sha"]
+        event = self.root / "event.json"
+        self.write(event, {"pull_request": {
+            "head": {"repo": {"full_name": "owner/repo"}, "ref": "dev", "sha": target},
+            "base": {"repo": {"full_name": "owner/repo"}, "ref": "main"}}})
+        context = {"GH_TOKEN": "token", "GITHUB_REPOSITORY": "owner/repo",
+                   "GITHUB_EVENT_NAME": "pull_request", "GITHUB_HEAD_REF": "dev",
+                   "GITHUB_BASE_REF": "main", "GITHUB_EVENT_PATH": str(event)}
+        older = {"id": 25, "run_attempt": 2, "event": "workflow_dispatch", "head_branch": "dev",
+                 "head_repository": {"full_name": "owner/repo"}, "path": ".github/workflows/ci.yml",
+                 "display_title": f"Catalog qualification {prior}", "status": "completed",
+                 "conclusion": "success"}
+        exact = {**older, "id": 26, "display_title": f"Catalog qualification {target}"}
+        with patch.dict(os.environ, context, clear=True), \
+             patch("cad_model_ci.promotion._json", return_value={"workflow_runs": [older, exact]}), \
+             patch("cad_model_ci.promotion._download_dev_bundle",
+                   return_value={**expected, "pull_request": None}) as download:
+            origin, reason = reusable_dev_qualification(self.root, self.project, (), models)
+            self.assertEqual(reason, "exact-dev-full-qualification")
+            self.assertEqual(origin["run_id"], 26)
+            download.assert_called_once()
+            self.assertEqual(download.call_args.args[1], exact)
+
+        self.source.write_text("# changed geometry")
+        git(self.root, "add", "models")
+        git(self.root, "commit", "-qm", "Changed CAD input")
+        changed = git(self.root, "rev-parse", "HEAD")
+        self.write(event, {"pull_request": {
+            "head": {"repo": {"full_name": "owner/repo"}, "ref": "dev", "sha": changed},
+            "base": {"repo": {"full_name": "owner/repo"}, "ref": "main"}}})
+        with patch.dict(os.environ, context, clear=True), \
+             patch("cad_model_ci.promotion._json", return_value={"workflow_runs": [older]}), \
+             patch("cad_model_ci.promotion._download_dev_bundle") as download:
+            origin, reason = reusable_dev_qualification(self.root, self.project, (), models)
+            self.assertIsNone(origin)
+            self.assertEqual(reason, "no-complete-exact-dev-evidence")
+            download.assert_not_called()
 
     def test_complete_full_pr_candidate_archive_preserves_test_namespace(self):
         scope = self.output / "test"
