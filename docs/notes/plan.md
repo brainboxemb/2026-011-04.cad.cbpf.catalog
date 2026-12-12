@@ -23,13 +23,13 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #437 / Step0046 / Change 0148: current Star Knob review complete on draft #438. Yellow display, six grip reliefs, lower finishing before centered blind bore. Keep on TEST; resume after CBPF #957 (crown arc), #967 and SCPF #1070 (drill point), #968 (bottom face/datum) and #972 (named revolve edges). The model source lists all related issues. No permanent activation.
+- #437 / Step0046 / Change 0148: maintainer accepts the current yellow Star Knob catalog example for DEV integration in #438. No further active model development; resume after CBPF #957 (crown arc), #967 and SCPF #1070 (drill point), #968 (bottom face/datum) and #972 (named revolve edges). The model source lists all related issues. Current flat bore and numeric selections remain explicitly provisional; no final tutorial equivalence or MAIN promotion.
 
 - #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
 
 - #444 / Changes 0151 and 0158: installed through #445 and #450. Two Star Knob reviews published automatically using one selected CAD model. The second adds an orthographic side view without changing geometry. Actual end-to-end times 134 s and 130 s; no manual publication and no other CAD builds. Keep the 60 s target open as a performance goal, not a correctness waiver.
 
-- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. Star Knob #438 remains draft-only, with two successful automatic reviews. Resume model work; defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
+- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. Star Knob #438 has completed its automatic TEST reviews; the maintainer subsequently requested DEV integration.  defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
 
 - #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.
 
