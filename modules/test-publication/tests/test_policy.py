@@ -78,8 +78,15 @@ class PublicationPolicyTests(unittest.TestCase):
             self.assertEqual(api.call_count, 5)
             self.assertTrue(api.call_args_list[-1].args[0].endswith(
                 "/actions/runs/11/artifacts?name=cad-test-output-pr-12-11-2&per_page=100"))
+        failed_run = {**run, "conclusion": "failure"}
+        failed_jobs = deepcopy(jobs)
+        failed_jobs["jobs"][0]["conclusion"] = "failure"
+        failed_jobs["jobs"][0]["steps"][0]["conclusion"] = "failure"
+        with patch("cad_model_test_publication.policy._json",
+                   side_effect=[workflow, failed_run, pr, failed_jobs, artifacts]):
+            self.assertEqual(review_request(**args)["artifact_id"], "13")
         cases = [
-            (0, {"id": 99}), (1, {"run_attempt": 1}), (1, {"conclusion": "failure"}),
+            (0, {"id": 99}), (1, {"run_attempt": 1}), (1, {"conclusion": "cancelled"}),
             (1, {"status": "in_progress"}), (1, {"event": "workflow_dispatch"}),
             (1, {"head_sha": "b" * 40}), (1, {"head_repository": {"full_name": "fork/repo"}}),
             (1, {"pull_requests": [{"number": 999}]}), (2, {"state": "closed"}),

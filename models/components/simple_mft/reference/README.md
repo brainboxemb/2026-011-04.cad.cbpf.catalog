@@ -34,4 +34,4 @@ Generated result: `build/main/models/simple-mft/model.step`. Verify against the
 unchanged retained asset; do not overwrite or publish it. The archived bytes
 match the recorded blob. Fresh historical native replay is not yet demonstrated.
 
-The current worktop omits five central holes from the historical 51-hole layout and adds 46 top lead-ins. This original STEP remains the independent unchamfered reference, verified against the retained complete profile in `verify/historical-worktop.yml`; the current geometry has a separately calculated and verified boundary delta.
+The current worktop omits five central holes from the historical 51-hole layout and adds 1 mm top lead-ins to 46 dog holes and eight slots. This original STEP remains the independent unchamfered reference, verified against the retained complete profile in `verify/historical-worktop.yml`; the current geometry has a separately calculated and verified boundary delta.

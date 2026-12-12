@@ -74,26 +74,42 @@ def _stl_options(artifact_options: dict) -> tuple[str | None, float | None]:
     return quality, chord
 
 
-def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
+def _build_snapshot_one(output_root: Path, row: dict, batch, *, review=False) -> None:
     """Build and verify one CBPF model, then export its native artifacts."""
     from .snapshot import execute_model
-    from .snapshot_batch import export_model
 
     started = perf_counter()
 
     native = row["native"]
     saved = output_root / native["sc"]
-    step = output_root / native["step"]
-    png = output_root / native["png"] if native["png"] else None
     saved.parent.mkdir(parents=True, exist_ok=True)
+    def export_preview():
+        _export_snapshot(output_root, row, batch)
+        (saved.parent / "preview-ready.json").write_text(
+            json.dumps({"schema": 1, "id": row["id"]}) + "\n", encoding="utf-8")
+
     execute_model(
         source=Path("/workspace") / row["source"],
         saved=saved,
         commands=output_root / row["commands"],
         batch=batch,
         verification=row.get("verification", "full"),
+        **({"preview": export_preview} if review else {}),
         **({"model_tests": row["model_tests"]} if "model_tests" in row else {}),
     )
+    if not review:
+        _export_snapshot(output_root, row, batch)
+    batch.models[-1]["elapsed_seconds"] = perf_counter() - started
+
+
+def _export_snapshot(output_root: Path, row: dict, batch) -> None:
+    """Export the already saved nominal model without rebuilding it."""
+    from .snapshot_batch import export_model
+
+    native = row["native"]
+    saved = output_root / native["sc"]
+    step = output_root / native["step"]
+    png = output_root / native["png"] if native["png"] else None
     _, backend = batch.session("build")
     export_start = len(backend.trace)
     with phase("export_step"):
@@ -129,7 +145,7 @@ def _build_snapshot_one(output_root: Path, row: dict, batch) -> None:
     (output_root / row["commands"]).with_name("presentation-evidence.json").write_text(
         json.dumps(batch.native_snapshots[presentation_start:], indent=2) + "\n",
         encoding="utf-8")
-    batch.models[-1]["elapsed_seconds"] = perf_counter() - started
+
 
 
 def _native_host_paths(plan: dict) -> tuple[str, ...] | None:
@@ -190,23 +206,53 @@ def run_snapshot_batch(output_root: Path, plan: dict, report_root: Path,
     started = perf_counter()
     completed = False
     profiles = []
+    review = plan.get("namespace") == "test"
+    errors = []
+    unavailable_owners = set()
     try:
         with batch:
             for row in plan.get("models", []):
                 profile = ModelProfile()
                 model_started = perf_counter()
                 passed = False
+                count_before = len(batch.models)
                 try:
+                    if review and unavailable_owners.intersection(row.get("execution_dependencies", [])):
+                        raise RuntimeError("Required generated dependency is unavailable")
                     with profile.activate():
-                        _build_snapshot_one(output_root, row, batch)
-                    batch.models[-1]["id"] = row["id"]
+                        if review:
+                            _build_snapshot_one(output_root, row, batch, review=True)
+                        else:
+                            _build_snapshot_one(output_root, row, batch)
                     passed = True
+                except Exception as exc:
+                    if not review:
+                        raise
+                    errors.append(row["id"])
+                    model_root = (output_root / row["commands"]).parent
+                    model_root.mkdir(parents=True, exist_ok=True)
+                    if not (model_root / "preview-ready.json").is_file():
+                        unavailable_owners.add(row["owner"])
+                    scope = model_root / "verification-scope.json"
+                    if not scope.is_file():
+                        scope.write_text(json.dumps({
+                            "profile": row.get("verification", "full"),
+                            "status": "failed", "failure_stage": "dependency",
+                            "error": {"type": type(exc).__name__, "message": str(exc)},
+                        }) + "\n", encoding="utf-8")
+                    print(f"TEST {row['id']}: {type(exc).__name__}: {exc}", flush=True)
                 finally:
+                    if len(batch.models) > count_before:
+                        batch.models[-1]["id"] = row["id"]
+                    elif review:
+                        batch.models.append({"id": row["id"], "source": row["source"]})
                     profiles.append({
                         "id": row["id"], "status": "passed" if passed else "failed",
                         "elapsed_seconds": perf_counter() - model_started,
                         **profile.report(),
                     })
+        if errors:
+            raise RuntimeError("TEST variants failed: " + ", ".join(errors))
         completed = True
     finally:
         report = {"status": "passed" if completed else "failed",

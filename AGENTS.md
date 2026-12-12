@@ -167,8 +167,10 @@ Catalog restoration (#178, Changes 0111–0115): the complete qualified
 inventory is restored and the stable renderer accepted by #385. Successful
 ordinary permanent builds dispatch the stable Pages workflow. The existing
 historical EXP source requires controlled reconciliation before live use.
-Rolling TEST publication uses the trusted MAIN workflow after successful CI
-for an explicit TEST request on a same-repository DEV PR (Change 0158).
+Rolling TEST publication uses the trusted MAIN workflow for an explicit TEST
+request on a same-repository DEV PR (Changes 0158 and 0160). A generated
+preview is independent of its verification result. A failed build retains the
+last preview with its actual source revision, or shows that none exists.
 Independent catalog verification never publishes. Incomplete models may be active only on a review PR; do not activate
 unaccepted models on permanent lanes.
 
@@ -272,6 +274,8 @@ Do not import design-specific geometry from another final assembly just to
 avoid duplication. Reuse an existing generic component only where it
 represents the same design intent. Do not introduce a shared screen or
 subassembly merely because two assemblies have similar geometry.
+
+Every CBPF model owner must have `cbpf/proj.yml` for Remote. Use schema 1 for a single public CI entry, or schema 2 named targets for multiple public variants in CI order. Exclude qualification-only entrypoints. Use portable relative import directories for local helpers and declared transitive model dependencies, ordered as in catalog CI. The existing CI inventory check enforces this convention. Project descriptors do not grant execution permission.
 
 Root `ci.yml` defines `execution.import_paths: [models/**/cbpf]`. In CAD
 model authoring sources use `from cbpf import *` (the public API is limited
@@ -402,7 +406,8 @@ main/
 ```
 
 PR/work-branch CI has read-only source permissions. A same-repository DEV PR
-may request rolling TEST output in its matching `build.yml`. On successful CI,
+may request rolling TEST output in its matching `build.yml`. On completed CI,
+including failed model checks,
 `test-publication.yml` automatically checks the exact artifact and publishes
 TEST using MAIN code only. It never executes candidate code or merges source.
 Incremental

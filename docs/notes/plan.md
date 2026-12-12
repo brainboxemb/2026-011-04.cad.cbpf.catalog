@@ -23,9 +23,13 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #444 / Changes 0151 and 0158: separate TEST policy tests and automatically publish an explicit successful one-model CI request. Reuse the existing publisher. Install once through DEV and authorized MAIN promotion; demonstrate two successive Star Knob reviews with no manual dispatch and no other CAD builds. This is the primary i005 goal.
+- #453 / i006 / Change 0160: separate TEST previews from verification. Retain built outputs and explicit failure status; preserve permanent gates and trusted publication. Star Knob #438 is the review consumer.
 
-- #439 / i005 / Change 0149: the installed MAIN owner-only route is superseded by Change 0158 when promoted. First automatic live review Star Knob #438; no new permanent owner activation. Defer additional MAIN build reuse work until the model-to-TEST cycle is proven.
+- #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
+
+- #444 / Changes 0151 and 0158: installed through #445 and #450. Two Star Knob reviews published automatically using one selected CAD model. The second adds an orthographic side view without changing geometry. Actual end-to-end times 134 s and 130 s; no manual publication and no other CAD builds. Keep the 60 s target open as a performance goal, not a correctness waiver.
+
+- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. Star Knob #438 remains draft-only, with two successful automatic reviews. Resume model work; defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
 
 - #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.
 
@@ -51,7 +55,7 @@ Separate follow-up decisions and owner-specific limitations:
 - Latch spring (#329): CBPF #138. Corner Bracket local seat (#331): CBPF #840.
 - Flex Bench Dog (#260; historical diagnostic #328 closed): rounded root changes physical geometry. Restart on fresh DEV only after approved design and full qualification. The dog-hole chamfer (#286) was accepted on DEV in #414 using S139 revolve and feature pattern; full consumer acceptance passed. Physical manufacture not claimed.
 - Bolted Flange tolerance and boundary redesign (#174): defer pending explicit agreement.
-- Remote #119: defer until infrastructure cleanup and a stable release.
+- Remote #119 / Change 0159: add owner-local project files for current public targets. Structural validation first; actual project Run/Apply and legacy import migration remain separate acceptance gates.
 
 ## Now — standalone CBPF catalog (#1)
 
@@ -80,8 +84,7 @@ Unmerged historical PRs and issues are linked in #1.
    [ci.md](../ci.md) and [verification.md](../verification.md); keep one orchestration
    architecture. No new diagnostic model roots for generic library tests.
 2. #119: adopt owner-local Remote project descriptors, retain canonical variants,
-   and qualify actual cross-owner execution. Historical drafts #128 and #129 are closed; restart from current DEV after stable promotion. Reconcile current owner paths and flat imports instead of transferring old files. Remote #285 tracks alternate-entry
-   execution. Remaining HUB75 legacy imports require the same audit.
+   and qualify actual cross-owner execution. Historical drafts #128 and #129 are closed. Change 0159 uses the current schema 2 contract. Remote #203/#218/#222 track import and target execution; qualified local imports still require audit.
 3. Adopt the accepted S128-or-later APIs in affected consumers when explicitly selected; #5 applies
    semantic sheet-metal selectors and #176 adopts native diagonal mirrors without changing independent references. The previously active owners passed S128 full qualification in step0002; any later changes require normal affected-owner qualification before reactivation.
 4. Complete #72: reproduce retained references with their exact historical

@@ -83,6 +83,8 @@ These are illustrative design requirements, not a new schema or a
 manufacturing tolerance recommendation. Use the actual owner's approved
 requirements and tolerances.
 
+Choose product dimensional acceptance limits from the material, intended manufacturing process, available design evidence and functional interfaces. Do not copy a kernel-scale numerical allowance to every product. For example, the Simple MFT owner uses 0.01 mm for the MDF worktop and assembly dimensions. This is a CAD acceptance limit, not a claim of achievable fabrication accuracy. Separately justify numerical diagnostics such as analytical volume, exact profile comparison, direction, topology and persistence checks. A linear limit does not directly define a volume limit. Keep exact counts and required interference checks independent of dimensional allowances. Changes to existing product limits require an explicit design rationale and approval; do not apply the MFT value automatically to other owners.
+
 | Activity | Scope |
 | --- | --- |
 | Development / new model | Explore actual design behavior, investigate failures, verify boundary conditions, and establish an independent oracle. Temporary investigative evidence is separate from the maintained suite. |

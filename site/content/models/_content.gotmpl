@@ -275,6 +275,7 @@ Generic model page adapter.
         "sourcePath" $sourcePath
         "sourceFiles" $sourceFiles
         "build" $build
+        "reviewRun" (default (dict) (index $plan "review_run"))
         "toolchain" (dict
           "source" (dict
             "ref" (default (index $plan "namespace") (index $plan "source_ref"))

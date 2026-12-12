@@ -205,12 +205,17 @@ def plan_digest(plan: dict) -> str:
 
 def require_completed_build(scope: Path, plan: dict) -> None:
     """Require the successful host report for this exact completed plan."""
+    require_build_report(scope, plan, {"passed"})
+
+
+def require_build_report(scope: Path, plan: dict, statuses: set[str]) -> dict:
+    """Read the exact host report; the caller owns the permitted statuses."""
     try:
         report = json.loads((scope / "host-performance.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise ValueError("candidate has no valid build completion report") from exc
     if (not isinstance(report, dict) or report.get("schema") != 1
-            or report.get("status") != "passed"
+            or report.get("status") not in statuses
             or report.get("source_sha") != plan.get("source_sha")
             or report.get("verification") != plan.get("verification")
             or report.get("forge") != plan.get("forge")
@@ -219,6 +224,7 @@ def require_completed_build(scope: Path, plan: dict) -> None:
             or report["variant_count"] != len(plan["models"])
             or report.get("plan_sha256") != plan_digest(plan)):
         raise ValueError("candidate build completion report is failed or does not match the plan")
+    return report
 
 
 def write_plan(output_root: Path, plan: dict) -> Path:

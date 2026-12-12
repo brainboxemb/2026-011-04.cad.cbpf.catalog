@@ -66,6 +66,20 @@ def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
     return {**inherited, **value}
 
 
+class _AnchorLinks(HTMLParser):
+    """Read actual href attributes, including minified unquoted attributes."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.targets: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "a":
+            target = dict(attrs).get("href")
+            if target is not None:
+                self.targets.append(target)
+
+
 class _AliasRedirect(HTMLParser):
     """Read Hugo's generated HTML refresh, including minified attributes."""
 
@@ -487,6 +501,36 @@ def verify(
                     f"{page_path}: missing rendered supplementary source file {name}"
                 )
 
+        review = row.get("review")
+        if review is not None:
+            if namespace != "test" or review.get("source_sha") != plan["source_sha"]:
+                raise PagesVerificationError("Invalid TEST review identity")
+            preview = review.get("preview")
+            if preview not in {"current", "stale", "unavailable"}:
+                raise PagesVerificationError("Invalid TEST preview status")
+            if ("TEST review" not in html or f"Build: {review['build_status']}" not in html
+                    or f"Verification: {review['verification_status']}" not in html):
+                raise PagesVerificationError(f"{variant_id}: missing TEST review status")
+            run = plan.get("review_run")
+            if run is not None:
+                if (not isinstance(run, dict) or any(type(run.get(key)) is not int
+                        or run[key] < 1 for key in ("id", "number", "attempt"))):
+                    raise PagesVerificationError("Invalid TEST review run identity")
+                url = f"https://github.com/{repository}/actions/runs/{run['id']}/attempts/{run['attempt']}"
+                links = _AnchorLinks()
+                links.feed(html)
+                if url not in links.targets:
+                    raise PagesVerificationError(f"{variant_id}: missing exact TEST CI run link")
+            if preview == "stale" and ("Preview from an earlier source" not in html
+                    or not row.get("built_source_sha")):
+                raise PagesVerificationError(f"{variant_id}: stale preview has no provenance")
+            if preview == "unavailable":
+                if (row.get("commands") is not None or any(row["native"].values())
+                        or row.get("drawings") or row.get("snapshots")
+                        or row.get("built_source_sha")
+                        or "No durable model preview is available." not in html):
+                    raise PagesVerificationError(f"{variant_id}: unavailable preview claims artifacts")
+                continue
         commands = row.get("commands")
         if not isinstance(commands, str) or not commands:
             raise PagesVerificationError(f"{variant_id}: missing command path")
