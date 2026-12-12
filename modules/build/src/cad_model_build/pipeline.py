@@ -17,6 +17,7 @@ from .native import pull_runtime, run_native_batch
 from .performance import ModelProfile, phase, runtime_environment
 from .plan import plan_digest, resolve_plan, write_plan
 from .verification_report import write_report
+from .test_preview import write_results
 
 
 def _prepare_output(repo: Path, output_root: Path) -> None:
@@ -142,6 +143,8 @@ def execute(
             json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(f"Host performance: {json.dumps(report)}", flush=True)
         try:
+            if namespace == "test":
+                write_results(output_root, plan)
             write_report(repo, output_root, plan, report)
         except Exception as exc:
             if passed:
