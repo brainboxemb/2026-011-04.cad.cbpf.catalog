@@ -54,8 +54,8 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 805.0,
-        "width": 555.0,
+        "length": "805 mm",
+        "width": "555 mm",
         "height": "worktop_thickness_mm",
         "operation": "new",
         "center": [
@@ -67,9 +67,41 @@
       }
     },
     {
+      "command": "model.edges",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
       "command": "model.faces",
       "params": {
         "body": "Box"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box",
+        "edges": [
+          {
+            "body": "Box",
+            "index": 4
+          },
+          {
+            "body": "Box",
+            "index": 6
+          },
+          {
+            "body": "Box",
+            "index": 8
+          },
+          {
+            "body": "Box",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 20.0
       }
     },
     {
@@ -82,48 +114,62 @@
       }
     },
     {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane1",
+        "base": {
+          "origin": [
+            "(-4 * 76 mm)",
+            "(-3 * 76 mm)",
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
       "command": "sketch.create",
       "params": {
-        "name": "Dog holes",
-        "plane": {
-          "face": [
-            -211.38904671714621,
-            -86.38904671714624,
-            18.0
+        "name": "Dog hole section",
+        "plane": 7
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
           ],
-          "body": "Box",
-          "index": 0
-        },
-        "project_edges": false
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          0,
-          0
+          [
+            10.0,
+            0
+          ],
+          [
+            10.0,
+            "(worktop_thickness_mm - 0.5 mm)"
+          ],
+          [
+            10.5,
+            "((worktop_thickness_mm - 0.5 mm) + 0.5 mm)"
+          ],
+          [
+            0.0,
+            "((worktop_thickness_mm - 0.5 mm) + 0.5 mm)"
+          ]
         ],
-        "diameter": 20.0
-      }
-    },
-    {
-      "command": "sketch.pattern.rectangular",
-      "params": {
-        "entities": [
-          "c1"
-        ],
-        "count": 9,
-        "spacing": 76,
-        "count2": 7,
-        "dir": [
-          1,
-          0
-        ],
-        "alignment": "center",
-        "alignment2": "center",
-        "reversed": false,
-        "reversed2": false
+        "closed": true
       }
     },
     {
@@ -131,317 +177,76 @@
       "params": {}
     },
     {
-      "command": "sketch.inspect",
+      "command": "solid.revolve",
       "params": {
-        "sketch": 6
+        "sketch": 8,
+        "axis": {
+          "origin": [
+            "(-4 * 76 mm)",
+            "(-3 * 76 mm)",
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Box"
+        ]
       }
     },
     {
-      "command": "solid.extrude",
+      "command": "timeline.inspect",
       "params": {
-        "sketch": 6,
-        "direction": "negative",
-        "operation": "cut",
-        "through_all": true,
-        "targets": [
-          "Box"
+        "feature": 9
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 9,
+        "spacing1": "76 mm",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
         ],
-        "profiles": [
-          {
-            "curves": [
-              "c63"
-            ]
-          },
-          {
-            "curves": [
-              "c61"
-            ]
-          },
-          {
-            "curves": [
-              "c59"
-            ]
-          },
-          {
-            "curves": [
-              "c57"
-            ]
-          },
-          {
-            "curves": [
-              "c58"
-            ]
-          },
-          {
-            "curves": [
-              "c60"
-            ]
-          },
-          {
-            "curves": [
-              "c62"
-            ]
-          },
-          {
-            "curves": [
-              "c49"
-            ]
-          },
-          {
-            "curves": [
-              "c47"
-            ]
-          },
-          {
-            "curves": [
-              "c45"
-            ]
-          },
-          {
-            "curves": [
-              "c43"
-            ]
-          },
-          {
-            "curves": [
-              "c44"
-            ]
-          },
-          {
-            "curves": [
-              "c46"
-            ]
-          },
-          {
-            "curves": [
-              "c48"
-            ]
-          },
-          {
-            "curves": [
-              "c35"
-            ]
-          },
-          {
-            "curves": [
-              "c31"
-            ]
-          },
-          {
-            "curves": [
-              "c29"
-            ]
-          },
-          {
-            "curves": [
-              "c30"
-            ]
-          },
-          {
-            "curves": [
-              "c34"
-            ]
-          },
-          {
-            "curves": [
-              "c21"
-            ]
-          },
-          {
-            "curves": [
-              "c19"
-            ]
-          },
-          {
-            "curves": [
-              "c17"
-            ]
-          },
-          {
-            "curves": [
-              "c15"
-            ]
-          },
-          {
-            "curves": [
-              "c16"
-            ]
-          },
-          {
-            "curves": [
-              "c18"
-            ]
-          },
-          {
-            "curves": [
-              "c20"
-            ]
-          },
-          {
-            "curves": [
-              "c7"
-            ]
-          },
-          {
-            "curves": [
-              "c5"
-            ]
-          },
-          {
-            "curves": [
-              "c3"
-            ]
-          },
-          {
-            "curves": [
-              "c1"
-            ]
-          },
-          {
-            "curves": [
-              "c2"
-            ]
-          },
-          {
-            "curves": [
-              "c4"
-            ]
-          },
-          {
-            "curves": [
-              "c6"
-            ]
-          },
-          {
-            "curves": [
-              "c14"
-            ]
-          },
-          {
-            "curves": [
-              "c12"
-            ]
-          },
-          {
-            "curves": [
-              "c10"
-            ]
-          },
-          {
-            "curves": [
-              "c8"
-            ]
-          },
-          {
-            "curves": [
-              "c9"
-            ]
-          },
-          {
-            "curves": [
-              "c11"
-            ]
-          },
-          {
-            "curves": [
-              "c13"
-            ]
-          },
-          {
-            "curves": [
-              "c28"
-            ]
-          },
-          {
-            "curves": [
-              "c24"
-            ]
-          },
-          {
-            "curves": [
-              "c22"
-            ]
-          },
-          {
-            "curves": [
-              "c23"
-            ]
-          },
-          {
-            "curves": [
-              "c27"
-            ]
-          },
-          {
-            "curves": [
-              "c42"
-            ]
-          },
-          {
-            "curves": [
-              "c40"
-            ]
-          },
-          {
-            "curves": [
-              "c38"
-            ]
-          },
-          {
-            "curves": [
-              "c36"
-            ]
-          },
-          {
-            "curves": [
-              "c37"
-            ]
-          },
-          {
-            "curves": [
-              "c39"
-            ]
-          },
-          {
-            "curves": [
-              "c41"
-            ]
-          },
-          {
-            "curves": [
-              "c56"
-            ]
-          },
-          {
-            "curves": [
-              "c54"
-            ]
-          },
-          {
-            "curves": [
-              "c52"
-            ]
-          },
-          {
-            "curves": [
-              "c50"
-            ]
-          },
-          {
-            "curves": [
-              "c51"
-            ]
-          },
-          {
-            "curves": [
-              "c53"
-            ]
-          },
-          {
-            "curves": [
-              "c55"
-            ]
-          }
+        "count2": 7,
+        "spacing2": "76 mm",
+        "dir2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "skip": [
+          8,
+          14,
+          16,
+          20,
+          24,
+          25,
+          26,
+          31,
+          32,
+          33,
+          38,
+          39,
+          40,
+          44,
+          48,
+          50,
+          56
+        ],
+        "features": [
+          "Revolve1"
         ]
       }
     },
@@ -457,12 +262,12 @@
         "name": "Clamp slots",
         "plane": {
           "face": [
-            -359.3213360061674,
-            5.974984480396167e-16,
+            -359.699682869427,
+            -0.7843487240092604,
             18.0
           ],
           "body": "Box",
-          "index": 0
+          "index": 3
         },
         "project_edges": false
       }
@@ -473,8 +278,8 @@
         "command": "sketch.slot.center_to_center",
         "params": {
           "p0": [
-            76,
-            76
+            76.0,
+            76.0
           ],
           "p1": [
             132.5685424949238,
@@ -484,6 +289,7 @@
           "connect": false
         },
         "dimensions": {
+          "width": 24.0,
           "length": 80.0
         },
         "locate": true
@@ -499,7 +305,7 @@
           "a2"
         ],
         "count": 2,
-        "spacing": 134.96046148071045,
+        "spacing": "((2.8284271247461903 * 76 mm) - 80 mm)",
         "count2": 1,
         "dir": [
           0.7071067811865475,
@@ -566,13 +372,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 8
+        "sketch": 11
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 8,
+        "sketch": 11,
         "direction": "negative",
         "operation": "cut",
         "through_all": true,
@@ -580,172 +386,6 @@
           "Box"
         ],
         "profiles": "all"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "Box"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Box"
-      }
-    },
-    {
-      "command": "solid.chamfer",
-      "params": {
-        "body": "Box",
-        "edges": [
-          {
-            "body": "Box",
-            "index": 87
-          },
-          {
-            "body": "Box",
-            "index": 89
-          },
-          {
-            "body": "Box",
-            "index": 91
-          },
-          {
-            "body": "Box",
-            "index": 93
-          },
-          {
-            "body": "Box",
-            "index": 229
-          },
-          {
-            "body": "Box",
-            "index": 230
-          },
-          {
-            "body": "Box",
-            "index": 231
-          },
-          {
-            "body": "Box",
-            "index": 232
-          },
-          {
-            "body": "Box",
-            "index": 233
-          },
-          {
-            "body": "Box",
-            "index": 234
-          },
-          {
-            "body": "Box",
-            "index": 235
-          },
-          {
-            "body": "Box",
-            "index": 236
-          },
-          {
-            "body": "Box",
-            "index": 237
-          },
-          {
-            "body": "Box",
-            "index": 238
-          },
-          {
-            "body": "Box",
-            "index": 239
-          },
-          {
-            "body": "Box",
-            "index": 240
-          },
-          {
-            "body": "Box",
-            "index": 241
-          },
-          {
-            "body": "Box",
-            "index": 242
-          },
-          {
-            "body": "Box",
-            "index": 243
-          },
-          {
-            "body": "Box",
-            "index": 244
-          },
-          {
-            "body": "Box",
-            "index": 245
-          },
-          {
-            "body": "Box",
-            "index": 246
-          },
-          {
-            "body": "Box",
-            "index": 247
-          },
-          {
-            "body": "Box",
-            "index": 248
-          },
-          {
-            "body": "Box",
-            "index": 249
-          },
-          {
-            "body": "Box",
-            "index": 250
-          },
-          {
-            "body": "Box",
-            "index": 251
-          },
-          {
-            "body": "Box",
-            "index": 252
-          },
-          {
-            "body": "Box",
-            "index": 253
-          },
-          {
-            "body": "Box",
-            "index": 254
-          },
-          {
-            "body": "Box",
-            "index": 255
-          },
-          {
-            "body": "Box",
-            "index": 256
-          },
-          {
-            "body": "Box",
-            "index": 257
-          },
-          {
-            "body": "Box",
-            "index": 258
-          },
-          {
-            "body": "Box",
-            "index": 259
-          },
-          {
-            "body": "Box",
-            "index": 260
-          }
-        ],
-        "tangent_chain": false,
-        "distance": 20.0
       }
     },
     {
@@ -1115,7 +755,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 16,
+        "sketch": 18,
         "direction": "symmetric",
         "operation": "new",
         "distance": "guide_rail_length_mm"
@@ -1187,27 +827,16 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.center",
       "params": {
-        "points": [
-          [
-            -32.99778714378214,
-            0
-          ],
-          [
-            32.99778714378214,
-            0
-          ],
-          [
-            32.99778714378214,
-            "1000 mm"
-          ],
-          [
-            -32.99778714378214,
-            "1000 mm"
-          ]
+        "center": [
+          0,
+          "(1000 mm / 2)"
         ],
-        "closed": true
+        "corner": [
+          32.99778714378214,
+          "((1000 mm / 2) + (1000 mm) / 2)"
+        ]
       }
     },
     {
@@ -1215,10 +844,16 @@
       "params": {}
     },
     {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 22
+      }
+    },
+    {
       "command": "sheet.flange",
       "params": {
         "type": "base",
-        "sketch": 20,
+        "sketch": 22,
         "rule": "Mounting Rail M8 Rule"
       }
     },
@@ -1229,7 +864,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Repeat openings",
+        "name": "Round and longitudinal openings",
         "plane": {
           "origin": [
             0,
@@ -1277,19 +912,98 @@
           "connect": false
         },
         "dimensions": {
+          "width": 6.4,
           "length": 3.5999999999999943
         },
         "locate": true
       }
     },
     {
-      "command": "sketch.circle.center",
+      "command": "sketch.pattern.rectangular",
       "params": {
-        "center": [
-          0,
-          62.5
+        "entities": [
+          "c1"
         ],
-        "diameter": 12.5
+        "count": "(floor(((1000 mm - 18.75 mm) / 50 mm)) + 1)",
+        "spacing": 50.0,
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l1",
+          "a1",
+          "l2",
+          "a2"
+        ],
+        "count": "(floor(((1000 mm - 42.5 mm) / 100 mm)) + 1)",
+        "spacing": 100,
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 24
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 24,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": 2.5,
+        "targets": [
+          "Body3"
+        ],
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Optional transverse openings",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            1.25
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
       }
     },
     {
@@ -1309,9 +1023,32 @@
           "connect": false
         },
         "dimensions": {
+          "width": 8.4,
           "length": 6.6
         },
         "locate": true
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l1",
+          "a1",
+          "l2",
+          "a2"
+        ],
+        "count": "if(max(0, (floor(((1000 mm - 91.7 mm) / 100 mm)) + 1)), max(0, (floor(((1000 mm - 91.7 mm) / 100 mm)) + 1)), 1)",
+        "spacing": 100,
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
       }
     },
     {
@@ -1321,51 +1058,20 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 22
+        "sketch": 26
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 22,
+        "sketch": 26,
         "direction": "negative",
         "operation": "cut",
         "distance": 2.5,
         "targets": [
           "Body3"
-        ]
-      }
-    },
-    {
-      "command": "timeline.inspect",
-      "params": {
-        "feature": 23
-      }
-    },
-    {
-      "command": "solid.pattern.rectangular",
-      "params": {
-        "alignment": "right",
-        "reversed": false,
-        "count1": 1,
-        "spacing1": 25,
-        "dir1": [
-          1.0,
-          0.0,
-          0.0
         ],
-        "count2": 10,
-        "spacing2": 100,
-        "dir2": [
-          0.0,
-          1.0,
-          0.0
-        ],
-        "alignment2": "right",
-        "reversed2": false,
-        "features": [
-          "Extrude4"
-        ]
+        "profiles": "all"
       }
     },
     {
@@ -1518,7 +1224,7 @@
     {
       "command": "sheet.manage_rules",
       "params": {
-        "name": "Mounting Rail M8 Rule (component 29)",
+        "name": "Mounting Rail M8 Rule (component 32)",
         "thickness": 1.25,
         "bend_radius": 1.25,
         "k_factor": 0.4,
@@ -1542,27 +1248,16 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.center",
       "params": {
-        "points": [
-          [
-            -32.99778714378214,
-            0
-          ],
-          [
-            32.99778714378214,
-            0
-          ],
-          [
-            32.99778714378214,
-            "(555 mm - (2 * 18 mm))"
-          ],
-          [
-            -32.99778714378214,
-            "(555 mm - (2 * 18 mm))"
-          ]
+        "center": [
+          0,
+          "((555 mm - 36 mm) / 2)"
         ],
-        "closed": true
+        "corner": [
+          32.99778714378214,
+          "(((555 mm - 36 mm) / 2) + ((555 mm - 36 mm)) / 2)"
+        ]
       }
     },
     {
@@ -1570,11 +1265,17 @@
       "params": {}
     },
     {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 34
+      }
+    },
+    {
       "command": "sheet.flange",
       "params": {
         "type": "base",
-        "sketch": 31,
-        "rule": "Mounting Rail M8 Rule (component 29)"
+        "sketch": 34,
+        "rule": "Mounting Rail M8 Rule (component 32)"
       }
     },
     {
@@ -1593,7 +1294,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Repeat openings (2)",
+        "name": "Round and longitudinal openings (2)",
         "plane": {
           "origin": [
             0,
@@ -1641,19 +1342,107 @@
           "connect": false
         },
         "dimensions": {
+          "width": 6.4,
           "length": 3.5999999999999943
         },
         "locate": true
       }
     },
     {
-      "command": "sketch.circle.center",
+      "command": "sketch.pattern.rectangular",
       "params": {
-        "center": [
-          0,
-          62.5
+        "entities": [
+          "c1"
         ],
-        "diameter": 12.5
+        "count": "(floor((((555 mm - 36 mm) - 18.75 mm) / 50 mm)) + 1)",
+        "spacing": 50.0,
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l1",
+          "a1",
+          "l2",
+          "a2"
+        ],
+        "count": "(floor((((555 mm - 36 mm) - 42.5 mm) / 100 mm)) + 1)",
+        "spacing": 100,
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 36
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 36,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": 2.5,
+        "targets": [
+          "Body4"
+        ],
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Optional transverse openings (2)",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            1.25
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
       }
     },
     {
@@ -1673,9 +1462,32 @@
           "connect": false
         },
         "dimensions": {
+          "width": 8.4,
           "length": 6.6
         },
         "locate": true
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "l1",
+          "a1",
+          "l2",
+          "a2"
+        ],
+        "count": "if(max(0, (floor((((555 mm - 36 mm) - 91.7 mm) / 100 mm)) + 1)), max(0, (floor((((555 mm - 36 mm) - 91.7 mm) / 100 mm)) + 1)), 1)",
+        "spacing": 100,
+        "count2": 1,
+        "dir": [
+          0,
+          1
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false
       }
     },
     {
@@ -1685,51 +1497,20 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 33
+        "sketch": 38
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 33,
+        "sketch": 38,
         "direction": "negative",
         "operation": "cut",
         "distance": 2.5,
         "targets": [
           "Body4"
-        ]
-      }
-    },
-    {
-      "command": "timeline.inspect",
-      "params": {
-        "feature": 34
-      }
-    },
-    {
-      "command": "solid.pattern.rectangular",
-      "params": {
-        "alignment": "right",
-        "reversed": false,
-        "count1": 1,
-        "spacing1": 25,
-        "dir1": [
-          1.0,
-          0.0,
-          0.0
         ],
-        "count2": 5,
-        "spacing2": 100,
-        "dir2": [
-          0.0,
-          1.0,
-          0.0
-        ],
-        "alignment2": "right",
-        "reversed2": false,
-        "features": [
-          "Extrude5"
-        ]
+        "profiles": "all"
       }
     },
     {
@@ -1928,10 +1709,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 42,
+        "sketch": 46,
         "direction": "positive",
         "operation": "new",
-        "distance": 33
+        "distance": "(27 mm + 6 mm)"
       }
     },
     {
@@ -1968,7 +1749,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 44,
+        "sketch": 48,
         "direction": "positive",
         "operation": "new",
         "distance": 5
@@ -2024,7 +1805,7 @@
         "targets": [
           "Body6"
         ],
-        "sketch": 46,
+        "sketch": 50,
         "points": [
           "p1"
         ],
@@ -2044,7 +1825,7 @@
         "translate": [
           0.0,
           0.0,
-          28.0
+          "((27 mm + 6 mm) - 5 mm)"
         ]
       }
     },
@@ -2093,7 +1874,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 50,
+        "sketch": 54,
         "direction": "positive",
         "operation": "new",
         "distance": 5
@@ -2149,7 +1930,7 @@
         "targets": [
           "Body7"
         ],
-        "sketch": 52,
+        "sketch": 56,
         "points": [
           "p1"
         ],
@@ -2166,7 +1947,7 @@
         "translate": [
           0.0,
           0.0,
-          6.0
+          "6 mm"
         ]
       }
     },
@@ -2202,19 +1983,19 @@
           ],
           [
             75,
-            -18
+            -18.0
           ],
           [
-            -18,
-            -18
+            -18.0,
+            -18.0
           ],
           [
-            -18,
-            75
+            -18.0,
+            75.0
           ],
           [
-            0,
-            75
+            0.0,
+            75.0
           ]
         ],
         "closed": true
@@ -2227,10 +2008,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 56,
+        "sketch": 60,
         "direction": "positive",
         "operation": "new",
-        "distance": 6
+        "distance": "6 mm"
       }
     },
     {
@@ -2280,7 +2061,7 @@
         "position": [
           12.5,
           5.0,
-          19.5
+          "(6 mm + 13.5 mm)"
         ],
         "direction": [
           0.0,
@@ -2294,7 +2075,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 60
+        "feature": 64
       }
     },
     {
@@ -2323,7 +2104,7 @@
         "position": [
           5.0,
           12.5,
-          19.5
+          "(6 mm + 13.5 mm)"
         ],
         "direction": [
           -1.0,
@@ -2337,7 +2118,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 62
+        "feature": 66
       }
     },
     {
@@ -2499,13 +2280,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 66
+        "sketch": 70
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 66,
+        "sketch": 70,
         "direction": "positive",
         "operation": "new",
         "distance": 26.6,
@@ -2554,7 +2335,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 68,
+        "sketch": 72,
         "direction": "positive",
         "operation": "new",
         "distance": 17.5,
@@ -2625,53 +2406,55 @@
       }
     },
     {
-      "command": "solid.move",
+      "command": "body.rename",
       "params": {
-        "bodies": [
-          "LipX"
-        ],
-        "matrix": [
-          [
-            0.0,
-            -1.0,
-            0.0,
-            0.0
-          ],
-          [
-            1.0,
+        "body": "LipX",
+        "name": "__forge_mirror_5_LipX"
+      }
+    },
+    {
+      "command": "construct.plane.at_angle",
+      "params": {
+        "name": "ConstructionPlane2_1",
+        "base": {
+          "origin": [
             0.0,
             0.0,
             0.0
           ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            0.0
-          ],
-          [
+          "x_dir": [
+            1,
             0,
+            0
+          ],
+          "y_dir": [
             0,
             0,
             1
           ]
-        ]
-      }
-    },
-    {
-      "command": "body.rename",
-      "params": {
-        "body": "LipX",
-        "name": "__forge_mirror_6_LipX"
+        },
+        "axis": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "angle": 45.0
       }
     },
     {
       "command": "solid.mirror",
       "params": {
         "bodies": [
-          "__forge_mirror_6_LipX"
+          "__forge_mirror_5_LipX"
         ],
-        "plane": "YZ",
+        "plane": 77,
         "combine": false,
         "body_name": "LipX"
       }
@@ -2680,7 +2463,7 @@
       "command": "solid.remove",
       "params": {
         "bodies": [
-          "__forge_mirror_6_LipX"
+          "__forge_mirror_5_LipX"
         ]
       }
     },
@@ -2761,7 +2544,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 77,
+        "sketch": 81,
         "direction": "positive",
         "operation": "new",
         "distance": 12,
@@ -2832,53 +2615,19 @@
       }
     },
     {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "LugX"
-        ],
-        "matrix": [
-          [
-            0.0,
-            -1.0,
-            0.0,
-            0.0
-          ],
-          [
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            0.0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
       "command": "body.rename",
       "params": {
         "body": "LugX",
-        "name": "__forge_mirror_15_LugX"
+        "name": "__forge_mirror_13_LugX"
       }
     },
     {
       "command": "solid.mirror",
       "params": {
         "bodies": [
-          "__forge_mirror_15_LugX"
+          "__forge_mirror_13_LugX"
         ],
-        "plane": "YZ",
+        "plane": 77,
         "combine": false,
         "body_name": "LugX"
       }
@@ -2887,7 +2636,7 @@
       "command": "solid.remove",
       "params": {
         "bodies": [
-          "__forge_mirror_15_LugX"
+          "__forge_mirror_13_LugX"
         ]
       }
     },
@@ -3045,10 +2794,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 89,
+        "sketch": 92,
         "direction": "positive",
         "operation": "new",
-        "distance": 33
+        "distance": "(27 mm + 6 mm)"
       }
     },
     {
@@ -3094,7 +2843,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 91,
+        "sketch": 94,
         "direction": "positive",
         "operation": "new",
         "distance": 5
@@ -3159,7 +2908,7 @@
         "targets": [
           "Body10"
         ],
-        "sketch": 93,
+        "sketch": 96,
         "points": [
           "p1"
         ],
@@ -3179,7 +2928,7 @@
         "translate": [
           0.0,
           0.0,
-          28.0
+          "((27 mm + 6 mm) - 5 mm)"
         ]
       }
     },
@@ -3237,7 +2986,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 97,
+        "sketch": 100,
         "direction": "positive",
         "operation": "new",
         "distance": 5
@@ -3302,7 +3051,7 @@
         "targets": [
           "Body11"
         ],
-        "sketch": 99,
+        "sketch": 102,
         "points": [
           "p1"
         ],
@@ -3319,7 +3068,7 @@
         "translate": [
           0.0,
           0.0,
-          6.0
+          "6 mm"
         ]
       }
     },
@@ -3364,19 +3113,19 @@
           ],
           [
             75,
-            -18
+            -18.0
           ],
           [
-            -18,
-            -18
+            -18.0,
+            -18.0
           ],
           [
-            -18,
-            75
+            -18.0,
+            75.0
           ],
           [
-            0,
-            75
+            0.0,
+            75.0
           ]
         ],
         "closed": true
@@ -3389,10 +3138,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 103,
+        "sketch": 106,
         "direction": "positive",
         "operation": "new",
-        "distance": 6
+        "distance": "6 mm"
       }
     },
     {
@@ -3440,9 +3189,9 @@
           "Body9"
         ],
         "position": [
-          "((555 mm - (2 * 18 mm)) - 487.5 mm)",
+          "((555 mm - 36 mm) - 487.5 mm)",
           5.0,
-          19.5
+          "(6 mm + 13.5 mm)"
         ],
         "direction": [
           0.0,
@@ -3456,7 +3205,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 107
+        "feature": 110
       }
     },
     {
@@ -3465,7 +3214,7 @@
         "alignment": "right",
         "reversed": false,
         "count1": 2,
-        "spacing1": "(((555 mm - (2 * 18 mm)) - 462.5 mm) - ((555 mm - (2 * 18 mm)) - 487.5 mm))",
+        "spacing1": "(((555 mm - 36 mm) - 462.5 mm) - ((555 mm - 36 mm) - 487.5 mm))",
         "dir1": [
           1.0,
           0.0,
@@ -3485,7 +3234,7 @@
         "position": [
           5.0,
           12.5,
-          19.5
+          "(6 mm + 13.5 mm)"
         ],
         "direction": [
           -1.0,
@@ -3499,7 +3248,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 109
+        "feature": 112
       }
     },
     {
@@ -3604,10 +3353,45 @@
           1.5
         ],
         "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder3"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Cylinder3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Cylinder3"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Cylinder3",
+        "edges": [
+          {
+            "body": "Cylinder3",
+            "index": 2
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
         "operation": "join",
-        "targets": [
-          "FlexBenchDog"
-        ]
+        "target": "FlexBenchDog",
+        "tools": [
+          "Cylinder3"
+        ],
+        "keep_tools": false
       }
     },
     {
@@ -3647,7 +3431,7 @@
         "edges": [
           {
             "body": "FlexBenchDog",
-            "index": 10
+            "index": 12
           }
         ],
         "tangent_chain": false,
@@ -3744,13 +3528,51 @@
       }
     },
     {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 0.5
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l4",
+        "b": "l5",
+        "radius": 0.5
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l7",
+        "b": "l8",
+        "radius": 0.5
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l10",
+        "b": "l11",
+        "radius": 0.5
+      }
+    },
+    {
       "command": "sketch.finish",
       "params": {}
     },
     {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 123
+      }
+    },
+    {
       "command": "solid.extrude",
       "params": {
-        "sketch": 118,
+        "sketch": 123,
         "direction": "positive",
         "operation": "new",
         "distance": 16.0
@@ -3765,52 +3587,6 @@
           "Body13"
         ],
         "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.fillet",
-      "params": {
-        "body": "FlexBenchDog",
-        "edges": [
-          [
-            0.75,
-            0.75,
-            -12.0
-          ],
-          [
-            -0.75,
-            0.75,
-            -12.0
-          ],
-          [
-            -0.75,
-            -0.75,
-            -12.0
-          ],
-          [
-            0.75,
-            -0.75,
-            -12.0
-          ]
-        ],
-        "tangent_chain": false,
-        "radius": 0.5,
-        "fit": "exact"
-      }
-    },
-    {
-      "command": "solid.chamfer",
-      "params": {
-        "body": "FlexBenchDog",
-        "edges": [
-          [
-            10,
-            0,
-            20.0
-          ]
-        ],
-        "tangent_chain": false,
-        "distance": 0.6
       }
     },
     {
@@ -3927,13 +3703,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 123
+        "sketch": 126
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 123,
+        "sketch": 126,
         "direction": "negative",
         "operation": "cut",
         "distance": 0.6,
@@ -3965,13 +3741,13 @@
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 19
+        "occurrence": 21
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 65
+        "occurrence": 69
       }
     },
     {
@@ -4015,7 +3791,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 12,
+        "occurrence": 14,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4049,7 +3825,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 15,
+        "occurrence": 17,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -4057,7 +3833,7 @@
             1,
             0,
             0,
-            "(414 mm - (184.2 mm / 2))"
+            "(414 mm - 92.1 mm)"
           ],
           [
             0,
@@ -4084,7 +3860,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 19,
+        "occurrence": 21,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4118,7 +3894,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 125,
+        "occurrence": 128,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4152,7 +3928,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 30,
+        "occurrence": 33,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4186,7 +3962,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 41,
+        "occurrence": 45,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4206,7 +3982,7 @@
             0,
             0,
             1,
-            -33
+            -33.0
           ],
           [
             0,
@@ -4220,7 +3996,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 65,
+        "occurrence": 69,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4254,7 +4030,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 88,
+        "occurrence": 91,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4274,7 +4050,7 @@
             0.0,
             0.0,
             1.0,
-            -33
+            -33.0
           ],
           [
             0,
@@ -4288,7 +4064,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 126,
+        "occurrence": 129,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4322,7 +4098,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 112,
+        "occurrence": 115,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -4357,6 +4133,108 @@
     {
       "command": "component.list",
       "params": {}
+    },
+    {
+      "command": "explode.create",
+      "params": {
+        "name": "Assembly review",
+        "moves": [
+          {
+            "occurrence": 4,
+            "translate": [
+              0,
+              0,
+              140
+            ]
+          },
+          {
+            "occurrence": 14,
+            "translate": [
+              150,
+              0,
+              140
+            ]
+          },
+          {
+            "occurrence": 17,
+            "translate": [
+              300,
+              0,
+              530
+            ]
+          },
+          {
+            "occurrence": 115,
+            "translate": [
+              0,
+              -180,
+              550
+            ]
+          },
+          {
+            "occurrence": 21,
+            "translate": [
+              0,
+              500,
+              -470
+            ]
+          },
+          {
+            "occurrence": 128,
+            "translate": [
+              0,
+              -220,
+              0
+            ]
+          },
+          {
+            "occurrence": 33,
+            "translate": [
+              -170,
+              0,
+              0
+            ]
+          },
+          {
+            "occurrence": 45,
+            "translate": [
+              -310,
+              -210,
+              -75
+            ]
+          },
+          {
+            "occurrence": 91,
+            "translate": [
+              -310,
+              210,
+              -405
+            ]
+          },
+          {
+            "occurrence": 69,
+            "translate": [
+              -230,
+              -145,
+              -30
+            ]
+          },
+          {
+            "occurrence": 129,
+            "translate": [
+              -230,
+              145,
+              -250
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "explode.show",
+      "params": {
+        "view": null
+      }
     },
     {
       "command": "component.list",
@@ -4432,6 +4310,18 @@
       "command": "appearance.list",
       "params": {
         "body": "CornerInsert (SimpleMFTAssembly:1/MFTRailCornerInsert:2)"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
       }
     }
   ]

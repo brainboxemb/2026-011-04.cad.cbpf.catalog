@@ -1,0 +1,755 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"887d91aebda083f14af8f0dbd71dd844-1\",\n  \"revision\": 3980500715215120\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"887d91aebda083f14af8f0dbd71dd844-2\",\n  \"revision\": 3980500715215122\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "HingeLeaf",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"grounded\": true,\n  \"name\": \"HingeLeaf\",\n  \"occurrence\": 2,\n  \"parent\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 40.0,
+            "width": 30.0,
+            "height": 3.0,
+            "operation": "new",
+            "corner": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "body_name": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 3,\n  \"ms\": 5.191393,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 8.0,
+            "height": 40.0,
+            "base": [
+              0.0,
+              33.0,
+              4.0
+            ],
+            "axis": "X",
+            "operation": "join",
+            "targets": [
+              "Box"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 19.500306,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "HingeLeaf",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 5,\n  \"grounded\": false,\n  \"name\": \"HingeLeaf\",\n  \"occurrence\": 6,\n  \"parent\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 40.0,
+            "width": 30.0,
+            "height": 3.0,
+            "operation": "new",
+            "corner": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "body_name": "Box"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 7,\n  \"ms\": 2.825407,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 8.0,
+            "height": 40.0,
+            "base": [
+              0.0,
+              33.0,
+              4.0
+            ],
+            "axis": "X",
+            "operation": "join",
+            "targets": [
+              "Body1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Box\",\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 18.890318,\n  \"name\": \"Cylinder2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.ground",
+          "params": {
+            "occurrence": 2,
+            "path": [
+              2
+            ],
+            "grounded": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"conflicts\": [],\n  \"errors\": [],\n  \"grounded\": true,\n  \"moved\": [],\n  \"occurrence\": 2,\n  \"transform\": [\n    [\n      1.0,\n      0.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      1.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      1.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "occurrence.ground",
+          "params": {
+            "occurrence": 6,
+            "path": [
+              6
+            ],
+            "grounded": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"conflicts\": [],\n  \"errors\": [],\n  \"grounded\": false,\n  \"moved\": [],\n  \"occurrence\": 6,\n  \"transform\": [\n    [\n      1.0,\n      0.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      1.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      1.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "joint.create",
+          "params": {
+            "type": "revolute",
+            "name": "Hinge",
+            "a": {
+              "occurrence": 2,
+              "path": [
+                2
+              ],
+              "point": [
+                0.0,
+                33.0,
+                4.0
+              ],
+              "z": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                0.0,
+                0.0,
+                -1.0
+              ]
+            },
+            "b": {
+              "occurrence": 6,
+              "path": [
+                6
+              ],
+              "point": [
+                0.0,
+                33.0,
+                4.0
+              ],
+              "z": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                0.0,
+                0.0,
+                -1.0
+              ]
+            },
+            "values": [
+              60
+            ],
+            "flip": false,
+            "angle": 0,
+            "limits": [
+              [
+                0,
+                180
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"conflicts\": [],\n  \"dof\": [\n    {\n      \"dof\": 0,\n      \"occurrence\": 0\n    },\n    {\n      \"dof\": 0,\n      \"occurrence\": 2\n    },\n    {\n      \"dof\": 1,\n      \"occurrence\": 6\n    }\n  ],\n  \"errors\": [],\n  \"fixed\": [\n    0,\n    2\n  ],\n  \"joint\": 9,\n  \"name\": \"Hinge\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "joint.inspect",
+          "params": {
+            "joint": 9
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"joints\": [\n    {\n      \"a\": {\n        \"component\": 1,\n        \"component_name\": \"HingeLeaf\",\n        \"frame\": {\n          \"origin\": [\n            0.0,\n            33.0,\n            4.0\n          ],\n          \"x\": [\n            0.0,\n            0.0,\n            -1.0\n          ],\n          \"z\": [\n            -1.0,\n            0.0,\n            0.0\n          ]\n        },\n        \"occurrence\": 2,\n        \"occurrence_name\": \"HingeLeaf:1\",\n        \"path\": \"HingeLeaf:1\",\n        \"references\": [],\n        \"resolves\": true,\n        \"snap\": {\n          \"point\": [\n            0.0,\n            33.0,\n            4.0\n          ],\n          \"type\": \"point\",\n          \"x\": [\n            0.0,\n            0.0,\n            -1.0\n          ],\n          \"z\": [\n            -1.0,\n            0.0,\n            0.0\n          ]\n        }\n      },\n      \"angle\": 0.0,\n      \"b\": {\n        \"component\": 5,\n        \"component_name\": \"HingeLeaf\",\n        \"frame\": {\n          \"origin\": [\n            0.0,\n            33.0,\n            4.0\n          ],\n          \"x\": [\n            0.0,\n            -0.8660254037844386,\n            -0.5000000000000001\n          ],\n          \"z\": [\n            1.0,\n            0.0,\n            0.0\n          ]\n        },\n        \"occurrence\": 6,\n        \"occurrence_name\": \"HingeLeaf:2\",\n        \"path\": \"HingeLeaf:2\",\n        \"references\": [],\n        \"resolves\": true,\n        \"snap\": {\n          \"point\": [\n            0.0,\n            33.0,\n            4.0\n          ],\n          \"type\": \"point\",\n          \"x\": [\n            0.0,\n            0.0,\n            -1.0\n          ],\n          \"z\": [\n            -1.0,\n            0.0,\n            0.0\n          ]\n        }\n      },\n      \"conflicts\": [],\n      \"dofs\": [\n        \"angle\"\n      ],\n      \"errors\": [],\n      \"flip\": false,\n      \"id\": 9,\n      \"links\": [],\n      \"name\": \"Hinge\",\n      \"offset\": 0.0,\n      \"offset_axis_world\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"offset_xy\": [\n        0.0,\n        0.0\n      ],\n      \"suppressed\": false,\n      \"type\": \"revolute\",\n      \"values\": [\n        {\n          \"dynamics\": null,\n          \"limits\": [\n            0.0,\n            180.0\n          ],\n          \"name\": \"angle\",\n          \"unit\": \"deg\",\n          \"value\": 60.0\n        }\n      ],\n      \"visible\": true\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          40.00000000000001,\n          37.0,\n          8.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 7,\n      \"name\": \"Box\",\n      \"volume_mm3\": 5576.406766230663\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          0.0,\n          48.633974596215566,\n          8.000000000000004\n        ],\n        \"min\": [\n          -40.00000000000001,\n          29.000000000000004,\n          -26.578838324886473\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 7,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 5576.406766230663\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 11152.813532461327\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/output/models/hinge/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 66595,\n  \"name\": \"model\",\n  \"path\": \"/output/models/hinge/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -311,38 +311,55 @@
       }
     },
     {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "LipX"
-        ],
-        "axis": [
-          0,
-          0,
-          1
-        ],
-        "angle": 90.0,
-        "origin": [
-          0.0,
-          0.0,
-          "((body_height_mm - lip_height_mm) / 2)"
-        ]
-      }
-    },
-    {
       "command": "body.rename",
       "params": {
         "body": "LipX",
-        "name": "__forge_mirror_6_LipX"
+        "name": "__forge_mirror_5_LipX"
+      }
+    },
+    {
+      "command": "construct.plane.at_angle",
+      "params": {
+        "name": "ConstructionPlane1_1",
+        "base": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "angle": 45.0
       }
     },
     {
       "command": "solid.mirror",
       "params": {
         "bodies": [
-          "__forge_mirror_6_LipX"
+          "__forge_mirror_5_LipX"
         ],
-        "plane": "YZ",
+        "plane": 10,
         "combine": false,
         "body_name": "LipX"
       }
@@ -351,7 +368,7 @@
       "command": "solid.remove",
       "params": {
         "bodies": [
-          "__forge_mirror_6_LipX"
+          "__forge_mirror_5_LipX"
         ]
       }
     },
@@ -503,38 +520,19 @@
       }
     },
     {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "LugX"
-        ],
-        "axis": [
-          0,
-          0,
-          1
-        ],
-        "angle": 90.0,
-        "origin": [
-          0.0,
-          0.0,
-          "((body_height_mm - lug_height_mm) / 2)"
-        ]
-      }
-    },
-    {
       "command": "body.rename",
       "params": {
         "body": "LugX",
-        "name": "__forge_mirror_15_LugX"
+        "name": "__forge_mirror_13_LugX"
       }
     },
     {
       "command": "solid.mirror",
       "params": {
         "bodies": [
-          "__forge_mirror_15_LugX"
+          "__forge_mirror_13_LugX"
         ],
-        "plane": "YZ",
+        "plane": 10,
         "combine": false,
         "body_name": "LugX"
       }
@@ -543,7 +541,7 @@
       "command": "solid.remove",
       "params": {
         "bodies": [
-          "__forge_mirror_15_LugX"
+          "__forge_mirror_13_LugX"
         ]
       }
     },

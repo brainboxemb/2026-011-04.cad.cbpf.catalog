@@ -253,10 +253,10 @@
   "baseline_cylindrical_walls": [
     {
       "center_mm": [
-        0,
-        0
+        4.440892098500626e-16,
+        0.0
       ],
-      "radius_mm": 4.8,
+      "radius_mm": 4.799999999999999,
       "axis": "z",
       "area_mm2": 271.4336052701581,
       "axial_center_mm": 2.2283444073553184e-16,
@@ -264,6 +264,77 @@
         -1.4382768151317618,
         8.094133362011229e-16,
         2.2283444073553184e-16
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            4.440892098500626e-16,
+            0.0
+          ],
+          "radius_mm": 4.799999999999999,
+          "axis_vector": [
+            -1.295260195396016e-16,
+            1.2952601953960165e-16,
+            1.0
+          ],
+          "area_mm2": 271.4336052701581,
+          "centroid_mm": [
+            -1.4382768151317618,
+            8.094133362011229e-16,
+            2.2283444073553184e-16
+          ]
+        }
+      ],
+      "expected": {
+        "axis": "z",
+        "center_mm": [
+          0,
+          0
+        ],
+        "radius_mm": 4.8,
+        "axial_interval_mm": [
+          -6,
+          6
+        ],
+        "sweep_deg": 270,
+        "through": true
+      },
+      "expected_area_mm2": 271.4336052701581,
+      "limits": {
+        "radius_mm": 0.0001,
+        "center_mm": 0.0001,
+        "axis_component": 0.0001,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.0001
+      },
+      "bore_rays": [
+        {
+          "origin": [
+            0,
+            0,
+            7
+          ],
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "hit": null
+        },
+        {
+          "origin": [
+            0,
+            0,
+            -7
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ],
+          "hit": null
+        }
       ]
     }
   ],

@@ -1,0 +1,150 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "HingeLeaf",
+      "objects": [
+        {
+          "geometry": {
+            "type": "boolean",
+            "operation": "join",
+            "left": {
+              "geometry": {
+                "type": "box",
+                "length": 40.0,
+                "width": 30.0,
+                "height": 3.0
+              },
+              "position": [
+                20.0,
+                15.0,
+                0.0
+              ],
+              "anchor": "bottom"
+            },
+            "right": {
+              "geometry": {
+                "type": "cylinder",
+                "diameter": 8.0,
+                "height": 40.0,
+                "axis": "X"
+              },
+              "position": [
+                0.0,
+                33.0,
+                4.0
+              ],
+              "anchor": "left"
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "anchors": {
+        "hinge_axis": {
+          "origin": [
+            0,
+            33,
+            4
+          ],
+          "z": [
+            -1,
+            0,
+            0
+          ],
+          "x": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "occurrence_name": "LeafA"
+    },
+    {
+      "type": "component",
+      "name": "HingeLeaf",
+      "objects": [
+        {
+          "geometry": {
+            "type": "boolean",
+            "operation": "join",
+            "left": {
+              "geometry": {
+                "type": "box",
+                "length": 40.0,
+                "width": 30.0,
+                "height": 3.0
+              },
+              "position": [
+                20.0,
+                15.0,
+                0.0
+              ],
+              "anchor": "bottom"
+            },
+            "right": {
+              "geometry": {
+                "type": "cylinder",
+                "diameter": 8.0,
+                "height": 40.0,
+                "axis": "X"
+              },
+              "position": [
+                0.0,
+                33.0,
+                4.0
+              ],
+              "anchor": "left"
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "anchors": {
+        "hinge_axis": {
+          "origin": [
+            0,
+            33,
+            4
+          ],
+          "z": [
+            -1,
+            0,
+            0
+          ],
+          "x": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "occurrence_name": "LeafB"
+    },
+    {
+      "type": "joint",
+      "kind": "revolute",
+      "parent": 0,
+      "child": 1,
+      "parent_anchor": "hinge_axis",
+      "child_anchor": "hinge_axis",
+      "name": "Hinge",
+      "value": 60,
+      "flip": false,
+      "limits": [
+        0,
+        180
+      ]
+    }
+  ]
+}

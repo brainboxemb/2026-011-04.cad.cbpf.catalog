@@ -33,7 +33,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "hole_diameter_mm",
+        "name": "corner_chamfer_mm",
         "expression": 20.0,
         "unit": "mm"
       }
@@ -49,8 +49,16 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "corner_chamfer_mm",
+        "name": "hole_diameter_mm",
         "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_chamfer_mm",
+        "expression": 0.5,
         "unit": "mm"
       }
     },
@@ -78,9 +86,41 @@
       }
     },
     {
+      "command": "model.edges",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
       "command": "model.faces",
       "params": {
         "body": "Box"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box",
+        "edges": [
+          {
+            "body": "Box",
+            "index": 4
+          },
+          {
+            "body": "Box",
+            "index": 6
+          },
+          {
+            "body": "Box",
+            "index": 8
+          },
+          {
+            "body": "Box",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": "corner_chamfer_mm"
       }
     },
     {
@@ -93,48 +133,62 @@
       }
     },
     {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane1",
+        "base": {
+          "origin": [
+            "(-4 * hole_pitch_mm)",
+            "(-3 * hole_pitch_mm)",
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
       "command": "sketch.create",
       "params": {
-        "name": "Dog holes",
-        "plane": {
-          "face": [
-            -211.38904671714621,
-            -86.38904671714624,
-            18.0
+        "name": "Dog hole section",
+        "plane": 5
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
           ],
-          "body": "Box",
-          "index": 0
-        },
-        "project_edges": false
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          0,
-          0
+          [
+            "(hole_diameter_mm / 2)",
+            0
+          ],
+          [
+            "(hole_diameter_mm / 2)",
+            "(thickness_mm - hole_chamfer_mm)"
+          ],
+          [
+            "((hole_diameter_mm / 2) + hole_chamfer_mm)",
+            "((thickness_mm - hole_chamfer_mm) + hole_chamfer_mm)"
+          ],
+          [
+            "(((hole_diameter_mm / 2) + hole_chamfer_mm) + (-((hole_diameter_mm / 2) + hole_chamfer_mm)))",
+            "((thickness_mm - hole_chamfer_mm) + hole_chamfer_mm)"
+          ]
         ],
-        "diameter": "hole_diameter_mm"
-      }
-    },
-    {
-      "command": "sketch.pattern.rectangular",
-      "params": {
-        "entities": [
-          "c1"
-        ],
-        "count": 9,
-        "spacing": "hole_pitch_mm",
-        "count2": 7,
-        "dir": [
-          1,
-          0
-        ],
-        "alignment": "center",
-        "alignment2": "center",
-        "reversed": false,
-        "reversed2": false
+        "closed": true
       }
     },
     {
@@ -142,317 +196,76 @@
       "params": {}
     },
     {
-      "command": "sketch.inspect",
+      "command": "solid.revolve",
       "params": {
-        "sketch": 4
+        "sketch": 6,
+        "axis": {
+          "origin": [
+            "(-4 * hole_pitch_mm)",
+            "(-3 * hole_pitch_mm)",
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Box"
+        ]
       }
     },
     {
-      "command": "solid.extrude",
+      "command": "timeline.inspect",
       "params": {
-        "sketch": 4,
-        "direction": "negative",
-        "operation": "cut",
-        "through_all": true,
-        "targets": [
-          "Box"
+        "feature": 7
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 9,
+        "spacing1": "hole_pitch_mm",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
         ],
-        "profiles": [
-          {
-            "curves": [
-              "c63"
-            ]
-          },
-          {
-            "curves": [
-              "c61"
-            ]
-          },
-          {
-            "curves": [
-              "c59"
-            ]
-          },
-          {
-            "curves": [
-              "c57"
-            ]
-          },
-          {
-            "curves": [
-              "c58"
-            ]
-          },
-          {
-            "curves": [
-              "c60"
-            ]
-          },
-          {
-            "curves": [
-              "c62"
-            ]
-          },
-          {
-            "curves": [
-              "c49"
-            ]
-          },
-          {
-            "curves": [
-              "c47"
-            ]
-          },
-          {
-            "curves": [
-              "c45"
-            ]
-          },
-          {
-            "curves": [
-              "c43"
-            ]
-          },
-          {
-            "curves": [
-              "c44"
-            ]
-          },
-          {
-            "curves": [
-              "c46"
-            ]
-          },
-          {
-            "curves": [
-              "c48"
-            ]
-          },
-          {
-            "curves": [
-              "c35"
-            ]
-          },
-          {
-            "curves": [
-              "c31"
-            ]
-          },
-          {
-            "curves": [
-              "c29"
-            ]
-          },
-          {
-            "curves": [
-              "c30"
-            ]
-          },
-          {
-            "curves": [
-              "c34"
-            ]
-          },
-          {
-            "curves": [
-              "c21"
-            ]
-          },
-          {
-            "curves": [
-              "c19"
-            ]
-          },
-          {
-            "curves": [
-              "c17"
-            ]
-          },
-          {
-            "curves": [
-              "c15"
-            ]
-          },
-          {
-            "curves": [
-              "c16"
-            ]
-          },
-          {
-            "curves": [
-              "c18"
-            ]
-          },
-          {
-            "curves": [
-              "c20"
-            ]
-          },
-          {
-            "curves": [
-              "c7"
-            ]
-          },
-          {
-            "curves": [
-              "c5"
-            ]
-          },
-          {
-            "curves": [
-              "c3"
-            ]
-          },
-          {
-            "curves": [
-              "c1"
-            ]
-          },
-          {
-            "curves": [
-              "c2"
-            ]
-          },
-          {
-            "curves": [
-              "c4"
-            ]
-          },
-          {
-            "curves": [
-              "c6"
-            ]
-          },
-          {
-            "curves": [
-              "c14"
-            ]
-          },
-          {
-            "curves": [
-              "c12"
-            ]
-          },
-          {
-            "curves": [
-              "c10"
-            ]
-          },
-          {
-            "curves": [
-              "c8"
-            ]
-          },
-          {
-            "curves": [
-              "c9"
-            ]
-          },
-          {
-            "curves": [
-              "c11"
-            ]
-          },
-          {
-            "curves": [
-              "c13"
-            ]
-          },
-          {
-            "curves": [
-              "c28"
-            ]
-          },
-          {
-            "curves": [
-              "c24"
-            ]
-          },
-          {
-            "curves": [
-              "c22"
-            ]
-          },
-          {
-            "curves": [
-              "c23"
-            ]
-          },
-          {
-            "curves": [
-              "c27"
-            ]
-          },
-          {
-            "curves": [
-              "c42"
-            ]
-          },
-          {
-            "curves": [
-              "c40"
-            ]
-          },
-          {
-            "curves": [
-              "c38"
-            ]
-          },
-          {
-            "curves": [
-              "c36"
-            ]
-          },
-          {
-            "curves": [
-              "c37"
-            ]
-          },
-          {
-            "curves": [
-              "c39"
-            ]
-          },
-          {
-            "curves": [
-              "c41"
-            ]
-          },
-          {
-            "curves": [
-              "c56"
-            ]
-          },
-          {
-            "curves": [
-              "c54"
-            ]
-          },
-          {
-            "curves": [
-              "c52"
-            ]
-          },
-          {
-            "curves": [
-              "c50"
-            ]
-          },
-          {
-            "curves": [
-              "c51"
-            ]
-          },
-          {
-            "curves": [
-              "c53"
-            ]
-          },
-          {
-            "curves": [
-              "c55"
-            ]
-          }
+        "count2": 7,
+        "spacing2": "hole_pitch_mm",
+        "dir2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "skip": [
+          8,
+          14,
+          16,
+          20,
+          24,
+          25,
+          26,
+          31,
+          32,
+          33,
+          38,
+          39,
+          40,
+          44,
+          48,
+          50,
+          56
+        ],
+        "features": [
+          "Revolve1"
         ]
       }
     },
@@ -468,12 +281,12 @@
         "name": "Clamp slots",
         "plane": {
           "face": [
-            -359.3213360061674,
-            5.974984480396167e-16,
+            -359.699682869427,
+            -0.7843487240092604,
             18.0
           ],
           "body": "Box",
-          "index": 0
+          "index": 3
         },
         "project_edges": false
       }
@@ -484,63 +297,20 @@
         "command": "sketch.slot.center_to_center",
         "params": {
           "p0": [
-            76.0,
-            76.0
+            "hole_pitch_mm",
+            "hole_pitch_mm"
           ],
           "p1": [
-            132.5685424949238,
-            132.5685424949238
+            "(56.5685424949238 mm + hole_pitch_mm)",
+            "(56.5685424949238 mm + hole_pitch_mm)"
           ],
           "width": 24.0,
           "connect": false
         },
         "dimensions": {
-          "length": 80.0,
           "width": 24.0
         },
         "locate": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l3",
-          "x"
-        ],
-        "type": "angle",
-        "value": 45.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 6
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "origin",
-          "p5"
-        ],
-        "type": "horizontal",
-        "value": "abs((28.2842712474619 mm + hole_pitch_mm))",
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "origin",
-          "p5"
-        ],
-        "type": "vertical",
-        "value": "abs((28.2842712474619 mm + hole_pitch_mm))",
-        "scale_sketch": false
       }
     },
     {
@@ -573,9 +343,9 @@
           "a1",
           "l2",
           "a2",
-          "l5",
+          "l4",
           "a3",
-          "l6",
+          "l5",
           "a4"
         ],
         "line": "y"
@@ -589,9 +359,9 @@
           "a1",
           "l2",
           "a2",
-          "l5",
+          "l4",
           "a3",
-          "l6",
+          "l5",
           "a4"
         ],
         "line": "x"
@@ -601,13 +371,13 @@
       "command": "sketch.mirror",
       "params": {
         "entities": [
-          "l8",
+          "l7",
           "a5",
-          "l9",
+          "l8",
           "a6",
-          "l10",
+          "l9",
           "a7",
-          "l11",
+          "l10",
           "a8"
         ],
         "line": "x"
@@ -620,13 +390,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 6
+        "sketch": 9
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 6,
+        "sketch": 9,
         "direction": "negative",
         "operation": "cut",
         "through_all": true,
@@ -634,172 +404,6 @@
           "Box"
         ],
         "profiles": "all"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "Box"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Box"
-      }
-    },
-    {
-      "command": "solid.chamfer",
-      "params": {
-        "body": "Box",
-        "edges": [
-          {
-            "body": "Box",
-            "index": 87
-          },
-          {
-            "body": "Box",
-            "index": 89
-          },
-          {
-            "body": "Box",
-            "index": 91
-          },
-          {
-            "body": "Box",
-            "index": 93
-          },
-          {
-            "body": "Box",
-            "index": 229
-          },
-          {
-            "body": "Box",
-            "index": 230
-          },
-          {
-            "body": "Box",
-            "index": 231
-          },
-          {
-            "body": "Box",
-            "index": 232
-          },
-          {
-            "body": "Box",
-            "index": 233
-          },
-          {
-            "body": "Box",
-            "index": 234
-          },
-          {
-            "body": "Box",
-            "index": 235
-          },
-          {
-            "body": "Box",
-            "index": 236
-          },
-          {
-            "body": "Box",
-            "index": 237
-          },
-          {
-            "body": "Box",
-            "index": 238
-          },
-          {
-            "body": "Box",
-            "index": 239
-          },
-          {
-            "body": "Box",
-            "index": 240
-          },
-          {
-            "body": "Box",
-            "index": 241
-          },
-          {
-            "body": "Box",
-            "index": 242
-          },
-          {
-            "body": "Box",
-            "index": 243
-          },
-          {
-            "body": "Box",
-            "index": 244
-          },
-          {
-            "body": "Box",
-            "index": 245
-          },
-          {
-            "body": "Box",
-            "index": 246
-          },
-          {
-            "body": "Box",
-            "index": 247
-          },
-          {
-            "body": "Box",
-            "index": 248
-          },
-          {
-            "body": "Box",
-            "index": 249
-          },
-          {
-            "body": "Box",
-            "index": 250
-          },
-          {
-            "body": "Box",
-            "index": 251
-          },
-          {
-            "body": "Box",
-            "index": 252
-          },
-          {
-            "body": "Box",
-            "index": 253
-          },
-          {
-            "body": "Box",
-            "index": 254
-          },
-          {
-            "body": "Box",
-            "index": 255
-          },
-          {
-            "body": "Box",
-            "index": 256
-          },
-          {
-            "body": "Box",
-            "index": 257
-          },
-          {
-            "body": "Box",
-            "index": 258
-          },
-          {
-            "body": "Box",
-            "index": 259
-          },
-          {
-            "body": "Box",
-            "index": 260
-          }
-        ],
-        "tangent_chain": false,
-        "distance": "corner_chamfer_mm"
       }
     },
     {
@@ -855,7 +459,7 @@
             "origin": [
               -304,
               -228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -879,7 +483,7 @@
             "origin": [
               -304,
               -152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -903,7 +507,7 @@
             "origin": [
               -304,
               -76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -927,7 +531,7 @@
             "origin": [
               -304,
               0,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -951,7 +555,7 @@
             "origin": [
               -304,
               76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -975,7 +579,7 @@
             "origin": [
               -304,
               152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -999,7 +603,7 @@
             "origin": [
               -304,
               228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1023,7 +627,7 @@
             "origin": [
               -228,
               -152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1047,7 +651,7 @@
             "origin": [
               -228,
               -76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1071,7 +675,7 @@
             "origin": [
               -228,
               0,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1095,7 +699,7 @@
             "origin": [
               -228,
               76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1119,7 +723,7 @@
             "origin": [
               -228,
               152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1143,7 +747,7 @@
             "origin": [
               -152,
               -228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1167,7 +771,7 @@
             "origin": [
               -152,
               -76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1191,7 +795,7 @@
             "origin": [
               -152,
               0,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1215,7 +819,7 @@
             "origin": [
               -152,
               76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1239,7 +843,7 @@
             "origin": [
               -152,
               228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1263,7 +867,7 @@
             "origin": [
               -76,
               -228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1287,7 +891,7 @@
             "origin": [
               -76,
               -152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1310,32 +914,8 @@
           {
             "origin": [
               -76,
-              0,
-              19
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              -76,
-              0,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              -76,
               152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1359,7 +939,7 @@
             "origin": [
               -76,
               228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1383,7 +963,7 @@
             "origin": [
               0,
               -228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1407,7 +987,7 @@
             "origin": [
               0,
               -152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1430,80 +1010,8 @@
           {
             "origin": [
               0,
-              -76,
-              19
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              0,
-              -76,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              0,
-              0,
-              19
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              0,
-              0,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              0,
-              76,
-              19
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              0,
-              76,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              0,
               152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1527,7 +1035,7 @@
             "origin": [
               0,
               228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1551,7 +1059,7 @@
             "origin": [
               76,
               -228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1575,7 +1083,7 @@
             "origin": [
               76,
               -152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1598,32 +1106,8 @@
           {
             "origin": [
               76,
-              0,
-              19
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              76,
-              0,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              76,
               152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1647,7 +1131,7 @@
             "origin": [
               76,
               228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1671,7 +1155,7 @@
             "origin": [
               152,
               -228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1695,7 +1179,7 @@
             "origin": [
               152,
               -76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1719,7 +1203,7 @@
             "origin": [
               152,
               0,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1743,7 +1227,7 @@
             "origin": [
               152,
               76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1767,7 +1251,7 @@
             "origin": [
               152,
               228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1791,7 +1275,7 @@
             "origin": [
               228,
               -152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1815,7 +1299,7 @@
             "origin": [
               228,
               -76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1839,7 +1323,7 @@
             "origin": [
               228,
               0,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1863,7 +1347,7 @@
             "origin": [
               228,
               76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1887,7 +1371,7 @@
             "origin": [
               228,
               152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1911,7 +1395,7 @@
             "origin": [
               304,
               -228,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1935,7 +1419,7 @@
             "origin": [
               304,
               -152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1959,7 +1443,7 @@
             "origin": [
               304,
               -76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -1983,7 +1467,7 @@
             "origin": [
               304,
               0,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -2007,7 +1491,7 @@
             "origin": [
               304,
               76,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -2031,7 +1515,7 @@
             "origin": [
               304,
               152,
-              19
+              18.5
             ],
             "dir": [
               0,
@@ -2055,7 +1539,7 @@
             "origin": [
               304,
               228,
-              19
+              18.5
             ],
             "dir": [
               0,

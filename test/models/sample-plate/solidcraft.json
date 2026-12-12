@@ -117,7 +117,7 @@
           }
         ],
         "tangent_chain": false,
-        "radius": 6.0,
+        "radius": "6 mm",
         "fit": "exact"
       }
     },
@@ -147,10 +147,10 @@
       "command": "sketch.circle.center",
       "params": {
         "center": [
-          "(-((width_mm - 24 mm) / 2))",
+          "(-((width_mm - (2 * 12 mm)) / 2))",
           0
         ],
-        "diameter": 8.0
+        "diameter": "8 mm"
       }
     },
     {
@@ -187,7 +187,7 @@
         "alignment": "right",
         "reversed": false,
         "count1": 2,
-        "spacing1": "(width_mm - 24 mm)",
+        "spacing1": "(width_mm - (2 * 12 mm))",
         "dir1": [
           1.0,
           0.0,
@@ -210,12 +210,12 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 24.0,
-        "height": 14.0,
+        "diameter": "24 mm",
+        "height": "14 mm",
         "base": [
           0.0,
           0.0,
-          0.0
+          "((-(-(14 mm * 0.5))) + (14 mm * -0.5))"
         ],
         "axis": "Z",
         "operation": "new",
@@ -277,7 +277,7 @@
           0,
           0
         ],
-        "diameter": 12.0
+        "diameter": "12 mm"
       }
     },
     {
@@ -321,10 +321,10 @@
     {
       "command": "drawing.sheet.set",
       "params": {
-        "sheet": "2knf4jb55cdc2",
+        "sheet": "53a33hd72wjp0",
         "orientation": "landscape",
         "documents": {
-          "source": "0xtf3a34935bq",
+          "source": "2te85amwpde1n",
           "component": 1
         }
       }
@@ -332,7 +332,7 @@
     {
       "command": "drawing.view.standard",
       "params": {
-        "sheet": "2knf4jb55cdc2",
+        "sheet": "53a33hd72wjp0",
         "iso": true,
         "gap_mm": 20.0
       }
@@ -340,22 +340,7 @@
     {
       "command": "drawing.view.edit",
       "params": {
-        "view": "8hmsdfqa6a1rw",
-        "set": {
-          "source": {
-            "occurrences": [
-              [
-                2
-              ]
-            ]
-          }
-        }
-      }
-    },
-    {
-      "command": "drawing.view.edit",
-      "params": {
-        "view": "1m99epj452gsg",
+        "view": "bsrx4p89bdptk",
         "set": {
           "source": {
             "occurrences": [
@@ -370,25 +355,25 @@
     {
       "command": "drawing.view.inspect",
       "params": {
-        "view": "8hmsdfqa6a1rw"
+        "view": "bsrx4p89bdptk"
       }
     },
     {
       "command": "drawing.view.inspect",
       "params": {
-        "view": "93wepmv7gsp21"
+        "view": "ctx4kksnywp35"
       }
     },
     {
       "command": "drawing.view.inspect",
       "params": {
-        "view": "0c6xremh7qx9x"
+        "view": "57762tdp117tp"
       }
     },
     {
       "command": "drawing.view.inspect",
       "params": {
-        "view": "1m99epj452gsg"
+        "view": "ds6qrfn0se187"
       }
     },
     {
@@ -402,7 +387,7 @@
     {
       "command": "drawing.open",
       "params": {
-        "drawing": "0w0asvmdyxr0t"
+        "drawing": "a0271dtv4dn7p"
       }
     },
     {
@@ -412,13 +397,13 @@
     {
       "command": "drawing.open",
       "params": {
-        "drawing": "0w0asvmdyxr0t"
+        "drawing": "a0271dtv4dn7p"
       }
     },
     {
       "command": "drawing.export",
       "params": {
-        "sheet": "2knf4jb55cdc2",
+        "sheet": "53a33hd72wjp0",
         "format": "pdf",
         "path": "/output/models/sample-plate/drawings/SamplePlate.pdf"
       }
@@ -430,13 +415,13 @@
     {
       "command": "drawing.open",
       "params": {
-        "drawing": "0w0asvmdyxr0t"
+        "drawing": "a0271dtv4dn7p"
       }
     },
     {
       "command": "drawing.export",
       "params": {
-        "sheet": "2knf4jb55cdc2",
+        "sheet": "53a33hd72wjp0",
         "format": "png",
         "path": "/output/models/sample-plate/drawings/SamplePlate.png",
         "dpi": 144

@@ -13892,13 +13892,8 @@
                             {
                               "point": [
                                 {
-                                  "type": "binary",
-                                  "operator": "*",
-                                  "left": {
-                                    "type": "literal",
-                                    "value": -1.0
-                                  },
-                                  "right": {
+                                  "type": "negate",
+                                  "operand": {
                                     "type": "binary",
                                     "operator": "/",
                                     "left": {
@@ -13931,15 +13926,10 @@
                             {
                               "point": [
                                 {
-                                  "type": "binary",
-                                  "operator": "*",
-                                  "left": {
-                                    "type": "literal",
-                                    "value": -1.0
-                                  },
-                                  "right": {
+                                  "type": "negate",
+                                  "operand": {
                                     "type": "binary",
-                                    "operator": "-",
+                                    "operator": "+",
                                     "left": {
                                       "type": "binary",
                                       "operator": "/",
@@ -13958,23 +13948,52 @@
                                       }
                                     },
                                     "right": {
-                                      "type": "parameter",
-                                      "name": "rear_inset_mm",
-                                      "unit": "mm",
-                                      "expression": {
-                                        "type": "literal",
-                                        "value": 1.25
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "parameter",
+                                        "name": "rear_inset_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 1.25
+                                        }
                                       }
                                     }
                                   }
                                 },
                                 {
-                                  "type": "parameter",
-                                  "name": "depth_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 14.5
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "front_depth_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "depth_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 14.5
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "front_depth_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -13983,45 +14002,95 @@
                             {
                               "point": [
                                 {
-                                  "type": "binary",
-                                  "operator": "*",
-                                  "left": {
-                                    "type": "literal",
-                                    "value": -1.0
-                                  },
-                                  "right": {
+                                  "type": "negate",
+                                  "operand": {
                                     "type": "binary",
                                     "operator": "+",
                                     "left": {
                                       "type": "binary",
-                                      "operator": "/",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "width_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 159.7
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "parameter",
+                                          "name": "rear_inset_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 1.25
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "+",
                                       "left": {
                                         "type": "parameter",
-                                        "name": "width_mm",
+                                        "name": "rear_inset_mm",
                                         "unit": "mm",
                                         "expression": {
                                           "type": "literal",
-                                          "value": 159.7
+                                          "value": 1.25
                                         }
                                       },
                                       "right": {
                                         "type": "literal",
-                                        "value": 2.0
+                                        "value": 5.0
                                       }
-                                    },
-                                    "right": {
-                                      "type": "literal",
-                                      "value": 5.0
                                     }
                                   }
                                 },
                                 {
-                                  "type": "parameter",
-                                  "name": "depth_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 14.5
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "front_depth_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "depth_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 14.5
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "front_depth_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -14030,45 +14099,124 @@
                             {
                               "point": [
                                 {
-                                  "type": "binary",
-                                  "operator": "*",
-                                  "left": {
-                                    "type": "literal",
-                                    "value": -1.0
-                                  },
-                                  "right": {
+                                  "type": "negate",
+                                  "operand": {
                                     "type": "binary",
                                     "operator": "+",
                                     "left": {
                                       "type": "binary",
-                                      "operator": "/",
+                                      "operator": "+",
                                       "left": {
-                                        "type": "parameter",
-                                        "name": "width_mm",
-                                        "unit": "mm",
-                                        "expression": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "width_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 159.7
+                                          }
+                                        },
+                                        "right": {
                                           "type": "literal",
-                                          "value": 159.7
+                                          "value": 2.0
                                         }
                                       },
                                       "right": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "parameter",
+                                          "name": "rear_inset_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 1.25
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "rear_inset_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 1.25
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 5.0
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "front_depth_mm",
+                                      "unit": "mm",
+                                      "expression": {
                                         "type": "literal",
                                         "value": 2.0
                                       }
                                     },
                                     "right": {
-                                      "type": "literal",
-                                      "value": 5.0
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "depth_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 14.5
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "front_depth_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
                                     }
-                                  }
-                                },
-                                {
-                                  "type": "parameter",
-                                  "name": "front_depth_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 2.0
+                                  },
+                                  "right": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "depth_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 14.5
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "front_depth_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -14148,27 +14296,19 @@
                           "point": [
                             {
                               "type": "binary",
-                              "operator": "*",
+                              "operator": "/",
                               "left": {
-                                "type": "literal",
-                                "value": 1.0
+                                "type": "parameter",
+                                "name": "width_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 159.7
+                                }
                               },
                               "right": {
-                                "type": "binary",
-                                "operator": "/",
-                                "left": {
-                                  "type": "parameter",
-                                  "name": "width_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 159.7
-                                  }
-                                },
-                                "right": {
-                                  "type": "literal",
-                                  "value": 2.0
-                                }
+                                "type": "literal",
+                                "value": 2.0
                               }
                             },
                             {
@@ -14187,32 +14327,27 @@
                           "point": [
                             {
                               "type": "binary",
-                              "operator": "*",
+                              "operator": "+",
                               "left": {
-                                "type": "literal",
-                                "value": 1.0
-                              },
-                              "right": {
                                 "type": "binary",
-                                "operator": "-",
+                                "operator": "/",
                                 "left": {
-                                  "type": "binary",
-                                  "operator": "/",
-                                  "left": {
-                                    "type": "parameter",
-                                    "name": "width_mm",
-                                    "unit": "mm",
-                                    "expression": {
-                                      "type": "literal",
-                                      "value": 159.7
-                                    }
-                                  },
-                                  "right": {
+                                  "type": "parameter",
+                                  "name": "width_mm",
+                                  "unit": "mm",
+                                  "expression": {
                                     "type": "literal",
-                                    "value": 2.0
+                                    "value": 159.7
                                   }
                                 },
                                 "right": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              "right": {
+                                "type": "negate",
+                                "operand": {
                                   "type": "parameter",
                                   "name": "rear_inset_mm",
                                   "unit": "mm",
@@ -14224,12 +14359,38 @@
                               }
                             },
                             {
-                              "type": "parameter",
-                              "name": "depth_mm",
-                              "unit": "mm",
-                              "expression": {
-                                "type": "literal",
-                                "value": 14.5
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "parameter",
+                                "name": "front_depth_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              "right": {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "depth_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 14.5
+                                  }
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "front_depth_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
                               }
                             }
                           ],
@@ -14239,12 +14400,8 @@
                           "point": [
                             {
                               "type": "binary",
-                              "operator": "*",
+                              "operator": "+",
                               "left": {
-                                "type": "literal",
-                                "value": 1.0
-                              },
-                              "right": {
                                 "type": "binary",
                                 "operator": "+",
                                 "left": {
@@ -14265,18 +14422,69 @@
                                   }
                                 },
                                 "right": {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "parameter",
+                                    "name": "rear_inset_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 1.25
+                                    }
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "rear_inset_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 1.25
+                                  }
+                                },
+                                "right": {
                                   "type": "literal",
                                   "value": 5.0
                                 }
                               }
                             },
                             {
-                              "type": "parameter",
-                              "name": "depth_mm",
-                              "unit": "mm",
-                              "expression": {
-                                "type": "literal",
-                                "value": 14.5
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "parameter",
+                                "name": "front_depth_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              "right": {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "depth_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 14.5
+                                  }
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "front_depth_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
                               }
                             }
                           ],
@@ -14286,12 +14494,8 @@
                           "point": [
                             {
                               "type": "binary",
-                              "operator": "*",
+                              "operator": "+",
                               "left": {
-                                "type": "literal",
-                                "value": 1.0
-                              },
-                              "right": {
                                 "type": "binary",
                                 "operator": "+",
                                 "left": {
@@ -14312,18 +14516,98 @@
                                   }
                                 },
                                 "right": {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "parameter",
+                                    "name": "rear_inset_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 1.25
+                                    }
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "rear_inset_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 1.25
+                                  }
+                                },
+                                "right": {
                                   "type": "literal",
                                   "value": 5.0
                                 }
                               }
                             },
                             {
-                              "type": "parameter",
-                              "name": "front_depth_mm",
-                              "unit": "mm",
-                              "expression": {
-                                "type": "literal",
-                                "value": 2.0
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "front_depth_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "depth_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 14.5
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "front_depth_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "depth_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 14.5
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "front_depth_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                }
                               }
                             }
                           ],

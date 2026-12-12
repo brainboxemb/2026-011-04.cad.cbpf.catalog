@@ -27,37 +27,54 @@
                                 "operation": "cut",
                                 "left": {
                                   "geometry": {
-                                    "type": "edge_modifier",
-                                    "kind": "fillet",
-                                    "source": {
+                                    "type": "boolean",
+                                    "operation": "cut",
+                                    "left": {
                                       "geometry": {
-                                        "type": "boolean",
-                                        "operation": "cut",
-                                        "left": {
+                                        "type": "edge_modifier",
+                                        "kind": "fillet",
+                                        "source": {
                                           "geometry": {
-                                            "type": "edge_modifier",
-                                            "kind": "fillet",
+                                            "type": "extrude",
                                             "source": {
-                                              "geometry": {
-                                                "type": "extrude",
-                                                "source": {
-                                                  "type": "sketch",
-                                                  "name": "Outline",
-                                                  "plane": "XZ",
-                                                  "entities": [
+                                              "type": "sketch",
+                                              "name": "Outline",
+                                              "plane": "XZ",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
                                                     {
-                                                      "type": "contour",
-                                                      "vertices": [
+                                                      "point": [
+                                                        0,
+                                                        0
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
                                                         {
-                                                          "point": [
-                                                            0,
-                                                            0
-                                                          ],
-                                                          "name": "vertex1"
+                                                          "type": "parameter",
+                                                          "name": "rib_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 6.0
+                                                          }
                                                         },
+                                                        0
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
                                                         {
-                                                          "point": [
-                                                            {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
                                                               "type": "parameter",
                                                               "name": "rib_mm",
                                                               "unit": "mm",
@@ -66,38 +83,190 @@
                                                                 "value": 6.0
                                                               }
                                                             },
-                                                            0
-                                                          ],
-                                                          "name": "vertex2"
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "opening_width_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 20.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          }
                                                         },
                                                         {
-                                                          "point": [
-                                                            {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "overall_height_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 57.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "opening_depth_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 25.0
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "short_tip_rise_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 10.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "short_outer_height_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 16.0
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "opening_width_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 20.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
                                                               "type": "binary",
                                                               "operator": "+",
                                                               "left": {
                                                                 "type": "binary",
-                                                                "operator": "+",
+                                                                "operator": "-",
                                                                 "left": {
                                                                   "type": "parameter",
-                                                                  "name": "rib_mm",
+                                                                  "name": "overall_height_mm",
                                                                   "unit": "mm",
                                                                   "expression": {
                                                                     "type": "literal",
-                                                                    "value": 6.0
+                                                                    "value": 57.0
                                                                   }
                                                                 },
                                                                 "right": {
                                                                   "type": "parameter",
-                                                                  "name": "opening_width_mm",
+                                                                  "name": "opening_depth_mm",
                                                                   "unit": "mm",
                                                                   "expression": {
                                                                     "type": "literal",
-                                                                    "value": 20.0
+                                                                    "value": 25.0
                                                                   }
                                                                 }
                                                               },
                                                               "right": {
+                                                                "type": "parameter",
+                                                                "name": "short_tip_rise_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 10.0
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "short_outer_height_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 16.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "short_outer_height_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 16.0
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex4"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
                                                                 "type": "parameter",
                                                                 "name": "rib_mm",
                                                                 "unit": "mm",
@@ -105,9 +274,164 @@
                                                                   "type": "literal",
                                                                   "value": 6.0
                                                                 }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "opening_width_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 20.0
+                                                                }
                                                               }
                                                             },
-                                                            {
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "parameter",
+                                                                  "name": "overall_height_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 57.0
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "parameter",
+                                                                  "name": "opening_depth_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 25.0
+                                                                  }
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "short_tip_rise_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 10.0
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "short_outer_height_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 16.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "short_outer_height_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 16.0
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex5"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "rib_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 6.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "opening_width_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 20.0
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
                                                               "type": "binary",
                                                               "operator": "-",
                                                               "left": {
@@ -154,13 +478,42 @@
                                                                   "value": 16.0
                                                                 }
                                                               }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "short_outer_height_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 16.0
+                                                              }
                                                             }
-                                                          ],
-                                                          "name": "vertex3"
-                                                        },
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "parameter",
+                                                              "name": "short_tip_rise_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 10.0
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "name": "vertex6"
+                                                    },
+                                                    {
+                                                      "point": [
                                                         {
-                                                          "point": [
-                                                            {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
                                                               "type": "binary",
                                                               "operator": "+",
                                                               "left": {
@@ -195,50 +548,9 @@
                                                                 }
                                                               }
                                                             },
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "-",
-                                                                "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "overall_height_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 57.0
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "parameter",
-                                                                  "name": "opening_depth_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 25.0
-                                                                  }
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "short_tip_rise_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 10.0
-                                                                }
-                                                              }
-                                                            }
-                                                          ],
-                                                          "name": "vertex4"
-                                                        },
-                                                        {
-                                                          "point": [
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
+                                                            "right": {
+                                                              "type": "negate",
+                                                              "operand": {
                                                                 "type": "parameter",
                                                                 "name": "rib_mm",
                                                                 "unit": "mm",
@@ -246,310 +558,101 @@
                                                                   "type": "literal",
                                                                   "value": 6.0
                                                                 }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "opening_width_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 20.0
-                                                                }
-                                                              }
-                                                            },
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "-",
-                                                                "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "overall_height_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 57.0
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "parameter",
-                                                                  "name": "opening_depth_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 25.0
-                                                                  }
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "short_tip_rise_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 10.0
-                                                                }
                                                               }
                                                             }
-                                                          ],
-                                                          "name": "vertex5"
-                                                        },
-                                                        {
-                                                          "point": [
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "parameter",
-                                                                "name": "rib_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 6.0
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "opening_width_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 20.0
-                                                                }
-                                                              }
-                                                            },
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "-",
-                                                              "left": {
-                                                                "type": "parameter",
-                                                                "name": "overall_height_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 57.0
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "opening_depth_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 25.0
-                                                                }
-                                                              }
-                                                            }
-                                                          ],
-                                                          "name": "vertex6"
-                                                        },
-                                                        {
-                                                          "point": [
-                                                            {
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
                                                               "type": "parameter",
-                                                              "name": "rib_mm",
+                                                              "name": "opening_width_mm",
                                                               "unit": "mm",
                                                               "expression": {
                                                                 "type": "literal",
-                                                                "value": 6.0
-                                                              }
-                                                            },
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "-",
-                                                              "left": {
-                                                                "type": "parameter",
-                                                                "name": "overall_height_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 57.0
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "opening_depth_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 25.0
-                                                                }
+                                                                "value": 20.0
                                                               }
                                                             }
-                                                          ],
-                                                          "name": "vertex7"
-                                                        },
-                                                        {
-                                                          "point": [
-                                                            {
-                                                              "type": "parameter",
-                                                              "name": "rib_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 6.0
-                                                              }
-                                                            },
-                                                            {
-                                                              "type": "parameter",
-                                                              "name": "overall_height_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 57.0
-                                                              }
-                                                            }
-                                                          ],
-                                                          "name": "vertex8"
-                                                        },
-                                                        {
-                                                          "point": [
-                                                            0,
-                                                            {
-                                                              "type": "parameter",
-                                                              "name": "overall_height_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 57.0
-                                                              }
-                                                            }
-                                                          ],
-                                                          "name": "vertex9"
-                                                        }
-                                                      ],
-                                                      "segments": [
-                                                        {
-                                                          "type": "line",
-                                                          "name": "line1"
-                                                        },
-                                                        {
-                                                          "type": "line",
-                                                          "name": "line2"
-                                                        },
-                                                        {
-                                                          "type": "line",
-                                                          "name": "line3"
-                                                        },
-                                                        {
-                                                          "type": "line",
-                                                          "name": "line4"
-                                                        },
-                                                        {
-                                                          "type": "line",
-                                                          "name": "line5"
-                                                        },
-                                                        {
-                                                          "type": "line",
-                                                          "name": "line6"
-                                                        },
-                                                        {
-                                                          "type": "line",
-                                                          "name": "line7"
-                                                        },
-                                                        {
-                                                          "type": "line",
-                                                          "name": "line8"
-                                                        },
-                                                        {
-                                                          "type": "line",
-                                                          "name": "line9"
-                                                        }
-                                                      ],
-                                                      "position": [
-                                                        0,
-                                                        0
-                                                      ]
-                                                    }
-                                                  ]
-                                                },
-                                                "distance": {
-                                                  "type": "parameter",
-                                                  "name": "thickness_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 15.0
-                                                  }
-                                                },
-                                                "direction": "both"
-                                              },
-                                              "position": [
-                                                0.0,
-                                                0.0,
-                                                0.0
-                                              ],
-                                              "name": "WallHook"
-                                            },
-                                            "size": {
-                                              "type": "parameter",
-                                              "name": "profile_fillet_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 2.0
-                                              }
-                                            },
-                                            "edges": {
-                                              "kind": "parallel",
-                                              "faces": [],
-                                              "points": [],
-                                              "direction": [
-                                                0.0,
-                                                1.0,
-                                                0.0
-                                              ]
-                                            }
-                                          },
-                                          "position": [
-                                            0.0,
-                                            0.0,
-                                            0.0
-                                          ],
-                                          "name": "WallHook"
-                                        },
-                                        "right": {
-                                          "geometry": {
-                                            "type": "extrude",
-                                            "source": {
-                                              "type": "sketch",
-                                              "name": "Window",
-                                              "plane": "XZ",
-                                              "entities": [
-                                                {
-                                                  "type": "contour",
-                                                  "vertices": [
-                                                    {
-                                                      "point": [
-                                                        {
-                                                          "type": "parameter",
-                                                          "name": "rib_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 6.0
                                                           }
                                                         },
                                                         {
                                                           "type": "binary",
-                                                          "operator": "*",
+                                                          "operator": "+",
                                                           "left": {
-                                                            "type": "parameter",
-                                                            "name": "rib_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 6.0
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "-",
+                                                                  "left": {
+                                                                    "type": "parameter",
+                                                                    "name": "overall_height_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 57.0
+                                                                    }
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "parameter",
+                                                                    "name": "opening_depth_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 25.0
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "parameter",
+                                                                  "name": "short_tip_rise_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 10.0
+                                                                  }
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "short_outer_height_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 16.0
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "short_outer_height_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 16.0
+                                                              }
                                                             }
                                                           },
                                                           "right": {
-                                                            "type": "literal",
-                                                            "value": 1.4142135623730951
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "parameter",
+                                                              "name": "short_tip_rise_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 10.0
+                                                              }
+                                                            }
                                                           }
                                                         }
                                                       ],
-                                                      "name": "vertex1"
+                                                      "name": "vertex7"
                                                     },
                                                     {
                                                       "point": [
@@ -558,29 +661,29 @@
                                                           "operator": "+",
                                                           "left": {
                                                             "type": "binary",
-                                                            "operator": "-",
+                                                            "operator": "+",
                                                             "left": {
                                                               "type": "binary",
-                                                              "operator": "-",
+                                                              "operator": "+",
                                                               "left": {
                                                                 "type": "binary",
-                                                                "operator": "-",
+                                                                "operator": "+",
                                                                 "left": {
                                                                   "type": "parameter",
-                                                                  "name": "overall_height_mm",
+                                                                  "name": "rib_mm",
                                                                   "unit": "mm",
                                                                   "expression": {
                                                                     "type": "literal",
-                                                                    "value": 57.0
+                                                                    "value": 6.0
                                                                   }
                                                                 },
                                                                 "right": {
                                                                   "type": "parameter",
-                                                                  "name": "opening_depth_mm",
+                                                                  "name": "opening_width_mm",
                                                                   "unit": "mm",
                                                                   "expression": {
                                                                     "type": "literal",
-                                                                    "value": 25.0
+                                                                    "value": 20.0
                                                                   }
                                                                 }
                                                               },
@@ -595,9 +698,8 @@
                                                               }
                                                             },
                                                             "right": {
-                                                              "type": "binary",
-                                                              "operator": "*",
-                                                              "left": {
+                                                              "type": "negate",
+                                                              "operand": {
                                                                 "type": "parameter",
                                                                 "name": "rib_mm",
                                                                 "unit": "mm",
@@ -605,109 +707,292 @@
                                                                   "type": "literal",
                                                                   "value": 6.0
                                                                 }
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 1.4142135623730951
                                                               }
                                                             }
                                                           },
                                                           "right": {
-                                                            "type": "parameter",
-                                                            "name": "rib_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 6.0
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "parameter",
+                                                              "name": "opening_width_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 20.0
+                                                              }
                                                             }
                                                           }
                                                         },
                                                         {
                                                           "type": "binary",
-                                                          "operator": "-",
+                                                          "operator": "+",
                                                           "left": {
                                                             "type": "binary",
-                                                            "operator": "-",
+                                                            "operator": "+",
                                                             "left": {
-                                                              "type": "parameter",
-                                                              "name": "overall_height_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 57.0
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "+",
+                                                                  "left": {
+                                                                    "type": "binary",
+                                                                    "operator": "-",
+                                                                    "left": {
+                                                                      "type": "parameter",
+                                                                      "name": "overall_height_mm",
+                                                                      "unit": "mm",
+                                                                      "expression": {
+                                                                        "type": "literal",
+                                                                        "value": 57.0
+                                                                      }
+                                                                    },
+                                                                    "right": {
+                                                                      "type": "parameter",
+                                                                      "name": "opening_depth_mm",
+                                                                      "unit": "mm",
+                                                                      "expression": {
+                                                                        "type": "literal",
+                                                                        "value": 25.0
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "parameter",
+                                                                    "name": "short_tip_rise_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 10.0
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "parameter",
+                                                                  "name": "short_outer_height_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 16.0
+                                                                  }
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "short_outer_height_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 16.0
+                                                                }
                                                               }
                                                             },
                                                             "right": {
-                                                              "type": "parameter",
-                                                              "name": "opening_depth_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 25.0
+                                                              "type": "negate",
+                                                              "operand": {
+                                                                "type": "parameter",
+                                                                "name": "short_tip_rise_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 10.0
+                                                                }
                                                               }
                                                             }
                                                           },
                                                           "right": {
                                                             "type": "parameter",
-                                                            "name": "rib_mm",
+                                                            "name": "opening_depth_mm",
                                                             "unit": "mm",
                                                             "expression": {
                                                               "type": "literal",
-                                                              "value": 6.0
+                                                              "value": 25.0
                                                             }
                                                           }
                                                         }
                                                       ],
-                                                      "name": "vertex2"
+                                                      "name": "vertex8"
                                                     },
                                                     {
                                                       "point": [
                                                         {
-                                                          "type": "parameter",
-                                                          "name": "rib_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 6.0
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "+",
+                                                                  "left": {
+                                                                    "type": "parameter",
+                                                                    "name": "rib_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 6.0
+                                                                    }
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "parameter",
+                                                                    "name": "opening_width_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 20.0
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "parameter",
+                                                                  "name": "rib_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 6.0
+                                                                  }
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "negate",
+                                                                "operand": {
+                                                                  "type": "parameter",
+                                                                  "name": "rib_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 6.0
+                                                                  }
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "negate",
+                                                              "operand": {
+                                                                "type": "parameter",
+                                                                "name": "opening_width_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 20.0
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "negate",
+                                                            "operand": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            }
                                                           }
                                                         },
                                                         {
                                                           "type": "binary",
-                                                          "operator": "-",
+                                                          "operator": "+",
                                                           "left": {
                                                             "type": "binary",
-                                                            "operator": "-",
+                                                            "operator": "+",
                                                             "left": {
-                                                              "type": "parameter",
-                                                              "name": "overall_height_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 57.0
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "+",
+                                                                  "left": {
+                                                                    "type": "binary",
+                                                                    "operator": "-",
+                                                                    "left": {
+                                                                      "type": "parameter",
+                                                                      "name": "overall_height_mm",
+                                                                      "unit": "mm",
+                                                                      "expression": {
+                                                                        "type": "literal",
+                                                                        "value": 57.0
+                                                                      }
+                                                                    },
+                                                                    "right": {
+                                                                      "type": "parameter",
+                                                                      "name": "opening_depth_mm",
+                                                                      "unit": "mm",
+                                                                      "expression": {
+                                                                        "type": "literal",
+                                                                        "value": 25.0
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "parameter",
+                                                                    "name": "short_tip_rise_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 10.0
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "parameter",
+                                                                  "name": "short_outer_height_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 16.0
+                                                                  }
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "short_outer_height_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 16.0
+                                                                }
                                                               }
                                                             },
                                                             "right": {
-                                                              "type": "parameter",
-                                                              "name": "opening_depth_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 25.0
+                                                              "type": "negate",
+                                                              "operand": {
+                                                                "type": "parameter",
+                                                                "name": "short_tip_rise_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 10.0
+                                                                }
                                                               }
                                                             }
                                                           },
                                                           "right": {
                                                             "type": "parameter",
-                                                            "name": "rib_mm",
+                                                            "name": "opening_depth_mm",
                                                             "unit": "mm",
                                                             "expression": {
                                                               "type": "literal",
-                                                              "value": 6.0
+                                                              "value": 25.0
                                                             }
                                                           }
                                                         }
                                                       ],
-                                                      "name": "vertex3"
+                                                      "name": "vertex9"
                                                     }
                                                   ],
                                                   "segments": [
@@ -722,6 +1007,30 @@
                                                     {
                                                       "type": "line",
                                                       "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line5"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line6"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line7"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line8"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line9"
                                                     }
                                                   ],
                                                   "position": [
@@ -746,6 +1055,26 @@
                                             0.0,
                                             0.0,
                                             0.0
+                                          ],
+                                          "name": "WallHook"
+                                        },
+                                        "size": {
+                                          "type": "parameter",
+                                          "name": "profile_fillet_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          }
+                                        },
+                                        "edges": {
+                                          "kind": "parallel",
+                                          "faces": [],
+                                          "points": [],
+                                          "direction": [
+                                            0.0,
+                                            1.0,
+                                            0.0
                                           ]
                                         }
                                       },
@@ -756,34 +1085,419 @@
                                       ],
                                       "name": "WallHook"
                                     },
-                                    "size": {
-                                      "type": "parameter",
-                                      "name": "window_fillet_mm",
-                                      "unit": "mm",
-                                      "expression": {
-                                        "type": "literal",
-                                        "value": 2.0
-                                      }
-                                    },
-                                    "edges": {
-                                      "kind": "points",
-                                      "faces": [],
-                                      "points": [
-                                        [
-                                          6,
-                                          0,
-                                          8.485281374238571
-                                        ],
-                                        [
-                                          23.51471862576143,
-                                          0,
-                                          26
-                                        ],
-                                        [
-                                          6,
-                                          0,
-                                          26
-                                        ]
+                                    "right": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Window",
+                                          "plane": "XZ",
+                                          "entities": [
+                                            {
+                                              "type": "contour",
+                                              "vertices": [
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "rib_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 6.0
+                                                      }
+                                                    },
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "*",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "rib_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 6.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 1.4142135623730951
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex1",
+                                                  "radius": {
+                                                    "type": "parameter",
+                                                    "name": "window_fillet_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  }
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "overall_height_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 57.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "opening_depth_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 25.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "binary",
+                                                          "operator": "*",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "literal",
+                                                            "value": 1.4142135623730951
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "rib_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 6.0
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "overall_height_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 57.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "opening_depth_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 25.0
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "rib_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 6.0
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex2",
+                                                  "radius": {
+                                                    "type": "parameter",
+                                                    "name": "window_fillet_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  }
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "overall_height_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 57.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "parameter",
+                                                                "name": "opening_depth_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 25.0
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "*",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "literal",
+                                                              "value": 1.4142135623730951
+                                                            }
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "rib_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 6.0
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "negate",
+                                                        "operand": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "-",
+                                                                  "left": {
+                                                                    "type": "parameter",
+                                                                    "name": "overall_height_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 57.0
+                                                                    }
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "parameter",
+                                                                    "name": "opening_depth_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 25.0
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "parameter",
+                                                                  "name": "rib_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 6.0
+                                                                  }
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "binary",
+                                                                "operator": "*",
+                                                                "left": {
+                                                                  "type": "parameter",
+                                                                  "name": "rib_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 6.0
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "literal",
+                                                                  "value": 1.4142135623730951
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "parameter",
+                                                              "name": "rib_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 6.0
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "rib_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 6.0
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "overall_height_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 57.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "parameter",
+                                                          "name": "opening_depth_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 25.0
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "rib_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 6.0
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex3",
+                                                  "radius": {
+                                                    "type": "parameter",
+                                                    "name": "window_fillet_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "segments": [
+                                                {
+                                                  "type": "line",
+                                                  "name": "line1"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line2"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line3"
+                                                }
+                                              ],
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "distance": {
+                                          "type": "parameter",
+                                          "name": "thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 15.0
+                                          }
+                                        },
+                                        "direction": "both"
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
                                       ]
                                     }
                                   },

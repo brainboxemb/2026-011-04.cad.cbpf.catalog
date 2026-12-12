@@ -1,0 +1,204 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "component.create",
+      "params": {
+        "name": "HingeLeaf",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 40.0,
+        "width": 30.0,
+        "height": 3.0,
+        "operation": "new",
+        "corner": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": 40.0,
+        "base": [
+          0.0,
+          33.0,
+          4.0
+        ],
+        "axis": "X",
+        "operation": "join",
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "HingeLeaf",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 40.0,
+        "width": 30.0,
+        "height": 3.0,
+        "operation": "new",
+        "corner": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": 40.0,
+        "base": [
+          0.0,
+          33.0,
+          4.0
+        ],
+        "axis": "X",
+        "operation": "join",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "occurrence.ground",
+      "params": {
+        "occurrence": 2,
+        "path": [
+          2
+        ],
+        "grounded": true
+      }
+    },
+    {
+      "command": "occurrence.ground",
+      "params": {
+        "occurrence": 6,
+        "path": [
+          6
+        ],
+        "grounded": false
+      }
+    },
+    {
+      "command": "joint.create",
+      "params": {
+        "type": "revolute",
+        "name": "Hinge",
+        "a": {
+          "occurrence": 2,
+          "path": [
+            2
+          ],
+          "point": [
+            0.0,
+            33.0,
+            4.0
+          ],
+          "z": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        "b": {
+          "occurrence": 6,
+          "path": [
+            6
+          ],
+          "point": [
+            0.0,
+            33.0,
+            4.0
+          ],
+          "z": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        "values": [
+          60
+        ],
+        "flip": false,
+        "angle": 0,
+        "limits": [
+          [
+            0,
+            180
+          ]
+        ]
+      }
+    },
+    {
+      "command": "joint.inspect",
+      "params": {
+        "joint": 9
+      }
+    },
+    {
+      "command": "joint.inspect",
+      "params": {}
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    }
+  ]
+}

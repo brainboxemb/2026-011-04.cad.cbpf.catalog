@@ -72,7 +72,7 @@
         "unit": "mm",
         "used_by": [
           "d1",
-          "d16",
+          "d13",
           "d5"
         ],
         "uses": [],
@@ -104,8 +104,8 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d13",
-          "d16"
+          "d10",
+          "d13"
         ],
         "uses": [],
         "value": 12.0
@@ -120,7 +120,7 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d24"
+          "d17"
         ],
         "uses": [],
         "value": 0.8
@@ -198,7 +198,7 @@
         "unit": "mm",
         "used_by": [
           "d1",
-          "d16",
+          "d13",
           "d5"
         ],
         "uses": [],
@@ -230,8 +230,8 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d13",
-          "d16"
+          "d10",
+          "d13"
         ],
         "uses": [],
         "value": 12.0
@@ -246,7 +246,7 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d24"
+          "d17"
         ],
         "uses": [],
         "value": 0.8
@@ -380,33 +380,35 @@
       },
       "d9": {
         "comment": "",
-        "display_value": 0.0,
+        "display_value": 45.0,
         "error": null,
-        "expression": "0",
+        "expression": "45",
         "favorite": false,
-        "feature": "Move3",
-        "input": "X distance",
+        "feature": "ConstructionPlane1_1",
+        "input": "Angle",
         "name": "d9",
         "source": "feature",
-        "unit": "mm",
+        "unit": "deg",
         "used_by": [],
         "uses": [],
-        "value": 0.0
+        "value": 45.0
       },
       "d10": {
         "comment": "",
-        "display_value": 0.0,
+        "display_value": 12.0,
         "error": null,
-        "expression": "0",
+        "expression": "lug_height_mm",
         "favorite": false,
-        "feature": "Move3",
-        "input": "Y distance",
+        "feature": "Extrude3",
+        "input": "Distance",
         "name": "d10",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
-        "uses": [],
-        "value": 0.0
+        "uses": [
+          "lug_height_mm"
+        ],
+        "value": 12.0
       },
       "d11": {
         "comment": "",
@@ -415,7 +417,7 @@
         "expression": "0",
         "favorite": false,
         "feature": "Move3",
-        "input": "Z distance",
+        "input": "X distance",
         "name": "d11",
         "source": "feature",
         "unit": "mm",
@@ -425,35 +427,36 @@
       },
       "d12": {
         "comment": "",
-        "display_value": 90.0,
+        "display_value": 0.0,
         "error": null,
-        "expression": "90",
+        "expression": "0",
         "favorite": false,
         "feature": "Move3",
-        "input": "Angle",
+        "input": "Y distance",
         "name": "d12",
         "source": "feature",
-        "unit": "deg",
+        "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 90.0
+        "value": 0.0
       },
       "d13": {
         "comment": "",
-        "display_value": 12.0,
+        "display_value": 7.3,
         "error": null,
-        "expression": "lug_height_mm",
+        "expression": "((body_height_mm - lug_height_mm) / 2)",
         "favorite": false,
-        "feature": "Extrude3",
-        "input": "Distance",
+        "feature": "Move3",
+        "input": "Z distance",
         "name": "d13",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [
+          "body_height_mm",
           "lug_height_mm"
         ],
-        "value": 12.0
+        "value": 7.3
       },
       "d14": {
         "comment": "",
@@ -487,9 +490,9 @@
       },
       "d16": {
         "comment": "",
-        "display_value": 7.3,
+        "display_value": 0.0,
         "error": null,
-        "expression": "((body_height_mm - lug_height_mm) / 2)",
+        "expression": "0",
         "favorite": false,
         "feature": "Move4",
         "input": "Z distance",
@@ -497,118 +500,10 @@
         "source": "feature",
         "unit": "mm",
         "used_by": [],
-        "uses": [
-          "body_height_mm",
-          "lug_height_mm"
-        ],
-        "value": 7.3
+        "uses": [],
+        "value": 0.0
       },
       "d17": {
-        "comment": "",
-        "display_value": 0.0,
-        "error": null,
-        "expression": "0",
-        "favorite": false,
-        "feature": "Move5",
-        "input": "X distance",
-        "name": "d17",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.0
-      },
-      "d18": {
-        "comment": "",
-        "display_value": 0.0,
-        "error": null,
-        "expression": "0",
-        "favorite": false,
-        "feature": "Move5",
-        "input": "Y distance",
-        "name": "d18",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.0
-      },
-      "d19": {
-        "comment": "",
-        "display_value": 0.0,
-        "error": null,
-        "expression": "0",
-        "favorite": false,
-        "feature": "Move5",
-        "input": "Z distance",
-        "name": "d19",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.0
-      },
-      "d20": {
-        "comment": "",
-        "display_value": 0.0,
-        "error": null,
-        "expression": "0",
-        "favorite": false,
-        "feature": "Move6",
-        "input": "X distance",
-        "name": "d20",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.0
-      },
-      "d21": {
-        "comment": "",
-        "display_value": 0.0,
-        "error": null,
-        "expression": "0",
-        "favorite": false,
-        "feature": "Move6",
-        "input": "Y distance",
-        "name": "d21",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.0
-      },
-      "d22": {
-        "comment": "",
-        "display_value": 0.0,
-        "error": null,
-        "expression": "0",
-        "favorite": false,
-        "feature": "Move6",
-        "input": "Z distance",
-        "name": "d22",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.0
-      },
-      "d23": {
-        "comment": "",
-        "display_value": 90.0,
-        "error": null,
-        "expression": "90",
-        "favorite": false,
-        "feature": "Move6",
-        "input": "Angle",
-        "name": "d23",
-        "source": "feature",
-        "unit": "deg",
-        "used_by": [],
-        "uses": [],
-        "value": 90.0
-      },
-      "d24": {
         "comment": "",
         "display_value": 0.8,
         "error": null,
@@ -616,7 +511,7 @@
         "favorite": false,
         "feature": "Fillet1",
         "input": "Radius",
-        "name": "d24",
+        "name": "d17",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
@@ -630,10 +525,10 @@
   "baseline_cylindrical_walls": [
     {
       "center_mm": [
-        0,
-        0
+        3.552713678800501e-15,
+        -1.3483494403352659e-15
       ],
-      "radius_mm": 18,
+      "radius_mm": 18.000000000000004,
       "axis": "z",
       "area_mm2": 752.0972812693964,
       "axial_center_mm": 13.300000000000008,
@@ -641,14 +536,61 @@
         -11.439062206392903,
         -11.439062206392899,
         13.300000000000008
-      ]
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            3.552713678800501e-15,
+            -1.3483494403352659e-15
+          ],
+          "radius_mm": 18.000000000000004,
+          "axis_vector": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "area_mm2": 752.0972812693964,
+          "centroid_mm": [
+            -11.439062206392903,
+            -11.439062206392897,
+            13.30000000000001
+          ]
+        }
+      ],
+      "expected": {
+        "axis": "z",
+        "center_mm": [
+          0,
+          0
+        ],
+        "radius_mm": 18,
+        "axial_interval_mm": [
+          0,
+          26.6
+        ],
+        "sweep_deg": 90,
+        "radial_direction": [
+          -0.7071067811865476,
+          -0.7071067811865476
+        ]
+      },
+      "expected_area_mm2": 752.0972812693965,
+      "limits": {
+        "radius_mm": 0.0001,
+        "center_mm": 0.0001,
+        "axis_component": 0.0001,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.0001,
+        "radial_direction_component": 0.0001
+      }
     },
     {
       "center_mm": [
         -9.333809511662427,
         -9.333809511662427
       ],
-      "radius_mm": 1.2,
+      "radius_mm": 1.2000000000000002,
       "axis": "z",
       "area_mm2": 100.27963750258623,
       "axial_center_mm": 13.299999999999995,
@@ -656,14 +598,61 @@
         -9.866936389911402,
         -9.866936389911386,
         13.299999999999995
-      ]
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            -9.333809511662427,
+            -9.333809511662427
+          ],
+          "radius_mm": 1.2000000000000002,
+          "axis_vector": [
+            -6.678033230828009e-17,
+            -6.678033230828009e-17,
+            1.0
+          ],
+          "area_mm2": 100.27963750258623,
+          "centroid_mm": [
+            -9.866936389911402,
+            -9.866936389911386,
+            13.299999999999995
+          ]
+        }
+      ],
+      "expected": {
+        "axis": "z",
+        "center_mm": [
+          -9.333809511662427,
+          -9.333809511662427
+        ],
+        "radius_mm": 1.2,
+        "axial_interval_mm": [
+          0,
+          26.6
+        ],
+        "sweep_deg": 180,
+        "radial_direction": [
+          -0.7071067811865476,
+          -0.7071067811865476
+        ]
+      },
+      "expected_area_mm2": 100.27963750258618,
+      "limits": {
+        "radius_mm": 0.0001,
+        "center_mm": 0.0001,
+        "axis_component": 0.0001,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.0001,
+        "radial_direction_component": 0.0001
+      }
     },
     {
       "center_mm": [
-        0.8,
-        -12.5
+        0.7999999999999999,
+        -12.500000000000002
       ],
-      "radius_mm": 0.8,
+      "radius_mm": 0.7999999999999999,
       "axis": "z",
       "area_mm2": 21.991148575128566,
       "axial_center_mm": 13.300000000000002,
@@ -671,22 +660,116 @@
         0.31715728752538114,
         -12.982842712474623,
         13.300000000000002
-      ]
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            0.8,
+            -12.5
+          ],
+          "radius_mm": 0.8,
+          "axis_vector": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "area_mm2": 21.991148575128566,
+          "centroid_mm": [
+            0.31715728752538114,
+            -12.982842712474621,
+            13.300000000000002
+          ]
+        }
+      ],
+      "expected": {
+        "axis": "z",
+        "center_mm": [
+          0.8,
+          -12.5
+        ],
+        "radius_mm": 0.8,
+        "axial_interval_mm": [
+          4.55,
+          22.05
+        ],
+        "sweep_deg": 90,
+        "radial_direction": [
+          -0.7071067811865476,
+          -0.7071067811865476
+        ]
+      },
+      "expected_area_mm2": 21.991148575128552,
+      "limits": {
+        "radius_mm": 0.0001,
+        "center_mm": 0.0001,
+        "axis_component": 0.0001,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.0001,
+        "radial_direction_component": 0.0001
+      }
     },
     {
       "center_mm": [
         -12.5,
         0.8
       ],
-      "radius_mm": 0.8,
+      "radius_mm": 0.8000000000000006,
       "axis": "z",
-      "area_mm2": 21.991148575128577,
-      "axial_center_mm": 13.299999999999999,
+      "area_mm2": 21.99114857512857,
+      "axial_center_mm": 13.300000000000002,
       "centroid_mm": [
-        -12.982842712474614,
-        0.3171572875253805,
-        13.299999999999999
-      ]
+        -12.98284271247462,
+        0.3171572875253811,
+        13.300000000000002
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            -12.5,
+            0.8
+          ],
+          "radius_mm": 0.8000000000000007,
+          "axis_vector": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "area_mm2": 21.99114857512857,
+          "centroid_mm": [
+            -12.98284271247462,
+            0.3171572875253811,
+            13.300000000000002
+          ]
+        }
+      ],
+      "expected": {
+        "axis": "z",
+        "center_mm": [
+          -12.5,
+          0.8
+        ],
+        "radius_mm": 0.8,
+        "axial_interval_mm": [
+          4.55,
+          22.05
+        ],
+        "sweep_deg": 90,
+        "radial_direction": [
+          -0.7071067811865476,
+          -0.7071067811865476
+        ]
+      },
+      "expected_area_mm2": 21.991148575128552,
+      "limits": {
+        "radius_mm": 0.0001,
+        "center_mm": 0.0001,
+        "axis_component": 0.0001,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.0001,
+        "radial_direction_component": 0.0001
+      }
     }
   ],
   "baseline_planar_faces": [

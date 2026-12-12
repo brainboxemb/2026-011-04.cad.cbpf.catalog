@@ -76,7 +76,11 @@
                                 0.0
                               ]
                             },
-                            "size": 6.0,
+                            "size": {
+                              "type": "dimensioned_literal",
+                              "value": 6.0,
+                              "unit": "mm"
+                            },
                             "edges": {
                               "kind": "vertical",
                               "faces": [],
@@ -153,7 +157,11 @@
                                         0.0
                                       ]
                                     },
-                                    "size": 6.0,
+                                    "size": {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    },
                                     "edges": {
                                       "kind": "vertical",
                                       "faces": [],
@@ -171,7 +179,11 @@
                               "entities": [
                                 {
                                   "type": "circle2d",
-                                  "diameter": 8.0,
+                                  "diameter": {
+                                    "type": "dimensioned_literal",
+                                    "value": 8.0,
+                                    "unit": "mm"
+                                  },
                                   "position": [
                                     {
                                       "type": "negate",
@@ -191,8 +203,17 @@
                                             }
                                           },
                                           "right": {
-                                            "type": "literal",
-                                            "value": 24.0
+                                            "type": "binary",
+                                            "operator": "*",
+                                            "left": {
+                                              "type": "literal",
+                                              "value": 2.0
+                                            },
+                                            "right": {
+                                              "type": "dimensioned_literal",
+                                              "value": 12.0,
+                                              "unit": "mm"
+                                            }
                                           }
                                         },
                                         "right": {
@@ -242,8 +263,17 @@
                           }
                         },
                         "right": {
-                          "type": "literal",
-                          "value": 24.0
+                          "type": "binary",
+                          "operator": "*",
+                          "left": {
+                            "type": "literal",
+                            "value": 2.0
+                          },
+                          "right": {
+                            "type": "dimensioned_literal",
+                            "value": 12.0,
+                            "unit": "mm"
+                          }
                         }
                       },
                       1
@@ -282,8 +312,16 @@
                     "source": {
                       "geometry": {
                         "type": "cylinder",
-                        "diameter": 24.0,
-                        "height": 14.0,
+                        "diameter": {
+                          "type": "dimensioned_literal",
+                          "value": 24.0,
+                          "unit": "mm"
+                        },
+                        "height": {
+                          "type": "dimensioned_literal",
+                          "value": 14.0,
+                          "unit": "mm"
+                        },
                         "axis": "Z"
                       },
                       "position": [
@@ -330,7 +368,11 @@
                   "entities": [
                     {
                       "type": "circle2d",
-                      "diameter": 12.0,
+                      "diameter": {
+                        "type": "dimensioned_literal",
+                        "value": 12.0,
+                        "unit": "mm"
+                      },
                       "position": [
                         0,
                         0
@@ -350,8 +392,9 @@
                       }
                     },
                     "right": {
-                      "type": "literal",
-                      "value": 14.0
+                      "type": "dimensioned_literal",
+                      "value": 14.0,
+                      "unit": "mm"
                     }
                   }
                 },
@@ -370,8 +413,9 @@
                       }
                     },
                     "right": {
-                      "type": "literal",
-                      "value": 14.0
+                      "type": "dimensioned_literal",
+                      "value": 14.0,
+                      "unit": "mm"
                     }
                   }
                 },

@@ -77,30 +77,6 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "head_diameter_mm",
-        "expression": 10.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "head_clearance_mm",
-        "expression": 0.4,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "head_recess_mm",
-        "expression": 1.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
         "name": "material_thickness_mm",
         "expression": 12.0,
         "unit": "mm"
@@ -111,14 +87,6 @@
       "params": {
         "name": "bolt_offset_mm",
         "expression": 12.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "bolt_y_offset_mm",
-        "expression": 0.0,
         "unit": "mm"
       }
     },
@@ -143,6 +111,38 @@
       "params": {
         "name": "bolt_hole_edge_relief_mm",
         "expression": 0.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_recess_mm",
+        "expression": 1.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_diameter_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_clearance_mm",
+        "expression": 0.4,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bolt_y_offset_mm",
+        "expression": 0.0,
         "unit": "mm"
       }
     },
@@ -272,12 +272,6 @@
       }
     },
     {
-      "command": "model.faces",
-      "params": {
-        "body": "CornerBracket"
-      }
-    },
-    {
       "command": "solid.chamfer",
       "params": {
         "body": "CornerBracket",
@@ -300,12 +294,6 @@
     },
     {
       "command": "model.edges",
-      "params": {
-        "body": "CornerBracket"
-      }
-    },
-    {
-      "command": "model.faces",
       "params": {
         "body": "CornerBracket"
       }
@@ -350,12 +338,6 @@
       }
     },
     {
-      "command": "model.faces",
-      "params": {
-        "body": "CornerBracket"
-      }
-    },
-    {
       "command": "solid.chamfer",
       "params": {
         "body": "CornerBracket",
@@ -382,12 +364,6 @@
     },
     {
       "command": "model.edges",
-      "params": {
-        "body": "CornerBracket"
-      }
-    },
-    {
-      "command": "model.faces",
       "params": {
         "body": "CornerBracket"
       }
@@ -543,335 +519,247 @@
       }
     },
     {
-      "command": "solid.hole",
+      "command": "sketch.create",
       "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "(material_thickness_mm + bolt_offset_mm)",
-          "bolt_y_offset_mm",
-          "arm_height_mm"
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": "(head_diameter_mm + head_clearance_mm)",
-        "depth": "head_recess_mm"
+        "name": "Horizontal seat",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-bolt_y_offset_mm))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
       }
     },
     {
-      "command": "solid.hole",
+      "command": "sketch.line",
       "params": {
-        "targets": [
-          "CornerBracket"
+        "points": [
+          [
+            "((material_thickness_mm + bolt_offset_mm) + 0 mm)",
+            0
+          ],
+          [
+            "((material_thickness_mm + bolt_offset_mm) + (((bolt_diameter_mm + bolt_clearance_mm) / 2) + bolt_hole_edge_relief_mm))",
+            0
+          ],
+          [
+            "((material_thickness_mm + bolt_offset_mm) + (((bolt_diameter_mm + bolt_clearance_mm) / 2) + bolt_hole_edge_relief_mm))",
+            "bolt_hole_edge_relief_mm"
+          ],
+          [
+            "((material_thickness_mm + bolt_offset_mm) + ((bolt_diameter_mm + bolt_clearance_mm) / 2))",
+            "bolt_hole_edge_relief_mm"
+          ],
+          [
+            "((material_thickness_mm + bolt_offset_mm) + ((bolt_diameter_mm + bolt_clearance_mm) / 2))",
+            "((arm_height_mm - head_recess_mm) - (((head_diameter_mm + head_clearance_mm) / 2) - ((bolt_diameter_mm + bolt_clearance_mm) / 2)))"
+          ],
+          [
+            "((material_thickness_mm + bolt_offset_mm) + ((head_diameter_mm + head_clearance_mm) / 2))",
+            "(arm_height_mm - head_recess_mm)"
+          ],
+          [
+            "((material_thickness_mm + bolt_offset_mm) + ((head_diameter_mm + head_clearance_mm) / 2))",
+            "(arm_height_mm - bolt_hole_edge_relief_mm)"
+          ],
+          [
+            "((material_thickness_mm + bolt_offset_mm) + (((head_diameter_mm + head_clearance_mm) / 2) + bolt_hole_edge_relief_mm))",
+            "(arm_height_mm - bolt_hole_edge_relief_mm)"
+          ],
+          [
+            "((material_thickness_mm + bolt_offset_mm) + (((head_diameter_mm + head_clearance_mm) / 2) + bolt_hole_edge_relief_mm))",
+            "arm_height_mm"
+          ],
+          [
+            "((material_thickness_mm + bolt_offset_mm) + 0 mm)",
+            "arm_height_mm"
+          ]
         ],
-        "position": [
-          "(material_thickness_mm + bolt_offset_mm)",
-          "bolt_y_offset_mm",
-          "(arm_height_mm + (-head_recess_mm))"
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": "(bolt_diameter_mm + bolt_clearance_mm)",
-        "type": "countersink",
-        "cs_diameter": "(head_diameter_mm + head_clearance_mm)",
-        "cs_angle": 90.0,
-        "depth": "(arm_height_mm - head_recess_mm)"
+        "closed": true
       }
     },
     {
-      "command": "solid.hole",
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
       "params": {
+        "sketch": 10,
+        "axis": {
+          "origin": [
+            "(material_thickness_mm + bolt_offset_mm)",
+            "(-(-bolt_y_offset_mm))",
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
         "targets": [
           "CornerBracket"
-        ],
-        "position": [
-          "(material_thickness_mm + bolt_offset_mm)",
-          "bolt_y_offset_mm",
-          "arm_height_mm"
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": "((head_diameter_mm + head_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
-        "depth": "bolt_hole_edge_relief_mm"
+        ]
       }
     },
     {
-      "command": "solid.hole",
+      "command": "timeline.inspect",
       "params": {
+        "feature": 11
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": "bolt_spacing_mm",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Revolve1"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Vertical seat",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-bolt_y_offset_mm))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "((-(material_thickness_mm + bolt_offset_mm)) + 0 mm)"
+          ],
+          [
+            0,
+            "((-(material_thickness_mm + bolt_offset_mm)) + (((bolt_diameter_mm + bolt_clearance_mm) / 2) + bolt_hole_edge_relief_mm))"
+          ],
+          [
+            "(-bolt_hole_edge_relief_mm)",
+            "((-(material_thickness_mm + bolt_offset_mm)) + (((bolt_diameter_mm + bolt_clearance_mm) / 2) + bolt_hole_edge_relief_mm))"
+          ],
+          [
+            "(-bolt_hole_edge_relief_mm)",
+            "((-(material_thickness_mm + bolt_offset_mm)) + ((bolt_diameter_mm + bolt_clearance_mm) / 2))"
+          ],
+          [
+            "(-((arm_height_mm - head_recess_mm) - (((head_diameter_mm + head_clearance_mm) / 2) - ((bolt_diameter_mm + bolt_clearance_mm) / 2))))",
+            "((-(material_thickness_mm + bolt_offset_mm)) + ((bolt_diameter_mm + bolt_clearance_mm) / 2))"
+          ],
+          [
+            "(-(arm_height_mm - head_recess_mm))",
+            "((-(material_thickness_mm + bolt_offset_mm)) + ((head_diameter_mm + head_clearance_mm) / 2))"
+          ],
+          [
+            "(-(arm_height_mm - bolt_hole_edge_relief_mm))",
+            "((-(material_thickness_mm + bolt_offset_mm)) + ((head_diameter_mm + head_clearance_mm) / 2))"
+          ],
+          [
+            "(-(arm_height_mm - bolt_hole_edge_relief_mm))",
+            "((-(material_thickness_mm + bolt_offset_mm)) + (((head_diameter_mm + head_clearance_mm) / 2) + bolt_hole_edge_relief_mm))"
+          ],
+          [
+            "(-arm_height_mm)",
+            "((-(material_thickness_mm + bolt_offset_mm)) + (((head_diameter_mm + head_clearance_mm) / 2) + bolt_hole_edge_relief_mm))"
+          ],
+          [
+            "(-arm_height_mm)",
+            "((-(material_thickness_mm + bolt_offset_mm)) + 0 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 13,
+        "axis": {
+          "origin": [
+            0.0,
+            "(-(-bolt_y_offset_mm))",
+            "(-(material_thickness_mm + bolt_offset_mm))"
+          ],
+          "dir": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
         "targets": [
           "CornerBracket"
-        ],
-        "position": [
-          "(material_thickness_mm + bolt_offset_mm)",
-          "bolt_y_offset_mm",
-          "(arm_height_mm + (-arm_height_mm))"
-        ],
-        "direction": [
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 14
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": true,
+        "count1": 2,
+        "spacing1": "bolt_spacing_mm",
+        "dir1": [
           0.0,
           0.0,
           1.0
         ],
-        "diameter": "((bolt_diameter_mm + bolt_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
-        "depth": "bolt_hole_edge_relief_mm"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "(-arm_height_mm)",
-          "bolt_y_offset_mm",
-          "(-(material_thickness_mm + bolt_offset_mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": "(head_diameter_mm + head_clearance_mm)",
-        "depth": "head_recess_mm"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((-arm_height_mm) + (-(-head_recess_mm)))",
-          "bolt_y_offset_mm",
-          "(-(material_thickness_mm + bolt_offset_mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": "(bolt_diameter_mm + bolt_clearance_mm)",
-        "type": "countersink",
-        "cs_diameter": "(head_diameter_mm + head_clearance_mm)",
-        "cs_angle": 90.0,
-        "depth": "(arm_height_mm - head_recess_mm)"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "(-arm_height_mm)",
-          "bolt_y_offset_mm",
-          "(-(material_thickness_mm + bolt_offset_mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": "((head_diameter_mm + head_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
-        "depth": "bolt_hole_edge_relief_mm"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((-arm_height_mm) + (-(-arm_height_mm)))",
-          "bolt_y_offset_mm",
-          "(-(material_thickness_mm + bolt_offset_mm))"
-        ],
-        "direction": [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": "((bolt_diameter_mm + bolt_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
-        "depth": "bolt_hole_edge_relief_mm"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm)",
-          "bolt_y_offset_mm",
-          "arm_height_mm"
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": "(head_diameter_mm + head_clearance_mm)",
-        "depth": "head_recess_mm"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm)",
-          "bolt_y_offset_mm",
-          "(arm_height_mm + (-head_recess_mm))"
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": "(bolt_diameter_mm + bolt_clearance_mm)",
-        "type": "countersink",
-        "cs_diameter": "(head_diameter_mm + head_clearance_mm)",
-        "cs_angle": 90.0,
-        "depth": "(arm_height_mm - head_recess_mm)"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm)",
-          "bolt_y_offset_mm",
-          "arm_height_mm"
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": "((head_diameter_mm + head_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
-        "depth": "bolt_hole_edge_relief_mm"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm)",
-          "bolt_y_offset_mm",
-          "(arm_height_mm + (-arm_height_mm))"
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          1.0
-        ],
-        "diameter": "((bolt_diameter_mm + bolt_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
-        "depth": "bolt_hole_edge_relief_mm"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "(-arm_height_mm)",
-          "bolt_y_offset_mm",
-          "(-((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": "(head_diameter_mm + head_clearance_mm)",
-        "depth": "head_recess_mm"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((-arm_height_mm) + (-(-head_recess_mm)))",
-          "bolt_y_offset_mm",
-          "(-((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": "(bolt_diameter_mm + bolt_clearance_mm)",
-        "type": "countersink",
-        "cs_diameter": "(head_diameter_mm + head_clearance_mm)",
-        "cs_angle": 90.0,
-        "depth": "(arm_height_mm - head_recess_mm)"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "(-arm_height_mm)",
-          "bolt_y_offset_mm",
-          "(-((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": "((head_diameter_mm + head_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
-        "depth": "bolt_hole_edge_relief_mm"
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((-arm_height_mm) + (-(-arm_height_mm)))",
-          "bolt_y_offset_mm",
-          "(-((material_thickness_mm + bolt_offset_mm) + bolt_spacing_mm))"
-        ],
-        "direction": [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": "((bolt_diameter_mm + bolt_clearance_mm) + (2 * bolt_hole_edge_relief_mm))",
-        "depth": "bolt_hole_edge_relief_mm"
+        "features": [
+          "Revolve2"
+        ]
       }
     },
     {

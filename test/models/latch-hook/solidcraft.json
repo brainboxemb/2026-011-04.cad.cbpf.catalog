@@ -40,7 +40,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Uitslag haak",
+        "name": "Hook blank",
         "plane": "XY"
       }
     },
@@ -50,41 +50,11 @@
         "points": [
           [
             0,
-            7
+            15.036668970478857
           ],
           [
             0,
-            -7
-          ]
-        ],
-        "closed": false
-      }
-    },
-    {
-      "command": "sketch.arc.three_point",
-      "params": {
-        "start": [
-          0,
-          -7
-        ],
-        "end": [
-          7.209449193419511,
-          -11.485346615558026
-        ],
-        "through": [
-          2.3587167860202474,
-          -11.245423769607552
-        ],
-        "connect": true
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            7.209449193419511,
-            -11.485346615558026
+            -15.036668970478857
           ],
           [
             15.3,
@@ -101,31 +71,25 @@
           [
             15.3,
             7.5
-          ],
-          [
-            7.209449193419511,
-            11.485346615558026
           ]
         ],
-        "closed": false
+        "closed": true
       }
     },
     {
-      "command": "sketch.arc.three_point",
+      "command": "sketch.fillet",
       "params": {
-        "start": [
-          7.209449193419511,
-          11.485346615558026
-        ],
-        "end": [
-          0,
-          7
-        ],
-        "through": [
-          2.3587167860202474,
-          11.245423769607552
-        ],
-        "connect": true
+        "a": "l6",
+        "b": "l1",
+        "radius": 5.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 5.0
       }
     },
     {
@@ -179,7 +143,7 @@
       "params": {
         "center": [
           5,
-          -7
+          -7.0
         ],
         "diameter": 4.3
       }
@@ -189,7 +153,7 @@
       "params": {
         "center": [
           5,
-          7
+          7.0
         ],
         "diameter": 4.3
       }
@@ -219,12 +183,12 @@
         "flip": false,
         "points": [
           [
-            15.9,
+            15.899999999999999,
             -7.5,
             0
           ],
           [
-            15.9,
+            15.899999999999999,
             7.5,
             0
           ]
@@ -265,6 +229,42 @@
       "command": "component.activate",
       "params": {
         "component": 0
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "assembly.mass_properties",
+      "params": {
+        "every_placement": true
+      }
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Galvanized steel"
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "Body1"
       }
     }
   ]

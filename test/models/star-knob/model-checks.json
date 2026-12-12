@@ -1,0 +1,659 @@
+{
+  "profile": "full",
+  "model_checks_execution": "independent",
+  "status": "passed",
+  "tests": [
+    {
+      "name": "test_crown_and_diameter_edits",
+      "status": "passed",
+      "edits": [
+        {
+          "parameter": "head_diameter_mm",
+          "value": 48,
+          "native_response": {
+            "display_value": 48.0,
+            "errors": [],
+            "expression": "48",
+            "name": "head_diameter_mm",
+            "recomputed": 2,
+            "restored": 0,
+            "value": 48.0
+          },
+          "checks": [
+            {
+              "kind": "cylindrical_walls",
+              "body": "Body1",
+              "observed": [
+                {
+                  "center_mm": [
+                    0.0,
+                    0.0
+                  ],
+                  "radius_mm": 14.0,
+                  "axis": "z",
+                  "area_mm2": 1474.7624915245847,
+                  "axial_center_mm": 8.382705014737757,
+                  "centroid_mm": [
+                    4.92232674976113e-16,
+                    -3.9390678524436496e-16,
+                    8.382705014737757
+                  ],
+                  "faces": [
+                    {
+                      "center_mm": [
+                        0.0,
+                        0.0
+                      ],
+                      "radius_mm": 14.0,
+                      "axis_vector": [
+                        0.0,
+                        0.0,
+                        -1.0
+                      ],
+                      "area_mm2": 1474.7624915245847,
+                      "centroid_mm": [
+                        4.92232674976113e-16,
+                        -3.9390678524436496e-16,
+                        8.382705014737757
+                      ]
+                    }
+                  ],
+                  "expected": {
+                    "center_mm": [
+                      0,
+                      0
+                    ],
+                    "radius_mm": 14.0,
+                    "z_interval_mm": [
+                      0,
+                      16.765410029475504
+                    ]
+                  },
+                  "expected_area_mm2": 1474.7624915245847,
+                  "limits": {
+                    "radius_mm": 0.0001,
+                    "center_mm": 0.0001,
+                    "axis_component": 0.0001,
+                    "area_absolute_mm2": 0.01,
+                    "area_relative": 1e-07,
+                    "axial_centroid_mm": 0.0001
+                  }
+                },
+                {
+                  "center_mm": [
+                    0.0,
+                    0.0
+                  ],
+                  "radius_mm": 24.0,
+                  "axis": "z",
+                  "area_mm2": 2412.743157956961,
+                  "axial_center_mm": 24.765410029475497,
+                  "centroid_mm": [
+                    -1.1326936937482464e-15,
+                    -6.400899258941913e-16,
+                    24.765410029475497
+                  ],
+                  "faces": [
+                    {
+                      "center_mm": [
+                        0.0,
+                        0.0
+                      ],
+                      "radius_mm": 24.0,
+                      "axis_vector": [
+                        0.0,
+                        0.0,
+                        -1.0
+                      ],
+                      "area_mm2": 2412.743157956961,
+                      "centroid_mm": [
+                        -1.1326936937482464e-15,
+                        -6.400899258941913e-16,
+                        24.765410029475497
+                      ]
+                    }
+                  ],
+                  "expected": {
+                    "center_mm": [
+                      0,
+                      0
+                    ],
+                    "radius_mm": 24.0,
+                    "z_interval_mm": [
+                      16.765410029475504,
+                      32.765410029475504
+                    ]
+                  },
+                  "expected_area_mm2": 2412.743157956961,
+                  "limits": {
+                    "radius_mm": 0.0001,
+                    "center_mm": 0.0001,
+                    "axis_component": 0.0001,
+                    "area_absolute_mm2": 0.01,
+                    "area_relative": 1e-07,
+                    "axial_centroid_mm": 0.0001
+                  }
+                }
+              ]
+            }
+          ],
+          "change_elapsed_seconds": 0.014680278000000158,
+          "parameters": {
+            "user": {
+              "stem_diameter_mm": {
+                "comment": "",
+                "display_value": 28.0,
+                "error": null,
+                "expression": "28",
+                "favorite": false,
+                "name": "stem_diameter_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 28.0
+              },
+              "overall_height_mm": {
+                "comment": "",
+                "display_value": 35.0,
+                "error": null,
+                "expression": "35",
+                "favorite": false,
+                "name": "overall_height_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 35.0
+              },
+              "crown_radius_mm": {
+                "comment": "",
+                "display_value": 130.0,
+                "error": null,
+                "expression": "130",
+                "favorite": false,
+                "name": "crown_radius_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 130.0
+              },
+              "head_diameter_mm": {
+                "comment": "",
+                "display_value": 48.0,
+                "error": null,
+                "expression": "48",
+                "favorite": false,
+                "name": "head_diameter_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 48.0
+              },
+              "head_rim_height_mm": {
+                "comment": "",
+                "display_value": 16.0,
+                "error": null,
+                "expression": "16",
+                "favorite": false,
+                "name": "head_rim_height_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 16.0
+              }
+            },
+            "all": {
+              "stem_diameter_mm": {
+                "comment": "",
+                "display_value": 28.0,
+                "error": null,
+                "expression": "28",
+                "favorite": false,
+                "name": "stem_diameter_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 28.0
+              },
+              "overall_height_mm": {
+                "comment": "",
+                "display_value": 35.0,
+                "error": null,
+                "expression": "35",
+                "favorite": false,
+                "name": "overall_height_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 35.0
+              },
+              "crown_radius_mm": {
+                "comment": "",
+                "display_value": 130.0,
+                "error": null,
+                "expression": "130",
+                "favorite": false,
+                "name": "crown_radius_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 130.0
+              },
+              "head_diameter_mm": {
+                "comment": "",
+                "display_value": 48.0,
+                "error": null,
+                "expression": "48",
+                "favorite": false,
+                "name": "head_diameter_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 48.0
+              },
+              "head_rim_height_mm": {
+                "comment": "",
+                "display_value": 16.0,
+                "error": null,
+                "expression": "16",
+                "favorite": false,
+                "name": "head_rim_height_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 16.0
+              },
+              "d1": {
+                "comment": "",
+                "display_value": 360.0,
+                "error": null,
+                "expression": "360",
+                "favorite": false,
+                "feature": "Revolve1",
+                "input": "Angle",
+                "name": "d1",
+                "source": "feature",
+                "unit": "deg",
+                "used_by": [],
+                "uses": [],
+                "value": 360.0
+              }
+            }
+          },
+          "geometry": [
+            {
+              "name": "Body1",
+              "closed": true,
+              "volume_mm3": 41303.90712119637,
+              "minimum": [
+                -24.0,
+                -24.0,
+                0.0
+              ],
+              "maximum": [
+                24.0,
+                24.000000000000004,
+                35.0
+              ]
+            }
+          ],
+          "body_count": 1
+        },
+        {
+          "parameter": "crown_radius_mm",
+          "value": 110,
+          "native_response": {
+            "display_value": 110.0,
+            "errors": [],
+            "expression": "110",
+            "name": "crown_radius_mm",
+            "recomputed": 2,
+            "restored": 0,
+            "value": 110.0
+          },
+          "checks": [
+            {
+              "kind": "cylindrical_walls",
+              "body": "Body1",
+              "observed": [
+                {
+                  "center_mm": [
+                    0.0,
+                    0.0
+                  ],
+                  "radius_mm": 14.000000000000002,
+                  "axis": "z",
+                  "area_mm2": 1438.2118983488626,
+                  "axial_center_mm": 8.174947601278582,
+                  "centroid_mm": [
+                    3.167010094026689e-16,
+                    -8.288659230460476e-16,
+                    8.174947601278582
+                  ],
+                  "faces": [
+                    {
+                      "center_mm": [
+                        0.0,
+                        0.0
+                      ],
+                      "radius_mm": 14.0,
+                      "axis_vector": [
+                        0.0,
+                        0.0,
+                        -1.0
+                      ],
+                      "area_mm2": 1438.2118983488626,
+                      "centroid_mm": [
+                        3.167010094026689e-16,
+                        -8.288659230460476e-16,
+                        8.174947601278582
+                      ]
+                    }
+                  ],
+                  "expected": {
+                    "center_mm": [
+                      0,
+                      0
+                    ],
+                    "radius_mm": 14.0,
+                    "z_interval_mm": [
+                      0,
+                      16.349895202557136
+                    ]
+                  },
+                  "expected_area_mm2": 1438.211898348862,
+                  "limits": {
+                    "radius_mm": 0.0001,
+                    "center_mm": 0.0001,
+                    "axis_component": 0.0001,
+                    "area_absolute_mm2": 0.01,
+                    "area_relative": 1e-07,
+                    "axial_centroid_mm": 0.0001
+                  }
+                },
+                {
+                  "center_mm": [
+                    0.0,
+                    0.0
+                  ],
+                  "radius_mm": 24.0,
+                  "axis": "z",
+                  "area_mm2": 2412.743157956961,
+                  "axial_center_mm": 24.349895202557132,
+                  "centroid_mm": [
+                    -8.495202703111847e-16,
+                    1.6813422016575532e-16,
+                    24.349895202557132
+                  ],
+                  "faces": [
+                    {
+                      "center_mm": [
+                        0.0,
+                        0.0
+                      ],
+                      "radius_mm": 24.0,
+                      "axis_vector": [
+                        0.0,
+                        0.0,
+                        -1.0
+                      ],
+                      "area_mm2": 2412.743157956961,
+                      "centroid_mm": [
+                        -8.495202703111848e-16,
+                        1.6813422016575532e-16,
+                        24.349895202557132
+                      ]
+                    }
+                  ],
+                  "expected": {
+                    "center_mm": [
+                      0,
+                      0
+                    ],
+                    "radius_mm": 24.0,
+                    "z_interval_mm": [
+                      16.349895202557136,
+                      32.349895202557136
+                    ]
+                  },
+                  "expected_area_mm2": 2412.743157956961,
+                  "limits": {
+                    "radius_mm": 0.0001,
+                    "center_mm": 0.0001,
+                    "axis_component": 0.0001,
+                    "area_absolute_mm2": 0.01,
+                    "area_relative": 1e-07,
+                    "axial_centroid_mm": 0.0001
+                  }
+                }
+              ]
+            }
+          ],
+          "change_elapsed_seconds": 0.012428521999993336,
+          "parameters": {
+            "user": {
+              "stem_diameter_mm": {
+                "comment": "",
+                "display_value": 28.0,
+                "error": null,
+                "expression": "28",
+                "favorite": false,
+                "name": "stem_diameter_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 28.0
+              },
+              "overall_height_mm": {
+                "comment": "",
+                "display_value": 35.0,
+                "error": null,
+                "expression": "35",
+                "favorite": false,
+                "name": "overall_height_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 35.0
+              },
+              "crown_radius_mm": {
+                "comment": "",
+                "display_value": 110.0,
+                "error": null,
+                "expression": "110",
+                "favorite": false,
+                "name": "crown_radius_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 110.0
+              },
+              "head_diameter_mm": {
+                "comment": "",
+                "display_value": 48.0,
+                "error": null,
+                "expression": "48",
+                "favorite": false,
+                "name": "head_diameter_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 48.0
+              },
+              "head_rim_height_mm": {
+                "comment": "",
+                "display_value": 16.0,
+                "error": null,
+                "expression": "16",
+                "favorite": false,
+                "name": "head_rim_height_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 16.0
+              }
+            },
+            "all": {
+              "stem_diameter_mm": {
+                "comment": "",
+                "display_value": 28.0,
+                "error": null,
+                "expression": "28",
+                "favorite": false,
+                "name": "stem_diameter_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 28.0
+              },
+              "overall_height_mm": {
+                "comment": "",
+                "display_value": 35.0,
+                "error": null,
+                "expression": "35",
+                "favorite": false,
+                "name": "overall_height_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 35.0
+              },
+              "crown_radius_mm": {
+                "comment": "",
+                "display_value": 110.0,
+                "error": null,
+                "expression": "110",
+                "favorite": false,
+                "name": "crown_radius_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 110.0
+              },
+              "head_diameter_mm": {
+                "comment": "",
+                "display_value": 48.0,
+                "error": null,
+                "expression": "48",
+                "favorite": false,
+                "name": "head_diameter_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 48.0
+              },
+              "head_rim_height_mm": {
+                "comment": "",
+                "display_value": 16.0,
+                "error": null,
+                "expression": "16",
+                "favorite": false,
+                "name": "head_rim_height_mm",
+                "source": "user",
+                "unit": "mm",
+                "used_by": [
+                  "Feature:Outer profile"
+                ],
+                "uses": [],
+                "value": 16.0
+              },
+              "d1": {
+                "comment": "",
+                "display_value": 360.0,
+                "error": null,
+                "expression": "360",
+                "favorite": false,
+                "feature": "Revolve1",
+                "input": "Angle",
+                "name": "d1",
+                "source": "feature",
+                "unit": "deg",
+                "used_by": [],
+                "uses": [],
+                "value": 360.0
+              }
+            }
+          },
+          "geometry": [
+            {
+              "name": "Body1",
+              "closed": true,
+              "volume_mm3": 41427.90464855974,
+              "minimum": [
+                -24.0,
+                -24.0,
+                0.0
+              ],
+              "maximum": [
+                24.0,
+                24.000000000000004,
+                35.0
+              ]
+            }
+          ],
+          "body_count": 1
+        }
+      ]
+    }
+  ],
+  "test_selection": "model",
+  "selected_tests": [
+    "test_crown_and_diameter_edits"
+  ]
+}

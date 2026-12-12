@@ -143,7 +143,7 @@
       "command": "solid.box",
       "params": {
         "length": "(rail_inside_width_mm - (2 * rail_clearance_mm))",
-        "width": 16.0,
+        "width": "16 mm",
         "height": "(((rail_top_mm - 2 mm) - rail_clearance_mm) - ((rail_top_mm - 8.4 mm) + rail_clearance_mm))",
         "operation": "new",
         "center": [
@@ -161,7 +161,7 @@
           "Box"
         ],
         "translate": [
-          "(((((-rail_inside_width_mm) / 2) + rail_clearance_mm) + 2 mm) + ((rail_inside_width_mm - (2 * rail_clearance_mm)) / 2))",
+          "2 mm",
           0.0,
           "((rail_top_mm - 8.4 mm) + rail_clearance_mm)"
         ]
@@ -171,7 +171,7 @@
       "command": "solid.box",
       "params": {
         "length": "(rail_opening_mm - (2 * rail_clearance_mm))",
-        "width": 16.0,
+        "width": "16 mm",
         "height": "((((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm) - ((rail_top_mm - 2 mm) - rail_clearance_mm))",
         "operation": "new",
         "center": [
@@ -189,7 +189,7 @@
           "Box3"
         ],
         "translate": [
-          "(((((-rail_opening_mm) / 2) + rail_clearance_mm) + 2 mm) + ((rail_opening_mm - (2 * rail_clearance_mm)) / 2))",
+          "2 mm",
           0.0,
           "((rail_top_mm - 2 mm) - rail_clearance_mm)"
         ]
@@ -210,7 +210,7 @@
       "command": "solid.box",
       "params": {
         "length": 4.0,
-        "width": "((-2 * hinge_axial_clearance_mm) + 8 mm)",
+        "width": "((16 mm - (2 * 4 mm)) - (2 * hinge_axial_clearance_mm))",
         "height": "((rail_top_mm + hinge_height_mm) - (((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm))",
         "operation": "new",
         "center": [
@@ -228,8 +228,8 @@
           "Box6"
         ],
         "translate": [
-          "((-hinge_left_shift_mm) + 2 mm)",
-          "((-4 mm + hinge_axial_clearance_mm) + (((-2 * hinge_axial_clearance_mm) + 8 mm) / 2))",
+          "(2 mm - hinge_left_shift_mm)",
+          0.0,
           "(((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm)"
         ]
       }
@@ -248,11 +248,11 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": "(2 * hinge_outer_radius_mm)",
-        "height": "((-2 * hinge_axial_clearance_mm) + 8 mm)",
+        "diameter": "(hinge_outer_radius_mm * 2)",
+        "height": "((16 mm - (2 * 4 mm)) - (2 * hinge_axial_clearance_mm))",
         "base": [
           0.0,
-          "((-(-(((-2 * hinge_axial_clearance_mm) + 8 mm) * 0.5))) + (((-2 * hinge_axial_clearance_mm) + 8 mm) * -0.5))",
+          "(0 mm - (((16 mm - (2 * 4 mm)) - (2 * hinge_axial_clearance_mm))) * 0.5)",
           0.0
         ],
         "axis": "Y",
@@ -267,8 +267,8 @@
           "Cylinder9"
         ],
         "translate": [
-          "((-hinge_left_shift_mm) + 2 mm)",
-          "(-4 mm + hinge_axial_clearance_mm)",
+          "(2 mm - hinge_left_shift_mm)",
+          0.0,
           "(rail_top_mm + hinge_height_mm)"
         ]
       }
@@ -287,12 +287,12 @@
     {
       "command": "solid.box",
       "params": {
-        "length": "((-((-hinge_left_shift_mm) + 3.75 mm)) + 6.5 mm)",
-        "width": "((-2 * hinge_axial_clearance_mm) + 8 mm)",
+        "length": "(6.5 mm - ((2 mm - hinge_left_shift_mm) + 1.75 mm))",
+        "width": "((16 mm - (2 * 4 mm)) - (2 * hinge_axial_clearance_mm))",
         "height": "(((rail_top_mm + hinge_height_mm) + 2 mm) - (((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm))",
         "operation": "new",
         "center": [
-          0.0,
+          "(-(-((6.5 mm - ((2 mm - hinge_left_shift_mm) + 1.75 mm)) * 0.5)))",
           0.0,
           "(-(-((((rail_top_mm + hinge_height_mm) + 2 mm) - (((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm)) * 0.5)))"
         ],
@@ -306,8 +306,8 @@
           "Box12"
         ],
         "translate": [
-          "(((-hinge_left_shift_mm) + 3.75 mm) + (((-((-hinge_left_shift_mm) + 3.75 mm)) + 6.5 mm) / 2))",
-          "((-4 mm + hinge_axial_clearance_mm) + (((-2 * hinge_axial_clearance_mm) + 8 mm) / 2))",
+          "((2 mm - hinge_left_shift_mm) + 1.75 mm)",
+          0.0,
           "(((rail_top_mm + hinge_height_mm) - hinge_outer_radius_mm) - rail_clearance_mm)"
         ]
       }
@@ -330,7 +330,7 @@
         "height": 20.0,
         "base": [
           0.0,
-          0.0,
+          -10.0,
           0.0
         ],
         "axis": "Y",
@@ -345,8 +345,8 @@
           "Cylinder15"
         ],
         "translate": [
-          "((-hinge_left_shift_mm) + 2 mm)",
-          -10.0,
+          "(2 mm - hinge_left_shift_mm)",
+          0.0,
           "(rail_top_mm + hinge_height_mm)"
         ]
       }
@@ -380,13 +380,13 @@
       "command": "solid.box",
       "params": {
         "length": 11.0,
-        "width": 4.0,
+        "width": "4 mm",
         "height": 3.0,
         "operation": "new",
-        "corner": [
+        "center": [
           -5.5,
-          -2.0,
-          0.0
+          0.0,
+          1.5
         ],
         "body_name": "Box"
       }
@@ -398,7 +398,7 @@
           "Body1"
         ],
         "translate": [
-          "(((-hinge_left_shift_mm) - 9 mm) + 5.5 mm)",
+          "(2 mm - hinge_left_shift_mm)",
           0.0,
           "((rail_top_mm + hinge_height_mm) - 1.5 mm)"
         ]
@@ -407,11 +407,11 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": "(2 * hinge_outer_radius_mm)",
-        "height": 4.0,
+        "diameter": "(hinge_outer_radius_mm * 2)",
+        "height": "4 mm",
         "base": [
           0.0,
-          -2.0,
+          "(0 mm - (4 mm) * 0.5)",
           0.0
         ],
         "axis": "Y",
@@ -426,7 +426,7 @@
           "Cylinder3"
         ],
         "translate": [
-          "((-hinge_left_shift_mm) + 2 mm)",
+          "(2 mm - hinge_left_shift_mm)",
           0.0,
           "(rail_top_mm + hinge_height_mm)"
         ]
@@ -465,7 +465,7 @@
           "Cylinder6"
         ],
         "translate": [
-          "((-hinge_left_shift_mm) + 2 mm)",
+          "(2 mm - hinge_left_shift_mm)",
           0.0,
           "(rail_top_mm + hinge_height_mm)"
         ]
@@ -500,10 +500,10 @@
       "command": "solid.cylinder",
       "params": {
         "diameter": "pin_diameter_mm",
-        "height": 16.5,
+        "height": "(16 mm + 0.5 mm)",
         "base": [
           0.0,
-          0.0,
+          "((-(-((16 mm + 0.5 mm) * 0.5))) + ((16 mm + 0.5 mm) * -0.5))",
           0.0
         ],
         "axis": "Y",
@@ -518,8 +518,8 @@
           "Cylinder"
         ],
         "translate": [
-          "((-hinge_left_shift_mm) + 2 mm)",
-          -8.0,
+          "(2 mm - hinge_left_shift_mm)",
+          "((-16 mm) / 2)",
           "(rail_top_mm + hinge_height_mm)"
         ]
       }
@@ -527,11 +527,11 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 5.0,
-        "height": 1.5,
+        "diameter": "5 mm",
+        "height": "1.5 mm",
         "base": [
           0.0,
-          0.0,
+          "((-(-(1.5 mm * 0.5))) + (1.5 mm * -0.5))",
           0.0
         ],
         "axis": "Y",
@@ -546,8 +546,8 @@
           "Cylinder3"
         ],
         "translate": [
-          "((-hinge_left_shift_mm) + 2 mm)",
-          -9.5,
+          "(2 mm - hinge_left_shift_mm)",
+          "(((-16 mm) / 2) - 1.5 mm)",
           "(rail_top_mm + hinge_height_mm)"
         ]
       }
@@ -615,23 +615,23 @@
       "params": {
         "points": [
           [
-            "((-(profile_inside_width_mm / 2)) + 0.2 mm)",
+            "((2 mm - (profile_inside_width_mm / 2)) - 1.8 mm)",
             "rail_top_mm"
           ],
           [
-            "((-(profile_opening_mm / 2)) + 2 mm)",
+            "(2 mm - (profile_opening_mm / 2))",
             "rail_top_mm"
           ],
           [
-            "((-(profile_opening_mm / 2)) + 2 mm)",
+            "(2 mm - (profile_opening_mm / 2))",
             "(rail_top_mm - 2 mm)"
           ],
           [
-            "((-(profile_inside_width_mm / 2)) + 2 mm)",
+            "(2 mm - (profile_inside_width_mm / 2))",
             "(rail_top_mm - 2 mm)"
           ],
           [
-            "((-(profile_inside_width_mm / 2)) + 2 mm)",
+            "(2 mm - (profile_inside_width_mm / 2))",
             "(rail_top_mm - 8.4 mm)"
           ],
           [
@@ -667,11 +667,11 @@
             "(rail_top_mm - 7.6 mm)"
           ],
           [
-            29.0,
+            29,
             "(rail_top_mm - 7.6 mm)"
           ],
           [
-            29.0,
+            29,
             "(rail_top_mm - 6.8 mm)"
           ],
           [
@@ -691,7 +691,7 @@
             "(rail_top_mm - 10.4 mm)"
           ],
           [
-            "((-(profile_inside_width_mm / 2)) + 0.2 mm)",
+            "((2 mm - (profile_inside_width_mm / 2)) - 1.8 mm)",
             "(rail_top_mm - 10.4 mm)"
           ]
         ],
@@ -823,7 +823,7 @@
           "Body3"
         ],
         "translate": [
-          "(((((-profile_inside_width_mm) / 2) - benchdog_rail_clearance_mm) - (doghole_diameter_mm / 2)) + 0.2 mm)",
+          "((((2 mm - (profile_inside_width_mm / 2)) - 1.8 mm) - benchdog_rail_clearance_mm) - (doghole_diameter_mm / 2))",
           "benchdog_along_position_mm",
           "(rail_top_mm - 10.4 mm)"
         ]
@@ -874,7 +874,7 @@
             0,
             0,
             1,
-            "((-rail_top_mm) + 10.4 mm)"
+            "(10.4 mm - rail_top_mm)"
           ],
           [
             0,
@@ -903,13 +903,13 @@
             0,
             1,
             0,
-            -6.0
+            "(-((16 mm - 4 mm) / 2))"
           ],
           [
             0,
             0,
             1,
-            "((-rail_top_mm) + 10.4 mm)"
+            "(10.4 mm - rail_top_mm)"
           ],
           [
             0,
@@ -938,13 +938,13 @@
             0,
             1,
             0,
-            6.0
+            "((16 mm - 4 mm) / 2)"
           ],
           [
             0,
             0,
             1,
-            "((-rail_top_mm) + 10.4 mm)"
+            "(10.4 mm - rail_top_mm)"
           ],
           [
             0,
@@ -979,7 +979,7 @@
             0,
             0,
             1,
-            "((-rail_top_mm) + 10.4 mm)"
+            "(10.4 mm - rail_top_mm)"
           ],
           [
             0,
@@ -1014,7 +1014,7 @@
             0,
             0,
             1,
-            "((-rail_top_mm) + 10.4 mm)"
+            "(10.4 mm - rail_top_mm)"
           ],
           [
             0,
@@ -1049,7 +1049,7 @@
             0,
             0,
             1,
-            "((-rail_top_mm) + 10.4 mm)"
+            "(10.4 mm - rail_top_mm)"
           ],
           [
             0,

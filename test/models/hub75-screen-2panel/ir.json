@@ -1948,7 +1948,7 @@
                                 {
                                   "point": [
                                     -84.85,
-                                    2
+                                    2.0
                                   ],
                                   "name": "vertex4"
                                 }
@@ -2030,7 +2030,7 @@
                             {
                               "point": [
                                 84.85,
-                                2
+                                2.0
                               ],
                               "name": "vertex4"
                             }
@@ -2613,9 +2613,28 @@
           "target": 0,
           "operation": "at",
           "xyz": [
-            -80,
+            {
+              "type": "binary",
+              "operator": "/",
+              "left": {
+                "type": "negate",
+                "operand": {
+                  "type": "dimensioned_literal",
+                  "value": 160.0,
+                  "unit": "mm"
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 2.0
+              }
+            },
             0,
-            160
+            {
+              "type": "dimensioned_literal",
+              "value": 160.0,
+              "unit": "mm"
+            }
           ],
           "rotation": [
             90.0,
@@ -2633,9 +2652,25 @@
           "target": 2,
           "operation": "at",
           "xyz": [
-            80,
+            {
+              "type": "binary",
+              "operator": "/",
+              "left": {
+                "type": "dimensioned_literal",
+                "value": 160.0,
+                "unit": "mm"
+              },
+              "right": {
+                "type": "literal",
+                "value": 2.0
+              }
+            },
             0,
-            160
+            {
+              "type": "dimensioned_literal",
+              "value": 160.0,
+              "unit": "mm"
+            }
           ],
           "rotation": [
             -90.0,

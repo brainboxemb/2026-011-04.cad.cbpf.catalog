@@ -27,9 +27,24 @@
         "unit": "mm",
         "used_by": [
           "d4",
-          "d6",
           "d7",
+          "d8",
           "Feature:Flex cross"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "above_worktop_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "above_worktop_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d5"
         ],
         "uses": [],
         "value": 20.0
@@ -44,7 +59,7 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d6",
+          "d7",
           "Feature:Flex cross"
         ],
         "uses": [],
@@ -60,10 +75,27 @@
         "source": "user",
         "unit": "",
         "used_by": [
-          "d6"
+          "d7"
         ],
         "uses": [],
         "value": 0.0
+      },
+      "insertion_length_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "insertion_length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12",
+          "d18",
+          "d9"
+        ],
+        "uses": [],
+        "value": 20.0
       },
       "slot_width_mm": {
         "comment": "",
@@ -90,7 +122,10 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d11"
+          "d14",
+          "d15",
+          "d16",
+          "d17"
         ],
         "uses": [],
         "value": 0.5
@@ -123,9 +158,24 @@
         "unit": "mm",
         "used_by": [
           "d4",
-          "d6",
           "d7",
+          "d8",
           "Feature:Flex cross"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "above_worktop_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "above_worktop_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d5"
         ],
         "uses": [],
         "value": 20.0
@@ -140,7 +190,7 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d6",
+          "d7",
           "Feature:Flex cross"
         ],
         "uses": [],
@@ -156,10 +206,27 @@
         "source": "user",
         "unit": "",
         "used_by": [
-          "d6"
+          "d7"
         ],
         "uses": [],
         "value": 0.0
+      },
+      "insertion_length_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "insertion_length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d12",
+          "d18",
+          "d9"
+        ],
+        "uses": [],
+        "value": 20.0
       },
       "slot_width_mm": {
         "comment": "",
@@ -186,9 +253,72 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d11"
+          "d14",
+          "d15",
+          "d16",
+          "d17"
         ],
         "uses": [],
+        "value": 0.5
+      },
+      "d14": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "slot_corner_radius_mm",
+        "favorite": false,
+        "name": "d14",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "slot_corner_radius_mm"
+        ],
+        "value": 0.5
+      },
+      "d15": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "slot_corner_radius_mm",
+        "favorite": false,
+        "name": "d15",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "slot_corner_radius_mm"
+        ],
+        "value": 0.5
+      },
+      "d16": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "slot_corner_radius_mm",
+        "favorite": false,
+        "name": "d16",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "slot_corner_radius_mm"
+        ],
+        "value": 0.5
+      },
+      "d17": {
+        "comment": "",
+        "display_value": 0.5,
+        "error": null,
+        "expression": "slot_corner_radius_mm",
+        "favorite": false,
+        "name": "d17",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "slot_corner_radius_mm"
+        ],
         "value": 0.5
       },
       "d1": {
@@ -259,7 +389,7 @@
         "comment": "",
         "display_value": 18.5,
         "error": null,
-        "expression": "18.5",
+        "expression": "(above_worktop_mm - 1.5 mm)",
         "favorite": false,
         "feature": "Cylinder2",
         "input": "Height",
@@ -267,10 +397,27 @@
         "source": "feature",
         "unit": "mm",
         "used_by": [],
-        "uses": [],
+        "uses": [
+          "above_worktop_mm"
+        ],
         "value": 18.5
       },
       "d6": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Chamfer2",
+        "input": "Distance",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d7": {
         "comment": "",
         "display_value": 10.1,
         "error": null,
@@ -278,7 +425,7 @@
         "favorite": false,
         "feature": "Cone1",
         "input": "Radius",
-        "name": "d6",
+        "name": "d7",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
@@ -289,7 +436,7 @@
         ],
         "value": 10.1
       },
-      "d7": {
+      "d8": {
         "comment": "",
         "display_value": 10.0,
         "error": null,
@@ -297,7 +444,7 @@
         "favorite": false,
         "feature": "Cone1",
         "input": "Top radius",
-        "name": "d7",
+        "name": "d8",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
@@ -306,84 +453,103 @@
         ],
         "value": 10.0
       },
-      "d8": {
+      "d9": {
         "comment": "",
         "display_value": 20.0,
         "error": null,
-        "expression": "20",
+        "expression": "insertion_length_mm",
         "favorite": false,
         "feature": "Cone1",
         "input": "Height",
-        "name": "d8",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "insertion_length_mm"
+        ],
+        "value": 20.0
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "X distance",
+        "name": "d10",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 20.0
+        "value": 0.0
       },
-      "d9": {
+      "d11": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Y distance",
+        "name": "d11",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d12": {
+        "comment": "",
+        "display_value": -20.0,
+        "error": null,
+        "expression": "(-insertion_length_mm)",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Z distance",
+        "name": "d12",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "insertion_length_mm"
+        ],
+        "value": -20.0
+      },
+      "d13": {
         "comment": "",
         "display_value": 1.0,
         "error": null,
         "expression": "1",
         "favorite": false,
-        "feature": "Chamfer2",
+        "feature": "Chamfer3",
         "input": "Distance",
-        "name": "d9",
+        "name": "d13",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 1.0
       },
-      "d10": {
+      "d18": {
         "comment": "",
         "display_value": 16.0,
         "error": null,
-        "expression": "16",
+        "expression": "(insertion_length_mm - 4 mm)",
         "favorite": false,
         "feature": "Extrude1",
         "input": "Distance",
-        "name": "d10",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 16.0
-      },
-      "d11": {
-        "comment": "",
-        "display_value": 0.5,
-        "error": null,
-        "expression": "slot_corner_radius_mm",
-        "favorite": false,
-        "feature": "Fillet1",
-        "input": "Radius",
-        "name": "d11",
+        "name": "d18",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [
-          "slot_corner_radius_mm"
+          "insertion_length_mm"
         ],
-        "value": 0.5
+        "value": 16.0
       },
-      "d12": {
-        "comment": "",
-        "display_value": 0.6,
-        "error": null,
-        "expression": "0.6",
-        "favorite": false,
-        "feature": "Chamfer3",
-        "input": "Distance",
-        "name": "d12",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.6
-      },
-      "d13": {
+      "d19": {
         "comment": "",
         "display_value": 0.6,
         "error": null,
@@ -391,7 +557,7 @@
         "favorite": false,
         "feature": "Extrude2",
         "input": "Distance",
-        "name": "d13",
+        "name": "d19",
         "source": "feature",
         "unit": "mm",
         "used_by": [],

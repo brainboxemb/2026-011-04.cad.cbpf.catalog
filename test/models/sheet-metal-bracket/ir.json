@@ -19,90 +19,60 @@
                       "plane": "XY",
                       "entities": [
                         {
-                          "type": "contour",
-                          "vertices": [
-                            {
-                              "point": [
-                                0,
-                                0
-                              ],
-                              "name": "vertex1"
-                            },
-                            {
-                              "point": [
-                                {
-                                  "type": "parameter",
-                                  "name": "width_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 120.0
-                                  }
-                                },
-                                0
-                              ],
-                              "name": "vertex2"
-                            },
-                            {
-                              "point": [
-                                {
-                                  "type": "parameter",
-                                  "name": "width_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 120.0
-                                  }
-                                },
-                                {
-                                  "type": "parameter",
-                                  "name": "depth_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 60.0
-                                  }
-                                }
-                              ],
-                              "name": "vertex3"
-                            },
-                            {
-                              "point": [
-                                0,
-                                {
-                                  "type": "parameter",
-                                  "name": "depth_mm",
-                                  "unit": "mm",
-                                  "expression": {
-                                    "type": "literal",
-                                    "value": 60.0
-                                  }
-                                }
-                              ],
-                              "name": "vertex4"
+                          "type": "rectangle2d",
+                          "length": {
+                            "type": "parameter",
+                            "name": "width_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 120.0
                             }
-                          ],
-                          "segments": [
-                            {
-                              "type": "line",
-                              "name": "line1"
-                            },
-                            {
-                              "type": "line",
-                              "name": "line2"
-                            },
-                            {
-                              "type": "line",
-                              "name": "line3"
-                            },
-                            {
-                              "type": "line",
-                              "name": "line4"
+                          },
+                          "width": {
+                            "type": "parameter",
+                            "name": "depth_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 60.0
                             }
-                          ],
+                          },
                           "position": [
-                            0,
-                            0
+                            {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "parameter",
+                                "name": "width_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 120.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            },
+                            {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "parameter",
+                                "name": "depth_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 60.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            }
                           ]
                         }
                       ]
@@ -144,18 +114,29 @@
                     0.0
                   ]
                 },
-                "edges": [
-                  [
-                    60.0,
-                    0.0,
-                    2.0
-                  ],
-                  [
-                    60.0,
-                    60.0,
-                    2.0
+                "edges": {
+                  "kind": "union",
+                  "faces": [],
+                  "points": [],
+                  "members": [
+                    {
+                      "kind": "pair",
+                      "faces": [
+                        "top",
+                        "front"
+                      ],
+                      "points": []
+                    },
+                    {
+                      "kind": "pair",
+                      "faces": [
+                        "top",
+                        "back"
+                      ],
+                      "points": []
+                    }
                   ]
-                ],
+                },
                 "height": {
                   "type": "parameter",
                   "name": "long_flange_height_mm",
@@ -184,13 +165,14 @@
                 0.0
               ]
             },
-            "edges": [
-              [
-                120.0,
-                30.0,
-                2.0
-              ]
-            ],
+            "edges": {
+              "kind": "pair",
+              "faces": [
+                "top",
+                "right"
+              ],
+              "points": []
+            },
             "height": {
               "type": "parameter",
               "name": "end_flange_height_mm",
@@ -219,13 +201,14 @@
             0.0
           ]
         },
-        "edges": [
-          [
-            0.0,
-            30.0,
-            2.0
-          ]
-        ],
+        "edges": {
+          "kind": "pair",
+          "faces": [
+            "top",
+            "left"
+          ],
+          "points": []
+        },
         "length": {
           "type": "parameter",
           "name": "hem_length_mm",

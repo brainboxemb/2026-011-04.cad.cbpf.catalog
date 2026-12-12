@@ -104,27 +104,16 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.center",
       "params": {
-        "points": [
-          [
-            0,
-            0
-          ],
-          [
-            "width_mm",
-            0
-          ],
-          [
-            "width_mm",
-            "depth_mm"
-          ],
-          [
-            0,
-            "depth_mm"
-          ]
+        "center": [
+          "(width_mm / 2)",
+          "(depth_mm / 2)"
         ],
-        "closed": true
+        "corner": [
+          "((width_mm / 2) + (width_mm) / 2)",
+          "((depth_mm / 2) + (depth_mm) / 2)"
+        ]
       }
     },
     {
@@ -132,11 +121,29 @@
       "params": {}
     },
     {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 1
+      }
+    },
+    {
       "command": "sheet.flange",
       "params": {
         "type": "base",
         "sketch": 1,
         "rule": "Steel 2mm"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
       }
     },
     {
@@ -162,6 +169,18 @@
       }
     },
     {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
       "command": "sheet.flange",
       "params": {
         "type": "edge",
@@ -176,6 +195,18 @@
         "angle": "end_flange_angle_deg",
         "body": "Body1",
         "position": "inside"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
       }
     },
     {

@@ -617,12 +617,6 @@
       }
     },
     {
-      "command": "model.faces",
-      "params": {
-        "body": "CornerBracket"
-      }
-    },
-    {
       "command": "solid.fillet",
       "params": {
         "body": "CornerBracket",
@@ -646,12 +640,6 @@
     },
     {
       "command": "model.edges",
-      "params": {
-        "body": "CornerBracket"
-      }
-    },
-    {
-      "command": "model.faces",
       "params": {
         "body": "CornerBracket"
       }
@@ -696,12 +684,6 @@
       }
     },
     {
-      "command": "model.faces",
-      "params": {
-        "body": "CornerBracket"
-      }
-    },
-    {
       "command": "solid.chamfer",
       "params": {
         "body": "CornerBracket",
@@ -728,12 +710,6 @@
     },
     {
       "command": "model.edges",
-      "params": {
-        "body": "CornerBracket"
-      }
-    },
-    {
-      "command": "model.faces",
       "params": {
         "body": "CornerBracket"
       }
@@ -889,335 +865,247 @@
       }
     },
     {
-      "command": "solid.hole",
+      "command": "sketch.create",
       "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "(frame_wood_thickness_mm + 12 mm)",
-          0.0,
-          12.0
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": 10.4,
-        "depth": 1.0
+        "name": "Horizontal seat",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
       }
     },
     {
-      "command": "solid.hole",
+      "command": "sketch.line",
       "params": {
-        "targets": [
-          "CornerBracket"
+        "points": [
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 0 mm)",
+            0
+          ],
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 2.9000000000000004 mm)",
+            0
+          ],
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 2.9000000000000004 mm)",
+            0.2
+          ],
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 2.7 mm)",
+            0.2
+          ],
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 2.7 mm)",
+            8.5
+          ],
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 5.2 mm)",
+            11
+          ],
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 5.2 mm)",
+            11.8
+          ],
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 5.4 mm)",
+            11.8
+          ],
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 5.4 mm)",
+            12
+          ],
+          [
+            "((frame_wood_thickness_mm + 12 mm) + 0 mm)",
+            12
+          ]
         ],
-        "position": [
-          "(frame_wood_thickness_mm + 12 mm)",
-          0.0,
-          11.0
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": 5.4,
-        "type": "countersink",
-        "cs_diameter": 10.4,
-        "cs_angle": 90.0,
-        "depth": 11.0
+        "closed": true
       }
     },
     {
-      "command": "solid.hole",
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
       "params": {
+        "sketch": 35,
+        "axis": {
+          "origin": [
+            "(frame_wood_thickness_mm + 12 mm)",
+            0.0,
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
         "targets": [
           "CornerBracket"
-        ],
-        "position": [
-          "(frame_wood_thickness_mm + 12 mm)",
-          0.0,
-          12.0
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": 10.8,
-        "depth": 0.2
+        ]
       }
     },
     {
-      "command": "solid.hole",
+      "command": "timeline.inspect",
       "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "(frame_wood_thickness_mm + 12 mm)",
+        "feature": 36
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 18,
+        "dir1": [
+          1.0,
           0.0,
           0.0
         ],
-        "direction": [
+        "features": [
+          "Revolve1"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Vertical seat",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 0 mm)"
+          ],
+          [
+            0,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 2.9000000000000004 mm)"
+          ],
+          [
+            -0.2,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 2.9000000000000004 mm)"
+          ],
+          [
+            -0.2,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 2.7 mm)"
+          ],
+          [
+            -8.5,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 2.7 mm)"
+          ],
+          [
+            -11,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 5.2 mm)"
+          ],
+          [
+            -11.8,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 5.2 mm)"
+          ],
+          [
+            -11.8,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 5.4 mm)"
+          ],
+          [
+            -12,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 5.4 mm)"
+          ],
+          [
+            -12,
+            "((-(frame_wood_thickness_mm + 12 mm)) + 0 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 38,
+        "axis": {
+          "origin": [
+            0.0,
+            0.0,
+            "(-(frame_wood_thickness_mm + 12 mm))"
+          ],
+          "dir": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "CornerBracket"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 39
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": true,
+        "count1": 2,
+        "spacing1": 18,
+        "dir1": [
           0.0,
           0.0,
           1.0
         ],
-        "diameter": 5.800000000000001,
-        "depth": 0.2
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          -12.0,
-          0.0,
-          "(-(frame_wood_thickness_mm + 12 mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": 10.4,
-        "depth": 1.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          -11.0,
-          0.0,
-          "(-(frame_wood_thickness_mm + 12 mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": 5.4,
-        "type": "countersink",
-        "cs_diameter": 10.4,
-        "cs_angle": 90.0,
-        "depth": 11.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          -12.0,
-          0.0,
-          "(-(frame_wood_thickness_mm + 12 mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": 10.8,
-        "depth": 0.2
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          0.0,
-          0.0,
-          "(-(frame_wood_thickness_mm + 12 mm))"
-        ],
-        "direction": [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": 5.800000000000001,
-        "depth": 0.2
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((frame_wood_thickness_mm + 12 mm) + 18 mm)",
-          0.0,
-          12.0
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": 10.4,
-        "depth": 1.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((frame_wood_thickness_mm + 12 mm) + 18 mm)",
-          0.0,
-          11.0
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": 5.4,
-        "type": "countersink",
-        "cs_diameter": 10.4,
-        "cs_angle": 90.0,
-        "depth": 11.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((frame_wood_thickness_mm + 12 mm) + 18 mm)",
-          0.0,
-          12.0
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        "diameter": 10.8,
-        "depth": 0.2
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          "((frame_wood_thickness_mm + 12 mm) + 18 mm)",
-          0.0,
-          0.0
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          1.0
-        ],
-        "diameter": 5.800000000000001,
-        "depth": 0.2
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          -12.0,
-          0.0,
-          "(-((frame_wood_thickness_mm + 12 mm) + 18 mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": 10.4,
-        "depth": 1.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          -11.0,
-          0.0,
-          "(-((frame_wood_thickness_mm + 12 mm) + 18 mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": 5.4,
-        "type": "countersink",
-        "cs_diameter": 10.4,
-        "cs_angle": 90.0,
-        "depth": 11.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          -12.0,
-          0.0,
-          "(-((frame_wood_thickness_mm + 12 mm) + 18 mm))"
-        ],
-        "direction": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": 10.8,
-        "depth": 0.2
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "CornerBracket"
-        ],
-        "position": [
-          0.0,
-          0.0,
-          "(-((frame_wood_thickness_mm + 12 mm) + 18 mm))"
-        ],
-        "direction": [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        "diameter": 5.800000000000001,
-        "depth": 0.2
+        "features": [
+          "Revolve2"
+        ]
       }
     },
     {
@@ -1245,7 +1133,7 @@
       "command": "component.create",
       "params": {
         "name": "GlassStrip",
-        "parent": 51,
+        "parent": 41,
         "activate": true
       }
     },
@@ -1291,15 +1179,15 @@
             0
           ],
           [
-            "(opening_width_mm / 2)",
+            "((-(opening_width_mm / 2)) + opening_width_mm)",
             0
           ],
           [
-            "((opening_width_mm / 2) - glazing_wood_width_mm)",
+            "(((-(opening_width_mm / 2)) + opening_width_mm) + (-glazing_wood_width_mm))",
             "glazing_wood_width_mm"
           ],
           [
-            "((-(opening_width_mm / 2)) + glazing_wood_width_mm)",
+            "((((-(opening_width_mm / 2)) + opening_width_mm) + (-glazing_wood_width_mm)) + (-(opening_width_mm - (2 * glazing_wood_width_mm))))",
             "glazing_wood_width_mm"
           ]
         ],
@@ -1313,7 +1201,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 55,
+        "sketch": 45,
         "direction": "negative",
         "operation": "new",
         "distance": "glazing_wood_depth_mm"
@@ -1343,14 +1231,14 @@
     {
       "command": "component.activate",
       "params": {
-        "component": 51
+        "component": 41
       }
     },
     {
       "command": "component.create",
       "params": {
         "name": "GlassStrip",
-        "parent": 51,
+        "parent": 41,
         "activate": true
       }
     },
@@ -1396,15 +1284,15 @@
             0
           ],
           [
-            "(opening_height_mm / 2)",
+            "((-(opening_height_mm / 2)) + opening_height_mm)",
             0
           ],
           [
-            "((opening_height_mm / 2) - glazing_wood_width_mm)",
+            "(((-(opening_height_mm / 2)) + opening_height_mm) + (-glazing_wood_width_mm))",
             "glazing_wood_width_mm"
           ],
           [
-            "((-(opening_height_mm / 2)) + glazing_wood_width_mm)",
+            "((((-(opening_height_mm / 2)) + opening_height_mm) + (-glazing_wood_width_mm)) + (-(opening_height_mm - (2 * glazing_wood_width_mm))))",
             "glazing_wood_width_mm"
           ]
         ],
@@ -1418,7 +1306,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 59,
+        "sketch": 49,
         "direction": "negative",
         "operation": "new",
         "distance": "glazing_wood_depth_mm"
@@ -1448,7 +1336,7 @@
     {
       "command": "component.activate",
       "params": {
-        "component": 51
+        "component": 41
       }
     },
     {
@@ -1468,14 +1356,14 @@
     {
       "command": "solid.box",
       "params": {
-        "length": "840 mm",
-        "width": "4 mm",
-        "height": "360 mm",
+        "length": 840.0,
+        "width": 4.0,
+        "height": 360.0,
         "operation": "new",
-        "center": [
+        "corner": [
+          -420.0,
           0.0,
-          "(-(-(4 mm * 0.5)))",
-          "(-(-(360 mm * 0.5)))"
+          0.0
         ],
         "body_name": "Box"
       }
@@ -1588,13 +1476,13 @@
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 54
+        "occurrence": 44
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 58
+        "occurrence": 48
       }
     },
     {
@@ -1609,7 +1497,7 @@
         "move_grounded": true,
         "matrix": [
           [
-            1.0,
+            -1.0,
             0.0,
             0.0,
             -320.0
@@ -1617,8 +1505,8 @@
           [
             0.0,
             0.0,
-            -1.0,
-            "(panel_recess_depth_mm + 14.5 mm)"
+            1.0,
+            "panel_recess_depth_mm"
           ],
           [
             0.0,
@@ -1639,7 +1527,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 64,
+        "occurrence": 54,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1652,12 +1540,12 @@
           [
             0.0,
             0.0,
-            -1.0,
-            "(panel_recess_depth_mm + 14.5 mm)"
+            1.0,
+            "panel_recess_depth_mm"
           ],
           [
             0.0,
-            1.0,
+            -1.0,
             0.0,
             "(frame_wood_thickness_mm + (opening_height_mm / 2))"
           ],
@@ -1674,12 +1562,12 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 65,
+        "occurrence": 55,
         "capture": true,
         "move_grounded": true,
         "matrix": [
           [
-            1.0,
+            -1.0,
             0.0,
             0.0,
             0.0
@@ -1687,8 +1575,8 @@
           [
             0.0,
             0.0,
-            -1.0,
-            "(panel_recess_depth_mm + 14.5 mm)"
+            1.0,
+            "panel_recess_depth_mm"
           ],
           [
             0.0,
@@ -1709,7 +1597,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 66,
+        "occurrence": 56,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1722,12 +1610,12 @@
           [
             0.0,
             0.0,
-            -1.0,
-            "(panel_recess_depth_mm + 14.5 mm)"
+            1.0,
+            "panel_recess_depth_mm"
           ],
           [
             0.0,
-            1.0,
+            -1.0,
             0.0,
             "(frame_wood_thickness_mm + (opening_height_mm / 2))"
           ],
@@ -1744,12 +1632,12 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 67,
+        "occurrence": 57,
         "capture": true,
         "move_grounded": true,
         "matrix": [
           [
-            1.0,
+            -1.0,
             0.0,
             0.0,
             320.0
@@ -1757,8 +1645,8 @@
           [
             0.0,
             0.0,
-            -1.0,
-            "(panel_recess_depth_mm + 14.5 mm)"
+            1.0,
+            "panel_recess_depth_mm"
           ],
           [
             0.0,
@@ -1814,7 +1702,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 68,
+        "occurrence": 58,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1954,7 +1842,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 69,
+        "occurrence": 59,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1989,7 +1877,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 70,
+        "occurrence": 60,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2024,7 +1912,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 71,
+        "occurrence": 61,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2059,7 +1947,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 72,
+        "occurrence": 62,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2094,7 +1982,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 73,
+        "occurrence": 63,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2129,7 +2017,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 74,
+        "occurrence": 64,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2164,7 +2052,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 75,
+        "occurrence": 65,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2199,7 +2087,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 54,
+        "occurrence": 44,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2234,7 +2122,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 76,
+        "occurrence": 66,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2269,7 +2157,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 58,
+        "occurrence": 48,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2304,7 +2192,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 77,
+        "occurrence": 67,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2339,7 +2227,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 62,
+        "occurrence": 52,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2374,6 +2262,52 @@
     {
       "command": "component.list",
       "params": {}
+    },
+    {
+      "command": "explode.create",
+      "params": {
+        "name": "Assembly review",
+        "moves": [
+          {
+            "occurrence": 42,
+            "translate": [
+              0,
+              -960,
+              0
+            ]
+          },
+          {
+            "occurrence": 52,
+            "translate": [
+              0,
+              -640,
+              0
+            ]
+          },
+          {
+            "occurrence": 4,
+            "translate": [
+              0,
+              -320,
+              0
+            ]
+          },
+          {
+            "occurrence": 25,
+            "translate": [
+              0,
+              300,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "explode.show",
+      "params": {
+        "view": null
+      }
     },
     {
       "command": "component.list",

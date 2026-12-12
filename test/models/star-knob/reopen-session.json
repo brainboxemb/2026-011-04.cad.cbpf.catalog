@@ -1,0 +1,363 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"cefb247e391c8ad97a2f2937ce2b7acf-1\",\n  \"revision\": 2682100777915125\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"cefb247e391c8ad97a2f2937ce2b7acf-2\",\n  \"revision\": 2682100777915127\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/star-knob/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 2,\n  \"name\": \"model\",\n  \"path\": \"/output/models/star-knob/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          22.0,\n          22.0,\n          35.0\n        ],\n        \"min\": [\n          -22.0,\n          -22.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 5,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 36302.2075230375\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 36302.2075230375\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 5,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 28.0,\n      \"error\": null,\n      \"expression\": \"28\",\n      \"favorite\": false,\n      \"name\": \"stem_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 28.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 35.0,\n      \"error\": null,\n      \"expression\": \"35\",\n      \"favorite\": false,\n      \"name\": \"overall_height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 35.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 130.0,\n      \"error\": null,\n      \"expression\": \"130\",\n      \"favorite\": false,\n      \"name\": \"crown_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 130.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 44.0,\n      \"error\": null,\n      \"expression\": \"44\",\n      \"favorite\": false,\n      \"name\": \"head_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 44.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 16.0,\n      \"error\": null,\n      \"expression\": \"16\",\n      \"favorite\": false,\n      \"name\": \"head_rim_height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 16.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 6,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 28.0,\n      \"error\": null,\n      \"expression\": \"28\",\n      \"favorite\": false,\n      \"name\": \"stem_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 28.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 35.0,\n      \"error\": null,\n      \"expression\": \"35\",\n      \"favorite\": false,\n      \"name\": \"overall_height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 35.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 130.0,\n      \"error\": null,\n      \"expression\": \"130\",\n      \"favorite\": false,\n      \"name\": \"crown_radius_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 130.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 44.0,\n      \"error\": null,\n      \"expression\": \"44\",\n      \"favorite\": false,\n      \"name\": \"head_diameter_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 44.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 16.0,\n      \"error\": null,\n      \"expression\": \"16\",\n      \"favorite\": false,\n      \"name\": \"head_rim_height_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"Feature:Outer profile\"\n      ],\n      \"uses\": [],\n      \"value\": 16.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 360.0,\n      \"error\": null,\n      \"expression\": \"360\",\n      \"favorite\": false,\n      \"feature\": \"Revolve1\",\n      \"input\": \"Angle\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"deg\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 360.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 2211.681228127215,\n      \"centroid\": [\n        -1.3901240786910301e-15,\n        -1.5445823096567002e-16,\n        25.12493902437577\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          0.0,\n          0.0,\n          33.12493902437574\n        ],\n        \"radius\": 22.0\n      },\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F4:side:l4\",\n      \"plane_normal\": null,\n      \"point\": [\n        14.557431297035146,\n        -16.494883874465486,\n        26.886541229386097\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 1506.3883137002556,\n      \"centroid\": [\n        -1.2283687548791147e-16,\n        1.2348649357943407e-15,\n        8.562469512187889\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          0.0,\n          0.0,\n          17.124939024375742\n        ],\n        \"radius\": 14.0\n      },\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F4:side:l2\",\n      \"plane_normal\": null,\n      \"point\": [\n        13.558655082160453,\n        3.4875309838056667,\n        3.318718114297381\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 615.7521601035994,\n      \"centroid\": [\n        -1.2775803768814511e-16,\n        2.3228734125117292e-17,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F4:side:l1\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -3.9200427652096073,\n        -2.6368953849675125,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 904.7786842338602,\n      \"centroid\": [\n        -3.161688811474298e-16,\n        6.20481429251831e-16,\n        17.124939024375752\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F4:side:l3\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -15.734436979949377,\n        -8.16417118056272,\n        17.124939024375745\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1531.5762243740646,\n      \"centroid\": [\n        -3.7386841127433137e-16,\n        4.731772080190756e-17,\n        33.98461212012637\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F4:side:a1\",\n      \"plane_normal\": null,\n      \"point\": [\n        13.978595042113232,\n        15.760315854021057,\n        33.281765363710605\n      ],\n      \"sphere\": {\n        \"center\": [\n          0.0,\n          0.0,\n          -95.00000000000108\n        ],\n        \"radius\": 130.00000000000108\n      },\n      \"surface_type\": \"sphere\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
