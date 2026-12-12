@@ -42,8 +42,8 @@ def collect_results(scope: Path, plan: dict) -> dict:
         if ready:
             if _read(marker) != {"schema": 1, "id": model_id}:
                 raise ValueError("Invalid TEST preview marker")
-            if observed.get("status") not in {"passed", "failed"}:
-                raise ValueError("TEST preview lacks a completed verification result")
+            if observed.get("status") not in {"passed", "failed", "not_started", "pending"}:
+                raise ValueError("TEST preview lacks a verification record")
             if observed["status"] == "failed" and observed.get("failure_stage") != "verification":
                 raise ValueError("Failed export cannot be marked as a completed preview")
             files = [row["commands"], *row["native"].values(),
@@ -57,7 +57,8 @@ def collect_results(scope: Path, plan: dict) -> dict:
         error = observed.get("error", {})
         result[model_id] = {
             "build_status": "passed" if ready else "failed" if observed else "not_run",
-            "verification_status": observed["status"] if ready else "not_run",
+            "verification_status": (observed["status"] if ready and observed["status"] in
+                                    {"passed", "failed"} else "not_run"),
             "failure_stage": observed.get("failure_stage"),
             "message": str(error.get("message", ""))[:2000],
         }
