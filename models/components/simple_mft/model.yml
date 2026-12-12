@@ -17,9 +17,10 @@ stages:
   - Chamfer — four external 20 × 20 mm plan-view corners
   - Dog hole — revolve one radial profile with the 1 mm top lead-in and subtract it
   - Rectangular feature pattern — 9 × 7 grid with 17 omitted positions (12 diagonal, 5 central), leaving 46 finished holes
-  - Clamp slots — one master slot, one sketch pattern and three mirrors create eight slot profiles
-  - Through-all cut — subtract the eight slots without cutting redundant holes
-  - Slot chamfer — bevel only the eight top slot rims by the shared 1 mm lead-in
+  - Clamp slot — draw and cut one diagonal slot through the worktop
+  - Slot chamfer — bevel only its four top edges by the shared 1 mm lead-in
+  - Linear feature pattern — repeat the cut and chamfer together
+  - Feature mirrors — reflect the finished pair, then the four upper slots to create eight openings
 extra_views:
   title: Reference and 2D expectation
   note: The 76 mm pitch, 20 mm corner cuts and ≈104 × 24 mm Slot dimensions are photo-based estimates, not manufacturer specifications.

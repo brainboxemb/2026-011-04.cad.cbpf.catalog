@@ -6,10 +6,7 @@ intentionally deferred until the actual worktop has been measured.
 
 from math import sqrt
 
-from cbpf import (
-    BOTTOM, Axis, Box, Close, Edges, Faces, Left, LineBy, Path2D, Plane,
-    Right, Sketch, SlotCenterToCenter2D, Start, Up, Vector, component, feature,
-)
+from cbpf import *
 
 
 @component
@@ -87,36 +84,38 @@ class SimpleMFT:
         )
 
     def _clamp_slots(self, board):
-        """Cut eight slots at the reserved diagonal positions."""
+        """Cut and chamfer one slot, then repeat the finished opening."""
         pitch_mm = self.hole_pitch_mm
         # Inner slot begins at grid ring 1. Outer slot ends at ring 3.
-        # One native seed, one diagonal linear pattern, three mirrors.
         along_axis = self.SLOT_CENTER_DISTANCE_MM / sqrt(2)
         slot_spacing_mm = 2 * sqrt(2) * pitch_mm - self.SLOT_CENTER_DISTANCE_MM
 
-        with Sketch("Clamp slots", plane=board.face(Faces.TOP)) as slots:
-            master_slot = SlotCenterToCenter2D(
-                (0, 0),
-                (along_axis, along_axis),
-                self.SLOT_WIDTH_MM,
+        with Sketch("Clamp slot", plane=board.face(Faces.TOP)) as slot:
+            SlotCenterToCenter2D(
+                (0, 0), (along_axis, along_axis), self.SLOT_WIDTH_MM,
             ).move(x=pitch_mm, y=pitch_mm)
 
-            upper_right = slots.linear_pattern(
-                master_slot,
-                count=2,
-                spacing=slot_spacing_mm,
-                direction=Vector(1, 1, 0),
-            )
-            upper_left = slots.mirror(upper_right, Axis.Y)
-            slots.mirror(upper_right, Axis.X)
-            slots.mirror(upper_left, Axis.X)
-
-        slot_cut = slots.extrude(through_all=True)
-        with feature("Clamp slots"):
+        slot_cut = slot.extrude(through_all=True)
+        with feature("Clamp slot"):
             board = board - slot_cut
 
-        # Select only the top rims created by the slot cut.
-        return board.chamfer(
+        finished_slot = board.chamfer(
             self.hole_chamfer_mm,
-            edges=Edges.from_operation("Clamp slots", faces=(Faces.TOP,)),
+            edges=Edges.from_operation("Clamp slot", faces=(Faces.TOP,)),
+        )
+
+        # Repeat both operations together. The original slot stays in place.
+        upper_right = finished_slot.linear_pattern(
+            [slot_cut, finished_slot],
+            count=2,
+            spacing=slot_spacing_mm,
+            direction=Vector(1, 1, 0),
+        )
+
+        # Reflect the two finished slots, then the four upper slots.
+        upper_half = upper_right.mirror(
+            Plane.YZ, source=[slot_cut, finished_slot, upper_right],
+        )
+        return upper_half.mirror(
+            Plane.XZ, source=[slot_cut, finished_slot, upper_right, upper_half],
         )
