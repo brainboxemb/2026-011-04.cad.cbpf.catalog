@@ -312,6 +312,15 @@ groups:
             detail.write_text(test_html + status_html)
             verify(repo=repo, site=site, build_scope=build)
 
+            # Ordered reviews link to the exact run attempt, not a mutable latest run.
+            plan["review_run"] = {"id": 123456789, "number": 42, "attempt": 2}
+            (build / "build-plan.json").write_text(json.dumps(plan))
+            with self.assertRaisesRegex(PagesVerificationError, "missing exact TEST CI run link"):
+                verify(repo=repo, site=site, build_scope=build)
+            review_link = '<a href="https://github.com/owner/repo/actions/runs/123456789/attempts/2">CI run 42 · attempt 2</a>'
+            detail.write_text(test_html + status_html + review_link)
+            verify(repo=repo, site=site, build_scope=build)
+
             # A failed build may show an earlier preview, never as current output.
             row["built_source_sha"] = "b" * 40
             row["built_toolchain"] = {"forge": {"version": "old"},
@@ -319,7 +328,7 @@ groups:
             row["review"].update(preview="stale", build_status="failed",
                                  verification_status="not_run")
             (build / "build-plan.json").write_text(json.dumps(plan))
-            stale_html = test_html + "TEST review · Build: failed · Verification: not_run"
+            stale_html = test_html + "TEST review · Build: failed · Verification: not_run" + review_link
             detail.write_text(stale_html)
             with self.assertRaisesRegex(PagesVerificationError, "stale preview has no provenance"):
                 verify(repo=repo, site=site, build_scope=build)
@@ -335,7 +344,7 @@ groups:
                            '<code>test</code> · <div data-cad-source-file="scpf/geometry.py"></div> · '
                            'TEST review · Build: failed · Verification: not_run · '
                            'No durable model preview is available.')
-            detail.write_text(unavailable)
+            detail.write_text(unavailable + review_link)
             verify(repo=repo, site=site, build_scope=build)
             row["native"]["png"] = native["png"]
             (build / "build-plan.json").write_text(json.dumps(plan))
