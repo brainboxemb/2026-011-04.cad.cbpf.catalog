@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #437 / Step0046 / Change 0148: resume Star Knob on S146 in tutorial order. Correct head diameter to 54 mm, then create R17 grip relief, 22 mm inward radius, 40 mm extrusion cut and sixfold Z feature pattern. Retain the radius-derived arc pending CBPF #957. Draft TEST only; bore and edge finishing deferred.
+- #437 / Step0046 / Change 0148: current Star Knob review complete on draft #438. Yellow display, six grip reliefs, lower finishing before centered blind bore. Keep on TEST; resume after CBPF #957 (crown arc), #967 and SCPF #1070 (drill point), #968 (bottom face/datum) and #972 (named revolve edges). The model source lists all related issues. No permanent activation.
 
 - #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
 
