@@ -7,57 +7,137 @@
   },
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
-    "snapshot": "step0139",
-    "version": "242fa0f5c08fbdad76bca3350ce2688b62c3aefe"
+    "snapshot": "step0146",
+    "version": "dddcf95ac88626672de7df427291d2bd9f04e147"
   },
   "models": [
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "0e6ceca5b51e6c24ea6bb6479f968ec60260b52f",
-      "commands": "models/star-knob/solidcraft.json",
+      "built_source_sha": "57c6023dbcd0ff7749ee9f3f07d78326bafdd957",
+      "commands": "models/simple-mft/solidcraft.json",
       "dependencies": [],
       "drawings": [],
       "execution_dependencies": [],
-      "id": "star-knob",
-      "model_tests": {
-        "model": [
-          "test_crown_and_diameter_edits"
-        ],
-        "regression": [
-          "test_crown_and_diameter_edits"
-        ]
-      },
+      "id": "simple-mft",
       "native": {
-        "png": "models/star-knob/model.png",
-        "sc": "models/star-knob/model.sc",
-        "step": "models/star-knob/model.step",
+        "png": "models/simple-mft/model.png",
+        "sc": "models/simple-mft/model.sc",
+        "step": "models/simple-mft/model.step",
         "stl": null
       },
-      "owner": "star-knob",
-      "priority": 10,
-      "root": "models/basic/star_knob",
+      "owner": "simple-mft",
+      "priority": 20,
+      "root": "models/components/simple_mft",
       "snapshot": {
         "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/simple_mft/cbpf/model.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "57c6023dbcd0ff7749ee9f3f07d78326bafdd957",
+      "commands": "models/simple-mft-assembly/solidcraft.json",
+      "dependencies": [
+        "simple-mft",
+        "guide-rail",
+        "mounting-rail-m8",
+        "flex-bench-dog",
+        "mft-rail-corner-bracket",
+        "mft-rail-corner-insert"
+      ],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "simple-mft-assembly",
+      "native": {
+        "png": "models/simple-mft-assembly/model.png",
+        "sc": "models/simple-mft-assembly/model.sc",
+        "step": "models/simple-mft-assembly/model.step",
+        "stl": null
+      },
+      "owner": "simple-mft-assembly",
+      "priority": 40,
+      "root": "models/assemblies/simple_mft_assembly",
+      "snapshot": {
+        "camera": {
+          "distance": 1250,
+          "fov": 0,
+          "pitch": 0.55,
+          "target": [
+            90,
+            0,
+            0
+          ],
+          "yaw": -0.65
+        }
       },
       "snapshots": [
         {
           "camera": {
-            "distance": 100,
+            "distance": 2050,
             "fov": 0,
-            "pitch": 0,
+            "pitch": 0.35,
             "target": [
+              40,
               0,
+              150
+            ],
+            "yaw": -0.75
+          },
+          "exploded_view": "Assembly review",
+          "name": "exploded.png",
+          "path": "models/simple-mft-assembly/exploded.png"
+        },
+        {
+          "camera": {
+            "distance": 1250,
+            "fov": 0,
+            "pitch": 1.5,
+            "target": [
+              97.5,
               0,
-              17.5
+              0
             ],
             "yaw": 0
           },
-          "name": "side.png",
-          "path": "models/star-knob/side.png"
+          "name": "support-rails-top.png",
+          "path": "models/simple-mft-assembly/support-rails-top.png"
+        },
+        {
+          "camera": {
+            "distance": 720,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              500,
+              0,
+              -5
+            ],
+            "yaw": 1.5708
+          },
+          "name": "support-rails-right.png",
+          "path": "models/simple-mft-assembly/support-rails-right.png"
+        },
+        {
+          "camera": {
+            "distance": 750,
+            "fov": 0,
+            "pitch": -0.55,
+            "target": [
+              -350,
+              0,
+              -13.5
+            ],
+            "yaw": -0.75
+          },
+          "name": "support-corners-underneath.png",
+          "path": "models/simple-mft-assembly/support-corners-underneath.png"
         }
       ],
-      "source": "models/basic/star_knob/cbpf/model.py",
+      "source": "models/assemblies/simple_mft_assembly/cbpf/model.py",
       "verification": "full"
     }
   ],
@@ -70,7 +150,7 @@
     "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
     "version": "0.61.0"
   },
-  "source_ref": "issue/437-star-knob-revolve",
-  "source_sha": "0e6ceca5b51e6c24ea6bb6479f968ec60260b52f",
+  "source_ref": "issue/433-mft-opening-chamfers-dev",
+  "source_sha": "57c6023dbcd0ff7749ee9f3f07d78326bafdd957",
   "verification": "full"
 }
