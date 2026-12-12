@@ -1,5 +1,7 @@
 # Controlled changes
 
+Read the mandatory [change-report authoring skill](../../../.agents/skills/change-report-authoring/SKILL.md) before writing or reviewing a change record.
+
 Every substantive change starts with a uniquely numbered NNNN-topic.md record: objective, scope and non-scope, requirements/design impact, dependencies, ordered implementation and verification checkpoints, SMART acceptance criteria, status and actual evidence. Link PRs and issues. Never reuse numbers. New records are prospective; 0001–0013 are retrospective inventory IDs, assigned alphabetically, not historical sequence. Original records are byte-identical; legacy paths link here.
 
 | Original record | Canonical record |
@@ -149,4 +151,14 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Revolved HUB75 stepped locators | [0144-coupler-revolved-locators.md](0144-coupler-revolved-locators.md) |
 | Show shared HUB75 coupler sources | [0145-coupler-presentation-sources.md](0145-coupler-presentation-sources.md) |
 | Remove five central MFT dog holes | [0146-mft-central-cross.md](0146-mft-central-cross.md) |
-| Consistent MFT opening chamfers | [0147-mft-opening-chamfers.md](0147-mft-opening-chamfers.md) |
+| Consistent 1 mm upper opening chamfers | [0147-mft-opening-chamfers.md](0147-mft-opening-chamfers.md) |
+| Owner-authorized rolling TEST publication | [0149-activate-test-publication.md](0149-activate-test-publication.md) |
+| Readable change-report authoring skill | [0150-change-report-authoring.md](0150-change-report-authoring.md) |
+| Separate TEST publication from CAD builds | [0151-separate-test-publication.md](0151-separate-test-publication.md) |
+| Check unchanged CAD inputs after report edits | [0152-promotion-input-proof.md](0152-promotion-input-proof.md) |
+| Reuse full CAD results after report edits | [0153-reuse-report-only-evidence.md](0153-reuse-report-only-evidence.md) |
+| Keep full promotion evidence through MAIN build | [0154-retain-promotion-proof.md](0154-retain-promotion-proof.md) |
+| Retain completed CAD build plan | [0155-retain-completed-plan.md](0155-retain-completed-plan.md) |
+| Check published MAIN CAD output for reuse | [0156-check-published-main-output.md](0156-check-published-main-output.md) |
+| Reuse unchanged MAIN model files after promotion | [0157-reuse-main-model-files.md](0157-reuse-main-model-files.md) |
+| Publish successful model builds to TEST automatically | [0158-automatic-test-publication.md](0158-automatic-test-publication.md) |

@@ -1,3 +1,4 @@
+import json
 import os
 import tempfile
 import unittest
@@ -117,6 +118,143 @@ class VerificationModeTests(unittest.TestCase):
             verification_mode(self.project(), "feature/test", self.selection("focused"))
         with self.assertRaises(ValueError):
             verification_mode(self.project(), "feature/test", self.selection("regression"))
+
+    @patch.dict(os.environ, {"GITHUB_EVENT_NAME": "pull_request",
+                             "GITHUB_BASE_REF": "main"}, clear=True)
+    def test_promotion_ignores_root_work_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "build.yml").write_text(
+                "schema: 1\nbranch: dev\nmodules: []\nmodels: []\ntasks: [test]\n",
+                encoding="utf-8")
+            selected = _selection(repo, self.project(), "dev", (), ())
+            self.assertIsNone(selected.modules)
+            self.assertIsNone(selected.models)
+            self.assertEqual(selected.tasks, ("test", "build"))
+            self.assertEqual(verification_mode(self.project(), "dev", selected), "full")
+            stable = _selection(repo, self.project(), "main", (), ())
+            self.assertIsNone(stable.models)
+            self.assertEqual(stable.tasks, ("test", "build"))
+
+    def test_main_retains_reused_proof_only_after_successful_execution(self):
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reused = {"receipt": {}, "stable_source_sha": "target"}
+            for failed in (False, True):
+                with self.subTest(failed=failed), \
+                     patch.dict(os.environ, {"GITHUB_EVENT_NAME": "push"}, clear=True), \
+                     patch("cad_model_ci.__main__.Path.cwd", return_value=root), \
+                     patch("cad_model_ci.__main__.load_project", return_value=self.project()), \
+                     patch("cad_model_ci.__main__.current_branch", return_value="main"), \
+                     patch("cad_model_ci.__main__.discover_modules", return_value=()), \
+                     patch("cad_model_ci.__main__.discover_models", return_value=()), \
+                     patch("cad_model_ci.__main__.reusable_promotion",
+                           return_value=(reused, "exact-promotion-receipt")), \
+                     patch("cad_model_ci.__main__.write_receipt"), \
+                     patch("cad_model_ci.__main__.retain_full_publication"), \
+                     patch("cad_model_ci.__main__.retain_full_dev_candidate"), \
+                     patch("cad_model_ci.__main__.execute") as execute, \
+                     patch("cad_model_ci.__main__.retain_reused_promotion") as retain:
+                    order = Mock()
+                    order.attach_mock(execute, "execute")
+                    order.attach_mock(retain, "retain")
+                    if failed:
+                        execute.side_effect = RuntimeError("failed build")
+                        with self.assertRaisesRegex(RuntimeError, "failed build"):
+                            main([])
+                        retain.assert_not_called()
+                    else:
+                        main([])
+                        self.assertEqual([call[0] for call in order.mock_calls],
+                                         ["execute", "retain"])
+                        self.assertEqual(execute.call_args.kwargs["selection"].verification,
+                                         "baseline")
+                        retain.assert_called_once_with(root, self.project(), reused)
+
+    def test_main_reuse_runs_all_software_tests_without_cad_and_retains_proof_after_success(self):
+        from cad_model_ci.items import PythonModule
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reused = {"receipt": {}, "stable_source_sha": "target"}
+            evidence = {"model_source_sha": "previous", "scope_tree": "tree"}
+            modules = (PythonModule("ci", root / "modules/ci"),
+                       PythonModule("build", root / "modules/build"))
+            models = (ModelConfig("part", root / "models/part", (), (), ()),)
+            decision_path = root / "build/stable-publication-verification.json"
+            for failed in (False, True):
+                with self.subTest(failed=failed), \
+                     patch.dict(os.environ, {"GITHUB_EVENT_NAME": "push"}, clear=True), \
+                     patch("cad_model_ci.__main__.Path.cwd", return_value=root), \
+                     patch("cad_model_ci.__main__.load_project", return_value=self.project()), \
+                     patch("cad_model_ci.__main__.current_branch", return_value="main"), \
+                     patch("cad_model_ci.__main__.discover_modules", return_value=modules), \
+                     patch("cad_model_ci.__main__.discover_models", return_value=models), \
+                     patch("cad_model_ci.__main__.reusable_promotion",
+                           return_value=(reused, "exact-promotion-receipt")), \
+                     patch("cad_model_ci.__main__.reusable_main_output",
+                           return_value=(evidence, "complete-unchanged-main-output")) as reuse, \
+                     patch("cad_model_ci.__main__.write_receipt"), \
+                     patch("cad_model_ci.__main__.retain_full_publication"), \
+                     patch("cad_model_ci.__main__.retain_full_dev_candidate"), \
+                     patch("cad_model_ci.__main__.execute") as execute, \
+                     patch("cad_model_ci.__main__.retain_reused_promotion") as baseline, \
+                     patch("cad_model_ci.__main__.retain_reused_main_output") as retain:
+                    order = Mock()
+                    order.attach_mock(execute, "execute")
+                    order.attach_mock(retain, "retain")
+                    if failed:
+                        execute.side_effect = RuntimeError("failed software test")
+                        with self.assertRaisesRegex(RuntimeError, "failed software test"):
+                            main([])
+                        retain.assert_not_called()
+                        self.assertEqual(json.loads(decision_path.read_text())["verification"],
+                                         "reuse-pending")
+                    else:
+                        main([])
+                        self.assertEqual([call[0] for call in order.mock_calls],
+                                         ["execute", "retain"])
+                        retain.assert_called_once_with(root, self.project(), reused, evidence)
+                        decision = json.loads(decision_path.read_text())
+                        self.assertEqual(decision["verification"], "reused")
+                        self.assertEqual(decision["reused_publication"], evidence)
+                    reuse.assert_called_once_with(root, self.project(), models, reused)
+                    baseline.assert_not_called()
+                    self.assertEqual(execute.call_args.kwargs["selection"].tasks, ("test",))
+                    self.assertEqual(execute.call_args.kwargs["models"], ())
+                    self.assertEqual(execute.call_args.kwargs["modules"], modules)
+
+    def test_known_runtime_change_requires_fresh_full_main_verification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reused = {"receipt": {}, "stable_source_sha": "target"}
+            models = (ModelConfig("part", root / "models/part", (), (), ()),)
+            with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "push"}, clear=True), \
+                 patch("cad_model_ci.__main__.Path.cwd", return_value=root), \
+                 patch("cad_model_ci.__main__.load_project", return_value=self.project()), \
+                 patch("cad_model_ci.__main__.current_branch", return_value="main"), \
+                 patch("cad_model_ci.__main__.discover_modules", return_value=()), \
+                 patch("cad_model_ci.__main__.discover_models", return_value=models), \
+                 patch("cad_model_ci.__main__.reusable_promotion",
+                       return_value=(reused, "exact-promotion-receipt")), \
+                 patch("cad_model_ci.__main__.reusable_main_output",
+                       return_value=(None, "published-main-runtime-changed")), \
+                 patch("cad_model_ci.__main__.write_receipt"), \
+                 patch("cad_model_ci.__main__.retain_full_publication") as retain_full, \
+                 patch("cad_model_ci.__main__.retain_full_dev_candidate"), \
+                 patch("cad_model_ci.__main__.execute") as execute, \
+                 patch("cad_model_ci.__main__.retain_reused_promotion") as retain:
+                main([])
+                self.assertEqual(execute.call_args.kwargs["selection"].verification, "full")
+                self.assertEqual(execute.call_args.kwargs["selection"].tasks, ("test", "build"))
+                self.assertEqual(execute.call_args.kwargs["models"], models)
+                retain.assert_not_called()
+                retain_full.assert_called_once()
+                decision = json.loads((root / "build/stable-publication-verification.json").read_text())
+                self.assertEqual(decision["verification"], "full")
+                self.assertEqual(decision["reason"], "promotion-runtime-changed")
+                self.assertIsNone(decision["reused"])
 
     def test_explicit_work_branch_selection(self):
         with tempfile.TemporaryDirectory() as tmp:

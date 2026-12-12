@@ -23,7 +23,11 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #433 / Change 0147: after #431, shared 1 mm × 45° top lead-in for 46 round openings and eight slots. Named slot cut and top-rim selection; independent full geometry and edits before renewed MAIN promotion.
+- #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
+
+- #444 / Changes 0151 and 0158: installed through #445 and #450. Two Star Knob reviews published automatically using one selected CAD model. The second adds an orthographic side view without changing geometry. Actual end-to-end times 134 s and 130 s; no manual publication and no other CAD builds. Keep the 60 s target open as a performance goal, not a correctness waiver.
+
+- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. Star Knob #438 remains draft-only, with two successful automatic reviews. Resume model work; defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
 
 - #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.
 
@@ -151,12 +155,18 @@ Direct merge API calls, auto-merge and UI/manual merge fallback are forbidden.
   updates. Models without separate regression tests keep their existing tests.
   Shared infrastructure, other configuration changes or missing history
   require full verification;
-- `dev` -> `main` promotion requires complete full evidence; reuse only an
-  exact independent full-model DEV bundle after a successful primary build and
-  all module tests, else perform full verification. Keep the actual independent
-  module selection in the origin; partial model evidence is insufficient.
-  Main publication builds all active owners and
-  reuses only an exact successful promotion receipt, else runs full verification;
+- `dev` -> `main` promotion requires complete full evidence. Prefer an exact
+  independent full-model DEV bundle. An earlier complete bundle is eligible
+  only under the restricted Git comparison in Change 0153. Keep the original
+  source and actual independent module selection in the origin; partial model
+  evidence is insufficient. All module tests and the primary build remain
+  required; missing proof means full verification.
+  MAIN publication uses an exact successful promotion receipt or runs full
+  verification. A complete previous MAIN scope may be retained when the
+  restricted source comparison, full proof, original completed plan, public
+  artifact bytes and actual image identity agree. Run all module tests and
+  recheck source and generated tree before Pages; otherwise build CAD.
+  A proven changed image requires fresh full verification;
 - `process: false` keeps a model owner discoverable and explicitly selectable
   on a matching work branch while excluding it from automatic/full permanent-lane
   model selection and automatic dependent expansion;
