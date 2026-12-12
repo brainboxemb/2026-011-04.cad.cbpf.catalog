@@ -36,7 +36,8 @@ class AcrylicLetterClamp:
     wall_mm = 3
     underlap_mm = 4
     opening_side_margin_mm = 6
-    opening_end_margin_mm = 4
+    brace_width_mm = 6
+    brace_end_mm = 5
     acrylic_thickness_mm = 3
     character = "H"  # Change to A-Z or 0-9 and run again.
     character_offset_mm = 0
@@ -50,7 +51,8 @@ class AcrylicLetterClamp:
             wall_mm=self.wall_mm,
             underlap_mm=self.underlap_mm,
             opening_side_margin_mm=self.opening_side_margin_mm,
-            opening_end_margin_mm=self.opening_end_margin_mm,
+            brace_width_mm=self.brace_width_mm,
+            brace_end_mm=self.brace_end_mm,
             fillet_radius_mm=self.fillet_radius_mm,
             dovetail_count=DOVETAIL_COUNT,
             dovetail_pitch_mm=self.dovetail_pitch_mm,
@@ -96,7 +98,8 @@ class BaseClamp:
     wall_mm = 3
     underlap_mm = 4
     opening_side_margin_mm = 6
-    opening_end_margin_mm = 4
+    brace_width_mm = 6
+    brace_end_mm = 5
     fillet_radius_mm = 0.2
     dovetail_count = DOVETAIL_COUNT
     dovetail_pitch_mm = 20
@@ -104,7 +107,7 @@ class BaseClamp:
     def build(self):
         body = self._build_top_clip()
         body = body.fillet(self.fillet_radius_mm, edges=Edges.ALL)
-        body = self._cut_center_opening(body)
+        body = self._cut_x_brace_openings(body)
         return self._cut_dovetails(body)
 
     def _build_top_clip(self):
@@ -145,13 +148,46 @@ class BaseClamp:
             section.mirror(half, Axis.Y)
         return section.extrude(self.clamp_length_mm, dir=Direction.BOTH)
 
-    def _cut_center_opening(self, body):
-        # The end crossbars support the acrylic directly.
-        with Sketch("Open center", plane=Plane.XY) as opening:
-            RoundedRectangle2D(self.wood_width_mm - 2 * self.opening_side_margin_mm,
-                               self.clamp_length_mm - 2 * self.opening_end_margin_mm,
-                               radius=self.fillet_radius_mm)
-        return body - opening.extrude(self.wood_thickness_mm + self.wall_mm + 1)
+    def _cut_x_brace_openings(self, body):
+        # XY top view: keep two diagonal ribs and short corner connections.
+        #    +--\\          /--+
+        #    |   \\        /   |
+        #    |    \\      /    |
+        #    |     \\    /     |
+        #    |      \\  /      |
+        #    |       XX       |
+        #    |      /  \\      |
+        #    |     /    \\     |
+        #    +----/      \\----+
+        # Narrow the X to leave the inward travel of the keys unobstructed.
+        half_width = self.wood_width_mm / 2 - self.opening_side_margin_mm
+        half_length = self.clamp_length_mm / 2
+        slope = half_length / (half_width / 2)
+        offset = self.brace_width_mm / 2 * cadmath.sqrt(1 + slope * slope)
+        end_y = half_length - self.brace_end_mm
+        corner_x = (end_y + offset) / slope
+        cut_end_y = half_length + 1
+        cut_end_x = (cut_end_y - offset) / slope
+        radius = self.fillet_radius_mm
+
+        with Sketch("X brace openings", plane=body.face(Faces.TOP)) as opening:
+            side = Path2D([
+                Start(offset / slope, 0),
+                LineTo(corner_x, -end_y, radius=radius),
+                LineTo(half_width, -end_y, radius=radius),
+                LineTo(half_width, end_y, radius=radius),
+                LineTo(corner_x, end_y, radius=radius),
+                Close(radius=radius),
+            ])
+            opening.mirror(side, Axis.Y)
+            end = Path2D([
+                Start(0, offset),
+                LineTo(cut_end_x, cut_end_y, radius=radius),
+                LineTo(-cut_end_x, cut_end_y, radius=radius),
+                Close(radius=radius),
+            ])
+            opening.mirror(end, Axis.X)
+        return body - opening.extrude(through_all=True)
 
     def _cut_dovetails(self, body):
         # The wide mouth faces the central opening; the narrow tip faces outside.
