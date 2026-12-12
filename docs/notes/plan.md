@@ -23,13 +23,13 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #453 / i006 / Change 0160: separate TEST previews from verification. Retain built outputs and explicit failure status; preserve permanent gates and trusted publication. Star Knob #438 is the review consumer.
+- #437 / Step0046 / Change 0148: deliver the owner-accepted Star Knob Standard and Luxury through #464, superseding #438. The independent volume reference remains unchanged; the Luxury-only acceptance limit reflects the approved small blend difference. Retain the upstream capability requests independently.
 
 - #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
 
 - #444 / Changes 0151 and 0158: installed through #445 and #450. Two Star Knob reviews published automatically using one selected CAD model. The second adds an orthographic side view without changing geometry. Actual end-to-end times 134 s and 130 s; no manual publication and no other CAD builds. Keep the 60 s target open as a performance goal, not a correctness waiver.
 
-- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. Star Knob #438 remains draft-only, with two successful automatic reviews. Resume model work; defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
+- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. The Star Knob review route is demonstrated on MAIN; defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
 
 - #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.
 
