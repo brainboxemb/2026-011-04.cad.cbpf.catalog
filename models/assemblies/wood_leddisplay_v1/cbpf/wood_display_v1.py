@@ -32,12 +32,21 @@ class Hub75DisplayCase:
 
     def build(self):
         opening_bottom = self.frame_wood_thickness_mm
+        self._install_panels(opening_bottom)
+        self._install_wood_frame()
+        self._install_corner_brackets()
+        self._install_glazing_frame(opening_bottom)
+        self._install_window(opening_bottom)
+
+    def _install_panels(self, opening_bottom):
         wood_display_v1_assemblies.HUB75Panels.instance(
             render_detail=self.render_detail,
             opening_height_mm=self.opening_height_mm,
             opening_bottom_z_mm=opening_bottom,
             panel_recess_depth_mm=self.panel_recess_depth_mm,
         )
+
+    def _install_wood_frame(self):
         wood_display_v1_assemblies.WoodFrame.instance(
             opening_width_mm=self.opening_width_mm,
             opening_height_mm=self.opening_height_mm,
@@ -48,6 +57,8 @@ class Hub75DisplayCase:
             roof_rear_overhang_mm=self.roof_rear_overhang_mm,
             corner_radius_mm=self.corner_radius_mm,
         )
+
+    def _install_corner_brackets(self):
         wood_display_v1_assemblies.CornerBrackets.instance(
             opening_width_mm=self.opening_width_mm,
             opening_height_mm=self.opening_height_mm,
@@ -56,6 +67,8 @@ class Hub75DisplayCase:
             bracket_width_mm=self.bracket_width_mm,
             corner_radius_mm=self.corner_radius_mm,
         )
+
+    def _install_glazing_frame(self, opening_bottom):
         wood_display_v1_assemblies.GlassFrame.instance(
             opening_width_mm=self.opening_width_mm,
             opening_height_mm=self.opening_height_mm,
@@ -63,6 +76,8 @@ class Hub75DisplayCase:
             glazing_wood_width_mm=self.glazing_wood_width_mm,
             glazing_wood_depth_mm=self.glazing_wood_depth_mm,
         )
+
+    def _install_window(self, opening_bottom):
         # Window stock remains fixed; center it vertically in the opening
         # and seat its front face against the rear of the glazing retainers.
         wood_display_v1_parts.Board.with_material(wood_display_v1_materials.PLEXIGLASS).instance(
@@ -70,7 +85,6 @@ class Hub75DisplayCase:
             depth_mm=GLASS_THICKNESS_MM, height_mm=GLASS_HEIGHT_MM,
         ).at(y=self.glazing_wood_depth_mm,
              z=opening_bottom + (self.opening_height_mm - GLASS_HEIGHT_MM) / 2)
-
 
 def add_assembly_review(model):
     """Store the same review presentation for both panel representations."""
