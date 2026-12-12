@@ -74,14 +74,18 @@ def check_cones(faces, centers, h, r, c, pitch):
     stations = {tuple(p): (r, 1) for p in centers}
     for a, b in slot_sections(pitch):
         for p in (a, b):
-            stations[tuple(round(v, 6) for v in p)] = (12, 0.5)
+            stations[tuple(p)] = (12, 0.5)
     assert len(centers) == DOG_COUNT and len(stations) == DOG_COUNT + 16
     cones = [face for face in faces if face.get("cone")]
     assert len(cones) == len(stations)
     for face in cones:
         cone = face["cone"]
-        station = tuple(round(v, 6) for v in cone["apex"][:2])
-        radius, fraction = stations.pop(station)
+        # Match the independent station using the specified dimensional limit.
+        # Decimal rounding can put two almost identical points in different keys.
+        matches = [point for point in stations
+                   if dist(cone["apex"][:2], point) <= 0.0001]
+        assert len(matches) == 1, (cone["apex"], matches)
+        radius, fraction = stations.pop(matches[0])
         assert isclose(cone["apex"][2], h-radius-c, rel_tol=0, abs_tol=0.0001)
         assert all(isclose(abs(a), b, rel_tol=0, abs_tol=0.0001)
                    for a, b in zip(cone["axis"], (0, 0, 1), strict=True))

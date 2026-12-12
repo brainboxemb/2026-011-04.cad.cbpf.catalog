@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Prepared; consumer build not yet executed |
+| Status | Standalone passed; assembly station comparison corrected; retest pending |
 | Author | ChatGPT |
 | Decision | Maintainer requests adoption of the new CBPF step, 2026-12-12 |
 | Tracking | #433, draft #435; CBPF #946 and #956 |
@@ -85,3 +85,7 @@ until normal integration. Revert the candidate if it cannot be qualified.
 - [ ] Does the actual worktop and assembly pass every existing check?
 - [ ] What is the measured CAD build and verification time?
 - [ ] Does the complete catalog pass with S146?
+
+## First consumer run
+
+CI 48986201833 built both models. Standalone MFT passed all checks, seven cumulative edits, independent pitch edit and historical reference comparison (35.96 s). Assembly passed initial geometry and failed after the guide-length edit because rounded cone apex XY keys differed by one last decimal digit. The expected coordinate is approximately (-132.568542495,-132.568542495); the observed rounded key was (-132.568542,-132.568543). Match each measured cone to exactly one remaining independent station within the existing 0.0001 mm dimensional limit instead of rounded-key equality. Keep all counts, cone geometry, axial, area, volume, boundary, interference and edit checks unchanged. This corrects the test method, not the CAD model or the specified acceptance limits. Both models must pass again.
