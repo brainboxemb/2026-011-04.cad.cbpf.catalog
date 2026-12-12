@@ -7,7 +7,7 @@
 | SK-03 | Six R17 relief axes, equally spaced on R39 | 0.0001 mm |
 | SK-04 | Remaining volume 41762.777833078 mm³ | 0.05 mm³ |
 | SK-05 | One revolve, one extrusion cut, one circular feature pattern, one blind hole, one fillet and one chamfer | Exact command counts |
-| SK-06 | Saved head, crown, relief radius, inner radius, extrusion, bore diameter/depth and finishing edits; restore nominal | Same geometry limits |
+| SK-06 | Saved head diameter, crown radius, stem diameter, head rim height, relief radius, inner radius, extrusion, bore diameter/depth and finishing edits; restore nominal | Same geometry limits |
 
 The independent blank volume uses two cylinders and the spherical cap.
 For one relief, integrate the variable head thickness over the overlap of
@@ -21,3 +21,5 @@ after each saved edit and the nominal restoration. No finished-part
 STEP or manufacturing acceptance claim.
 
 The axial blind bore is R5 × 20 mm with an accessible flat floor. The 118° drill point is not supported by the current public Hole contract. The concave R2 shoulder adds 77.918938415061 mm³; the 1 mm lower outside bevel removes 42.935099599061 mm³; the bore removes 1570.796326794897 mm³. These are independent analytical checks. The edit test also checks the bevel cone area and apex, the stem cylindrical interval, and blind-floor ray. The provisional bevel size is taken from the earlier drawing, not the latest screenshot.
+
+Final source acceptance remains blocked by CBPF #967 (drill point) and #968 (semantic shoulder and outer bottom edge selection). The current flat floor and coordinate selections are provisional review geometry, not a finished tutorial model.
