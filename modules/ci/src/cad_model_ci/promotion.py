@@ -25,7 +25,7 @@ BUNDLE = "promotion-evidence"
 DEV_BUNDLE = "dev-qualification-evidence"
 CANDIDATE_BUNDLE = "dev-candidate-evidence"
 DEV_REUSED = "reused-dev-qualification"
-STABLE_REUSED = "reused-promotion-evidence"
+STABLE_REUSED = "retained-promotion/reused-promotion-evidence"
 ORIGIN = "qualification-origin.json"
 EVIDENCE_FILES = ("verification-scope.json", "measurements.json",
                   "assembly-verification.json", "parameter-verification.json",

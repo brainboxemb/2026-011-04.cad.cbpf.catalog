@@ -334,7 +334,7 @@ jobs:
           name: stable-publication-${{ steps.source.outputs.sha }}-${{ github.run_id }}
           path: |
             build/stable-publication-verification.json
-            build/reused-promotion-evidence/
+            build/retained-promotion/reused-promotion-evidence/
           if-no-files-found: warn
 
       # The publisher rejects stale source refs and incomplete build plans.

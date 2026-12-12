@@ -150,6 +150,13 @@ def require_current_main_output(repo, project, source_sha, evidence):
              source_sha], cwd=repo, check=False).returncode:
         raise PublishError("reused MAIN model source is not an ancestor")
     current = _generated_main_identity(repo, project)
+    recorded_tree = _run(["git", "rev-parse", "--verify",
+                          f"{evidence['generated_sha']}:{project.stable_branch}"],
+                         cwd=repo).stdout.strip()
+    if (recorded_tree != evidence["scope_tree"]
+            or _run(["git", "merge-base", "--is-ancestor", evidence["generated_sha"],
+                     current["generated_sha"]], cwd=repo, check=False).returncode):
+        raise PublishError("reused MAIN generated revision is not valid")
     if current["scope_tree"] != evidence["scope_tree"]:
         raise PublishError("generated MAIN scope moved after reuse selection")
 
@@ -744,7 +751,7 @@ def publish_permanent(*, repo: Path, namespace: str, source_ref: str,
             # model source and files intact, including their previous proof.
             try:
                 reused = data["reused"]
-                proof = json.loads((output / "reused-promotion-evidence/promotion-qualification.json")
+                proof = json.loads((output / "retained-promotion/reused-promotion-evidence/promotion-qualification.json")
                                    .read_text(encoding="utf-8"))
                 if (data.get("verification") != "reused" or plan.exists()
                         or plan.is_symlink() or reused["stable_source_sha"] != source_sha

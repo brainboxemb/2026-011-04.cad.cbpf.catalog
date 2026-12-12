@@ -639,6 +639,7 @@ class PromotionBundleTests(unittest.TestCase):
                   "run_id": 123, "run_attempt": 2}
         stage_bundle(self.root, self.project, expected)
         staged = self.output / STABLE_REUSED
+        staged.parent.mkdir(parents=True)
         (self.output / BUNDLE).rename(staged)
         self.complete_stable_baseline("target")
         installed = self.scope / "qualification"
