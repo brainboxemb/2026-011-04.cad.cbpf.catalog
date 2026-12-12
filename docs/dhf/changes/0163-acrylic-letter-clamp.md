@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft diagnostic; all-edge rounds remain open |
+| Status | Draft retaining-hook revision; all-edge rounds remain open |
 | Author | ChatGPT |
 | Decision | Owner review pending |
 | Issue | #455 |
@@ -30,7 +30,7 @@ requested a more compact clamp and rounded corners.
 ## Requirements
 | ID | Requirement |
 |---|---|
-| R1 | Fit 60 x 10 mm wood from above; no geometry below its underside. |
+| R1 | Fit 60 x 10 mm wood with 4 mm local underlap per side and no continuous lower crossbar. |
 | R2 | Provide a connected frame with open center and two through double dovetail guides. |
 | R3 | Two opposing jaws retain flat 60 mm wide acrylic with 3.2 mm nominal clearance height; no lower shelf. |
 | R4 | Provide a 0.2 mm inward grip pad on each vertical leg and an R0.2 fillet on all printed-part edges. |
@@ -42,9 +42,9 @@ Actual letter outline, print compensation, outward retention, permanent integrat
 ## Verification
 | ID | Method | Expected |
 |---|---|---|
-| R1 | Bounds and section | Slat Z0–10; frame Z2–13; nominal grip width 60 mm |
-| R2 | Closed solids, section and independent volume | Frame 2720.83012 mm³; sockets open outward |
-| R3 | Bounds, section and independent volume | Two linked jaws, 483.03770 mm³ each; lip underside Z16.2; support Z13 |
+| R1 | Bounds and section | Slat Z0–10; frame Z−3.2 to 13; 52 mm open gap; nominal grip width 60 mm |
+| R2 | Closed solids, section and independent volume | Frame 5407.25774 mm³; sockets open outward |
+| R3 | Bounds, section and independent volume | Two linked jaws, 602.83168 mm³ each; lip underside Z16.2; support Z13 |
 | R4 | Source and reference geometry | 1.5 mm high grip pads with ramps; target all-edge R0.2 fillet; diagnostic has sharp guide edges |
 | R5 | Assembly inventory and source | Four physical components in one model.py; no positive-volume intersections |
 
@@ -73,3 +73,6 @@ placement, Loft, Box, fillet and Edges contracts.
 
 ## Diagnostic after Run #12
 SolidCraft also rejected the R0.1 all-edge operation in CI 49016442532. Restore R0.2 and round the frame blank and retaining arm before introducing the lofted guides. Round the central opening in its sketch. This is an explicitly incomplete diagnostic, not acceptance of R4: the double dovetail and newly created intersection edges remain sharp. The independent CadQuery 2.8.0 reference was executed with relative volume tolerance 1e-7: valid closed solids, frame 2720.83012019 mm³, jaw 483.03769948 mm³, and zero pairwise intersection volumes. No verification tolerance was changed. SolidCraft CI 49016753835 passed nominal geometry, parameter values and assembly checks at f7d11000fa7a6331c7da7c3a071921df67bea1eb (CAD build and verification 3.89 s, no parameter edits). Upstream issue brainboxemb/lib.py.cad.cbpf#982 records the remaining all-edge fillet failure.
+
+## Retaining-hook revision
+The owner clarified that the clip may reach 4 mm beneath each wood edge but must not span the underside. Replace the former leg-depth input with `underlap_mm=4`. The hook top has 0.2 mm nominal clearance below the wood; the hooks are 3 mm thick with 1 × 1.5 mm insertion ramps. Increase the clip length along Y from 20 to 30 mm and jaw length from 12 to 18 mm (provisional design choices). Preserve the wood width, guide and lip interface. Independent CadQuery 2.8.0 run: frame 5407.257741831836 mm³, jaw 602.8316817200234 mm³, all four solids valid, all six pairwise intersection volumes zero. SolidCraft build pending. Top-down insertion requires approximately 4 mm outward deflection per leg; snap fit and material remain untested. All-edge rounding remains open under CBPF #982.

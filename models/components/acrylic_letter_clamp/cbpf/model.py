@@ -11,8 +11,11 @@ GUIDE_JOIN_OVERLAP_MM = 0.5
 WOOD_SIDE_CLEARANCE_MM = 0.2
 GRIP_HEIGHT_MM = 1.5
 GRIP_RAMP_MM = 0.5
-GRIP_BOTTOM_OFFSET_MM = 0.7
-JAW_LENGTH_MM = 12
+GRIP_START_MM = 2.7
+HOOK_CLEARANCE_MM = 0.2
+HOOK_RAMP_WIDTH_MM = 1
+HOOK_RAMP_HEIGHT_MM = 1.5
+JAW_LENGTH_MM = 18
 LIP_OVERLAP_MM = 2
 LIP_THICKNESS_MM = 2
 ACRYLIC_CLEARANCE_MM = 0.2
@@ -36,14 +39,14 @@ class BaseClamp:
     """Open frame with two wood-gripping legs and double dovetail sockets."""
 
     def __init__(self, wood_width_mm=60, wood_thickness_mm=10,
-                 clamp_length_mm=20, wall_mm=3, leg_depth_mm=8,
+                 clamp_length_mm=30, wall_mm=3, underlap_mm=4,
                  opening_side_margin_mm=6, opening_end_margin_mm=4,
                  fillet_radius_mm=0.2):
         self.wood_width = wood_width_mm
         self.wood_thickness = wood_thickness_mm
         self.length = clamp_length_mm
         self.wall = wall_mm
-        self.leg_depth = leg_depth_mm
+        self.underlap = underlap_mm
         self.side_margin = opening_side_margin_mm
         self.end_margin = opening_end_margin_mm
         self.fillet_radius = fillet_radius_mm
@@ -55,25 +58,31 @@ class BaseClamp:
         return self.cut_dovetails(body)
 
     def build_top_clip(self):
-        # XZ section. Small inward pads grip the wood above its underside.
+        # XZ section: two short retaining hooks, no lower crossbar.
         #     +-------------------------+
         #     | +---------------------+ |
-        #     |> |       wood        | <|
-        #     +--+                   +--+
-        #        +-------------------+    Z = 0
+        #     | |       wood          | |
+        #     | +---------------------+ |
+        #     +-----+             +-----+
+        #         4 mm  open 52 mm  4 mm
         half_width = self.wood_width / 2
         inner = half_width + WOOD_SIDE_CLEARANCE_MM
         outer = inner + self.wall
-        bottom = self.wood_thickness - self.leg_depth
-        ramp_start = bottom + GRIP_BOTTOM_OFFSET_MM
+        tip = half_width - self.underlap
+        hook_top = -HOOK_CLEARANCE_MM
+        bottom = hook_top - self.wall
+        ramp_start = GRIP_START_MM
         grip_start = ramp_start + GRIP_RAMP_MM
         grip_end = grip_start + GRIP_HEIGHT_MM
         ramp_end = grip_end + GRIP_RAMP_MM
-        with Sketch("Inverted U with grip pads", plane=Plane.XZ) as section:
+        with Sketch("Inverted U with retaining hooks", plane=Plane.XZ) as section:
             Path2D([
                 Start(-outer, bottom),
-                Right(self.wall),
-                Up(GRIP_BOTTOM_OFFSET_MM),
+                Right(outer - tip - HOOK_RAMP_WIDTH_MM),
+                LineTo(-tip, hook_top - HOOK_RAMP_HEIGHT_MM),
+                Up(HOOK_RAMP_HEIGHT_MM),
+                Left(inner - tip),
+                Up(ramp_start - hook_top),
                 LineTo(-half_width, grip_start),
                 Up(GRIP_HEIGHT_MM),
                 LineTo(-inner, ramp_end),
@@ -83,9 +92,12 @@ class BaseClamp:
                 LineTo(half_width, grip_end),
                 Down(GRIP_HEIGHT_MM),
                 LineTo(inner, ramp_start),
-                Down(GRIP_BOTTOM_OFFSET_MM),
-                Right(self.wall),
-                Up(self.leg_depth + self.wall),
+                Down(ramp_start - hook_top),
+                Left(inner - tip),
+                Down(HOOK_RAMP_HEIGHT_MM),
+                LineTo(tip + HOOK_RAMP_WIDTH_MM, bottom),
+                Right(outer - tip - HOOK_RAMP_WIDTH_MM),
+                Up(self.wood_thickness + self.wall - bottom),
                 Left(2 * outer),
                 Close(),
             ])
@@ -198,9 +210,9 @@ class AcrylicLetterClamp:
     wood_width_mm = 60
     wood_thickness_mm = 10
     wood_length_mm = 100
-    clamp_length_mm = 20
+    clamp_length_mm = 30
     wall_mm = 3
-    leg_depth_mm = 8
+    underlap_mm = 4
     opening_side_margin_mm = 6
     opening_end_margin_mm = 4
     acrylic_thickness_mm = 3
@@ -212,7 +224,7 @@ class AcrylicLetterClamp:
             wood_thickness_mm=self.wood_thickness_mm,
             clamp_length_mm=self.clamp_length_mm,
             wall_mm=self.wall_mm,
-            leg_depth_mm=self.leg_depth_mm,
+            underlap_mm=self.underlap_mm,
             opening_side_margin_mm=self.opening_side_margin_mm,
             opening_end_margin_mm=self.opening_end_margin_mm,
             fillet_radius_mm=self.fillet_radius_mm,
