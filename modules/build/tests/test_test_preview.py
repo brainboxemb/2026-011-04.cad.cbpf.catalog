@@ -58,6 +58,13 @@ class TestPreviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             require_completed_build(self.root, self.plan)
 
+    def test_complete_preview_with_unfinished_verification(self):
+        self.write_variant("bad-check", "pending")
+        write_results(self.root, self.plan)
+        results = require_test_review(self.root, self.plan)
+        self.assertEqual(results["bad-check"]["build_status"], "passed")
+        self.assertEqual(results["bad-check"]["verification_status"], "not_run")
+
     def test_missing_export_rejects_ready_marker(self):
         (self.root / "models/bad-check/model.step").unlink()
         with self.assertRaisesRegex(ValueError, "Missing TEST preview artifact"):
