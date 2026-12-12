@@ -16,7 +16,7 @@ explicit MAIN dispatch. EXP source reconciliation is tracked in #383.
 | Workflow | Trigger | Responsibility | Writes |
 | --- | --- | --- | --- |
 | ci.yml / ci | PR to dev or main | Verify exact PR head using selected scope | Artifacts only |
-| ci.yml / test-output | Explicit MAIN dispatch for a successful same-repository DEV PR | Check and publish the selected review candidate | build/test, dispatch Pages |
+| test-publication.yml / test-output | Explicit MAIN dispatch for a successful same-repository DEV PR | Check and publish the selected review candidate | build/test, dispatch Pages |
 | ci.yml / build | Permanent dev/main/exp push or explicit ordinary dispatch | Build selected models and publish | build/dev, build/main or isolated build/exp; dispatch stable Pages on success |
 | ci.yml / schedule-qualification | Permanent DEV build event | Dispatch independent impacted qualification, without waiting for publication | Actions dispatch only |
 | ci.yml / catalog-qualification | Explicit qualification dispatch on DEV | Full or impacted regression verification at exact immutable source SHA | Artifacts only |
@@ -38,6 +38,7 @@ successful build. The existing PR, build and qualification gates remain. TEST re
 | modules/ci | Read config, choose items, history, qualification and promotion evidence |
 | modules/build | Model configuration and inventory, CAD build and export, model verification, generated build publication |
 | modules/pages | Website generation, validation and publication |
+| modules/test-publication | Check a selected TEST request and stage its CAD files |
 | modules/merge-policy | Source integration policy |
 | modules/branch-cleanup | Temporary branch cleanup |
 
@@ -237,15 +238,19 @@ Request TEST output in a same-repository DEV PR's matching build.yml with
 `output.scope: test` and the build task. Mark a new model active in that
 candidate only; keep it on a draft PR until accepted. Run ordinary PR CI.
 The repository owner then selects that PR number, successful run ID, attempt
-and exact source SHA in the MAIN CI dispatch:
+and exact source SHA in the manual TEST publication workflow on MAIN:
 
 ```bash
-gh workflow run ci.yml --ref main -f mode=publish-test \
+gh workflow run test-publication.yml --ref main \
   -f review_pr=PR_NUMBER -f review_run=RUN_ID -f review_attempt=ATTEMPT \
   -f source_sha=SOURCE_SHA
 ```
 
 The publisher uses those existing artifacts; it does not build CAD again.
+The publication workflow and its policy belong to the test-publication module.
+Isolated changes select that module's tests and no CAD owners on DEV.
+Shared CI, build and toolchain changes retain their impact.
+The normal MAIN promotion checks are unchanged.
 The Pages workflow is dispatched on MAIN only after successful publication.
 The owner-only authorization is specific to this personal repository.
 Changing ownership requires review of that policy.

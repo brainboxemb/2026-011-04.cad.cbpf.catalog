@@ -401,7 +401,7 @@ main/
   models/
 ```
 
-PR/work-branch output is verification-only. A same-repository DEV PR may request rolling TEST output; publication requires a separate owner-authorized MAIN dispatch. The original
+PR/work-branch output is verification-only. A same-repository DEV PR may request rolling TEST output; publication requires a separate owner-authorized MAIN dispatch via `test-publication.yml`. The original
 actor ID and rerun initiator must match the personal repository owner. Incremental
 `dev` publication replaces only rebuilt model directories and preserves other
 active model output. `main` is full and replaces its complete scope.

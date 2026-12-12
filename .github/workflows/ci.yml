@@ -1,7 +1,7 @@
 name: CI
 # Orchestration only. Selection and qualification policy live in modules/ci.
 # See docs/ci.md for the job boundaries, outputs and local commands.
-run-name: ${{ inputs.mode == 'qualification' && format('Catalog qualification {0}', inputs.source_sha) || inputs.mode == 'publish-test' && format('Publish TEST {0}', inputs.review_pr) || format('CI {0}', github.ref_name) }}
+run-name: ${{ inputs.mode == 'qualification' && format('Catalog qualification {0}', inputs.source_sha) || format('CI {0}', github.ref_name) }}
 
 on:
   pull_request:
@@ -11,12 +11,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Ordinary CI, independent qualification or TEST publication
+        description: Ordinary CI or independent verification
         type: choice
-        options: [build, qualification, publish-test]
+        options: [build, qualification]
         default: build
       source_sha:
-        description: Exact source SHA for merge dispatch, qualification or TEST review
+        description: Exact source SHA for merge dispatch or independent verification
         type: string
         required: false
       qualification_scope:
@@ -24,18 +24,6 @@ on:
         type: choice
         options: [full, impacted]
         default: full
-      review_pr:
-        description: Open DEV pull request number (TEST only)
-        type: string
-        required: false
-      review_run:
-        description: Successful PR CI run ID (TEST only)
-        type: string
-        required: false
-      review_attempt:
-        description: Exact CI run attempt (TEST only)
-        type: string
-        required: false
 
 jobs:
   # Read-only PR gate; exact head, never publishes.
@@ -154,110 +142,10 @@ jobs:
           path: build/test/
           if-no-files-found: error
 
-  # The personal repository owner explicitly authorizes an exact PR artifact.
-  # Require both the original actor and the actor requesting a rerun.
-  publish-test:
-    name: test-output
-    if: >-
-      github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/main' &&
-      inputs.mode == 'publish-test' &&
-      github.actor_id == github.repository_owner_id &&
-      github.triggering_actor == github.repository_owner
-    runs-on: ubuntu-latest
-    concurrency:
-      group: cad-test-output
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      actions: write
-      pull-requests: read
-    steps:
-      - name: Check out stable publisher
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.sha }}
-          path: source-main
-          fetch-depth: 0
-          persist-credentials: true
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - run: python -m pip install PyYAML==6.0.2
-
-      - name: Resolve approved TEST request
-        id: review
-        working-directory: source-main
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: modules/ci/src:modules/build/src
-          REVIEW_PR: ${{ inputs.review_pr }}
-          REVIEW_RUN: ${{ inputs.review_run }}
-          REVIEW_ATTEMPT: ${{ inputs.review_attempt }}
-          SOURCE_SHA: ${{ inputs.source_sha }}
-        run: >-
-          python -m cad_model_ci.workflow review-request
-          --pr "$REVIEW_PR" --run "$REVIEW_RUN" --attempt "$REVIEW_ATTEMPT"
-          --sha "$SOURCE_SHA" >> "$GITHUB_OUTPUT"
-
-      - name: Check out exact candidate source
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ steps.review.outputs.source_sha }}
-          path: source-pr
-          fetch-depth: 1
-          persist-credentials: false
-
-      - name: Download exact rolling test artifact
-        uses: actions/download-artifact@v7
-        with:
-          artifact-ids: ${{ steps.review.outputs.artifact_id }}
-          run-id: ${{ steps.review.outputs.run_id }}
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          path: review-artifact
-
-      - name: Validate and stage the candidate
-        working-directory: source-main
-        env:
-          PYTHONPATH: modules/ci/src:modules/build/src
-          SOURCE_REF: ${{ steps.review.outputs.source_ref }}
-          SOURCE_SHA: ${{ steps.review.outputs.source_sha }}
-        run: >-
-          python -m cad_model_ci.workflow stage-review-candidate
-          --candidate-repo ../source-pr --artifact ../review-artifact
-          --branch "$SOURCE_REF" --sha "$SOURCE_SHA"
-
-      - name: Publish rolling test scope
-        working-directory: source-main
-        env:
-          PYTHONPATH: modules/build/src
-          SOURCE_REF: ${{ steps.review.outputs.source_ref }}
-        run: >-
-          python -m cad_model_build.publish
-          --repo ../source-pr
-          --publisher-repo .
-          --namespace test
-          --source-ref "$SOURCE_REF"
-          --source-sha "${{ steps.review.outputs.source_sha }}"
-          --review-run-id "${{ steps.review.outputs.run_id }}"
-          --review-run-number "${{ steps.review.outputs.run_number }}"
-          --review-run-attempt "${{ steps.review.outputs.run_attempt }}"
-          --full
-
-      - name: Dispatch Pages
-        if: success()
-        working-directory: source-main
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
-
   # Permanent dev/main/exp build and publication only.
   build:
     name: build
-    if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp') && inputs.mode != 'publish-test'
+    if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp')
     concurrency:
       group: ci-${{ github.ref }}-build
       cancel-in-progress: true
@@ -357,7 +245,7 @@ jobs:
 
   # Dispatch independently of publication; do not wait for the build job.
   schedule-qualification:
-    if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && github.ref_name == 'dev' && inputs.mode != 'publish-test'
+    if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && github.ref_name == 'dev'
     runs-on: ubuntu-latest
     permissions:
       actions: write

@@ -6,6 +6,8 @@ from unittest.mock import patch
 from cad_model_ci.__main__ import qualification_selection, model_selection, verification_mode
 from cad_model_build.config import ForgePin, ProjectConfig, SolidCraftPin
 from cad_model_ci.history import successful_qualification_shas
+from cad_model_ci.items import discover_models, discover_modules
+from cad_model_ci.config import load_project
 from test_selection import MODULES, MODELS
 
 
@@ -18,6 +20,24 @@ class QualificationSelectionTests(unittest.TestCase):
         selection, baseline, reason = qualification_selection(
             Path("."), self.project, "dev", MODULES, MODELS, scope=scope, source_sha="c" * 40)
         return model_selection(self.project, "dev", selection, MODELS, qualification=True), baseline, reason
+
+    @patch.dict(os.environ, context, clear=True)
+    @patch("cad_model_ci.__main__.successful_qualification_shas", return_value=("a" * 40,))
+    @patch("cad_model_ci.__main__.changed_paths", return_value=(
+        ".github/workflows/test-publication.yml",
+        "modules/test-publication/tests/test_workflow.py",
+    ))
+    def test_isolated_publication_selects_no_cad_in_independent_check(self, diff, history):
+        repo = Path(__file__).resolve().parents[3]
+        project = load_project(repo)
+        modules, models = discover_modules(repo, project), discover_models(repo, project)
+        selection, baseline, reason = qualification_selection(
+            repo, project, "dev", modules, models, scope="impacted", source_sha="c" * 40)
+        selection = model_selection(project, "dev", selection, models, qualification=True)
+        self.assertEqual(selection.modules, ("test-publication",))
+        self.assertEqual(selection.models, ())
+        self.assertEqual(baseline, "a" * 40)
+        self.assertEqual(reason, "changed-impact")
 
     @patch.dict(os.environ, context, clear=True)
     @patch("cad_model_ci.__main__.successful_qualification_shas", return_value=("b" * 40, "a" * 40))

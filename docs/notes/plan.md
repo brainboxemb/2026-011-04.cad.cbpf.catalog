@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #444 / Change 0151: separate the TEST publication workflow, policy and tests from CAD CI. Give the existing checks their own module with self impact. Finish the current TEST activation and first live review before integrating.
+
 - #439 / i005 / Change 0149: owner-authorized rolling TEST activation after #436. Reuse existing exact PR artifact, trusted MAIN publisher and stable renderer. First live review Star Knob #438; no new permanent owner activation.
 
 - #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.

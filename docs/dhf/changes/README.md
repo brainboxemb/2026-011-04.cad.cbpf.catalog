@@ -153,3 +153,4 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Remove five central MFT dog holes | [0146-mft-central-cross.md](0146-mft-central-cross.md) |
 | Owner-authorized rolling TEST publication | [0149-activate-test-publication.md](0149-activate-test-publication.md) |
 | Readable change-report authoring skill | [0150-change-report-authoring.md](0150-change-report-authoring.md) |
+| Separate TEST publication from CAD builds | [0151-separate-test-publication.md](0151-separate-test-publication.md) |
