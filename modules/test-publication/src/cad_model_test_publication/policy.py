@@ -16,6 +16,7 @@ from cad_model_ci.workflow import permanent_branches, rolling_source, test_outpu
 from cad_model_build.drawing_artifacts import attach_drawing_artifacts
 from cad_model_build.plan import resolve_plan, source_sha
 from cad_model_build.publish import require_regular_tree
+from cad_model_build.test_preview import MANIFEST, require_test_review
 
 
 def completed_run(*, project, repository: str, token: str,
@@ -49,7 +50,7 @@ def completed_run(*, project, repository: str, token: str,
 
 def review_request(*, project, repository: str, token: str, pr_number: int,
                    run_id: int, attempt: int, sha: str) -> dict[str, str]:
-    """Resolve an explicitly selected successful PR run and its exact artifact.
+    """Resolve an explicitly selected completed PR run and its exact artifact.
 
     The caller must be an authorized stable workflow. This checks identity
     and result metadata, not the truth of PR-produced verification evidence.
@@ -82,11 +83,11 @@ def review_request(*, project, repository: str, token: str, pr_number: int,
             or run.get("id") != run_id or run.get("run_attempt") != attempt
             or type(run.get("run_number")) is not int or run["run_number"] < 1
             or run.get("event") != "pull_request"
-            or run.get("status") != "completed" or run.get("conclusion") != "success"
+            or run.get("status") != "completed" or run.get("conclusion") not in {"success", "failure"}
             or run.get("head_branch") != branch or run.get("head_sha") != sha
             or (run.get("repository") or {}).get("full_name") != repository
             or (run.get("head_repository") or {}).get("full_name") != repository):
-        raise ValueError("TEST requires the exact successful current CI run attempt")
+        raise ValueError("TEST requires the exact completed current CI run attempt")
     # GitHub can omit pull_requests for a same-repository run. The separate
     # PR read above still binds its exact current branch and head SHA.
     if run.get("pull_requests") and not any(
@@ -99,14 +100,15 @@ def review_request(*, project, repository: str, token: str, pr_number: int,
     check = checks[0]
     if (check.get("run_id") != run_id or check.get("run_attempt") != attempt
             or check.get("head_sha") != sha or check.get("status") != "completed"
-            or check.get("conclusion") != "success"):
-        raise ValueError("TEST requires a successful CI verification job")
+            or check.get("conclusion") != run["conclusion"]):
+        raise ValueError("TEST requires the matching completed CI job")
     for step in ("Run selected project items", "Detect rolling test output",
                  "Upload rolling test candidate"):
         matches = [item for item in check.get("steps", []) if item.get("name") == step]
         if (len(matches) != 1 or matches[0].get("status") != "completed"
-                or matches[0].get("conclusion") != "success"):
-            raise ValueError(f"TEST requires successful CI step: {step}")
+                or matches[0].get("conclusion") != (
+                    run["conclusion"] if step == "Run selected project items" else "success")):
+            raise ValueError(f"TEST requires matching CI step result: {step}")
     name = f"cad-test-output-pr-{pr_number}-{run_id}-{attempt}"
     result = _json(f"{api}/actions/runs/{run_id}/artifacts?name={name}&per_page=100", token)
     artifacts = result.get("artifacts", [])
@@ -186,13 +188,22 @@ def stage_review_candidate(*, publisher: Path, repo: Path, artifact: Path,
         raise ValueError("TEST requires at least one selected model")
     # The build adds only verified drawing records to its resolved plan.
     # Recreate them from the downloaded files; do not execute candidate code.
-    attach_drawing_artifacts(artifact, expected)
+    review = (artifact / MANIFEST).is_file()
+    if review:
+        ready = [row for row in expected["models"] if (
+            artifact / row["commands"]).with_name("preview-ready.json").is_file()]
+        attach_drawing_artifacts(artifact, {"models": ready})
+    else:
+        attach_drawing_artifacts(artifact, expected)
     if json.loads(plan.read_text(encoding="utf-8")) != expected:
         raise ValueError("TEST artifact plan differs from the committed model selection")
     # The plan and completion report describe a successful build, but a
     # transferred artifact can still be incomplete. Reject missing exports
     # before staging, not after publication when Pages reads them.
+    results = require_test_review(artifact, expected) if review else None
     for row in expected["models"]:
+        if results is not None and results[row["id"]]["build_status"] != "passed":
+            continue
         files = [row["commands"], *row["native"].values(),
                  *(item["path"] for item in row["snapshots"])]
         for relative in filter(None, files):
