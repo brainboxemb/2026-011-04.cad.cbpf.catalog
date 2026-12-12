@@ -52,7 +52,7 @@ def _build_inputs(build_scope: Path, plan: dict) -> list[str]:
     paths = ["build-plan.json"]
     for row in plan["models"]:
         variant, command = row.get("id"), row.get("commands")
-        if (plan["namespace"] == "test" and row.get("review", {}).get("preview") == "unavailable"
+        if (plan.get("namespace") == "test" and row.get("review", {}).get("preview") == "unavailable"
                 and command is None):
             continue
         if (not isinstance(variant, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", variant)
