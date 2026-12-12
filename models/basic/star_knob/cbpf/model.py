@@ -10,8 +10,6 @@ Related issues (open upstream capabilities):
   https://github.com/brainboxemb/lib.py.cad.cbpf/issues/968
 - Named profile edges after revolve:
   https://github.com/brainboxemb/lib.py.cad.cbpf/issues/972
-- Grouped detached sketch cut and fillet pattern:
-  https://github.com/brainboxemb/lib.py.cad.cbpf/issues/975
 - General capability audit:
   https://github.com/brainboxemb/lib.py.cad.cbpf/issues/947
 
