@@ -24,7 +24,7 @@ from .joint_verification import verify_current_joint, verify_saved_joint
 
 def execute_model(*, source: Path, saved: Path, commands: Path,
                   batch: SnapshotBatch, verification: str = "full",
-                  model_tests: dict | None = None) -> None:
+                  model_tests: dict | None = None, preview=None) -> None:
     """Compile and execute once; persist per-document neutral and wire evidence."""
     if verification not in ("baseline", "focused", "regression", "full"):
         raise ValueError("invalid native verification mode")
@@ -65,14 +65,20 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
         measured = [asdict(body) for body in measurements]
         _write(commands.with_name("measurements.json"), measured)
         print(f"Measured {len(measured)} bodies: {source.name} (measurements.json)", flush=True)
+        if preview is not None:
+            # TEST exports the nominal document, never a later edited state.
+            _write(commands, _command_record(backend, authored_start))
+            stage = "preview_export"
+            preview()
         stage = "verification"
         observed = _verify_model(source, saved, commands, batch, backend, measured,
                                  authored_start, verification, model_tests, scope)
-        _write(commands, {
-            "format": "forge-dev-observed-native-commands",
-            "replayable": False,
-            "commands": observed,
-        })
+        if preview is None:
+            _write(commands, {
+                "format": "forge-dev-observed-native-commands",
+                "replayable": False,
+                "commands": observed,
+            })
     except Exception as exc:
         scope["status"] = "failed"
         scope["failure_stage"] = stage
@@ -208,6 +214,20 @@ def _verify_model(source, saved, commands, batch, backend, measured,
                 raise RuntimeError(f"Expected {count} native {name}, got {counts[name]}")
         print(f"Native command counts verified: {len(contract['native_commands'])} assertions", flush=True)
     return observed
+
+
+def _command_record(backend, authored_start):
+    """Record the generated commands before any TEST verification can fail."""
+    return {
+        "format": "forge-dev-observed-native-commands",
+        "replayable": False,
+        "commands": [
+            entry["request"]["params"]["arguments"]
+            for entry in backend.trace[authored_start:]
+            if entry.get("request", {}).get("method") == "tools/call"
+            and entry["request"]["params"].get("name") == "execute"
+        ],
+    }
 
 
 def _write(path: Path, value: object) -> None:

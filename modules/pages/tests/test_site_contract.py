@@ -230,7 +230,10 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn("Displayed source", page)
         self.assertIn("Build revision", page)
         self.assertIn("CBPF baseline", page)
-        self.assertIn("CBPF qualification", page)
+        self.assertIn("CBPF snapshot", page)
+        self.assertIn("TEST review", page)
+        self.assertIn("Preview from an earlier source", page)
+        self.assertIn("No model preview has been generated", page)
         self.assertIn('index $forge "qualification_ref"', page)
 
     def test_pages_build_passes_durable_scope_to_hugo(self):

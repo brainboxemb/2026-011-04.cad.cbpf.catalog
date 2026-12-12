@@ -164,3 +164,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Publish successful model builds to TEST automatically | [0158-automatic-test-publication.md](0158-automatic-test-publication.md) |
 
 | Open catalog models as Remote projects | [0159-remote-project-descriptors.md](0159-remote-project-descriptors.md) |
+
+| Publish TEST previews independently of verification | [0160-test-preview-results.md](0160-test-preview-results.md) |
