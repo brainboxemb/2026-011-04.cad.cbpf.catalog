@@ -320,6 +320,11 @@ groups:
             review_link = '<a href="https://github.com/example/cad/actions/runs/123456789/attempts/2">CI run 42 · attempt 2</a>'
             detail.write_text(test_html + status_html + review_link)
             verify(repo=repo, site=site, build_scope=build)
+            detail.write_text(test_html + status_html + review_link.replace('"', ''))
+            verify(repo=repo, site=site, build_scope=build)
+            detail.write_text(test_html + status_html + review_link.replace("/attempts/2", "/attempts/1"))
+            with self.assertRaisesRegex(PagesVerificationError, "missing exact TEST CI run link"):
+                verify(repo=repo, site=site, build_scope=build)
 
             # A failed build may show an earlier preview, never as current output.
             row["built_source_sha"] = "b" * 40
