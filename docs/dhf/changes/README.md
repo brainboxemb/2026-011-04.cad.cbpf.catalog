@@ -151,6 +151,7 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Revolved HUB75 stepped locators | [0144-coupler-revolved-locators.md](0144-coupler-revolved-locators.md) |
 | Show shared HUB75 coupler sources | [0145-coupler-presentation-sources.md](0145-coupler-presentation-sources.md) |
 | Remove five central MFT dog holes | [0146-mft-central-cross.md](0146-mft-central-cross.md) |
+| Consistent 1 mm upper opening chamfers | [0147-mft-opening-chamfers.md](0147-mft-opening-chamfers.md) |
 | Owner-authorized rolling TEST publication | [0149-activate-test-publication.md](0149-activate-test-publication.md) |
 | Readable change-report authoring skill | [0150-change-report-authoring.md](0150-change-report-authoring.md) |
 | Separate TEST publication from CAD builds | [0151-separate-test-publication.md](0151-separate-test-publication.md) |

@@ -13,7 +13,7 @@ from cad_model_build.verification_paths import load_expectations
 NOMINAL = {
     "width_mm": 805, "depth_mm": 555, "thickness_mm": 18,
     "hole_diameter_mm": 20, "corner_chamfer_mm": 20,
-    "hole_pitch_mm": 76, "hole_chamfer_mm": 0.5,
+    "hole_pitch_mm": 76, "hole_chamfer_mm": 1,
 }
 
 
@@ -33,8 +33,10 @@ def central_cross(pitch):
 
 
 def lead_in_volume(radius, chamfer):
-    """Additional material removed by all 46 conical entries."""
-    return DOG_COUNT * pi * chamfer**2 * (radius + chamfer / 3)
+    """Analytical volume removed at all round and capsule opening rims."""
+    round_holes = DOG_COUNT * pi * chamfer**2 * (radius + chamfer / 3)
+    slots = 8 * ((80 + 12*pi)*chamfer**2 + pi*chamfer**3/3)
+    return round_holes + slots
 
 
 def dog_centers(pitch):
@@ -44,22 +46,70 @@ def dog_centers(pitch):
             if not 1 <= abs(i) == abs(j) <= 3 and abs(i) + abs(j) > 1}
 
 
-def check_cones(faces, centers, h, r, c):
-    """Verify every conical face by its axis, apex, angle, area and station."""
+def slot_sections(pitch):
+    """Independent centerline stations for the two slots in each quadrant."""
+    offset = 80 / sqrt(2)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for a, b in ((pitch, pitch + offset),
+                         (3*pitch - offset, 3*pitch)):
+                yield (sx*a, sy*a), (sx*b, sy*b)
+
+
+def slot_side_planes(pitch, h, c):
+    """Exact 45-degree planar sides of the eight top lead-ins."""
+    for a, b in slot_sections(pitch):
+        ux, uy = ((b[i]-a[i])/80 for i in range(2))
+        for sign in (-1, 1):
+            vx, vy = -uy*sign, ux*sign
+            point = (a[0]+12*vx, a[1]+12*vy, h-c)
+            midpoint = ((a[0]+b[0])/2+(12+c/2)*vx,
+                        (a[1]+b[1])/2+(12+c/2)*vy, h-c/2)
+            normal = (-vx/sqrt(2), -vy/sqrt(2), 1/sqrt(2))
+            yield normal, point, 80*c*sqrt(2), midpoint
+
+
+def check_cones(faces, centers, h, r, c, pitch, tolerance):
+    """Check all round cones and half-cones on the slot ends."""
+    stations = {tuple(p): (r, 1) for p in centers}
+    for a, b in slot_sections(pitch):
+        for p in (a, b):
+            stations[tuple(p)] = (12, 0.5)
+    assert len(centers) == DOG_COUNT and len(stations) == DOG_COUNT + 16
     cones = [face for face in faces if face.get("cone")]
-    assert len(cones) == len(centers) == DOG_COUNT
-    assert {tuple(round(v, 6) for v in face["cone"]["apex"][:2])
-            for face in cones} == centers
+    assert len(cones) == len(stations)
     for face in cones:
         cone = face["cone"]
-        assert isclose(cone["apex"][2], h - r - c, rel_tol=0, abs_tol=0.0001)
+        # Match the independent station using the specified dimensional limit.
+        # Decimal rounding can put two almost identical points in different keys.
+        matches = [point for point in stations
+                   if dist(cone["apex"][:2], point) <= tolerance]
+        assert len(matches) == 1, (cone["apex"], matches)
+        radius, fraction = stations.pop(matches[0])
+        assert isclose(cone["apex"][2], h-radius-c, rel_tol=0, abs_tol=tolerance)
         assert all(isclose(abs(a), b, rel_tol=0, abs_tol=0.0001)
                    for a, b in zip(cone["axis"], (0, 0, 1), strict=True))
         assert isclose(cone["half_angle_deg"], 45, rel_tol=0, abs_tol=0.0001)
-        assert isclose(face["area"], pi * (2 * r + c) * c * sqrt(2),
+        assert isclose(face["area"], fraction*pi*(2*radius+c)*c*sqrt(2),
                        rel_tol=1e-7, abs_tol=0.01)
+    assert not stations
     return cones
 
+
+def check_slot_planes(faces, pitch, h, c, tolerance):
+    """Match the sixteen sloping straight faces independently at each edit."""
+    expected = list(slot_side_planes(pitch, h, c))
+    sloped = [f for f in faces if f.get("plane_normal") is not None
+              and isclose(f["plane_normal"][2], 1/sqrt(2), abs_tol=1e-8)]
+    assert len(sloped) == len(expected) == 16
+    for face in sloped:
+        matches = [row for row in expected
+                   if dist(face["plane_normal"], row[0]) <= 1e-8
+                   and dist(face["centroid"], row[3]) <= tolerance
+                   and isclose(face["area"], row[2], rel_tol=0, abs_tol=0.05)]
+        assert len(matches) == 1
+        expected.remove(matches[0])
+    assert not expected
 
 def check_board(body, values):
     """Check all edited stations, open axes, cones and slots."""
@@ -70,24 +120,25 @@ def check_board(body, values):
     corner = values["corner_chamfer_mm"]
     for actual, expected in ((body.minimum, (-w / 2, -d / 2, 0)),
                              (body.maximum, (w / 2, d / 2, h))):
-        assert all(isclose(a, e, rel_tol=0, abs_tol=0.0001)
+        assert all(isclose(a, e, rel_tol=0, abs_tol=body.tolerance)
                    for a, e in zip(actual, expected, strict=True))
     area = w * d - 2 * corner**2 - 8 * (80 * 24 + pi * 12**2)
     volume = (area - DOG_COUNT * pi * r**2) * h - lead_in_volume(r, c)
     assert isclose(body.volume, volume, rel_tol=0, abs_tol=0.05)
     expected_walls = walls(p, diameter, h)
     for wall in expected_walls:
-        if wall.get("through"):
-            wall["axial_interval_mm"] = [0, h - c]
+        wall["axial_interval_mm"] = [0, h - c]
     body.require_cylindrical_walls(expected_walls)
     faces = query(body.backend, "model.faces", {"body": body.body["name"]})["faces"]
     cylinders = [face for face in faces if face.get("cylinder")]
     assert len(cylinders) == DOG_COUNT + 16
     centers = dog_centers(p)
-    cones = check_cones(faces, centers, h, r, c)
+    cones = check_cones(faces, centers, h, r, c, p, body.tolerance)
+    check_slot_planes(faces, p, h, c, body.tolerance)
     body.observations.append({
-        "kind": "dog_hole_lead_in", "bore_count": len(centers),
+        "kind": "opening_lead_ins", "bore_count": len(centers),
         "cone_count": len(cones), "slot_caps": len(cylinders) - len(centers),
+        "slot_bevel_planes": 16,
         "expected_volume_mm3": volume, "volume_mm3": body.volume,
     })
 
@@ -115,7 +166,7 @@ def walls(pitch: float, diameter: float, thickness: float) -> list[dict]:
     return result
 
 
-def _corrected_prism():
+def _corrected_profile():
     """Derive the 46-hole prism from the immutable 51-hole reference."""
     (profile,) = historical_reference()["profile_prisms"]
     omitted = central_cross(76)
@@ -124,47 +175,69 @@ def _corrected_prism():
     assert len(removed) == 5
     assert {tuple(loop["circle"]["center"]) for loop in removed} == omitted
     assert all(loop["circle"]["radius"] == 10 for loop in removed)
-    return prism_expectation({
-        **profile, "loops": [loop for loop in profile["loops"] if loop not in removed],
-    })
+    return {**profile, "loops": [loop for loop in profile["loops"] if loop not in removed]}
 
 
-def _chamfered_boundary(original):
-    """Adjust only analytically known changed boundary elements."""
-    expected = dict(original)
-    h, r, c = 18, 10, 0.5
-    centers = dog_centers(76)
-    expected["volume_mm3"] -= lead_in_volume(r, c)
-    expected["faces"] = [
-        (normal, point, area - DOG_COUNT * pi * ((r+c)**2-r**2), *rest)
-        if normal == (0, 0, 1) else (normal, point, area, *rest)
-        for normal, point, area, *rest in original["faces"]
-    ]
-    expected["cylinders"] = [
-        (axis, center, radius, area - 2*pi*r*c)
-        if center[:2] in centers and radius == r
-        else (axis, center, radius, area)
-        for axis, center, radius, area in original["cylinders"]
-    ]
-    # Retain all original bottom rings and the cylindrical seams below the
-    # chamfer; add the throat and mouth circles for each lead-in.
-    expected["circle_edges"] = [
-        (axis, center, radius) for axis, center, radius in original["circle_edges"]
-        if center[2] == 0
-    ]
-    for x, y in sorted(centers):
-        expected["circle_edges"].extend([
-            ((0, 0, 1), (x, y, h-c), r),
-            ((0, 0, 1), (x, y, h), r+c),
-        ])
-    expected["circle_seams"] = [
-        (axis, center, radius, depth-c)
-        for axis, center, radius, depth in original["circle_seams"]
-    ]
-    return expected
+def _slot_loop(a, b, radius):
+    """Independent clockwise capsule outline, with exact tangent endpoints."""
+    vx, vy = -(b[1]-a[1])/80, (b[0]-a[0])/80
+    ap = (a[0]+radius*vx, a[1]+radius*vy)
+    am = (a[0]-radius*vx, a[1]-radius*vy)
+    bp = (b[0]+radius*vx, b[1]+radius*vy)
+    bm = (b[0]-radius*vx, b[1]-radius*vy)
+    return {"start": ap, "segments": [
+        {"line": bp}, {"arc": {"end": bm, "center": b, "sweep_deg": -180}},
+        {"line": am}, {"arc": {"end": ap, "center": a, "sweep_deg": -180}},
+    ]}
 
 
-def _cone_seam(edge, centers, h=18, r=10, c=0.5):
+def _chamfered_boundary(profile):
+    """Assemble complete independent boundary from stock, throats and mouths."""
+    h, r, c = 18, 10, 1
+    original = prism_expectation(profile)
+    outer = prism_expectation({**profile, "loops": profile["loops"][:1]})
+    lower_profile = {**profile, "extent": [0, h-c]}
+    lower = prism_expectation(lower_profile)
+    lower_outer = prism_expectation({**lower_profile, "loops": profile["loops"][:1]})
+    upper = prism_expectation({**profile, "loops": [
+        profile["loops"][0],
+        *({"circle": {"center": p, "radius": r+c}} for p in sorted(dog_centers(76))),
+        *(_slot_loop(a, b, 12+c) for a, b in slot_sections(76)),
+    ]})
+
+    def sides(rows):
+        return [row for row in rows if row[0] not in ((0, 0, 1), (0, 0, -1))]
+
+    faces = sides(outer["faces"])
+    faces += [row for row in sides(lower["faces"]) if row not in lower_outer["faces"]]
+    faces += list(slot_side_planes(76, h, c))
+    faces += [row for row in original["faces"] if row[0] == (0, 0, -1)]
+    faces += [row for row in upper["faces"] if row[0] == (0, 0, 1)]
+
+    edges = list(outer["edges"])
+    edges += [row for row in lower["edges"] if row not in lower_outer["edges"]]
+    edges += [row for row in upper["edges"]
+              if all(p[2] == h for p in row) and row not in outer["edges"]]
+    # The four straight cone/plane boundaries per slot follow the cap radii.
+    for a, b in slot_sections(76):
+        vx, vy = -(b[1]-a[1])/80, (b[0]-a[0])/80
+        for p in (a, b):
+            for sign in (-1, 1):
+                edges.append(((p[0]+12*sign*vx, p[1]+12*sign*vy, h-c),
+                              (p[0]+(12+c)*sign*vx, p[1]+(12+c)*sign*vy, h)))
+
+    return {
+        **original,
+        "volume_mm3": original["volume_mm3"] - lead_in_volume(r, c),
+        "faces": faces, "edges": edges, "cylinders": lower["cylinders"],
+        "arc_edges": lower["arc_edges"] + [
+            row for row in upper["arc_edges"] if row[0][2] == h],
+        "circle_edges": lower["circle_edges"] + [
+            row for row in upper["circle_edges"] if row[1][2] == h],
+        "circle_seams": lower["circle_seams"],
+    }
+
+def _cone_seam(edge, centers, h=18, r=10, c=1):
     """Return a station only for an exact straight generatrix of its cone."""
     eps = 1e-5
     a, b = sorted((edge["start"], edge["end"]), key=lambda p: p[2])
@@ -188,14 +261,16 @@ def verify_worktop_pair(backend, candidate, reference, original=None):
         (profile,) = historical_reference()["profile_prisms"]
         original = prism_expectation(profile)
     reference_evidence = observe_profile(backend, old, original, volume_tolerance=0.05)
-    expected = _chamfered_boundary(_corrected_prism())
-    restored_volume = 5 * pi * 10**2 * 18 - lead_in_volume(10, 0.5)
+    expected = _chamfered_boundary(_corrected_profile())
+    restored_volume = 5 * pi * 10**2 * 18 - lead_in_volume(10, 1)
     assert isclose(actual["volume_mm3"] - old["volume_mm3"], restored_volume,
                    rel_tol=0, abs_tol=0.05)
     faces = query(backend, "model.faces", {"body": actual["name"]})["faces"]
     edges = query(backend, "model.edges", {"body": actual["name"]})["edges"]
     centers = dog_centers(76)
-    cones = check_cones(faces, centers, 18, 10, 0.5)
+    tolerance = load_expectations(Path(__file__).with_name("model.expected.yml"))["tolerance_mm"]
+    cones = check_cones(faces, centers, 18, 10, 1, 76, tolerance)
+    check_slot_planes(faces, 76, 18, 1, tolerance)
     seam_stations, other_edges = [], []
     for edge in edges:
         station = _cone_seam(edge, centers)
