@@ -1,13 +1,19 @@
 # Acrylic Letter Clamp
 
-The frame installs from above on a 60 × 10 mm slat. Two separate jaws enter the inner dovetail pockets from above and hold the letter parallel to the broad face.
+The frame fits from above on 60 × 10 mm wood. The double dovetail sockets run
+through the outside edges. The jaws enter horizontally from outside. The
+acrylic remains parallel to the broad face.
 
 | Check | Expected |
 |---|---|
-| AC-01 | Frame: one closed solid, X ±33, Y ±10, Z2 to 13 mm |
-| AC-02 | Frame volume: 3192 − 2 × 4 × (5.4 + 8.4)/2 × 3 = 3026.4 mm³ |
-| AC-03 | Two matching jaw bodies, each 477.696 mm³: arm (11.2 × 2 + 3 × 5.2 + 2.2 × 2) × 9 plus key (2 × 5 + 3.8 × (5 + 7.8)/2) × 2.8 |
-| AC-04 | Jaw edge separation 60.4 mm; slot height 3.2 mm; support plane Z15 mm |
-| AC-05 | No part below Z0; no positive-volume interference between nominal components |
+| AC-01 | Three closed solids; frame X ±33, Y ±10, Z2 to 13 mm |
+| AC-02 | Frame volume 2697.9 mm³: original 3192 minus two slots, each 9 × 3 × (6.9 + 11.4)/2 |
+| AC-03 | Each jaw volume 675.02 mm³: arm 424 plus key 265.65 minus shared overlap 14.63 |
+| AC-04 | 60.4 mm edge separation, 3.2 mm acrylic slot, support at Z15 |
+| AC-05 | At any X in the guide, the lower flank extends 1.5 mm beyond the top flank per side; the socket opens through the outside edge |
+| AC-06 | No part below Z0; no positive-volume interference between nominal components |
 
-Geometry limits: 0.0001 mm and 0.05 mm³. Nominal dimensions are provisional. The dovetail resists horizontal withdrawal but not upward removal. Physical grip and edited-state tests remain pending.
+Geometry limits: 0.0001 mm and 0.05 mm³. Nominal fit and outward retention
+remain untested. The open exterior allows the jaw to slide out; an additional
+retention feature is not included. Material is removed above the wood along
+the guide path, not across the remaining end crossbars.

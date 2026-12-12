@@ -1,11 +1,30 @@
 # Analytical nominal geometry; independent of candidate output.
 tolerance_mm: 0.0001
 tolerance_mm3: 0.05
-bodies:
-  - closed: true
-    minimum: [-33, -10, 2]
-    maximum: [33, 10, 13]
-    volume_mm3: 3026.4
+unordered_bodies: true
+assembly:
+  placements:
+    - label: Base Frame
+      definition: BaseClamp
+      closed: true
+      minimum: [-33, -10, 2]
+      maximum: [33, 10, 13]
+      volume_mm3: 2697.9
+    - label: Right Jaw
+      definition: ClampJaw
+      definition_key: jaw
+      closed: true
+      minimum: [22, -6.15, 10.2]
+      maximum: [33.2, 6.15, 20.2]
+      volume_mm3: 675.02
+    - label: Left Jaw
+      definition: ClampJaw
+      definition_key: jaw
+      closed: true
+      minimum: [-33.2, -6.15, 10.2]
+      maximum: [-22, 6.15, 20.2]
+      volume_mm3: 675.02
+  contacts: []
 parameters:
   wood_width_mm: {unit: mm, value: 60}
   wood_thickness_mm: {unit: mm, value: 10}
@@ -14,3 +33,4 @@ parameters:
   leg_depth_mm: {unit: mm, value: 8}
   opening_side_margin_mm: {unit: mm, value: 6}
   opening_end_margin_mm: {unit: mm, value: 4}
+  acrylic_thickness_mm: {unit: mm, value: 3}

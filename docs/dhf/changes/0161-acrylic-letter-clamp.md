@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft frame and jaws; revised after owner feedback |
+| Status | Draft double dovetail design |
 | Author | ChatGPT |
 | Decision | Owner review pending |
 | Issue | #455 |
@@ -10,44 +10,58 @@
 | Dependencies | CBPF dddcf95ac88626672de7df427291d2bd9f04e147; SolidCraft 0.61.0 |
 
 ## Summary
-The owner accepted the direction of the standalone top clip. Add two removable jaws inside the frame that rise above it to retain a flat 60 mm wide acrylic letter.
+Use a top-mounted frame and two jaws with double dovetails in XY and Z.
+Extend each guide through the outer side. Keep all geometry in one model.py.
 
 ## Problem
-The owner needs removable acrylic lettering without fastening directly through the letter.
+The previous vertical keys could lift out. Material across the outer end of
+the pocket prevented horizontal installation.
 
 ## Behaviour
-| Current | Intended |
+| Previous | Intended |
 |---|---|
-| No model | Inverted U clip with a central opening and two drop-in dovetail jaws |
+| Drop-in XY dovetail | Side-inserted key with a wider foot and outward flare |
+| Pocket stops inside side rail | Pocket reaches through the outside edge |
+| Three modeling files | One model.py containing all components |
 
 ## Requirements
 | ID | Requirement |
 |---|---|
-| R1 | Fit nominal 60 x 10 mm wood from above; no geometry below its underside. |
-| R2 | The standalone base must have a central opening and remain a single connected solid. |
-| R3 | Two separate jaws must form an upward-facing U with a 60.4 mm opening and a 3.2 mm high acrylic slot. |
+| R1 | Fit 60 x 10 mm wood from above; no geometry below its underside. |
+| R2 | Provide a connected open frame with two guides through its outside edges. |
+| R3 | Wider foot must resist upward withdrawal while allowing insertion from outside. |
+| R4 | Opposing jaws must hold flat 60 mm wide acrylic with a nominal 3.2 mm slot. |
+| R5 | All CAD geometry must reside in one Python file. |
 
 ## Out of scope
-Positive vertical locking, actual letter outline, production retention force, print compensation, permanent integration and other models.
+Actual letter outline, print compensation, outward retention, permanent integration.
 
 ## Verification
 | ID | Method | Expected |
 |---|---|---|
-| R1 | Measure section | 60 mm internal width; legs stop at Z2 mm; underside of wood at Z0 mm |
-| R2 | Inspect assembled section and interference | 48 x 12 mm opening plus two dovetail recesses; one closed solid; volume 3026.4 mm³ |
-| R3 | Measure jaw assembly | Two separate jaws; 60.4 mm edge opening; 3.2 mm slot; each jaw 477.696 mm³ |
+| R1 | Bounds and section | Frame bottom Z2; 60 mm nominal inside width |
+| R2 | CAD bounds and volume | Connected frame; 2697.9 mm³; open guide path |
+| R3 | Section and interference review | 1.5 mm lower flare per side; 0.2 mm horizontal clearance at equal Z; each jaw 675.02 mm³ |
+| R4 | Section measurement | 60.4 mm edge spacing; 3.2 mm slot |
+| R5 | Source review | One modeling entrypoint, model.py |
 
 ## Rollout
-1. Author model using pinned public sketch, extrusion and assembly API.
-2. Build only the new owner on the draft branch and request TEST preview.
-3. Review physical geometry with owner before production checks and integration.
+1. Build the single model on the draft branch.
+2. Publish TEST preview and review with the owner.
+3. Check physical fit before accepting the design.
 
 ## Risks and rollback
-Fit and retention remain unknown until a printed fit test. The vertically inserted dovetail does not prevent upward withdrawal. The nominal internal width is 60 mm; no interference or clearance is assumed. Keep permanent branches unchanged; close or revise the draft if rejected.
+The jaw can slide outward until an additional retention feature is provided.
+The chosen side-insertion path removes material above the wood locally; the
+crossbars remain. No production fit is claimed. Revert this draft revision if
+the geometry is rejected.
 
 ## Open questions
-- [ ] Owner: actual letter thickness and edge shape; nominal width equals wood width.
-- [ ] Owner: clamp length, required retention and print material.
+- [ ] Owner: confirm insertion direction and extent of upper material removal.
+- [ ] Owner: actual acrylic thickness and required outward retention.
 - [ ] Confirm CAD measurements and physical fit.
 
-API contracts read: Path2D, Sketch.extrude, Plane, component, assembly, occurrence placement, parameters and Box; executable path_mixed, assembly_decorator and component_parameter_model examples. All at S146.
+API contracts: Path2D, Sketch.extrude, Plane, component, assembly, occurrence
+placement and Loft (two parallel principal-plane sketches with signed offset).
+Read the S146 loft example and HUB75 seam loft join test. This exact tapered
+polygon section cut and join remain to be tested.
