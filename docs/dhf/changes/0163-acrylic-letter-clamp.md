@@ -33,7 +33,7 @@ requested a more compact clamp and rounded corners.
 | R1 | Fit 60 x 10 mm wood from above; no geometry below its underside. |
 | R2 | Provide a connected frame with open center and two through double dovetail guides. |
 | R3 | Two opposing jaws retain flat 60 mm wide acrylic with 3.2 mm nominal clearance height; no lower shelf. |
-| R4 | Provide a 0.2 mm inward grip pad on each vertical leg and an R0.1 fillet on all printed-part edges. |
+| R4 | Provide a 0.2 mm inward grip pad on each vertical leg and an R0.2 fillet on all printed-part edges. |
 | R5 | Include the slat and all CAD component definitions in one model.py. |
 
 ## Out of scope
@@ -67,9 +67,9 @@ permanent branches unchanged and revert the draft if needed.
 The draft was renumbered from 0161 to 0163 because DEV has assigned 0161 and
 0162 to TEST publication changes. The feature branch includes current DEV;
 no permanent branch was written.
-CI 49016008990 and the owner's Run #12 reject the R0.2 all-edge fillet. The provisional design radius is reduced to R0.1, preserving all-edge rounding. Independent CadQuery execution at relative volume tolerance 1e-7 produced valid solids, frame 2720.83012445 mm³ and jaw 483.34093875 mm³, with zero pairwise intersection volumes. SolidCraft evidence for the revised radius is pending. This is a geometric change, not a verification tolerance change.
+CI 49016008990 and the owner's Run #12 reject the R0.2 all-edge fillet. The R0.1 diagnostic also failed (CI 49016442532). Independent CadQuery volumes for R0.1: frame 2722.49001445 mm³ and jaw 483.34093875 mm³; valid closed solids and zero pairwise intersections. The R0.2 target remains open.
 Read S146 Path2D, Sketch.extrude, Plane, component, assembly, occurrence
 placement, Loft, Box, fillet and Edges contracts.
 
 ## Diagnostic after Run #12
-SolidCraft also rejected the R0.1 all-edge operation in CI 49016442532. Restore R0.2 and round the frame blank and retaining arm before introducing the lofted guides. Round the central opening in its sketch. This is an explicitly incomplete diagnostic, not acceptance of R4: the double dovetail and newly created intersection edges remain sharp. The independent CadQuery 2.8.0 reference was executed with relative volume tolerance 1e-7: valid closed solids, frame 2720.83012019 mm³, jaw 483.03769948 mm³, and zero pairwise intersection volumes. No verification tolerance was changed. SolidCraft execution still to be demonstrated.
+SolidCraft also rejected the R0.1 all-edge operation in CI 49016442532. Restore R0.2 and round the frame blank and retaining arm before introducing the lofted guides. Round the central opening in its sketch. This is an explicitly incomplete diagnostic, not acceptance of R4: the double dovetail and newly created intersection edges remain sharp. The independent CadQuery 2.8.0 reference was executed with relative volume tolerance 1e-7: valid closed solids, frame 2720.83012019 mm³, jaw 483.03769948 mm³, and zero pairwise intersection volumes. No verification tolerance was changed. SolidCraft CI 49016753835 passed nominal geometry, parameter values and assembly checks at f7d11000fa7a6331c7da7c3a071921df67bea1eb (CAD build and verification 3.89 s, no parameter edits). Upstream issue brainboxemb/lib.py.cad.cbpf#982 records the remaining all-edge fillet failure.
