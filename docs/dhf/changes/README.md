@@ -168,3 +168,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Publish TEST previews independently of verification | [0160-test-preview-results.md](0160-test-preview-results.md) |
 
 | Link TEST status to exact CI attempt | [0161-test-review-links.md](0161-test-review-links.md) |
+
+| Verify rendered TEST CI links | [0162-test-link-render-check.md](0162-test-link-render-check.md) |
