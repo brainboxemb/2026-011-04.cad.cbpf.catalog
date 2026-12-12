@@ -158,3 +158,4 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Keep full promotion evidence through MAIN build | [0154-retain-promotion-proof.md](0154-retain-promotion-proof.md) |
 | Retain completed CAD build plan | [0155-retain-completed-plan.md](0155-retain-completed-plan.md) |
 | Check published MAIN CAD output for reuse | [0156-check-published-main-output.md](0156-check-published-main-output.md) |
+| Reuse unchanged MAIN model files after promotion | [0157-reuse-main-model-files.md](0157-reuse-main-model-files.md) |

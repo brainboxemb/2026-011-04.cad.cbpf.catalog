@@ -70,4 +70,4 @@ Missing proof must reject reuse. This first check deliberately accepts only a co
 
 ## Evidence
 
-Planned. The Change 0155 candidate is green; existing generated MAIN output predates the new completed-plan file.
+Candidate `b38c9e27e29c5c5a5dbf2ad1c768e72095c7e3a9`: [CI 48974695890](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48974695890), 317 build tests (8.686 s) and 159 CI tests (2.005 s) passed. No CAD selected. Tests use actual build-plan resolution, the existing publication helper and real Git histories. Existing generated MAIN output predates the new completed-plan file.
