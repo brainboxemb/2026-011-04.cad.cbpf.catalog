@@ -115,6 +115,13 @@ def execute(
         passed = True
     except Exception as exc:
         failure = {"stage": stage, "type": type(exc).__name__}
+        if namespace == "test" and stage == "docker_run":
+            # Keep complete preview drawing manifests even when a sibling or
+            # a model check failed. The host report and CI still fail.
+            ready = [row for row in plan["models"] if (
+                output_root / row["commands"]).with_name("preview-ready.json").is_file()]
+            attach_drawing_artifacts(output_root, {"models": ready})
+            write_plan(output_root, plan)
         raise
     finally:
         report = {
