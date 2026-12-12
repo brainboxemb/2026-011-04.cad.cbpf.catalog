@@ -31,7 +31,8 @@ class TestPublicationWorkflowTests(unittest.TestCase):
                          "github.event.workflow_run.conclusion == 'success' && "
                          "github.event.workflow_run.head_repository.full_name == github.repository")
         self.assertEqual(job["concurrency"],
-                         {"group": "cad-test-output", "cancel-in-progress": False})
+                         {"group": "cad-test-output-${{ github.event.workflow_run.head_branch }}",
+                          "cancel-in-progress": False})
         self.assertEqual(job["permissions"],
                          {"contents": "write", "actions": "write", "pull-requests": "read"})
         self.assertNotIn("needs", job)

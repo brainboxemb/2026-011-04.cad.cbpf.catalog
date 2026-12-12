@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft policy module tested; final reconciled PR check pending |
+| Status | Draft module tested; automatic trigger supersedes manual route in Change 0158 |
 | Author | ChatGPT |
 | Tracking | #444 (separate TEST publication checks) |
 | Decision | Maintainer requested efficient, independent policy tests on 12 December 2026. |
@@ -95,6 +95,15 @@ retention, read-only MAIN scope validation and the ordinary MAIN no-CAD path.
 The MAIN decision artifact retains the full promotion evidence separately.
 The TEST policy and its authorization remain unchanged. Candidate base:
 `d023339f5948aa2104aa54a7da1cf0d13b706e0b`. No live owner dispatch has been observed.
+
+## Superseding decision
+
+Change 0158 replaces the manual authorization requirement and live-dispatch
+steps below with automatic publication of explicitly requested successful CI
+output. The module separation and existing artifact and scope checks remain.
+The original manual route is retained here as the earlier design, not as the
+current acceptance target. First live review now follows MAIN installation
+of both changes; it is not a prerequisite for integrating the replacement.
 
 ## Rollout
 

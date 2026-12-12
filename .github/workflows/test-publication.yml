@@ -22,7 +22,9 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     concurrency:
-      group: cad-test-output
+      # Ordinary CI on another branch must not cancel a queued TEST review.
+      # The publisher checks global review order and retries conflicting Git pushes.
+      group: cad-test-output-${{ github.event.workflow_run.head_branch }}
       cancel-in-progress: false
     permissions:
       contents: write

@@ -115,7 +115,7 @@ flowchart TD
     P --> S["gh-pages"]
 ```
 
-The two DEV CAD jobs are independent, not sequential. The diagram shows the accepted route, not permission to merge a failing change. Promotion #385 activated the trusted MAIN renderer and default-branch dispatcher. Change 0115 restores automatic stable Pages dispatch from successful ordinary permanent builds. Change 0149 authorizes TEST through an owner-only MAIN dispatch. Change 0151 gives TEST publication its own workflow and policy module. See [CI YAML](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/ci.yml) and [Pages YAML](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/pages.yml).
+The two DEV CAD jobs are independent, not sequential. The diagram shows the accepted route, not permission to merge a failing change. Promotion #385 activated the trusted MAIN renderer and default-branch dispatcher. Change 0115 restores automatic stable Pages dispatch from successful ordinary permanent builds. Change 0151 separates TEST publication into its own workflow and module. Change 0158 replaces manual dispatch with automatic publication of explicitly requested successful CI output. See [CI YAML](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/ci.yml) and [Pages YAML](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/pages.yml).
 
 ## 3. Workflow execution
 
@@ -246,7 +246,7 @@ flowchart TD
 
 Code: [assembly](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/assemble.py), [verification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/verify.py), [publisher](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/publish.py). Tests: [site contract](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_site_contract.py), [assembly](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_assemble.py), [publisher](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_publish.py).
 
-The [TEST publication workflow](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/test-publication.yml) validates a successful same-repository DEV PR run and attempt. It stages its exact plan and publishes from trusted MAIN using existing CAD files. Only the personal repository owner can authorize a dispatch or rerun; Pages follows successful publication. See the [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md) for ordering and authorization.
+The [TEST publication workflow](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/test-publication.yml) validates a successful same-repository DEV PR run and attempt. It stages its exact plan and publishes from trusted MAIN using existing CAD files. A successful CI completion starts the trusted workflow automatically. Only an explicit TEST artifact from an open same-repository DEV PR can reach publication; Pages follows successful publication. No candidate code runs with write permissions. See the [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md) for ordering and authorization.
 
 ### 3.6 Branch cleanup — branch-cleanup.yml
 

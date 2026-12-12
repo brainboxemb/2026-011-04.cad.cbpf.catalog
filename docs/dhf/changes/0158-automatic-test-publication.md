@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Planned; live publication not yet demonstrated |
+| Status | Implemented in draft #445; first CI test passed; live publication not yet demonstrated |
 | Author | ChatGPT |
 | Decision | Maintainer requested automatic model-to-TEST development on 12 December 2026. |
 | Tracking | #439, #444, draft #445; Star Knob #438 |
@@ -51,6 +51,16 @@ No additional CAD pipeline, new test framework, model changes, MAIN optimization
 | Artifact and scope | R3–R5 | Run the existing staging and local Git publisher tests. | Missing or unsafe files rejected; MAIN, DEV and EXP remain unchanged. |
 | Real review | R1, R5–R7 | After authorized installation on MAIN, rerun Star Knob CI and then repeat after one design revision. Inspect TEST provenance, model count and Pages result. | Correct revision appears after each successful one-model build; no second CAD build; record elapsed time. |
 
+The first implemented candidate (`fd3fc6d7002be24e17e9a1272e98854d3707aa29`)
+passed CI run 48979276117 (547 tests discovered, one skipped, zero CAD models).
+The five TEST publication tests took 0.152 s; read-only Pages run 48979276067
+passed. These tests do not establish that the default-branch workflow has run.
+
+Existing Pages publication and deployment are separate from CAD. In prior
+DEV runs 48976652130 and 48976726369 they took 51 s and 26 s respectively
+(approximately 75 s from Pages start to live deployment). The 60 s target is
+therefore not demonstrated; measure the live TEST path before changing Pages.
+
 ## Rollout
 
 1. Reserve this change and adapt the existing draft #445.
@@ -61,7 +71,7 @@ No additional CAD pipeline, new test framework, model changes, MAIN optimization
 
 ## Risks and rollback
 
-A workflow completion trigger can be privileged. Keep candidate checkout read-only, run only MAIN policy, require exact current PR and artifact identity, and retain all existing staging and publication guards. A duplicate or missing artifact must not change TEST. Revert the trigger and policy through the normal source integration procedure if live publication fails; do not rewrite generated MAIN or DEV output.
+A workflow completion trigger can be privileged. Keep candidate checkout read-only, run only MAIN policy, require exact current PR and artifact identity, and retain all existing staging and publication guards. A duplicate or missing artifact must not change TEST. Use a separate concurrency group per source branch so an ordinary CI run cannot displace another branch's queued TEST review. The existing publisher still checks the global review order on each Git write. Revert the trigger and policy through the normal source integration procedure if live publication fails; do not rewrite generated MAIN or DEV output.
 
 ## Open questions
 
