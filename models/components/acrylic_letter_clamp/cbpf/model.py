@@ -170,7 +170,8 @@ class BaseClamp:
         cut_end_x = (cut_end_y - offset) / slope
         radius = self.fillet_radius_mm
 
-        with Sketch("X brace openings", plane=body.face(Faces.TOP)) as opening:
+        with Sketch("X brace openings", plane=Plane.XY,
+                    offset=self.wood_thickness_mm) as opening:
             side = Path2D([
                 Start(offset / slope, 0),
                 LineTo(corner_x, -end_y, radius=radius),
@@ -179,15 +180,15 @@ class BaseClamp:
                 LineTo(corner_x, end_y, radius=radius),
                 Close(radius=radius),
             ])
-            opening.mirror(side, Axis.Y)
+            side.copy().mirror(Axis.Y)
             end = Path2D([
                 Start(0, offset),
                 LineTo(cut_end_x, cut_end_y, radius=radius),
                 LineTo(-cut_end_x, cut_end_y, radius=radius),
                 Close(radius=radius),
             ])
-            opening.mirror(end, Axis.X)
-        return body - opening.extrude(through_all=True)
+            end.copy().mirror(Axis.X)
+        return body - opening.extrude(self.wall_mm + 1)
 
     def _cut_dovetails(self, body):
         # The wide mouth faces the central opening; the narrow tip faces outside.
