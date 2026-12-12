@@ -1,5 +1,7 @@
 # Independent CadQuery/OCCT design reference, not measured candidate output.
 # R2 vertical grip fillets followed by R2 crown-perimeter fillet.
+# Adaptive volume integration at relative tolerance 1e-10 (see verification.md).
+# Unchanged 0.05 mm3 acceptance limit; measurement discrepancy remains open.
 tolerance_mm: 0.0001
 tolerance_mm3: 0.05
 
@@ -7,7 +9,7 @@ bodies:
   - closed: true
     minimum: [-27, -24.88461676080757, 0]
     maximum: [27, 24.88461676080758, 35]
-    volume_mm3: 41628.64776486493
+    volume_mm3: 41629.36791299992
 
 parameters:
   overall_height_mm: {unit: "mm", value: 35}
