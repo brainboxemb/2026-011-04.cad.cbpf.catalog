@@ -23,7 +23,9 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #437 / Step0046 / Change 0148: tutorial Star Knob, first XZ external section and revolve only. Keep active only in the draft review; no permanent activation or source integration before approval. Automatic TEST review includes the existing model checks, a side snapshot and the original tutorial link.
+- #437 / Step0046 / Change 0148: resume Star Knob on S146 in tutorial order. Correct head diameter to 54 mm, then create R17 grip relief, 22 mm inward radius, 40 mm extrusion cut and sixfold Z feature pattern. Retain the radius-derived arc pending CBPF #957. Draft TEST only; bore and edge finishing deferred.
+
+- #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
 
 - #444 / Changes 0151 and 0158: installed through #445 and #450. Two Star Knob reviews published automatically using one selected CAD model. The second adds an orthographic side view without changing geometry. Actual end-to-end times 134 s and 130 s; no manual publication and no other CAD builds. Keep the 60 s target open as a performance goal, not a correctness waiver.
 
@@ -53,7 +55,7 @@ Separate follow-up decisions and owner-specific limitations:
 - Latch spring (#329): CBPF #138. Corner Bracket local seat (#331): CBPF #840.
 - Flex Bench Dog (#260; historical diagnostic #328 closed): rounded root changes physical geometry. Restart on fresh DEV only after approved design and full qualification. The dog-hole chamfer (#286) was accepted on DEV in #414 using S139 revolve and feature pattern; full consumer acceptance passed. Physical manufacture not claimed.
 - Bolted Flange tolerance and boundary redesign (#174): defer pending explicit agreement.
-- Remote #119: defer until infrastructure cleanup and a stable release.
+- Remote #119 / Change 0159: add owner-local project files for current public targets. Structural validation first; actual project Run/Apply and legacy import migration remain separate acceptance gates.
 
 ## Now — standalone CBPF catalog (#1)
 
@@ -82,8 +84,7 @@ Unmerged historical PRs and issues are linked in #1.
    [ci.md](../ci.md) and [verification.md](../verification.md); keep one orchestration
    architecture. No new diagnostic model roots for generic library tests.
 2. #119: adopt owner-local Remote project descriptors, retain canonical variants,
-   and qualify actual cross-owner execution. Historical drafts #128 and #129 are closed; restart from current DEV after stable promotion. Reconcile current owner paths and flat imports instead of transferring old files. Remote #285 tracks alternate-entry
-   execution. Remaining HUB75 legacy imports require the same audit.
+   and qualify actual cross-owner execution. Historical drafts #128 and #129 are closed. Change 0159 uses the current schema 2 contract. Remote #203/#218/#222 track import and target execution; qualified local imports still require audit.
 3. Adopt the accepted S128-or-later APIs in affected consumers when explicitly selected; #5 applies
    semantic sheet-metal selectors and #176 adopts native diagonal mirrors without changing independent references. The previously active owners passed S128 full qualification in step0002; any later changes require normal affected-owner qualification before reactivation.
 4. Complete #72: reproduce retained references with their exact historical

@@ -273,6 +273,8 @@ avoid duplication. Reuse an existing generic component only where it
 represents the same design intent. Do not introduce a shared screen or
 subassembly merely because two assemblies have similar geometry.
 
+Every CBPF model owner must have `cbpf/proj.yml` for Remote. Use schema 1 for a single public CI entry, or schema 2 named targets for multiple public variants in CI order. Exclude qualification-only entrypoints. Use portable relative import directories for local helpers and declared transitive model dependencies, ordered as in catalog CI. The existing CI inventory check enforces this convention. Project descriptors do not grant execution permission.
+
 Root `ci.yml` defines `execution.import_paths: [models/**/cbpf]`. In CAD
 model authoring sources use `from cbpf import *` (the public API is limited
 by CBPF's `__all__`). Use short ordinary module imports from these configured
