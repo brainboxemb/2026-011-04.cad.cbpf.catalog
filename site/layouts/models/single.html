@@ -106,7 +106,7 @@
 {{ $forge := index $toolchain "forge" }}
 {{ $solidcraft := index $toolchain "solidcraft" }}
 {{ $commandCount := 0 }}
-{{ with $commandsPath }}{{ with resources.Get (printf "build/%s" .) }}
+{{ with $commandsPath }}{{ with resources.Get (printf "build/%s" $commandsPath) }}
   {{ $commandDoc := .Content | transform.Unmarshal }}
   {{ with index $commandDoc "commands" }}{{ $commandCount = len . }}{{ end }}
 {{ end }}{{ end }}
@@ -301,7 +301,7 @@
     {{ end }}
   </section>
 
-  {{ with $commandsPath }}{{ with resources.Get (printf "build/%s" .) }}
+  {{ with $commandsPath }}{{ with resources.Get (printf "build/%s" $commandsPath) }}
     {{ $commandsDoc := .Content | transform.Unmarshal }}
     {{ with index $commandsDoc "commands" }}
       <details class="cad-code-section cad-commands-section cad-collapsible">
