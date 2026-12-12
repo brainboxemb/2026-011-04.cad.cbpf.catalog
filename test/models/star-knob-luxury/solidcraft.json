@@ -1,0 +1,712 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "stem_diameter_mm",
+        "expression": 28.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "overall_height_mm",
+        "expression": 35.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_rim_height_mm",
+        "expression": 16.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "crown_radius_mm",
+        "expression": 130.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_diameter_mm",
+        "expression": 54.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "relief_radius_mm",
+        "expression": 17.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "relief_inner_radius_mm",
+        "expression": 22.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "relief_extrusion_mm",
+        "expression": 40.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "grip_side_fillet_mm",
+        "expression": 2.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "grip_top_fillet_mm",
+        "expression": 2.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shoulder_fillet_mm",
+        "expression": 2.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_chamfer_mm",
+        "expression": 1.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_diameter_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_depth_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "StarKnob",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Outer profile",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "(stem_diameter_mm / 2)",
+            0
+          ],
+          [
+            "(stem_diameter_mm / 2)",
+            "((overall_height_mm - head_rim_height_mm) - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm)))))))"
+          ],
+          [
+            "((stem_diameter_mm / 2) + ((head_diameter_mm / 2) - (stem_diameter_mm / 2)))",
+            "((overall_height_mm - head_rim_height_mm) - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm)))))))"
+          ],
+          [
+            "((stem_diameter_mm / 2) + ((head_diameter_mm / 2) - (stem_diameter_mm / 2)))",
+            "(((overall_height_mm - head_rim_height_mm) - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) + head_rim_height_mm)"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "((stem_diameter_mm / 2) + ((head_diameter_mm / 2) - (stem_diameter_mm / 2)))",
+          "(((overall_height_mm - head_rim_height_mm) - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) + head_rim_height_mm)"
+        ],
+        "end": [
+          0,
+          "overall_height_mm"
+        ],
+        "through": [
+          "((head_diameter_mm / 2) / 2)",
+          "(overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - ((((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm)) / 4))))))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "overall_height_mm"
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 3,
+        "axis": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "new"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Grip relief",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          "(relief_inner_radius_mm + relief_radius_mm)"
+        ],
+        "diameter": "(relief_radius_mm * 2)"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "relief_extrusion_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 7
+      }
+    },
+    {
+      "command": "solid.pattern.circular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count": 6,
+        "angle": 360,
+        "axis": {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "features": [
+          "Combine1"
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            -9.845244015121775,
+            25.141025641025642,
+            24.16524682475161
+          ],
+          [
+            9.845244015121775,
+            25.141025641025642,
+            24.16524682475161
+          ]
+        ],
+        "tangent_chain": false,
+        "name": "grip_side_fillet",
+        "radius": "grip_side_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 9
+      }
+    },
+    {
+      "command": "solid.pattern.circular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count": 6,
+        "angle": 360,
+        "axis": {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "features": [
+          "grip_side_fillet"
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            13.500000000000004,
+            23.38268590217984,
+            32.165246824751605
+          ]
+        ],
+        "tangent_chain": true,
+        "name": "grip_top_fillet",
+        "radius": "grip_top_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            14,
+            0,
+            16.16524682475161
+          ]
+        ],
+        "tangent_chain": false,
+        "radius": "shoulder_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            14,
+            0,
+            0
+          ]
+        ],
+        "tangent_chain": false,
+        "distance": "bottom_chamfer_mm"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              -1.279617337277337e-18,
+              4.7675797824341904e-18,
+              -0.001
+            ],
+            "dir": [
+              1.279617337277337e-15,
+              -4.7675797824341906e-15,
+              1.0
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "diameter": "bore_diameter_mm",
+        "depth": "bore_depth_mm"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "color": "#FFD000"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "drawing.create",
+      "params": {
+        "name": "Star Knob Luxury Drawing",
+        "template": "iso-a4-part",
+        "first_sheet_name": "Sheet 1"
+      }
+    },
+    {
+      "command": "drawing.sheet.set",
+      "params": {
+        "sheet": "bphsjbqx24010",
+        "orientation": "landscape",
+        "documents": {
+          "source": "e937061x1qvd0",
+          "component": 1
+        },
+        "title_block_overrides": {
+          "title": "Star Knob \u2014 Luxury",
+          "identification_number": "star-knob-luxury",
+          "general_tolerances": "Not specified (reference only)",
+          "material": "Unspecified",
+          "mass": "Not specified",
+          "document_status": "Reference"
+        }
+      }
+    },
+    {
+      "command": "drawing.properties.set",
+      "params": {
+        "values": {
+          "part_number": "star-knob-luxury",
+          "description": "Star Knob technical drawing"
+        }
+      }
+    },
+    {
+      "command": "drawing.view.standard",
+      "params": {
+        "sheet": "bphsjbqx24010",
+        "iso": true,
+        "gap_mm": 16.0,
+        "scale": "1:1"
+      }
+    },
+    {
+      "command": "drawing.view.edit",
+      "params": {
+        "view": "744zbmg5y6vb4",
+        "set": {
+          "source": {
+            "occurrences": [
+              [
+                2
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "command": "drawing.view.edit",
+      "params": {
+        "view": "744zbmg5y6vb4",
+        "set": {
+          "place": {
+            "at": [
+              65.0,
+              102.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "command": "drawing.view.edit",
+      "params": {
+        "view": "3kyygv8xpq66j",
+        "set": {
+          "place": {
+            "at": [
+              65.0,
+              165.0
+            ]
+          },
+          "tangent_edges": "show"
+        }
+      }
+    },
+    {
+      "command": "drawing.view.edit",
+      "params": {
+        "view": "5rr8m8npnp6dd",
+        "set": {
+          "place": {
+            "at": [
+              151.0,
+              102.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "command": "drawing.view.edit",
+      "params": {
+        "view": "6n18rzyb9qhan",
+        "set": {
+          "place": {
+            "at": [
+              225.0,
+              152.0
+            ]
+          },
+          "visual_style": "shaded"
+        }
+      }
+    },
+    {
+      "command": "drawing.view.inspect",
+      "params": {
+        "view": "744zbmg5y6vb4"
+      }
+    },
+    {
+      "command": "drawing.view.inspect",
+      "params": {
+        "view": "3kyygv8xpq66j"
+      }
+    },
+    {
+      "command": "drawing.view.inspect",
+      "params": {
+        "view": "5rr8m8npnp6dd"
+      }
+    },
+    {
+      "command": "drawing.view.inspect",
+      "params": {
+        "view": "6n18rzyb9qhan"
+      }
+    },
+    {
+      "command": "drawing.dimension.add",
+      "params": {
+        "view": "3kyygv8xpq66j",
+        "kind": {
+          "radial": {
+            "edge": {
+              "point": [
+                26.89725684847713,
+                2.3532050541867706,
+                30.534855717446064
+              ],
+              "path": [
+                2
+              ]
+            },
+            "diameter": true
+          }
+        },
+        "decimals": 0,
+        "offset_mm": 10.0
+      }
+    },
+    {
+      "command": "drawing.dimension.inspect",
+      "params": {
+        "dimension": "4snsvrf4f5b5w"
+      }
+    },
+    {
+      "command": "drawing.note.add",
+      "params": {
+        "anchor": {
+          "sheet": "bphsjbqx24010"
+        },
+        "at": [
+          14.0,
+          53.0
+        ],
+        "content": "NOMINAL DESIGN NOTES (mm)\n1. HEAD \u00d854; STEM \u00d828; HEIGHT 35; STRAIGHT RIM 16.\n2. CROWN R130; 6\u00d7 R17 RELIEFS AT R39, INNER R22.\n3. UNDERSIDE BLIND BORE \u00d810 \u00d7 20, FLAT FLOOR.\n4. SHOULDER R2; LOWER BEVEL 1 \u00d7 45\u00b0 (PROVISIONAL).\n5. DRILL POINT NOT MODELED; MATERIAL UNSPECIFIED.\n6. GRIP SIDE AND UPPER PERIMETER FILLETS R2.",
+        "cap_mm": 1.6,
+        "align": "left"
+      }
+    },
+    {
+      "command": "drawing.inspect",
+      "params": {}
+    },
+    {
+      "command": "drawing.close",
+      "params": {}
+    },
+    {
+      "command": "drawing.open",
+      "params": {
+        "drawing": "3hm1e4jefb2aw"
+      }
+    },
+    {
+      "command": "drawing.close",
+      "params": {}
+    },
+    {
+      "command": "drawing.open",
+      "params": {
+        "drawing": "3hm1e4jefb2aw"
+      }
+    },
+    {
+      "command": "drawing.export",
+      "params": {
+        "sheet": "bphsjbqx24010",
+        "format": "pdf",
+        "path": "/output/models/star-knob-luxury/drawings/Star-Knob-Luxury-Drawing.pdf"
+      }
+    },
+    {
+      "command": "drawing.close",
+      "params": {}
+    },
+    {
+      "command": "drawing.open",
+      "params": {
+        "drawing": "3hm1e4jefb2aw"
+      }
+    },
+    {
+      "command": "drawing.export",
+      "params": {
+        "sheet": "bphsjbqx24010",
+        "format": "png",
+        "path": "/output/models/star-knob-luxury/drawings/Star-Knob-Luxury-Drawing.png",
+        "dpi": 144
+      }
+    },
+    {
+      "command": "drawing.close",
+      "params": {}
+    }
+  ]
+}

@@ -3532,7 +3532,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "305d9bd4152c972dfe51ddf6ba79efbe28356168",
+      "built_source_sha": "86e5996c8f841f0afa62f24aceb336ab378cbca9",
       "built_toolchain": {
         "forge": {
           "repository": "brainboxemb/lib.py.cad.cbpf",
@@ -3573,7 +3573,7 @@
         "failure_stage": null,
         "message": "",
         "preview": "current",
-        "source_sha": "305d9bd4152c972dfe51ddf6ba79efbe28356168",
+        "source_sha": "86e5996c8f841f0afa62f24aceb336ab378cbca9",
         "verification_status": "passed"
       },
       "root": "models/basic/star_knob",
@@ -3633,34 +3633,101 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": null,
-      "built_toolchain": null,
-      "commands": null,
+      "built_source_sha": "86e5996c8f841f0afa62f24aceb336ab378cbca9",
+      "built_toolchain": {
+        "forge": {
+          "repository": "brainboxemb/lib.py.cad.cbpf",
+          "snapshot": "step0146",
+          "version": "dddcf95ac88626672de7df427291d2bd9f04e147"
+        },
+        "solidcraft": {
+          "allowed_paths": [
+            "/usr/share/fonts"
+          ],
+          "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
+          "version": "0.61.0"
+        }
+      },
+      "commands": "models/star-knob-luxury/solidcraft.json",
       "dependencies": [],
-      "drawings": [],
+      "drawings": [
+        {
+          "inspect": "models/star-knob-luxury/drawings/Star-Knob-Luxury-Drawing.json",
+          "name": "Star Knob Luxury Drawing",
+          "origin": "cbpf-native",
+          "path": "models/star-knob-luxury/drawings/Star-Knob-Luxury-Drawing.pdf",
+          "preview": "models/star-knob-luxury/drawings/Star-Knob-Luxury-Drawing.png"
+        }
+      ],
       "execution_dependencies": [],
       "id": "star-knob-luxury",
       "native": {
-        "png": null,
-        "sc": null,
-        "step": null,
+        "png": "models/star-knob-luxury/model.png",
+        "sc": "models/star-knob-luxury/model.sc",
+        "step": "models/star-knob-luxury/model.step",
         "stl": null
       },
       "owner": "star-knob",
       "priority": 10,
       "review": {
-        "build_status": "failed",
-        "failure_stage": "execute_model",
-        "message": "SolidCraft rejected execute: [{'text': \"SMLib fillet: operation: SMLib's result is not a closed solid (tangent propagation blended the picked edges' tangent chain with them; with it off, tangent_chain: false, only the picked edges are blended)\", 'type': 'text'}]",
-        "preview": "unavailable",
-        "source_sha": "305d9bd4152c972dfe51ddf6ba79efbe28356168",
-        "verification_status": "not_run"
+        "build_status": "passed",
+        "failure_stage": "verification",
+        "message": "Body 0: volume 41629.29911122036 != 41629.36791299992",
+        "preview": "current",
+        "source_sha": "86e5996c8f841f0afa62f24aceb336ab378cbca9",
+        "verification_status": "failed"
       },
       "root": "models/basic/star_knob",
       "snapshot": {
         "camera": null
       },
-      "snapshots": [],
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 100,
+            "fov": 0,
+            "pitch": 0,
+            "target": [
+              0,
+              0,
+              17.5
+            ],
+            "yaw": 0
+          },
+          "name": "side.png",
+          "path": "models/star-knob-luxury/side.png"
+        },
+        {
+          "camera": {
+            "distance": 100,
+            "fov": 0,
+            "pitch": 1.57079632679,
+            "target": [
+              0,
+              0,
+              17.5
+            ],
+            "yaw": 0
+          },
+          "name": "top.png",
+          "path": "models/star-knob-luxury/top.png"
+        },
+        {
+          "camera": {
+            "distance": 100,
+            "fov": 0,
+            "pitch": -0.65,
+            "target": [
+              0,
+              0,
+              17.5
+            ],
+            "yaw": -0.75
+          },
+          "name": "underside.png",
+          "path": "models/star-knob-luxury/underside.png"
+        }
+      ],
       "source": "models/basic/star_knob/cbpf/variants/luxury.py",
       "verification": "full"
     },
@@ -4152,9 +4219,9 @@
   "namespace": "test",
   "review_run": {
     "attempt": 1,
-    "candidate_plan_sha256": "0c3cda88e29549c07995b00191b7e43b5bb5c3e086e0918a6057e1f67db28257",
-    "id": 49018789691,
-    "number": 1331
+    "candidate_plan_sha256": "542c210f590e3d6986de38c46cb585d2e02a3df3b0fcde217e54c718bd6f95fb",
+    "id": 49019190439,
+    "number": 1333
   },
   "schema": 1,
   "solidcraft": {
@@ -4165,6 +4232,6 @@
     "version": "0.61.0"
   },
   "source_ref": "issue/453-live-star-knob-review",
-  "source_sha": "305d9bd4152c972dfe51ddf6ba79efbe28356168",
+  "source_sha": "86e5996c8f841f0afa62f24aceb336ab378cbca9",
   "verification": "full"
 }
