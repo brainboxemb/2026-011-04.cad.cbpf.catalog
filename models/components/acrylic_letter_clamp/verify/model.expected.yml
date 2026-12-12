@@ -1,4 +1,5 @@
-# Analytical nominal geometry; independent of candidate output.
+# Independent CadQuery 2.8.0 nominal geometry, not SolidCraft output.
+# See verify/reference/rounded_clamp_reference.py for reproduction.
 tolerance_mm: 0.0001
 tolerance_mm3: 0.05
 unordered_bodies: true
@@ -7,30 +8,58 @@ assembly:
     - label: Base Frame
       definition: BaseClamp
       closed: true
-      minimum: [-33, -10, 2]
-      maximum: [33, 10, 13]
-      volume_mm3: 2697.9
+      minimum: [-33.2, -10, 2]
+      maximum: [33.2, 10, 13]
+      volume_mm3: 2717.508678708288
+      frame:
+        origin: [0, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
     - label: Right Jaw
       definition: ClampJaw
       definition_key: jaw
       closed: true
-      minimum: [22, -6.15, 10.2]
-      maximum: [33.2, 6.15, 20.2]
-      volume_mm3: 675.02
+      minimum: [24, -6.02087121525248, 10.2]
+      maximum: [33.2, 6.02087121525248, 18.2]
+      volume_mm3: 482.45068199324857
+      frame:
+        origin: [0, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
     - label: Left Jaw
       definition: ClampJaw
       definition_key: jaw
       closed: true
-      minimum: [-33.2, -6.15, 10.2]
-      maximum: [-22, 6.15, 20.2]
-      volume_mm3: 675.02
+      minimum: [-33.2, -6.02087121525248, 10.2]
+      maximum: [-24, 6.02087121525248, 18.2]
+      volume_mm3: 482.45068199324857
+      frame:
+        origin: [0, 0, 0]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+    - label: Wooden Slat
+      definition: WoodenSlat
+      closed: true
+      minimum: [-30, -50, 0]
+      maximum: [30, 50, 10]
+      volume_mm3: 60000
+      frame:
+        origin: [0, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
   contacts: []
 parameters:
   wood_width_mm: {unit: mm, value: 60}
   wood_thickness_mm: {unit: mm, value: 10}
+  wood_length_mm: {unit: mm, value: 100}
   clamp_length_mm: {unit: mm, value: 20}
   wall_mm: {unit: mm, value: 3}
   leg_depth_mm: {unit: mm, value: 8}
   opening_side_margin_mm: {unit: mm, value: 6}
   opening_end_margin_mm: {unit: mm, value: 4}
   acrylic_thickness_mm: {unit: mm, value: 3}
+  fillet_radius_mm: {unit: mm, value: 0.2}
