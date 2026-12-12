@@ -66,6 +66,20 @@ def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
     return {**inherited, **value}
 
 
+class _AnchorLinks(HTMLParser):
+    """Read actual href attributes, including minified unquoted attributes."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.targets: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "a":
+            target = dict(attrs).get("href")
+            if target is not None:
+                self.targets.append(target)
+
+
 class _AliasRedirect(HTMLParser):
     """Read Hugo's generated HTML refresh, including minified attributes."""
 
@@ -503,7 +517,9 @@ def verify(
                         or run[key] < 1 for key in ("id", "number", "attempt"))):
                     raise PagesVerificationError("Invalid TEST review run identity")
                 url = f"https://github.com/{repository}/actions/runs/{run['id']}/attempts/{run['attempt']}"
-                if f'href="{url}"' not in html:
+                links = _AnchorLinks()
+                links.feed(html)
+                if url not in links.targets:
                     raise PagesVerificationError(f"{variant_id}: missing exact TEST CI run link")
             if preview == "stale" and ("Preview from an earlier source" not in html
                     or not row.get("built_source_sha")):
