@@ -1,4 +1,4 @@
-"""Validate and stage an explicitly selected TEST review artifact."""
+"""Resolve completed CI and stage explicitly requested TEST output."""
 from __future__ import annotations
 
 import json
@@ -16,6 +16,35 @@ from cad_model_ci.workflow import permanent_branches, rolling_source, test_outpu
 from cad_model_build.drawing_artifacts import attach_drawing_artifacts
 from cad_model_build.plan import resolve_plan, source_sha
 from cad_model_build.publish import require_regular_tree
+
+
+def completed_run(*, project, repository: str, token: str,
+                  run_id: int, attempt: int, sha: str) -> dict[str, str]:
+    """Find the TEST artifact for this CI attempt; ordinary CI is a no-op."""
+    if (not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)
+            or not token or not re.fullmatch(r"[0-9a-f]{40}", sha)
+            or any(type(value) is not int or value < 1
+                   for value in (run_id, attempt))):
+        raise ValueError("Invalid completed CI identity")
+    api = f"https://api.github.com/repos/{repository}"
+    # A same-repository CI event can omit its PR number. The uploaded
+    # artifact name identifies the PR; review_request then verifies it
+    # independently against GitHub's current PR, run, job and artifact.
+    pattern = re.compile(rf"cad-test-output-pr-([1-9][0-9]*)-{run_id}-{attempt}")
+    result = _json(f"{api}/actions/runs/{run_id}/artifacts?per_page=100", token)
+    artifacts = result.get("artifacts")
+    if (not isinstance(artifacts, list)
+            or result.get("total_count") != len(artifacts)):
+        raise ValueError("Incomplete CI artifact inventory")
+    candidates = [match for item in artifacts
+                  if (match := pattern.fullmatch(str(item.get("name", ""))))]
+    if not candidates:
+        return {"enabled": "false"}
+    if len(candidates) != 1:
+        raise ValueError("Ambiguous TEST artifacts for completed CI attempt")
+    return {"enabled": "true", **review_request(
+        project=project, repository=repository, token=token,
+        pr_number=int(candidates[0][1]), run_id=run_id, attempt=attempt, sha=sha)}
 
 
 def review_request(*, project, repository: str, token: str, pr_number: int,

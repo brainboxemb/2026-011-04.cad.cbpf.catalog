@@ -1,40 +1,25 @@
 name: TEST publication
 # Publish a successful CAD CI artifact without executing the CAD build again.
-run-name: ${{ format('Publish TEST {0}', inputs.review_pr) }}
+run-name: ${{ format('Publish TEST from CI {0}', github.event.workflow_run.id) }}
 
 on:
-  workflow_dispatch:
-    inputs:
-      review_pr:
-        description: Open DEV pull request number
-        type: string
-        required: true
-      review_run:
-        description: Successful PR CI run ID
-        type: string
-        required: true
-      review_attempt:
-        description: Exact CI run attempt
-        type: string
-        required: true
-      source_sha:
-        description: Exact current PR source SHA
-        type: string
-        required: true
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
 
 permissions:
   contents: read
 
 jobs:
-  # The personal repository owner explicitly authorizes an exact PR artifact.
-  # Require both the original actor and the actor requesting a rerun.
+  # The default-branch workflow consumes data from read-only PR CI.
   publish-test:
     name: test-output
     if: >-
-      github.event_name == 'workflow_dispatch' &&
+      github.event_name == 'workflow_run' &&
       github.ref == 'refs/heads/main' &&
-      github.actor_id == github.repository_owner_id &&
-      github.triggering_actor == github.repository_owner
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     concurrency:
       group: cad-test-output
@@ -58,22 +43,22 @@ jobs:
 
       - run: python -m pip install PyYAML==6.0.2
 
-      - name: Resolve approved TEST request
+      - name: Resolve successful TEST request
         id: review
         working-directory: source-main
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: modules/test-publication/src:modules/ci/src:modules/build/src
-          REVIEW_PR: ${{ inputs.review_pr }}
-          REVIEW_RUN: ${{ inputs.review_run }}
-          REVIEW_ATTEMPT: ${{ inputs.review_attempt }}
-          SOURCE_SHA: ${{ inputs.source_sha }}
+          REVIEW_RUN: ${{ github.event.workflow_run.id }}
+          REVIEW_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: >-
-          python -m cad_model_test_publication review-request
-          --pr "$REVIEW_PR" --run "$REVIEW_RUN" --attempt "$REVIEW_ATTEMPT"
+          python -m cad_model_test_publication completed-run
+          --run "$REVIEW_RUN" --attempt "$REVIEW_ATTEMPT"
           --sha "$SOURCE_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Check out exact candidate source
+        if: steps.review.outputs.enabled == 'true'
         uses: actions/checkout@v7
         with:
           ref: ${{ steps.review.outputs.source_sha }}
@@ -82,6 +67,7 @@ jobs:
           persist-credentials: false
 
       - name: Download exact rolling test artifact
+        if: steps.review.outputs.enabled == 'true'
         uses: actions/download-artifact@v7
         with:
           artifact-ids: ${{ steps.review.outputs.artifact_id }}
@@ -91,6 +77,7 @@ jobs:
           path: review-artifact
 
       - name: Validate and stage the candidate
+        if: steps.review.outputs.enabled == 'true'
         working-directory: source-main
         env:
           PYTHONPATH: modules/test-publication/src:modules/ci/src:modules/build/src
@@ -102,6 +89,7 @@ jobs:
           --branch "$SOURCE_REF" --sha "$SOURCE_SHA"
 
       - name: Publish rolling test scope
+        if: steps.review.outputs.enabled == 'true'
         working-directory: source-main
         env:
           PYTHONPATH: modules/build/src
@@ -119,7 +107,7 @@ jobs:
           --full
 
       - name: Dispatch Pages
-        if: success()
+        if: success() && steps.review.outputs.enabled == 'true'
         working-directory: source-main
         env:
           GH_TOKEN: ${{ github.token }}

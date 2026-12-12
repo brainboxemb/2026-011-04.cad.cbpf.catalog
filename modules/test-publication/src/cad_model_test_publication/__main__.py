@@ -6,13 +6,12 @@ import os
 from pathlib import Path
 
 from cad_model_ci.config import load_project
-from .policy import review_request, stage_review_candidate
+from .policy import completed_run, stage_review_candidate
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("review-request", "stage-review-candidate"))
-    parser.add_argument("--pr", type=int)
+    parser.add_argument("command", choices=("completed-run", "stage-review-candidate"))
     parser.add_argument("--run", type=int)
     parser.add_argument("--attempt", type=int)
     parser.add_argument("--sha")
@@ -21,10 +20,10 @@ def main(argv=None):
     parser.add_argument("--branch")
     args = parser.parse_args(argv)
     repo = Path.cwd()
-    if args.command == "review-request":
-        outputs = review_request(project=load_project(repo),
+    if args.command == "completed-run":
+        outputs = completed_run(project=load_project(repo),
                                  repository=os.environ["GITHUB_REPOSITORY"],
-                                 token=os.environ["GH_TOKEN"], pr_number=args.pr,
+                                 token=os.environ["GH_TOKEN"],
                                  run_id=args.run, attempt=args.attempt, sha=args.sha or "")
         for key, value in outputs.items():
             print(f"{key}={value}")

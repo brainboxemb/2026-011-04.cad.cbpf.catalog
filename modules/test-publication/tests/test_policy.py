@@ -11,12 +11,40 @@ from unittest.mock import patch
 from cad_model_build.config import load_project as read_project
 from cad_model_build.plan import resolve_plan, source_sha
 from cad_model_ci.items import discover_models
-from cad_model_test_publication.policy import review_request, stage_review_candidate
+from cad_model_test_publication.policy import completed_run, review_request, stage_review_candidate
 
 
 class PublicationPolicyTests(unittest.TestCase):
     project = SimpleNamespace(stable_branch="main", development_branch="dev",
                               experimental_branch="exp", output_root=Path("build"))
+
+    def test_completed_run_uses_only_exact_attempt_candidate(self):
+        args = dict(project=self.project, repository="owner/repo", token="test-token",
+                    run_id=11, attempt=2, sha="a" * 40)
+        unrelated = [{"name": "cad-test-output-pr-12-11-1"},
+                     {"name": "cad-test-output-pr-12-111-2"},
+                     {"name": "cad-performance-11-2"}]
+        path = "cad_model_test_publication.policy"
+        with patch(path + "._json", return_value={"total_count": 3, "artifacts": unrelated}), \
+                patch(path + ".review_request") as review:
+            self.assertEqual(completed_run(**args), {"enabled": "false"})
+            review.assert_not_called()
+        exact = {"name": "cad-test-output-pr-12-11-2"}
+        result = {"total_count": 4, "artifacts": unrelated + [exact]}
+        with patch(path + "._json", return_value=result), \
+                patch(path + ".review_request", return_value={"artifact_id": "13"}) as review:
+            self.assertEqual(completed_run(**args), {"enabled": "true", "artifact_id": "13"})
+            review.assert_called_once_with(**args, pr_number=12)
+        for bad in ({"total_count": 5, "artifacts": result["artifacts"]},
+                    {"total_count": 2, "artifacts": [exact, {"name": "cad-test-output-pr-99-11-2"}]}):
+            with self.subTest(bad=bad), patch(path + "._json", return_value=bad), \
+                    patch(path + ".review_request") as review, self.assertRaises(ValueError):
+                completed_run(**args)
+            review.assert_not_called()
+        with patch(path + "._json", return_value=result), \
+                patch(path + ".review_request", side_effect=ValueError("stale source")), \
+                self.assertRaisesRegex(ValueError, "stale source"):
+            completed_run(**args)
 
     def test_review_request_matches_exact_open_pr_run_and_artifact(self):
         repository = "owner/repo"
