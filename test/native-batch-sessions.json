@@ -1,11 +1,50 @@
 {
-  "status": "passed",
+  "status": "failed",
   "python_pid": 1,
+  "workers": [
+    {
+      "worker": 1,
+      "variants": [
+        "star-knob"
+      ],
+      "estimated_seconds": 1.0,
+      "returncode": 0,
+      "python_pid": 11,
+      "elapsed_seconds": 12.744419074000007,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 12
+        },
+        {
+          "role": "verify",
+          "pid": 284
+        }
+      ]
+    },
+    {
+      "worker": 2,
+      "variants": [
+        "star-knob-luxury"
+      ],
+      "estimated_seconds": 1.0,
+      "returncode": 1,
+      "python_pid": 10,
+      "elapsed_seconds": 15.98029950099999,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 14
+        }
+      ],
+      "error": "native subprocess failed"
+    }
+  ],
   "process_starts": [
     {
       "role": "build",
-      "pid": 8,
-      "startup_seconds": 0.006825402999993457,
+      "pid": 12,
+      "startup_seconds": 0.006532111000012719,
       "initialization": [
         {
           "request": {
@@ -60,8 +99,64 @@
     },
     {
       "role": "verify",
-      "pid": 54,
-      "startup_seconds": 0.006135692000015069,
+      "pid": 284,
+      "startup_seconds": 0.006182364999972378,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "pid": 14,
+      "startup_seconds": 0.006152326000005814,
       "initialization": [
         {
           "request": {
@@ -117,69 +212,147 @@
   ],
   "models": [
     {
-      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/model.py",
-      "document_id": "1f037c0687137d812439736b2099928a-2",
-      "elapsed_seconds": 6.638126061000008,
-      "id": "acrylic-letter-clamp"
+      "source": "/workspace/models/basic/star_knob/cbpf/model.py",
+      "document_id": "0267425ce04c6447cb9bcde49ff05385-2",
+      "elapsed_seconds": 12.590768074999971,
+      "id": "star-knob"
+    },
+    {
+      "source": "/workspace/models/basic/star_knob/cbpf/variants/luxury.py",
+      "document_id": "84997c9a3e0c114940d4955c03c1cb40-2",
+      "id": "star-knob-luxury"
     }
   ],
   "snapshot_cli_invocations": [],
   "native_snapshots": [
     {
-      "path": "/output/models/acrylic-letter-clamp/model.png",
-      "camera": {
-        "distance": 130,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          0,
-          0,
-          10
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 103561,
-      "git_blob": "09e209fd27ff595c7602d28e085f3c48c9d01d16",
-      "sha256": "c350c8dd6af39e6099c14d7a87fe94c028c0d16058b4c84b79e7a171a95e135a",
-      "elapsed_seconds": 0.2628235249999875
+      "path": "/output/models/star-knob/model.png",
+      "camera": null,
+      "bytes": 62350,
+      "git_blob": "34b05d197473d72cb791aad77bc37410b58774cb",
+      "sha256": "0ccf6e501747feee55296d4d60595869231fb3a13cadcdb1584d563391830f71",
+      "elapsed_seconds": 0.18207171699998526
     },
     {
-      "path": "/output/models/acrylic-letter-clamp/top.png",
+      "path": "/output/models/star-knob/side.png",
       "camera": {
-        "distance": 110,
-        "fov": 0,
-        "pitch": 1.57079632679,
-        "target": [
-          0,
-          0,
-          10
-        ],
-        "yaw": 0
-      },
-      "bytes": 31883,
-      "git_blob": "883482e842a9df9ddedc9b89d18b0d46088c0f16",
-      "sha256": "6150cbc0f148bc12744955a8aef72a6625a52e15af49bea17758951cfe0ac779",
-      "elapsed_seconds": 0.3071404429999802
-    },
-    {
-      "path": "/output/models/acrylic-letter-clamp/side.png",
-      "camera": {
-        "distance": 110,
+        "distance": 100,
         "fov": 0,
         "pitch": 0,
         "target": [
           0,
           0,
-          10
+          17.5
         ],
-        "yaw": 1.57079632679
+        "yaw": 0
       },
-      "bytes": 26727,
-      "git_blob": "b5a2b8685c0d71ed76fed68a6c961af0b0519d60",
-      "sha256": "346ebed118628ef4e2126085390b9ba76c07290fa5977b17d363d2aed6b94242",
-      "elapsed_seconds": 0.16093773899999064
+      "bytes": 42488,
+      "git_blob": "99bd1564baf49f6b7551028289b4aba19f97dd16",
+      "sha256": "762697bd06d081780e84235ca1708a94b227f28adaee17ef7a8e23c81cc4bc42",
+      "elapsed_seconds": 0.15310612400003265
+    },
+    {
+      "path": "/output/models/star-knob/top.png",
+      "camera": {
+        "distance": 100,
+        "fov": 0,
+        "pitch": 1.57079632679,
+        "target": [
+          0,
+          0,
+          17.5
+        ],
+        "yaw": 0
+      },
+      "bytes": 88527,
+      "git_blob": "159a6c960c32efc6dc8a66b932a7ae8a93fe6630",
+      "sha256": "074fcb16784a004b9e8bccbfaa478da4552d075d33e3c183c0ffe8a6c24c8ced",
+      "elapsed_seconds": 0.21560008199998038
+    },
+    {
+      "path": "/output/models/star-knob/underside.png",
+      "camera": {
+        "distance": 100,
+        "fov": 0,
+        "pitch": -0.65,
+        "target": [
+          0,
+          0,
+          17.5
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 80535,
+      "git_blob": "c114d3150fedcb5597a40236b07df863b3a7c0f6",
+      "sha256": "4bf9383fd6f0a08c82d1d368086a3c3fbab820081838d704636615d7c408f0ad",
+      "elapsed_seconds": 0.20001643199998398
+    },
+    {
+      "path": "/output/models/star-knob-luxury/model.png",
+      "camera": null,
+      "bytes": 86091,
+      "git_blob": "d7a5b3537e8090bd4f2d260c0bf9380294c100f1",
+      "sha256": "b57830e6bf137b11094b09601f38afb9e1b3b60cf998d642edbc0c288d0b01fc",
+      "elapsed_seconds": 0.19458292799998844
+    },
+    {
+      "path": "/output/models/star-knob-luxury/side.png",
+      "camera": {
+        "distance": 100,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          17.5
+        ],
+        "yaw": 0
+      },
+      "bytes": 57175,
+      "git_blob": "4d5a7f083e7153fb18f76992bddb31aa878585e4",
+      "sha256": "e4b45cf1679e38a00d8fdd10349d677196623e00045203bd5fa9d71ed98650d1",
+      "elapsed_seconds": 0.17122679799996376
+    },
+    {
+      "path": "/output/models/star-knob-luxury/top.png",
+      "camera": {
+        "distance": 100,
+        "fov": 0,
+        "pitch": 1.57079632679,
+        "target": [
+          0,
+          0,
+          17.5
+        ],
+        "yaw": 0
+      },
+      "bytes": 133545,
+      "git_blob": "6d54345e2f5aef5ceeb70b5bfe05ecb594be6061",
+      "sha256": "1daf7ccbd1978646a426f34f9bf382ccca2b8993a56ca8a571c29728639b6cf5",
+      "elapsed_seconds": 0.22427893100001484
+    },
+    {
+      "path": "/output/models/star-knob-luxury/underside.png",
+      "camera": {
+        "distance": 100,
+        "fov": 0,
+        "pitch": -0.65,
+        "target": [
+          0,
+          0,
+          17.5
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 88609,
+      "git_blob": "b7cafd0a0e33f71ecbd468cfad2d2e51b564b0ed",
+      "sha256": "5cdb73cf4d30d299c6860380cf9094aa7505ccc210c758cf958fd1fc8f1b4273",
+      "elapsed_seconds": 0.1929685549999931
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 6.7658622820000005
+  "elapsed_seconds": 16.241617478000023,
+  "worker_errors": [
+    "worker 2: native subprocess failed"
+  ]
 }
