@@ -171,3 +171,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Link TEST status to exact CI attempt | [0161-test-review-links.md](0161-test-review-links.md) |
 
 | Verify rendered TEST CI links | [0162-test-link-render-check.md](0162-test-link-render-check.md) |
+
+| Make complex class builds read as construction steps | [0163-class-build-stepdown.md](0163-class-build-stepdown.md) |
