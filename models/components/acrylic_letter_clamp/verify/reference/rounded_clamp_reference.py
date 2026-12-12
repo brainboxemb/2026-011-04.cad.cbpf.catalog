@@ -45,7 +45,7 @@ def frame(count):
     for i in range(count):
         y = (i - (count - 1) / 2) * 20 * (2 if count == 2 else 1)
         for sign in (-1, 1):
-            solid = solid.cut(drafted_dovetail(sign * 34.2, sign * 22, 11.72, 14, 2.1, y))
+            solid = solid.cut(drafted_dovetail(sign * 34.2, sign * 22, 9.9, 14, 2.1, y))
             # Independent cut of the upper 0.5 mm vertical land.
             a = 2.1 + 0.5 * (14 - 12.5)
             b = a + 12.2 * 0.1 * math.sqrt(1.25)
@@ -62,7 +62,7 @@ def jaw(count):
     arm = cq.Workplane("XZ").polyline(section).close().extrude(27, both=True).edges().fillet(0.2)
     for i in range(count):
         y = (i - (count - 1) / 2) * 20 * (2 if count == 2 else 1)
-        arm = arm.union(drafted_dovetail(33.2, 24, 11.82, 13.5, 2.25, y))
+        arm = arm.union(drafted_dovetail(33.2, 24, 11.12, 13.5, 2.25, y))
     trim = cq.Workplane("XY", origin=(15.1, 0, 13)).rect(30.2, 54).extrude(3)
     return arm.cut(trim)
 
@@ -80,8 +80,9 @@ def letter():
 
 
 def main():
-    # The inward slope may not consume the minimum floor or upper land.
-    assert math.isclose(11.72 - 12.2 * 0.1 - 10, 0.5, abs_tol=1e-10)
+    # The socket is open at the wood datum, while the key clears the wood.
+    assert 9.9 < 10
+    assert math.isclose(11.12 - 9.2 * 0.1 - 10, 0.2, abs_tol=1e-10)
     assert math.isclose(13 - 12.5, 0.5, abs_tol=1e-10)
     for count in (2, 3):
         base = frame(count)

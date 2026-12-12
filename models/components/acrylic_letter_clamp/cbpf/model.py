@@ -8,6 +8,7 @@ GUIDE_VERTICAL_FLARE_RATIO = 0.5
 GUIDE_KEY_TOP_HALF_MM = 2.25
 GUIDE_KEY_TOP_OVERLAP_MM = 0.5
 GUIDE_BOTTOM_CLEARANCE_MM = 0.2
+GUIDE_SOCKET_FLOOR_OVERRUN_MM = 0.1
 GUIDE_SOCKET_TOP_HALF_MM = 2.1
 GUIDE_SOCKET_TOP_EXTENSION_MM = 1
 WOOD_SIDE_CLEARANCE_MM = 0.2
@@ -35,7 +36,7 @@ class AcrylicLetterClamp:
     dovetail_count = 3
     dovetail_pitch_mm = 20
     dovetail_draft_ratio = 0.1
-    dovetail_min_wall_mm = 0.5
+    dovetail_edge_land_mm = 0.5
     wall_mm = 3
     underlap_mm = 4
     opening_side_margin_mm = 6
@@ -60,7 +61,7 @@ class AcrylicLetterClamp:
             dovetail_count=self.dovetail_count,
             dovetail_pitch_mm=self.dovetail_pitch_mm,
             dovetail_draft_ratio=self.dovetail_draft_ratio,
-            dovetail_min_wall_mm=self.dovetail_min_wall_mm,
+            dovetail_edge_land_mm=self.dovetail_edge_land_mm,
             name="Base Frame",
         )
         jaw = ClampJaw.with_appearance("#287CBA").instance(
@@ -74,7 +75,6 @@ class AcrylicLetterClamp:
             dovetail_count=self.dovetail_count,
             dovetail_pitch_mm=self.dovetail_pitch_mm,
             dovetail_draft_ratio=self.dovetail_draft_ratio,
-            dovetail_min_wall_mm=self.dovetail_min_wall_mm,
             name="Right Jaw",
         )
         jaw.copy(name="Left Jaw").rotate(z=180)
@@ -111,7 +111,7 @@ class BaseClamp:
     dovetail_count = 3
     dovetail_pitch_mm = 20
     dovetail_draft_ratio = 0.1
-    dovetail_min_wall_mm = 0.5
+    dovetail_edge_land_mm = 0.5
 
     def build(self):
         body = self._build_top_clip()
@@ -236,10 +236,8 @@ class BaseClamp:
         outer = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
         top = self.wood_thickness_mm + self.wall_mm
         depth_mm = outer - inner + 3 * GUIDE_CUT_EXTENSION_MM
-        bottom_mm = (
-            self.wood_thickness_mm + self.dovetail_min_wall_mm
-            + depth_mm * self.dovetail_draft_ratio
-        )
+        # The wood supports the opening; no printed socket floor is needed.
+        bottom_mm = self.wood_thickness_mm - GUIDE_SOCKET_FLOOR_OVERRUN_MM
         cutter = _dovetail(
             "Socket",
             x_mm=outer + GUIDE_CUT_EXTENSION_MM,
@@ -271,7 +269,7 @@ class BaseClamp:
         center_y_mm = -self.dovetail_pitch_mm
         outer_half_mm = (
             GUIDE_SOCKET_TOP_HALF_MM
-            + (GUIDE_SOCKET_TOP_EXTENSION_MM + self.dovetail_min_wall_mm)
+            + (GUIDE_SOCKET_TOP_EXTENSION_MM + self.dovetail_edge_land_mm)
             * GUIDE_VERTICAL_FLARE_RATIO
         )
         inner_half_mm = outer_half_mm + (
@@ -279,7 +277,7 @@ class BaseClamp:
             * cadmath.sqrt(1 + GUIDE_VERTICAL_FLARE_RATIO ** 2)
         )
         relief_z_mm = (self.wood_thickness_mm + self.wall_mm
-                       - self.dovetail_min_wall_mm)
+                       - self.dovetail_edge_land_mm)
         with Sketch("Dovetail edge relief", plane=Plane.XY,
                     offset=relief_z_mm) as sketch:
             right = Path2D([
@@ -290,7 +288,7 @@ class BaseClamp:
                 Close(),
             ])
             right.copy().mirror(Axis.Y)
-        relief = sketch.extrude(self.dovetail_min_wall_mm + 1)
+        relief = sketch.extrude(self.dovetail_edge_land_mm + 1)
         body = body - relief
         return body.linear_pattern(
             relief, count=self.dovetail_count,
@@ -313,7 +311,6 @@ class ClampJaw:
     dovetail_count = 3
     dovetail_pitch_mm = 20
     dovetail_draft_ratio = 0.1
-    dovetail_min_wall_mm = 0.5
 
     def build(self):
         arm = self._build_retaining_arm()
@@ -350,11 +347,10 @@ class ClampJaw:
         inner = self.wood_width_mm / 2 - self.opening_side_margin_mm
         outer = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
         top = self.wood_thickness_mm + self.wall_mm
-        # Maintain the floor clearance at every section of the drafted key.
+        # Keep the deepest end of the key clear of the wooden slat.
         bottom_mm = (
-            self.wood_thickness_mm + self.dovetail_min_wall_mm
-            + (outer - inner + 2 * GUIDE_CUT_EXTENSION_MM)
-            * self.dovetail_draft_ratio + GUIDE_BOTTOM_CLEARANCE_MM
+            self.wood_thickness_mm + (outer - inner) * self.dovetail_draft_ratio
+            + GUIDE_BOTTOM_CLEARANCE_MM
         )
         key = _dovetail(
             "Key",
