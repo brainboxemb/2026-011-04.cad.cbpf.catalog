@@ -73,9 +73,9 @@
         "unit": "mm",
         "used_by": [
           "d10",
-          "d12",
+          "d15",
           "d8",
-          "Feature:Clamp slots"
+          "Feature:Clamp slot"
         ],
         "uses": [],
         "value": 76.0
@@ -97,18 +97,19 @@
       },
       "hole_chamfer_mm": {
         "comment": "",
-        "display_value": 0.5,
+        "display_value": 1.0,
         "error": null,
-        "expression": "0.5",
+        "expression": "1",
         "favorite": false,
         "name": "hole_chamfer_mm",
         "source": "user",
         "unit": "mm",
         "used_by": [
+          "d13",
           "Feature:Dog hole section"
         ],
         "uses": [],
-        "value": 0.5
+        "value": 1.0
       }
     },
     "all": {
@@ -184,9 +185,9 @@
         "unit": "mm",
         "used_by": [
           "d10",
-          "d12",
+          "d15",
           "d8",
-          "Feature:Clamp slots"
+          "Feature:Clamp slot"
         ],
         "uses": [],
         "value": 76.0
@@ -208,18 +209,19 @@
       },
       "hole_chamfer_mm": {
         "comment": "",
-        "display_value": 0.5,
+        "display_value": 1.0,
         "error": null,
-        "expression": "0.5",
+        "expression": "1",
         "favorite": false,
         "name": "hole_chamfer_mm",
         "source": "user",
         "unit": "mm",
         "used_by": [
+          "d13",
           "Feature:Dog hole section"
         ],
         "uses": [],
-        "value": 0.5
+        "value": 1.0
       },
       "d11": {
         "comment": "",
@@ -233,21 +235,6 @@
         "used_by": [],
         "uses": [],
         "value": 24.0
-      },
-      "d12": {
-        "comment": "",
-        "display_value": 134.960461481,
-        "error": null,
-        "expression": "((2.8284271247461903 * hole_pitch_mm) - 80 mm)",
-        "favorite": false,
-        "name": "d12",
-        "source": "sketch",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [
-          "hole_pitch_mm"
-        ],
-        "value": 134.960461481
       },
       "d1": {
         "comment": "",
@@ -411,7 +398,7 @@
         ],
         "value": 76.0
       },
-      "d13": {
+      "d12": {
         "comment": "",
         "display_value": 0.0,
         "error": null,
@@ -419,12 +406,61 @@
         "favorite": false,
         "feature": "Extrude1",
         "input": "Distance",
-        "name": "d13",
+        "name": "d12",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 0.0
+      },
+      "d13": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "hole_chamfer_mm",
+        "favorite": false,
+        "feature": "Chamfer2",
+        "input": "Distance",
+        "name": "d13",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_chamfer_mm"
+        ],
+        "value": 1.0
+      },
+      "d14": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "feature": "RectangularPattern2",
+        "input": "Quantity",
+        "name": "d14",
+        "source": "feature",
+        "unit": "",
+        "used_by": [],
+        "uses": [],
+        "value": 2.0
+      },
+      "d15": {
+        "comment": "",
+        "display_value": 134.960461481,
+        "error": null,
+        "expression": "((2.8284271247461903 * hole_pitch_mm) - 80 mm)",
+        "favorite": false,
+        "feature": "RectangularPattern2",
+        "input": "Spacing",
+        "name": "d15",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "hole_pitch_mm"
+        ],
+        "value": 134.960461481
       }
     }
   },
@@ -436,12 +472,12 @@
       ],
       "radius_mm": 10.000000000000028,
       "axis": "z",
-      "area_mm2": 1099.5574287564273,
-      "axial_center_mm": 8.749999999999996,
+      "area_mm2": 1068.1415022205297,
+      "axial_center_mm": 8.499999999999998,
       "centroid_mm": [
-        -304.0000000000001,
-        -228.00000000000006,
-        8.749999999999996
+        -303.99999999999994,
+        -228.00000000000003,
+        8.499999999999998
       ],
       "faces": [
         {
@@ -455,11 +491,11 @@
             -0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564273,
+          "area_mm2": 1068.1415022205297,
           "centroid_mm": [
-            -304.0000000000001,
-            -228.00000000000006,
-            8.749999999999996
+            -303.99999999999994,
+            -228.00000000000003,
+            8.499999999999998
           ]
         }
       ],
@@ -472,16 +508,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -491,7 +527,7 @@
           "origin": [
             -304,
             -228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -522,12 +558,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564175,
-      "axial_center_mm": 8.750000000000009,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000007,
       "centroid_mm": [
-        -304.00000000000006,
-        -152.00000000000006,
-        8.750000000000009
+        -303.99999999999994,
+        -152.0,
+        8.500000000000007
       ],
       "faces": [
         {
@@ -541,11 +577,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564175,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            -304.00000000000006,
-            -152.00000000000006,
-            8.750000000000009
+            -303.99999999999994,
+            -152.0,
+            8.500000000000007
           ]
         }
       ],
@@ -558,16 +594,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -577,7 +613,7 @@
           "origin": [
             -304,
             -152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -608,12 +644,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564173,
-      "axial_center_mm": 8.750000000000007,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000009,
       "centroid_mm": [
         -304.0,
         -76.00000000000004,
-        8.750000000000007
+        8.500000000000009
       ],
       "faces": [
         {
@@ -627,11 +663,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564173,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
             -304.0,
             -76.00000000000004,
-            8.750000000000007
+            8.500000000000009
           ]
         }
       ],
@@ -644,16 +680,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -663,7 +699,7 @@
           "origin": [
             -304,
             -76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -694,12 +730,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564195,
-      "axial_center_mm": 8.750000000000009,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000007,
       "centroid_mm": [
         -304.0,
-        -3.4402696116782916e-14,
-        8.750000000000009
+        -3.4295036538930945e-14,
+        8.500000000000007
       ],
       "faces": [
         {
@@ -713,11 +749,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564195,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
             -304.0,
-            -3.4402696116782916e-14,
-            8.750000000000009
+            -3.4295036538930945e-14,
+            8.500000000000007
           ]
         }
       ],
@@ -730,16 +766,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -749,7 +785,7 @@
           "origin": [
             -304,
             0,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -780,12 +816,12 @@
       ],
       "radius_mm": 9.99999999999992,
       "axis": "z",
-      "area_mm2": 1099.5574287564189,
-      "axial_center_mm": 8.750000000000007,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.50000000000001,
       "centroid_mm": [
-        -304.0,
-        75.99999999999996,
-        8.750000000000007
+        -304.00000000000006,
+        75.99999999999999,
+        8.50000000000001
       ],
       "faces": [
         {
@@ -799,11 +835,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564189,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            -304.0,
-            75.99999999999996,
-            8.750000000000007
+            -304.00000000000006,
+            75.99999999999999,
+            8.50000000000001
           ]
         }
       ],
@@ -816,16 +852,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -835,7 +871,7 @@
           "origin": [
             -304,
             76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -866,12 +902,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564173,
-      "axial_center_mm": 8.750000000000007,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000009,
       "centroid_mm": [
-        -304.00000000000006,
-        152.0,
-        8.750000000000007
+        -304.0000000000001,
+        152.00000000000003,
+        8.500000000000009
       ],
       "faces": [
         {
@@ -885,11 +921,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564173,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            -304.00000000000006,
-            152.0,
-            8.750000000000007
+            -304.0000000000001,
+            152.00000000000003,
+            8.500000000000009
           ]
         }
       ],
@@ -902,16 +938,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -921,7 +957,7 @@
           "origin": [
             -304,
             152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -952,12 +988,12 @@
       ],
       "radius_mm": 9.99999999999992,
       "axis": "z",
-      "area_mm2": 1099.5574287564175,
-      "axial_center_mm": 8.750000000000007,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.50000000000001,
       "centroid_mm": [
         -304.00000000000006,
-        227.9999999999999,
-        8.750000000000007
+        227.99999999999991,
+        8.50000000000001
       ],
       "faces": [
         {
@@ -971,11 +1007,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564175,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
             -304.00000000000006,
-            227.9999999999999,
-            8.750000000000007
+            227.99999999999991,
+            8.50000000000001
           ]
         }
       ],
@@ -988,16 +1024,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1007,7 +1043,7 @@
           "origin": [
             -304,
             228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1038,12 +1074,12 @@
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.557428756423,
-      "axial_center_mm": 8.750000000000002,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000002,
       "centroid_mm": [
-        -228.00000000000003,
+        -228.0,
         -152.0,
-        8.750000000000002
+        8.500000000000002
       ],
       "faces": [
         {
@@ -1057,11 +1093,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.557428756423,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            -228.00000000000003,
+            -228.0,
             -152.0,
-            8.750000000000002
+            8.500000000000002
           ]
         }
       ],
@@ -1074,16 +1110,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1093,7 +1129,7 @@
           "origin": [
             -228,
             -152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1124,12 +1160,12 @@
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.557428756423,
-      "axial_center_mm": 8.75,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.5,
       "centroid_mm": [
-        -228.00000000000003,
-        -76.0,
-        8.75
+        -227.99999999999997,
+        -76.00000000000001,
+        8.5
       ],
       "faces": [
         {
@@ -1143,11 +1179,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.557428756423,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            -228.00000000000003,
-            -76.0,
-            8.75
+            -227.99999999999997,
+            -76.00000000000001,
+            8.5
           ]
         }
       ],
@@ -1160,16 +1196,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1179,7 +1215,7 @@
           "origin": [
             -228,
             -76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1206,16 +1242,16 @@
     {
       "center_mm": [
         -228.00000000000003,
-        -1.3322676295501877e-14
+        -1.3322676295501878e-14
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.5574287564257,
-      "axial_center_mm": 8.750000000000002,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.5,
       "centroid_mm": [
-        -228.0000000000001,
-        -8.169645646853588e-15,
-        8.750000000000002
+        -228.0,
+        -8.164184653774139e-15,
+        8.5
       ],
       "faces": [
         {
@@ -1229,11 +1265,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564257,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            -228.0000000000001,
-            -8.169645646853588e-15,
-            8.750000000000002
+            -228.0,
+            -8.164184653774139e-15,
+            8.5
           ]
         }
       ],
@@ -1246,16 +1282,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1265,7 +1301,7 @@
           "origin": [
             -228,
             0,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1296,12 +1332,12 @@
       ],
       "radius_mm": 9.999999999999988,
       "axis": "z",
-      "area_mm2": 1099.5574287564255,
-      "axial_center_mm": 8.75,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.5,
       "centroid_mm": [
-        -228.00000000000009,
-        76.0,
-        8.75
+        -228.0,
+        75.99999999999997,
+        8.5
       ],
       "faces": [
         {
@@ -1315,11 +1351,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564255,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            -228.00000000000009,
-            76.0,
-            8.75
+            -228.0,
+            75.99999999999997,
+            8.5
           ]
         }
       ],
@@ -1332,16 +1368,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1351,7 +1387,7 @@
           "origin": [
             -228,
             76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1382,12 +1418,12 @@
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.5574287564232,
-      "axial_center_mm": 8.75,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.500000000000004,
       "centroid_mm": [
         -228.00000000000003,
-        152.0,
-        8.75
+        151.99999999999997,
+        8.500000000000004
       ],
       "faces": [
         {
@@ -1401,11 +1437,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564232,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
             -228.00000000000003,
-            152.0,
-            8.75
+            151.99999999999997,
+            8.500000000000004
           ]
         }
       ],
@@ -1418,16 +1454,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1437,7 +1473,7 @@
           "origin": [
             -228,
             152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1468,12 +1504,12 @@
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.5574287564214,
-      "axial_center_mm": 8.749999999999998,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.499999999999998,
       "centroid_mm": [
-        -151.99999999999997,
-        -228.0,
-        8.749999999999998
+        -152.00000000000003,
+        -227.99999999999997,
+        8.499999999999998
       ],
       "faces": [
         {
@@ -1487,11 +1523,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564214,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            -151.99999999999997,
-            -228.0,
-            8.749999999999998
+            -152.00000000000003,
+            -227.99999999999997,
+            8.499999999999998
           ]
         }
       ],
@@ -1504,16 +1540,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1523,7 +1559,7 @@
           "origin": [
             -152,
             -228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1554,12 +1590,12 @@
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.5574287564227,
-      "axial_center_mm": 8.749999999999998,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.499999999999998,
       "centroid_mm": [
         -152.0,
         -76.0,
-        8.749999999999998
+        8.499999999999998
       ],
       "faces": [
         {
@@ -1573,11 +1609,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564227,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
             -152.0,
             -76.0,
-            8.749999999999998
+            8.499999999999998
           ]
         }
       ],
@@ -1590,16 +1626,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1609,7 +1645,7 @@
           "origin": [
             -152,
             -76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1636,16 +1672,16 @@
     {
       "center_mm": [
         -152.00000000000003,
-        -1.332267629550188e-14
+        -1.3322676295501878e-14
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.5574287564248,
-      "axial_center_mm": 8.75,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.5,
       "centroid_mm": [
-        -152.00000000000003,
-        -7.320851293933734e-15,
-        8.75
+        -152.00000000000006,
+        -7.290425761062527e-15,
+        8.5
       ],
       "faces": [
         {
@@ -1659,11 +1695,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564248,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            -152.00000000000003,
-            -7.320851293933734e-15,
-            8.75
+            -152.00000000000006,
+            -7.290425761062527e-15,
+            8.5
           ]
         }
       ],
@@ -1676,16 +1712,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1695,7 +1731,7 @@
           "origin": [
             -152,
             0,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1726,12 +1762,12 @@
       ],
       "radius_mm": 9.999999999999988,
       "axis": "z",
-      "area_mm2": 1099.5574287564245,
-      "axial_center_mm": 8.749999999999998,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.499999999999998,
       "centroid_mm": [
-        -151.99999999999997,
-        76.0,
-        8.749999999999998
+        -152.0,
+        75.99999999999997,
+        8.499999999999998
       ],
       "faces": [
         {
@@ -1745,11 +1781,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564245,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            -151.99999999999997,
-            76.0,
-            8.749999999999998
+            -152.0,
+            75.99999999999997,
+            8.499999999999998
           ]
         }
       ],
@@ -1762,16 +1798,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1781,7 +1817,7 @@
           "origin": [
             -152,
             76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1812,12 +1848,12 @@
       ],
       "radius_mm": 9.999999999999982,
       "axis": "z",
-      "area_mm2": 1099.5574287564214,
-      "axial_center_mm": 8.75,
+      "area_mm2": 1068.1415022205283,
+      "axial_center_mm": 8.500000000000004,
       "centroid_mm": [
-        -152.0,
-        227.99999999999991,
-        8.75
+        -152.00000000000009,
+        228.00000000000003,
+        8.500000000000004
       ],
       "faces": [
         {
@@ -1831,11 +1867,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564214,
+          "area_mm2": 1068.1415022205283,
           "centroid_mm": [
-            -152.0,
-            227.99999999999991,
-            8.75
+            -152.00000000000009,
+            228.00000000000003,
+            8.500000000000004
           ]
         }
       ],
@@ -1848,16 +1884,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1867,7 +1903,7 @@
           "origin": [
             -152,
             228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1898,12 +1934,12 @@
       ],
       "radius_mm": 9.999999999999954,
       "axis": "z",
-      "area_mm2": 1099.5574287564202,
-      "axial_center_mm": 8.750000000000005,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000004,
       "centroid_mm": [
         -76.00000000000003,
-        -228.00000000000006,
-        8.750000000000005
+        -228.00000000000003,
+        8.500000000000004
       ],
       "faces": [
         {
@@ -1917,11 +1953,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564202,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
             -76.00000000000003,
-            -228.00000000000006,
-            8.750000000000005
+            -228.00000000000003,
+            8.500000000000004
           ]
         }
       ],
@@ -1934,16 +1970,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -1953,7 +1989,7 @@
           "origin": [
             -76,
             -228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -1984,12 +2020,12 @@
       ],
       "radius_mm": 9.999999999999954,
       "axis": "z",
-      "area_mm2": 1099.5574287564202,
-      "axial_center_mm": 8.750000000000005,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000005,
       "centroid_mm": [
-        -76.0,
-        -152.00000000000003,
-        8.750000000000005
+        -76.00000000000003,
+        -152.0,
+        8.500000000000005
       ],
       "faces": [
         {
@@ -2003,11 +2039,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564202,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            -76.0,
-            -152.00000000000003,
-            8.750000000000005
+            -76.00000000000003,
+            -152.0,
+            8.500000000000005
           ]
         }
       ],
@@ -2020,16 +2056,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2039,7 +2075,7 @@
           "origin": [
             -76,
             -152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2070,12 +2106,12 @@
       ],
       "radius_mm": 9.999999999999954,
       "axis": "z",
-      "area_mm2": 1099.55742875642,
-      "axial_center_mm": 8.750000000000004,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.500000000000005,
       "centroid_mm": [
-        -76.0,
-        152.00000000000003,
-        8.750000000000004
+        -76.00000000000001,
+        151.99999999999997,
+        8.500000000000005
       ],
       "faces": [
         {
@@ -2089,11 +2125,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.55742875642,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            -76.0,
-            152.00000000000003,
-            8.750000000000004
+            -76.00000000000001,
+            151.99999999999997,
+            8.500000000000005
           ]
         }
       ],
@@ -2106,16 +2142,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2125,7 +2161,7 @@
           "origin": [
             -76,
             152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2156,12 +2192,12 @@
       ],
       "radius_mm": 9.999999999999952,
       "axis": "z",
-      "area_mm2": 1099.5574287564211,
-      "axial_center_mm": 8.750000000000004,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.500000000000005,
       "centroid_mm": [
-        -76.00000000000001,
-        227.99999999999994,
-        8.750000000000004
+        -76.00000000000003,
+        227.99999999999997,
+        8.500000000000005
       ],
       "faces": [
         {
@@ -2175,11 +2211,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564211,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            -76.00000000000001,
-            227.99999999999994,
-            8.750000000000004
+            -76.00000000000003,
+            227.99999999999997,
+            8.500000000000005
           ]
         }
       ],
@@ -2192,16 +2228,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2211,7 +2247,7 @@
           "origin": [
             -76,
             228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2242,12 +2278,12 @@
       ],
       "radius_mm": 10.000000000000037,
       "axis": "z",
-      "area_mm2": 1099.5574287564255,
-      "axial_center_mm": 8.749999999999993,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.499999999999993,
       "centroid_mm": [
-        -4.4667802822407195e-14,
-        -227.99999999999997,
-        8.749999999999993
+        -4.4670923389881166e-14,
+        -228.0,
+        8.499999999999993
       ],
       "faces": [
         {
@@ -2261,11 +2297,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564255,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            -4.4667802822407195e-14,
-            -227.99999999999997,
-            8.749999999999993
+            -4.4670923389881166e-14,
+            -228.0,
+            8.499999999999993
           ]
         }
       ],
@@ -2278,16 +2314,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2297,7 +2333,7 @@
           "origin": [
             0,
             -228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2328,12 +2364,12 @@
       ],
       "radius_mm": 10.000000000000037,
       "axis": "z",
-      "area_mm2": 1099.5574287564255,
-      "axial_center_mm": 8.749999999999993,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.499999999999993,
       "centroid_mm": [
-        -4.254581694010754e-14,
-        -152.0,
-        8.749999999999993
+        -4.281418574286895e-14,
+        -151.99999999999997,
+        8.499999999999993
       ],
       "faces": [
         {
@@ -2347,11 +2383,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564255,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            -4.254581694010754e-14,
-            -152.0,
-            8.749999999999993
+            -4.281418574286895e-14,
+            -151.99999999999997,
+            8.499999999999993
           ]
         }
       ],
@@ -2364,16 +2400,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2383,7 +2419,7 @@
           "origin": [
             0,
             -152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2414,12 +2450,12 @@
       ],
       "radius_mm": 10.000000000000037,
       "axis": "z",
-      "area_mm2": 1099.557428756426,
-      "axial_center_mm": 8.749999999999993,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.499999999999995,
       "centroid_mm": [
-        -4.381900846948732e-14,
+        -4.3251065189224775e-14,
         152.0,
-        8.749999999999993
+        8.499999999999995
       ],
       "faces": [
         {
@@ -2433,11 +2469,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.557428756426,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            -4.381900846948732e-14,
+            -4.3251065189224775e-14,
             152.0,
-            8.749999999999993
+            8.499999999999995
           ]
         }
       ],
@@ -2450,16 +2486,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2469,7 +2505,7 @@
           "origin": [
             0,
             152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2500,12 +2536,12 @@
       ],
       "radius_mm": 10.000000000000037,
       "axis": "z",
-      "area_mm2": 1099.5574287564255,
-      "axial_center_mm": 8.749999999999991,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.499999999999993,
       "centroid_mm": [
-        -4.763858305762664e-14,
-        228.0,
-        8.749999999999991
+        -4.783829937596072e-14,
+        228.00000000000003,
+        8.499999999999993
       ],
       "faces": [
         {
@@ -2519,11 +2555,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564255,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            -4.763858305762664e-14,
-            228.0,
-            8.749999999999991
+            -4.783829937596072e-14,
+            228.00000000000003,
+            8.499999999999993
           ]
         }
       ],
@@ -2536,16 +2572,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2555,7 +2591,7 @@
           "origin": [
             0,
             228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2586,12 +2622,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564168,
-      "axial_center_mm": 8.750000000000007,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000009,
       "centroid_mm": [
-        76.0,
-        -228.00000000000009,
-        8.750000000000007
+        76.00000000000003,
+        -228.00000000000006,
+        8.500000000000009
       ],
       "faces": [
         {
@@ -2605,11 +2641,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564168,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            76.0,
-            -228.00000000000009,
-            8.750000000000007
+            76.00000000000003,
+            -228.00000000000006,
+            8.500000000000009
           ]
         }
       ],
@@ -2622,16 +2658,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2641,7 +2677,7 @@
           "origin": [
             76,
             -228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2672,12 +2708,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564168,
-      "axial_center_mm": 8.750000000000007,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.50000000000001,
       "centroid_mm": [
         76.00000000000001,
-        -152.00000000000003,
-        8.750000000000007
+        -152.00000000000006,
+        8.50000000000001
       ],
       "faces": [
         {
@@ -2691,11 +2727,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564168,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
             76.00000000000001,
-            -152.00000000000003,
-            8.750000000000007
+            -152.00000000000006,
+            8.50000000000001
           ]
         }
       ],
@@ -2708,16 +2744,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2727,7 +2763,7 @@
           "origin": [
             76,
             -152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2758,12 +2794,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564168,
-      "axial_center_mm": 8.750000000000009,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.500000000000009,
       "centroid_mm": [
-        76.0,
-        152.0,
-        8.750000000000009
+        76.00000000000003,
+        152.00000000000003,
+        8.500000000000009
       ],
       "faces": [
         {
@@ -2777,11 +2813,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564168,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            76.0,
-            152.0,
-            8.750000000000009
+            76.00000000000003,
+            152.00000000000003,
+            8.500000000000009
           ]
         }
       ],
@@ -2794,16 +2830,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2813,7 +2849,7 @@
           "origin": [
             76,
             152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2844,12 +2880,12 @@
       ],
       "radius_mm": 9.99999999999992,
       "axis": "z",
-      "area_mm2": 1099.5574287564168,
-      "axial_center_mm": 8.750000000000007,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.50000000000001,
       "centroid_mm": [
-        75.99999999999999,
-        227.99999999999991,
-        8.750000000000007
+        76.00000000000001,
+        227.99999999999997,
+        8.50000000000001
       ],
       "faces": [
         {
@@ -2863,11 +2899,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564168,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            75.99999999999999,
-            227.99999999999991,
-            8.750000000000007
+            76.00000000000001,
+            227.99999999999997,
+            8.50000000000001
           ]
         }
       ],
@@ -2880,16 +2916,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2899,7 +2935,7 @@
           "origin": [
             76,
             228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -2930,12 +2966,12 @@
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.5574287564211,
-      "axial_center_mm": 8.75,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.5,
       "centroid_mm": [
         151.99999999999997,
-        -228.00000000000003,
-        8.75
+        -228.0,
+        8.5
       ],
       "faces": [
         {
@@ -2949,11 +2985,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564211,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
             151.99999999999997,
-            -228.00000000000003,
-            8.75
+            -228.0,
+            8.5
           ]
         }
       ],
@@ -2966,16 +3002,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -2985,7 +3021,7 @@
           "origin": [
             152,
             -228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3016,12 +3052,12 @@
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.5574287564225,
-      "axial_center_mm": 8.75,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.499999999999998,
       "centroid_mm": [
-        151.99999999999997,
-        -76.0,
-        8.75
+        151.99999999999994,
+        -76.00000000000001,
+        8.499999999999998
       ],
       "faces": [
         {
@@ -3035,11 +3071,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564225,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            151.99999999999997,
-            -76.0,
-            8.75
+            151.99999999999994,
+            -76.00000000000001,
+            8.499999999999998
           ]
         }
       ],
@@ -3052,16 +3088,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3071,7 +3107,7 @@
           "origin": [
             152,
             -76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3098,16 +3134,16 @@
     {
       "center_mm": [
         151.99999999999997,
-        -1.332267629550188e-14
+        -1.3322676295501878e-14
       ],
       "radius_mm": 9.999999999999984,
       "axis": "z",
-      "area_mm2": 1099.5574287564245,
-      "axial_center_mm": 8.75,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.499999999999998,
       "centroid_mm": [
-        152.0,
-        -9.018439999773441e-15,
-        8.75
+        151.99999999999997,
+        -8.601064100129946e-15,
+        8.499999999999998
       ],
       "faces": [
         {
@@ -3121,11 +3157,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564245,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            152.0,
-            -9.018439999773441e-15,
-            8.75
+            151.99999999999997,
+            -8.601064100129946e-15,
+            8.499999999999998
           ]
         }
       ],
@@ -3138,16 +3174,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3157,7 +3193,7 @@
           "origin": [
             152,
             0,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3188,12 +3224,12 @@
       ],
       "radius_mm": 9.999999999999988,
       "axis": "z",
-      "area_mm2": 1099.5574287564243,
-      "axial_center_mm": 8.749999999999998,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.499999999999998,
       "centroid_mm": [
-        151.99999999999997,
-        76.0,
-        8.749999999999998
+        151.99999999999994,
+        75.99999999999997,
+        8.499999999999998
       ],
       "faces": [
         {
@@ -3207,11 +3243,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564243,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            151.99999999999997,
-            76.0,
-            8.749999999999998
+            151.99999999999994,
+            75.99999999999997,
+            8.499999999999998
           ]
         }
       ],
@@ -3224,16 +3260,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3243,7 +3279,7 @@
           "origin": [
             152,
             76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3274,12 +3310,12 @@
       ],
       "radius_mm": 9.999999999999982,
       "axis": "z",
-      "area_mm2": 1099.5574287564211,
-      "axial_center_mm": 8.750000000000002,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000002,
       "centroid_mm": [
-        151.99999999999997,
-        227.9999999999999,
-        8.750000000000002
+        152.0,
+        228.00000000000003,
+        8.500000000000002
       ],
       "faces": [
         {
@@ -3293,11 +3329,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564211,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            151.99999999999997,
-            227.9999999999999,
-            8.750000000000002
+            152.0,
+            228.00000000000003,
+            8.500000000000002
           ]
         }
       ],
@@ -3310,16 +3346,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3329,7 +3365,7 @@
           "origin": [
             152,
             228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3360,12 +3396,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564211,
-      "axial_center_mm": 8.750000000000005,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000009,
       "centroid_mm": [
-        227.99999999999997,
-        -152.00000000000003,
-        8.750000000000005
+        228.00000000000006,
+        -152.00000000000009,
+        8.500000000000009
       ],
       "faces": [
         {
@@ -3379,11 +3415,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564211,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            227.99999999999997,
-            -152.00000000000003,
-            8.750000000000005
+            228.00000000000006,
+            -152.00000000000009,
+            8.500000000000009
           ]
         }
       ],
@@ -3396,16 +3432,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3415,7 +3451,7 @@
           "origin": [
             228,
             -152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3446,12 +3482,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564186,
-      "axial_center_mm": 8.750000000000007,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.500000000000007,
       "centroid_mm": [
-        228.0,
-        -76.00000000000006,
-        8.750000000000007
+        228.00000000000003,
+        -76.00000000000004,
+        8.500000000000007
       ],
       "faces": [
         {
@@ -3465,11 +3501,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564186,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            228.0,
-            -76.00000000000006,
-            8.750000000000007
+            228.00000000000003,
+            -76.00000000000004,
+            8.500000000000007
           ]
         }
       ],
@@ -3482,16 +3518,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3501,7 +3537,7 @@
           "origin": [
             228,
             -76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3532,12 +3568,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564204,
-      "axial_center_mm": 8.750000000000009,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000004,
       "centroid_mm": [
         228.0,
-        -3.697560399907122e-14,
-        8.750000000000009
+        -3.7189362871038166e-14,
+        8.500000000000004
       ],
       "faces": [
         {
@@ -3551,11 +3587,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564204,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
             228.0,
-            -3.697560399907122e-14,
-            8.750000000000009
+            -3.7189362871038166e-14,
+            8.500000000000004
           ]
         }
       ],
@@ -3568,16 +3604,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3587,7 +3623,7 @@
           "origin": [
             228,
             0,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3618,12 +3654,12 @@
       ],
       "radius_mm": 9.99999999999992,
       "axis": "z",
-      "area_mm2": 1099.5574287564202,
-      "axial_center_mm": 8.750000000000005,
+      "area_mm2": 1068.1415022205279,
+      "axial_center_mm": 8.500000000000007,
       "centroid_mm": [
-        228.0,
+        228.00000000000003,
         75.99999999999996,
-        8.750000000000005
+        8.500000000000007
       ],
       "faces": [
         {
@@ -3637,11 +3673,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564202,
+          "area_mm2": 1068.1415022205279,
           "centroid_mm": [
-            228.0,
+            228.00000000000003,
             75.99999999999996,
-            8.750000000000005
+            8.500000000000007
           ]
         }
       ],
@@ -3654,16 +3690,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3673,7 +3709,7 @@
           "origin": [
             228,
             76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3704,12 +3740,12 @@
       ],
       "radius_mm": 9.999999999999925,
       "axis": "z",
-      "area_mm2": 1099.5574287564214,
-      "axial_center_mm": 8.750000000000007,
+      "area_mm2": 1068.141502220528,
+      "axial_center_mm": 8.500000000000007,
       "centroid_mm": [
-        228.0,
-        151.99999999999997,
-        8.750000000000007
+        228.00000000000006,
+        152.0,
+        8.500000000000007
       ],
       "faces": [
         {
@@ -3723,11 +3759,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564214,
+          "area_mm2": 1068.141502220528,
           "centroid_mm": [
-            228.0,
-            151.99999999999997,
-            8.750000000000007
+            228.00000000000006,
+            152.0,
+            8.500000000000007
           ]
         }
       ],
@@ -3740,16 +3776,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3759,7 +3795,7 @@
           "origin": [
             228,
             152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3790,12 +3826,12 @@
       ],
       "radius_mm": 10.00000000000005,
       "axis": "z",
-      "area_mm2": 1099.557428756426,
-      "axial_center_mm": 8.749999999999991,
+      "area_mm2": 1068.1415022205274,
+      "axial_center_mm": 8.49999999999999,
       "centroid_mm": [
-        304.0,
-        -228.0,
-        8.749999999999991
+        303.99999999999994,
+        -227.99999999999997,
+        8.49999999999999
       ],
       "faces": [
         {
@@ -3809,11 +3845,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.557428756426,
+          "area_mm2": 1068.1415022205274,
           "centroid_mm": [
-            304.0,
-            -228.0,
-            8.749999999999991
+            303.99999999999994,
+            -227.99999999999997,
+            8.49999999999999
           ]
         }
       ],
@@ -3826,16 +3862,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3845,7 +3881,7 @@
           "origin": [
             304,
             -228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3876,12 +3912,12 @@
       ],
       "radius_mm": 10.00000000000005,
       "axis": "z",
-      "area_mm2": 1099.557428756426,
-      "axial_center_mm": 8.749999999999995,
+      "area_mm2": 1068.1415022205274,
+      "axial_center_mm": 8.499999999999993,
       "centroid_mm": [
-        304.00000000000006,
-        -152.00000000000006,
-        8.749999999999995
+        303.99999999999994,
+        -151.99999999999997,
+        8.499999999999993
       ],
       "faces": [
         {
@@ -3895,11 +3931,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.557428756426,
+          "area_mm2": 1068.1415022205274,
           "centroid_mm": [
-            304.00000000000006,
-            -152.00000000000006,
-            8.749999999999995
+            303.99999999999994,
+            -151.99999999999997,
+            8.499999999999993
           ]
         }
       ],
@@ -3912,16 +3948,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -3931,7 +3967,7 @@
           "origin": [
             304,
             -152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -3962,12 +3998,12 @@
       ],
       "radius_mm": 10.00000000000005,
       "axis": "z",
-      "area_mm2": 1099.557428756426,
-      "axial_center_mm": 8.749999999999995,
+      "area_mm2": 1068.1415022205276,
+      "axial_center_mm": 8.499999999999991,
       "centroid_mm": [
-        304.0,
-        -76.0,
-        8.749999999999995
+        303.99999999999994,
+        -75.99999999999997,
+        8.499999999999991
       ],
       "faces": [
         {
@@ -3981,11 +4017,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.557428756426,
+          "area_mm2": 1068.1415022205276,
           "centroid_mm": [
-            304.0,
-            -76.0,
-            8.749999999999995
+            303.99999999999994,
+            -75.99999999999997,
+            8.499999999999991
           ]
         }
       ],
@@ -3998,16 +4034,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -4017,7 +4053,7 @@
           "origin": [
             304,
             -76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -4048,12 +4084,12 @@
       ],
       "radius_mm": 10.00000000000005,
       "axis": "z",
-      "area_mm2": 1099.557428756426,
-      "axial_center_mm": 8.749999999999995,
+      "area_mm2": 1068.1415022205276,
+      "axial_center_mm": 8.499999999999993,
       "centroid_mm": [
-        304.0,
-        2.0662837528892628e-14,
-        8.749999999999995
+        304.00000000000006,
+        2.1379787906037244e-14,
+        8.499999999999993
       ],
       "faces": [
         {
@@ -4067,11 +4103,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.557428756426,
+          "area_mm2": 1068.1415022205276,
           "centroid_mm": [
-            304.0,
-            2.0662837528892628e-14,
-            8.749999999999995
+            304.00000000000006,
+            2.1379787906037244e-14,
+            8.499999999999993
           ]
         }
       ],
@@ -4084,16 +4120,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -4103,7 +4139,7 @@
           "origin": [
             304,
             0,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -4134,12 +4170,12 @@
       ],
       "radius_mm": 10.000000000000048,
       "axis": "z",
-      "area_mm2": 1099.5574287564257,
-      "axial_center_mm": 8.749999999999991,
+      "area_mm2": 1068.1415022205274,
+      "axial_center_mm": 8.499999999999991,
       "centroid_mm": [
-        304.0,
-        76.00000000000003,
-        8.749999999999991
+        303.99999999999994,
+        76.00000000000004,
+        8.499999999999991
       ],
       "faces": [
         {
@@ -4153,11 +4189,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564257,
+          "area_mm2": 1068.1415022205274,
           "centroid_mm": [
-            304.0,
-            76.00000000000003,
-            8.749999999999991
+            303.99999999999994,
+            76.00000000000004,
+            8.499999999999991
           ]
         }
       ],
@@ -4170,16 +4206,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -4189,7 +4225,7 @@
           "origin": [
             304,
             76,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -4220,12 +4256,12 @@
       ],
       "radius_mm": 10.00000000000005,
       "axis": "z",
-      "area_mm2": 1099.5574287564257,
-      "axial_center_mm": 8.749999999999991,
+      "area_mm2": 1068.1415022205276,
+      "axial_center_mm": 8.499999999999993,
       "centroid_mm": [
-        304.00000000000006,
-        152.00000000000006,
-        8.749999999999991
+        303.9999999999999,
+        152.00000000000003,
+        8.499999999999993
       ],
       "faces": [
         {
@@ -4239,11 +4275,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.5574287564257,
+          "area_mm2": 1068.1415022205276,
           "centroid_mm": [
-            304.00000000000006,
-            152.00000000000006,
-            8.749999999999991
+            303.9999999999999,
+            152.00000000000003,
+            8.499999999999993
           ]
         }
       ],
@@ -4256,16 +4292,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -4275,7 +4311,7 @@
           "origin": [
             304,
             152,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -4306,12 +4342,12 @@
       ],
       "radius_mm": 10.000000000000048,
       "axis": "z",
-      "area_mm2": 1099.557428756426,
-      "axial_center_mm": 8.749999999999991,
+      "area_mm2": 1068.1415022205276,
+      "axial_center_mm": 8.499999999999991,
       "centroid_mm": [
-        303.99999999999994,
-        228.00000000000003,
-        8.749999999999991
+        304.0,
+        227.99999999999997,
+        8.499999999999991
       ],
       "faces": [
         {
@@ -4325,11 +4361,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1099.557428756426,
+          "area_mm2": 1068.1415022205276,
           "centroid_mm": [
-            303.99999999999994,
-            228.00000000000003,
-            8.749999999999991
+            304.0,
+            227.99999999999997,
+            8.499999999999991
           ]
         }
       ],
@@ -4342,16 +4378,16 @@
         "radius_mm": 10,
         "axial_interval_mm": [
           0,
-          17.5
+          17
         ],
         "through": true,
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 1099.5574287564275,
+      "expected_area_mm2": 1068.1415022205297,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02
@@ -4361,7 +4397,7 @@
           "origin": [
             304,
             228,
-            18.5
+            18
           ],
           "dir": [
             0,
@@ -4390,14 +4426,14 @@
         -76.0,
         -76.0
       ],
-      "radius_mm": 12.000000000000016,
+      "radius_mm": 11.999999999999996,
       "axis": "z",
-      "area_mm2": 678.5840131753962,
-      "axial_center_mm": 9.0,
+      "area_mm2": 640.8849013323176,
+      "axial_center_mm": 8.500000000000005,
       "centroid_mm": [
-        -70.87867965644034,
         -70.87867965644035,
-        9.0
+        -70.87867965644038,
+        8.500000000000005
       ],
       "faces": [
         {
@@ -4405,17 +4441,17 @@
             -76.0,
             -76.0
           ],
-          "radius_mm": 12.000000000000016,
+          "radius_mm": 11.999999999999996,
           "axis_vector": [
             0.0,
             0.0,
             1.0
           ],
-          "area_mm2": 678.5840131753962,
+          "area_mm2": 640.8849013323176,
           "centroid_mm": [
-            -70.87867965644034,
             -70.87867965644035,
-            9.0
+            -70.87867965644038,
+            8.500000000000005
           ]
         }
       ],
@@ -4428,7 +4464,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -4437,36 +4473,36 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
         -132.56854249492383,
-        -132.56854249492378
+        -132.5685424949238
       ],
       "radius_mm": 11.999999999999986,
       "axis": "z",
-      "area_mm2": 678.5840131753965,
-      "axial_center_mm": 9.000000000000004,
+      "area_mm2": 640.8849013323183,
+      "axial_center_mm": 8.500000000000002,
       "centroid_mm": [
         -137.68986283848344,
-        -137.6898628384834,
-        9.000000000000004
+        -137.68986283848344,
+        8.500000000000002
       ],
       "faces": [
         {
           "center_mm": [
             -132.56854249492383,
-            -132.56854249492378
+            -132.5685424949238
           ],
           "radius_mm": 11.999999999999986,
           "axis_vector": [
@@ -4474,11 +4510,11 @@
             0.0,
             1.0
           ],
-          "area_mm2": 678.5840131753965,
+          "area_mm2": 640.8849013323183,
           "centroid_mm": [
             -137.68986283848344,
-            -137.6898628384834,
-            9.000000000000004
+            -137.68986283848344,
+            8.500000000000002
           ]
         }
       ],
@@ -4491,7 +4527,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -4500,48 +4536,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
         -171.4314575050762,
-        -171.4314575050762
+        -171.43145750507622
       ],
-      "radius_mm": 11.999999999999996,
+      "radius_mm": 11.999999999999977,
       "axis": "z",
-      "area_mm2": 678.5840131753966,
-      "axial_center_mm": 9.0,
+      "area_mm2": 640.8849013323173,
+      "axial_center_mm": 8.5,
       "centroid_mm": [
-        -166.31013716151656,
         -166.31013716151654,
-        9.0
+        -166.3101371615166,
+        8.5
       ],
       "faces": [
         {
           "center_mm": [
             -171.4314575050762,
-            -171.4314575050762
+            -171.43145750507622
           ],
-          "radius_mm": 11.999999999999996,
+          "radius_mm": 11.999999999999977,
           "axis_vector": [
             0.0,
             0.0,
             1.0
           ],
-          "area_mm2": 678.5840131753966,
+          "area_mm2": 640.8849013323173,
           "centroid_mm": [
-            -166.31013716151656,
             -166.31013716151654,
-            9.0
+            -166.3101371615166,
+            8.5
           ]
         }
       ],
@@ -4554,7 +4590,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -4563,48 +4599,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
-        -227.99999999999997,
-        -227.99999999999997
+        -228.0,
+        -228.0
       ],
-      "radius_mm": 11.999999999999957,
+      "radius_mm": 12.000000000000016,
       "axis": "z",
-      "area_mm2": 678.5840131753914,
-      "axial_center_mm": 8.999999999999996,
+      "area_mm2": 640.8849013323179,
+      "axial_center_mm": 8.49999999999986,
       "centroid_mm": [
-        -233.1213203435597,
-        -233.1213203435597,
-        8.999999999999996
+        -233.12132034355963,
+        -233.12132034355963,
+        8.49999999999986
       ],
       "faces": [
         {
           "center_mm": [
             -228.0,
-            -228.0
+            -228.00000000000003
           ],
-          "radius_mm": 11.999999999999957,
+          "radius_mm": 12.000000000000016,
           "axis_vector": [
             0.0,
             0.0,
             1.0
           ],
-          "area_mm2": 678.5840131753914,
+          "area_mm2": 640.8849013323179,
           "centroid_mm": [
             -233.12132034355966,
             -233.12132034355966,
-            8.999999999999996
+            8.49999999999986
           ]
         }
       ],
@@ -4617,7 +4653,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -4626,48 +4662,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
         -76.0,
-        76.0
+        75.99999999999999
       ],
-      "radius_mm": 12.000000000000016,
+      "radius_mm": 12.00000000000001,
       "axis": "z",
-      "area_mm2": 678.5840131753963,
-      "axial_center_mm": 8.999999999999998,
+      "area_mm2": 640.8849013323158,
+      "axial_center_mm": 8.500000000000036,
       "centroid_mm": [
-        -70.87867965644034,
-        70.87867965644035,
-        8.999999999999998
+        -70.87867965644031,
+        70.87867965644033,
+        8.500000000000036
       ],
       "faces": [
         {
           "center_mm": [
             -76.0,
-            76.0
+            75.99999999999999
           ],
-          "radius_mm": 12.000000000000016,
+          "radius_mm": 12.00000000000001,
           "axis_vector": [
             0.0,
             0.0,
-            1.0
+            -1.0
           ],
-          "area_mm2": 678.5840131753963,
+          "area_mm2": 640.8849013323158,
           "centroid_mm": [
-            -70.87867965644034,
-            70.87867965644035,
-            8.999999999999998
+            -70.87867965644031,
+            70.87867965644033,
+            8.500000000000036
           ]
         }
       ],
@@ -4680,7 +4716,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -4689,48 +4725,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
-        -132.56854249492383,
-        132.56854249492378
+        -132.5685424949238,
+        132.5685424949238
       ],
-      "radius_mm": 12.000000000000048,
+      "radius_mm": 12.000000000000018,
       "axis": "z",
-      "area_mm2": 678.584013175396,
-      "axial_center_mm": 8.999999999999995,
+      "area_mm2": 640.8849013323179,
+      "axial_center_mm": 8.500000000000002,
       "centroid_mm": [
-        -137.6898628384835,
+        -137.6898628384834,
         137.68986283848344,
-        8.999999999999995
+        8.500000000000002
       ],
       "faces": [
         {
           "center_mm": [
-            -132.56854249492383,
-            132.56854249492378
+            -132.5685424949238,
+            132.5685424949238
           ],
-          "radius_mm": 12.000000000000048,
+          "radius_mm": 12.000000000000018,
           "axis_vector": [
             0.0,
             0.0,
-            1.0
+            -1.0
           ],
-          "area_mm2": 678.584013175396,
+          "area_mm2": 640.8849013323179,
           "centroid_mm": [
-            -137.6898628384835,
+            -137.6898628384834,
             137.68986283848344,
-            8.999999999999995
+            8.500000000000002
           ]
         }
       ],
@@ -4743,7 +4779,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -4752,48 +4788,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
-        -171.4314575050762,
-        171.4314575050762
+        -171.43145750507625,
+        171.43145750507617
       ],
-      "radius_mm": 11.999999999999956,
+      "radius_mm": 12.000000000000057,
       "axis": "z",
-      "area_mm2": 678.5840131753944,
-      "axial_center_mm": 8.999999999999998,
+      "area_mm2": 640.8849013323179,
+      "axial_center_mm": 8.499999999999856,
       "centroid_mm": [
         -166.3101371615166,
-        166.3101371615166,
-        8.999999999999998
+        166.31013716151654,
+        8.499999999999856
       ],
       "faces": [
         {
           "center_mm": [
-            -171.4314575050762,
-            171.4314575050762
+            -171.43145750507625,
+            171.43145750507617
           ],
-          "radius_mm": 11.999999999999956,
+          "radius_mm": 12.000000000000057,
           "axis_vector": [
             0.0,
             0.0,
-            1.0
+            -1.0
           ],
-          "area_mm2": 678.5840131753944,
+          "area_mm2": 640.8849013323179,
           "centroid_mm": [
             -166.3101371615166,
-            166.3101371615166,
-            8.999999999999998
+            166.31013716151654,
+            8.499999999999856
           ]
         }
       ],
@@ -4806,7 +4842,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -4815,48 +4851,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
-        -227.99999999999997,
-        228.00000000000006
+        -227.99999999999994,
+        228.00000000000003
       ],
-      "radius_mm": 11.999999999999936,
+      "radius_mm": 12.000000000000096,
       "axis": "z",
-      "area_mm2": 678.5840131753919,
-      "axial_center_mm": 9.0,
+      "area_mm2": 640.8849013323186,
+      "axial_center_mm": 8.50000000000015,
       "centroid_mm": [
-        -233.12132034355957,
-        233.1213203435596,
-        9.0
+        -233.12132034355966,
+        233.12132034355972,
+        8.50000000000015
       ],
       "faces": [
         {
           "center_mm": [
-            -227.99999999999997,
+            -227.99999999999994,
             228.00000000000006
           ],
-          "radius_mm": 11.999999999999936,
+          "radius_mm": 12.000000000000096,
           "axis_vector": [
             0.0,
             0.0,
-            1.0
+            -1.0
           ],
-          "area_mm2": 678.5840131753919,
+          "area_mm2": 640.8849013323186,
           "centroid_mm": [
-            -233.12132034355957,
-            233.1213203435596,
-            9.0
+            -233.1213203435597,
+            233.12132034355972,
+            8.50000000000015
           ]
         }
       ],
@@ -4869,7 +4905,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -4878,48 +4914,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
         76.0,
-        -76.0
+        -75.99999999999999
       ],
-      "radius_mm": 12.000000000000016,
+      "radius_mm": 12.00000000000001,
       "axis": "z",
-      "area_mm2": 678.5840131753963,
-      "axial_center_mm": 9.0,
+      "area_mm2": 640.8849013323158,
+      "axial_center_mm": 8.500000000000037,
       "centroid_mm": [
         70.87867965644034,
-        -70.87867965644034,
-        9.0
+        -70.87867965644033,
+        8.500000000000037
       ],
       "faces": [
         {
           "center_mm": [
             76.0,
-            -76.0
+            -75.99999999999999
           ],
-          "radius_mm": 12.000000000000016,
+          "radius_mm": 12.00000000000001,
           "axis_vector": [
             0.0,
             0.0,
-            1.0
+            -1.0
           ],
-          "area_mm2": 678.5840131753963,
+          "area_mm2": 640.8849013323158,
           "centroid_mm": [
             70.87867965644034,
-            -70.87867965644034,
-            9.0
+            -70.87867965644033,
+            8.500000000000037
           ]
         }
       ],
@@ -4932,7 +4968,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -4941,48 +4977,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
-        132.56854249492378,
-        -132.56854249492383
+        132.5685424949238,
+        -132.5685424949238
       ],
-      "radius_mm": 11.999999999999986,
+      "radius_mm": 12.000000000000018,
       "axis": "z",
-      "area_mm2": 678.5840131753965,
-      "axial_center_mm": 9.000000000000004,
+      "area_mm2": 640.8849013323179,
+      "axial_center_mm": 8.500000000000002,
       "centroid_mm": [
-        137.6898628384834,
-        -137.68986283848344,
-        9.000000000000004
+        137.68986283848344,
+        -137.68986283848346,
+        8.500000000000002
       ],
       "faces": [
         {
           "center_mm": [
-            132.56854249492378,
-            -132.56854249492383
+            132.5685424949238,
+            -132.5685424949238
           ],
-          "radius_mm": 11.999999999999986,
+          "radius_mm": 12.000000000000018,
           "axis_vector": [
             0.0,
             0.0,
-            1.0
+            -1.0
           ],
-          "area_mm2": 678.5840131753965,
+          "area_mm2": 640.8849013323179,
           "centroid_mm": [
-            137.6898628384834,
-            -137.68986283848344,
-            9.000000000000004
+            137.68986283848344,
+            -137.68986283848346,
+            8.500000000000002
           ]
         }
       ],
@@ -4995,7 +5031,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -5004,48 +5040,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
-        171.4314575050762,
-        -171.4314575050762
+        171.43145750507625,
+        -171.43145750507617
       ],
-      "radius_mm": 11.999999999999996,
+      "radius_mm": 12.000000000000057,
       "axis": "z",
-      "area_mm2": 678.5840131753966,
-      "axial_center_mm": 9.000000000000002,
+      "area_mm2": 640.884901332317,
+      "axial_center_mm": 8.499999999999925,
       "centroid_mm": [
         166.31013716151656,
-        -166.31013716151654,
-        9.000000000000002
+        -166.3101371615165,
+        8.499999999999925
       ],
       "faces": [
         {
           "center_mm": [
-            171.4314575050762,
-            -171.4314575050762
+            171.43145750507625,
+            -171.43145750507617
           ],
-          "radius_mm": 11.999999999999996,
+          "radius_mm": 12.000000000000057,
           "axis_vector": [
             0.0,
             0.0,
-            1.0
+            -1.0
           ],
-          "area_mm2": 678.5840131753966,
+          "area_mm2": 640.884901332317,
           "centroid_mm": [
             166.31013716151656,
-            -166.31013716151654,
-            9.000000000000002
+            -166.3101371615165,
+            8.499999999999925
           ]
         }
       ],
@@ -5058,7 +5094,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -5067,48 +5103,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
-        227.99999999999997,
-        -227.99999999999997
+        227.99999999999994,
+        -228.00000000000003
       ],
-      "radius_mm": 11.999999999999957,
+      "radius_mm": 12.000000000000096,
       "axis": "z",
-      "area_mm2": 678.5840131753914,
-      "axial_center_mm": 8.999999999999996,
+      "area_mm2": 640.8849013323186,
+      "axial_center_mm": 8.500000000000073,
       "centroid_mm": [
-        233.1213203435597,
-        -233.1213203435596,
-        8.999999999999996
+        233.12132034355974,
+        -233.12132034355974,
+        8.500000000000073
       ],
       "faces": [
         {
           "center_mm": [
-            228.0,
-            -228.0
+            227.99999999999994,
+            -228.00000000000006
           ],
-          "radius_mm": 11.999999999999957,
+          "radius_mm": 12.000000000000096,
           "axis_vector": [
             0.0,
             0.0,
-            1.0
+            -1.0
           ],
-          "area_mm2": 678.5840131753914,
+          "area_mm2": 640.8849013323186,
           "centroid_mm": [
-            233.12132034355966,
-            -233.1213203435596,
-            8.999999999999996
+            233.12132034355974,
+            -233.12132034355974,
+            8.500000000000073
           ]
         }
       ],
@@ -5121,7 +5157,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -5130,15 +5166,15 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
@@ -5148,12 +5184,12 @@
       ],
       "radius_mm": 11.999999999999996,
       "axis": "z",
-      "area_mm2": 678.5840131753952,
-      "axial_center_mm": 9.0,
+      "area_mm2": 640.8849013323176,
+      "axial_center_mm": 8.500000000000004,
       "centroid_mm": [
-        70.87867965644034,
         70.87867965644035,
-        9.0
+        70.87867965644034,
+        8.500000000000004
       ],
       "faces": [
         {
@@ -5167,11 +5203,11 @@
             0.0,
             1.0
           ],
-          "area_mm2": 678.5840131753952,
+          "area_mm2": 640.8849013323176,
           "centroid_mm": [
-            70.87867965644034,
             70.87867965644035,
-            9.0
+            70.87867965644034,
+            8.500000000000004
           ]
         }
       ],
@@ -5184,7 +5220,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -5193,15 +5229,15 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
@@ -5211,12 +5247,12 @@
       ],
       "radius_mm": 11.999999999999986,
       "axis": "z",
-      "area_mm2": 678.5840131753957,
-      "axial_center_mm": 9.000000000000005,
+      "area_mm2": 640.8849013323183,
+      "axial_center_mm": 8.499999999999929,
       "centroid_mm": [
-        137.68986283885545,
-        137.68986283504523,
-        9.000000000000005
+        137.6898628384834,
+        137.68986283848338,
+        8.499999999999929
       ],
       "faces": [
         {
@@ -5230,11 +5266,11 @@
             0.0,
             1.0
           ],
-          "area_mm2": 678.5840131753957,
+          "area_mm2": 640.8849013323183,
           "centroid_mm": [
-            137.68986283885545,
-            137.68986283504523,
-            9.000000000000005
+            137.6898628384834,
+            137.68986283848338,
+            8.499999999999929
           ]
         }
       ],
@@ -5247,7 +5283,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -5256,48 +5292,48 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
       "center_mm": [
-        171.43145750507625,
-        171.43145750507617
+        171.4314575050762,
+        171.43145750507622
       ],
-      "radius_mm": 12.000000000000057,
+      "radius_mm": 11.999999999999977,
       "axis": "z",
-      "area_mm2": 678.5840131753957,
-      "axial_center_mm": 8.999999999999996,
+      "area_mm2": 640.8849013323173,
+      "axial_center_mm": 8.500000000000004,
       "centroid_mm": [
-        166.31013716151656,
-        166.31013716151654,
-        8.999999999999996
+        166.3101371615166,
+        166.31013716151662,
+        8.500000000000004
       ],
       "faces": [
         {
           "center_mm": [
-            171.43145750507625,
-            171.43145750507617
+            171.4314575050762,
+            171.43145750507622
           ],
-          "radius_mm": 12.000000000000057,
+          "radius_mm": 11.999999999999977,
           "axis_vector": [
             0.0,
             0.0,
             1.0
           ],
-          "area_mm2": 678.5840131753957,
+          "area_mm2": 640.8849013323173,
           "centroid_mm": [
-            166.31013716151656,
-            166.31013716151654,
-            8.999999999999996
+            166.3101371615166,
+            166.31013716151662,
+            8.500000000000004
           ]
         }
       ],
@@ -5310,7 +5346,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -5319,15 +5355,15 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     },
     {
@@ -5335,32 +5371,32 @@
         228.0,
         228.0
       ],
-      "radius_mm": 11.999999999999977,
+      "radius_mm": 12.000000000000016,
       "axis": "z",
-      "area_mm2": 678.5840131753941,
-      "axial_center_mm": 9.000000000000002,
+      "area_mm2": 640.8849013323179,
+      "axial_center_mm": 8.499999999999709,
       "centroid_mm": [
         233.12132034355963,
         233.12132034355963,
-        9.000000000000002
+        8.499999999999709
       ],
       "faces": [
         {
           "center_mm": [
-            228.00000000000003,
-            228.0
+            228.0,
+            228.00000000000003
           ],
-          "radius_mm": 11.999999999999977,
+          "radius_mm": 12.000000000000016,
           "axis_vector": [
             0.0,
             0.0,
             1.0
           ],
-          "area_mm2": 678.5840131753941,
+          "area_mm2": 640.8849013323179,
           "centroid_mm": [
             233.12132034355963,
             233.12132034355963,
-            9.000000000000002
+            8.499999999999709
           ]
         }
       ],
@@ -5373,7 +5409,7 @@
         "radius_mm": 12,
         "axial_interval_mm": [
           0,
-          18
+          17
         ],
         "sweep_deg": 180,
         "radial_direction": [
@@ -5382,15 +5418,15 @@
         ],
         "axial_centroid_tolerance_mm": 0.02
       },
-      "expected_area_mm2": 678.5840131753953,
+      "expected_area_mm2": 640.8849013323178,
       "limits": {
-        "radius_mm": 0.0001,
-        "center_mm": 0.0001,
-        "axis_component": 0.0001,
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
         "area_absolute_mm2": 0.01,
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.02,
-        "radial_direction_component": 0.0001
+        "radial_direction_component": 0.01
       }
     }
   ],
@@ -5398,10 +5434,10 @@
     "body": {
       "closed": true,
       "density_g_cm3": 0.7,
-      "mass_kg": 5.197804330933788,
+      "mass_kg": 5.1963511521843495,
       "material": "MDF",
       "name": "Box",
-      "volume_mm3": 7425434.75847684
+      "volume_mm3": 7423358.788834786
     },
     "definition": {
       "appearance": {

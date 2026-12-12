@@ -58,7 +58,7 @@
       "command": "parameters.add",
       "params": {
         "name": "hole_chamfer_mm",
-        "expression": 0.5,
+        "expression": 1.0,
         "unit": "mm"
       }
     },
@@ -278,11 +278,11 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Clamp slots",
+        "name": "Clamp slot",
         "plane": {
           "face": [
-            -359.699682869427,
-            -0.7843487240092604,
+            359.9290907666177,
+            0.8221845461701084,
             18.0
           ],
           "body": "Box",
@@ -314,76 +314,6 @@
       }
     },
     {
-      "command": "sketch.pattern.rectangular",
-      "params": {
-        "entities": [
-          "l1",
-          "a1",
-          "l2",
-          "a2"
-        ],
-        "count": 2,
-        "spacing": "((2.8284271247461903 * hole_pitch_mm) - 80 mm)",
-        "count2": 1,
-        "dir": [
-          0.7071067811865475,
-          0.7071067811865475
-        ],
-        "alignment": "right",
-        "alignment2": "right",
-        "reversed": false,
-        "reversed2": false
-      }
-    },
-    {
-      "command": "sketch.mirror",
-      "params": {
-        "entities": [
-          "l1",
-          "a1",
-          "l2",
-          "a2",
-          "l4",
-          "a3",
-          "l5",
-          "a4"
-        ],
-        "line": "y"
-      }
-    },
-    {
-      "command": "sketch.mirror",
-      "params": {
-        "entities": [
-          "l1",
-          "a1",
-          "l2",
-          "a2",
-          "l4",
-          "a3",
-          "l5",
-          "a4"
-        ],
-        "line": "x"
-      }
-    },
-    {
-      "command": "sketch.mirror",
-      "params": {
-        "entities": [
-          "l7",
-          "a5",
-          "l8",
-          "a6",
-          "l9",
-          "a7",
-          "l10",
-          "a8"
-        ],
-        "line": "x"
-      }
-    },
-    {
       "command": "sketch.finish",
       "params": {}
     },
@@ -391,6 +321,12 @@
       "command": "sketch.inspect",
       "params": {
         "sketch": 9
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
       }
     },
     {
@@ -402,8 +338,116 @@
         "through_all": true,
         "targets": [
           "Box"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 10
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box",
+        "edges": [
+          {
+            "body": "Box",
+            "index": 116
+          },
+          {
+            "body": "Box",
+            "index": 117
+          },
+          {
+            "body": "Box",
+            "index": 118
+          },
+          {
+            "body": "Box",
+            "index": 119
+          }
         ],
-        "profiles": "all"
+        "tangent_chain": false,
+        "distance": "hole_chamfer_mm"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 11
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": "((2.8284271247461903 * hole_pitch_mm) - 80 mm)",
+        "dir1": [
+          0.7071067811865475,
+          0.7071067811865475,
+          0.0
+        ],
+        "features": [
+          "Extrude1",
+          "Chamfer2"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 12
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "features": [
+          "Extrude1",
+          "Chamfer2",
+          "RectangularPattern2"
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 13
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "features": [
+          "Extrude1",
+          "Chamfer2",
+          "RectangularPattern2",
+          "Mirror1"
+        ],
+        "plane": "XZ"
       }
     },
     {
@@ -459,7 +503,7 @@
             "origin": [
               -304,
               -228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -483,7 +527,7 @@
             "origin": [
               -304,
               -152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -507,7 +551,7 @@
             "origin": [
               -304,
               -76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -531,7 +575,7 @@
             "origin": [
               -304,
               0,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -555,7 +599,7 @@
             "origin": [
               -304,
               76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -579,7 +623,7 @@
             "origin": [
               -304,
               152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -603,7 +647,7 @@
             "origin": [
               -304,
               228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -627,7 +671,7 @@
             "origin": [
               -228,
               -152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -651,7 +695,7 @@
             "origin": [
               -228,
               -76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -675,7 +719,7 @@
             "origin": [
               -228,
               0,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -699,7 +743,7 @@
             "origin": [
               -228,
               76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -723,7 +767,7 @@
             "origin": [
               -228,
               152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -747,7 +791,7 @@
             "origin": [
               -152,
               -228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -771,7 +815,7 @@
             "origin": [
               -152,
               -76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -795,7 +839,7 @@
             "origin": [
               -152,
               0,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -819,7 +863,7 @@
             "origin": [
               -152,
               76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -843,7 +887,7 @@
             "origin": [
               -152,
               228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -867,7 +911,7 @@
             "origin": [
               -76,
               -228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -878,102 +922,6 @@
           {
             "origin": [
               -76,
-              -228,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              -76,
-              -152,
-              18.5
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              -76,
-              -152,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              -76,
-              152,
-              18.5
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              -76,
-              152,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              -76,
-              228,
-              18.5
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              -76,
-              228,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              0,
-              -228,
-              18.5
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              0,
               -228,
               -1
             ],
@@ -985,9 +933,105 @@
           },
           {
             "origin": [
+              -76,
+              -152,
+              18
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              -76,
+              -152,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              -76,
+              152,
+              18
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              -76,
+              152,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              -76,
+              228,
+              18
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              -76,
+              228,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              0,
+              -228,
+              18
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              0,
+              -228,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
               0,
               -152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1011,7 +1055,7 @@
             "origin": [
               0,
               152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1035,7 +1079,7 @@
             "origin": [
               0,
               228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1059,7 +1103,7 @@
             "origin": [
               76,
               -228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1083,7 +1127,7 @@
             "origin": [
               76,
               -152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1107,7 +1151,7 @@
             "origin": [
               76,
               152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1131,7 +1175,7 @@
             "origin": [
               76,
               228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1155,7 +1199,7 @@
             "origin": [
               152,
               -228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1179,7 +1223,7 @@
             "origin": [
               152,
               -76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1203,7 +1247,7 @@
             "origin": [
               152,
               0,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1227,7 +1271,7 @@
             "origin": [
               152,
               76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1251,7 +1295,7 @@
             "origin": [
               152,
               228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1275,7 +1319,7 @@
             "origin": [
               228,
               -152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1299,7 +1343,7 @@
             "origin": [
               228,
               -76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1323,7 +1367,7 @@
             "origin": [
               228,
               0,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1347,7 +1391,7 @@
             "origin": [
               228,
               76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1371,7 +1415,7 @@
             "origin": [
               228,
               152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1395,7 +1439,7 @@
             "origin": [
               304,
               -228,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1419,7 +1463,7 @@
             "origin": [
               304,
               -152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1443,7 +1487,7 @@
             "origin": [
               304,
               -76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1467,7 +1511,7 @@
             "origin": [
               304,
               0,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1491,7 +1535,7 @@
             "origin": [
               304,
               76,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1515,7 +1559,7 @@
             "origin": [
               304,
               152,
-              18.5
+              18
             ],
             "dir": [
               0,
@@ -1539,7 +1583,7 @@
             "origin": [
               304,
               228,
-              18.5
+              18
             ],
             "dir": [
               0,
