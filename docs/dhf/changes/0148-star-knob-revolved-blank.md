@@ -34,3 +34,7 @@ verification. The geometry source, parameters and independent tolerances
 remain unchanged. Acceptance: one selected model; all existing checks pass;
 side.png is present and the TEST page shows the exact new source and image.
 The model remains a draft and is not accepted for DEV or MAIN.
+
+## Tutorial reference image
+
+Use the existing image downloader repository (`brainboxemb/tool.image.downloader.PRV`), request branch `request/star-knob-thumbnail`, successful run 48982815996, result commit `03429f290994257499cebe656a1b86f3cb318770`. Transfer the exact original JPEG and 320 px WebP blobs, then use the same linked local asset convention as Wall Hook. No change to CAD geometry, verification or the shared website renderer.
