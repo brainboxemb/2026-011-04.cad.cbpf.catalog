@@ -34,8 +34,17 @@ work request in root `build.yml`. The promotion receipt identifies the new
 source; the retained full plan and results keep their original source.
 The same check is repeated before MAIN publication. The full archive is staged
 outside the CAD build scope and installed only after the stable baseline succeeds.
-Missing or incomplete
-proof falls back to full verification. This is implemented and tested in
+For ordinary MAIN CI, an exact merged-promotion receipt can also permit reuse
+of the previous complete MAIN publication. The workflow reads the small Git
+metadata first. It checks the original completed plan, public inventory,
+artifact bytes, permitted source changes and the actual Docker image against
+the full promotion proof. All software tests still run. With valid unchanged
+output, the generated MAIN tree stays untouched and the model source remains
+the original build source. The decision and full proof are retained as an
+Actions artifact, and Pages renders using the current MAIN source. A changed
+MAIN tree or source after selection rejects publication; a sibling-only update
+does not. Missing or incomplete proof keeps the ordinary baseline or full
+fallback. This is implemented and tested in
 `cad_model_ci.promotion`, not guessed from a successful build. The existing PR, build and qualification gates remain. TEST requires the original dispatch actor and the rerun initiator to be the personal repository owner. The trusted MAIN Pages assembly is activated through normal promotion.
 
 ## Read the code by responsibility

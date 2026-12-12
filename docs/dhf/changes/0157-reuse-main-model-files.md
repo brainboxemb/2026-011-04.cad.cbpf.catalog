@@ -33,7 +33,7 @@ The ordinary MAIN job rebuilds all 54 cases even when the previous MAIN output i
 | ID | Requirement |
 | --- | --- |
 | R1 | Consider reuse only in ordinary MAIN CI with a valid exact merged-promotion receipt and complete full proof. |
-| R2 | Read the current generated branch revision and its MAIN tree from Git. Materialize only that scope in a temporary detached checkout. Reject nonregular tracked entries. |
+| R2 | Read the current generated branch revision and its MAIN tree from Git. Read the small metadata first and materialize only a potentially reusable MAIN scope in a temporary detached checkout. Reject nonregular tracked entries and files that differ from their Git blobs. |
 | R3 | Validate the old complete MAIN output using Change 0156 and prove that only permitted report or ignored work-request files changed between its source and current MAIN. |
 | R4 | Require the actual SolidCraft image identity to match both the completed MAIN build and the full promotion proof. Use the existing image acquisition and inspection function; do not launch the CAD engine for this check. |
 | R5 | Run all software tests. Skip only the ordinary CAD build after R1–R4 succeed. Keep the existing baseline or full fallback when evidence is unavailable. |
@@ -75,4 +75,4 @@ A mutable image tag, missing archive, changed source or changed MAIN tree preven
 
 ## Evidence
 
-Planned. The current published MAIN scope has 51 public variants and 54 executed cases; it predates the completed-plan file. The generated tree contains approximately 105 MB in MAIN and 323 MB across all scopes. Existing MAIN image acquisition took 7.85 s in its recorded host report. These are historical observations, not a measured reuse saving.
+Initial candidate `0769507022ba6f87fd1bb9cca887cc18bcdd7dad`: [CI 48975890446](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48975890446), 322 build tests (8.263 s) and 161 CI tests (2.199 s) passed, zero CAD selected. The local Git test checks actual committed artifact bytes and concurrent sibling changes; the CI test checks actual source history and full proof with simulated image acquisition. Follow-up adds early metadata rejection. No live MAIN skip has been performed. The current published MAIN scope has 51 public variants and 54 executed cases; it predates the completed-plan file. The generated tree contains approximately 105 MB in MAIN and 323 MB across all scopes. Existing MAIN image acquisition took 7.85 s in its recorded host report. These are historical observations, not a measured reuse saving.

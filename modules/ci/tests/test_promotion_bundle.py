@@ -820,10 +820,12 @@ class PromotionBundleTests(unittest.TestCase):
 
         # A different full-proof image must reject before attempting a pull.
         self.write(full_host, {**full_report, "runtime_image": None})
-        with patch("cad_model_ci.promotion.pull_runtime") as pull:
+        with patch("cad_model_ci.promotion.pull_runtime") as pull, \
+             patch("cad_model_ci.promotion.published_main_snapshot") as snapshot:
             self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
                              (None, "published-main-runtime-evidence-mismatch"))
             pull.assert_not_called()
+            snapshot.assert_not_called()
         self.write(full_host, full_report)
         with patch("cad_model_ci.promotion.pull_runtime", return_value={**image, "id": "changed"}):
             self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
@@ -846,6 +848,33 @@ class PromotionBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "checkout changed"):
             retain_reused_main_output(self.root, self.project, reused, evidence)
         git(self.root, "reset", "--hard", merged)
+
+        # A changed source or missing legacy metadata must fail before
+        # materializing any generated model files or acquiring Docker.
+        self.source.write_text("# new committed geometry")
+        git(self.root, "add", "models")
+        git(self.root, "commit", "-qm", "geometry change")
+        changed = git(self.root, "rev-parse", "HEAD")
+        changed_receipt = {**expected, "source_tree": git(self.root, "rev-parse", "HEAD^{tree}")}
+        with patch("cad_model_ci.promotion.published_main_snapshot") as snapshot, \
+             patch("cad_model_ci.promotion.pull_runtime") as pull:
+            self.assertEqual(reusable_main_output(
+                self.root, self.project, models,
+                {**reused, "stable_source_sha": changed, "receipt": changed_receipt}),
+                (None, "published-main-inputs-changed-or-unavailable"))
+            snapshot.assert_not_called()
+            pull.assert_not_called()
+        git(self.root, "reset", "--hard", merged)
+        (generated / "main/completed-build-plan.json").unlink()
+        git(generated, "add", "main")
+        git(generated, "commit", "-qm", "legacy output without completed plan")
+        git(generated, "push", "origin", "build")
+        with patch("cad_model_ci.promotion.published_main_snapshot") as snapshot, \
+             patch("cad_model_ci.promotion.pull_runtime") as pull:
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-evidence-unavailable"))
+            snapshot.assert_not_called()
+            pull.assert_not_called()
 
     def test_report_only_evidence_roundtrip_preserves_original_results(self):
         from cad_model_ci.promotion import git

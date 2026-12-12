@@ -116,10 +116,29 @@ def _verify_generated_files(repo, scope, tree):
         raise PublishError("generated MAIN checkout differs from tracked inventory")
 
 
-@contextmanager
-def published_main_snapshot(repo, project):
-    """Read only the exact generated MAIN scope in a disposable worktree."""
+def published_main_metadata(repo, project):
+    """Read the small recorded plans before materializing any model files."""
     identity = _generated_main_identity(repo, project)
+    tree = identity["scope_tree"]
+    completed = json.loads(_run(["git", "show", f"{tree}:completed-build-plan.json"],
+                                cwd=repo).stdout)
+    report = json.loads(_run(["git", "show", f"{tree}:host-performance.json"],
+                             cwd=repo).stdout)
+    if not isinstance(completed, dict) or not isinstance(report, dict):
+        raise PublishError("invalid generated MAIN metadata")
+    return identity, completed, report
+
+
+@contextmanager
+def published_main_snapshot(repo, project, *, identity=None):
+    """Read only the exact generated MAIN scope in a disposable worktree."""
+    identity = identity if identity is not None else _generated_main_identity(repo, project)
+    revision = identity["generated_sha"]
+    if (not re.fullmatch(r"[0-9a-f]{40}", revision)
+            or _run(["git", "rev-parse", "--verify",
+                     f"{revision}:{project.stable_branch}"], cwd=repo).stdout.strip()
+            != identity["scope_tree"]):
+        raise PublishError("invalid generated MAIN snapshot identity")
     with tempfile.TemporaryDirectory(prefix="cad-main-reuse-") as directory:
         checkout = Path(directory) / "generated"
         _run(["git", "worktree", "add", "--detach", "--no-checkout", str(checkout),

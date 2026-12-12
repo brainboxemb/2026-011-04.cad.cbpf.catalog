@@ -12,7 +12,8 @@ import tempfile
 
 from cad_model_build.native import pull_runtime
 from cad_model_build.plan import plan_digest, require_completed_build
-from cad_model_build.publish import published_main_snapshot, require_current_main_output
+from cad_model_build.publish import (published_main_metadata, published_main_snapshot,
+                                     require_current_main_output)
 from cad_model_build.verification_paths import load_expectations, verification_path
 
 from .history import _json
@@ -562,18 +563,27 @@ def reusable_main_output(repo, project, models, reused):
             return None, "published-main-source-mismatch"
         if git(repo, "status", "--porcelain", "--untracked-files=all"):
             return None, "published-main-dirty-source"
-        with published_main_snapshot(repo, project) as (scope, identity):
-            completed, reason = check_published_main_inputs(repo, scope, project, models)
-            if completed is None:
-                return None, reason
-            previous_image = _read_json(scope / "host-performance.json").get("runtime_image")
-            evidence = {**identity, "model_source_sha": completed["source_sha"],
-                        "completed_plan_sha256": plan_digest(completed)}
+        identity, metadata, report = published_main_metadata(repo, project)
+        if not unchanged_cad_inputs(repo, metadata.get("source_sha"), reused["stable_source_sha"]):
+            return None, "published-main-inputs-changed-or-unavailable"
         staged = repo / project.output_root / STABLE_REUSED
+        previous_image = report.get("runtime_image")
         full_image = _read_json(staged / "host-performance.json").get("runtime_image")
         if (not isinstance(previous_image, dict) or not previous_image.get("repo_digests")
                 or previous_image != full_image):
             return None, "published-main-runtime-evidence-mismatch"
+        # Only a plausible unchanged source and matching recorded runtime
+        # justify reading the model files. The full check still runs on
+        # the same immutable tree before any skip can be selected.
+        with published_main_snapshot(repo, project, identity=identity) as (scope, observed):
+            completed, reason = check_published_main_inputs(repo, scope, project, models)
+            if completed is None:
+                return None, reason
+            if (completed != metadata or observed != identity
+                    or _read_json(scope / "host-performance.json") != report):
+                return None, "published-main-metadata-mismatch"
+            evidence = {**identity, "model_source_sha": completed["source_sha"],
+                        "completed_plan_sha256": plan_digest(completed)}
         actual_image = pull_runtime(repo, project.solidcraft.image)
         if previous_image != actual_image:
             return None, "published-main-runtime-changed"
