@@ -24,7 +24,7 @@ requested a more compact clamp and rounded corners.
 |---|---|
 | Lower jaw shelf supports acrylic | Frame crossbars support the flat acrylic |
 | Straight wood-facing legs | Short inward grip pads at the vertical legs |
-| Sharp printed-part edges | R0.2 fillet on all printed-part edges |
+| Sharp printed-part edges | R0.1 fillet on all printed-part edges |
 | No wood reference | Separate 60 x 100 x 10 mm slat |
 
 ## Requirements
@@ -33,7 +33,7 @@ requested a more compact clamp and rounded corners.
 | R1 | Fit 60 x 10 mm wood from above; no geometry below its underside. |
 | R2 | Provide a connected frame with open center and two through double dovetail guides. |
 | R3 | Two opposing jaws retain flat 60 mm wide acrylic with 3.2 mm nominal clearance height; no lower shelf. |
-| R4 | Provide a 0.2 mm inward grip pad on each vertical leg and an R0.2 fillet on all printed-part edges. |
+| R4 | Provide a 0.2 mm inward grip pad on each vertical leg and an R0.1 fillet on all printed-part edges. |
 | R5 | Include the slat and all CAD component definitions in one model.py. |
 
 ## Out of scope
@@ -43,9 +43,9 @@ Actual letter outline, print compensation, outward retention, permanent integrat
 | ID | Method | Expected |
 |---|---|---|
 | R1 | Bounds and section | Slat Z0–10; frame Z2–13; nominal grip width 60 mm |
-| R2 | Closed solids, section and independent volume | Frame 2717.50868 mm³; sockets open outward |
-| R3 | Bounds, section and independent volume | Two linked jaws, 482.45068 mm³ each; lip underside Z16.2; support Z13 |
-| R4 | Source and reference geometry | 1.5 mm high grip pads with ramps; all-edge R0.2 fillet |
+| R2 | Closed solids, section and independent volume | Frame 2722.49001 mm³; sockets open outward |
+| R3 | Bounds, section and independent volume | Two linked jaws, 483.34094 mm³ each; lip underside Z16.2; support Z13 |
+| R4 | Source and reference geometry | 1.5 mm high grip pads with ramps; all-edge R0.1 fillet |
 | R5 | Assembly inventory and source | Four physical components in one model.py; no positive-volume intersections |
 
 ## Rollout
@@ -67,9 +67,6 @@ permanent branches unchanged and revert the draft if needed.
 The draft was renumbered from 0161 to 0163 because DEV has assigned 0161 and
 0162 to TEST publication changes. The feature branch includes current DEV;
 no permanent branch was written.
-Independent CadQuery 2.8.0 solids are valid; the frame and jaw accept R0.2
-all-edge fillets and have no positive-volume intersections with the nominal
-wood. Relative volume integration at 1e-5, 1e-7 and 1e-9 varies by less
-than 0.001 mm³. SolidCraft evidence is pending.
+CI 49016008990 and the owner's Run #12 reject the R0.2 all-edge fillet. The provisional design radius is reduced to R0.1, preserving all-edge rounding. Independent CadQuery execution at relative volume tolerance 1e-7 produced valid solids, frame 2722.49001445 mm³ and jaw 483.34093875 mm³, with zero pairwise intersection volumes. SolidCraft evidence for the revised radius is pending. This is a geometric change, not a verification tolerance change.
 Read S146 Path2D, Sketch.extrude, Plane, component, assembly, occurrence
 placement, Loft, Box, fillet and Edges contracts.

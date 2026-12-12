@@ -38,7 +38,7 @@ class BaseClamp:
     def __init__(self, wood_width_mm=60, wood_thickness_mm=10,
                  clamp_length_mm=20, wall_mm=3, leg_depth_mm=8,
                  opening_side_margin_mm=6, opening_end_margin_mm=4,
-                 fillet_radius_mm=0.2):
+                 fillet_radius_mm=0.1):
         self.wood_width = wood_width_mm
         self.wood_thickness = wood_thickness_mm
         self.length = clamp_length_mm
@@ -203,7 +203,7 @@ class AcrylicLetterClamp:
     opening_side_margin_mm = 6
     opening_end_margin_mm = 4
     acrylic_thickness_mm = 3
-    fillet_radius_mm = 0.2
+    fillet_radius_mm = 0.1
 
     def build(self):
         BaseClamp.with_appearance("#50545B")(
