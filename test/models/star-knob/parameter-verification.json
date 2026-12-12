@@ -122,6 +122,66 @@
         ],
         "uses": [],
         "value": 40.0
+      },
+      "bore_diameter_mm": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10",
+        "favorite": false,
+        "name": "bore_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d6"
+        ],
+        "uses": [],
+        "value": 10.0
+      },
+      "bore_depth_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "bore_depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d7"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "shoulder_fillet_mm": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "name": "shoulder_fillet_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d8"
+        ],
+        "uses": [],
+        "value": 2.0
+      },
+      "bottom_chamfer_mm": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "name": "bottom_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d9"
+        ],
+        "uses": [],
+        "value": 1.0
       }
     },
     "all": {
@@ -246,6 +306,66 @@
         "uses": [],
         "value": 40.0
       },
+      "bore_diameter_mm": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10",
+        "favorite": false,
+        "name": "bore_diameter_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d6"
+        ],
+        "uses": [],
+        "value": 10.0
+      },
+      "bore_depth_mm": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "name": "bore_depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d7"
+        ],
+        "uses": [],
+        "value": 20.0
+      },
+      "shoulder_fillet_mm": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "name": "shoulder_fillet_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d8"
+        ],
+        "uses": [],
+        "value": 2.0
+      },
+      "bottom_chamfer_mm": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "name": "bottom_chamfer_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d9"
+        ],
+        "uses": [],
+        "value": 1.0
+      },
       "d2": {
         "comment": "",
         "display_value": 34.0,
@@ -322,6 +442,74 @@
         "used_by": [],
         "uses": [],
         "value": 360.0
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "bore_diameter_mm",
+        "favorite": false,
+        "feature": "Hole1",
+        "input": "Diameter",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bore_diameter_mm"
+        ],
+        "value": 10.0
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "bore_depth_mm",
+        "favorite": false,
+        "feature": "Hole1",
+        "input": "Depth",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bore_depth_mm"
+        ],
+        "value": 20.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "shoulder_fillet_mm",
+        "favorite": false,
+        "feature": "Fillet1",
+        "input": "Radius",
+        "name": "d8",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "shoulder_fillet_mm"
+        ],
+        "value": 2.0
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "bottom_chamfer_mm",
+        "favorite": false,
+        "feature": "Chamfer1",
+        "input": "Distance",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "bottom_chamfer_mm"
+        ],
+        "value": 1.0
       }
     }
   },
@@ -329,11 +517,11 @@
     {
       "name": "Body1",
       "closed": true,
-      "volume_mm3": 43298.59032105712,
+      "volume_mm3": 41762.77783307821,
       "minimum": [
         -27.0,
         -25.141025641025657,
-        0.0
+        -6.372680161348412e-14
       ],
       "maximum": [
         27.0,
@@ -350,12 +538,12 @@
       ],
       "radius_mm": 14.000000000000004,
       "axis": "z",
-      "area_mm2": 1421.9693787069505,
-      "axial_center_mm": 8.082623412375815,
+      "area_mm2": 1158.075595805408,
+      "axial_center_mm": 7.582623412375805,
       "centroid_mm": [
-        1.4414334446518867e-15,
-        -1.8518415781986047e-16,
-        8.082623412375815
+        -2.3598623177543323e-15,
+        -3.452374097803229e-14,
+        7.582623412375805
       ],
       "faces": [
         {
@@ -369,11 +557,11 @@
             0.0,
             -1.0
           ],
-          "area_mm2": 1421.9693787069505,
+          "area_mm2": 1158.075595805408,
           "centroid_mm": [
-            1.4414334446518867e-15,
-            -1.8518415781986044e-16,
-            8.082623412375815
+            -2.3598623177543323e-15,
+            -3.452374097803229e-14,
+            7.582623412375805
           ]
         }
       ],
@@ -384,11 +572,11 @@
         ],
         "radius_mm": 14,
         "z_interval_mm": [
-          0,
-          16.165246824751605
+          1,
+          14.165246824751605
         ]
       },
-      "expected_area_mm2": 1421.9693787069505,
+      "expected_area_mm2": 1158.0755958054078,
       "limits": {
         "radius_mm": 0.0001,
         "center_mm": 0.0001,
@@ -424,24 +612,6 @@
             -0.0,
             -1.0
           ],
-          "area_mm2": 64.95295064301338,
-          "centroid_mm": [
-            26.847694444942455,
-            -2.022140698480362,
-            24.165246824751645
-          ]
-        },
-        {
-          "center_mm": [
-            0.0,
-            0.0
-          ],
-          "radius_mm": 27.0,
-          "axis_vector": [
-            0.0,
-            -0.0,
-            -1.0
-          ],
           "area_mm2": 129.9059012860257,
           "centroid_mm": [
             13.423741191079264,
@@ -460,11 +630,11 @@
             -0.0,
             -1.0
           ],
-          "area_mm2": 129.9059012860256,
+          "area_mm2": 64.95295064301226,
           "centroid_mm": [
-            -13.42374119107926,
-            23.25082924925455,
-            24.165246824751634
+            26.84769444494246,
+            2.0221406984803076,
+            24.165246824751613
           ]
         },
         {
@@ -478,29 +648,11 @@
             -0.0,
             -1.0
           ],
-          "area_mm2": 129.90590128602634,
+          "area_mm2": 64.95295064301338,
           "centroid_mm": [
-            -26.84769444494248,
-            2.989256061657929e-14,
-            24.165246824751648
-          ]
-        },
-        {
-          "center_mm": [
-            0.0,
-            0.0
-          ],
-          "radius_mm": 27.0,
-          "axis_vector": [
-            0.0,
-            -0.0,
-            -1.0
-          ],
-          "area_mm2": 129.9059012860253,
-          "centroid_mm": [
-            -13.423741191079241,
-            -23.250829249254558,
-            24.165246824751648
+            26.847694444942455,
+            -2.022140698480362,
+            24.165246824751645
           ]
         },
         {
@@ -532,11 +684,47 @@
             -0.0,
             -1.0
           ],
-          "area_mm2": 64.95295064301226,
+          "area_mm2": 129.9059012860253,
           "centroid_mm": [
-            26.84769444494246,
-            2.0221406984803076,
-            24.165246824751613
+            -13.423741191079241,
+            -23.250829249254558,
+            24.165246824751648
+          ]
+        },
+        {
+          "center_mm": [
+            0.0,
+            0.0
+          ],
+          "radius_mm": 27.0,
+          "axis_vector": [
+            0.0,
+            -0.0,
+            -1.0
+          ],
+          "area_mm2": 129.90590128602634,
+          "centroid_mm": [
+            -26.84769444494248,
+            2.989256061657929e-14,
+            24.165246824751648
+          ]
+        },
+        {
+          "center_mm": [
+            0.0,
+            0.0
+          ],
+          "radius_mm": 27.0,
+          "axis_vector": [
+            0.0,
+            -0.0,
+            -1.0
+          ],
+          "area_mm2": 129.9059012860256,
+          "centroid_mm": [
+            -13.42374119107926,
+            23.25082924925455,
+            24.165246824751634
           ]
         }
       ],
@@ -561,6 +749,114 @@
         "area_relative": 1e-07,
         "axial_centroid_mm": 0.0001
       }
+    },
+    {
+      "center_mm": [
+        8.881784197001252e-16,
+        -4.440892098500626e-16
+      ],
+      "radius_mm": 4.999999999999999,
+      "axis": "z",
+      "area_mm2": 628.3185307179587,
+      "axial_center_mm": 10.00000000000002,
+      "centroid_mm": [
+        0.0,
+        4.3536086674297075e-16,
+        10.00000000000002
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            8.881784197001252e-16,
+            -4.440892098500626e-16
+          ],
+          "radius_mm": 4.999999999999999,
+          "axis_vector": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "area_mm2": 628.3185307179587,
+          "centroid_mm": [
+            0.0,
+            4.3536086674297075e-16,
+            10.00000000000002
+          ]
+        }
+      ],
+      "expected": {
+        "center_mm": [
+          0,
+          0
+        ],
+        "radius_mm": 5,
+        "z_interval_mm": [
+          0,
+          20
+        ],
+        "blind_from": "low"
+      },
+      "expected_area_mm2": 628.3185307179587,
+      "limits": {
+        "radius_mm": 0.0001,
+        "center_mm": 0.0001,
+        "axis_component": 0.0001,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.0001,
+        "bore_floor_mm": 0.0001
+      },
+      "floor_hit_mm": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "bore_rays": [
+        {
+          "origin": [
+            0,
+            0,
+            -1
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ],
+          "hit": {
+            "body": "Body1",
+            "component": "StarKnob",
+            "depth": 21.0,
+            "face": 2,
+            "normal": [
+              0.0,
+              -3.2783371010580036e-16,
+              -1.0
+            ],
+            "occurrence": [
+              2
+            ],
+            "occurrence_name": "StarKnob:1",
+            "pixel": {
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "origin": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "point": [
+              0.0,
+              0.0,
+              20.0
+            ]
+          }
+        }
+      ]
     }
   ],
   "edits": []

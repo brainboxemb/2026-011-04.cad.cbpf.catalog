@@ -67,6 +67,38 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_diameter_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_depth_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shoulder_fillet_mm",
+        "expression": 2.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_chamfer_mm",
+        "expression": 1.0,
+        "unit": "mm"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "StarKnob",
@@ -263,6 +295,57 @@
         "features": [
           "Combine1"
         ]
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diameter": "bore_diameter_mm",
+        "depth": "bore_depth_mm"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            14,
+            0,
+            16.165246824751605
+          ]
+        ],
+        "tangent_chain": false,
+        "radius": "shoulder_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            14,
+            0,
+            0
+          ]
+        ],
+        "tangent_chain": false,
+        "distance": "bottom_chamfer_mm"
       }
     },
     {
