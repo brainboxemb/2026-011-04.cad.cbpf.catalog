@@ -47,8 +47,13 @@ class BenchdogClamp:
     def build(self):
         # Keep the original component frames; place the rail underside at Z=0.
         final_z_shift = RAIL_BASE_DEPTH_MM - self.rail_top_mm
-        arm_station = (HINGE_SPAN_MM - ARM_WIDTH_MM) / 2
+        self._install_slide(final_z_shift)
+        self._install_hinge_arms(final_z_shift)
+        self._install_hinge_pin(final_z_shift)
+        self._install_rail_context(final_z_shift)
+        self._install_bench_dog(final_z_shift)
 
+    def _install_slide(self, final_z_shift):
         BenchdogClampSlide.instance(
             name="Slide",
             rail_inside_width_mm=self.rail_inside_width_mm,
@@ -62,6 +67,8 @@ class BenchdogClamp:
             hinge_left_shift_mm=self.hinge_left_shift_mm,
         ).at(z=final_z_shift)
 
+    def _install_hinge_arms(self, final_z_shift):
+        arm_station = (HINGE_SPAN_MM - ARM_WIDTH_MM) / 2
         left_arm = BenchdogClampHingeArm.instance(
             name="LeftArm",
             rail_top_mm=self.rail_top_mm,
@@ -74,6 +81,7 @@ class BenchdogClamp:
         left_arm.at(y=-arm_station, z=final_z_shift)
         right_arm.at(y=arm_station, z=final_z_shift)
 
+    def _install_hinge_pin(self, final_z_shift):
         BenchdogClampHingePin.instance(
             name="Pin",
             rail_top_mm=self.rail_top_mm,
@@ -82,6 +90,7 @@ class BenchdogClamp:
             hinge_left_shift_mm=self.hinge_left_shift_mm,
         ).at(z=final_z_shift)
 
+    def _install_rail_context(self, final_z_shift):
         BenchdogClampRailContext.instance(
             name="Rail",
             rail_top_mm=self.rail_top_mm,
@@ -90,6 +99,7 @@ class BenchdogClamp:
             profile_length_mm=self.profile_length_mm,
         ).at(z=final_z_shift)
 
+    def _install_bench_dog(self, final_z_shift):
         BenchdogClampDog.instance(
             name="Dog",
             rail_top_mm=self.rail_top_mm,
@@ -123,12 +133,17 @@ class BenchdogClampSlide:
         #         |   foot   |
         #         +----------+
         #              ^ SLOT_CENTER_X_MM
-        foot_bottom = self.rail_top_mm - RAIL_SLOT_DEPTH_MM + self.rail_clearance_mm
-        neck_bottom = self.rail_top_mm - RAIL_LIP_THICKNESS_MM - self.rail_clearance_mm
         eye_z = self.rail_top_mm + self.hinge_height_mm
         eye_x = SLOT_CENTER_X_MM - self.hinge_left_shift_mm
         eye_bottom = eye_z - self.hinge_outer_radius_mm - self.rail_clearance_mm
         eye_width = HINGE_SPAN_MM - 2 * ARM_WIDTH_MM - 2 * self.hinge_axial_clearance_mm
+        slide = self._build_rail_slide(eye_bottom)
+        slide = self._add_hinge_eye(slide, eye_x, eye_z, eye_bottom, eye_width)
+        return self._cut_pin_bore(slide, eye_x, eye_z)
+
+    def _build_rail_slide(self, eye_bottom):
+        foot_bottom = self.rail_top_mm - RAIL_SLOT_DEPTH_MM + self.rail_clearance_mm
+        neck_bottom = self.rail_top_mm - RAIL_LIP_THICKNESS_MM - self.rail_clearance_mm
 
         slide = Box(
             self.rail_inside_width_mm - 2 * self.rail_clearance_mm,
@@ -142,7 +157,9 @@ class BenchdogClampSlide:
             eye_bottom - neck_bottom,
             anchor=Anchor.BOTTOM,
         ).at(x=SLOT_CENTER_X_MM, z=neck_bottom)
+        return slide
 
+    def _add_hinge_eye(self, slide, eye_x, eye_z, eye_bottom, eye_width):
         # The fixed eye sits between the two 4 mm moving arms.
         slide = slide + Box(
             4, eye_width, eye_z - eye_bottom, anchor=Anchor.BOTTOM,
@@ -162,7 +179,9 @@ class BenchdogClampSlide:
             eye_z + REINFORCEMENT_ABOVE_AXIS_MM - eye_bottom,
             anchor=Anchor.BOTTOM_LEFT,
         ).at(x=reinforcement_x, z=eye_bottom)
+        return slide
 
+    def _cut_pin_bore(self, slide, eye_x, eye_z):
         # The tool extends through the entire fixed eye along Y.
         pin_hole = Cylinder(
             d=self.pin_diameter_mm + PIN_CLEARANCE_MM, h=20, axis=Axis.Y,
@@ -241,6 +260,10 @@ class BenchdogClampRailContext:
     LOWER_RADIUS = 0.9
 
     def build(self):
+        rail = self._build_rail_section()
+        return self._finish_edges(rail)
+
+    def _build_rail_section(self):
         half_inside = self.profile_inside_width_mm / 2
         half_opening = self.profile_opening_mm / 2
         left_inside = SLOT_CENTER_X_MM - half_inside
@@ -297,6 +320,9 @@ class BenchdogClampRailContext:
             ])
 
         rail = sketch.extrude(self.profile_length_mm, dir=Direction.BOTH)
+        return rail
+
+    def _finish_edges(self, rail):
         rail = rail.fillet(
             self.SLOT_LIP_RADIUS,
             edges=Edges.from_vertices("left_outer_top", "right_outer_top"),
