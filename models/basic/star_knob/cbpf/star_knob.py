@@ -122,8 +122,8 @@ class StarKnob:
         head_r = self.head_diameter_mm / 2
         relief_r = self.relief_radius_mm
         center_y = self.relief_inner_radius_mm + relief_r
-        y = (head_r**2 + center_y**2 - relief_r**2) / (2 * center_y)
-        x = cadmath.sqrt(head_r**2 - y**2)
+        y = (head_r * head_r + center_y * center_y - relief_r * relief_r) / (2 * center_y)
+        x = cadmath.sqrt(head_r * head_r - y * y)
         z = self._shoulder_height() + self.head_rim_height_mm / 2
 
         # Point picks require concrete coordinates in the current API.
