@@ -53,7 +53,7 @@ Separate follow-up decisions and owner-specific limitations:
 - Latch spring (#329): CBPF #138. Corner Bracket local seat (#331): CBPF #840.
 - Flex Bench Dog (#260; historical diagnostic #328 closed): rounded root changes physical geometry. Restart on fresh DEV only after approved design and full qualification. The dog-hole chamfer (#286) was accepted on DEV in #414 using S139 revolve and feature pattern; full consumer acceptance passed. Physical manufacture not claimed.
 - Bolted Flange tolerance and boundary redesign (#174): defer pending explicit agreement.
-- Remote #119: defer until infrastructure cleanup and a stable release.
+- Remote #119 / Change 0159: add owner-local project files for current public targets. Structural validation first; actual project Run/Apply and legacy import migration remain separate acceptance gates.
 
 ## Now — standalone CBPF catalog (#1)
 
@@ -82,8 +82,7 @@ Unmerged historical PRs and issues are linked in #1.
    [ci.md](../ci.md) and [verification.md](../verification.md); keep one orchestration
    architecture. No new diagnostic model roots for generic library tests.
 2. #119: adopt owner-local Remote project descriptors, retain canonical variants,
-   and qualify actual cross-owner execution. Historical drafts #128 and #129 are closed; restart from current DEV after stable promotion. Reconcile current owner paths and flat imports instead of transferring old files. Remote #285 tracks alternate-entry
-   execution. Remaining HUB75 legacy imports require the same audit.
+   and qualify actual cross-owner execution. Historical drafts #128 and #129 are closed. Change 0159 uses the current schema 2 contract. Remote #203/#218/#222 track import and target execution; qualified local imports still require audit.
 3. Adopt the accepted S128-or-later APIs in affected consumers when explicitly selected; #5 applies
    semantic sheet-metal selectors and #176 adopts native diagonal mirrors without changing independent references. The previously active owners passed S128 full qualification in step0002; any later changes require normal affected-owner qualification before reactivation.
 4. Complete #72: reproduce retained references with their exact historical
