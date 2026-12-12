@@ -166,3 +166,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Open catalog models as Remote projects | [0159-remote-project-descriptors.md](0159-remote-project-descriptors.md) |
 
 | Publish TEST previews independently of verification | [0160-test-preview-results.md](0160-test-preview-results.md) |
+
+| Link TEST status to exact CI attempt | [0161-test-review-links.md](0161-test-review-links.md) |

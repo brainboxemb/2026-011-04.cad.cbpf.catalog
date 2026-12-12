@@ -139,6 +139,9 @@
         {{ end }}
         {{ with index . "message" }}<p><code>{{ . }}</code></p>{{ end }}
         <p>Reviewed source: <code>{{ index . "source_sha" }}</code></p>
+        {{ with $.Params.reviewRun }}
+          <p><a href="https://github.com/{{ $repo }}/actions/runs/{{ int (index . "id") }}/attempts/{{ int (index . "attempt") }}">CI run {{ int (index . "number") }} · attempt {{ int (index . "attempt") }}</a></p>
+        {{ end }}
       </aside>
     {{ end }}
   {{ end }}
