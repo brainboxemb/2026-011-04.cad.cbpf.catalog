@@ -33,7 +33,7 @@ accidentally open a helper or a qualification-only script.
 
 | ID | Requirement | Verification and expected result |
 | --- | --- | --- |
-| R1 | Every CBPF owner has exactly one descriptor. | Inventory from ci.yml; 33 owners, 51 public entries at this revision. |
+| R1 | Every CBPF owner has exactly one descriptor. | Inventory from ci.yml; 33 owners, 51 public entries at this revision (25 single-entry and eight named-target projects). |
 | R2 | Targets use the existing Remote schemas and public entries in CI order. | Schema and exact ordered source comparison; reject missing, duplicate, escaping and qualification-only entries. |
 | R3 | Import directories are relative and inside the catalog workspace. | Check local helpers and transitive declared dependencies; compare exact ordered scope. |
 | R4 | Geometry and public model identity stay unchanged. | Compare changed paths; no Python model, ci.yml, reference or parameter changes. |
@@ -67,3 +67,7 @@ hide this limitation. Revert the descriptor change through normal review if need
 - [ ] Structural CI passes.
 - [ ] Actual Remote project imports and target execution are accepted.
 - [ ] Legacy dotted imports are reconciled and verified without geometry changes.
+
+## Structural implementation
+
+All 33 descriptors were generated from the exact published DEV inventory at the base revision. Each multi-target descriptor follows its owner CI order. The existing CI entrypoint now checks the descriptor contract against discovered models, with refusal cases in the existing unittest suite. No catalog geometry or reference changed. The initial focused request selects only the CI module, not CAD builds. Permanent selection remains unchanged; the existing CI module has full impact. Actual Remote execution remains open.
