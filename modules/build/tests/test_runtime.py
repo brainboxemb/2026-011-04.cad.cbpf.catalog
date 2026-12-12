@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from cad_model_build.runtime import (
-    _build_snapshot_one, _native_host_paths, _snapshot, _stl_options,
+    _build_snapshot_one, _native_host_paths, _snapshot, _stl_options, run_snapshot_batch,
 )
 
 
@@ -65,6 +65,67 @@ class SnapshotRuntimeTests(unittest.TestCase):
             snapshot.assert_not_called()
             self.assertFalse((root / "models/box/model.png").exists())
             self.assertTrue((root / "models/box/exploded.png").exists())
+
+    @patch("cad_model_build.runtime._export_snapshot")
+    @patch("cad_model_build.snapshot.execute_model")
+    def test_test_preview_survives_failed_verification(self, execute, export):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            row = {"id": "box", "source": "models/box/cbpf/model.py",
+                   "commands": "models/box/solidcraft.json",
+                   "native": {"sc": "models/box/model.sc"}}
+            batch = Mock(models=[{}])
+
+            def fail_after_preview(**kwargs):
+                kwargs["preview"]()
+                raise RuntimeError("volume mismatch")
+
+            execute.side_effect = fail_after_preview
+            with self.assertRaisesRegex(RuntimeError, "volume mismatch"):
+                _build_snapshot_one(root, row, batch, review=True)
+            export.assert_called_once_with(root, row, batch)
+            self.assertTrue((root / "models/box/preview-ready.json").is_file())
+
+    @patch("cad_model_build.runtime._export_snapshot")
+    @patch("cad_model_build.snapshot.execute_model")
+    def test_permanent_failure_does_not_export(self, execute, export):
+        with tempfile.TemporaryDirectory() as tmp:
+            row = {"id": "box", "source": "models/box/cbpf/model.py",
+                   "commands": "models/box/solidcraft.json",
+                   "native": {"sc": "models/box/model.sc"}}
+            execute.side_effect = RuntimeError("volume mismatch")
+            with self.assertRaisesRegex(RuntimeError, "volume mismatch"):
+                _build_snapshot_one(Path(tmp), row, Mock())
+            export.assert_not_called()
+            self.assertNotIn("preview", execute.call_args.kwargs)
+
+    @patch("cad_model_build.runtime.write_reports")
+    @patch("cad_model_build.runtime._build_snapshot_one")
+    @patch("cad_model_build.snapshot_batch.SnapshotBatch")
+    def test_test_failure_does_not_skip_independent_sibling(self, batch_type, build, reports):
+        with tempfile.TemporaryDirectory() as tmp:
+            batch = Mock(models=[], starts=[], native_snapshots=[], snapshot_process_starts=[])
+            batch.__enter__ = Mock(return_value=batch)
+            batch.__exit__ = Mock(return_value=False)
+            batch_type.return_value = batch
+            root = Path(tmp)
+            rows = [{"id": name, "owner": name, "source": name + ".py",
+                     "commands": "models/" + name + "/solidcraft.json"}
+                    for name in ("failed", "built")]
+            def execute(root, row, batch, **kwargs):
+                batch.models.append({"source": row["source"]})
+                if row["id"] == "failed":
+                    raise RuntimeError("model failed")
+            build.side_effect = execute
+            plan = {"namespace": "test", "models": rows,
+                    "forge": {"snapshot": "step0146"}, "solidcraft": {}}
+            with self.assertRaisesRegex(RuntimeError, "TEST variants failed: failed"):
+                run_snapshot_batch(root, plan, root, version_probes=1)
+            self.assertEqual([c.args[1]["id"] for c in build.call_args_list],
+                             ["failed", "built"])
+            self.assertEqual(reports.call_args.args[2]["status"], "failed")
+            self.assertEqual([m["status"] for m in reports.call_args.args[2]["models"]],
+                             ["failed", "passed"])
 
     @patch("cad_model_build.runtime.subprocess.run")
     def test_primary_snapshot_uses_solidcraft_default_camera(self, run):
