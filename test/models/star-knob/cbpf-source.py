@@ -12,6 +12,10 @@ class StarKnob:
     relief_radius_mm = 17
     relief_inner_radius_mm = 22
     relief_extrusion_mm = 40
+    bore_diameter_mm = 10
+    bore_depth_mm = 20
+    shoulder_fillet_mm = 2
+    bottom_chamfer_mm = 1
 
     def build(self):
         head_r = self.head_diameter_mm / 2
@@ -59,8 +63,23 @@ class StarKnob:
 
         cutter = relief.extrude(self.relief_extrusion_mm)
         knob = blank - cutter
-        return knob.circular_pattern(
+        knob = knob.circular_pattern(
             source=cutter, count=6, angle=360, axis=Axis.Z,
+        )
+
+        knob = knob + Hole(
+            d=self.bore_diameter_mm, depth=self.bore_depth_mm,
+            direction=Vector(0, 0, 1),
+        ).at(0, 0, 0)
+
+        # Revolved edge provenance is not yet available. Select the exact
+        # initial circular edges; saved feature edits must retain the picks.
+        knob = knob.fillet(
+            self.shoulder_fillet_mm,
+            edges=[(num(stem_r), 0, num(shoulder_z))],
+        )
+        return knob.chamfer(
+            self.bottom_chamfer_mm, edges=[(num(stem_r), 0, 0)],
         )
 
 
