@@ -167,8 +167,10 @@ Catalog restoration (#178, Changes 0111–0115): the complete qualified
 inventory is restored and the stable renderer accepted by #385. Successful
 ordinary permanent builds dispatch the stable Pages workflow. The existing
 historical EXP source requires controlled reconciliation before live use.
-Rolling TEST publication uses the trusted MAIN workflow after successful CI
-for an explicit TEST request on a same-repository DEV PR (Change 0158).
+Rolling TEST publication uses the trusted MAIN workflow for an explicit TEST
+request on a same-repository DEV PR (Changes 0158 and 0160). A generated
+preview is independent of its verification result. A failed build retains the
+last preview with its actual source revision, or shows that none exists.
 Independent catalog verification never publishes. Incomplete models may be active only on a review PR; do not activate
 unaccepted models on permanent lanes.
 
@@ -404,7 +406,8 @@ main/
 ```
 
 PR/work-branch CI has read-only source permissions. A same-repository DEV PR
-may request rolling TEST output in its matching `build.yml`. On successful CI,
+may request rolling TEST output in its matching `build.yml`. On completed CI,
+including failed model checks,
 `test-publication.yml` automatically checks the exact artifact and publishes
 TEST using MAIN code only. It never executes candidate code or merges source.
 Incremental

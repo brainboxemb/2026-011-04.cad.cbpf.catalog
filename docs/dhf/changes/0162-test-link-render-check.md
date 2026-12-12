@@ -1,0 +1,3 @@
+# Change 0162 — Verify rendered TEST CI links
+
+Refs #453 / Change 0161. Actual Hugo replay #461, CI 49014276646, failed on the exact CI link check after rendering 77 pages. The verifier currently requires literal quoted HTML attributes, but Hugo minifies output. Parse actual anchor attributes rather than requiring particular serialization. Keep exact URL identity, including run and attempt. Check quoted and unquoted links, wrong target and missing target. Replay all three actual TEST states before MAIN activation. No changes to model data or permanent checks. Rollback: revert this focused fix.

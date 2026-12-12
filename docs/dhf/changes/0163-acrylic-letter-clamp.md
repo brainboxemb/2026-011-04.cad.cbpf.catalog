@@ -1,12 +1,12 @@
-# 0161 — Review a flat acrylic letter clamp
+# 0163 — Review a flat acrylic letter clamp
 
 | Field | Value |
 |---|---|
-| Status | Draft double dovetail design |
+| Status | Draft double dovetail and rounding revision |
 | Author | ChatGPT |
 | Decision | Owner review pending |
 | Issue | #455 |
-| Base | DEV, CBPF S146 |
+| Base | DEV d09fd1c5; CBPF S146 |
 | Dependencies | CBPF dddcf95ac88626672de7df427291d2bd9f04e147; SolidCraft 0.61.0 |
 
 ## Summary
@@ -65,3 +65,6 @@ API contracts: Path2D, Sketch.extrude, Plane, component, assembly, occurrence
 placement and Loft (two parallel principal-plane sketches with signed offset).
 Read the S146 loft example and HUB75 seam loft join test. This exact tapered
 polygon section cut and join remain to be tested.
+
+## Current revision
+Owner requested removal of the lower blue support ledge, addition of the wooden slat, small grip features on the vertical legs, and small fillets on all clamp edges. Renumber this unmerged change from 0161 to 0163 because DEV has assigned 0161 and 0162 to TEST publication work. Retain the prior draft in branch history.

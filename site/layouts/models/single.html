@@ -106,10 +106,10 @@
 {{ $forge := index $toolchain "forge" }}
 {{ $solidcraft := index $toolchain "solidcraft" }}
 {{ $commandCount := 0 }}
-{{ with resources.Get (printf "build/%s" $commandsPath) }}
+{{ with $commandsPath }}{{ with resources.Get (printf "build/%s" $commandsPath) }}
   {{ $commandDoc := .Content | transform.Unmarshal }}
   {{ with index $commandDoc "commands" }}{{ $commandCount = len . }}{{ end }}
-{{ end }}
+{{ end }}{{ end }}
 
 <article class="cad-page-shell cad-model-detail">
   <header class="cad-model-hero">
@@ -123,6 +123,28 @@
     {{ if gt $commandCount 0 }}<span class="cad-status">{{ $commandCount }} commands</span>{{ end }}
     {{ with .Params.cadOwnerPath }}<a class="cad-status cad-owner-link" href="{{ printf "models/%s/" . | relURL }}">{{ $.Params.cadOwnerTitle }} · all variants</a>{{ end }}
   </div>
+
+  {{ if eq $scope "test" }}
+    {{ with index $build "review" }}
+      <aside class="cad-warning cad-test-review{{ if and (eq (index . "build_status") "passed") (eq (index . "verification_status") "passed") }} cad-test-review-passed{{ else if and (eq (index . "build_status") "passed") (eq (index . "verification_status") "not_run") }} cad-test-review-pending{{ end }}" data-cad-test-review="{{ index . "preview" }}">
+        <strong>TEST review</strong>
+        <p>Build: {{ index . "build_status" }} · Verification: {{ index . "verification_status" }}</p>
+        {{ if eq (index . "preview") "stale" }}
+          <p>Preview from an earlier source: <code>{{ index $build "built_source_sha" }}</code>. The current model did not build.</p>
+          <p><a href="https://github.com/{{ $repo }}/blob/{{ index $build "built_source_sha" }}/{{ index $build "source" }}">Source used for preview</a></p>
+        {{ else if eq (index . "preview") "unavailable" }}
+          <p>No model preview has been generated for this variant.</p>
+        {{ else }}
+          <p>Preview generated from the current source, regardless of the verification result.</p>
+        {{ end }}
+        {{ with index . "message" }}<p><code>{{ . }}</code></p>{{ end }}
+        <p>Reviewed source: <code>{{ index . "source_sha" }}</code></p>
+        {{ with $.Params.reviewRun }}
+          <p><a href="https://github.com/{{ $repo }}/actions/runs/{{ int (index . "id") }}/attempts/{{ int (index . "attempt") }}">CI run {{ int (index . "number") }} · attempt {{ int (index . "attempt") }}</a></p>
+        {{ end }}
+      </aside>
+    {{ end }}
+  {{ end }}
 
   {{ if and (eq $scope "exp") (eq $buildRef "build") }}
     <aside class="cad-warning"><strong>Local EXP verification</strong><p>The CAD files have not been published. The build links show their intended location.</p></aside>
@@ -282,7 +304,7 @@
     {{ end }}
   </section>
 
-  {{ with resources.Get (printf "build/%s" $commandsPath) }}
+  {{ with $commandsPath }}{{ with resources.Get (printf "build/%s" $commandsPath) }}
     {{ $commandsDoc := .Content | transform.Unmarshal }}
     {{ with index $commandsDoc "commands" }}
       <details class="cad-code-section cad-commands-section cad-collapsible">
@@ -305,7 +327,7 @@
         </div>
       </details>
     {{ end }}
-  {{ end }}
+  {{ end }}{{ end }}
 
   <section class="cad-panel cad-verification-panel">
     <p class="cad-section-label">Durable build evidence</p>
@@ -320,7 +342,7 @@
       <dt>Physical owner</dt><dd><code>{{ index $build "owner" }}</code></dd>
       <dt>Built source</dt><dd><code>{{ index $build "built_source_sha" }}</code></dd>
       <dt>CBPF baseline</dt><dd><code>{{ default "not recorded" (index $forge "version") }}</code></dd>
-      {{ with index $forge "qualification_ref" }}<dt>CBPF qualification</dt><dd><code>{{ . }}</code></dd>{{ end }}
+      {{ with index $forge "qualification_ref" }}<dt>CBPF snapshot</dt><dd><code>{{ . }}</code></dd>{{ end }}
       {{ with index $forge "commit" }}<dt>CBPF commit</dt><dd><code>{{ . }}</code></dd>{{ end }}
       <dt>SolidCraft</dt><dd><code>{{ default "not recorded" (index $solidcraft "version") }}</code></dd>
       <dt>Runtime</dt><dd><code>{{ default "not recorded" (index $solidcraft "image") }}</code></dd>

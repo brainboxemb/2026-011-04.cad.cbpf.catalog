@@ -8,15 +8,15 @@ The temporary reduced-catalog freeze ended with Change 0111 after complete
 catalog qualification. Promotion #385 restored the trusted MAIN renderer
 and ordinary stable build publication. Change 0115 restores automatic Pages
 dispatch for successful ordinary permanent builds. Rolling TEST publication
-uses the separate trusted MAIN workflow after successful PR CI
-(Changes 0151 and 0158). EXP source reconciliation is tracked in #383.
+uses the separate trusted MAIN workflow after completed PR CI
+(Changes 0151, 0158 and 0160). EXP source reconciliation is tracked in #383.
 
 ## Workflow responsibilities
 
 | Workflow | Trigger | Responsibility | Writes |
 | --- | --- | --- | --- |
 | ci.yml / ci | PR to dev or main | Verify exact PR head using selected scope | Artifacts only |
-| test-publication.yml / test-output | Successful CI completion for an explicit TEST request | Check and publish the selected review candidate | build/test, dispatch Pages |
+| test-publication.yml / test-output | Completed CI for an explicit TEST request | Check and publish the selected review candidate | build/test, dispatch Pages |
 | ci.yml / build | Permanent dev/main/exp push or explicit ordinary dispatch | Build selected models and publish | build/dev, build/main or isolated build/exp; dispatch stable Pages on success |
 | ci.yml / schedule-qualification | Permanent DEV build event | Dispatch independent impacted qualification, without waiting for publication | Actions dispatch only |
 | ci.yml / catalog-qualification | Explicit qualification dispatch on DEV | Full or impacted regression verification at exact immutable source SHA | Artifacts only |
@@ -163,6 +163,12 @@ requires an explicit matching temporary-branch build selection and a build
 plan at the exact checked-out SHA. It never uses EXP as a temporary source.
 A rolling scope combines the active public models from the durable dev
 baseline and the candidate; it retains each model's actual build source.
+Change 0160 separates TEST export from model verification. A complete preview
+is visible with a passing, failing or unfinished verification result. A failed
+build shows its failure and retains the prior preview from the same review
+branch (or the DEV baseline); a new variant without output has a status-only
+page. CI still fails when a model fails. Permanent build and merge gates remain
+unchanged.
 Run-level reports describe only the latest candidate run, not the entire
 mixed durable inventory. Qualification-only models and unrelated baseline
 qualification reports do not become public review models.
@@ -240,8 +246,8 @@ It must invoke the publisher from the separate exact stable checkout using
 a MAIN-only workflow completion trigger. It obtains the run ID, attempt and
 source SHA from GitHub, and finds the PR number in the exact attempt's TEST
 artifact name. Ordinary CI without such an artifact is a no-op. It verifies
-the open same-repository DEV PR, successful CI job and
-build/output steps, resolves exactly one PR-number/run/attempt artifact ID, and
+the open same-repository DEV PR, exact completed CI job and
+matching build/output step results, resolves exactly one PR-number/run/attempt artifact ID, and
 stages the downloaded files from a separate directory after checking the matching
 committed build.yml. It resolves the expected model plan from the committed
 configuration and compares it with the final artifact plan, including verified
@@ -274,9 +280,12 @@ output: {scope: test}
 ```
 
 Use the actual model owner ID and branch. No manual publication command is
-needed once Change 0158 is installed on MAIN. Successful CI automatically
-starts TEST publication using its existing artifact; it does not build CAD
-again. Failed CI and ordinary CI without a TEST artifact do not publish.
+needed once Changes 0158 and 0160 are installed on MAIN. Completed CI
+with a valid review artifact starts TEST publication; it does not build CAD
+again. Failed model checks do not hide completed exports. Failed builds show
+the last available preview with its original source, or no preview if none
+exists. Cancelled or mismatched runs and CI without a TEST artifact do not
+publish. The model detail page links to the exact CI run and attempt.
 The publication workflow and its policy belong to the test-publication module.
 Isolated changes select that module's tests and no CAD owners on DEV.
 Shared CI, build and toolchain changes retain their impact.

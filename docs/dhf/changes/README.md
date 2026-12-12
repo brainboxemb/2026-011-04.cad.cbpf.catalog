@@ -165,4 +165,10 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Open catalog models as Remote projects | [0159-remote-project-descriptors.md](0159-remote-project-descriptors.md) |
 
-| Flat acrylic letter clamp | [0161-acrylic-letter-clamp.md](0161-acrylic-letter-clamp.md) |
+| Publish TEST previews independently of verification | [0160-test-preview-results.md](0160-test-preview-results.md) |
+
+| Link TEST status to exact CI attempt | [0161-test-review-links.md](0161-test-review-links.md) |
+
+| Verify rendered TEST CI links | [0162-test-link-render-check.md](0162-test-link-render-check.md) |
+
+| Flat acrylic letter clamp | [0163-acrylic-letter-clamp.md](0163-acrylic-letter-clamp.md) |
