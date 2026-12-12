@@ -2,10 +2,14 @@
 
 [Original tutorial](https://www.youtube.com/watch?v=4-Mcu9bwIks).
 
-The first-stage dimensions follow the supplied tutorial sketch: 22 mm radial
-head width (Ø44), 14 mm stem radius, height 35 mm and R130 crown.
-The plan view also shows Ø54; its role in the later grip profile remains to
-be established. The 16 mm head dimension is interpreted as the straight outside rim
-height, below the curved crown. The 35 mm dimension reaches the crown apex.
-The initial blank deliberately excludes the central blind hole, shoulder
-fillet, bottom chamfer and six grip scallops.
+The tutorial corrects the initial head diameter to Ø54. The 35 mm height,
+Ø28 stem, 16 mm straight rim and R130 crown remain unchanged. The relief
+sketch is on XY at Z=0. The video projects the outer ring and dimensions
+an arc R17 and its inner distance to the knob center at 22 mm. It then
+replaces that arc by a complete circle. Our circle center is therefore
+39 mm from the Z axis. A 40 mm extrusion cut and a six-position circular
+feature pattern form the grip. The first relief is on +Y.
+
+The three-point crown remains parametrically calculated pending general
+sketch radius and constraint support. No bore, shoulder fillet, bottom
+chamfer or final material has been added.

@@ -2,19 +2,22 @@ purpose: [example]
 section: basic
 priority: 56
 title: Star Knob
-tagline: First construction stage — revolved blank
+tagline: Second construction stage — six grip reliefs
 description: >
-  Tutorial-based knob, currently limited to the axisymmetric external blank.
-  A closed XZ section defines the Ø28 stem, Ø44 head and R130 crown.
-  The finished bore, grip scallops and edge finishing are deferred.
-parameters: Ø44 head; Ø28 stem; 35 mm overall height; 16 mm straight head rim; R130 crown
+  A revolved Ø54 head with Ø28 stem and R130 crown receives six R17 grip
+  reliefs. One circle is extruded 40 mm and subtracted; a circular feature
+  pattern repeats the cut about Z. The bore and edge finishing are deferred.
+parameters: Ø54 head; Ø28 stem; height 35 mm; rim 16 mm; crown R130; relief R17; inner grip radius 22 mm
 stages:
-  - Draw one closed radial section on XZ
+  - Draw the closed radial section on XZ
   - Revolve through 360 degrees about Z
+  - Draw one R17 circle on XY, 39 mm from the axis
+  - Extrude 40 mm and cut one relief
+  - Repeat the cut six times around Z
 
 extra_views:
   title: Source and functional detail
-  note: The original tutorial is listed together with the orthographic view of the turned blank.
+  note: The original tutorial is listed together with the orthographic views of the relieved knob.
   verified_only: true
   items:
     - kind: asset
@@ -24,5 +27,10 @@ extra_views:
       caption: Original/reference YouTube tutorial
     - kind: build
       src: side.png
-      alt: Star Knob blank viewed from the side
+      alt: Star Knob viewed from the side
       caption: Side view — R130 crown and 16 mm rim
+
+    - kind: build
+      src: top.png
+      alt: Six grip reliefs in top view
+      caption: Top view — six R17 reliefs, 22 mm inner grip radius

@@ -1,14 +1,17 @@
-"""First construction stage of the tutorial star knob: the turned blank."""
+"""Tutorial star knob: turned blank and six grip reliefs."""
 from cbpf import *
 
 
 @component
 class StarKnob:
     overall_height_mm = 35
-    head_diameter_mm = 44
+    head_diameter_mm = 54
     stem_diameter_mm = 28
     head_rim_height_mm = 16
     crown_radius_mm = 130
+    relief_radius_mm = 17
+    relief_inner_radius_mm = 22
+    relief_extrusion_mm = 40
 
     def build(self):
         head_r = self.head_diameter_mm / 2
@@ -32,7 +35,7 @@ class StarKnob:
         #         |       +------+
         #         |       |         stem radius 14
         #   Z=0   +-------+
-        #         axis             head radius 22
+        #         axis             head radius 27
         with Sketch("Outer profile", plane=Plane.XZ) as profile:
             Path2D([
                 Start(0, 0),
@@ -45,7 +48,20 @@ class StarKnob:
                 Close(),
             ])
 
-        return profile.revolve(axis=Axis.Z)
+        blank = profile.revolve(axis=Axis.Z)
+
+        # The tutorial replaces the projected arc by a complete circle.
+        # R17 and the innermost radius of 22 mm locate the circle center.
+        with Sketch("Grip relief", plane=Plane.XY) as relief:
+            Circle2D(r=self.relief_radius_mm).move(
+                y=self.relief_inner_radius_mm + self.relief_radius_mm
+            )
+
+        cutter = relief.extrude(self.relief_extrusion_mm)
+        knob = blank - cutter
+        return knob.circular_pattern(
+            source=cutter, count=6, angle=360, axis=Axis.Z,
+        )
 
 
 model = StarKnob()

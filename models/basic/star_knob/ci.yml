@@ -5,9 +5,9 @@ source: cbpf/model.py
 process: true
 verification:
   model:
-    - test_crown_and_diameter_edits
+    - test_grip_relief_edits
   regression:
-    - test_crown_and_diameter_edits
+    - test_grip_relief_edits
 
 # Orthographic side view for review of the crown and shoulder.
 snapshots:
@@ -16,5 +16,13 @@ snapshots:
       target: [0, 0, 17.5]
       yaw: 0
       pitch: 0
+      distance: 100
+      fov: 0
+
+  - name: top.png
+    camera:
+      target: [0, 0, 17.5]
+      yaw: 0
+      pitch: 1.57079632679
       distance: 100
       fov: 0
