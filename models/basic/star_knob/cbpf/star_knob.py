@@ -158,10 +158,10 @@ def add_star_knob_drawing(model):
         scale="1:1",
         gap_mm=16,
         views={
-            "front": DrawingView(at=(65, 142)),
-            "top": DrawingView(at=(65, 76)),
-            "right": DrawingView(at=(151, 142)),
-            "iso": DrawingView(at=(225, 142), visual_style="shaded"),
+            "front": DrawingView(at=(65, 102)),
+            "top": DrawingView(at=(65, 165)),
+            "right": DrawingView(at=(151, 102)),
+            "iso": DrawingView(at=(225, 152), visual_style="shaded"),
         },
         properties={
             "part_number": "star-knob",
@@ -170,6 +170,10 @@ def add_star_knob_drawing(model):
         title_block={
             "title": "Star Knob",
             "identification_number": "star-knob",
+            "general_tolerances": "Not specified (reference only)",
+            "material": "Unspecified",
+            "mass": "Not specified",
+            "document_status": "Reference",
         },
         notes=(
             DrawingNote(
@@ -179,7 +183,7 @@ def add_star_knob_drawing(model):
                 "3. UNDERSIDE BLIND BORE Ø10 × 20, FLAT FLOOR.\n"
                 "4. SHOULDER R2; LOWER BEVEL 1 × 45° (PROVISIONAL).\n"
                 "5. DRILL POINT NOT MODELED; MATERIAL UNSPECIFIED.",
-                at=(14, 43),
+                at=(14, 53),
                 cap_mm=1.6,
             ),
         ),
