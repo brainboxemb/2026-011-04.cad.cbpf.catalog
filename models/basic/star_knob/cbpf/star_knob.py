@@ -118,12 +118,20 @@ class StarKnob:
 
     def _round_grip(self, knob):
         """Round the twelve vertical grip junctions and the upper perimeter."""
-        # Select the two sharp junctions of the +Y relief only.
+        # Intersections of the head circle and the relief centered on +Y.
+        head_r = self.head_diameter_mm / 2
+        relief_r = self.relief_radius_mm
+        center_y = self.relief_inner_radius_mm + relief_r
+        y = (head_r**2 + center_y**2 - relief_r**2) / (2 * center_y)
+        x = cadmath.sqrt(head_r**2 - y**2)
+        z = self._shoulder_height() + self.head_rim_height_mm / 2
+
+        # Point picks require concrete coordinates in the current API.
         rounded = knob.fillet(
             self.grip_side_fillet_mm,
             edges=[
-                (-9.845244015, 25.141025641, 24.165246825),
-                (9.845244015, 25.141025641, 24.165246825),
+                (num(-x), num(y), num(z)),
+                (num(x), num(y), num(z)),
             ],
             name="grip_side_fillet",
         )
