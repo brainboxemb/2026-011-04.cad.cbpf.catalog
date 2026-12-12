@@ -317,7 +317,7 @@ groups:
             (build / "build-plan.json").write_text(json.dumps(plan))
             with self.assertRaisesRegex(PagesVerificationError, "missing exact TEST CI run link"):
                 verify(repo=repo, site=site, build_scope=build)
-            review_link = '<a href="https://github.com/owner/repo/actions/runs/123456789/attempts/2">CI run 42 · attempt 2</a>'
+            review_link = '<a href="https://github.com/example/cad/actions/runs/123456789/attempts/2">CI run 42 · attempt 2</a>'
             detail.write_text(test_html + status_html + review_link)
             verify(repo=repo, site=site, build_scope=build)
 
