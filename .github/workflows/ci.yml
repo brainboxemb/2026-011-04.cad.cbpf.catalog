@@ -129,13 +129,13 @@ jobs:
 
       - name: Detect rolling test output
         id: test-output
-        if: github.base_ref == 'dev' && github.event.pull_request.head.repo.full_name == github.repository
+        if: always() && !cancelled() && steps.source.outcome == 'success' && github.base_ref == 'dev' && github.event.pull_request.head.repo.full_name == github.repository
         env:
           PYTHONPATH: modules/ci/src:modules/build/src
         run: python -m cad_model_ci.workflow test-output >> "$GITHUB_OUTPUT"
 
       - name: Upload rolling test candidate
-        if: success() && steps.test-output.outputs.enabled == 'true'
+        if: always() && !cancelled() && steps.test-output.outcome == 'success' && steps.test-output.outputs.enabled == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: cad-test-output-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
