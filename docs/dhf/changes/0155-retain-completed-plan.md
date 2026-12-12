@@ -68,4 +68,4 @@ Do not replace the public plan or copy private CAD model directories into the pu
 
 ## Evidence
 
-Observed generated MAIN and DEV plans at the revision above. MAIN host report: 54 cases, digest `78eb5a0dbae934cc505b4f74f27b832a25024b9b324bbd4873d68397068ec977`. DEV host report: 54 cases, digest `0bdb4bbdd1f101e14d7d618f100ab66e46f30d5fcc719c5691a5009afd3905b1`. Both public plans contain 51 variants. No candidate tests yet.
+Observed generated MAIN and DEV plans at the revision above. MAIN host report: 54 cases, digest `78eb5a0dbae934cc505b4f74f27b832a25024b9b324bbd4873d68397068ec977`. DEV host report: 54 cases, digest `0bdb4bbdd1f101e14d7d618f100ab66e46f30d5fcc719c5691a5009afd3905b1`. Both public plans contain 51 variants. Candidate `e9287043eaaff44443fb58855d03c4f40c74dce7`: [CI 48973534723](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48973534723), 311 build tests passed in 6.915 s; no CAD selected. Tests compare retained Git blobs and the host report digest. No permanent publication of the new file yet.
