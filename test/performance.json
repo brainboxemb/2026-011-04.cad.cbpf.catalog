@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "status": "failed",
-  "source_sha": "02d9302dbe9bed0c97ab4e944a917d0476d6ced4",
+  "status": "passed",
+  "source_sha": "0a385651e52283c360055ecde1e121e9dbb123b8",
   "verification": "full",
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
@@ -15,92 +15,107 @@
     "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
     "version": "0.61.0"
   },
-  "elapsed_seconds": 5.237508845000001,
+  "elapsed_seconds": 10.853410824000008,
   "requested_workers": 3,
   "actual_workers": 1,
   "environment": {
     "logical_cpu_count": 4,
     "cpu_affinity": 4,
-    "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_max": "max"
   },
   "models": [
     {
       "id": "acrylic-letter-clamp",
-      "status": "failed",
-      "elapsed_seconds": 5.221830473999994,
+      "status": "passed",
+      "elapsed_seconds": 10.789906479999999,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.004775952999999333,
+          "elapsed_seconds": 0.00524525699999856,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.10946103000000562,
+          "elapsed_seconds": 0.17612067800000375,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 2.877751314000001,
+          "elapsed_seconds": 5.707292901999992,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.46854794899999774,
+          "elapsed_seconds": 0.588708706999995,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.01065062900000413,
+          "elapsed_seconds": 0.01293972199999871,
           "failures": 0
         },
         "snapshot": {
           "count": 3,
-          "elapsed_seconds": 0.742628480999997,
+          "elapsed_seconds": 1.0384240010000099,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 1.616475164999997,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.07616878199999633,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0017623709999980974,
+          "count": 4,
+          "elapsed_seconds": 0.0035555970000018533,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0008030420000011418,
+          "count": 2,
+          "elapsed_seconds": 0.001647285000018428,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0005510419999978922,
+          "count": 4,
+          "elapsed_seconds": 0.004248297000003731,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0005353419999991615,
+          "count": 2,
+          "elapsed_seconds": 0.0012382209999941551,
           "failures": 0
         },
         "component.list": {
-          "count": 2,
-          "elapsed_seconds": 0.0019882890000033626,
+          "count": 4,
+          "elapsed_seconds": 0.004036300000009874,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.010525137000001905,
+          "elapsed_seconds": 0.012800472000009222,
           "failures": 0
         },
         "assembly.mass_properties": {
-          "count": 1,
-          "elapsed_seconds": 0.0017214650000028087,
+          "count": 2,
+          "elapsed_seconds": 0.00455039800002055,
           "failures": 0
         },
         "inspect.interference": {
+          "count": 2,
+          "elapsed_seconds": 1.9942440270000077,
+          "failures": 0
+        },
+        "doc.open": {
           "count": 1,
-          "elapsed_seconds": 0.4407143170000012,
+          "elapsed_seconds": 0.07074196700000357,
           "failures": 0
         }
       }
