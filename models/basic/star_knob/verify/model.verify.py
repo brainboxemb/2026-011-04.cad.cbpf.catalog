@@ -17,6 +17,8 @@ def test_grip_relief_edits(model: NativeModelProbe) -> None:
     edits = (
         ("head_diameter_mm", 56),
         ("crown_radius_mm", 110),
+        ("stem_diameter_mm", 30),
+        ("head_rim_height_mm", 15),
         ("relief_radius_mm", 18),
         ("relief_inner_radius_mm", 23),
         ("relief_extrusion_mm", 42),
@@ -25,7 +27,8 @@ def test_grip_relief_edits(model: NativeModelProbe) -> None:
         ("shoulder_fillet_mm", 2.5),
         ("bottom_chamfer_mm", 1.5),
         {name: nominal[name] for name in (
-            "head_diameter_mm", "crown_radius_mm", "relief_radius_mm",
+            "head_diameter_mm", "crown_radius_mm", "stem_diameter_mm",
+            "head_rim_height_mm", "relief_radius_mm",
             "relief_inner_radius_mm", "relief_extrusion_mm",
             "bore_diameter_mm", "bore_depth_mm",
             "shoulder_fillet_mm", "bottom_chamfer_mm",
