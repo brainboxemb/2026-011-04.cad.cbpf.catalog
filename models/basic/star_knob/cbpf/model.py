@@ -20,10 +20,10 @@ class StarKnob:
     def build(self):
         knob = self._revolve_blank()
         knob = self._cut_grip_reliefs(knob)
-        knob = knob + Hole(
+        knob = self._finish_lower_edges(knob)
+        return knob + Hole(
             d=self.bore_diameter_mm, depth=self.bore_depth_mm,
         ).at(0, 0, 0)
-        return self._finish_lower_edges(knob)
 
     def _shoulder_height(self):
         """Height of the stem below the straight head rim."""
@@ -96,4 +96,4 @@ class StarKnob:
         )
 
 
-model = StarKnob()
+model = StarKnob().with_appearance("#FFD000")
