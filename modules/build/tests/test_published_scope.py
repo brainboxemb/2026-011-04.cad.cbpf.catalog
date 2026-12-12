@@ -11,7 +11,9 @@ import unittest
 from cad_model_build.config import discover_models, load_project
 from cad_model_build.drawing_artifacts import attach_drawing_artifacts
 from cad_model_build.plan import plan_digest, resolve_plan, write_plan
-from cad_model_build.publish import _update_scope, PublishError, validate_complete_main_scope
+from cad_model_build.publish import (_update_scope, _verify_generated_files, PublishError,
+                                     published_main_snapshot, publish_permanent,
+                                     require_current_main_output, validate_complete_main_scope)
 from test_config import write_project, write_source
 
 
@@ -202,3 +204,127 @@ class PublishedScopeTests(unittest.TestCase):
         self.restore()
         (self.scope / "models/box/drawings/detail.pdf").write_bytes(b"wrong format")
         self.assert_rejected()
+
+    def remote_fixture(self):
+        root = self.repo.parent
+        remote = root / "origin.git"
+        generated = self.scope.parent
+
+        def run(path, *args):
+            return subprocess.check_output(["git", "-C", str(path), *args], text=True).strip()
+
+        run(root, "init", "--bare", str(remote))
+        self.git("remote", "add", "origin", str(remote))
+        self.git("push", "origin", "HEAD:refs/heads/main")
+        run(generated, "init", "-b", "build")
+        run(generated, "config", "user.email", "test@example.invalid")
+        run(generated, "config", "user.name", "Test")
+        self.file(generated / "dev/sentinel", b"initial dev")
+        self.file(generated / "test/sentinel", b"initial test")
+        run(generated, "add", ".")
+        run(generated, "commit", "-qm", "generated catalog")
+        run(generated, "remote", "add", "origin", str(remote))
+        run(generated, "push", "origin", "build")
+        return remote, generated, run
+
+    def snapshot_evidence(self):
+        with published_main_snapshot(self.repo, self.project) as (scope, identity):
+            completed = validate_complete_main_scope(self.repo, scope, self.project, self.models)
+            return {**identity, "model_source_sha": completed["source_sha"],
+                    "completed_plan_sha256": plan_digest(completed)}
+
+    def test_exact_generated_snapshot_materializes_only_main_and_checks_blob_bytes(self):
+        remote, generated, run = self.remote_fixture()
+        refs = run(remote, "show-ref")
+        worktrees = self.git("worktree", "list", "--porcelain")
+        with published_main_snapshot(self.repo, self.project) as (scope, identity):
+            self.assertEqual(identity["generated_sha"], run(generated, "rev-parse", "HEAD"))
+            self.assertEqual(identity["scope_tree"], run(generated, "rev-parse", "HEAD:main"))
+            self.assertEqual({p.name for p in scope.parent.iterdir()}, {".git", "main"})
+            self.assertEqual(validate_complete_main_scope(
+                self.repo, scope, self.project, self.models), self.completed)
+            changed = scope / "models/box/model.sc"
+            changed.write_bytes(b"changed")
+            with self.assertRaisesRegex(PublishError, "differs from Git"):
+                _verify_generated_files(self.repo, scope, identity["scope_tree"])
+        self.assertFalse(scope.exists())
+        self.assertEqual(self.git("worktree", "list", "--porcelain"), worktrees)
+        self.assertEqual(run(remote, "show-ref"), refs)
+
+    def test_generated_snapshot_rejects_nonregular_git_entries_and_cleans_up(self):
+        remote, generated, run = self.remote_fixture()
+        worktrees = self.git("worktree", "list", "--porcelain")
+        run(generated, "update-index", "--chmod=+x", "main/models/box/model.sc")
+        run(generated, "commit", "-qm", "invalid generated mode")
+        run(generated, "push", "origin", "build")
+        with self.assertRaisesRegex(PublishError, "unsafe tracked"):
+            with published_main_snapshot(self.repo, self.project):
+                self.fail("executable artifact accepted")
+        self.assertEqual(self.git("worktree", "list", "--porcelain"), worktrees)
+
+    def test_reused_publication_is_noop_and_accepts_only_unchanged_main_tree(self):
+        remote, generated, run = self.remote_fixture()
+        evidence = self.snapshot_evidence()
+        receipt = {"source_sha": self.source, "source_tree": self.git("rev-parse", "HEAD^{tree}"),
+                   "verification": "full", "pull_request": 17}
+        decision = {"verification": "reused", "reused": {"receipt": receipt,
+                    "stable_source_sha": self.source, "run_id": 25, "run_attempt": 1},
+                    "reused_publication": evidence}
+        output = self.repo / "build"
+        decision_path = output / "stable-publication-verification.json"
+        proof = output / "retained-promotion/reused-promotion-evidence/promotion-qualification.json"
+        self.write(decision_path, decision)
+        self.write(proof, receipt)
+
+        def publish():
+            return publish_permanent(repo=self.repo, namespace="main",
+                                     source_ref="main", source_sha=self.source)
+
+        before = run(remote, "show-ref")
+        self.assertIsNone(publish())
+        self.assertEqual(run(remote, "show-ref"), before)
+        proof.unlink()
+        with self.assertRaisesRegex(PublishError, "matching retained"):
+            publish()
+        self.write(proof, {**receipt, "source_sha": "f" * 40})
+        with self.assertRaisesRegex(PublishError, "matching retained"):
+            publish()
+        self.write(proof, receipt)
+        local_plan = output / "main/build-plan.json"
+        self.write(local_plan, {})
+        with self.assertRaisesRegex(PublishError, "matching retained"):
+            publish()
+        local_plan.unlink()
+        self.assertEqual(run(remote, "show-ref"), before)
+
+        # A concurrent DEV or TEST update must not invalidate an identical MAIN tree.
+        self.file(generated / "dev/sentinel", b"new dev")
+        run(generated, "add", "dev")
+        run(generated, "commit", "-qm", "new sibling")
+        run(generated, "push", "origin", "build")
+        sibling = run(remote, "show-ref")
+        self.assertIsNone(publish())
+        self.assertEqual(run(remote, "show-ref"), sibling)
+
+        wrong = {**evidence, "scope_tree": run(generated, "rev-parse", "HEAD:dev")}
+        with self.assertRaisesRegex(PublishError, "generated revision"):
+            require_current_main_output(self.repo, self.project, self.source, wrong)
+
+        self.file(generated / "main/models/box/model.sc", b"new main")
+        run(generated, "add", "main")
+        run(generated, "commit", "-qm", "new main")
+        run(generated, "push", "origin", "build")
+        changed = run(remote, "show-ref")
+        with self.assertRaisesRegex(PublishError, "scope moved"):
+            publish()
+        self.assertEqual(run(remote, "show-ref"), changed)
+
+    def test_reused_publication_rejects_stale_main_source(self):
+        remote, generated, run = self.remote_fixture()
+        evidence = self.snapshot_evidence()
+        old = self.source
+        self.git("commit", "--allow-empty", "-qm", "new stable source")
+        self.git("push", "origin", "HEAD:refs/heads/main")
+        self.git("checkout", "--detach", old)
+        with self.assertRaisesRegex(PublishError, "source ref moved"):
+            require_current_main_output(self.repo, self.project, old, evidence)

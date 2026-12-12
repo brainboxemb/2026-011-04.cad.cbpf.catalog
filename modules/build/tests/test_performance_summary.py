@@ -7,6 +7,15 @@ from cad_model_build.performance_summary import render
 
 
 class PerformanceSummaryTests(unittest.TestCase):
+    def test_retained_promotion_proof_is_not_current_build_performance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            proof = root / "retained-promotion/reused-promotion-evidence"
+            proof.mkdir(parents=True)
+            (proof / "host-performance.json").write_text(json.dumps(
+                {"schema": 1, "status": "passed", "elapsed_seconds": 99}))
+            self.assertEqual(render(root), "")
+
     def test_missing_reports_are_not_treated_as_successful_native_evidence(self):
         with TemporaryDirectory() as tmp:
             self.assertEqual(render(Path(tmp)), "")
