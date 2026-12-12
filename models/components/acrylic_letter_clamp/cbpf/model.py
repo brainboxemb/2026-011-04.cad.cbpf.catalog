@@ -16,7 +16,7 @@ GRIP_START_MM = 2.7
 HOOK_CLEARANCE_MM = 0.2
 HOOK_RAMP_WIDTH_MM = 1
 HOOK_RAMP_HEIGHT_MM = 1.5
-JAW_END_MARGIN_MM = 8
+JAW_END_MARGIN_MM = 1
 DOVETAIL_COUNT = 3  # Source choice: 2 or 3 keys on each jaw.
 H_CENTER_FROM_BASELINE = 857 / 1493
 LIP_OVERLAP_MM = 2
@@ -31,13 +31,13 @@ class AcrylicLetterClamp:
     wood_width_mm = 60
     wood_thickness_mm = 10
     wood_length_mm = 100
-    clamp_length_mm = 70
+    clamp_length_mm = 56
     dovetail_pitch_mm = 20
     wall_mm = 3
     underlap_mm = 4
     opening_side_margin_mm = 6
     brace_width_mm = 6
-    brace_end_mm = 5
+    clip_pad_length_mm = 8
     acrylic_thickness_mm = 3
     character = "H"  # Change to A-Z or 0-9 and run again.
     character_offset_mm = 0
@@ -52,7 +52,7 @@ class AcrylicLetterClamp:
             underlap_mm=self.underlap_mm,
             opening_side_margin_mm=self.opening_side_margin_mm,
             brace_width_mm=self.brace_width_mm,
-            brace_end_mm=self.brace_end_mm,
+            clip_pad_length_mm=self.clip_pad_length_mm,
             fillet_radius_mm=self.fillet_radius_mm,
             dovetail_count=DOVETAIL_COUNT,
             dovetail_pitch_mm=self.dovetail_pitch_mm,
@@ -94,12 +94,12 @@ class BaseClamp:
 
     wood_width_mm = 60
     wood_thickness_mm = 10
-    clamp_length_mm = 70
+    clamp_length_mm = 56
     wall_mm = 3
     underlap_mm = 4
     opening_side_margin_mm = 6
     brace_width_mm = 6
-    brace_end_mm = 5
+    clip_pad_length_mm = 8
     fillet_radius_mm = 0.2
     dovetail_count = DOVETAIL_COUNT
     dovetail_pitch_mm = 20
@@ -108,6 +108,7 @@ class BaseClamp:
         body = self._build_top_clip()
         body = body.fillet(self.fillet_radius_mm, edges=Edges.ALL)
         body = self._cut_x_brace_openings(body)
+        body = self._cut_between_clip_pads(body)
         return self._cut_dovetails(body)
 
     def _build_top_clip(self):
@@ -149,46 +150,72 @@ class BaseClamp:
         return section.extrude(self.clamp_length_mm, dir=Direction.BOTH)
 
     def _cut_x_brace_openings(self, body):
-        # XY top view: keep two diagonal ribs and short corner connections.
-        #    +--\\          /--+
-        #    |   \\        /   |
-        #    |    \\      /    |
-        #    |     \\    /     |
-        #    |      \\  /      |
-        #    |       XX       |
-        #    |      /  \\      |
-        #    |     /    \\     |
-        #    +----/      \\----+
-        # Narrow the X to leave the inward travel of the keys unobstructed.
+        # XY: the X ends in the gaps between the three guide stations.
+        #       side rail          side rail
+        #           |                  |
+        #     +20   |                  |   guide
+        #     +10   +-----\\    /-----+   clip pad
+        #       0   |       XX        |   guide
+        #     -10   +-----/    \\-----+   clip pad
+        #     -20   |                  |   guide
         half_width = self.wood_width_mm / 2 - self.opening_side_margin_mm
         half_length = self.clamp_length_mm / 2
-        slope = half_length / (half_width / 2)
-        offset = self.brace_width_mm / 2 * cadmath.sqrt(1 + slope * slope)
-        end_y = half_length - self.brace_end_mm
-        corner_x = (end_y + offset) / slope
-        cut_end_y = half_length + 1
-        cut_end_x = (cut_end_y - offset) / slope
+        station = self.dovetail_pitch_mm / 2
+        half_rib = self.brace_width_mm / 2
+        tip = half_rib * cadmath.sqrt(2)
+        inner_y = station - half_rib
+        outer_y = station + half_rib
+        end_y = half_length + 1
         radius = self.fillet_radius_mm
 
-        with Sketch("X brace openings", plane=Plane.XY,
+        with Sketch("Compact X openings", plane=Plane.XY,
                     offset=self.wood_thickness_mm) as opening:
             side = Path2D([
-                Start(offset / slope, 0),
-                LineTo(corner_x, -end_y, radius=radius),
-                LineTo(half_width, -end_y, radius=radius),
-                LineTo(half_width, end_y, radius=radius),
-                LineTo(corner_x, end_y, radius=radius),
+                Start(tip, 0),
+                LineTo(station, -inner_y, radius=radius),
+                LineTo(half_width, -inner_y, radius=radius),
+                LineTo(half_width, inner_y, radius=radius),
+                LineTo(station, inner_y, radius=radius),
                 Close(radius=radius),
             ])
             side.copy().mirror(Axis.Y)
             end = Path2D([
-                Start(0, offset),
-                LineTo(cut_end_x, cut_end_y, radius=radius),
-                LineTo(-cut_end_x, cut_end_y, radius=radius),
+                Start(0, tip),
+                LineTo(station, outer_y, radius=radius),
+                LineTo(half_width, outer_y, radius=radius),
+                LineTo(half_width, end_y, radius=radius),
+                LineTo(-half_width, end_y, radius=radius),
+                LineTo(-half_width, outer_y, radius=radius),
+                LineTo(-station, outer_y, radius=radius),
                 Close(radius=radius),
             ])
             end.copy().mirror(Axis.X)
         return body - opening.extrude(self.wall_mm + 1)
+
+    def _cut_between_clip_pads(self, body):
+        # Leave two short retaining hooks per side at the X end stations.
+        # Keep a continuous upper rail below the dovetail sockets.
+        station = self.dovetail_pitch_mm / 2
+        half_pad = self.clip_pad_length_mm / 2
+        half_length = self.clamp_length_mm / 2
+        bottom = -HOOK_CLEARANCE_MM - self.wall_mm - 1
+        cut_top = self.wood_thickness_mm - self.wall_mm
+        width = self.wood_width_mm + 2 * (
+            self.wall_mm + WOOD_SIDE_CLEARANCE_MM + 1
+        )
+        outer_start = station + half_pad
+        outer_end = half_length + 1
+
+        with Sketch("Separate retaining pads", plane=Plane.XY,
+                    offset=bottom) as opening:
+            Rectangle2D(width, 2 * (station - half_pad))
+            Rectangle2D(width, outer_end - outer_start).move(
+                y=(outer_start + outer_end) / 2,
+            )
+            Rectangle2D(width, outer_end - outer_start).move(
+                y=-(outer_start + outer_end) / 2,
+            )
+        return body - opening.extrude(cut_top - bottom)
 
     def _cut_dovetails(self, body):
         # The wide mouth faces the central opening; the narrow tip faces outside.
@@ -224,7 +251,7 @@ class ClampJaw:
     opening_side_margin_mm = 6
     acrylic_thickness_mm = 3
     fillet_radius_mm = 0.2
-    clamp_length_mm = 70
+    clamp_length_mm = 56
     dovetail_count = DOVETAIL_COUNT
     dovetail_pitch_mm = 20
 
@@ -327,7 +354,7 @@ class AcrylicCharacter:
 def _guide_centers(count, pitch_mm):
     """Fixed loft layout; variable additive loft patterns are not supported."""
     if count == 2:
-        return (-pitch_mm / 2, pitch_mm / 2)
+        return (-pitch_mm, pitch_mm)  # Omit the middle station.
     if count == 3:
         return (-pitch_mm, 0, pitch_mm)
     raise ValueError("Choose 2 or 3 dovetails per jaw.")

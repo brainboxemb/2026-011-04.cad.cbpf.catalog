@@ -22,24 +22,23 @@ def frame(count):
         (26, -0.2), (26, -1.7), (27, -3.2), (33.2, -3.2),
         (33.2, 13), (-33.2, 13),
     ]
-    solid = cq.Workplane("XZ").polyline(section).close().extrude(35, both=True).edges().fillet(0.2)
-    # Independent plan-view diagonal strip dimensions.
-    half_width, half_length = 24, 35
-    slope = half_length / 12
-    offset = 3 * math.sqrt(1 + slope * slope)
-    end_y = 30
-    corner_x = (end_y + offset) / slope
-    side = [(offset / slope, 0), (corner_x, -end_y),
-            (half_width, -end_y), (half_width, end_y), (corner_x, end_y)]
-    end = [(0, offset), ((36 - offset) / slope, 36),
-           (-(36 - offset) / slope, 36)]
+    solid = cq.Workplane("XZ").polyline(section).close().extrude(28, both=True).edges().fillet(0.2)
+    # Compact X and four local retaining pads.
+    offset = 3 * math.sqrt(2)
+    side = [(offset, 0), (10, -7), (24, -7), (24, 7), (10, 7)]
+    end = [(0, offset), (10, 13), (24, 13), (24, 29),
+           (-24, 29), (-24, 13), (-10, 13)]
     for points in (side, [(-x, y) for x, y in side],
                    end, [(x, -y) for x, y in end]):
         wire = cq.Workplane("XY").polyline(points).close().val()
         rounded = wire.fillet2D(0.2, wire.Vertices())
-        solid = solid.cut(cq.Solid.extrudeLinear(rounded, [], cq.Vector(0, 0, 14)))
+        tool = cq.Solid.extrudeLinear(rounded, [], cq.Vector(0, 0, 4))
+        solid = solid.cut(tool.translate((0, 0, 10)))
+    for center, length in ((0, 12), (23, 18), (-23, 18)):
+        notch = cq.Workplane("XY", origin=(0, center, -4)).rect(70, length)
+        solid = solid.cut(notch.extrude(11))
     for i in range(count):
-        y = (i - (count - 1) / 2) * 20
+        y = (i - (count - 1) / 2) * 20 * (2 if count == 2 else 1)
         for sign in (-1, 1):
             solid = solid.cut(ruled_dovetail(sign * 22, sign * 34.2, 10, 13,
                                              5.5, 7.0, 2.45, 3.95, y))
@@ -51,7 +50,7 @@ def jaw(count):
                (28, 18.2), (28, 16.2), (30.2, 16.2)]
     arm = cq.Workplane("XZ").polyline(section).close().extrude(27, both=True).edges().fillet(0.2)
     for i in range(count):
-        y = (i - (count - 1) / 2) * 20
+        y = (i - (count - 1) / 2) * 20 * (2 if count == 2 else 1)
         arm = arm.union(ruled_dovetail(24, 33.2, 10.2, 13.5, 4.55, 6.2, 2.25, 3.9, y))
     trim = cq.Workplane("XY", origin=(15.1, 0, 13)).rect(30.2, 54).extrude(0.5)
     return arm.cut(trim)
