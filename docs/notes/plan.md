@@ -23,7 +23,9 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #439 / i005 / Change 0149: owner-authorized rolling TEST activation after #436. Reuse existing exact PR artifact, trusted MAIN publisher and stable renderer. First live review Star Knob #438; no new permanent owner activation.
+- #444 / Changes 0151 and 0158: separate TEST policy tests and automatically publish an explicit successful one-model CI request. Reuse the existing publisher. Install once through DEV and authorized MAIN promotion; demonstrate two successive Star Knob reviews with no manual dispatch and no other CAD builds. This is the primary i005 goal.
+
+- #439 / i005 / Change 0149: the installed MAIN owner-only route is superseded by Change 0158 when promoted. First automatic live review Star Knob #438; no new permanent owner activation. Defer additional MAIN build reuse work until the model-to-TEST cycle is proven.
 
 - #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.
 
@@ -151,12 +153,18 @@ Direct merge API calls, auto-merge and UI/manual merge fallback are forbidden.
   updates. Models without separate regression tests keep their existing tests.
   Shared infrastructure, other configuration changes or missing history
   require full verification;
-- `dev` -> `main` promotion requires complete full evidence; reuse only an
-  exact independent full-model DEV bundle after a successful primary build and
-  all module tests, else perform full verification. Keep the actual independent
-  module selection in the origin; partial model evidence is insufficient.
-  Main publication builds all active owners and
-  reuses only an exact successful promotion receipt, else runs full verification;
+- `dev` -> `main` promotion requires complete full evidence. Prefer an exact
+  independent full-model DEV bundle. An earlier complete bundle is eligible
+  only under the restricted Git comparison in Change 0153. Keep the original
+  source and actual independent module selection in the origin; partial model
+  evidence is insufficient. All module tests and the primary build remain
+  required; missing proof means full verification.
+  MAIN publication uses an exact successful promotion receipt or runs full
+  verification. A complete previous MAIN scope may be retained when the
+  restricted source comparison, full proof, original completed plan, public
+  artifact bytes and actual image identity agree. Run all module tests and
+  recheck source and generated tree before Pages; otherwise build CAD.
+  A proven changed image requires fresh full verification;
 - `process: false` keeps a model owner discoverable and explicitly selectable
   on a matching work branch while excluding it from automatic/full permanent-lane
   model selection and automatic dependent expansion;

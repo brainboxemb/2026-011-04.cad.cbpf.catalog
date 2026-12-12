@@ -8,15 +8,15 @@ The temporary reduced-catalog freeze ended with Change 0111 after complete
 catalog qualification. Promotion #385 restored the trusted MAIN renderer
 and ordinary stable build publication. Change 0115 restores automatic Pages
 dispatch for successful ordinary permanent builds. Rolling TEST publication
-is authorized separately by Change 0149 through the repository owner's
-explicit MAIN dispatch. EXP source reconciliation is tracked in #383.
+uses the separate trusted MAIN workflow after successful PR CI
+(Changes 0151 and 0158). EXP source reconciliation is tracked in #383.
 
 ## Workflow responsibilities
 
 | Workflow | Trigger | Responsibility | Writes |
 | --- | --- | --- | --- |
 | ci.yml / ci | PR to dev or main | Verify exact PR head using selected scope | Artifacts only |
-| ci.yml / test-output | Explicit MAIN dispatch for a successful same-repository DEV PR | Check and publish the selected review candidate | build/test, dispatch Pages |
+| test-publication.yml / test-output | Successful CI completion for an explicit TEST request | Check and publish the selected review candidate | build/test, dispatch Pages |
 | ci.yml / build | Permanent dev/main/exp push or explicit ordinary dispatch | Build selected models and publish | build/dev, build/main or isolated build/exp; dispatch stable Pages on success |
 | ci.yml / schedule-qualification | Permanent DEV build event | Dispatch independent impacted qualification, without waiting for publication | Actions dispatch only |
 | ci.yml / catalog-qualification | Explicit qualification dispatch on DEV | Full or impacted regression verification at exact immutable source SHA | Artifacts only |
@@ -27,9 +27,26 @@ explicit MAIN dispatch. EXP source reconciliation is tracked in #383.
 The normal PR check remains named `ci`. Qualification has no dependency
 on publication and never runs Pages. DEV builds can be superseded, but
 qualifications of different immutable SHAs remain independent. MAIN promotion
-can reuse only the exact complete independent qualification evidence; this is
-implemented and tested in `cad_model_ci.promotion`, not guessed from a
-successful build. The existing PR, build and qualification gates remain. TEST requires the original dispatch actor and the rerun initiator to be the personal repository owner. The trusted MAIN Pages assembly is activated through normal promotion.
+can reuse complete independent DEV evidence. Exact-source evidence has
+priority. An earlier ancestor is eligible only when Git proves that changes
+are confined to numbered change reports, their Markdown index or the ignored
+work request in root `build.yml`. The promotion receipt identifies the new
+source; the retained full plan and results keep their original source.
+The same check is repeated before MAIN publication. The full archive is staged
+outside the CAD build scope and installed only after the stable baseline succeeds.
+For ordinary MAIN CI, an exact merged-promotion receipt can also permit reuse
+of the previous complete MAIN publication. The workflow reads the small Git
+metadata first. It checks the original completed plan, public inventory,
+artifact bytes, permitted source changes and the actual Docker image against
+the full promotion proof. All software tests still run. With valid unchanged
+output, the generated MAIN tree stays untouched and the model source remains
+the original build source. The decision and full proof are retained as an
+Actions artifact, and Pages renders using the current MAIN source. A changed
+MAIN tree or source after selection rejects publication; a sibling-only update
+does not. Missing or incomplete proof keeps the ordinary baseline or full
+fallback. A known changed runtime image invalidates the earlier full proof
+and selects fresh full CAD verification. This is implemented and tested in
+`cad_model_ci.promotion`, not guessed from a successful build. The existing PR, build and qualification gates remain. TEST requires the original dispatch actor and the rerun initiator to be the personal repository owner. The trusted MAIN Pages assembly is activated through normal promotion.
 
 ## Read the code by responsibility
 
@@ -38,6 +55,7 @@ successful build. The existing PR, build and qualification gates remain. TEST re
 | modules/ci | Read config, choose items, history, qualification and promotion evidence |
 | modules/build | Model configuration and inventory, CAD build and export, model verification, generated build publication |
 | modules/pages | Website generation, validation and publication |
+| modules/test-publication | Check a selected TEST request and stage its CAD files |
 | modules/merge-policy | Source integration policy |
 | modules/branch-cleanup | Temporary branch cleanup |
 
@@ -62,7 +80,10 @@ PYTHONPATH=modules/pages/src python -m unittest discover -s modules/pages/tests
 
 For CAD checks see [Model verification](verification.md).
 CI prints readable scope and performance summaries, model assertion names,
-status and edit counts. The model-phase table summarizes existing timed
+status and edit counts. The public build plan describes the complete catalog. The separate
+`completed-build-plan.json` retains the exact executed plan for the latest
+host report, including verification-only cases and excluding inherited rows.
+The model-phase table summarizes existing timed
 operations (including reference import, comparison and parameter edits)
 with call and failure counts. Phase and RPC sums are inclusive worker
 seconds, not elapsed pipeline time; phases can nest and workers overlap.
@@ -216,8 +237,10 @@ authorized publication job must pass the trusted workflow's run metadata
 using `--review-run-id`, `--review-run-number` and `--review-run-attempt`.
 It must invoke the publisher from the separate exact stable checkout using
 `--repo <candidate-checkout> --publisher-repo .`. The publication workflow uses
-an explicit MAIN-only dispatch selecting the PR number, CI run ID, attempt and
-source SHA. It verifies the open same-repository DEV PR, successful CI job and
+a MAIN-only workflow completion trigger. It obtains the run ID, attempt and
+source SHA from GitHub, and finds the PR number in the exact attempt's TEST
+artifact name. Ordinary CI without such an artifact is a no-op. It verifies
+the open same-repository DEV PR, successful CI job and
 build/output steps, resolves exactly one PR-number/run/attempt artifact ID, and
 stages the downloaded files from a separate directory after checking the matching
 committed build.yml. It resolves the expected model plan from the committed
@@ -228,29 +251,42 @@ origins, routing configuration, clean relevant inputs, current source refs
 and regular artifact trees. This protects the Git write implementation from
 candidate Python imports; the rolling review also refuses to remove any existing
 DEV public model. Intentional removal requires an accepted DEV inventory change.
-PR-controlled workflows cannot publish, and a successful PR build does not
-establish the trustworthiness of its candidate data. The owner chooses each
-review explicitly. The job checks both the original actor ID and the rerun
-initiator against the repository owner before starting the publisher.
+PR-controlled workflows cannot write generated output. The same-repository
+PR explicitly requests a review using its committed build configuration.
+The trusted publisher rejects foreign, stale, closed or mismatched reviews.
+Successful CI is not evidence that arbitrary PR-produced data is trustworthy;
+the publisher treats candidate output as data and never executes candidate code.
+Repository write access authorizes TEST requests, not MAIN promotion.
 
 Request TEST output in a same-repository DEV PR's matching build.yml with
 `output.scope: test` and the build task. Mark a new model active in that
 candidate only; keep it on a draft PR until accepted. Run ordinary PR CI.
-The repository owner then selects that PR number, successful run ID, attempt
-and exact source SHA in the MAIN CI dispatch:
+For example, select one model and request its existing full verification:
 
-```bash
-gh workflow run ci.yml --ref main -f mode=publish-test \
-  -f review_pr=PR_NUMBER -f review_run=RUN_ID -f review_attempt=ATTEMPT \
-  -f source_sha=SOURCE_SHA
+```yaml
+schema: 1
+branch: issue/123-model
+modules: []
+models: [star-knob]
+tasks: [build]
+verification: full
+output: {scope: test}
 ```
 
-The publisher uses those existing artifacts; it does not build CAD again.
+Use the actual model owner ID and branch. No manual publication command is
+needed once Change 0158 is installed on MAIN. Successful CI automatically
+starts TEST publication using its existing artifact; it does not build CAD
+again. Failed CI and ordinary CI without a TEST artifact do not publish.
+The publication workflow and its policy belong to the test-publication module.
+Isolated changes select that module's tests and no CAD owners on DEV.
+Shared CI, build and toolchain changes retain their impact.
+The ordinary MAIN reuse and fallback rules described above remain independent of TEST publication.
 The Pages workflow is dispatched on MAIN only after successful publication.
-The owner-only authorization is specific to this personal repository.
-Changing ownership requires review of that policy.
-It must not cancel newer publication work when an older job finishes.
-This does not make GitHub's pending-job queue an ordered delivery queue.
+Publication jobs on different branches have separate concurrency groups so
+ordinary CI cannot displace another branch's pending review. The publisher
+checks global review order and retries conflicting Git pushes. TEST is one
+rolling review, not a separate website per PR. A newer review may replace
+an older review. GitHub's pending-job queue is not an ordered delivery queue.
 
 Runtime preparation creates the wheel from the exact CBPF pin and pulls the
 configured Docker image concurrently. The SolidCraft container starts once, only

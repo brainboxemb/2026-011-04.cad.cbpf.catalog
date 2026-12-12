@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import hashlib
 import json
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import tempfile
 
 from .config import active_variant_ids, BuildConfigError, discover_models, load_project
-from .plan import plan_digest, require_completed_build, source_sha as checked_out_sha
+from .drawing_artifacts import attach_drawing_artifacts
+from .plan import plan_digest, require_completed_build, resolve_plan, source_sha as checked_out_sha
 
 
 class PublishError(RuntimeError):
@@ -60,6 +63,121 @@ def require_regular_tree(root: Path) -> None:
                 pending.append(path)
             elif not path.is_file():
                 raise PublishError(f"unsafe publication entry: {path}")
+
+
+def _generated_main_identity(repo, project):
+    """Resolve the live generated ref and immutable MAIN subtree."""
+    revision = _remote_sha(repo, project.build_branch)
+    if not revision or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise PublishError("generated branch unavailable")
+    if _run(["git", "cat-file", "-e", f"{revision}^{{commit}}"],
+            cwd=repo, check=False).returncode:
+        _run(["git", "fetch", "--no-tags", "--no-recurse-submodules", "origin",
+              f"refs/heads/{project.build_branch}"], cwd=repo)
+    tree = _run(["git", "rev-parse", "--verify",
+                 f"{revision}:{project.stable_branch}"], cwd=repo).stdout.strip()
+    if (not re.fullmatch(r"[0-9a-f]{40}", tree)
+            or _run(["git", "cat-file", "-t", tree], cwd=repo).stdout.strip() != "tree"):
+        raise PublishError("generated MAIN scope is not a Git tree")
+    return {"generated_sha": revision, "scope_tree": tree}
+
+
+def _verify_generated_files(repo, scope, tree):
+    """Check that the temporary scope materializes exactly its Git blobs."""
+    require_regular_tree(scope)
+    raw = _run(["git", "ls-tree", "-r", "-z", tree], cwd=repo).stdout
+    if not raw or not raw.endswith("\0"):
+        raise PublishError("generated MAIN tree has no tracked files")
+    tracked = set()
+    for record in raw[:-1].split("\0"):
+        header, separator, value = record.partition("\t")
+        match = re.fullmatch(r"100644 blob ([0-9a-f]{40})", header)
+        path = PurePosixPath(value)
+        if (not separator or not match or path.is_absolute()
+                or path.as_posix() != value or ".." in path.parts
+                or "\\" in value or any(ord(char) < 32 for char in value)
+                or value in tracked):
+            raise PublishError("unsafe tracked generated MAIN entry")
+        file = scope / path
+        if not file.is_file():
+            raise PublishError(f"generated MAIN file missing: {value}")
+        # A Git blob ID includes the byte length and the unfiltered bytes.
+        digest = hashlib.sha1(usedforsecurity=False)
+        digest.update(f"blob {file.stat().st_size}\0".encode())
+        with file.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        if digest.hexdigest() != match[1]:
+            raise PublishError(f"generated MAIN file differs from Git: {value}")
+        tracked.add(value)
+    actual = {file.relative_to(scope).as_posix()
+              for file in scope.rglob("*") if file.is_file()}
+    if actual != tracked:
+        raise PublishError("generated MAIN checkout differs from tracked inventory")
+
+
+def published_main_metadata(repo, project):
+    """Read the small recorded plans before materializing any model files."""
+    identity = _generated_main_identity(repo, project)
+    tree = identity["scope_tree"]
+    completed = json.loads(_run(["git", "show", f"{tree}:completed-build-plan.json"],
+                                cwd=repo).stdout)
+    report = json.loads(_run(["git", "show", f"{tree}:host-performance.json"],
+                             cwd=repo).stdout)
+    if not isinstance(completed, dict) or not isinstance(report, dict):
+        raise PublishError("invalid generated MAIN metadata")
+    return identity, completed, report
+
+
+@contextmanager
+def published_main_snapshot(repo, project, *, identity=None):
+    """Read only the exact generated MAIN scope in a disposable worktree."""
+    identity = identity if identity is not None else _generated_main_identity(repo, project)
+    revision = identity["generated_sha"]
+    if (not re.fullmatch(r"[0-9a-f]{40}", revision)
+            or _run(["git", "rev-parse", "--verify",
+                     f"{revision}:{project.stable_branch}"], cwd=repo).stdout.strip()
+            != identity["scope_tree"]):
+        raise PublishError("invalid generated MAIN snapshot identity")
+    with tempfile.TemporaryDirectory(prefix="cad-main-reuse-") as directory:
+        checkout = Path(directory) / "generated"
+        _run(["git", "worktree", "add", "--detach", "--no-checkout", str(checkout),
+              identity["generated_sha"]], cwd=repo)
+        try:
+            _run(["git", "checkout", identity["generated_sha"], "--",
+                  project.stable_branch], cwd=checkout)
+            scope = checkout / project.stable_branch
+            _verify_generated_files(repo, scope, identity["scope_tree"])
+            yield scope, identity
+        finally:
+            _run(["git", "worktree", "remove", "--force", str(checkout)], cwd=repo)
+
+
+def require_current_main_output(repo, project, source_sha, evidence):
+    """Refuse a stale source or changed MAIN output; siblings may advance."""
+    if (not isinstance(evidence, dict)
+            or any(not isinstance(evidence.get(key), str)
+                   or not re.fullmatch(r"[0-9a-f]{40}", evidence[key])
+                   for key in ("generated_sha", "scope_tree", "model_source_sha"))
+            or not isinstance(evidence.get("completed_plan_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", evidence["completed_plan_sha256"])):
+        raise PublishError("invalid reused MAIN output identity")
+    if checked_out_sha(repo) != source_sha:
+        raise PublishError("reused MAIN source differs from checkout")
+    _require_fresh_source(repo, project.stable_branch, source_sha)
+    if _run(["git", "merge-base", "--is-ancestor", evidence["model_source_sha"],
+             source_sha], cwd=repo, check=False).returncode:
+        raise PublishError("reused MAIN model source is not an ancestor")
+    current = _generated_main_identity(repo, project)
+    recorded_tree = _run(["git", "rev-parse", "--verify",
+                          f"{evidence['generated_sha']}:{project.stable_branch}"],
+                         cwd=repo).stdout.strip()
+    if (recorded_tree != evidence["scope_tree"]
+            or _run(["git", "merge-base", "--is-ancestor", evidence["generated_sha"],
+                     current["generated_sha"]], cwd=repo, check=False).returncode):
+        raise PublishError("reused MAIN generated revision is not valid")
+    if current["scope_tree"] != evidence["scope_tree"]:
+        raise PublishError("generated MAIN scope moved after reuse selection")
 
 
 def _trusted_test_publisher(repo: Path, project, publisher_repo: Path | None):
@@ -238,6 +356,86 @@ def _publication_plan(candidate: dict, candidate_scope: Path,
     return {**candidate, "models": public}, private
 
 
+def _require_model_artifact(scope: Path, model_id: str, value: str) -> None:
+    """Check a declared file without allowing a path outside its model."""
+    if not isinstance(value, str) or "\\" in value:
+        raise PublishError("invalid published artifact path")
+    path = PurePosixPath(value)
+    if (path.as_posix() != value or path.is_absolute()
+            or ".." in path.parts or path.parts[:2] != ("models", model_id)
+            or len(path.parts) < 3):
+        raise PublishError("invalid published artifact path")
+    file = scope / path
+    if not file.is_file() or file.stat().st_size == 0:
+        raise PublishError(f"missing published artifact: {value}")
+
+
+def validate_complete_main_scope(repo, scope, project, models):
+    """Return the original completed plan for a complete MAIN publication.
+
+    This checks the published files against current model configuration.
+    The caller must separately prove unchanged Git inputs, trusted generated
+    revision, runtime identity and independent full design evidence.
+    """
+    require_regular_tree(scope)
+    completed = _read_plan(scope / "completed-build-plan.json")
+    public = _read_plan(scope / "build-plan.json")
+    branch = project.stable_branch
+    previous = completed.get("source_sha")
+    mode = completed.get("verification")
+    if (scope.name != branch or completed.get("namespace") != branch
+            or completed.get("source_ref") != branch
+            or not isinstance(previous, str) or not re.fullmatch(r"[0-9a-f]{40}", previous)
+            or mode not in ("baseline", "full")
+            or completed.get("publication_previews", True) is not True):
+        raise PublishError("not a complete MAIN publication plan")
+    _require_completed_build(scope, completed)
+    active = tuple(model.id for model in models if model.process)
+    if not active:
+        raise PublishError("no active models for MAIN publication")
+    expected = resolve_plan(repo=repo, project=project, models=models,
+                            selected_ids=active, namespace=branch,
+                            source_ref=branch, verification=mode)
+    expected["source_sha"] = previous
+    for row in expected["models"]:
+        row["built_source_sha"] = previous
+
+    # Drawing exports are appended after CAD execution, so compare the
+    # configured fields first, then rebuild the public drawing declarations
+    # from their retained manifests. Private test artifacts are not published.
+    without_drawings = [{**row, "drawings": []} for row in completed["models"]]
+    if {**completed, "models": without_drawings} != expected:
+        raise PublishError("completed MAIN plan differs from active configuration")
+    original_public = [row for row in completed["models"]
+                       if not row.get("qualification_only", False)]
+    expected_public = {**completed, "models": sorted(
+        [_with_built_toolchain(row, completed) for row in original_public],
+        key=lambda row: row["id"])}
+    if public != expected_public:
+        raise PublishError("public MAIN plan differs from completed plan")
+    model_root = scope / "models"
+    entries = list(model_root.iterdir()) if model_root.is_dir() else []
+    ids = {row["id"] for row in original_public}
+    if not ids or any(not item.is_dir() for item in entries) or {item.name for item in entries} != ids:
+        raise PublishError("published MAIN model inventory differs from plan")
+
+    drawing_plan = {"models": [{**row, "drawings": []} for row in original_public]}
+    try:
+        attach_drawing_artifacts(scope, drawing_plan)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+        raise PublishError("invalid published drawing artifacts") from exc
+    for row, observed in zip(original_public, drawing_plan["models"], strict=True):
+        if row.get("drawings") != observed["drawings"]:
+            raise PublishError("published drawing manifest differs from completed plan")
+        paths = [row["commands"], *[v for v in row["native"].values() if v is not None]]
+        paths.extend(item["path"] for item in row["snapshots"])
+        for drawing in row["drawings"]:
+            paths.extend(drawing[key] for key in ("path", "preview", "inspect"))
+        for path in paths:
+            _require_model_artifact(scope, row["id"], path)
+    return completed
+
+
 def _update_scope(
     *,
     worktree: Path,
@@ -258,6 +456,7 @@ def _update_scope(
         if published_scope.exists():
             shutil.rmtree(published_scope)
         shutil.copytree(candidate_scope, published_scope)
+        _copy_completed_plan(candidate_scope, published_scope)
         for case in private:
             case_path = published_scope / "models" / case
             if case_path.is_dir():
@@ -280,9 +479,16 @@ def _update_scope(
     _write_plan(existing_plan_path, merged)
 
 
+def _copy_completed_plan(candidate_scope: Path, published_scope: Path) -> None:
+    """Keep the original executed plan, before public filtering or merging."""
+    shutil.copy2(candidate_scope / "build-plan.json",
+                 published_scope / "completed-build-plan.json")
+
+
 def _copy_run_reports(candidate_scope: Path, published_scope: Path) -> None:
     """Retain the current candidate run, never stale run-level reports from the baseline."""
     published_scope.mkdir(parents=True, exist_ok=True)
+    _copy_completed_plan(candidate_scope, published_scope)
     for name in ("host-performance.json", "performance.json", "native-batch-sessions.json"):
         target = published_scope / name
         target.unlink(missing_ok=True)
@@ -549,11 +755,54 @@ def publish_permanent(*, repo: Path, namespace: str, source_ref: str,
     output = repo / project.output_root
     scope = output / namespace
     plan = scope / "build-plan.json"
-    if not plan.is_file() or not plan.stat().st_size:
-        return None
     stable = namespace == project.stable_branch
     decision = output / "stable-publication-verification.json"
     if stable and decision.is_file():
+        try:
+            data = json.loads(decision.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                raise ValueError("invalid stable decision")
+        except (OSError, ValueError) as exc:
+            raise PublishError("invalid stable publication decision") from exc
+        reused_output = data.get("reused_publication")
+        if data.get("verification") == "reuse-pending":
+            raise PublishError("MAIN output reuse has not completed software tests")
+        if data.get("verification") == "reused" or reused_output is not None:
+            # There is no newly executed plan on this route. Keep the durable
+            # model source and files intact, including their previous proof.
+            try:
+                reused = data["reused"]
+                proof = json.loads((output / "retained-promotion/reused-promotion-evidence/promotion-qualification.json")
+                                   .read_text(encoding="utf-8"))
+                if (data.get("verification") != "reused" or plan.exists()
+                        or plan.is_symlink() or reused["stable_source_sha"] != source_sha
+                        or not isinstance(reused["receipt"], dict) or proof != reused["receipt"]):
+                    raise ValueError("reused output lacks matching promotion proof")
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                raise PublishError("stable output reuse requires matching retained promotion evidence") from exc
+            require_current_main_output(repo, project, source_sha, reused_output)
+            return None
+    if not plan.is_file() or not plan.stat().st_size:
+        return None
+    if stable and decision.is_file():
+        # CI owns the full proof validation. The publisher must not record
+        # successful reuse when the validated archive has gone missing.
+        try:
+            data = json.loads(decision.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                raise ValueError("invalid stable decision")
+            reused = data.get("reused")
+            if data.get("verification") == "baseline" or reused is not None:
+                proof = json.loads((scope / "qualification/promotion-qualification.json")
+                                   .read_text(encoding="utf-8"))
+                if (data.get("verification") != "baseline"
+                        or not isinstance(reused, dict)
+                        or reused.get("stable_source_sha") != source_sha
+                        or not isinstance(reused.get("receipt"), dict)
+                        or proof != reused["receipt"]):
+                    raise ValueError("stable decision does not match retained proof")
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            raise PublishError("stable publication requires matching retained promotion evidence") from exc
         shutil.copy2(decision, scope / decision.name)
     return publish(repo=repo, namespace=namespace, source_ref=source_ref,
                    source_sha=source_sha, full=stable or namespace == project.experimental_branch)
