@@ -7,15 +7,15 @@
       "objects": [
         {
           "geometry": {
-            "type": "edge_modifier",
-            "kind": "chamfer",
+            "type": "hole",
             "source": {
               "geometry": {
                 "type": "edge_modifier",
-                "kind": "fillet",
+                "kind": "chamfer",
                 "source": {
                   "geometry": {
-                    "type": "hole",
+                    "type": "edge_modifier",
+                    "kind": "fillet",
                     "source": {
                       "geometry": {
                         "type": "body_pattern",
@@ -925,31 +925,26 @@
                         0.0
                       ]
                     },
-                    "diameter": {
+                    "size": {
                       "type": "parameter",
-                      "name": "bore_diameter_mm",
+                      "name": "shoulder_fillet_mm",
                       "unit": "mm",
                       "expression": {
                         "type": "literal",
-                        "value": 10.0
+                        "value": 2.0
                       }
                     },
-                    "depth": {
-                      "type": "parameter",
-                      "name": "bore_depth_mm",
-                      "unit": "mm",
-                      "expression": {
-                        "type": "literal",
-                        "value": 20.0
-                      }
-                    },
-                    "entry": [
-                      0.0,
-                      0.0,
-                      0.0
-                    ],
-                    "direction": null,
-                    "options": null
+                    "edges": {
+                      "kind": "points",
+                      "faces": [],
+                      "points": [
+                        [
+                          14,
+                          0,
+                          16.16524682475161
+                        ]
+                      ]
+                    }
                   },
                   "position": [
                     0.0,
@@ -959,11 +954,11 @@
                 },
                 "size": {
                   "type": "parameter",
-                  "name": "shoulder_fillet_mm",
+                  "name": "bottom_chamfer_mm",
                   "unit": "mm",
                   "expression": {
                     "type": "literal",
-                    "value": 2.0
+                    "value": 1.0
                   }
                 },
                 "edges": {
@@ -973,7 +968,7 @@
                     [
                       14,
                       0,
-                      16.16524682475161
+                      0
                     ]
                   ]
                 }
@@ -984,26 +979,31 @@
                 0.0
               ]
             },
-            "size": {
+            "diameter": {
               "type": "parameter",
-              "name": "bottom_chamfer_mm",
+              "name": "bore_diameter_mm",
               "unit": "mm",
               "expression": {
                 "type": "literal",
-                "value": 1.0
+                "value": 10.0
               }
             },
-            "edges": {
-              "kind": "points",
-              "faces": [],
-              "points": [
-                [
-                  14,
-                  0,
-                  0
-                ]
-              ]
-            }
+            "depth": {
+              "type": "parameter",
+              "name": "bore_depth_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 20.0
+              }
+            },
+            "entry": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": null,
+            "options": null
           },
           "position": [
             0.0,
@@ -1011,7 +1011,8 @@
             0.0
           ]
         }
-      ]
+      ],
+      "appearance": "#FFD000"
     }
   ],
   "parameters": [
@@ -1089,24 +1090,6 @@
     },
     {
       "type": "parameter",
-      "name": "bore_diameter_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 10.0
-      }
-    },
-    {
-      "type": "parameter",
-      "name": "bore_depth_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 20.0
-      }
-    },
-    {
-      "type": "parameter",
       "name": "shoulder_fillet_mm",
       "unit": "mm",
       "expression": {
@@ -1121,6 +1104,24 @@
       "expression": {
         "type": "literal",
         "value": 1.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bore_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bore_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
       }
     }
   ]

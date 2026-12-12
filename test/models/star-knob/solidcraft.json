@@ -69,22 +69,6 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "bore_diameter_mm",
-        "expression": 10.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "bore_depth_mm",
-        "expression": 20.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
         "name": "shoulder_fillet_mm",
         "expression": 2.0,
         "unit": "mm"
@@ -95,6 +79,22 @@
       "params": {
         "name": "bottom_chamfer_mm",
         "expression": 1.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_diameter_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_depth_mm",
+        "expression": 20.0,
         "unit": "mm"
       }
     },
@@ -298,50 +298,6 @@
       }
     },
     {
-      "command": "model.faces",
-      "params": {
-        "body": "Body1"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              0.0,
-              0.0,
-              -0.001
-            ],
-            "dir": [
-              0.0,
-              -0.0,
-              1.0
-            ]
-          }
-        ],
-        "bodies": [
-          "Body1"
-        ],
-        "clouds": false
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Body1"
-        ],
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "diameter": "bore_diameter_mm",
-        "depth": "bore_depth_mm"
-      }
-    },
-    {
       "command": "solid.fillet",
       "params": {
         "body": "Body1",
@@ -370,6 +326,59 @@
         ],
         "tangent_chain": false,
         "distance": "bottom_chamfer_mm"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              -1.279617337277337e-18,
+              4.7675797824341904e-18,
+              -0.001
+            ],
+            "dir": [
+              1.279617337277337e-15,
+              -4.7675797824341906e-15,
+              1.0
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "diameter": "bore_diameter_mm",
+        "depth": "bore_depth_mm"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "color": "#FFD000"
       }
     },
     {
