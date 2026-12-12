@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #133 / Change 0163: complete the approved ten-class Stepdown refactor, keeping geometry, parameters, references and all existing checks unchanged. Full affected-owner and dependent assembly checks before DEV integration.
+
 - #437 / Step0046 / Change 0148: deliver the owner-accepted Star Knob Standard and Luxury through #464, superseding #438. The independent volume reference remains unchanged; the Luxury-only acceptance limit reflects the approved small blend difference. Retain the upstream capability requests independently.
 
 - #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
