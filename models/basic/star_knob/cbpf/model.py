@@ -92,7 +92,7 @@ class StarKnob:
             edges=[(num(stem_r), 0, num(shoulder_z))],
         )
         return knob.chamfer(
-            self.bottom_chamfer_mm, edges=Edges.from_faces(Faces.BOTTOM),
+            self.bottom_chamfer_mm, edges=[(num(stem_r), 0, 0)],
         )
 
 
