@@ -2,12 +2,22 @@ purpose: [example]
 section: components
 group: small-projects
 priority: 90
-title: Acrylic Letter Clamp — Base Clip
-tagline: Standalone top-mounted clip for a 60 x 10 mm wooden slat
+title: Acrylic Letter Clamp
+tagline: Top-mounted frame with two raised acrylic jaws
 description: >
-  Inverted U clip fitted from above, with a central opening and two end crossbars.
-  The legs stop above the underside of the slat. The acrylic jaws are deferred.
-parameters: 60 x 10 mm wood; 20 mm clip length; 3 mm wall; 8 mm leg depth
+  Inverted U frame installed from above on a 60 x 10 mm slat. Two removable
+  dovetail keys enter the frame from above. The opposing lips retain a flat
+  60 mm wide acrylic letter. Upward locking remains to be designed.
+source_files:
+  - cbpf/acrylic_letter_clamp.py
+parameters: 60 x 10 mm wood; 60 x 3 mm acrylic; 20 mm clip length; 3 mm wall
 stages:
-  - Extrude the inverted U section
-  - Cut the central opening through the top bridge
+  - Extrude the inverted U section and open the center
+  - Cut two dovetail pockets in the inner edges
+  - Build one raised jaw and its matching key
+  - Install two opposing occurrences
+variants:
+  acrylic-letter-clamp:
+    title: Acrylic Letter Clamp — Base Frame
+  acrylic-letter-clamp-assembled:
+    title: Acrylic Letter Clamp — Assembled
