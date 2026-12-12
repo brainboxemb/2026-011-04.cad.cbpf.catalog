@@ -25,3 +25,17 @@ approximately 4 mm outward deflection. Endwise installation is another
 possibility if the wood end is accessible. Material, flex, actual grip and
 inward jaw retention are not tested. No all-edge rounding or production
 acceptance is claimed.
+
+## Acrylic character review
+The default H is a separate 3 mm solid at Z13–16, centered in X/Y. Its
+nominal outline width is tied to wood_width_mm (60 mm), with a longitudinal
+character_offset_mm input. The DejaVu Sans Bold H outline has font-unit
+bounds X188–1526 and Y0–1493 and polygon area 1,314,898 square font units
+(from the installed font, independently read with fontTools). The scaled
+volume is 1,314,898 × (60/1338)^2 × 3 = 7932.381507772125 mm³.
+The default H has straight stems that reach both jaws. Other glyphs are
+source-selectable but their actual contact with both jaws is not established;
+longitudinal offset may need adjustment. String selection is a Python source
+input, not a CAD-table parameter in the pinned CBPF version. Test the default
+H in SolidCraft before accepting this revision. No verification tolerance
+changes.

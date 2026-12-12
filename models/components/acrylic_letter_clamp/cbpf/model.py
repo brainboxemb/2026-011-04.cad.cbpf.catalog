@@ -207,6 +207,59 @@ class WoodenSlat:
         return Box(self.width, self.length, self.thickness, anchor=Anchor.BOTTOM)
 
 
+# DejaVu Sans Bold outline bounds in font units (xmin, xmax, ymin, ymax).
+# Keep these fixed font metrics in the source so Remote needs no font library.
+FONT_CAP_HEIGHT = 1493
+GLYPH_BOUNDS = {
+    "A": (10, 1575, 0, 1493), "B": (188, 1417, 0, 1493),
+    "C": (102, 1372, -29, 1520), "D": (188, 1593, 0, 1493),
+    "E": (188, 1249, 0, 1493), "F": (188, 1227, 0, 1493),
+    "G": (102, 1530, -29, 1520), "H": (188, 1526, 0, 1493),
+    "I": (188, 573, 0, 1493), "J": (-115, 573, -410, 1493),
+    "K": (188, 1649, 0, 1493), "L": (188, 1249, 0, 1493),
+    "M": (188, 1849, 0, 1493), "N": (188, 1526, 0, 1493),
+    "O": (102, 1638, -29, 1520), "P": (188, 1417, 0, 1493),
+    "Q": (102, 1638, -299, 1520), "R": (188, 1536, 0, 1493),
+    "S": (147, 1325, -29, 1520), "T": (10, 1386, 0, 1493),
+    "U": (188, 1475, -29, 1493), "V": (10, 1575, 0, 1493),
+    "W": (61, 2195, 0, 1493), "X": (39, 1538, 0, 1493),
+    "Y": (-20, 1503, 0, 1493), "Z": (92, 1393, 0, 1493),
+    "0": (98, 1327, -29, 1520), "1": (231, 1284, 0, 1493),
+    "2": (162, 1247, 0, 1520), "3": (137, 1262, -29, 1520),
+    "4": (92, 1331, 0, 1493), "5": (158, 1282, -29, 1493),
+    "6": (127, 1315, -29, 1518), "7": (137, 1262, 0, 1493),
+    "8": (125, 1298, -29, 1520), "9": (106, 1294, -29, 1518),
+}
+
+
+@component
+class AcrylicCharacter:
+    """One flat letter or digit with its nominal width tied to the wood."""
+
+    def __init__(self, character, width_mm, thickness_mm, support_z_mm,
+                 character_offset_mm):
+        self.character = character
+        self.width = width_mm
+        self.thickness = thickness_mm
+        self.support_z = support_z_mm
+        self.offset = character_offset_mm
+
+    def build(self):
+        if self.character not in GLYPH_BOUNDS:
+            raise ValueError("Choose one character A-Z or 0-9.")
+        xmin, xmax, ymin, ymax = GLYPH_BOUNDS[self.character]
+        width_units = xmax - xmin
+        height = self.width * (FONT_CAP_HEIGHT / width_units)
+        x = self.width * (-(xmin + xmax) / (2 * width_units))
+        y = self.offset - self.width * ((ymin + ymax) / (2 * width_units))
+        with Sketch("Acrylic character", plane=Plane.XY,
+                    offset=self.support_z) as sketch:
+            Text2D(self.character, height=height,
+                   font="DejaVu Sans Bold").move(x=x, y=y)
+        # Independent text extrusion: retain its generated letter body.
+        sketch.extrude(self.thickness)
+
+
 @assembly
 class AcrylicLetterClamp:
     """Three separate printed parts installed on the wooden slat."""
@@ -220,6 +273,8 @@ class AcrylicLetterClamp:
     opening_side_margin_mm = 6
     opening_end_margin_mm = 4
     acrylic_thickness_mm = 3
+    character = "H"  # Change to A-Z or 0-9 and run again.
+    character_offset_mm = 0
     fillet_radius_mm = 0.2
 
     def build(self):
@@ -249,6 +304,15 @@ class AcrylicLetterClamp:
             thickness_mm=self.wood_thickness_mm,
             length_mm=self.wood_length_mm,
             name="Wooden Slat",
+        )
+
+        AcrylicCharacter.with_appearance("#D3E5ED")(
+            character=self.character,
+            width_mm=self.wood_width_mm,
+            thickness_mm=self.acrylic_thickness_mm,
+            support_z_mm=self.wood_thickness_mm + self.wall_mm,
+            character_offset_mm=self.character_offset_mm,
+            name="Acrylic Character",
         )
 
 

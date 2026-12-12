@@ -79,3 +79,18 @@ The owner clarified that the clip may reach 4 mm beneath each wood edge but must
 
 ## Reverse the dovetail taper in plan
 Owner screenshot shows the plan-view taper was reversed. Both socket and matching key now widen towards the central opening and narrow towards the exterior. Preserve the downward flare in Z, the 4 mm hooks and all other fit dimensions. The socket remains open through the outer edge. Nominal top widths: 10 mm at X24 and 5.4 mm at X33.2. The jaw inserts from the center towards the outside; a separate inward retention feature is not included. Independent CadQuery execution: frame 5407.179535313216 mm³, each jaw 607.4284604648475 mm³; four valid closed solids and six zero pairwise intersection volumes. SolidCraft build pending for this revision. Prior hook revision CI 49017471877 passed. All-edge rounding remains open under CBPF #982.
+
+## Character geometry
+Owner requested a selectable character. Add an independent Text2D extrusion
+inside the assembly with default H, 3 mm thickness and nominal 60 mm width
+linked to the wooden slat. Use the fixed DejaVu Sans Bold outline metrics
+in the single model.py to preserve glyph proportions and center the glyph.
+Character selection is a source string because the S146 and current DEV
+public Parameter APIs accept scalar numeric values, not strings; no numeric
+ASCII-code workaround is introduced. Character_offset_mm is a numeric CAD
+input along Y. The H nominal independent reference is the font outline
+polygon (area 1,314,898 units², width 1338 units, cap height 1493 units),
+scaled to 60 mm and extruded 3 mm: volume 7932.381507772125 mm³. Its
+nominal bounds are X ±30, Y ±33.47533632286995, Z13–16. Actual SolidCraft
+text placement, full nominal assembly and physical fit need confirmation.
+Other characters are selectable but not yet checked for jaw engagement.
