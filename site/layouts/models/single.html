@@ -106,10 +106,10 @@
 {{ $forge := index $toolchain "forge" }}
 {{ $solidcraft := index $toolchain "solidcraft" }}
 {{ $commandCount := 0 }}
-{{ with resources.Get (printf "build/%s" $commandsPath) }}
+{{ with $commandsPath }}{{ with resources.Get (printf "build/%s" .) }}
   {{ $commandDoc := .Content | transform.Unmarshal }}
   {{ with index $commandDoc "commands" }}{{ $commandCount = len . }}{{ end }}
-{{ end }}
+{{ end }}{{ end }}
 
 <article class="cad-page-shell cad-model-detail">
   <header class="cad-model-hero">
@@ -126,7 +126,7 @@
 
   {{ if eq $scope "test" }}
     {{ with index $build "review" }}
-      <aside class="cad-warning" data-cad-test-review="{{ index . "preview" }}">
+      <aside class="cad-warning cad-test-review{{ if and (eq (index . "build_status") "passed") (eq (index . "verification_status") "passed") }} cad-test-review-passed{{ else if and (eq (index . "build_status") "passed") (eq (index . "verification_status") "not_run") }} cad-test-review-pending{{ end }}" data-cad-test-review="{{ index . "preview" }}">
         <strong>TEST review</strong>
         <p>Build: {{ index . "build_status" }} · Verification: {{ index . "verification_status" }}</p>
         {{ if eq (index . "preview") "stale" }}
@@ -301,7 +301,7 @@
     {{ end }}
   </section>
 
-  {{ with resources.Get (printf "build/%s" $commandsPath) }}
+  {{ with $commandsPath }}{{ with resources.Get (printf "build/%s" .) }}
     {{ $commandsDoc := .Content | transform.Unmarshal }}
     {{ with index $commandsDoc "commands" }}
       <details class="cad-code-section cad-commands-section cad-collapsible">
@@ -324,7 +324,7 @@
         </div>
       </details>
     {{ end }}
-  {{ end }}
+  {{ end }}{{ end }}
 
   <section class="cad-panel cad-verification-panel">
     <p class="cad-section-label">Durable build evidence</p>
