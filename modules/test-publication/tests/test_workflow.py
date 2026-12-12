@@ -28,7 +28,7 @@ class TestPublicationWorkflowTests(unittest.TestCase):
                          "github.event_name == 'workflow_run' && "
                          "github.ref == 'refs/heads/main' && "
                          "github.event.workflow_run.event == 'pull_request' && "
-                         "github.event.workflow_run.conclusion == 'success' && "
+                         "(github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure') && "
                          "github.event.workflow_run.head_repository.full_name == github.repository")
         self.assertEqual(job["concurrency"],
                          {"group": "cad-test-output-${{ github.event.workflow_run.head_branch }}",
@@ -45,7 +45,7 @@ class TestPublicationWorkflowTests(unittest.TestCase):
         self.assertEqual(checkouts[1]["with"]["ref"], "${{ steps.review.outputs.source_sha }}")
         self.assertEqual(checkouts[1]["with"]["path"], "source-pr")
         self.assertFalse(checkouts[1]["with"]["persist-credentials"])
-        for name in ("Resolve successful TEST request", "Validate and stage the candidate",
+        for name in ("Resolve completed TEST request", "Validate and stage the candidate",
                      "Publish rolling test scope", "Dispatch Pages"):
             self.assertEqual(next(s for s in steps if s.get("name") == name)["working-directory"],
                              "source-main")
@@ -69,7 +69,7 @@ class TestPublicationWorkflowTests(unittest.TestCase):
         self.assertEqual(download["with"]["artifact-ids"], "${{ steps.review.outputs.artifact_id }}")
         self.assertEqual(download["with"]["path"], "review-artifact")
         self.assertEqual(download["with"]["run-id"], "${{ steps.review.outputs.run_id }}")
-        review = next(s for s in steps if s.get("name") == "Resolve successful TEST request")
+        review = next(s for s in steps if s.get("name") == "Resolve completed TEST request")
         self.assertEqual(review["env"]["SOURCE_SHA"], "${{ github.event.workflow_run.head_sha }}")
         self.assertEqual(review["env"]["REVIEW_RUN"], "${{ github.event.workflow_run.id }}")
         self.assertEqual(review["env"]["REVIEW_ATTEMPT"], "${{ github.event.workflow_run.run_attempt }}")
