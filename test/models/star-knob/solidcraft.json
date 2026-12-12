@@ -21,6 +21,14 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "head_rim_height_mm",
+        "expression": 16.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "crown_radius_mm",
         "expression": 130.0,
         "unit": "mm"
@@ -31,14 +39,6 @@
       "params": {
         "name": "head_diameter_mm",
         "expression": 54.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "head_rim_height_mm",
-        "expression": 16.0,
         "unit": "mm"
       }
     },
@@ -153,15 +153,15 @@
           ],
           [
             "(stem_diameter_mm / 2)",
-            "((overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) - head_rim_height_mm)"
+            "((overall_height_mm - head_rim_height_mm) - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm)))))))"
           ],
           [
             "((stem_diameter_mm / 2) + ((head_diameter_mm / 2) - (stem_diameter_mm / 2)))",
-            "((overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) - head_rim_height_mm)"
+            "((overall_height_mm - head_rim_height_mm) - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm)))))))"
           ],
           [
             "((stem_diameter_mm / 2) + ((head_diameter_mm / 2) - (stem_diameter_mm / 2)))",
-            "(((overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) - head_rim_height_mm) + head_rim_height_mm)"
+            "(((overall_height_mm - head_rim_height_mm) - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) + head_rim_height_mm)"
           ]
         ],
         "closed": false
@@ -172,7 +172,7 @@
       "params": {
         "start": [
           "((stem_diameter_mm / 2) + ((head_diameter_mm / 2) - (stem_diameter_mm / 2)))",
-          "(((overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) - head_rim_height_mm) + head_rim_height_mm)"
+          "(((overall_height_mm - head_rim_height_mm) - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) + head_rim_height_mm)"
         ],
         "end": [
           0,
@@ -298,6 +298,35 @@
       }
     },
     {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              0.0,
+              0.0,
+              -0.001
+            ],
+            "dir": [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
+      }
+    },
+    {
       "command": "solid.hole",
       "params": {
         "targets": [
@@ -307,11 +336,6 @@
           0.0,
           0.0,
           0.0
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          1.0
         ],
         "diameter": "bore_diameter_mm",
         "depth": "bore_depth_mm"
@@ -325,7 +349,7 @@
           [
             14,
             0,
-            16.165246824751605
+            16.16524682475161
           ]
         ],
         "tangent_chain": false,
