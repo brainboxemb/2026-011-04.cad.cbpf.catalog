@@ -73,11 +73,12 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
         stage = "verification"
         observed = _verify_model(source, saved, commands, batch, backend, measured,
                                  authored_start, verification, model_tests, scope)
-        _write(commands, {
-            "format": "forge-dev-observed-native-commands",
-            "replayable": False,
-            "commands": observed,
-        })
+        if preview is None:
+            _write(commands, {
+                "format": "forge-dev-observed-native-commands",
+                "replayable": False,
+                "commands": observed,
+            })
     except Exception as exc:
         scope["status"] = "failed"
         scope["failure_stage"] = stage
