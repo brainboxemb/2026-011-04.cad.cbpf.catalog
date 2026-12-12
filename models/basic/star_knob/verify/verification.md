@@ -22,4 +22,4 @@ STEP or manufacturing acceptance claim.
 
 The axial blind bore is R5 × 20 mm with an accessible flat floor. The 118° drill point is not supported by the current public Hole contract. The concave R2 shoulder adds 77.918938415061 mm³; the 1 mm lower outside bevel removes 42.935099599061 mm³; the bore removes 1570.796326794897 mm³. These are independent analytical checks. The edit test also checks the bevel cone area and apex, the stem cylindrical interval, and blind-floor ray. The provisional bevel size is taken from the earlier drawing, not the latest screenshot.
 
-Final source acceptance remains blocked by CBPF #967 (drill point) and #968 (semantic shoulder and outer bottom edge selection). The current flat floor and coordinate selections are provisional review geometry, not a finished tutorial model.
+The maintainer accepted this verified geometry as the current catalog example for DEV integration. The flat floor and coordinate selections remain provisional until CBPF #967 (drill point), #968 (bottom face/datum selection), #972 (named revolve edges) and #957 (crown arc) are resolved. This is not a finished tutorial or manufacturing reference.
