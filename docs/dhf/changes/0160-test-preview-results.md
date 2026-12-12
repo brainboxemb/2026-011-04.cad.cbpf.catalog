@@ -2,7 +2,7 @@
 
 | Item | Value |
 | --- | --- |
-| Status | In development |
+| Status | Implemented; DEV integration and MAIN activation pending |
 | Date | 2026-12-12 |
 | Decision | Maintainer requests TEST review before all checks pass |
 | Issue | [#453](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/453) |
@@ -64,5 +64,12 @@ Never label a failed check as passing. Never execute candidate code in the publi
 
 ## Open questions
 
-- [ ] Verify which existing renderer fields can carry the review status without changing permanent pages.
+- [x] Use per-variant review metadata; keep permanent pages unchanged.
 - [ ] Verify end-to-end behavior after trusted MAIN activation.
+
+## Evidence
+
+- Infrastructure CI [49011487900](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49011487900): 558 tests passed, one skipped. Pages [49011487905](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49011487905) passed on retry after an external CDN/network error.
+- Real Star Knob review [49011651208](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49011651208): Standard build and verification passed (12 parameter edits); Luxury build passed, volume verification failed at the original 0.05 mm³ limit. Both exported complete SC/STEP/PNG and drawing PDF/PNG files. Review ZIP 16632542133 was retained even though CI failed.
+- Real Star Knob review [49011851378](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49011851378): Standard build and verification passed; Luxury grouped-pattern build failed before verification (CBPF #975). Review ZIP 16632706740 contains the Standard preview and the Luxury failure record, not fabricated Luxury geometry.
+- The real runs are diagnostic PR #456, not model acceptance or live site publication. The trusted MAIN publisher still needs activation through the normal branch route. The model PR #438 is separate and unchanged.
