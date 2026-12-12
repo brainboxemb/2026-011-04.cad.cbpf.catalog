@@ -1,7 +1,3 @@
-## TEST review status
-
-This temporary review intentionally displays the earlier buildable Standard and Luxury geometry (source `384429946fcc398a7d324a43e2c3cdceb2314d25`). The Luxury selects the two nominal junction edges of one relief and repeats the fillet six times using a separate circular pattern; the requested grouped cut-and-fillet pattern remains blocked by [CBPF #975](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/975). The independent volume check is unchanged. This branch is for live TEST review only; the original model development remains in [PR #438](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/438).
-
 ## Design source
 
 [Original tutorial](https://www.youtube.com/watch?v=4-Mcu9bwIks).
@@ -16,3 +12,7 @@ feature pattern form the grip. The first relief is on +Y.
 
 The three-point crown remains parametrically calculated pending general
 sketch radius and constraint support. The lower stem has a centered Ø10 blind hole, 20 mm deep, a R2 shoulder fillet and a provisional 1 mm lower outside chamfer. The current Hole API does not expose the tutorial's 118° drill-point angle; the bore floor is flat. The shoulder and lower bevel are applied before drilling. The component has a yellow display color; no thread or physical material has been assigned.
+
+## Luxury variant
+
+The Luxury version rounds two junctions of one relief, repeats that R2 fillet with a six-position circular pattern, and rounds the continuous upper perimeter. The owner accepted both visual designs. The independent volume comparison and its Luxury-specific limit are described in the verification specification. The grouped cut-and-fillet pattern remains a separate CBPF capability request (#975).
