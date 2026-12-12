@@ -21,6 +21,9 @@ permissions:
 jobs:
   verify:
     name: pages
+    permissions:
+      contents: read
+      actions: read
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -73,6 +76,12 @@ jobs:
           --scope "${{ steps.candidate.outputs.scope }}"
           --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           --source-repository "${{ github.repository }}"
+
+      - name: Replay and render actual TEST review artifacts (diagnostic only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/ci/src:modules/build/src:modules/test-publication/src:modules/pages/src
+        run: python modules/pages/tests/replay_render_diagnostic.py
 
   assemble:
     name: pages-build
