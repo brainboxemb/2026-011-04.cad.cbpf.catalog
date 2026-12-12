@@ -497,6 +497,14 @@ def verify(
             if ("TEST review" not in html or f"Build: {review['build_status']}" not in html
                     or f"Verification: {review['verification_status']}" not in html):
                 raise PagesVerificationError(f"{variant_id}: missing TEST review status")
+            run = plan.get("review_run")
+            if run is not None:
+                if (not isinstance(run, dict) or any(type(run.get(key)) is not int
+                        or run[key] < 1 for key in ("id", "number", "attempt"))):
+                    raise PagesVerificationError("Invalid TEST review run identity")
+                url = f"https://github.com/{repository}/actions/runs/{run['id']}/attempts/{run['attempt']}"
+                if f'href="{url}"' not in html:
+                    raise PagesVerificationError(f"{variant_id}: missing exact TEST CI run link")
             if preview == "stale" and ("Preview from an earlier source" not in html
                     or not row.get("built_source_sha")):
                 raise PagesVerificationError(f"{variant_id}: stale preview has no provenance")
