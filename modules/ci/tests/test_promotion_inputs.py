@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from cad_model_ci.promotion_inputs import unchanged_cad_inputs
+from cad_model_ci.promotion_inputs import check_published_main_inputs, unchanged_cad_inputs
 
 
 REPORT = "docs/dhf/changes/0152-example.md"
@@ -109,6 +109,32 @@ class PromotionInputTests(unittest.TestCase):
                  "models/external")
         self.git("commit", "-qm", "external model")
         self.assertFalse(unchanged_cad_inputs(self.repo, self.base, self.git("rev-parse", "HEAD")))
+
+    def test_published_main_diagnostic_requires_valid_scope_and_unchanged_history(self):
+        self.write(REPORT, "report update")
+        current = self.commit()
+        self.assertNotEqual(current, self.base)
+        completed = {"source_sha": self.base}
+        scope = self.repo / "unused-scope"
+        with patch("cad_model_ci.promotion_inputs.validate_complete_main_scope",
+                   return_value=completed) as validate:
+            self.assertEqual(check_published_main_inputs(self.repo, scope, None, ()),
+                             (completed, "published-main-inputs-unchanged"))
+            validate.assert_called_once_with(self.repo, scope, None, ())
+        self.write("models/example/cbpf/model.py", "changed geometry")
+        self.commit()
+        with patch("cad_model_ci.promotion_inputs.validate_complete_main_scope",
+                   return_value=completed):
+            self.assertEqual(check_published_main_inputs(self.repo, scope, None, ()),
+                             (None, "published-main-inputs-changed-or-unavailable"))
+        with patch("cad_model_ci.promotion_inputs.validate_complete_main_scope",
+                   side_effect=ValueError("incomplete scope")):
+            self.assertEqual(check_published_main_inputs(self.repo, scope, None, ()),
+                             (None, "published-main-evidence-unavailable"))
+        with patch("cad_model_ci.promotion_inputs.validate_complete_main_scope",
+                   return_value={"source_sha": "f" * 40}):
+            self.assertEqual(check_published_main_inputs(self.repo, scope, None, ()),
+                             (None, "published-main-inputs-changed-or-unavailable"))
 
     def test_ambiguous_raw_records_are_rejected(self):
         for raw in (b"bad", b"bad\0", b"bad\0path\0", b"\0"):
