@@ -236,6 +236,56 @@ class PublishScopeTests(unittest.TestCase):
             self.assertEqual(plan["models"][1]["built_toolchain"]["solidcraft"],
                              baseline_plan["solidcraft"])
 
+    def test_partial_review_preserves_last_preview_and_marks_missing_variants(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            worktree = Path(tmp) / "worktree"
+            candidate = Path(tmp) / "candidate"
+            worktree.mkdir()
+            candidate.mkdir()
+            baseline = worktree / "dev"
+            previous = worktree / "test"
+            for scope, name, content in (
+                    (baseline, "a", "stable-a"), (previous, "b", "old-review-b"),
+                    (candidate, "a", "new-a")):
+                root = scope / "models" / name
+                root.mkdir(parents=True)
+                (root / "model.sc").write_text(content)
+            write_plan(baseline / "build-plan.json", "dev", "1" * 40,
+                       [{"id": "a", "built_source_sha": "1" * 40}])
+            old = write_plan(previous / "build-plan.json", "test", "2" * 40,
+                             [{"id": "b", "built_source_sha": "2" * 40,
+                               "commands": "models/b/solidcraft.json"}])
+            old["source_ref"] = "issue/review"
+            (previous / "build-plan.json").write_text(json.dumps(old))
+            rows = [{"id": name, "built_source_sha": "3" * 40,
+                     "commands": f"models/{name}/solidcraft.json",
+                     "native": {"sc": f"models/{name}/model.sc"}}
+                    for name in ("a", "b", "c")]
+            plan = write_plan(candidate / "build-plan.json", "test", "3" * 40, rows)
+            plan["source_ref"] = "issue/review"
+            (candidate / "test-preview-results.json").write_text("{}")
+            results = {
+                "a": {"build_status": "passed", "verification_status": "failed"},
+                "b": {"build_status": "failed", "verification_status": "not_run"},
+                "c": {"build_status": "failed", "verification_status": "not_run"},
+            }
+            _update_test_scope(worktree=worktree, candidate_scope=candidate,
+                               candidate_plan=plan, active_ids={"a", "b", "c"},
+                               baseline_namespace="dev", results=results)
+            published = json.loads((previous / "build-plan.json").read_text())
+            a, b, c = published["models"]
+            self.assertEqual(a["review"]["preview"], "current")
+            self.assertEqual(a["review"]["verification_status"], "failed")
+            self.assertEqual((previous / "models/a/model.sc").read_text(), "new-a")
+            self.assertEqual(b["review"]["preview"], "stale")
+            self.assertEqual(b["built_source_sha"], "2" * 40)
+            self.assertEqual((previous / "models/b/model.sc").read_text(), "old-review-b")
+            self.assertEqual(c["review"]["preview"], "unavailable")
+            self.assertIsNone(c["commands"])
+            self.assertIsNone(c["built_source_sha"])
+            self.assertFalse((previous / "models/c").exists())
+            self.assertEqual((baseline / "models/a/model.sc").read_text(), "stable-a")
+
     def test_rolling_test_cannot_shrink_existing_dev_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
