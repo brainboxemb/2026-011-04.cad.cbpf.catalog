@@ -296,6 +296,53 @@ groups:
                 verify(repo=repo, site=site, build_scope=build)
 
 
+            # TEST pages preserve the current model even when verification fails.
+            (page / "model.stl").unlink()
+            plan["namespace"] = "test"
+            row["review"] = {
+                "source_sha": plan["source_sha"], "preview": "current",
+                "build_status": "passed", "verification_status": "failed",
+            }
+            test_html = full_html.replace("/dev/", "/test/").replace("<code>dev</code>", "<code>test</code>")
+            status_html = "TEST review · Build: passed · Verification: failed"
+            (build / "build-plan.json").write_text(json.dumps(plan))
+            detail.write_text(test_html)
+            with self.assertRaisesRegex(PagesVerificationError, "missing TEST review status"):
+                verify(repo=repo, site=site, build_scope=build)
+            detail.write_text(test_html + status_html)
+            verify(repo=repo, site=site, build_scope=build)
+
+            # A failed build may show an earlier preview, never as current output.
+            row["built_source_sha"] = "b" * 40
+            row["built_toolchain"] = {"forge": {"version": "old"},
+                                      "solidcraft": {"version": "0.48.1"}}
+            row["review"].update(preview="stale", build_status="failed",
+                                 verification_status="not_run")
+            (build / "build-plan.json").write_text(json.dumps(plan))
+            stale_html = test_html + "TEST review · Build: failed · Verification: not_run"
+            detail.write_text(stale_html)
+            with self.assertRaisesRegex(PagesVerificationError, "stale preview has no provenance"):
+                verify(repo=repo, site=site, build_scope=build)
+            detail.write_text(stale_html + " · Preview from an earlier source")
+            verify(repo=repo, site=site, build_scope=build)
+
+            # A first failed build must not claim any generated artifacts.
+            row.update(commands=None, built_source_sha=None, built_toolchain=None,
+                       native={key: None for key in native}, drawings=[], snapshots=[])
+            row["review"]["preview"] = "unavailable"
+            (build / "build-plan.json").write_text(json.dumps(plan))
+            unavailable = ('Variant A · 10 × 20 mm · Build runtime not recorded · '
+                           '<code>test</code> · <div data-cad-source-file="scpf/geometry.py"></div> · '
+                           'TEST review · Build: failed · Verification: not_run · '
+                           'No durable model preview is available.')
+            detail.write_text(unavailable)
+            verify(repo=repo, site=site, build_scope=build)
+            row["native"]["png"] = native["png"]
+            (build / "build-plan.json").write_text(json.dumps(plan))
+            with self.assertRaisesRegex(PagesVerificationError, "unavailable preview claims artifacts"):
+                verify(repo=repo, site=site, build_scope=build)
+
+
     def test_variant_presentation_has_its_own_required_parameters(self):
         # Explicit variant presentation takes precedence over owner defaults.
         root = {
