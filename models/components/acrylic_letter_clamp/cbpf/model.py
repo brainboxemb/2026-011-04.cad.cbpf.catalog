@@ -108,7 +108,7 @@ class BaseClamp:
         return self._cut_dovetails(body)
 
     def _build_top_clip(self):
-        # XZ section: two short retaining hooks, no lower crossbar.
+        # XZ section: draw the left half and reflect it across X=0.
         #     +-------------------------+
         #     | +---------------------+ |
         #     | |       wood          | |
@@ -126,7 +126,7 @@ class BaseClamp:
         grip_end = grip_start + GRIP_HEIGHT_MM
         ramp_end = grip_end + GRIP_RAMP_MM
         with Sketch("Inverted U with retaining hooks", plane=Plane.XZ) as section:
-            Path2D([
+            half = Path2D([
                 Start(-outer, bottom),
                 Right(outer - tip - HOOK_RAMP_WIDTH_MM),
                 LineTo(-tip, hook_top - HOOK_RAMP_HEIGHT_MM),
@@ -137,20 +137,12 @@ class BaseClamp:
                 Up(GRIP_HEIGHT_MM),
                 LineTo(-inner, ramp_end),
                 LineTo(-inner, self.wood_thickness_mm),
-                Right(2 * inner),
-                LineTo(inner, ramp_end),
-                LineTo(half_width, grip_end),
-                Down(GRIP_HEIGHT_MM),
-                LineTo(inner, ramp_start),
-                Down(ramp_start - hook_top),
-                Left(inner - tip),
-                Down(HOOK_RAMP_HEIGHT_MM),
-                LineTo(tip + HOOK_RAMP_WIDTH_MM, bottom),
-                Right(outer - tip - HOOK_RAMP_WIDTH_MM),
-                Up(self.wood_thickness_mm + self.wall_mm - bottom),
-                Left(2 * outer),
+                Right(inner),
+                Up(self.wall_mm),
+                Left(outer),
                 Close(),
             ])
+            section.mirror(half, Axis.Y)
         return section.extrude(self.clamp_length_mm, dir=Direction.BOTH)
 
     def _cut_center_opening(self, body):
