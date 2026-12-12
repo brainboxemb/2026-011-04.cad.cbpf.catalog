@@ -56,15 +56,31 @@ def frame(count):
     return solid
 
 
+def drafted_key(y):
+    """Independently intersect offset flank, shoulder and neck lines."""
+    def wire(x):
+        d = (33.2 - x) * 0.1
+        top, bottom = 13.5 + d, 10.2 - d
+        half = 2.75 + d
+        shoulder = 12.25 + 2 * d * (math.sqrt(1.25) - 1)
+        foot = 2.75 + 0.5 * (12.25 - bottom) + d * math.sqrt(1.25)
+        return (cq.Workplane("YZ", origin=(x, y, 0))
+                .polyline([(-foot, bottom), (foot, bottom), (half, shoulder),
+                           (half, top), (-half, top), (-half, shoulder)])
+                .close().val())
+    return cq.Solid.makeLoft([wire(33.2), wire(24)], ruled=True)
+
+
 def jaw(count):
     section = [(30.2, 13), (33.2, 13), (33.2, 18.2),
                (28, 18.2), (28, 16.2), (30.2, 16.2)]
     arm = cq.Workplane("XZ").polyline(section).close().extrude(27, both=True).edges().fillet(0.2)
     for i in range(count):
         y = (i - (count - 1) / 2) * 20 * (2 if count == 2 else 1)
-        arm = arm.union(drafted_dovetail(33.2, 24, 11.12, 13.5, 2.25, y))
+        arm = arm.union(drafted_key(y))
     trim = cq.Workplane("XY", origin=(15.1, 0, 13)).rect(30.2, 54).extrude(3)
-    return arm.cut(trim)
+    bottom = cq.Workplane("XY", origin=(0, 0, 10.2)).rect(70, 56).extrude(-3)
+    return arm.cut(trim).cut(bottom)
 
 
 def letter():
@@ -82,7 +98,13 @@ def letter():
 def main():
     # The socket is open at the wood datum, while the key clears the wood.
     assert 9.9 < 10
-    assert math.isclose(11.12 - 9.2 * 0.1 - 10, 0.2, abs_tol=1e-10)
+    # At both ends the straight neck clears the socket by at least 0.2 mm per side.
+    for x in (24, 33.2):
+        socket_half = 2.85 + (34.2 - x) * 0.1 * math.sqrt(1.25)
+        key_half = 2.75 + (33.2 - x) * 0.1
+        assert socket_half - key_half >= 0.2
+        assert 12.25 + 2 * (33.2 - x) * 0.1 * (math.sqrt(1.25) - 1) <= 12.5
+    assert math.isclose(10.2 - 10, 0.2, abs_tol=1e-10)
     assert math.isclose(13 - 12.5, 0.5, abs_tol=1e-10)
     for count in (2, 3):
         base = frame(count)

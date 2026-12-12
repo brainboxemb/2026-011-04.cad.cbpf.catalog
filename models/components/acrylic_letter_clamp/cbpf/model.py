@@ -5,7 +5,7 @@ from cbpf import *
 # Both dovetail sections widen inward in plan and downward in section.
 GUIDE_CUT_EXTENSION_MM = 1
 GUIDE_VERTICAL_FLARE_RATIO = 0.5
-GUIDE_KEY_TOP_HALF_MM = 2.25
+GUIDE_NECK_SEED_ALLOWANCE_MM = 0.1
 GUIDE_KEY_TOP_OVERLAP_MM = 0.5
 GUIDE_BOTTOM_CLEARANCE_MM = 0.2
 GUIDE_SOCKET_FLOOR_OVERRUN_MM = 0.1
@@ -75,6 +75,7 @@ class AcrylicLetterClamp:
             dovetail_count=self.dovetail_count,
             dovetail_pitch_mm=self.dovetail_pitch_mm,
             dovetail_draft_ratio=self.dovetail_draft_ratio,
+            dovetail_edge_land_mm=self.dovetail_edge_land_mm,
             name="Right Jaw",
         )
         jaw.copy(name="Left Jaw").rotate(z=180)
@@ -238,7 +239,7 @@ class BaseClamp:
         depth_mm = outer - inner + 3 * GUIDE_CUT_EXTENSION_MM
         # The wood supports the opening; no printed socket floor is needed.
         bottom_mm = self.wood_thickness_mm - GUIDE_SOCKET_FLOOR_OVERRUN_MM
-        cutter = _dovetail(
+        cutter = _socket_dovetail(
             "Socket",
             x_mm=outer + GUIDE_CUT_EXTENSION_MM,
             center_y_mm=-self.dovetail_pitch_mm,
@@ -311,12 +312,14 @@ class ClampJaw:
     dovetail_count = 3
     dovetail_pitch_mm = 20
     dovetail_draft_ratio = 0.1
+    dovetail_edge_land_mm = 0.5
 
     def build(self):
         arm = self._build_retaining_arm()
         arm = arm.fillet(self.fillet_radius_mm, edges=Edges.ALL)
         arm = self._add_dovetails(arm)
-        return self._trim_key_tops(arm)
+        arm = self._trim_key_tops(arm)
+        return self._trim_key_bottoms(arm)
 
     def _build_retaining_arm(self):
         # XZ section, right-hand jaw. The letter sits on the frame.
@@ -344,22 +347,36 @@ class ClampJaw:
         )
 
     def _add_dovetails(self, arm):
-        inner = self.wood_width_mm / 2 - self.opening_side_margin_mm
-        outer = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
-        top = self.wood_thickness_mm + self.wall_mm
-        # Keep the deepest end of the key clear of the wooden slat.
-        bottom_mm = (
-            self.wood_thickness_mm + (outer - inner) * self.dovetail_draft_ratio
-            + GUIDE_BOTTOM_CLEARANCE_MM
+        # Match the socket's vertical neck and sloping retaining flanks.
+        #      |     |    neck
+        #     /       \\
+        #    +---------+  foot, trimmed parallel to the wood
+        inner_mm = self.wood_width_mm / 2 - self.opening_side_margin_mm
+        outer_mm = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
+        top_mm = self.wood_thickness_mm + self.wall_mm
+        bottom_mm = self.wood_thickness_mm + GUIDE_BOTTOM_CLEARANCE_MM
+        shoulder_mm = top_mm - 1.5 * self.dovetail_edge_land_mm
+        neck_half_mm = (
+            GUIDE_SOCKET_TOP_HALF_MM
+            + (GUIDE_SOCKET_TOP_EXTENSION_MM + self.dovetail_edge_land_mm)
+            * GUIDE_VERTICAL_FLARE_RATIO - GUIDE_NECK_SEED_ALLOWANCE_MM
         )
-        key = _dovetail(
-            "Key",
-            x_mm=outer,
-            center_y_mm=-self.dovetail_pitch_mm,
-            bottom_mm=bottom_mm,
-            top_mm=top + GUIDE_KEY_TOP_OVERLAP_MM,
-            upper_half_mm=GUIDE_KEY_TOP_HALF_MM,
-            depth_mm=outer - inner,
+        foot_half_mm = neck_half_mm + (
+            shoulder_mm - bottom_mm
+        ) * GUIDE_VERTICAL_FLARE_RATIO
+        center_y_mm = -self.dovetail_pitch_mm
+        with Sketch("Male dovetail", plane=Plane.YZ, offset=outer_mm) as section:
+            Path2D([
+                Start(center_y_mm - foot_half_mm, bottom_mm),
+                Right(2 * foot_half_mm),
+                LineTo(center_y_mm + neck_half_mm, shoulder_mm),
+                Up(top_mm + GUIDE_KEY_TOP_OVERLAP_MM - shoulder_mm),
+                Left(2 * neck_half_mm),
+                Down(top_mm + GUIDE_KEY_TOP_OVERLAP_MM - shoulder_mm),
+                Close(),
+            ])
+        key = section.extrude(
+            outer_mm - inner_mm, dir=Direction.NEGATIVE,
             taper_deg=cadmath.atan(self.dovetail_draft_ratio),
         )
         arm = arm + key
@@ -377,6 +394,22 @@ class ClampJaw:
         with Sketch("Flush acrylic support", plane=Plane.XY, offset=top) as trim:
             Rectangle2D(inner, length).move(x=inner / 2)
         return body - trim.extrude(self.wall_mm)
+
+    def _trim_key_bottoms(self, body):
+        # The whole key clears the wood by the same amount, not just its tip.
+        bottom_mm = self.wood_thickness_mm + GUIDE_BOTTOM_CLEARANCE_MM
+        width_mm = self.wood_width_mm + 2 * (
+            self.wall_mm + WOOD_SIDE_CLEARANCE_MM + GUIDE_CUT_EXTENSION_MM
+        )
+        with Sketch("Flat key underside", plane=Plane.XY,
+                    offset=bottom_mm) as trim:
+            Rectangle2D(width_mm, self.clamp_length_mm)
+        return body - trim.extrude(
+            (self.opening_side_margin_mm + self.wall_mm
+             + WOOD_SIDE_CLEARANCE_MM) * self.dovetail_draft_ratio
+            + GUIDE_CUT_EXTENSION_MM,
+            dir=Direction.NEGATIVE,
+        )
 
 
 @component
@@ -415,9 +448,9 @@ class AcrylicCharacter:
         sketch.extrude(self.thickness_mm)
 
 
-def _dovetail(name, x_mm, center_y_mm, bottom_mm, top_mm,
+def _socket_dovetail(name, x_mm, center_y_mm, bottom_mm, top_mm,
               upper_half_mm, depth_mm, taper_deg):
-    """Make the common drafted trapezoid for a key or socket."""
+    """Make the drafted trapezoidal socket."""
     lower_half = upper_half_mm + (top_mm - bottom_mm) * GUIDE_VERTICAL_FLARE_RATIO
     with Sketch(name, plane=Plane.YZ, offset=x_mm) as section:
         Path2D([
