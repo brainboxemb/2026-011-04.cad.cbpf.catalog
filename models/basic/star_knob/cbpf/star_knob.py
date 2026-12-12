@@ -10,6 +10,8 @@ Related issues (open upstream capabilities):
   https://github.com/brainboxemb/lib.py.cad.cbpf/issues/968
 - Named profile edges after revolve:
   https://github.com/brainboxemb/lib.py.cad.cbpf/issues/972
+- Grouped detached sketch cut and fillet pattern:
+  https://github.com/brainboxemb/lib.py.cad.cbpf/issues/975
 - General capability audit:
   https://github.com/brainboxemb/lib.py.cad.cbpf/issues/947
 
@@ -103,6 +105,8 @@ class StarKnob:
 
     def _cut_grip_reliefs(self, knob):
         """Cut one grip relief and repeat it around the turning axis."""
+        if self.grip_finish is GripFinish.LUXURY:
+            return self._pattern_rounded_relief(knob)
         # The tutorial replaces the projected arc by a complete circle.
         # R17 and the innermost radius of 22 mm locate the circle center.
         with Sketch("Grip relief", plane=Plane.XY) as relief:
@@ -112,13 +116,22 @@ class StarKnob:
 
         cutter = relief.extrude(self.relief_extrusion_mm)
         cut = knob - cutter
-        if self.grip_finish is GripFinish.LUXURY:
-            rounded = self._round_grip_sides(cut)
-            return rounded.circular_pattern(
-                source=(cut, rounded), count=6, angle=360, axis=Axis.Z,
-            )
         return cut.circular_pattern(
             source=cut, count=6, angle=360, axis=Axis.Z,
+        )
+
+    def _pattern_rounded_relief(self, knob):
+        """Repeat one cylindrical relief and its two rounded junctions."""
+        # Same circular geometry as the standard sketch cut.
+        # CBPF #975: the detached extruded cutter cannot yet be grouped.
+        cutter = Cylinder(
+            r=self.relief_radius_mm, h=self.relief_extrusion_mm,
+            anchor=Anchor.BOTTOM,
+        ).move(y=self.relief_inner_radius_mm + self.relief_radius_mm)
+        cut = knob - cutter
+        rounded = self._round_grip_sides(cut)
+        return rounded.circular_pattern(
+            source=(cut, rounded), count=6, angle=360, axis=Axis.Z,
         )
 
     def _round_grip_sides(self, knob):
