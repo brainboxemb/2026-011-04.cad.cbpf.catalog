@@ -23,7 +23,7 @@ class StarKnob:
         knob = self._finish_lower_edges(knob)
         return knob + Hole(
             d=self.bore_diameter_mm, depth=self.bore_depth_mm,
-        ).on(knob.bottom)
+        ).at(0, 0, 0)
 
     def _shoulder_height(self):
         """Height of the stem below the straight head rim."""
@@ -92,7 +92,7 @@ class StarKnob:
             edges=[(num(stem_r), 0, num(shoulder_z))],
         )
         return knob.chamfer(
-            self.bottom_chamfer_mm, edges=[(num(stem_r), 0, 0)],
+            self.bottom_chamfer_mm, edges=Edges.from_faces(Faces.BOTTOM),
         )
 
 
