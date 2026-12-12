@@ -30,7 +30,7 @@
                                 "type": "extrude",
                                 "source": {
                                   "type": "sketch",
-                                  "name": "Inverted U with grip pads",
+                                  "name": "Inverted U with retaining hooks",
                                   "plane": "XZ",
                                   "entities": [
                                     {
@@ -84,21 +84,20 @@
                                               "type": "binary",
                                               "operator": "-",
                                               "left": {
-                                                "type": "parameter",
-                                                "name": "wood_thickness_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 10.0
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
                                                 "type": "parameter",
-                                                "name": "leg_depth_mm",
+                                                "name": "wall_mm",
                                                 "unit": "mm",
                                                 "expression": {
                                                   "type": "literal",
-                                                  "value": 8.0
+                                                  "value": 3.0
                                                 }
                                               }
                                             }
@@ -153,6 +152,100 @@
                                                 }
                                               },
                                               "right": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "/",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "wood_width_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 60.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "literal",
+                                                          "value": 2.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "wall_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 3.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "underlap_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 4.0
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.0,
+                                                  "unit": "mm"
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
                                                 "type": "parameter",
                                                 "name": "wall_mm",
                                                 "unit": "mm",
@@ -161,31 +254,128 @@
                                                   "value": 3.0
                                                 }
                                               }
+                                            }
+                                          ],
+                                          "name": "vertex2"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "negate",
+                                              "operand": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "wood_width_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 60.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 2.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "underlap_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 4.0
+                                                  }
+                                                }
+                                              }
                                             },
                                             {
                                               "type": "binary",
                                               "operator": "-",
                                               "left": {
-                                                "type": "parameter",
-                                                "name": "wood_thickness_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 10.0
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
-                                                "type": "parameter",
-                                                "name": "leg_depth_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 8.0
-                                                }
+                                                "type": "dimensioned_literal",
+                                                "value": 1.5,
+                                                "unit": "mm"
                                               }
                                             }
                                           ],
-                                          "name": "vertex2"
+                                          "name": "vertex3"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "negate",
+                                              "operand": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "wood_width_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 60.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 2.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "underlap_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 4.0
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.2,
+                                                    "unit": "mm"
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.5,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": 1.5,
+                                                "unit": "mm"
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex4"
                                         },
                                         {
                                           "point": [
@@ -196,7 +386,40 @@
                                                 "type": "negate",
                                                 "operand": {
                                                   "type": "binary",
-                                                  "operator": "+",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "wood_width_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 60.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "underlap_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 4.0
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "binary",
+                                                  "operator": "-",
                                                   "left": {
                                                     "type": "binary",
                                                     "operator": "+",
@@ -224,23 +447,35 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "parameter",
-                                                    "name": "wall_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 3.0
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "underlap_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 4.0
+                                                      }
                                                     }
                                                   }
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "parameter",
-                                                "name": "wall_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 3.0
                                                 }
                                               }
                                             },
@@ -251,52 +486,127 @@
                                                 "type": "binary",
                                                 "operator": "-",
                                                 "left": {
-                                                  "type": "parameter",
-                                                  "name": "wood_thickness_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 10.0
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.2,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "parameter",
-                                                  "name": "leg_depth_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 8.0
-                                                  }
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.5,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
                                                 "type": "dimensioned_literal",
-                                                "value": 0.7,
+                                                "value": 1.5,
                                                 "unit": "mm"
                                               }
                                             }
                                           ],
-                                          "name": "vertex3"
+                                          "name": "vertex5"
                                         },
                                         {
                                           "point": [
                                             {
-                                              "type": "negate",
-                                              "operand": {
-                                                "type": "binary",
-                                                "operator": "/",
-                                                "left": {
-                                                  "type": "parameter",
-                                                  "name": "wood_width_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 60.0
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "wood_width_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 60.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "underlap_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 4.0
+                                                    }
                                                   }
-                                                },
-                                                "right": {
-                                                  "type": "literal",
-                                                  "value": 2.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "underlap_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 4.0
+                                                      }
+                                                    }
+                                                  }
                                                 }
                                               }
                                             },
@@ -310,29 +620,75 @@
                                                   "type": "binary",
                                                   "operator": "-",
                                                   "left": {
-                                                    "type": "parameter",
-                                                    "name": "wood_thickness_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 10.0
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "parameter",
-                                                    "name": "leg_depth_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 8.0
-                                                    }
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.5,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
                                                   "type": "dimensioned_literal",
-                                                  "value": 0.7,
+                                                  "value": 1.5,
                                                   "unit": "mm"
                                                 }
+                                              },
+                                              "right": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 2.7,
+                                                  "unit": "mm"
+                                                },
+                                                "right": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.2,
+                                                    "unit": "mm"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex6"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "negate",
+                                              "operand": {
+                                                "type": "binary",
+                                                "operator": "/",
+                                                "left": {
+                                                  "type": "parameter",
+                                                  "name": "wood_width_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 60.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "literal",
+                                                  "value": 2.0
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "dimensioned_literal",
+                                                "value": 2.7,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "dimensioned_literal",
@@ -341,7 +697,7 @@
                                               }
                                             }
                                           ],
-                                          "name": "vertex4"
+                                          "name": "vertex7"
                                         },
                                         {
                                           "point": [
@@ -372,35 +728,9 @@
                                                 "type": "binary",
                                                 "operator": "+",
                                                 "left": {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "parameter",
-                                                      "name": "wood_thickness_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 10.0
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "parameter",
-                                                      "name": "leg_depth_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 8.0
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 0.7,
-                                                    "unit": "mm"
-                                                  }
+                                                  "type": "dimensioned_literal",
+                                                  "value": 2.7,
+                                                  "unit": "mm"
                                                 },
                                                 "right": {
                                                   "type": "dimensioned_literal",
@@ -415,7 +745,7 @@
                                               }
                                             }
                                           ],
-                                          "name": "vertex5"
+                                          "name": "vertex8"
                                         },
                                         {
                                           "point": [
@@ -458,35 +788,9 @@
                                                   "type": "binary",
                                                   "operator": "+",
                                                   "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "wood_thickness_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 10.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "leg_depth_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 8.0
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 0.7,
-                                                      "unit": "mm"
-                                                    }
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.7,
+                                                    "unit": "mm"
                                                   },
                                                   "right": {
                                                     "type": "dimensioned_literal",
@@ -507,7 +811,7 @@
                                               }
                                             }
                                           ],
-                                          "name": "vertex6"
+                                          "name": "vertex9"
                                         },
                                         {
                                           "point": [
@@ -550,7 +854,7 @@
                                               }
                                             }
                                           ],
-                                          "name": "vertex7"
+                                          "name": "vertex10"
                                         },
                                         {
                                           "point": [
@@ -631,249 +935,6 @@
                                               }
                                             }
                                           ],
-                                          "name": "vertex8"
-                                        },
-                                        {
-                                          "point": [
-                                            {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "/",
-                                                "left": {
-                                                  "type": "parameter",
-                                                  "name": "wood_width_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 60.0
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "literal",
-                                                  "value": 2.0
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "dimensioned_literal",
-                                                "value": 0.2,
-                                                "unit": "mm"
-                                              }
-                                            },
-                                            {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "wood_thickness_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 10.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "leg_depth_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 8.0
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 0.7,
-                                                      "unit": "mm"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 0.5,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 1.5,
-                                                  "unit": "mm"
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "dimensioned_literal",
-                                                "value": 0.5,
-                                                "unit": "mm"
-                                              }
-                                            }
-                                          ],
-                                          "name": "vertex9"
-                                        },
-                                        {
-                                          "point": [
-                                            {
-                                              "type": "binary",
-                                              "operator": "/",
-                                              "left": {
-                                                "type": "parameter",
-                                                "name": "wood_width_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 60.0
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "literal",
-                                                "value": 2.0
-                                              }
-                                            },
-                                            {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "parameter",
-                                                      "name": "wood_thickness_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 10.0
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "parameter",
-                                                      "name": "leg_depth_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 8.0
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 0.7,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.5,
-                                                  "unit": "mm"
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "dimensioned_literal",
-                                                "value": 1.5,
-                                                "unit": "mm"
-                                              }
-                                            }
-                                          ],
-                                          "name": "vertex10"
-                                        },
-                                        {
-                                          "point": [
-                                            {
-                                              "type": "binary",
-                                              "operator": "/",
-                                              "left": {
-                                                "type": "parameter",
-                                                "name": "wood_width_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 60.0
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "literal",
-                                                "value": 2.0
-                                              }
-                                            },
-                                            {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "wood_thickness_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 10.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "leg_depth_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 8.0
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "dimensioned_literal",
-                                                      "value": 0.7,
-                                                      "unit": "mm"
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 0.5,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 1.5,
-                                                  "unit": "mm"
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "negate",
-                                                "operand": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 1.5,
-                                                  "unit": "mm"
-                                                }
-                                              }
-                                            }
-                                          ],
                                           "name": "vertex11"
                                         },
                                         {
@@ -909,34 +970,173 @@
                                               "operator": "+",
                                               "left": {
                                                 "type": "binary",
-                                                "operator": "-",
+                                                "operator": "+",
                                                 "left": {
-                                                  "type": "parameter",
-                                                  "name": "wood_thickness_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 10.0
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.7,
+                                                    "unit": "mm"
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.5,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "parameter",
-                                                  "name": "leg_depth_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 8.0
-                                                  }
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.5,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
                                                 "type": "dimensioned_literal",
-                                                "value": 0.7,
+                                                "value": 0.5,
                                                 "unit": "mm"
                                               }
                                             }
                                           ],
                                           "name": "vertex12"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "/",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "wood_width_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 60.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 2.7,
+                                                  "unit": "mm"
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.5,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": 1.5,
+                                                "unit": "mm"
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex13"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "/",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "wood_width_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 60.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 2.0
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.7,
+                                                    "unit": "mm"
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.5,
+                                                    "unit": "mm"
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.5,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.5,
+                                                  "unit": "mm"
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex14"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "/",
+                                                "left": {
+                                                  "type": "parameter",
+                                                  "name": "wood_width_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 60.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "literal",
+                                                  "value": 2.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": 0.2,
+                                                "unit": "mm"
+                                              }
+                                            },
+                                            {
+                                              "type": "dimensioned_literal",
+                                              "value": 2.7,
+                                              "unit": "mm"
+                                            }
+                                          ],
+                                          "name": "vertex15"
                                         },
                                         {
                                           "point": [
@@ -970,47 +1170,33 @@
                                               "type": "binary",
                                               "operator": "+",
                                               "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "-",
-                                                  "left": {
-                                                    "type": "parameter",
-                                                    "name": "wood_thickness_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 10.0
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "parameter",
-                                                    "name": "leg_depth_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 8.0
-                                                    }
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.7,
-                                                  "unit": "mm"
-                                                }
+                                                "type": "dimensioned_literal",
+                                                "value": 2.7,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "negate",
                                                 "operand": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.7,
-                                                  "unit": "mm"
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.7,
+                                                    "unit": "mm"
+                                                  },
+                                                  "right": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             }
                                           ],
-                                          "name": "vertex13"
+                                          "name": "vertex16"
                                         },
                                         {
                                           "point": [
@@ -1044,173 +1230,100 @@
                                                 }
                                               },
                                               "right": {
-                                                "type": "parameter",
-                                                "name": "wall_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 3.0
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
+                                                "type": "negate",
+                                                "operand": {
                                                   "type": "binary",
                                                   "operator": "-",
                                                   "left": {
-                                                    "type": "parameter",
-                                                    "name": "wood_thickness_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 10.0
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "parameter",
-                                                    "name": "leg_depth_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 8.0
-                                                    }
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.7,
-                                                  "unit": "mm"
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "negate",
-                                                "operand": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.7,
-                                                  "unit": "mm"
-                                                }
-                                              }
-                                            }
-                                          ],
-                                          "name": "vertex14"
-                                        },
-                                        {
-                                          "point": [
-                                            {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "/",
-                                                  "left": {
-                                                    "type": "parameter",
-                                                    "name": "wood_width_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 60.0
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 2.0
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "dimensioned_literal",
-                                                  "value": 0.2,
-                                                  "unit": "mm"
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "parameter",
-                                                "name": "wall_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 3.0
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
                                                     "type": "binary",
                                                     "operator": "-",
                                                     "left": {
-                                                      "type": "parameter",
-                                                      "name": "wood_thickness_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
                                                         "type": "literal",
-                                                        "value": 10.0
+                                                        "value": 2.0
                                                       }
                                                     },
                                                     "right": {
                                                       "type": "parameter",
-                                                      "name": "leg_depth_mm",
+                                                      "name": "underlap_mm",
                                                       "unit": "mm",
                                                       "expression": {
                                                         "type": "literal",
-                                                        "value": 8.0
+                                                        "value": 4.0
                                                       }
                                                     }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 0.7,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "negate",
-                                                  "operand": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 0.7,
-                                                    "unit": "mm"
                                                   }
                                                 }
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "dimensioned_literal",
+                                                "value": 2.7,
+                                                "unit": "mm"
                                               },
                                               "right": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "parameter",
-                                                  "name": "leg_depth_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 8.0
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "parameter",
-                                                  "name": "wall_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 3.0
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.7,
+                                                    "unit": "mm"
+                                                  },
+                                                  "right": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
+                                                    }
                                                   }
                                                 }
                                               }
                                             }
                                           ],
-                                          "name": "vertex15"
+                                          "name": "vertex17"
                                         },
                                         {
                                           "point": [
@@ -1222,7 +1335,211 @@
                                                 "operator": "+",
                                                 "left": {
                                                   "type": "binary",
-                                                  "operator": "+",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "wood_width_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 60.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 2.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "underlap_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 4.0
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 2.7,
+                                                  "unit": "mm"
+                                                },
+                                                "right": {
+                                                  "type": "negate",
+                                                  "operand": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 2.7,
+                                                      "unit": "mm"
+                                                    },
+                                                    "right": {
+                                                      "type": "negate",
+                                                      "operand": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.5,
+                                                  "unit": "mm"
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex18"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "wood_width_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 60.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 2.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "underlap_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 4.0
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": 1.0,
+                                                "unit": "mm"
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "wall_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 3.0
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex19"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "-",
                                                   "left": {
                                                     "type": "binary",
                                                     "operator": "/",
@@ -1241,6 +1558,264 @@
                                                     }
                                                   },
                                                   "right": {
+                                                    "type": "parameter",
+                                                    "name": "underlap_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 4.0
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.0,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "/",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "wood_width_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 60.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "literal",
+                                                          "value": 2.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "wall_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 3.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "underlap_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 4.0
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.0,
+                                                  "unit": "mm"
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "wall_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 3.0
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex20"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "wood_width_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 60.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "underlap_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 4.0
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.0,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "/",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "wood_width_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 60.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "literal",
+                                                          "value": 2.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "wall_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 3.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "underlap_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 4.0
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.0,
+                                                  "unit": "mm"
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "negate",
+                                                  "operand": {
                                                     "type": "dimensioned_literal",
                                                     "value": 0.2,
                                                     "unit": "mm"
@@ -1253,6 +1828,187 @@
                                                   "expression": {
                                                     "type": "literal",
                                                     "value": 3.0
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "wood_thickness_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 10.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "wall_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.0
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "wall_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "name": "vertex21"
+                                        },
+                                        {
+                                          "point": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "wood_width_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 60.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "underlap_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 4.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "/",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "wood_width_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 60.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "literal",
+                                                            "value": 2.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "dimensioned_literal",
+                                                          "value": 0.2,
+                                                          "unit": "mm"
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "wall_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 3.0
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "/",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "wood_width_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 60.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "literal",
+                                                          "value": 2.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "parameter",
+                                                        "name": "underlap_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 4.0
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
                                                   }
                                                 }
                                               },
@@ -1312,57 +2068,13 @@
                                               "operator": "+",
                                               "left": {
                                                 "type": "binary",
-                                                "operator": "+",
+                                                "operator": "-",
                                                 "left": {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "parameter",
-                                                      "name": "wood_thickness_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 10.0
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "parameter",
-                                                      "name": "leg_depth_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 8.0
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "dimensioned_literal",
-                                                    "value": 0.7,
-                                                    "unit": "mm"
-                                                  }
-                                                },
-                                                "right": {
                                                   "type": "negate",
                                                   "operand": {
                                                     "type": "dimensioned_literal",
-                                                    "value": 0.7,
+                                                    "value": 0.2,
                                                     "unit": "mm"
-                                                  }
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "parameter",
-                                                  "name": "leg_depth_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 8.0
                                                   }
                                                 },
                                                 "right": {
@@ -1374,10 +2086,57 @@
                                                     "value": 3.0
                                                   }
                                                 }
+                                              },
+                                              "right": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "wood_thickness_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 10.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "wall_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.0
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "negate",
+                                                    "operand": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "wall_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 3.0
+                                                    }
+                                                  }
+                                                }
                                               }
                                             }
                                           ],
-                                          "name": "vertex16"
+                                          "name": "vertex22"
                                         }
                                       ],
                                       "segments": [
@@ -1444,6 +2203,30 @@
                                         {
                                           "type": "line",
                                           "name": "line16"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line17"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line18"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line19"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line20"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line21"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line22"
                                         }
                                       ],
                                       "position": [
@@ -1459,7 +2242,7 @@
                                   "unit": "mm",
                                   "expression": {
                                     "type": "literal",
-                                    "value": 20.0
+                                    "value": 30.0
                                   }
                                 },
                                 "direction": "both"
@@ -1540,7 +2323,7 @@
                                       "unit": "mm",
                                       "expression": {
                                         "type": "literal",
-                                        "value": 20.0
+                                        "value": 30.0
                                       }
                                     },
                                     "right": {
@@ -4964,7 +5747,7 @@
                         },
                         "distance": {
                           "type": "dimensioned_literal",
-                          "value": 12.0,
+                          "value": 18.0,
                           "unit": "mm"
                         },
                         "direction": "both"
@@ -6912,6 +7695,15 @@
     },
     {
       "type": "parameter",
+      "name": "underlap_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 4.0
+      }
+    },
+    {
+      "type": "parameter",
       "name": "wood_thickness_mm",
       "unit": "mm",
       "expression": {
@@ -6921,20 +7713,11 @@
     },
     {
       "type": "parameter",
-      "name": "leg_depth_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 8.0
-      }
-    },
-    {
-      "type": "parameter",
       "name": "clamp_length_mm",
       "unit": "mm",
       "expression": {
         "type": "literal",
-        "value": 20.0
+        "value": 30.0
       }
     },
     {
