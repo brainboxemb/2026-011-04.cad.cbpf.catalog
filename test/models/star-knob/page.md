@@ -1,3 +1,7 @@
+## TEST review status
+
+This temporary review intentionally displays the earlier buildable Standard and Luxury geometry (source `384429946fcc398a7d324a43e2c3cdceb2314d25`). The Luxury uses separate grip fillets; the requested grouped cut-and-fillet pattern remains blocked by [CBPF #975](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/975). The independent volume check is unchanged. This branch is for live TEST review only; the original model development remains in [PR #438](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/438).
+
 ## Design source
 
 [Original tutorial](https://www.youtube.com/watch?v=4-Mcu9bwIks).
