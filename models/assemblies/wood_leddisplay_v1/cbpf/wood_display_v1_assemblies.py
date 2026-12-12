@@ -137,13 +137,14 @@ class WoodFrame:
         #       |       opening         |
         #       +-----------------------+ bottom (Z=0)
         #       Y=0                  Y=depth -> +Y
-        # Roof overhangs are measured from the front and outer rear faces.
-        rear_y = self.cabinet_depth_mm
-        roof_front = -self.roof_front_overhang_mm
-        roof_rear = rear_y + self.panel_wood_thickness_mm + self.roof_rear_overhang_mm
         outer_width = self.opening_width_mm + 2 * self.frame_wood_thickness_mm
         opening_bottom = self.frame_wood_thickness_mm
         opening_top = opening_bottom + self.opening_height_mm
+        self._install_bottom_and_sides(outer_width, opening_bottom)
+        self._install_roof(outer_width, opening_top)
+        self._install_rear(outer_width, opening_top)
+
+    def _install_bottom_and_sides(self, outer_width, opening_bottom):
         side_center = (self.opening_width_mm + self.frame_wood_thickness_mm) / 2
 
         wood_display_v1_parts.Board.with_material(wood_display_v1_materials.BOTTOM_PLY).instance(
@@ -157,11 +158,21 @@ class WoodFrame:
                 name=name, width_mm=self.frame_wood_thickness_mm,
                 depth_mm=self.cabinet_depth_mm, height_mm=self.opening_height_mm,
             ).at(x=x, z=opening_bottom)
+
+    def _install_roof(self, outer_width, opening_top):
+        # Roof overhangs are measured from the front and outer rear faces.
+        rear_y = self.cabinet_depth_mm
+        roof_front = -self.roof_front_overhang_mm
+        roof_rear = rear_y + self.panel_wood_thickness_mm + self.roof_rear_overhang_mm
+
         wood_display_v1_parts.Board.with_material(wood_display_v1_materials.ROOF_PLY).instance(
             name="Roof", width_mm=outer_width, depth_mm=roof_rear - roof_front,
             height_mm=self.frame_wood_thickness_mm, corner_radius_mm=self.corner_radius_mm,
             _rounded_edge="top",
         ).at(y=roof_front, z=opening_top)
+
+    def _install_rear(self, outer_width, opening_top):
+        rear_y = self.cabinet_depth_mm
         wood_display_v1_parts.Board.with_material(wood_display_v1_materials.REAR_PLY).instance(
             name="Rear", width_mm=outer_width, depth_mm=self.panel_wood_thickness_mm,
             height_mm=opening_top,
