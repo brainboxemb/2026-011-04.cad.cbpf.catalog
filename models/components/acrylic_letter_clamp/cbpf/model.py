@@ -2,9 +2,10 @@
 from cbpf import *
 
 
-# Both dovetail sections widen outward in plan and downward in section.
-GUIDE_INNER_TOP_HALF_MM = 2.2
+# Both dovetail sections widen inward in plan and downward in section.
+GUIDE_OUTER_TOP_HALF_MM = 2.7
 GUIDE_FLARE_RATIO = 0.25
+GUIDE_CUT_EXTENSION_MM = 1
 GUIDE_VERTICAL_FLARE_RATIO = 0.5
 GUIDE_CLEARANCE_MM = 0.2
 GUIDE_JOIN_OVERLAP_MM = 0.5
@@ -112,16 +113,19 @@ class BaseClamp:
         return body - opening.extrude(self.wood_thickness + self.wall + 1)
 
     def cut_dovetails(self, body):
-        # Both pockets run out through the exterior side of the frame.
+        # The wide mouth faces the central opening; the narrow tip faces outside.
+        # Insert the jaw from the central opening towards the outside.
         inner = self.wood_width / 2 - self.side_margin - 2
-        outer = self.wood_width / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall + 1
+        outer = (self.wood_width / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall
+                 + GUIDE_CUT_EXTENSION_MM)
         top = self.wood_thickness + self.wall
         lower_flare = self.wall * GUIDE_VERTICAL_FLARE_RATIO
-        outer_half = GUIDE_INNER_TOP_HALF_MM + (outer - inner) * GUIDE_FLARE_RATIO
+        outer_half = GUIDE_OUTER_TOP_HALF_MM - GUIDE_CUT_EXTENSION_MM * GUIDE_FLARE_RATIO
+        inner_half = outer_half + (outer - inner) * GUIDE_FLARE_RATIO
         for side in (-1, 1):
             start = dovetail_section(
                 "Inner socket", side * inner, self.wood_thickness, top,
-                GUIDE_INNER_TOP_HALF_MM, GUIDE_INNER_TOP_HALF_MM + lower_flare,
+                inner_half, inner_half + lower_flare,
             )
             end = dovetail_section(
                 "Outer socket", side * outer, self.wood_thickness, top,
@@ -178,15 +182,15 @@ class ClampJaw:
         outer = self.wood_width / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall
         bottom = self.wood_thickness + GUIDE_CLEARANCE_MM
         top = self.wood_thickness + self.wall + GUIDE_JOIN_OVERLAP_MM
-        upper_half = (GUIDE_INNER_TOP_HALF_MM + 2 * GUIDE_FLARE_RATIO
+        upper_half = (GUIDE_OUTER_TOP_HALF_MM
                       - GUIDE_JOIN_OVERLAP_MM * GUIDE_VERTICAL_FLARE_RATIO
                       - GUIDE_CLEARANCE_MM)
         lower_half = upper_half + (top - bottom) * GUIDE_VERTICAL_FLARE_RATIO
         flare = (outer - inner) * GUIDE_FLARE_RATIO
         start = dovetail_section("Inner key", inner, bottom, top,
-                                 upper_half, lower_half)
+                                 upper_half + flare, lower_half + flare)
         end = dovetail_section("Outer key", outer, bottom, top,
-                               upper_half + flare, lower_half + flare)
+                               upper_half, lower_half)
         return Loft([start, end])
 
 
