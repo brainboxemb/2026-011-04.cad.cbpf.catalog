@@ -605,7 +605,7 @@ def _update_preview_scope(worktree, candidate_scope, plan, active_ids,
             else:
                 rows[model_id] = {
                     **row, "commands": None, "built_source_sha": None,
-                    "built_toolchain": {}, "drawings": [], "snapshots": [],
+                    "built_toolchain": None, "drawings": [], "snapshots": [],
                     "native": {key: None for key in row["native"]},
                 }
                 preview = "unavailable"
