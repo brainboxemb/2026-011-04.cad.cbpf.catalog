@@ -5,13 +5,14 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import tempfile
 
 from .config import active_variant_ids, BuildConfigError, discover_models, load_project
-from .plan import plan_digest, require_completed_build, source_sha as checked_out_sha
+from .drawing_artifacts import attach_drawing_artifacts
+from .plan import plan_digest, require_completed_build, resolve_plan, source_sha as checked_out_sha
 
 
 class PublishError(RuntimeError):
@@ -236,6 +237,86 @@ def _publication_plan(candidate: dict, candidate_scope: Path,
             or seen != {child.name for child in entries}):
         raise PublishError("candidate model directories do not match build plan")
     return {**candidate, "models": public}, private
+
+
+def _require_model_artifact(scope: Path, model_id: str, value: str) -> None:
+    """Check a declared file without allowing a path outside its model."""
+    if not isinstance(value, str) or "\\" in value:
+        raise PublishError("invalid published artifact path")
+    path = PurePosixPath(value)
+    if (path.as_posix() != value or path.is_absolute()
+            or ".." in path.parts or path.parts[:2] != ("models", model_id)
+            or len(path.parts) < 3):
+        raise PublishError("invalid published artifact path")
+    file = scope / path
+    if not file.is_file() or file.stat().st_size == 0:
+        raise PublishError(f"missing published artifact: {value}")
+
+
+def validate_complete_main_scope(repo, scope, project, models):
+    """Return the original completed plan for a complete MAIN publication.
+
+    This checks the published files against current model configuration.
+    The caller must separately prove unchanged Git inputs, trusted generated
+    revision, runtime identity and independent full design evidence.
+    """
+    require_regular_tree(scope)
+    completed = _read_plan(scope / "completed-build-plan.json")
+    public = _read_plan(scope / "build-plan.json")
+    branch = project.stable_branch
+    previous = completed.get("source_sha")
+    mode = completed.get("verification")
+    if (scope.name != branch or completed.get("namespace") != branch
+            or completed.get("source_ref") != branch
+            or not isinstance(previous, str) or not re.fullmatch(r"[0-9a-f]{40}", previous)
+            or mode not in ("baseline", "full")
+            or completed.get("publication_previews", True) is not True):
+        raise PublishError("not a complete MAIN publication plan")
+    _require_completed_build(scope, completed)
+    active = tuple(model.id for model in models if model.process)
+    if not active:
+        raise PublishError("no active models for MAIN publication")
+    expected = resolve_plan(repo=repo, project=project, models=models,
+                            selected_ids=active, namespace=branch,
+                            source_ref=branch, verification=mode)
+    expected["source_sha"] = previous
+    for row in expected["models"]:
+        row["built_source_sha"] = previous
+
+    # Drawing exports are appended after CAD execution, so compare the
+    # configured fields first, then rebuild the public drawing declarations
+    # from their retained manifests. Private test artifacts are not published.
+    without_drawings = [{**row, "drawings": []} for row in completed["models"]]
+    if {**completed, "models": without_drawings} != expected:
+        raise PublishError("completed MAIN plan differs from active configuration")
+    original_public = [row for row in completed["models"]
+                       if not row.get("qualification_only", False)]
+    expected_public = {**completed, "models": sorted(
+        [_with_built_toolchain(row, completed) for row in original_public],
+        key=lambda row: row["id"])}
+    if public != expected_public:
+        raise PublishError("public MAIN plan differs from completed plan")
+    model_root = scope / "models"
+    entries = list(model_root.iterdir()) if model_root.is_dir() else []
+    ids = {row["id"] for row in original_public}
+    if not ids or any(not item.is_dir() for item in entries) or {item.name for item in entries} != ids:
+        raise PublishError("published MAIN model inventory differs from plan")
+
+    drawing_plan = {"models": [{**row, "drawings": []} for row in original_public]}
+    try:
+        attach_drawing_artifacts(scope, drawing_plan)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+        raise PublishError("invalid published drawing artifacts") from exc
+    for row, observed in zip(original_public, drawing_plan["models"], strict=True):
+        if row.get("drawings") != observed["drawings"]:
+            raise PublishError("published drawing manifest differs from completed plan")
+        paths = [row["commands"], *[v for v in row["native"].values() if v is not None]]
+        paths.extend(item["path"] for item in row["snapshots"])
+        for drawing in row["drawings"]:
+            paths.extend(drawing[key] for key in ("path", "preview", "inspect"))
+        for path in paths:
+            _require_model_artifact(scope, row["id"], path)
+    return completed
 
 
 def _update_scope(
