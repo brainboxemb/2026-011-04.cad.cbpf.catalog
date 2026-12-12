@@ -1,4 +1,6 @@
 """Independent nominal reference for two/three guides; CadQuery and fontTools."""
+import math
+
 import cadquery as cq
 from fontTools.ttLib import TTFont
 
@@ -21,8 +23,21 @@ def frame(count):
         (33.2, 13), (-33.2, 13),
     ]
     solid = cq.Workplane("XZ").polyline(section).close().extrude(35, both=True).edges().fillet(0.2)
-    opening = cq.Workplane("XY").sketch().rect(48, 62).vertices().fillet(0.2).finalize()
-    solid = solid.cut(opening.extrude(14))
+    # Independent plan-view diagonal strip dimensions.
+    half_width, half_length = 24, 35
+    slope = half_length / 12
+    offset = 3 * math.sqrt(1 + slope * slope)
+    end_y = 30
+    corner_x = (end_y + offset) / slope
+    side = [(offset / slope, 0), (corner_x, -end_y),
+            (half_width, -end_y), (half_width, end_y), (corner_x, end_y)]
+    end = [(0, offset), ((36 - offset) / slope, 36),
+           (-(36 - offset) / slope, 36)]
+    for points in (side, [(-x, y) for x, y in side],
+                   end, [(x, -y) for x, y in end]):
+        wire = cq.Workplane("XY").polyline(points).close().val()
+        rounded = wire.fillet2D(0.2, wire.Vertices())
+        solid = solid.cut(cq.Solid.extrudeLinear(rounded, [], cq.Vector(0, 0, 14)))
     for i in range(count):
         y = (i - (count - 1) / 2) * 20
         for sign in (-1, 1):
@@ -73,6 +88,9 @@ def main():
         for i, (name_a, a) in enumerate(parts):
             for name_b, b in parts[i + 1:]:
                 assert abs(a.intersect(b).val().Volume()) <= 1e-7, (name_a, name_b)
+        for offset in (10, 8, 6, 4, 2, 1, 0.5, 0):
+            moved = right.translate((-offset, 0, 0))
+            assert abs(base.intersect(moved).val().Volume()) <= 1e-7, offset
 
 
 if __name__ == "__main__":
