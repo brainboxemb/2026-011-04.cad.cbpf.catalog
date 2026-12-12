@@ -118,8 +118,24 @@ class StarKnob:
 
     def _round_grip(self, knob):
         """Round the twelve vertical grip junctions and the upper perimeter."""
+        # Direct nominal edge picks: two sharp junctions per relief.
+        # Do not select the tangent seam of the revolved outer wall (#983).
         knob = knob.fillet(
-            self.grip_side_fillet_mm, edges=Edges.VERTICAL,
+            self.grip_side_fillet_mm,
+            edges=[
+                (-9.845244015, 25.141025641, 24.165246825),
+                (9.845244015, 25.141025641, 24.165246825),
+                (-26.695388890, 4.044281397, 24.165246825),
+                (-16.850144875, 21.096744244, 24.165246825),
+                (-16.850144875, -21.096744244, 24.165246825),
+                (-26.695388890, -4.044281397, 24.165246825),
+                (9.845244015, -25.141025641, 24.165246825),
+                (-9.845244015, -25.141025641, 24.165246825),
+                (26.695388890, -4.044281397, 24.165246825),
+                (16.850144875, -21.096744244, 24.165246825),
+                (16.850144875, 21.096744244, 24.165246825),
+                (26.695388890, 4.044281397, 24.165246825),
+            ],
             name="grip_side_fillet",
         )
         # The crown is spherical, not a planar TOP face. Pick a point
