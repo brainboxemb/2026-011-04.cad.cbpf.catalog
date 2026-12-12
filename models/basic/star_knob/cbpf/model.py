@@ -118,4 +118,56 @@ class StarKnob:
         )
 
 
+def add_star_knob_drawing(model):
+    """Attach the nominal technical drawing to the completed knob."""
+    # Model-space picks identify nominal geometry, not driving dimensions.
+    model.with_drawing(
+        name="Star Knob Drawing",
+        scale="1:1",
+        gap_mm=16,
+        views={
+            "front": DrawingView(at=(65, 142)),
+            "top": DrawingView(at=(65, 76)),
+            "right": DrawingView(at=(151, 142)),
+            "iso": DrawingView(at=(225, 142), visual_style="shaded"),
+        },
+        properties={
+            "part_number": "star-knob",
+            "description": "Star Knob technical drawing",
+        },
+        title_block={
+            "title": "Star Knob",
+            "identification_number": "star-knob",
+        },
+        notes=(
+            DrawingNote(
+                "NOMINAL DESIGN NOTES (mm)\n"
+                "1. HEAD Ø54; STEM Ø28; HEIGHT 35; STRAIGHT RIM 16.\n"
+                "2. CROWN R130; 6× R17 RELIEFS AT R39, INNER R22.\n"
+                "3. UNDERSIDE BLIND BORE Ø10 × 20, FLAT FLOOR.\n"
+                "4. SHOULDER R2; LOWER BEVEL 1 × 45° (PROVISIONAL).\n"
+                "5. DRILL POINT NOT MODELED; MATERIAL UNSPECIFIED.",
+                at=(14, 43),
+                cap_mm=1.6,
+            ),
+        ),
+        dimensions=(
+            DrawingDimension.linear(
+                "top", (-27, 0, 32.165246824751605),
+                (27, 0, 32.165246824751605),
+                direction="horizontal", offset_mm=10, decimals=0,
+            ),
+            DrawingDimension.linear(
+                "front", (13, 0, 0), (0, 0, 35),
+                direction="vertical", offset_mm=12, decimals=0,
+            ),
+            DrawingDimension.linear(
+                "front", (-14, 0, 5), (14, 0, 5),
+                direction="horizontal", offset_mm=-12, decimals=0,
+            ),
+        ),
+    )
+
+
 model = StarKnob().with_appearance("#FFD000")
+add_star_knob_drawing(model)
