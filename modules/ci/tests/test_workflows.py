@@ -12,13 +12,9 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertNotIn("lib.py.solidcraft.forge", text)
         self.assertNotIn("python -m scpf", text)
 
-    def test_stable_pages_dispatch_follows_successful_test_publication(self):
+    def test_stable_pages_dispatch_follows_successful_build(self):
         import yaml
         jobs = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())["jobs"]
-        self.assertNotIn("false &&", jobs["publish-test"]["if"])
-        dispatch = next(s for s in jobs["publish-test"]["steps"] if s.get("name") == "Dispatch Pages")
-        self.assertEqual(dispatch["if"], "success()")
-        self.assertEqual(dispatch["run"], "gh workflow run pages.yml --ref main")
         dispatch = next(s for s in jobs["build"]["steps"] if s.get("name") == "Dispatch Pages")
         self.assertEqual(dispatch["if"], "success()")
         self.assertEqual(dispatch["run"], "gh workflow run pages.yml --ref main")
@@ -61,60 +57,16 @@ class WorkflowBoundaryTests(unittest.TestCase):
             "if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp')",
             text,
         )
-        self.assertIn("publish-test:", text)
-        self.assertIn("group: cad-test-output", text)
+        self.assertNotIn("publish-test:", text)
         self.assertIn("cad_model_ci.workflow test-output", text)
         self.assertNotIn("python - <<", text)
         self.assertIn("actions/upload-artifact@v7", text)
-        self.assertIn("actions/download-artifact@v7", text)
-        self.assertIn("--namespace test", text)
-        self.assertIn("--full", text)
         self.assertIn("contents: write", text)
         self.assertIn("python -m cad_model_build.publish", text)
         self.assertIn("PYTHONPATH: modules/build/src", text)
         self.assertNotIn("cad_model_pages", text)
         self.assertNotIn("actions-hugo", text)
         self.assertNotIn("deploy-pages", text)
-
-    def test_test_publication_is_separate_from_pr_execution(self):
-        import yaml
-        jobs = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())["jobs"]
-        job = jobs["publish-test"]
-        # Exact conjunction: no alternate route for a collaborator or a rerun.
-        self.assertEqual(" ".join(job["if"].split()),
-                         "github.event_name == 'workflow_dispatch' && "
-                         "github.ref == 'refs/heads/main' && "
-                         "inputs.mode == 'publish-test' && "
-                         "github.actor_id == github.repository_owner_id && "
-                         "github.triggering_actor == github.repository_owner")
-        self.assertFalse(job["concurrency"]["cancel-in-progress"])
-        self.assertIn("github.event_name == 'workflow_dispatch'", job["if"])
-        self.assertIn("github.ref == 'refs/heads/main'", job["if"])
-        self.assertIn("inputs.mode == 'publish-test'", job["if"])
-        self.assertNotIn("needs", job)
-        self.assertEqual(jobs["verify"]["permissions"], {"contents": "read", "actions": "read"})
-        for name in ("build", "schedule-qualification"):
-            self.assertIn("inputs.mode != 'publish-test'", jobs[name]["if"])
-        steps = job["steps"]
-        checkouts = [s["with"] for s in steps if s.get("uses") == "actions/checkout@v7"]
-        self.assertEqual(checkouts[0]["ref"], "${{ github.sha }}")
-        self.assertEqual(checkouts[1]["ref"], "${{ steps.review.outputs.source_sha }}")
-        self.assertFalse(checkouts[1]["persist-credentials"])
-        for name in ("Resolve approved TEST request", "Validate and stage the candidate",
-                     "Publish rolling test scope"):
-            self.assertEqual(next(s for s in steps if s.get("name") == name)["working-directory"],
-                             "source-main")
-        publish = next(s for s in steps if s.get("name") == "Publish rolling test scope")
-        dispatch = next(s for s in steps if s.get("name") == "Dispatch Pages")
-        self.assertLess(steps.index(publish), steps.index(dispatch))
-        self.assertEqual(dispatch["if"], "success()")
-        upload = next(s for s in jobs["verify"]["steps"]
-                      if s.get("name") == "Upload rolling test candidate")
-        self.assertEqual(upload["with"]["name"],
-                         "cad-test-output-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}")
-        download = next(s for s in steps if s.get("uses") == "actions/download-artifact@v7")
-        self.assertEqual(download["with"]["artifact-ids"], "${{ steps.review.outputs.artifact_id }}")
-        self.assertEqual(download["with"]["path"], "review-artifact")
 
     def test_pr_exact_head_checkout_fetches_history_only_for_promotion(self):
         import yaml
@@ -127,6 +79,10 @@ class WorkflowBoundaryTests(unittest.TestCase):
                          "github.event.pull_request.head.repo.full_name == github.repository "
                          "&& '0' || '1' }}")
         self.assertFalse(checkout["persist-credentials"])
+        for name in ("build", "qualification"):
+            permanent = next(s["with"] for s in jobs[name]["steps"]
+                             if s.get("uses") == "actions/checkout@v7")
+            self.assertEqual(permanent["fetch-depth"], 0)
 
     def test_pages_are_dispatched_after_build_without_blocking_ci(self):
         ci = Path(".github/workflows/ci.yml").read_text(encoding="utf-8")

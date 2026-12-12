@@ -153,9 +153,11 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Remove five central MFT dog holes | [0146-mft-central-cross.md](0146-mft-central-cross.md) |
 | Owner-authorized rolling TEST publication | [0149-activate-test-publication.md](0149-activate-test-publication.md) |
 | Readable change-report authoring skill | [0150-change-report-authoring.md](0150-change-report-authoring.md) |
+| Separate TEST publication from CAD builds | [0151-separate-test-publication.md](0151-separate-test-publication.md) |
 | Check unchanged CAD inputs after report edits | [0152-promotion-input-proof.md](0152-promotion-input-proof.md) |
 | Reuse full CAD results after report edits | [0153-reuse-report-only-evidence.md](0153-reuse-report-only-evidence.md) |
 | Keep full promotion evidence through MAIN build | [0154-retain-promotion-proof.md](0154-retain-promotion-proof.md) |
 | Retain completed CAD build plan | [0155-retain-completed-plan.md](0155-retain-completed-plan.md) |
 | Check published MAIN CAD output for reuse | [0156-check-published-main-output.md](0156-check-published-main-output.md) |
 | Reuse unchanged MAIN model files after promotion | [0157-reuse-main-model-files.md](0157-reuse-main-model-files.md) |
+| Publish successful model builds to TEST automatically | [0158-automatic-test-publication.md](0158-automatic-test-publication.md) |
