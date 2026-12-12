@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import hashlib
 import json
 import re
 from pathlib import Path, PurePosixPath
@@ -61,6 +63,95 @@ def require_regular_tree(root: Path) -> None:
                 pending.append(path)
             elif not path.is_file():
                 raise PublishError(f"unsafe publication entry: {path}")
+
+
+def _generated_main_identity(repo, project):
+    """Resolve the live generated ref and immutable MAIN subtree."""
+    revision = _remote_sha(repo, project.build_branch)
+    if not revision or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise PublishError("generated branch unavailable")
+    if _run(["git", "cat-file", "-e", f"{revision}^{{commit}}"],
+            cwd=repo, check=False).returncode:
+        _run(["git", "fetch", "--no-tags", "--no-recurse-submodules", "origin",
+              f"refs/heads/{project.build_branch}"], cwd=repo)
+    tree = _run(["git", "rev-parse", "--verify",
+                 f"{revision}:{project.stable_branch}"], cwd=repo).stdout.strip()
+    if (not re.fullmatch(r"[0-9a-f]{40}", tree)
+            or _run(["git", "cat-file", "-t", tree], cwd=repo).stdout.strip() != "tree"):
+        raise PublishError("generated MAIN scope is not a Git tree")
+    return {"generated_sha": revision, "scope_tree": tree}
+
+
+def _verify_generated_files(repo, scope, tree):
+    """Check that the temporary scope materializes exactly its Git blobs."""
+    require_regular_tree(scope)
+    raw = _run(["git", "ls-tree", "-r", "-z", tree], cwd=repo).stdout
+    if not raw or not raw.endswith("\0"):
+        raise PublishError("generated MAIN tree has no tracked files")
+    tracked = set()
+    for record in raw[:-1].split("\0"):
+        header, separator, value = record.partition("\t")
+        match = re.fullmatch(r"100644 blob ([0-9a-f]{40})", header)
+        path = PurePosixPath(value)
+        if (not separator or not match or path.is_absolute()
+                or path.as_posix() != value or ".." in path.parts
+                or "\\" in value or any(ord(char) < 32 for char in value)
+                or value in tracked):
+            raise PublishError("unsafe tracked generated MAIN entry")
+        file = scope / path
+        if not file.is_file():
+            raise PublishError(f"generated MAIN file missing: {value}")
+        # A Git blob ID includes the byte length and the unfiltered bytes.
+        digest = hashlib.sha1(usedforsecurity=False)
+        digest.update(f"blob {file.stat().st_size}\0".encode())
+        with file.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        if digest.hexdigest() != match[1]:
+            raise PublishError(f"generated MAIN file differs from Git: {value}")
+        tracked.add(value)
+    actual = {file.relative_to(scope).as_posix()
+              for file in scope.rglob("*") if file.is_file()}
+    if actual != tracked:
+        raise PublishError("generated MAIN checkout differs from tracked inventory")
+
+
+@contextmanager
+def published_main_snapshot(repo, project):
+    """Read only the exact generated MAIN scope in a disposable worktree."""
+    identity = _generated_main_identity(repo, project)
+    with tempfile.TemporaryDirectory(prefix="cad-main-reuse-") as directory:
+        checkout = Path(directory) / "generated"
+        _run(["git", "worktree", "add", "--detach", "--no-checkout", str(checkout),
+              identity["generated_sha"]], cwd=repo)
+        try:
+            _run(["git", "checkout", identity["generated_sha"], "--",
+                  project.stable_branch], cwd=checkout)
+            scope = checkout / project.stable_branch
+            _verify_generated_files(repo, scope, identity["scope_tree"])
+            yield scope, identity
+        finally:
+            _run(["git", "worktree", "remove", "--force", str(checkout)], cwd=repo)
+
+
+def require_current_main_output(repo, project, source_sha, evidence):
+    """Refuse a stale source or changed MAIN output; siblings may advance."""
+    if (not isinstance(evidence, dict)
+            or any(not isinstance(evidence.get(key), str)
+                   or not re.fullmatch(r"[0-9a-f]{40}", evidence[key])
+                   for key in ("generated_sha", "scope_tree", "model_source_sha"))
+            or not isinstance(evidence.get("completed_plan_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", evidence["completed_plan_sha256"])):
+        raise PublishError("invalid reused MAIN output identity")
+    if checked_out_sha(repo) != source_sha:
+        raise PublishError("reused MAIN source differs from checkout")
+    _require_fresh_source(repo, project.stable_branch, source_sha)
+    if _run(["git", "merge-base", "--is-ancestor", evidence["model_source_sha"],
+             source_sha], cwd=repo, check=False).returncode:
+        raise PublishError("reused MAIN model source is not an ancestor")
+    current = _generated_main_identity(repo, project)
+    if current["scope_tree"] != evidence["scope_tree"]:
+        raise PublishError("generated MAIN scope moved after reuse selection")
 
 
 def _trusted_test_publisher(repo: Path, project, publisher_repo: Path | None):
@@ -638,10 +729,33 @@ def publish_permanent(*, repo: Path, namespace: str, source_ref: str,
     output = repo / project.output_root
     scope = output / namespace
     plan = scope / "build-plan.json"
-    if not plan.is_file() or not plan.stat().st_size:
-        return None
     stable = namespace == project.stable_branch
     decision = output / "stable-publication-verification.json"
+    if stable and decision.is_file():
+        try:
+            data = json.loads(decision.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                raise ValueError("invalid stable decision")
+        except (OSError, ValueError) as exc:
+            raise PublishError("invalid stable publication decision") from exc
+        reused_output = data.get("reused_publication")
+        if data.get("verification") == "reused" or reused_output is not None:
+            # There is no newly executed plan on this route. Keep the durable
+            # model source and files intact, including their previous proof.
+            try:
+                reused = data["reused"]
+                proof = json.loads((output / "reused-promotion-evidence/promotion-qualification.json")
+                                   .read_text(encoding="utf-8"))
+                if (data.get("verification") != "reused" or plan.exists()
+                        or plan.is_symlink() or reused["stable_source_sha"] != source_sha
+                        or not isinstance(reused["receipt"], dict) or proof != reused["receipt"]):
+                    raise ValueError("reused output lacks matching promotion proof")
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                raise PublishError("stable output reuse requires matching retained promotion evidence") from exc
+            require_current_main_output(repo, project, source_sha, reused_output)
+            return None
+    if not plan.is_file() or not plan.stat().st_size:
+        return None
     if stable and decision.is_file():
         # CI owns the full proof validation. The publisher must not record
         # successful reuse when the validated archive has gone missing.

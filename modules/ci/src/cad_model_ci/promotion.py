@@ -10,12 +10,14 @@ import subprocess
 import tempfile
 
 
-from cad_model_build.plan import require_completed_build
+from cad_model_build.native import pull_runtime
+from cad_model_build.plan import plan_digest, require_completed_build
+from cad_model_build.publish import published_main_snapshot, require_current_main_output
 from cad_model_build.verification_paths import load_expectations, verification_path
 
 from .history import _json
 from .items import discover_models
-from .promotion_inputs import unchanged_cad_inputs
+from .promotion_inputs import check_published_main_inputs, unchanged_cad_inputs
 
 
 RECEIPT = "promotion-qualification.json"
@@ -550,6 +552,53 @@ def retain_reused_promotion(repo, project, reused):
     if destination.exists() or destination.is_symlink():
         raise ValueError("Promotion evidence destination already exists")
     staged.rename(destination)
+
+
+def reusable_main_output(repo, project, models, reused):
+    """Consider existing MAIN files only with already validated promotion proof."""
+    try:
+        if (reused["stable_source_sha"] != git(repo, "rev-parse", "HEAD")
+                or reused["receipt"]["source_tree"] != git(repo, "rev-parse", "HEAD^{tree}")):
+            return None, "published-main-source-mismatch"
+        if git(repo, "status", "--porcelain", "--untracked-files=all"):
+            return None, "published-main-dirty-source"
+        with published_main_snapshot(repo, project) as (scope, identity):
+            completed, reason = check_published_main_inputs(repo, scope, project, models)
+            if completed is None:
+                return None, reason
+            previous_image = _read_json(scope / "host-performance.json").get("runtime_image")
+            evidence = {**identity, "model_source_sha": completed["source_sha"],
+                        "completed_plan_sha256": plan_digest(completed)}
+        staged = repo / project.output_root / STABLE_REUSED
+        full_image = _read_json(staged / "host-performance.json").get("runtime_image")
+        if (not isinstance(previous_image, dict) or not previous_image.get("repo_digests")
+                or previous_image != full_image):
+            return None, "published-main-runtime-evidence-mismatch"
+        actual_image = pull_runtime(repo, project.solidcraft.image)
+        if previous_image != actual_image:
+            return None, "published-main-runtime-changed"
+        evidence["runtime_image"] = actual_image
+        require_current_main_output(repo, project, reused["stable_source_sha"], evidence)
+        return evidence, "complete-unchanged-main-output"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError,
+            RuntimeError, subprocess.SubprocessError):
+        return None, "published-main-evidence-unavailable"
+
+
+def retain_reused_main_output(repo, project, reused, evidence):
+    """Recheck full proof and freshness after all software tests pass."""
+    if (git(repo, "rev-parse", "HEAD") != reused["stable_source_sha"]
+            or git(repo, "rev-parse", "HEAD^{tree}") != reused["receipt"]["source_tree"]):
+        raise ValueError("Stable publication source changed after evidence selection")
+    if git(repo, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("Stable source checkout changed during tests")
+    staged = repo / project.output_root / STABLE_REUSED
+    validate_bundle(repo, staged, reused["receipt"], project)
+    if _read_json(staged / "host-performance.json").get("runtime_image") != evidence["runtime_image"]:
+        raise ValueError("Retained promotion runtime differs from reused MAIN output")
+    require_current_main_output(repo, project, reused["stable_source_sha"], evidence)
+    if (repo / project.output_root / project.stable_branch / "build-plan.json").exists():
+        raise ValueError("Reused MAIN output must not have a new build plan")
 
 
 def reusable_promotion(repo, project, modules, models):
