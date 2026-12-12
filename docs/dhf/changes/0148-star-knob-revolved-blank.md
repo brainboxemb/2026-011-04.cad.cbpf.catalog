@@ -52,3 +52,20 @@ Independent geometry: R27 head, R14 stem, crown R130, height 35, rim height 16; 
 Maintainer supplies tutorial Hole dialog and lower shoulder/edge screenshots (2026-12-12). The six-relief checkpoint passed CI 48995281236 (six saved edit transactions; CAD 4.24 s), TEST publication 48995342657 and Pages deployment 48995475330. Preserve that geometry and follow the subsequent operation sequence: axial Ø10 blind hole, 20 mm deep from the underside; R2 concave fillet at stem/head shoulder; equal-setback lower outside chamfer, 1 mm as provisionally interpreted from the earlier drawing. The hole dialog uses Simple, not a tapped-thread specification, and shows a 118° drill-point angle. S146 public Hole currently lacks a drill-point argument and produces a flat-bottom bore; this is a documented provisional difference, not a faithful reproduction of the drill tip. No thread modeled. Track drill-point parity and revolved edge provenance in the existing generic capability audit #947.
 
 Use the public Hole.at with explicit +Z inward direction, then fillet and chamfer as separate operations (not earlier profile changes). S146 named profile selectors are qualified for extrusions, not revolved circular edges. Use initial coordinate picks calculated with num() from the actual authored profile for the two exact intended edges. These are numeric selection snapshots, not driving dimensions; saved edit qualification must demonstrate retained feature selections. No raw commands or private helpers. Keep each of the four finishing dimensions editable. Preserve the full existing grip geometry verification and add independent bore, fillet/chamfer volume and dimensional checks. At nominal: add 77.918938415061 mm³ shoulder material, remove 42.935099599061 mm³ by bevel, remove 1570.796326794897 mm³ by blind cylinder; remaining 41762.77783307838 mm³. Stem straight wall from Z1 to Z14.165246824751605, bore R5 from Z0 to Z20. Verify all six relief axes, outer cylinder sweep, one closed body, flat blind floor, one hole/fillet/chamfer, previous edits and finishing edits/restoration. Retain all original limits. No final manufacturing acceptance. Draft TEST only.
+
+## Source review — maintainer corrections
+
+Status: planned source cleanup on the draft branch, not final model acceptance.
+
+| Current behavior | Intended behavior |
+| --- | --- |
+| One long build method | Separate turned blank, grip relief and finishing steps |
+| Explicit Z vector for the central bore | Use the documented inward surface direction |
+| Flat blind floor | 118-degree drill point, pending SCPF #1070 and CBPF #967 |
+| Fixed coordinate picks for shoulder and bottom | Semantic shoulder and outer bottom edge selection, pending CBPF #968 |
+
+S146 API records reviewed: Hole, Hole.at, Edges, fillet, chamfer, revolve and the model-authoring guide. Edges.from_faces(Faces.BOTTOM) selects all face boundaries, including the bore rim; it is not an outer-loop selector. Do not treat it as one. The final model must not use num() for selection. Until upstream support is qualified, retain the provisional finishing geometry only on the draft branch and do not accept it as finished.
+
+Requirements: R1 separate cohesive mechanical construction methods without changing the existing feature order. R2 omit the redundant drilling vector and retain the same inward bore. R3 retain all independent geometry and saved-edit checks, adding stem diameter and rim height edits to exercise the selected edges. R4 block final acceptance until the drill point and semantic edge selectors are qualified upstream.
+
+Verification: R1 review build() and exact operation counts; R2 check the same bore wall, floor and volume; R3 run the existing full Star Knob checks with unchanged limits and added edits; R4 inspect final source for zero numeric picks and verify drill cone and untouched bore rim after upstream adoption. No dependency upgrade, no permanent activation. Rollback: revert the source cleanup on the draft branch. The provisional chamfer dimension and drill-depth convention remain to be confirmed.
