@@ -15,3 +15,7 @@ The catalog was split from the fully qualified S107 `exp` lane of [the original 
 - Stable and development promotion follow the repository-local `/merge` policy.
 
 Read the [Repository and CI Architecture](site/content/architecture.md) for workflow diagrams, configuration ownership, selection rules, implementation links and publication. See [the repository plan](docs/plan.md), [agent guidance](AGENTS.md) and [model verification](docs/model-verification.md). Sheet-metal and drawing consumer work will continue here; unqualified models remain parked.
+
+## Open in CBPF Remote
+
+Open the catalog folder as the Explorer workspace, then use **File > Open Project** on the desired owner's `cbpf/proj.yml`. For example, `models/components/hub75_frame_coupler/cbpf/proj.yml` lists all ten public couplers in the Target dropdown. Single-entry models use schema 1; variant families use schema 2. Shared import paths are relative to the project file. The descriptors do not change CI model sources. Actual Run and Apply with project imports depend on a Remote version that supports these operations; legacy dotted imports still require review (see #119).

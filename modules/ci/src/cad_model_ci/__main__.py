@@ -13,6 +13,7 @@ from .config import current_branch, full_selection, load_build, load_project
 from .history import (changed_paths, last_successful_dev_sha,
                       successful_qualification_shas, toolchain_pin_update)
 from .items import discover_models, discover_modules, select
+from .project_descriptors import validate_project_descriptors
 from .promotion import (retain_dev_qualification, retain_full_dev_candidate, retain_full_publication,
                         retain_reused_main_output, retain_reused_promotion,
                         reusable_dev_qualification, reusable_main_output,
@@ -200,6 +201,7 @@ def main(argv=None) -> None:
 
     modules = discover_modules(repo, project)
     models = discover_models(repo, project)
+    validate_project_descriptors(repo, models)
     if args.qualification:
         source_sha = subprocess.check_output(
             ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
