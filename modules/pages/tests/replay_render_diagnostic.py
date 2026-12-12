@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import subprocess
+import shutil
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
@@ -58,8 +59,10 @@ class ReviewArtifactReplay(unittest.TestCase):
                             f"https://github.com/{REPOSITORY}.git", str(generated)],
                            env=env, check=True)
             git(generated, "fetch", "--depth=1", "--filter=blob:none", "origin", BASELINE)
-            git(generated, "sparse-checkout", "set", "dev")
+            git(generated, "sparse-checkout", "set", "dev", "test")
             git(generated, "checkout", "--detach", BASELINE)
+            if (generated / "test").exists():
+                shutil.rmtree(generated / "test")
             baseline_file = generated / "dev/build-plan.json"
             baseline_hash = digest(baseline_file)
             active_ids = {row["id"] for row in read(baseline_file)["models"]}
@@ -102,7 +105,10 @@ class ReviewArtifactReplay(unittest.TestCase):
 
             def overlay(candidate, label, run_id):
                 scope, plan, results = candidate
-                plan = {**plan, "review_run": {"id": run_id, "number": run_id, "attempt": 1}}
+                run = json.loads(subprocess.check_output(["gh", "api",
+                    f"repos/{REPOSITORY}/actions/runs/{run_id}"], text=True))
+                plan = {**plan, "review_run": {"id": run_id, "number": run["run_number"],
+                                              "attempt": run["run_attempt"]}}
                 _update_test_scope(worktree=generated, candidate_scope=scope,
                                    candidate_plan=plan, active_ids=active_ids,
                                    baseline_namespace="dev", results=results)
@@ -119,7 +125,7 @@ class ReviewArtifactReplay(unittest.TestCase):
                       base_url="https://example.invalid/test/", source_ref=plan["source_sha"],
                       source_repository=REPOSITORY)
                 detail = (destination / "models/star-knob-luxury/index.html").read_text()
-                self.assertIn(f"/actions/runs/{run_id}/attempts/1", detail)
+                self.assertIn(f"/actions/runs/{run_id}/attempts/{run['run_attempt']}", detail)
                 print("RENDER:", label, "53 variants, exact CI link", flush=True)
                 return {row["id"]: row for row in published["models"]}
 
