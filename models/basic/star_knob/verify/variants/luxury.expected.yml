@@ -1,0 +1,47 @@
+# Independent CadQuery/OCCT design reference, not measured candidate output.
+# R2 vertical grip fillets followed by R2 crown-perimeter fillet.
+# Adaptive volume integration at relative tolerance 1e-10 (see verification.md).
+# Unchanged 0.05 mm3 acceptance limit; measurement discrepancy remains open.
+tolerance_mm: 0.0001
+tolerance_mm3: 0.05
+
+bodies:
+  - closed: true
+    minimum: [-27, -24.88461676080757, 0]
+    maximum: [27, 24.88461676080758, 35]
+    volume_mm3: 41629.36791299992
+
+parameters:
+  overall_height_mm: {unit: "mm", value: 35}
+  head_diameter_mm: {unit: "mm", value: 54}
+  stem_diameter_mm: {unit: "mm", value: 28}
+  head_rim_height_mm: {unit: "mm", value: 16}
+  crown_radius_mm: {unit: "mm", value: 130}
+  relief_radius_mm: {unit: "mm", value: 17}
+  relief_inner_radius_mm: {unit: "mm", value: 22}
+  relief_extrusion_mm: {unit: "mm", value: 40}
+  bore_diameter_mm: {unit: "mm", value: 10}
+  bore_depth_mm: {unit: "mm", value: 20}
+  shoulder_fillet_mm: {unit: "mm", value: 2}
+  bottom_chamfer_mm: {unit: "mm", value: 1}
+  grip_side_fillet_mm: {unit: "mm", value: 2}
+  grip_top_fillet_mm: {unit: "mm", value: 2}
+
+cylindrical_walls:
+  - center_mm: [0, 0]
+    radius_mm: 14
+    z_interval_mm: [1, 14.165246824751605]
+  - center_mm: [0, 0]
+    radius_mm: 5
+    z_interval_mm: [0, 20]
+    blind_from: low
+
+native_commands:
+  "solid.revolve": 1
+  "solid.extrude": 1
+  "solid.pattern.circular": 1
+  "solid.hole": 1
+  "solid.fillet": 3
+  "solid.chamfer": 1
+
+model_checks: false
