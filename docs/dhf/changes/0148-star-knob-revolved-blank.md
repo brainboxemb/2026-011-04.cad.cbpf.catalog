@@ -17,3 +17,20 @@ Initial exact head `abaab4e5d55aa87319c00fdf8425b5712a0a89bc`, run 48959677741: 
 ## TEST candidate eligibility
 
 Full corrected R22 run 48961000297 passed (CAD 1.01 s, pipeline 15.44 s; two parameter edits). The existing rolling publisher excludes process-disabled owners. For review only, set `process: true` on this draft branch; do not merge. No model or verification inputs change. The owner-authorized TEST activation is tracked separately in #439 / Change 0149.
+
+## Review presentation checkpoint
+
+Change 0158 installs automatic TEST publication. The first automatic review
+used the unchanged R22 candidate, CI 48961996130 attempt 2, artifact
+16619134418, publication 48981025762 and Pages 48981080228.
+The TEST plan records the exact source and 52 public variants, including Star
+Knob; MAIN, DEV and EXP generated subtrees are unchanged by that publication.
+
+For the second review, add one orthographic side snapshot and its model-page
+caption so the crown and shoulder are easier to inspect. Use the existing
+model-local snapshot and extra-view contracts (HUB75 coupler and Flex Bench
+Dog). Select only Star Knob, no infrastructure tests, with the same full CAD
+verification. The geometry source, parameters and independent tolerances
+remain unchanged. Acceptance: one selected model; all existing checks pass;
+side.png is present and the TEST page shows the exact new source and image.
+The model remains a draft and is not accepted for DEV or MAIN.
