@@ -53,6 +53,19 @@ class EdgeGeometry:
         arm_x = inside_x + self.wall_mm
         top = inside_top + self.wall_mm
         bottom = inside_bottom - self.wall_mm
+        stock_body, body, outer = self._build_stock(half, arm_x, top, bottom)
+        support_z = -dims.EDGE_SCREW_IN_MM - dims.BUSHING_Z_MM
+        body = self._add_screw_supports(body, support_z)
+        body = body - self._rib_clearance(inside_x, inside_top, inside_bottom)
+        body = self._mounting_features(body, support_z)
+        body = self._rounded_ends(body, stock_body, half, outer, inside_x, inside_top, inside_bottom)
+        body = body + self._seam_guide()
+        if self.reference_pattern:
+            body = self._cut_reference_features(body, stock_body, arm_x, bottom)
+        body = self._tube_interface(body)
+        return body
+
+    def _build_stock(self, half, arm_x, top, bottom):
         # The stock half-width is always greater than the half-height:
         # dims.RIB_X_MM > (dims.EDGE_END_INNER_MM - dims.EDGE_END_REAR_MM) / 2.
         # Cancel the common fit and wall terms without freezing either.
@@ -76,22 +89,17 @@ class EdgeGeometry:
                    half-top, anchor=Anchor.BOTTOM).at(
                        y=(self.guide_depth_mm-self.base_depth_mm)/2, z=top+1)
         body = stock_body - clip
-        support_z = -dims.EDGE_SCREW_IN_MM - dims.BUSHING_Z_MM
-        body = self._add_screw_supports(body, support_z)
-        body = body - self._rib_clearance(inside_x, inside_top, inside_bottom)
-        body = self._mounting_features(body, support_z)
-        body = self._rounded_ends(body, stock_body, half, outer, inside_x, inside_top, inside_bottom)
-        body = body + self._seam_guide()
+        return stock_body, body, outer
+
+    def _cut_reference_features(self, body, stock_body, arm_x, bottom):
         # Optional rear measurement marks use the original stock face.
-        if self.reference_pattern:
-            body = cut_reference_marks(body, stock_body.front, self.base_depth_mm, (
-                (Axis.X, -1, 10), (Axis.X, 1, 10),
-                (Axis.Y, -1, 10), (Axis.Y, 1, 2),
-            ))
-            body = cut_edge_reference_holes(
-                body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
-            )
-        body = self._tube_interface(body)
+        body = cut_reference_marks(body, stock_body.front, self.base_depth_mm, (
+            (Axis.X, -1, 10), (Axis.X, 1, 10),
+            (Axis.Y, -1, 10), (Axis.Y, 1, 2),
+        ))
+        body = cut_edge_reference_holes(
+            body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
+        )
         return body
 
     def _build_rounded_blank(self, half, arm_x, top, bottom, outer, inner):
