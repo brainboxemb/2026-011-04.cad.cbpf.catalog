@@ -40,10 +40,16 @@ class CornerBracket:
     bolt_hole_edge_relief_mm = 0.2
 
     def build(self):
+        bracket = self._build_blank()
+        bracket = self._finish_inner_corner(bracket)
+        bracket = self._chamfer_outer_edges(bracket)
+        bracket = self._add_print_relief(bracket)
+        return self._cut_mounting_seats(bracket)
+
+    def _build_blank(self):
         wall = self.arm_height_mm
         horizontal = self.horizontal_arm_length_mm
         vertical = self.vertical_arm_length_mm
-        relief = self.elephant_foot_relief_mm
 
         # XZ sketch: Up = +Z, Right = +X. SolidCraft features create the bevels.
         # D <---------------- C
@@ -64,7 +70,9 @@ class CornerBracket:
         body = sketch.extrude(
             self.arm_width_mm, dir=Direction.BOTH, name="CornerBracket"
         )
+        return body
 
+    def _finish_inner_corner(self, body):
         match self.inner_corner_type:
             case CornerType.FILLET:
                 body = body.fillet(
@@ -82,7 +90,9 @@ class CornerBracket:
                 pass
             case _:
                 raise ValueError("Invalid inner corner type")
+        return body
 
+    def _chamfer_outer_edges(self, body):
         body = body.chamfer(
             self.outer_corner_chamfer_mm,
             edges=Edges.at_start("outer_vertical"),
@@ -105,7 +115,9 @@ class CornerBracket:
             ),
             name="side_bevel",
         )
+        return body
 
+    def _add_print_relief(self, body):
         # Continuous relief along the exposed perimeter of the mounting
         # faces, including the new edges created by the side bevel.
         # Let the chamfer operation resolve the intersecting corners.
@@ -121,11 +133,14 @@ class CornerBracket:
                 "inner_corner", faces=(Faces.FRONT, Faces.BACK)
             )
         body = body.chamfer(
-            relief,
+            self.elephant_foot_relief_mm,
             edges=print_edges,
             name="print_relief",
         )
+        return body
 
+    def _cut_mounting_seats(self, body):
+        wall = self.arm_height_mm
         # One revolved seat and a linear pattern per arm.
         # No separate tool body, overshoot, combine or mirror is intended.
         first = self.material_thickness_mm + self.bolt_offset_mm
