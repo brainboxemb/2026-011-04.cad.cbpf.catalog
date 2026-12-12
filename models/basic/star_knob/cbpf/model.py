@@ -152,18 +152,14 @@ def add_star_knob_drawing(model):
             ),
         ),
         dimensions=(
-            DrawingDimension.linear(
-                "top", (-27, 0, 32.165246824751605),
-                (27, 0, 32.165246824751605),
-                direction="horizontal", offset_mm=10, decimals=0,
+            DrawingDimension.radial(
+                "top", (27, 0, 32.165246824751605),
+                diameter=True, offset_mm=10, decimals=0,
             ),
             DrawingDimension.linear(
-                "front", (13, 0, 0), (0, 0, 35),
+                "front", (9.845244015121775, -25.141025641025642, 16.165246824751605),
+                (9.845244015121775, -25.141025641025642, 32.165246824751605),
                 direction="vertical", offset_mm=12, decimals=0,
-            ),
-            DrawingDimension.linear(
-                "front", (-14, 0, 5), (14, 0, 5),
-                direction="horizontal", offset_mm=-12, decimals=0,
             ),
         ),
     )
