@@ -174,9 +174,12 @@ flowchart TD
     C -- No --> E["All active owners; check receipt"]
     D --> F["Select changed items and impact"]
     F --> G["Tests and baseline CAD if selected"]
-    E --> G2["Tests and required CAD profile"]
+    G2["Tests and required CAD profile"]
     G --> H{"Completed build plan?"}
-    G2 --> H
+    E --> X{"Complete unchanged published MAIN output?"}
+    X -- Yes --> Y["All module tests; retain existing output"]
+    X -- No --> G2
+    Y --> I
     H -- No --> I["No CAD publication"]
     H -- Yes --> J["Check freshness and completion"]
     J --> K["Publish durable scope"]
@@ -186,8 +189,8 @@ flowchart TD
 | --- | --- | --- |
 | Guard | Request, event SHA, checkout, live ref → verified identity | Reject mismatch before selection. |
 | Select | Successful ordinary DEV ancestor + diff, or MAIN inventory → scope | DEV incremental, MAIN all active owners; missing safe history means full selection. |
-| Execute | Selected items and profile → results and plan | DEV baseline; MAIN full unless exact receipt permits baseline. |
-| Publish | Completed plan, host report and live ref → build branch commit | No plan means no CAD publication. Check plan digest, source, pins and mode; preserve sibling scopes. DEV updates selected output; MAIN replaces entire scope. |
+| Execute | Selected items and profile → results and plan | DEV baseline; MAIN full unless exact receipt permits baseline. Ordinary MAIN may retain a complete earlier build when the same receipt, immutable generated tree, permitted source changes and actual image all agree. |
+| Publish | Completed plan, host report and live ref → build branch commit | No plan means no CAD publication. Verified MAIN reuse instead rechecks source and generated MAIN tree and retains the original scope. Other builds check plan digest, source, pins and mode; preserve sibling scopes. DEV updates selected output; MAIN replaces entire scope. |
 | Dispatch | Successful ordinary permanent build → MAIN Pages workflow | Separate job; no PR or qualification dispatch. |
 
 Code: [source guard](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/src/cad_model_ci/workflow.py), [ordinary history](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/src/cad_model_ci/history.py), [selection](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/src/cad_model_ci/selection.py), [publisher](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/src/cad_model_build/publish.py). Tests: [guard](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/tests/test_workflow.py), [history](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/tests/test_history.py), [publication](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/tests/test_publish.py). Cancelled DEV runs do not advance the successful ordinary baseline.

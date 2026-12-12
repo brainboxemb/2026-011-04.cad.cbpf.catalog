@@ -14,7 +14,8 @@ from .history import (changed_paths, last_successful_dev_sha,
                       successful_qualification_shas, toolchain_pin_update)
 from .items import discover_models, discover_modules, select
 from .promotion import (retain_dev_qualification, retain_full_dev_candidate, retain_full_publication,
-                        retain_reused_promotion, reusable_dev_qualification,
+                        retain_reused_main_output, retain_reused_promotion,
+                        reusable_dev_qualification, reusable_main_output,
                         reusable_promotion, write_receipt)
 from .runner import execute
 from .selection import changed_selection, expand_model_dependents
@@ -219,6 +220,7 @@ def main(argv=None) -> None:
     selected_models = select(models, selection.models)
     reused_dev = None
     reused = None
+    reused_output = None
     if (not args.qualification and project.forge.snapshot
             and branch == project.development_branch
             and os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
@@ -233,10 +235,23 @@ def main(argv=None) -> None:
             and branch == project.stable_branch
             and os.environ.get("GITHUB_EVENT_NAME") in {"push", "workflow_dispatch"}):
         reused, reason = reusable_promotion(repo, project, selected_modules, selected_models)
+        output_reason = "no-complete-promotion-proof"
         if reused is not None:
             selection = replace(selection, verification="baseline")
-        decision = {"verification": selection.verification, "reason": reason,
-                    "reused": reused}
+            reused_output, output_reason = reusable_main_output(repo, project, selected_models, reused)
+            if reused_output is not None:
+                selection = replace(selection, tasks=("test",), models=())
+                selected_models = ()
+            elif output_reason == "published-main-runtime-changed":
+                # We observed a new image, so the earlier full proof no
+                # longer establishes the design on the current runtime.
+                selection = replace(selection, verification="full")
+                reason = "promotion-runtime-changed"
+                reused = None
+        decision = {"verification": "reuse-pending" if reused_output is not None else selection.verification,
+                    "reason": reason,
+                    "reused": reused, "publication_reason": output_reason,
+                    "reused_publication": None}
         path = repo / project.output_root / "stable-publication-verification.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(decision, indent=2) + "\n", encoding="utf-8")
@@ -282,7 +297,13 @@ def main(argv=None) -> None:
     else:
         write_receipt(repo, project, branch, selection, selected_modules, selected_models,
                       reused_dev=reused_dev)
-        if reused is not None:
+        if reused_output is not None:
+            retain_reused_main_output(repo, project, reused, reused_output)
+            decision = {**decision, "verification": "reused",
+                        "reused_publication": reused_output}
+            path.write_text(json.dumps(decision, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps(decision, indent=2), flush=True)
+        elif reused is not None:
             retain_reused_promotion(repo, project, reused)
         retain_full_publication(repo, project, branch, selection, selected_modules, selected_models)
         retain_full_dev_candidate(repo, project, branch, selection, selected_modules,

@@ -354,6 +354,10 @@ class PublishScopeTests(unittest.TestCase):
                 self.assertEqual([r["id"] for r in durable["models"]], ["box"])
                 self.assertTrue((candidate / "models/box-marked-check/model.sc").is_file())
                 self.assertEqual(len(plan["models"]), 2)
+                completed = scope / "completed-build-plan.json"
+                self.assertEqual(completed.read_bytes(), (candidate / "build-plan.json").read_bytes())
+                self.assertEqual([row["id"] for row in json.loads(completed.read_text())["models"]],
+                                 ["box", "box-marked-check"])
 
 
 class PermanentPublicationTests(unittest.TestCase):
@@ -497,6 +501,18 @@ class LocalGitPublicationTests(unittest.TestCase):
                 plan = json.loads(self.show(f"{namespace}/build-plan.json"))
                 self.assertEqual(plan["source_ref"], source)
                 self.assertEqual([row["id"] for row in plan["models"]], ["a", "b"])
+                original = self.repo / "build" / namespace / "build-plan.json"
+                retained = json.loads(self.show(f"{namespace}/completed-build-plan.json"))
+                self.assertEqual(retained, json.loads(original.read_text()))
+                self.assertEqual([row["id"] for row in retained["models"]], list(ids))
+                self.assertNotIn("review_run", retained)
+                self.assertEqual(
+                    self.git(self.remote, "rev-parse",
+                             f"refs/heads/build:{namespace}/completed-build-plan.json"),
+                    self.git(self.repo, "hash-object", str(original)))
+                completion = json.loads(self.show(f"{namespace}/host-performance.json"))
+                self.assertEqual(completion["plan_sha256"], plan_digest(retained))
+                self.assertEqual(completion["variant_count"], len(ids))
                 if review is not None:
                     self.assertEqual({key: plan["review_run"][key] for key in review}, review)
                     self.assertEqual(plan["review_run"]["candidate_plan_sha256"],
@@ -567,6 +583,26 @@ class LocalGitPublicationTests(unittest.TestCase):
         published = json.loads(self.show("main/build-plan.json"))
         self.assertEqual(published["verification"], "baseline")
         self.assertEqual([row["id"] for row in published["models"]], ["a", "b"])
+
+    def test_incremental_publication_replaces_completed_plan_not_public_inventory(self):
+        scope = self.repo / "build/dev"
+        self.materialize(scope, "dev", "dev", ("a",), "first")
+        publish_permanent(repo=self.repo, namespace="dev", source_ref="dev", source_sha=self.sha)
+        first = json.loads(self.show("dev/completed-build-plan.json"))
+        self.assertEqual([row["id"] for row in first["models"]], ["a"])
+
+        shutil.rmtree(scope)
+        self.materialize(scope, "dev", "dev", ("b",), "second")
+        publish_permanent(repo=self.repo, namespace="dev", source_ref="dev", source_sha=self.sha)
+        second = json.loads(self.show("dev/completed-build-plan.json"))
+        self.assertEqual([row["id"] for row in second["models"]], ["b"])
+        public = json.loads(self.show("dev/build-plan.json"))
+        self.assertEqual([row["id"] for row in public["models"]], ["a", "b"])
+        self.assertEqual(self.show("dev/models/a/model.sc"), "first-a")
+        self.assertEqual(self.show("dev/models/b/model.sc"), "second-b")
+        report = json.loads(self.show("dev/host-performance.json"))
+        self.assertEqual(report["plan_sha256"], plan_digest(second))
+        self.assertEqual(report["variant_count"], 1)
 
     def test_exp_replaces_only_its_scope_on_real_git_remote(self):
         before = self.trees()
