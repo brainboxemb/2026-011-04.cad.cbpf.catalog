@@ -487,6 +487,26 @@ def verify(
                     f"{page_path}: missing rendered supplementary source file {name}"
                 )
 
+        review = row.get("review")
+        if review is not None:
+            if namespace != "test" or review.get("source_sha") != plan["source_sha"]:
+                raise PagesVerificationError("Invalid TEST review identity")
+            preview = review.get("preview")
+            if preview not in {"current", "stale", "unavailable"}:
+                raise PagesVerificationError("Invalid TEST preview status")
+            if ("TEST review" not in html or f"Build: {review['build_status']}" not in html
+                    or f"Verification: {review['verification_status']}" not in html):
+                raise PagesVerificationError(f"{variant_id}: missing TEST review status")
+            if preview == "stale" and ("Preview from an earlier source" not in html
+                    or not row.get("built_source_sha")):
+                raise PagesVerificationError(f"{variant_id}: stale preview has no provenance")
+            if preview == "unavailable":
+                if (row.get("commands") is not None or any(row["native"].values())
+                        or row.get("drawings") or row.get("snapshots")
+                        or row.get("built_source_sha")
+                        or "No durable model preview is available." not in html):
+                    raise PagesVerificationError(f"{variant_id}: unavailable preview claims artifacts")
+                continue
         commands = row.get("commands")
         if not isinstance(commands, str) or not commands:
             raise PagesVerificationError(f"{variant_id}: missing command path")
