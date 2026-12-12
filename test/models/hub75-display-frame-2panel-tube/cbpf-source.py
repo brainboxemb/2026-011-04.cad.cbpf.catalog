@@ -1,6 +1,6 @@
 """Fixed-Medium rail frame with plain couplers and Free clamps."""
-from cbpf import assembly
-from models.subassemblies.hub75_display_frame_2panel.cbpf.display_frame import DisplayFrameGeometry
+from cbpf import *
+from hub75_display_frame import DisplayFrameGeometry
 
 
 @assembly

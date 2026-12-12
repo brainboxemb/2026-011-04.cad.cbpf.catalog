@@ -3,3 +3,16 @@ id: plate
 builder: forge
 source: cbpf/model.py
 process: true
+
+verification:
+  model:
+    - test_parameter_sequence
+    - test_length
+    - test_width
+    - test_fillet
+    - test_hole_diameter
+    - test_hole_spacing_x
+    - test_hole_spacing_y
+    - test_combined_parameters
+  regression:
+    - test_combined_parameters

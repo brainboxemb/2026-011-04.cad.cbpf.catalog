@@ -1,11 +1,7 @@
 """Standalone presentation of the reusable SimpleMFT component."""
-from SimpleMFT import SimpleMFT
+from cbpf import Material
+from simple_mft import SimpleMFT
 
-# Material selection belongs to the standalone consumer, not the geometry.
-MDF = {
-    "name": "MDF",
-    "density_g_cm3": 0.70,
-    "color": "#C8A46A",
-}
+MDF = Material("MDF", density_g_cm3=0.70, color="#C8A46A")
 
-model = SimpleMFT(material=MDF)
+model = SimpleMFT.with_material(MDF)()

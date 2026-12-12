@@ -1,14 +1,14 @@
 purpose: [example]
 section: components
 group: mft
-source_files: [cbpf/component.py, cbpf/materials.py]
+source_files: [cbpf/component.py, cbpf/profiles.py, cbpf/materials.py]
 variants:
   guide-rail:
     priority: 40
-    title: GuideRail — Festool profile
+    title: Guide Rail — Festool profile
     tagline: Parametric guide rail using the detailed Festool reference extrusion
     description: >
-      The generic GuideRail component with its default Festool profile. The
+      The generic guide rail component with its default Festool profile. The
       aluminium cross-section comes from the FS 1400/2 STEP reference and is
       calibrated to the TSO measured 184.20 × 10.50 mm envelope. Only rail
       length is a native CAD parameter.
@@ -21,7 +21,7 @@ variants:
     warning:
       title: WARNING — measured/reference geometry, not an official specification
       body: >
-        The dimensions used to calibrate this GuideRail profile are based on
+        The dimensions used to calibrate this guide rail profile are based on
         measurements published by TSO Products. They have not been independently
         verified against a physical rail or an official manufacturer drawing.
         The detailed profile shape also comes from third-party STEP/reference
@@ -29,8 +29,8 @@ variants:
         as verified manufacturing geometry or authoritative Festool dimensions.
   guide-rail-makita:
     priority: 50
-    title: GuideRail — Makita profile
-    tagline: The same GuideRail component with the Makita 199141-8 profile
+    title: Guide Rail — Makita profile
+    tagline: The same guide rail component with the Makita 199141-8 profile
     description: >
       A second fixed cross-section of the generic GuideRail component. The
       aluminium shape comes from the Makita 199141-8 STEP reference and is

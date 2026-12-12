@@ -1,0 +1,41 @@
+schema: 1
+id: wood-leddisplay-v2
+builder: forge
+variants:
+  - id: wood-leddisplay-v2
+    source: cbpf/model.py
+  - id: wood-leddisplay-v2-detailed
+    source: cbpf/detailed.py
+process: true
+dependencies:
+  - corner-bracket
+  - hub75-panel
+
+# Dependencies import Python source; no generated artifacts are consumed.
+execution_dependencies: []
+
+snapshot:
+  camera:
+    target: [0, 28, 234]
+    yaw: -0.40
+    pitch: 0.25
+    distance: 1100
+    fov: 0
+
+snapshots:
+  - name: exploded.png
+    exploded_view: Assembly review
+    camera:
+      target: [0, -300, 234]
+      yaw: -1.20
+      pitch: 0.30
+      distance: 2050
+      fov: 0
+  - name: rear-exploded.png
+    exploded_view: Assembly review
+    camera:
+      target: [0, -300, 234]
+      yaw: 1.94
+      pitch: 0.30
+      distance: 2050
+      fov: 0

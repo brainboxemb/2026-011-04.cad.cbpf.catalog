@@ -13,7 +13,10 @@ support frame:
 - the top bracket face is flush with the future MFT underside plane at Z=0.
 
 The first two round rail perforations are used as the bracket fixing datum:
-12.5 mm and 62.5 mm from each rail end.
+12.5 mm and 62.5 mm from each rail end. Both linked rail occurrences now
+share one editable length and one native transverse-cut switch. Each nominal
+150 mm rail has three rounds, two longitudinal slots and one transverse slot;
+the unchanged historical reference retains four openings.
 
 The MFT underside screw position and all non-rail bracket dimensions remain
 provisional until the real worktop/hardware are measured.

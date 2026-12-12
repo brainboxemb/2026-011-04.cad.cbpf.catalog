@@ -1,5 +1,5 @@
 """CornerBracket catalog entry (chamfer inner corner)."""
 
-import CornerBracket
+import corner_bracket
 
-model = CornerBracket.CornerBracket(inner_corner_type=CornerBracket.CornerType.CHAMFER)
+model = corner_bracket.CornerBracket(inner_corner_type=corner_bracket.CornerType.CHAMFER)

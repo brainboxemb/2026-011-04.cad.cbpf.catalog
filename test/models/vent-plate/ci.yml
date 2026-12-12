@@ -3,3 +3,16 @@ id: vent-plate
 builder: forge
 source: cbpf/model.py
 process: true
+
+verification:
+  model:
+    - test_parameter_sequence
+    - test_row_count
+    - test_pitch
+    - test_thickness
+    - test_length
+    - test_width
+    - test_fillet
+    - test_combined_parameters
+  regression:
+    - test_combined_parameters

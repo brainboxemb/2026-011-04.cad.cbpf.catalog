@@ -1,29 +1,54 @@
-"""Simple MFT with reusable rails and two installed left corner sets."""
+"""Simple MFT work surface, guide and installed left support corners."""
+
 from cbpf import BOTTOM, Box, Material, assembly, component
 
-from SimpleMFT import SimpleMFT
-from FlexBenchDog import FlexBenchDog
-from MountingRailM8 import MountingRailM8
+from flex_bench_dog import FlexBenchDog
+from mounting_rail_m8 import (
+    MountingRailM8, PROFILE_HEIGHT_MM, PROFILE_WIDTH_MM,
+)
+from simple_mft import SimpleMFT
 from mft_rail_corner_bracket import MFTRailCornerBracket
 from mft_rail_corner_insert import MFTRailCornerInsert
 from models.components.guide_rail.cbpf.component import GuideRail, GuideRailProfile
 from models.components.guide_rail.cbpf.materials import ALUMINIUM
+from models.components.guide_rail.cbpf.profiles import FESTOOL_WIDTH_MM
 
 MDF = Material("MDF", density_g_cm3=0.70, color="#C8A46A")
 STEEL = Material("Galvanized steel", density_g_cm3=7.85, color="#9EA6AA")
 PETG = Material("PETG prototype", density_g_cm3=1.27, color="#30343B")
 
+# Assembly layout: XY centered on the perforated worktop; underside Z=0.
 WORKTOP_WIDTH_MM = 805
 WORKTOP_DEPTH_MM = 555
 DOG_PITCH_MM = 76
 SUPPORT_LENGTH_MM = 1000
-PROFILE_DEPTH_MM = 18
-PROFILE_WIDTH_MM = 27
-GUIDE_WIDTH_MM = 184.2
+
+# Rail local Z is horizontal depth; local X becomes vertical when installed.
+RAIL_START_X_MM = -WORKTOP_WIDTH_MM / 2 + PROFILE_HEIGHT_MM
+RAIL_SIDE_Y_MM = WORKTOP_DEPTH_MM / 2 - PROFILE_HEIGHT_MM
+RAIL_CENTER_Z_MM = -PROFILE_WIDTH_MM / 2
+CROSS_LENGTH_MM = WORKTOP_DEPTH_MM - 2 * PROFILE_HEIGHT_MM
+
+# Retain the accepted corner placements. The bracket has a 6 mm support
+# foot below the rail; the insert has 0.2 mm bottom and top clearances.
+BRACKET_FOOT_MM = 6
+INSERT_END_CLEARANCE_MM = 0.2
+BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
+INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
+
+# The guide section starts at its local X=0, not its center.
+GUIDE_CENTER_X_MM = 414
+
+# Cross-rail opening stations measured from its lower end, selected for
+# the upper bracket's two fixings. Its X arm faces back along world -Y.
+UPPER_TRANSVERSE_STATION_MM = 487.5
+UPPER_ROUND_STATION_MM = 462.5
 
 
 @component
 class SimpleMFTRightExtension:
+    """Plain right-hand extension with its underside at local Z=0."""
+
     width_mm = 195
     depth_mm = 555
     thickness_mm = 18
@@ -34,70 +59,88 @@ class SimpleMFTRightExtension:
 
 @assembly
 class SimpleMFTAssembly:
+    """Install a 1 m work surface, three outward-facing rails and guide."""
+
     worktop_thickness_mm = 18
     guide_rail_length_mm = 800
 
     def build(self):
+        """Install the components in a single assembly coordinate frame."""
+        self._work_surface()
+        self._guide()
+        self._support_rails()
+        self._left_corners()
+        self._bench_dog()
+
+    def _work_surface(self):
+        """Keep the original perforated top centered; extend only to the right."""
         SimpleMFT.with_material(MDF).instance(
-            name="Worktop", thickness_mm=self.worktop_thickness_mm,
+            name="Worktop",
+            width_mm=WORKTOP_WIDTH_MM,
+            depth_mm=WORKTOP_DEPTH_MM,
+            hole_pitch_mm=DOG_PITCH_MM,
+            thickness_mm=self.worktop_thickness_mm,
         ).at()
 
         extension_width_mm = SUPPORT_LENGTH_MM - WORKTOP_WIDTH_MM
         SimpleMFTRightExtension.with_material(MDF).instance(
-            name="Right extension", width_mm=extension_width_mm,
-            depth_mm=WORKTOP_DEPTH_MM, thickness_mm=self.worktop_thickness_mm,
+            name="Right extension",
+            width_mm=extension_width_mm,
+            depth_mm=WORKTOP_DEPTH_MM,
+            thickness_mm=self.worktop_thickness_mm,
         ).at(x=WORKTOP_WIDTH_MM / 2 + extension_width_mm / 2)
 
+    def _guide(self):
+        """Center the guide at X=414 and seat it on the worktop."""
         GuideRail.with_material(ALUMINIUM).instance(
-            name="Guide rail", profile=GuideRailProfile.FESTOOL,
+            name="Guide rail",
+            profile=GuideRailProfile.FESTOOL,
             length_mm=self.guide_rail_length_mm,
-        ).at(x=414 - GUIDE_WIDTH_MM / 2, z=self.worktop_thickness_mm)
+        ).at(x=GUIDE_CENTER_X_MM - FESTOOL_WIDTH_MM / 2, z=self.worktop_thickness_mm)
 
-        rail_x_mm = -WORKTOP_WIDTH_MM / 2 + PROFILE_DEPTH_MM
-        rail_y_mm = WORKTOP_DEPTH_MM / 2 - PROFILE_DEPTH_MM
-        rail_z_mm = -PROFILE_WIDTH_MM / 2
-
-        # Both long rails share one definition; local +Y maps to world +X.
-        # Full-repeat counts remain explicit until CBPF #175/#594 are resolved.
+    def _support_rails(self):
+        """Install linked long rails and the separate left cross rail."""
+        # Both long rails run along +X, with their C-openings facing out.
         rail = MountingRailM8.with_material(STEEL)
         rail.instance(
             name="Upper rail", length_mm=SUPPORT_LENGTH_MM,
-            repeat_count=10, repeat_pitch_mm=100,
-        ).at(x=rail_x_mm, y=rail_y_mm, z=rail_z_mm, rotation=(0, -90, -90))
+        ).at(x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=RAIL_CENTER_Z_MM,
+             rotation=(0, -90, -90))
         rail.instance(
             name="Lower rail", length_mm=SUPPORT_LENGTH_MM,
-            repeat_count=10, repeat_pitch_mm=100,
-        ).at(x=rail_x_mm, y=-rail_y_mm, z=rail_z_mm, rotation=(0, 90, -90))
+        ).at(x=RAIL_START_X_MM, y=-RAIL_SIDE_Y_MM, z=RAIL_CENTER_Z_MM,
+             rotation=(0, 90, -90))
         rail.instance(
-            name="Left rail", length_mm=WORKTOP_DEPTH_MM - 2 * PROFILE_DEPTH_MM,
-            repeat_count=5, repeat_pitch_mm=100,
-        ).at(x=rail_x_mm, y=-rail_y_mm, z=rail_z_mm, rotation=(0, -90, 0))
+            name="Left rail", length_mm=CROSS_LENGTH_MM,
+        ).at(x=RAIL_START_X_MM, y=-RAIL_SIDE_Y_MM, z=RAIL_CENTER_Z_MM,
+             rotation=(0, -90, 0))
 
-        # Reuse the qualified two-rail corner interface, not the short test rails.
+    def _left_corners(self):
+        """Fit two brackets and two linked inserts at the rail intersections."""
         bracket = MFTRailCornerBracket.with_material(PETG)
         insert = MFTRailCornerInsert.with_material(PETG)
-        bracket.instance(name="Lower left bracket").at(
-            x=rail_x_mm, y=-rail_y_mm, z=-33,
+        bracket.instance(name="Lower left bracket", foot_thickness_mm=BRACKET_FOOT_MM).at(
+            x=RAIL_START_X_MM, y=-RAIL_SIDE_Y_MM, z=BRACKET_Z_MM,
         )
         insert.instance(name="Lower left insert").at(
-            x=rail_x_mm, y=-rail_y_mm, z=-26.8,
+            x=RAIL_START_X_MM, y=-RAIL_SIDE_Y_MM, z=INSERT_Z_MM,
         )
 
-        # At the opposite end of the cross rail the pattern phase differs.
-        # The upper X arm faces -Y, using a transverse slot and round hole
-        # at 31.5 and 56.5 mm from that end. Its long-rail arm stays standard.
-        cross_length_mm = WORKTOP_DEPTH_MM - 2 * PROFILE_DEPTH_MM
+        # At the opposite end the opening pattern is not end-symmetric.
+        # Only the X arm needs different fixing stations.
         bracket.instance(
             name="Upper left bracket",
-            rail_hole_first_x_mm=cross_length_mm - 487.5,
-            rail_hole_second_x_mm=cross_length_mm - 462.5,
-        ).at(x=rail_x_mm, y=rail_y_mm, z=-33, rotation=(0, 0, -90))
+            foot_thickness_mm=BRACKET_FOOT_MM,
+            rail_hole_first_x_mm=CROSS_LENGTH_MM - UPPER_TRANSVERSE_STATION_MM,
+            rail_hole_second_x_mm=CROSS_LENGTH_MM - UPPER_ROUND_STATION_MM,
+        ).at(x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=BRACKET_Z_MM, rotation=(0, 0, -90))
         insert.instance(name="Upper left insert").at(
-            x=rail_x_mm, y=rail_y_mm, z=-26.8, rotation=(0, 0, -90),
+            x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=INSERT_Z_MM, rotation=(0, 0, -90),
         )
 
-        # The installed representation is the accepted nominal fit geometry,
-        # not a simulation of the free stem's elastic deformation.
+    def _bench_dog(self):
+        """Seat the installed dog at grid column +4, row -3."""
+        # Nominal installed fit, not a simulation of elastic deformation.
         FlexBenchDog.instance(name="Bench dog", installed=1).at(
             x=4 * DOG_PITCH_MM, y=-3 * DOG_PITCH_MM,
             z=self.worktop_thickness_mm,
@@ -105,3 +148,22 @@ class SimpleMFTAssembly:
 
 
 model = SimpleMFTAssembly()
+
+# Assembly review separates the physical layers without moving the installed
+# components. Fixed world-space offsets are presentation distances in mm.
+model.with_exploded_view(
+    "Assembly review",
+    moves=[
+        (model.child("Worktop"), (0, 0, 140)),
+        (model.child("Right extension"), (150, 0, 140)),
+        (model.child("Guide rail"), (300, 0, 530)),
+        (model.child("Bench dog"), (0, -180, 550)),
+        (model.child("Upper rail"), (0, 500, -470)),
+        (model.child("Lower rail"), (0, -220, 0)),
+        (model.child("Left rail"), (-170, 0, 0)),
+        (model.child("Lower left bracket"), (-310, -210, -75)),
+        (model.child("Upper left bracket"), (-310, 210, -405)),
+        (model.child("Lower left insert"), (-230, -145, -30)),
+        (model.child("Upper left insert"), (-230, 145, -250)),
+    ],
+)

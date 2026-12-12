@@ -3,23 +3,23 @@ section: components
 group: display-frame
 priority: 28
 title: HUB75 Tube Clamp — Free
-tagline: Native printable female-slot and male-dovetail tube clamps
+tagline: Printable female-slot and male-dovetail tube clamps
 source_files:
-  - cbpf/common.py
+  - cbpf/hub75_tube_clamp_geometry.py
 description: >
-  Both physical clamp variants use one shared exact open ring with rounded lips.
-  The native Free state derives its bore from tube diameter and interference.
+  Both clamp variants share a 270-degree open ring with rounded lips.
+  The Free state derives its bore from tube diameter and interference.
   Installed deformation and parent assembly fit are not yet qualified.
 variants:
   hub75-tube-clamp:
     title: HUB75 Tube Clamp — Female Slot (Free)
-    tagline: Native printable clamp with receiving slide slot
+    tagline: Printable clamp with receiving slide slot
     description: >
       Original Free print geometry with a rounded back, rounded receiving slot,
       1 mm end stop and the original parent 0.14 mm slot-entry chamfer.
       The two editable lengths are tube_d_mm and clamp_interference_mm.
     parameters: Ø10 tube; 0.4 mm interference; derived Ø9.6 bore; 2 mm wall; 12 mm ring width; 16 mm slide run
-    source_files: [cbpf/female_component.py]
+    source_files: [cbpf/hub75_tube_clamp_female.py]
     stages:
       - Extrude the common four-arc ring profile
       - Join the rounded integrated slide back
@@ -27,13 +27,13 @@ variants:
       - Chamfer the entry with tangent propagation
   hub75-tube-clamp-male:
     title: HUB75 Tube Clamp — Male Dovetail (Free)
-    tagline: Native printable clamp with protruding male dovetail
+    tagline: Printable clamp with protruding male dovetail
     description: >
       The second physical interface uses the same Free ring and only the
       final active male geometry; suppressed female and trial features
       are excluded. Installed deformation is a separate design gate.
     parameters: Ø10 tube; 0.4 mm interference; derived Ø9.6 bore; 12 mm head; 10.8 mm neck; 16 mm dovetail run; 0.4 mm flat groove bottoms
-    source_files: [cbpf/male_component.py]
+    source_files: [cbpf/hub75_tube_clamp_male.py]
     stages:
       - Extrude the common four-arc ring profile
       - Join the final symmetric 14-segment male profile

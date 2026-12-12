@@ -1,5 +1,5 @@
 """CornerBracket catalog entry (fillet inner corner)."""
 
-import CornerBracket
+import corner_bracket
 
-model = CornerBracket.CornerBracket()
+model = corner_bracket.CornerBracket()

@@ -1,0 +1,59 @@
+purpose: [example]
+section: assemblies
+group: display-case
+priority: 40
+title: Wood LED Display V1
+source_files:
+  - cbpf/wood_display_v1.py
+  - cbpf/wood_display_v1_assemblies.py
+  - cbpf/wood_display_v1_parts.py
+  - cbpf/wood_display_v1_materials.py
+tagline: Parametrized 12 mm plywood box, eight brackets and one GlassStrip type
+description: >
+  One clearly parametrized assembly: five lightweight HUB75 modules, 12 mm
+  sidewalls/bottom/roof, 9 mm attached rear, 4 mm glass and four
+  straight-mitred wooden retainers from one GlassStrip class. The roof extends
+  10 mm in front and 1 mm beyond the attached rear sheet. Eight printed corner
+  brackets share the CornerBracket definition.
+parameters: Outer 868 × 386 mm; 12 mm ply, 9 mm rear; roof 10/1 mm overhang; eight brackets
+stages:
+  - Define one central parameter set and the wooden component types
+  - Place five lightweight HUB75 panel occurrences on the 160 mm grid
+  - Place 12 mm sidewalls, R4 bottom and roof with 10/1 mm overhang
+  - Attach the 9 mm back board and place the 4 mm window behind the strips
+  - Create two length variants of one GlassStrip type and place four mitred pieces
+  - Place eight shared CornerBracket occurrences, front and rear
+
+variants:
+  wood-leddisplay-v1:
+    title: Wood LED Display V1
+    tagline: Lightweight panel envelopes for cabinet layout
+    aliases: [hub75-wood-frame]
+    extra_views:
+      title: Assembly views
+      items:
+        - kind: build
+          src: exploded.png
+          alt: Exploded V1 cabinet showing the glazing, window, panels, frame and corner brackets
+          caption: Assembly review — glazing and panel groups separated from the cabinet
+  wood-leddisplay-v1-detailed:
+    title: Wood LED Display V1 — Detailed
+    tagline: Purchased panel housings and rear connector envelopes
+    description: >
+      The same V1 cabinet with five linked Detailed HUB75 panels. The
+      LED faces, grid and cabinet geometry are unchanged. Housing,
+      mounting features, locator pins and connector envelopes are
+      visible when inspecting the panel bodies. No mating plugs,
+      wiring or mounting hardware are specified.
+    parameters: Same twelve cabinet inputs; fixed purchased panel dimensions
+    extra_views:
+      title: Assembly views
+      items:
+        - kind: build
+          src: exploded.png
+          alt: Exploded V1 cabinet showing the glazing, window, panels, frame and corner brackets
+          caption: Assembly review — glazing and panel groups separated from the cabinet
+        - kind: build
+          src: rear-exploded.png
+          alt: Rear exploded view of V1 showing the detailed panel housings and connector envelopes
+          caption: Rear review — purchased panel backs and connector envelopes

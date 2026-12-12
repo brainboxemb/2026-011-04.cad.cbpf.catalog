@@ -1,7 +1,11 @@
 schema: 1
 id: wood-leddisplay-v1
 builder: forge
-source: cbpf/model.py
+variants:
+  - id: wood-leddisplay-v1
+    source: cbpf/model.py
+  - id: wood-leddisplay-v1-detailed
+    source: cbpf/detailed.py
 process: true
 dependencies:
   - corner-bracket
@@ -17,3 +21,21 @@ snapshot:
     pitch: 0.25
     distance: 1020
     fov: 0
+
+snapshots:
+  - name: exploded.png
+    exploded_view: Assembly review
+    camera:
+      target: [0, -300, 193]
+      yaw: -1.20
+      pitch: 0.30
+      distance: 2000
+      fov: 0
+  - name: rear-exploded.png
+    exploded_view: Assembly review
+    camera:
+      target: [0, -300, 193]
+      yaw: 1.94
+      pitch: 0.30
+      distance: 2000
+      fov: 0

@@ -1,5 +1,5 @@
 purpose: [example]
-source_files: [cbpf/MountingRailM8.py]
+source_files: [cbpf/mounting_rail_m8.py]
 section: components
 group: mft
 priority: 30
@@ -7,22 +7,22 @@ title: Mounting Rail M8
 tagline: 250 mm 27/18 perforated sheet rail, product-aligned from one end and folded opening-up
 description: >
   A reusable light mounting-rail component authored in fabrication order as
-  native sheet metal: developed flat blank, four source perforations, one
-  repeated native feature pattern and four 90-degree folds. The supplied
+  native sheet metal: developed flat blank, independent round and slot sketch patterns, physical sheet cuts and four
+  90-degree folds. The supplied
   DRESSELHAUS/HORNBACH product establishes 1000 mm length, galvanized steel,
   M8 use and 1.25 mm thickness. The 27 × 18 mm section and perforation
   dimensions use a generic published 27/18 rail reference and are not claimed
-  as DRESSELHAUS manufacturing dimensions. Current minimum length is 100 mm;
-  repeat count is explicit pending CBPF #175/#594.
-parameters: 250 mm default length; first round opening 12.5 mm from Y=0; 2 repeat units at editable 100 mm repeat pitch; fixed 27 × 18 × 1.25 mm reference section; 15 mm opening; R1.25/K0.40 bend rule
+  as DRESSELHAUS manufacturing dimensions. The rail is length-driven over 50–2000 mm, with complete openings and an
+  explicitly suppressed transverse cut when the first transverse slot does not fit.
+parameters: 250 mm default length (only editable input); first round opening 12.5 mm from Y=0; fixed 100 mm product repeat; fixed 27 × 18 × 1.25 mm reference section; 15 mm opening; R1.25/K0.40 bend rule
 stages:
   - Local orientation — +Y from the product-pattern start side, perforated back web below, C-opening toward +Z
   - Flat development — native sheet blank developed for the 27 × 18 mm formed section and 15 mm opening
-  - Repeat source — four native cuts while flat: round, longitudinal slot, round, transverse slot
-  - Native pattern — one Rectangular Pattern repeats all four source features together
+  - Round and longitudinal openings — two independent native sketch patterns in one physical cut
+  - Transverse slots — positive-count native sketch pattern and explicit conditional cut suppression
   - Lip folds — two native 90-degree folds form the free C-profile lips
   - Side folds — two native 90-degree folds form the 18 mm side walls
-  - Native parameters — 250 mm length, repeat_count 2, repeat_pitch 100 mm; minimum length 100 mm
+  - Native parameter — length_mm only; qualify complete openings over 50–2000 mm
 extra_views:
   title: Product reference and perforation review
   note: The local product image is retained for visual comparison; only the cropped derivative is rendered on the page.

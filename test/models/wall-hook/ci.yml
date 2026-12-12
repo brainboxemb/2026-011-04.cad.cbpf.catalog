@@ -5,6 +5,14 @@ source: cbpf/model.py
 process: true
 artifacts: [stl]
 
+verification:
+  model:
+    - test_parameter_sequence
+    - test_combined_parameters
+    - test_window_radius
+  regression:
+    - test_combined_parameters
+
 snapshots:
   - name: access.png
     camera:

@@ -6,12 +6,13 @@ at Z=0. The long rails start 18 mm to the right of the original worktop left edg
 to accommodate the cross rail, so their right ends extend 18 mm past the extension.
 All three C-openings face outward and both long punch sequences run along +X.
 
-The rails use the current qualified explicit full-repeat counts (10, 10, 5).
-Automatic partial repeats remain tracked in CBPF #175/#594. The left rail has
-20 openings for now, matching the original authored five-repeat design. The
-historical STEP export only contains four openings on that rail; this model
-restores the other sixteen. The bench dog uses its
-current Installed geometry and approved logo; no mechanical motion is claimed.
+Each rail uses the length-driven component: a profile is included only when
+its complete outline fits the stock. The two 1000 mm rails each have 40
+openings; the 519 mm left rail has 21 (11 round, 5 longitudinal slots and
+5 transverse slots). The historical STEP contains only four openings on
+the left rail; the current model includes the other seventeen. The bench
+dog uses its current Installed geometry and approved logo; no mechanical
+motion is claimed.
 
 ## Installed left corners
 

@@ -1,4 +1,5 @@
-from cbpf import Anchor, Box, Edges, Faces, Rectangle2D, Sketch, half
+"""Rounded vent plate with a repeated rectangular through cut."""
+from cbpf import *
 
 length_mm = 120
 width_mm = 80
@@ -24,9 +25,11 @@ with Sketch("Vent", plane=plate.face(Faces.TOP)) as sketch:
         y=offset_y_mm - half(width_mm),
     )
 
-plate = plate - sketch.extrude(through_all=True)
+# Repeat the opening cut, not the plate body.
+source_cut = sketch.extrude(through_all=True)
+plate = plate - source_cut
 plate = plate.rectangular_pattern(
-    plate,
+    source_cut,
     count=(columns_count, rows_count),
     spacing=(pitch_x_mm, pitch_y_mm),
 )

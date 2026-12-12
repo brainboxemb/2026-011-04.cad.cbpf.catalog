@@ -11,9 +11,9 @@ description: >
   insert fills the exposed outside corner and clips into place with two
   integral retaining lips. The bracket rail holes align with the first and
   second round perforations, while the top gusset exposes the MFT underside
-  screw seat. The rail currently requires at least 100 mm and explicit full
-  repeat counts; automatic partial-repeat support remains tracked in CBPF #175/#594.
-parameters: 2 × 150 mm rails; 75 mm bracket arms; 6 mm under-rail feet; exact R18 bracket foot corner; separate PETG corner insert; rail holes at 12.5 / 62.5 mm
+  screw seat. Both linked rails derive all complete openings from the shared length input,
+  including partial repeats; the 150 mm example has six openings per rail.
+parameters: one shared rail_length_mm input (150 mm nominal); 2 linked rails; 75 mm bracket arms; 6 mm under-rail feet; exact R18 bracket foot corner; separate PETG corner insert; rail holes at 12.5 / 62.5 mm
 stages:
   - X rail — 150 mm MountingRailM8, opening toward -Y
   - Y rail — 150 mm MountingRailM8, opening toward -X

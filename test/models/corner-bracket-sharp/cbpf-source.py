@@ -1,5 +1,5 @@
 """CornerBracket catalog entry (sharp inner corner)."""
 
-import CornerBracket
+import corner_bracket
 
-model = CornerBracket.CornerBracket(inner_corner_type=CornerBracket.CornerType.SHARP)
+model = corner_bracket.CornerBracket(inner_corner_type=corner_bracket.CornerType.SHARP)

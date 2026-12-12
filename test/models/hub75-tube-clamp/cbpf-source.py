@@ -1,5 +1,5 @@
-"""Standalone Free clamp."""
-from models.components.hub75_tube_clamp.cbpf.female_component import Hub75TubeClampFree
+"""Female tube clamp in the Free state."""
+from hub75_tube_clamp_female import Hub75TubeClampFemale
 
 # Physical material and appearance are intentionally unspecified for the Free clamp.
-model = Hub75TubeClampFree()
+model = Hub75TubeClampFemale()

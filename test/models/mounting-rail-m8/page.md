@@ -17,14 +17,19 @@ One **100 mm** repeat consists of:
 - **Ø12.5 mm** round hole;
 - **15 × 8.4 mm** transverse slot.
 
-The four feature centres are **25 mm** apart. The model repeats this complete
-four-feature unit as one native pattern.
+The four feature centres are **25 mm** apart. Only `length_mm` is editable. Independent native sketch patterns retain every
+complete round or slot profile, including partial 100 mm repeats, for lengths
+from 50 to 2000 mm. The transverse cut is suppressed below 91.7 mm and
+reactivates natively when the first transverse slot fits. At exactly a profile's
+end threshold it touches the rail end; this is a geometric inclusion rule,
+not a claim of adequate manufacturing edge clearance.
 
-**Current limitation:** lengths below 100 mm are not supported. The number of
-complete repeats is still set explicitly and must fit the rail length. Automatic
-length-derived counts, partial repeats and lengths down to 50 mm remain tracked
-in [CBPF #175](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/175) and
-[#594](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/594).
+The historic 250 mm explicit-repeat example had eight openings. The new
+length-only 250 mm example has ten. The original STEP is retained and the
+actual length-driven model verifies the two additional openings against it.
+Both the corner and full Simple MFT assemblies now use the length-driven
+component. The obsolete explicit-repeat model is retained in Git history,
+not as an active diagnostic model.
 
 ## References
 

@@ -1,5 +1,5 @@
 """Detailed panel in the original local XY/Z frame."""
-import HubPanel
+import hub75_panel
 
 
-model = HubPanel.Hub75Panel(render_detail=HubPanel.RenderDetail.DETAILED)
+model = hub75_panel.Hub75Panel(render_detail=hub75_panel.RenderDetail.DETAILED)

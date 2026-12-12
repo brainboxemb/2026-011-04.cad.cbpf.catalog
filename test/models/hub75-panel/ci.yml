@@ -15,6 +15,10 @@ variants:
     source: cbpf/basic.py
 process: true
 
+# Independent historical replay shares the numeric source evaluator.
+watch:
+  - models/components/hub75_frame_coupler/verify/edge/reference-replay.py
+
 snapshot:
   camera:
     target: [0, 0, 159.855]
