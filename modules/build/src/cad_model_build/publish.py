@@ -15,6 +15,7 @@ import tempfile
 from .config import active_variant_ids, BuildConfigError, discover_models, load_project
 from .drawing_artifacts import attach_drawing_artifacts
 from .plan import plan_digest, require_completed_build, resolve_plan, source_sha as checked_out_sha
+from .test_preview import MANIFEST as PREVIEW_MANIFEST, require_test_review
 
 
 class PublishError(RuntimeError):
@@ -504,8 +505,13 @@ def _update_test_scope(
     candidate_plan: dict,
     active_ids: set[str],
     baseline_namespace: str,
+    results: dict | None = None,
 ) -> None:
     """Materialize one complete rolling review scope from dev plus candidate."""
+    if results is not None:
+        _update_preview_scope(worktree, candidate_scope, candidate_plan,
+                              active_ids, baseline_namespace, results)
+        return
 
     candidate_plan, _ = _publication_plan(candidate_plan, candidate_scope, active_ids, "test")
     if baseline_namespace == "test" or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", baseline_namespace):
@@ -549,6 +555,78 @@ def _update_test_scope(
     _copy_run_reports(candidate_scope, published_scope)
     _write_plan(published_scope / "build-plan.json",
                 {**candidate_plan, "models": [rows[key] for key in sorted(rows)]})
+
+
+def _update_preview_scope(worktree, candidate_scope, plan, active_ids,
+                          baseline_namespace, results):
+    """Overlay generated previews; retain old artifacts for failed builds."""
+    if baseline_namespace == "test" or not re.fullmatch(
+            r"[A-Za-z0-9][A-Za-z0-9._-]*", baseline_namespace):
+        raise PublishError("invalid rolling test baseline namespace")
+    baseline = worktree / baseline_namespace
+    require_regular_tree(baseline)
+    baseline_plan = _read_plan(baseline / "build-plan.json")
+    if baseline_plan.get("namespace") != baseline_namespace:
+        raise PublishError("rolling test baseline namespace is invalid")
+    rows = {row["id"]: _with_built_toolchain(row, baseline_plan)
+            for row in baseline_plan["models"]}
+    if not set(rows) <= active_ids:
+        raise PublishError("rolling TEST cannot remove existing DEV public models")
+    origins = {model_id: baseline for model_id in rows}
+    previous = worktree / "test"
+    previous_rows = {}
+    if (previous / "build-plan.json").is_file():
+        require_regular_tree(previous)
+        old_plan = _read_plan(previous / "build-plan.json")
+        if old_plan.get("namespace") != "test":
+            raise PublishError("invalid previous TEST scope")
+        if old_plan.get("source_ref") == plan["source_ref"]:
+            previous_rows = {row["id"]: _with_built_toolchain(row, old_plan)
+                             for row in old_plan["models"] if row.get("commands")}
+    selected = set()
+    for row in plan["models"]:
+        model_id = row["id"]
+        if row.get("qualification_only", False):
+            continue
+        if model_id in selected or model_id not in active_ids:
+            raise PublishError("invalid public TEST model selection")
+        selected.add(model_id)
+        result = results[model_id]
+        if result["build_status"] == "passed":
+            rows[model_id] = _with_built_toolchain(row, plan)
+            origins[model_id] = candidate_scope
+            preview = "current"
+        else:
+            if model_id in previous_rows:
+                rows[model_id] = previous_rows[model_id]
+                origins[model_id] = previous
+            if model_id in rows:
+                preview = "stale"
+            else:
+                rows[model_id] = {
+                    **row, "commands": None, "built_source_sha": None,
+                    "built_toolchain": {}, "drawings": [], "snapshots": [],
+                    "native": {key: None for key in row["native"]},
+                }
+                preview = "unavailable"
+        rows[model_id] = {**rows[model_id], "review": {
+            **result, "preview": preview, "source_sha": plan["source_sha"],
+        }}
+    if set(rows) != active_ids:
+        raise PublishError("rolling TEST must describe every active public model")
+    # Copy before replacing the old scope, including any last usable preview.
+    with tempfile.TemporaryDirectory(prefix="cad-test-preview-", dir=worktree) as tmp:
+        target = Path(tmp) / "test"
+        target.mkdir()
+        for model_id, origin in sorted(origins.items()):
+            _copy_model(origin, target, model_id)
+        _copy_run_reports(candidate_scope, target)
+        shutil.copy2(candidate_scope / PREVIEW_MANIFEST, target / PREVIEW_MANIFEST)
+        _write_plan(target / "build-plan.json",
+                    {**plan, "models": [rows[key] for key in sorted(rows)]})
+        if previous.exists():
+            shutil.rmtree(previous)
+        shutil.move(str(target), str(previous))
 
 
 def _require_completed_build(candidate_scope: Path, plan: dict) -> None:
@@ -664,7 +742,14 @@ def publish(
     require_fresh_inputs()
     if checked_out_sha(repo) != source_sha:
         raise PublishError("candidate source does not match the checked-out source")
-    _require_completed_build(candidate_scope, candidate_plan)
+    results = None
+    if namespace == "test" and (candidate_scope / PREVIEW_MANIFEST).is_file():
+        try:
+            results = require_test_review(candidate_scope, candidate_plan)
+        except (OSError, ValueError) as exc:
+            raise PublishError(str(exc)) from exc
+    else:
+        _require_completed_build(candidate_scope, candidate_plan)
     if namespace == "test":
         if "review_run" in candidate_plan:
             raise PublishError("candidate plan must not contain published review metadata")
@@ -692,6 +777,7 @@ def publish(
                         candidate_plan={**candidate_plan, "review_run": review_run},
                         active_ids=active_ids,
                         baseline_namespace=project.development_branch,
+                        results=results,
                     )
                 else:
                     _update_scope(
