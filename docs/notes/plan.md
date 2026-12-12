@@ -23,9 +23,9 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #444 / Changes 0151 and 0158: separate TEST policy tests and automatically publish an explicit successful one-model CI request. Reuse the existing publisher. Install once through DEV and authorized MAIN promotion; demonstrate two successive Star Knob reviews with no manual dispatch and no other CAD builds. This is the primary i005 goal.
+- #444 / Changes 0151 and 0158: installed through #445 and #450. Two Star Knob reviews published automatically using one selected CAD model. The second adds an orthographic side view without changing geometry. Actual end-to-end times 134 s and 130 s; no manual publication and no other CAD builds. Keep the 60 s target open as a performance goal, not a correctness waiver.
 
-- #439 / i005 / Change 0149: the installed MAIN owner-only route is superseded by Change 0158 when promoted. First automatic live review Star Knob #438; no new permanent owner activation. Defer additional MAIN build reuse work until the model-to-TEST cycle is proven.
+- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. Star Knob #438 remains draft-only, with two successful automatic reviews. Resume model work; defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
 
 - #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.
 

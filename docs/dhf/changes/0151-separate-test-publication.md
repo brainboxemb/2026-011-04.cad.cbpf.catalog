@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft module tested; automatic trigger supersedes manual route in Change 0158 |
+| Status | Integrated on DEV (#445) and MAIN (#450); live automatic route verified in Change 0158 |
 | Author | ChatGPT |
 | Tracking | #444 (separate TEST publication checks) |
 | Decision | Maintainer requested efficient, independent policy tests on 12 December 2026. |
@@ -128,6 +128,6 @@ the existing publication job and documented command; do not rewrite generated ou
 
 ## Open questions
 
-- [ ] Complete the first live TEST publication under #443 (MAIN installed; owner dispatch required).
-- [ ] Confirm the separate workflow using a live candidate after promotion.
+- [x] Earlier manual route superseded by Change 0158. No manual dispatch required.
+- [x] Confirm separate workflow with two successful live candidates (Change 0158).
 - [ ] Evaluate exact evidence reuse for infrastructure-only MAIN promotions separately.
