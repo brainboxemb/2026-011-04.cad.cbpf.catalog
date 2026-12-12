@@ -94,3 +94,6 @@ scaled to 60 mm and extruded 3 mm: volume 7932.381507772125 mm³. Its
 nominal bounds are X ±30, Y ±33.47533632286995, Z13–16. Actual SolidCraft
 text placement, full nominal assembly and physical fit need confirmation.
 Other characters are selectable but not yet checked for jaw engagement.
+
+## TEST publication repair
+CI 49018558184 refused component presentation on independent text (INVALID_BODY_COPY). Remove the unsupported appearance call; the glyph uses its default appearance. Pages 49018650144 rejected the unregistered `small-projects` catalog group. Place the draft directly under Components / Other until a trusted MAIN catalog group is available. The current TEST design is a single rolling review; PR #464 replaced PR #457 in build/test. This revision requests TEST again without changing shared publication policy. Build and rendered page are to be checked separately.

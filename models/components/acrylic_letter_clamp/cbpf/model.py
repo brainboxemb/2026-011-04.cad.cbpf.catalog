@@ -306,7 +306,7 @@ class AcrylicLetterClamp:
             name="Wooden Slat",
         )
 
-        AcrylicCharacter.with_appearance("#D3E5ED")(
+        AcrylicCharacter(
             character=self.character,
             width_mm=self.wood_width_mm,
             thickness_mm=self.acrylic_thickness_mm,
