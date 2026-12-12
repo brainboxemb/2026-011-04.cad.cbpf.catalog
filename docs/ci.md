@@ -163,6 +163,12 @@ requires an explicit matching temporary-branch build selection and a build
 plan at the exact checked-out SHA. It never uses EXP as a temporary source.
 A rolling scope combines the active public models from the durable dev
 baseline and the candidate; it retains each model's actual build source.
+Change 0160 separates TEST export from model verification. A complete preview
+is visible with a passing, failing or unfinished verification result. A failed
+build shows its failure and retains the prior preview from the same review
+branch (or the DEV baseline); a new variant without output has a status-only
+page. CI still fails when a model fails. Permanent build and merge gates remain
+unchanged.
 Run-level reports describe only the latest candidate run, not the entire
 mixed durable inventory. Qualification-only models and unrelated baseline
 qualification reports do not become public review models.
