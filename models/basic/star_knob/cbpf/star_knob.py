@@ -150,26 +150,28 @@ class StarKnob:
         )
 
 
-def add_star_knob_drawing(model):
+def add_star_knob_drawing(model, *, luxury=False):
     """Attach the nominal technical drawing to the completed knob."""
     # Model-space picks identify nominal geometry, not driving dimensions.
+    title = "Star Knob — Luxury" if luxury else "Star Knob — Standard"
+    part_number = "star-knob-luxury" if luxury else "star-knob"
     model.with_drawing(
-        name="Star Knob Drawing",
+        name="Star Knob Luxury Drawing" if luxury else "Star Knob Drawing",
         scale="1:1",
         gap_mm=16,
         views={
             "front": DrawingView(at=(65, 102)),
-            "top": DrawingView(at=(65, 165)),
+            "top": DrawingView(at=(65, 165), tangent_edges=luxury),
             "right": DrawingView(at=(151, 102)),
             "iso": DrawingView(at=(225, 152), visual_style="shaded"),
         },
         properties={
-            "part_number": "star-knob",
+            "part_number": part_number,
             "description": "Star Knob technical drawing",
         },
         title_block={
-            "title": "Star Knob",
-            "identification_number": "star-knob",
+            "title": title,
+            "identification_number": part_number,
             "general_tolerances": "Not specified (reference only)",
             "material": "Unspecified",
             "mass": "Not specified",
@@ -182,21 +184,24 @@ def add_star_knob_drawing(model):
                 "2. CROWN R130; 6× R17 RELIEFS AT R39, INNER R22.\n"
                 "3. UNDERSIDE BLIND BORE Ø10 × 20, FLAT FLOOR.\n"
                 "4. SHOULDER R2; LOWER BEVEL 1 × 45° (PROVISIONAL).\n"
-                "5. DRILL POINT NOT MODELED; MATERIAL UNSPECIFIED.",
+                "5. DRILL POINT NOT MODELED; MATERIAL UNSPECIFIED."
+                + ("\n6. GRIP SIDE AND UPPER PERIMETER FILLETS R2." if luxury else ""),
                 at=(14, 53),
                 cap_mm=1.6,
             ),
         ),
         dimensions=(
             DrawingDimension.radial(
-                "top", (26.89725684847713, 2.3532050541867706, 32.165246824751605),
+                "top", (26.89725684847713, 2.3532050541867706,
+                        30.534855717446064 if luxury else 32.165246824751605),
                 diameter=True, offset_mm=10, decimals=0,
             ),
+        ) + (() if luxury else (
             DrawingDimension.linear(
                 "front", (9.845244015121775, -25.141025641025642, 16.165246824751605),
                 (9.845244015121775, -25.141025641025642, 32.165246824751605),
                 direction="vertical", offset_mm=12, decimals=0,
             ),
-        ),
+        )),
     )
 
