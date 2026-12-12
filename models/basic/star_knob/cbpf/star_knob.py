@@ -144,7 +144,7 @@ class StarKnob:
         # when supported for the revolved and patterned contour.
         radius = num(self.head_diameter_mm / 2)
         rim_z = num(self._shoulder_height() + self.head_rim_height_mm)
-        angle = radians(2)
+        angle = radians(60)
         return knob.fillet(
             self.grip_top_fillet_mm,
             edges=[(radius * cos(angle), radius * sin(angle), rim_z)],
