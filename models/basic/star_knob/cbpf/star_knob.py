@@ -50,7 +50,7 @@ class StarKnob:
         knob = self._revolve_blank()
         knob = self._cut_grip_reliefs(knob)
         if self.grip_finish is GripFinish.LUXURY:
-            knob = self._round_grip(knob)
+            knob = self._round_grip_top(knob)
         knob = self._finish_lower_edges(knob)
         # CBPF #967 / SCPF #1070: flat floor until drill-point support.
         # CBPF #968: replace absolute entry with .on(knob.bottom).
@@ -111,17 +111,25 @@ class StarKnob:
             )
 
         cutter = relief.extrude(self.relief_extrusion_mm)
-        knob = knob - cutter
-        return knob.circular_pattern(
-            source=cutter, count=6, angle=360, axis=Axis.Z,
+        cut = knob - cutter
+        if self.grip_finish is GripFinish.LUXURY:
+            rounded = self._round_grip_sides(cut)
+            return rounded.circular_pattern(
+                source=(cut, rounded), count=6, angle=360, axis=Axis.Z,
+            )
+        return cut.circular_pattern(
+            source=cut, count=6, angle=360, axis=Axis.Z,
         )
 
-    def _round_grip(self, knob):
-        """Round the twelve vertical grip junctions and the upper perimeter."""
-        knob = knob.fillet(
+    def _round_grip_sides(self, knob):
+        """Round only the two vertical junctions of the initial relief."""
+        return knob.fillet(
             self.grip_side_fillet_mm, edges=Edges.VERTICAL,
             name="grip_side_fillet",
         )
+
+    def _round_grip_top(self, knob):
+        """Round the continuous crown perimeter after the repeated reliefs."""
         # The crown is spherical, not a planar TOP face. Pick a point
         # inside a surviving top land, away from the circular seam.
         # CBPF #972 / #968: replace numeric picks with semantic lineage
