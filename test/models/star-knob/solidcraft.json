@@ -1,0 +1,275 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "stem_diameter_mm",
+        "expression": 28.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "overall_height_mm",
+        "expression": 35.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "crown_radius_mm",
+        "expression": 130.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_diameter_mm",
+        "expression": 54.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_rim_height_mm",
+        "expression": 16.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "relief_radius_mm",
+        "expression": 17.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "relief_inner_radius_mm",
+        "expression": 22.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "relief_extrusion_mm",
+        "expression": 40.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "StarKnob",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Outer profile",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "(stem_diameter_mm / 2)",
+            0
+          ],
+          [
+            "(stem_diameter_mm / 2)",
+            "((overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) - head_rim_height_mm)"
+          ],
+          [
+            "((stem_diameter_mm / 2) + ((head_diameter_mm / 2) - (stem_diameter_mm / 2)))",
+            "((overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) - head_rim_height_mm)"
+          ],
+          [
+            "((stem_diameter_mm / 2) + ((head_diameter_mm / 2) - (stem_diameter_mm / 2)))",
+            "(((overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) - head_rim_height_mm) + head_rim_height_mm)"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "((stem_diameter_mm / 2) + ((head_diameter_mm / 2) - (stem_diameter_mm / 2)))",
+          "(((overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - (((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm))))))) - head_rim_height_mm) + head_rim_height_mm)"
+        ],
+        "end": [
+          0,
+          "overall_height_mm"
+        ],
+        "through": [
+          "((head_diameter_mm / 2) / 2)",
+          "(overall_height_mm - (crown_radius_mm * (1 - sqrt((1 - ((((head_diameter_mm / 2) / crown_radius_mm) * ((head_diameter_mm / 2) / crown_radius_mm)) / 4))))))"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "overall_height_mm"
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 3,
+        "axis": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "new"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Grip relief",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          "(relief_inner_radius_mm + relief_radius_mm)"
+        ],
+        "diameter": "(relief_radius_mm * 2)"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "relief_extrusion_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 7
+      }
+    },
+    {
+      "command": "solid.pattern.circular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count": 6,
+        "angle": 360,
+        "axis": {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "features": [
+          "Combine1"
+        ]
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

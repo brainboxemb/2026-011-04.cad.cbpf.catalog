@@ -1,0 +1,994 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "StarKnob",
+      "objects": [
+        {
+          "geometry": {
+            "type": "body_pattern",
+            "source": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "revolve",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Outer profile",
+                      "plane": "XZ",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                0,
+                                0
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "stem_diameter_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 28.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                0
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "stem_diameter_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 28.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "overall_height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 35.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "crown_radius_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 130.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 1.0
+                                        },
+                                        "right": {
+                                          "type": "function",
+                                          "name": "sqrt",
+                                          "arguments": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "literal",
+                                                "value": 1.0
+                                              },
+                                              "right": {
+                                                "type": "binary",
+                                                "operator": "*",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "head_diameter_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 54.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "crown_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 130.0
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "head_diameter_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 54.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "crown_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 130.0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "head_rim_height_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 16.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex3"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "stem_diameter_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 28.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "head_diameter_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 54.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "stem_diameter_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 28.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "overall_height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 35.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "*",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "crown_radius_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 130.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 1.0
+                                        },
+                                        "right": {
+                                          "type": "function",
+                                          "name": "sqrt",
+                                          "arguments": [
+                                            {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "literal",
+                                                "value": 1.0
+                                              },
+                                              "right": {
+                                                "type": "binary",
+                                                "operator": "*",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "head_diameter_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 54.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "crown_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 130.0
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "head_diameter_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 54.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "crown_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 130.0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "head_rim_height_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 16.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex4"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "stem_diameter_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 28.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "head_diameter_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 54.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "stem_diameter_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 28.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "overall_height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 35.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "*",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "crown_radius_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 130.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "literal",
+                                            "value": 1.0
+                                          },
+                                          "right": {
+                                            "type": "function",
+                                            "name": "sqrt",
+                                            "arguments": [
+                                              {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
+                                                  "type": "literal",
+                                                  "value": 1.0
+                                                },
+                                                "right": {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "head_diameter_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 54.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "crown_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 130.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "head_diameter_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 54.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "crown_radius_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 130.0
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "head_rim_height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 16.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "head_rim_height_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 16.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex5"
+                            },
+                            {
+                              "point": [
+                                0,
+                                {
+                                  "type": "parameter",
+                                  "name": "overall_height_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 35.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex6"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line4"
+                            },
+                            {
+                              "type": "arc_three_point",
+                              "name": "arc1",
+                              "through": [
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "head_diameter_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 54.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "overall_height_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 35.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "*",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "crown_radius_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 130.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 1.0
+                                      },
+                                      "right": {
+                                        "type": "function",
+                                        "name": "sqrt",
+                                        "arguments": [
+                                          {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "literal",
+                                              "value": 1.0
+                                            },
+                                            "right": {
+                                              "type": "binary",
+                                              "operator": "/",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "*",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "head_diameter_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 54.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "crown_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 130.0
+                                                    }
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "binary",
+                                                  "operator": "/",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "head_diameter_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 54.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "crown_radius_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 130.0
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 4.0
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "line",
+                              "name": "line5"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    "axis": {
+                      "origin": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "direction": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ]
+                    },
+                    "angle": 360.0,
+                    "sym": false
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Grip relief",
+                      "plane": "XY",
+                      "entities": [
+                        {
+                          "type": "circle2d",
+                          "diameter": {
+                            "type": "binary",
+                            "operator": "*",
+                            "left": {
+                              "type": "parameter",
+                              "name": "relief_radius_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 17.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 2.0
+                            }
+                          },
+                          "position": [
+                            0,
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "parameter",
+                                "name": "relief_inner_radius_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 22.0
+                                }
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "relief_radius_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 17.0
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "distance": {
+                      "type": "parameter",
+                      "name": "relief_extrusion_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 40.0
+                      }
+                    },
+                    "direction": null
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "kind": "circular",
+            "counts": [
+              6
+            ],
+            "spacing": [],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "direction2": null,
+            "angle": 360,
+            "alignment": [
+              "start"
+            ],
+            "reversed": [
+              false
+            ],
+            "feature": null,
+            "source_step": 0
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "stem_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 28.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "overall_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 35.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "crown_radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 130.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "head_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 54.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "head_rim_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 16.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "relief_radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 17.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "relief_inner_radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 22.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "relief_extrusion_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 40.0
+      }
+    }
+  ]
+}
