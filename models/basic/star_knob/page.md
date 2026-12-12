@@ -11,5 +11,4 @@ replaces that arc by a complete circle. Our circle center is therefore
 feature pattern form the grip. The first relief is on +Y.
 
 The three-point crown remains parametrically calculated pending general
-sketch radius and constraint support. No bore, shoulder fillet, bottom
-chamfer or final material has been added.
+sketch radius and constraint support. The lower stem has a centered Ø10 blind hole, 20 mm deep, a R2 shoulder fillet and a provisional 1 mm lower outside chamfer. The current Hole API does not expose the tutorial's 118° drill-point angle; the bore floor is flat. No thread or final material has been assigned.

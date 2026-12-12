@@ -20,9 +20,15 @@ def test_grip_relief_edits(model: NativeModelProbe) -> None:
         ("relief_radius_mm", 18),
         ("relief_inner_radius_mm", 23),
         ("relief_extrusion_mm", 42),
+        ("bore_diameter_mm", 12),
+        ("bore_depth_mm", 22),
+        ("shoulder_fillet_mm", 2.5),
+        ("bottom_chamfer_mm", 1.5),
         {name: nominal[name] for name in (
             "head_diameter_mm", "crown_radius_mm", "relief_radius_mm",
             "relief_inner_radius_mm", "relief_extrusion_mm",
+            "bore_diameter_mm", "bore_depth_mm",
+            "shoulder_fillet_mm", "bottom_chamfer_mm",
         )},
     )
     for edit, body in zip(edits, model.edit_sequence(edits), strict=True):
@@ -70,7 +76,15 @@ def _check_knob(model: NativeModelProbe, body: Body, dimensions: dict) -> None:
 
     removal = 12 * _simpson(radial_integral, theta, 2048)
     assert abs(removal - 12 * _simpson(radial_integral, theta, 1024)) < 0.00001
-    volume = blank - removal
+    f = dimensions["shoulder_fillet_mm"]
+    c = dimensions["bottom_chamfer_mm"]
+    bore = dimensions["bore_diameter_mm"] / 2
+    depth = dimensions["bore_depth_mm"]
+    assert stem + f < inner and c + bore < stem and depth < height
+    # Concave fillet adds the revolved square-minus-quarter-circle.
+    fillet_volume = pi * (2*(stem+f)*f*f*(1-pi/4) - f**3/3)
+    bevel_volume = pi * (stem*c*c - c**3/3)
+    volume = blank - removal + fillet_volume - bevel_volume - pi*bore*bore*depth
 
     for observed, expected in ((body.minimum, (-r, -y, 0)),
                                (body.maximum, (r, y, height))):
@@ -80,11 +94,15 @@ def _check_knob(model: NativeModelProbe, body: Body, dimensions: dict) -> None:
                    abs_tol=model.contract["tolerance_mm3"]), (body.volume, volume)
     body.require_cylindrical_walls([
         {"center_mm": [0, 0], "radius_mm": stem,
-         "z_interval_mm": [0, shoulder]},
+         "z_interval_mm": [c, shoulder-f]},
         {"center_mm": [0, 0], "radius_mm": r,
          "z_interval_mm": [shoulder, height-cap],
          "sweep_deg": 360-12*degrees(theta)},
-    ])
+        {"center_mm": [0, 0], "radius_mm": bore,
+         "z_interval_mm": [0, depth], "blind_from": "low"},
+    ], cones=[{"apex_mm": [0, 0, c-stem], "axis": [0, 0, 1],
+               "half_angle_deg": 45,
+               "area_mm2": pi*(2*stem-c)*sqrt(2)*c}])
 
     # Group seam-split faces by cylinder axis; require all six and no
     # additional cylinders. The crown trims the relief walls nonplanarly.
@@ -99,7 +117,7 @@ def _check_knob(model: NativeModelProbe, body: Body, dimensions: dict) -> None:
         assert dist(tuple(map(abs, cylinder["axis"])), (0, 0, 1)) <= body.tolerance
         if dist(origin, (0, 0)) <= body.tolerance:
             assert any(isclose(cylinder["radius"], value, rel_tol=0,
-                               abs_tol=body.tolerance) for value in (stem, r))
+                               abs_tol=body.tolerance) for value in (stem, r, bore))
             continue
         matches = [i for i, center in enumerate(stations)
                    if dist(origin, center) <= body.tolerance]

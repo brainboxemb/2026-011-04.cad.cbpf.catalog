@@ -6,7 +6,7 @@ bodies:
   - closed: true
     minimum: [-27, -25.141025641025642, 0]
     maximum: [27, 25.141025641025642, 35]
-    volume_mm3: 43298.59032105727
+    volume_mm3: 41762.77783307838
 
 parameters:
   overall_height_mm: {unit: "mm", value: 35}
@@ -17,19 +17,31 @@ parameters:
   relief_radius_mm: {unit: "mm", value: 17}
   relief_inner_radius_mm: {unit: "mm", value: 22}
   relief_extrusion_mm: {unit: "mm", value: 40}
+  bore_diameter_mm: {unit: "mm", value: 10}
+  bore_depth_mm: {unit: "mm", value: 20}
+  shoulder_fillet_mm: {unit: "mm", value: 2}
+  bottom_chamfer_mm: {unit: "mm", value: 1}
 
 cylindrical_walls:
   - center_mm: [0, 0]
     radius_mm: 14
-    z_interval_mm: [0, 16.165246824751605]
+    z_interval_mm: [1, 14.165246824751605]
   - center_mm: [0, 0]
     radius_mm: 27
     z_interval_mm: [16.165246824751605, 32.165246824751605]
     sweep_deg: 103.37583163239373
 
+  - center_mm: [0, 0]
+    radius_mm: 5
+    z_interval_mm: [0, 20]
+    blind_from: low
+
 native_commands:
   "solid.revolve": 1
   "solid.extrude": 1
   "solid.pattern.circular": 1
+  "solid.hole": 1
+  "solid.fillet": 1
+  "solid.chamfer": 1
 
 model_checks: true
