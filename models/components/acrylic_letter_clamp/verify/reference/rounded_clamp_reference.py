@@ -22,12 +22,14 @@ def frame():
         (30.2, 2), (33.2, 2), (33.2, 13), (-33.2, 13),
     ]
     solid = cq.Workplane("XZ").polyline(section).close().extrude(10, both=True)
-    solid = solid.cut(cq.Workplane("XY").rect(48, 12).extrude(14))
+    solid = solid.edges().fillet(0.2)
+    opening = cq.Workplane("XY").sketch().rect(48, 12).vertices().fillet(0.2).finalize()
+    solid = solid.cut(opening.extrude(14))
     for sign in (-1, 1):
         socket = ruled_dovetail(sign * 22, sign * 34.2, 10, 13,
                                  2.2, 3.7, 5.25, 6.75)
         solid = solid.cut(socket)
-    return solid.edges().fillet(0.1)
+    return solid
 
 
 def jaw():
@@ -35,7 +37,7 @@ def jaw():
                (28, 18.2), (28, 16.2), (30.2, 16.2)]
     arm = cq.Workplane("XZ").polyline(section).close().extrude(6, both=True)
     key = ruled_dovetail(24, 33.2, 10.2, 13.5, 2.25, 3.9, 4.55, 6.2)
-    return arm.union(key).edges().fillet(0.1)
+    return arm.edges().fillet(0.2).union(key)
 
 
 def main():

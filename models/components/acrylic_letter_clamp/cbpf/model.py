@@ -38,7 +38,7 @@ class BaseClamp:
     def __init__(self, wood_width_mm=60, wood_thickness_mm=10,
                  clamp_length_mm=20, wall_mm=3, leg_depth_mm=8,
                  opening_side_margin_mm=6, opening_end_margin_mm=4,
-                 fillet_radius_mm=0.1):
+                 fillet_radius_mm=0.2):
         self.wood_width = wood_width_mm
         self.wood_thickness = wood_thickness_mm
         self.length = clamp_length_mm
@@ -50,9 +50,9 @@ class BaseClamp:
 
     def build(self):
         body = self.build_top_clip()
+        body = body.fillet(self.fillet_radius, edges=Edges.ALL)
         body = self.cut_center_opening(body)
-        body = self.cut_dovetails(body)
-        return body.fillet(self.fillet_radius, edges=Edges.ALL)
+        return self.cut_dovetails(body)
 
     def build_top_clip(self):
         # XZ section. Small inward pads grip the wood above its underside.
@@ -94,8 +94,9 @@ class BaseClamp:
     def cut_center_opening(self, body):
         # The end crossbars support the acrylic directly.
         with Sketch("Open center", plane=Plane.XY) as opening:
-            Rectangle2D(self.wood_width - 2 * self.side_margin,
-                        self.length - 2 * self.end_margin)
+            RoundedRectangle2D(self.wood_width - 2 * self.side_margin,
+                               self.length - 2 * self.end_margin,
+                               radius=self.fillet_radius)
         return body - opening.extrude(self.wood_thickness + self.wall + 1)
 
     def cut_dovetails(self, body):
@@ -133,8 +134,8 @@ class ClampJaw:
 
     def build(self):
         arm = self.build_retaining_arm()
-        body = arm + self.build_dovetail_key()
-        return body.fillet(self.fillet_radius, edges=Edges.ALL)
+        arm = arm.fillet(self.fillet_radius, edges=Edges.ALL)
+        return arm + self.build_dovetail_key()
 
     def build_retaining_arm(self):
         # XZ section, right-hand jaw. The letter sits on the frame.
@@ -203,7 +204,7 @@ class AcrylicLetterClamp:
     opening_side_margin_mm = 6
     opening_end_margin_mm = 4
     acrylic_thickness_mm = 3
-    fillet_radius_mm = 0.1
+    fillet_radius_mm = 0.2
 
     def build(self):
         BaseClamp.with_appearance("#50545B")(

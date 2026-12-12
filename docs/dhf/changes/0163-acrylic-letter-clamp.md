@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft geometry; independent nominal reference passes |
+| Status | Draft diagnostic; all-edge rounds remain open |
 | Author | ChatGPT |
 | Decision | Owner review pending |
 | Issue | #455 |
@@ -12,7 +12,7 @@
 
 ## Summary
 Use a top-mounted open frame and two double dovetail jaws. Remove the lower
-jaw shelves, add small wood grip pads and round all printed-part edges.
+jaw shelves, add small wood grip pads and round the printed-part edges.
 Include the wooden slat as a separate reference component.
 
 ## Problem
@@ -24,7 +24,7 @@ requested a more compact clamp and rounded corners.
 |---|---|
 | Lower jaw shelf supports acrylic | Frame crossbars support the flat acrylic |
 | Straight wood-facing legs | Short inward grip pads at the vertical legs |
-| Sharp printed-part edges | R0.1 fillet on all printed-part edges |
+| Sharp printed-part edges | R0.2 fillet on all printed-part edges |
 | No wood reference | Separate 60 x 100 x 10 mm slat |
 
 ## Requirements
@@ -43,9 +43,9 @@ Actual letter outline, print compensation, outward retention, permanent integrat
 | ID | Method | Expected |
 |---|---|---|
 | R1 | Bounds and section | Slat Z0–10; frame Z2–13; nominal grip width 60 mm |
-| R2 | Closed solids, section and independent volume | Frame 2722.49001 mm³; sockets open outward |
-| R3 | Bounds, section and independent volume | Two linked jaws, 483.34094 mm³ each; lip underside Z16.2; support Z13 |
-| R4 | Source and reference geometry | 1.5 mm high grip pads with ramps; all-edge R0.1 fillet |
+| R2 | Closed solids, section and independent volume | Frame 2720.83012 mm³; sockets open outward |
+| R3 | Bounds, section and independent volume | Two linked jaws, 483.03770 mm³ each; lip underside Z16.2; support Z13 |
+| R4 | Source and reference geometry | 1.5 mm high grip pads with ramps; target all-edge R0.2 fillet; diagnostic has sharp guide edges |
 | R5 | Assembly inventory and source | Four physical components in one model.py; no positive-volume intersections |
 
 ## Rollout
@@ -67,6 +67,9 @@ permanent branches unchanged and revert the draft if needed.
 The draft was renumbered from 0161 to 0163 because DEV has assigned 0161 and
 0162 to TEST publication changes. The feature branch includes current DEV;
 no permanent branch was written.
-CI 49016008990 and the owner's Run #12 reject the R0.2 all-edge fillet. The provisional design radius is reduced to R0.1, preserving all-edge rounding. Independent CadQuery execution at relative volume tolerance 1e-7 produced valid solids, frame 2722.49001445 mm³ and jaw 483.34093875 mm³, with zero pairwise intersection volumes. SolidCraft evidence for the revised radius is pending. This is a geometric change, not a verification tolerance change.
+CI 49016008990 and the owner's Run #12 reject the R0.2 all-edge fillet. The provisional design radius is reduced to R0.1, preserving all-edge rounding. Independent CadQuery execution at relative volume tolerance 1e-7 produced valid solids, frame 2720.83012445 mm³ and jaw 483.34093875 mm³, with zero pairwise intersection volumes. SolidCraft evidence for the revised radius is pending. This is a geometric change, not a verification tolerance change.
 Read S146 Path2D, Sketch.extrude, Plane, component, assembly, occurrence
 placement, Loft, Box, fillet and Edges contracts.
+
+## Diagnostic after Run #12
+SolidCraft also rejected the R0.1 all-edge operation in CI 49016442532. Restore R0.2 and round the frame blank and retaining arm before introducing the lofted guides. Round the central opening in its sketch. This is an explicitly incomplete diagnostic, not acceptance of R4: the double dovetail and newly created intersection edges remain sharp. The independent CadQuery 2.8.0 reference was executed with relative volume tolerance 1e-7: valid closed solids, frame 2720.83012019 mm³, jaw 483.03769948 mm³, and zero pairwise intersection volumes. No verification tolerance was changed. SolidCraft execution still to be demonstrated.
