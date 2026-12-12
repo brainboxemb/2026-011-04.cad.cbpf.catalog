@@ -34,8 +34,18 @@ work request in root `build.yml`. The promotion receipt identifies the new
 source; the retained full plan and results keep their original source.
 The same check is repeated before MAIN publication. The full archive is staged
 outside the CAD build scope and installed only after the stable baseline succeeds.
-Missing or incomplete
-proof falls back to full verification. This is implemented and tested in
+For ordinary MAIN CI, an exact merged-promotion receipt can also permit reuse
+of the previous complete MAIN publication. The workflow reads the small Git
+metadata first. It checks the original completed plan, public inventory,
+artifact bytes, permitted source changes and the actual Docker image against
+the full promotion proof. All software tests still run. With valid unchanged
+output, the generated MAIN tree stays untouched and the model source remains
+the original build source. The decision and full proof are retained as an
+Actions artifact, and Pages renders using the current MAIN source. A changed
+MAIN tree or source after selection rejects publication; a sibling-only update
+does not. Missing or incomplete proof keeps the ordinary baseline or full
+fallback. A known changed runtime image invalidates the earlier full proof
+and selects fresh full CAD verification. This is implemented and tested in
 `cad_model_ci.promotion`, not guessed from a successful build. The existing PR, build and qualification gates remain. TEST requires the original dispatch actor and the rerun initiator to be the personal repository owner. The trusted MAIN Pages assembly is activated through normal promotion.
 
 ## Read the code by responsibility
@@ -70,7 +80,10 @@ PYTHONPATH=modules/pages/src python -m unittest discover -s modules/pages/tests
 
 For CAD checks see [Model verification](verification.md).
 CI prints readable scope and performance summaries, model assertion names,
-status and edit counts. The model-phase table summarizes existing timed
+status and edit counts. The public build plan describes the complete catalog. The separate
+`completed-build-plan.json` retains the exact executed plan for the latest
+host report, including verification-only cases and excluding inherited rows.
+The model-phase table summarizes existing timed
 operations (including reference import, comparison and parameter edits)
 with call and failure counts. Phase and RPC sums are inclusive worker
 seconds, not elapsed pipeline time; phases can nest and workers overlap.
@@ -257,7 +270,7 @@ The publisher uses those existing artifacts; it does not build CAD again.
 The publication workflow and its policy belong to the test-publication module.
 Isolated changes select that module's tests and no CAD owners on DEV.
 Shared CI, build and toolchain changes retain their impact.
-The normal MAIN promotion checks are unchanged.
+The ordinary MAIN reuse and fallback rules described above remain independent of TEST publication.
 The Pages workflow is dispatched on MAIN only after successful publication.
 The owner-only authorization is specific to this personal repository.
 Changing ownership requires review of that policy.

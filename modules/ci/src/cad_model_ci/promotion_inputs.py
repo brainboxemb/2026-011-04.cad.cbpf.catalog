@@ -5,6 +5,9 @@ from __future__ import annotations
 import re
 import subprocess
 
+from cad_model_build.plan import source_sha
+from cad_model_build.publish import validate_complete_main_scope
+
 
 _REPORT = re.compile(rb"docs/dhf/changes/[0-9]{4}-[a-z0-9][a-z0-9-]*\.md")
 # Permanent builds ignore the root work-branch request.
@@ -57,3 +60,17 @@ def unchanged_cad_inputs(repo, ancestor: str, target: str) -> bool:
         }[status]:
             return False
     return True
+
+
+def check_published_main_inputs(repo, scope, project, models):
+    """Read-only candidate check; never authorizes a build or publication skip."""
+    try:
+        current = source_sha(repo)
+        completed = validate_complete_main_scope(repo, scope, project, models)
+        previous = completed["source_sha"]
+        if not unchanged_cad_inputs(repo, previous, current):
+            return None, "published-main-inputs-changed-or-unavailable"
+        return completed, "published-main-inputs-unchanged"
+    except (OSError, ValueError, TypeError, KeyError, AttributeError,
+            RuntimeError, subprocess.SubprocessError):
+        return None, "published-main-evidence-unavailable"

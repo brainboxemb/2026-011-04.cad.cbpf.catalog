@@ -159,8 +159,12 @@ Direct merge API calls, auto-merge and UI/manual merge fallback are forbidden.
   source and actual independent module selection in the origin; partial model
   evidence is insufficient. All module tests and the primary build remain
   required; missing proof means full verification.
-  Main publication builds all active owners and
-  reuses only an exact successful promotion receipt, else runs full verification;
+  MAIN publication uses an exact successful promotion receipt or runs full
+  verification. A complete previous MAIN scope may be retained when the
+  restricted source comparison, full proof, original completed plan, public
+  artifact bytes and actual image identity agree. Run all module tests and
+  recheck source and generated tree before Pages; otherwise build CAD.
+  A proven changed image requires fresh full verification;
 - `process: false` keeps a model owner discoverable and explicitly selectable
   on a matching work branch while excluding it from automatic/full permanent-lane
   model selection and automatic dependent expansion;

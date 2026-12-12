@@ -11,11 +11,13 @@ from unittest.mock import patch
 
 from cad_model_build.config import ForgePin, ProjectConfig, SolidCraftPin
 from cad_model_build.pipeline import _prepare_output
-from cad_model_build.plan import plan_digest
+from cad_model_build.plan import plan_digest, resolve_plan, write_plan
+from cad_model_build.publish import _update_scope
 from cad_model_ci.config import BuildSelection
 from cad_model_ci.items import PythonModule, discover_models
 from cad_model_ci.promotion import (BUNDLE, CANDIDATE_BUNDLE, DEV_BUNDLE, DEV_REUSED, ORIGIN, RECEIPT,
-                                    STABLE_REUSED, retain_reused_promotion,
+                                    STABLE_REUSED, retain_reused_promotion, retain_reused_main_output,
+                                    reusable_main_output,
                                     receipt, retain_dev_qualification, retain_full_dev_candidate,
                                     retain_full_publication,
                                     reusable_dev_qualification, reusable_promotion, stage_bundle, validate_bundle,
@@ -639,6 +641,7 @@ class PromotionBundleTests(unittest.TestCase):
                   "run_id": 123, "run_attempt": 2}
         stage_bundle(self.root, self.project, expected)
         staged = self.output / STABLE_REUSED
+        staged.parent.mkdir(parents=True)
         (self.output / BUNDLE).rename(staged)
         self.complete_stable_baseline("target")
         installed = self.scope / "qualification"
@@ -699,7 +702,8 @@ class PromotionBundleTests(unittest.TestCase):
         git(self.root, "init", "-q")
         git(self.root, "config", "user.email", "test@example.invalid")
         git(self.root, "config", "user.name", "Test")
-        git(self.root, "add", "models")
+        (self.root / ".gitignore").write_text("build/\n")
+        git(self.root, "add", "models", ".gitignore")
         git(self.root, "commit", "-qm", "CAD inputs")
         prior = git(self.root, "rev-parse", "HEAD")
         prior_tree = git(self.root, "rev-parse", "HEAD^{tree}")
@@ -726,6 +730,151 @@ class PromotionBundleTests(unittest.TestCase):
         original = receipt(self.project, prior, prior_tree, None, (), models)
         expected = receipt(self.project, target, target_tree, 17, (), models)
         return models, original, expected
+
+    def test_main_output_reuse_checks_real_generated_scope_and_actual_runtime(self):
+        from cad_model_ci.promotion import git
+        models, original, expected = self.report_only_fixture()
+        prior, target = original["source_sha"], expected["source_sha"]
+        image = {"id": "sha256:" + "a" * 64,
+                 "repo_digests": ["example/runtime@sha256:" + "b" * 64]}
+        # Full promotion proof from the exact DEV source, using the existing
+        # validator and its independent model evidence fixture.
+        path = self.scope / "build-plan.json"
+        plan = json.loads(path.read_text())
+        plan["source_sha"] = target
+        for row in plan["models"]:
+            row["built_source_sha"] = target
+        self.completed_plan(path, plan)
+        host = path.with_name("host-performance.json")
+        self.write(host, {**json.loads(host.read_text()), "runtime_image": image})
+        stage_bundle(self.root, self.project, expected)
+        staged = self.output / STABLE_REUSED
+        staged.parent.mkdir(parents=True)
+        (self.output / BUNDLE).rename(staged)
+        shutil.rmtree(self.scope)
+        full_host = staged / "host-performance.json"
+        full_report = json.loads(full_host.read_text())
+
+        # Materialize a complete older MAIN baseline from the actual plan
+        # resolver and publisher, not the full-proof fixture's reduced plan.
+        git(self.root, "checkout", "--detach", prior)
+        candidate = self.output / "old-main"
+        baseline = resolve_plan(repo=self.root, project=self.project, models=models,
+                                selected_ids=("box",), namespace="main",
+                                source_ref="main", verification="baseline")
+        for row in baseline["models"]:
+            for name in (row["commands"], *row["native"].values(),
+                         *(item["path"] for item in row["snapshots"])):
+                if name is not None:
+                    artifact = candidate / name
+                    artifact.parent.mkdir(parents=True, exist_ok=True)
+                    artifact.write_bytes(b"fixture")
+        write_plan(candidate, baseline)
+        self.completed_plan(candidate / "build-plan.json", baseline)
+        host = candidate / "host-performance.json"
+        self.write(host, {**json.loads(host.read_text()), "runtime_image": image})
+
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        generated = root / "generated"
+        generated.mkdir()
+        remote = root / "origin.git"
+        _update_scope(worktree=generated, candidate_scope=candidate,
+                      candidate_plan=baseline, active_ids={"box"},
+                      namespace="main", full=True)
+        git(root, "init", "--bare", str(remote))
+        git(generated, "init", "-b", "build")
+        git(generated, "config", "user.email", "test@example.invalid")
+        git(generated, "config", "user.name", "Test")
+        git(generated, "add", ".")
+        git(generated, "commit", "-qm", "older published MAIN")
+        git(generated, "remote", "add", "origin", str(remote))
+        git(generated, "push", "origin", "build")
+        generated_sha = git(generated, "rev-parse", "HEAD")
+
+        merged = git(self.root, "commit-tree", expected["source_tree"], "-p", prior,
+                     "-p", target, "-m", "Promotion")
+        git(self.root, "checkout", "--detach", merged)
+        git(self.root, "remote", "add", "origin", str(remote))
+        git(self.root, "push", "origin", "HEAD:refs/heads/main")
+        reused = {"receipt": expected, "stable_source_sha": merged,
+                  "run_id": 25, "run_attempt": 1}
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+        original_files = {file.relative_to(staged): file.read_bytes()
+                          for file in staged.rglob("*") if file.is_file()}
+        remote_before = git(remote, "show-ref")
+        with patch("cad_model_ci.promotion.pull_runtime", return_value=image) as pull:
+            evidence, reason = reusable_main_output(self.root, self.project, models, reused)
+        self.assertEqual(reason, "complete-unchanged-main-output")
+        pull.assert_called_once_with(self.root, self.project.solidcraft.image)
+        self.assertEqual(evidence["model_source_sha"], prior)
+        self.assertEqual(evidence["generated_sha"], generated_sha)
+        self.assertEqual(evidence["completed_plan_sha256"], plan_digest(baseline))
+        self.assertEqual(evidence["runtime_image"], image)
+        retain_reused_main_output(self.root, self.project, reused, evidence)
+        self.assertEqual(git(remote, "show-ref"), remote_before)
+        self.assertFalse(self.scope.exists())
+        self.assertEqual({file.relative_to(staged): file.read_bytes()
+                          for file in staged.rglob("*") if file.is_file()}, original_files)
+
+        # A different full-proof image must reject before attempting a pull.
+        self.write(full_host, {**full_report, "runtime_image": None})
+        with patch("cad_model_ci.promotion.pull_runtime") as pull, \
+             patch("cad_model_ci.promotion.published_main_snapshot") as snapshot:
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-runtime-evidence-mismatch"))
+            pull.assert_not_called()
+            snapshot.assert_not_called()
+        self.write(full_host, full_report)
+        with patch("cad_model_ci.promotion.pull_runtime", return_value={**image, "id": "changed"}):
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-runtime-changed"))
+        with patch("cad_model_ci.promotion.pull_runtime", side_effect=OSError("unavailable")):
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-evidence-unavailable"))
+
+        required = staged / "models/box/reference-comparison.json"
+        original_bytes = required.read_bytes()
+        required.unlink()
+        with self.assertRaises(OSError):
+            retain_reused_main_output(self.root, self.project, reused, evidence)
+        required.write_bytes(original_bytes)
+        self.source.write_text("# dirty model")
+        with patch("cad_model_ci.promotion.pull_runtime") as pull:
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-dirty-source"))
+            pull.assert_not_called()
+        with self.assertRaisesRegex(ValueError, "checkout changed"):
+            retain_reused_main_output(self.root, self.project, reused, evidence)
+        git(self.root, "reset", "--hard", merged)
+
+        # A changed source or missing legacy metadata must fail before
+        # materializing any generated model files or acquiring Docker.
+        self.source.write_text("# new committed geometry")
+        git(self.root, "add", "models")
+        git(self.root, "commit", "-qm", "geometry change")
+        changed = git(self.root, "rev-parse", "HEAD")
+        changed_receipt = {**expected, "source_tree": git(self.root, "rev-parse", "HEAD^{tree}")}
+        with patch("cad_model_ci.promotion.published_main_snapshot") as snapshot, \
+             patch("cad_model_ci.promotion.pull_runtime") as pull:
+            self.assertEqual(reusable_main_output(
+                self.root, self.project, models,
+                {**reused, "stable_source_sha": changed, "receipt": changed_receipt}),
+                (None, "published-main-inputs-changed-or-unavailable"))
+            snapshot.assert_not_called()
+            pull.assert_not_called()
+        git(self.root, "reset", "--hard", merged)
+        (generated / "main/completed-build-plan.json").unlink()
+        git(generated, "add", "main")
+        git(generated, "commit", "-qm", "legacy output without completed plan")
+        git(generated, "push", "origin", "build")
+        with patch("cad_model_ci.promotion.published_main_snapshot") as snapshot, \
+             patch("cad_model_ci.promotion.pull_runtime") as pull:
+            self.assertEqual(reusable_main_output(self.root, self.project, models, reused),
+                             (None, "published-main-evidence-unavailable"))
+            snapshot.assert_not_called()
+            pull.assert_not_called()
 
     def test_report_only_evidence_roundtrip_preserves_original_results(self):
         from cad_model_ci.promotion import git

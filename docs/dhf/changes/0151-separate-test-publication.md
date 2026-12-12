@@ -90,6 +90,12 @@ authorization and independent module selection. No live owner dispatch has
 been performed. The reconciled candidate uses DEV `8c7f69209fc4f7badcf3c61019028c26ff141d70` and the existing
 CI, build, Pages and TEST publication test suites.
 
+The next reconciliation preserves Changes 0155–0157: completed-plan
+retention, read-only MAIN scope validation and the ordinary MAIN no-CAD path.
+The MAIN decision artifact retains the full promotion evidence separately.
+The TEST policy and its authorization remain unchanged. Candidate base:
+`d023339f5948aa2104aa54a7da1cf0d13b706e0b`. No live owner dispatch has been observed.
+
 ## Rollout
 
 1. Prepare and test the separate workflow on a draft branch.

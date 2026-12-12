@@ -170,7 +170,9 @@ class WorkflowBoundaryTests(unittest.TestCase):
                         if s["name"] == "Retain stable publication verification decision")
         self.assertIn("github.ref_name == 'main'", decision["if"])
         self.assertIn("always()", decision["if"])
-        self.assertEqual(decision["with"]["path"], "build/stable-publication-verification.json")
+        self.assertEqual(decision["with"]["path"].splitlines(),
+                         ["build/stable-publication-verification.json",
+                          "build/retained-promotion/reused-promotion-evidence/"])
         publish = next(s for s in jobs["build"]["steps"] if s["name"] == "Publish build scope")
         self.assertIn("--permanent", publish["run"])
 
