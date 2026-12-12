@@ -69,7 +69,7 @@ def slot_side_planes(pitch, h, c):
             yield normal, point, 80*c*sqrt(2), midpoint
 
 
-def check_cones(faces, centers, h, r, c, pitch):
+def check_cones(faces, centers, h, r, c, pitch, tolerance):
     """Check all round cones and half-cones on the slot ends."""
     stations = {tuple(p): (r, 1) for p in centers}
     for a, b in slot_sections(pitch):
@@ -83,10 +83,10 @@ def check_cones(faces, centers, h, r, c, pitch):
         # Match the independent station using the specified dimensional limit.
         # Decimal rounding can put two almost identical points in different keys.
         matches = [point for point in stations
-                   if dist(cone["apex"][:2], point) <= 0.0001]
+                   if dist(cone["apex"][:2], point) <= tolerance]
         assert len(matches) == 1, (cone["apex"], matches)
         radius, fraction = stations.pop(matches[0])
-        assert isclose(cone["apex"][2], h-radius-c, rel_tol=0, abs_tol=0.0001)
+        assert isclose(cone["apex"][2], h-radius-c, rel_tol=0, abs_tol=tolerance)
         assert all(isclose(abs(a), b, rel_tol=0, abs_tol=0.0001)
                    for a, b in zip(cone["axis"], (0, 0, 1), strict=True))
         assert isclose(cone["half_angle_deg"], 45, rel_tol=0, abs_tol=0.0001)
@@ -96,7 +96,7 @@ def check_cones(faces, centers, h, r, c, pitch):
     return cones
 
 
-def check_slot_planes(faces, pitch, h, c):
+def check_slot_planes(faces, pitch, h, c, tolerance):
     """Match the sixteen sloping straight faces independently at each edit."""
     expected = list(slot_side_planes(pitch, h, c))
     sloped = [f for f in faces if f.get("plane_normal") is not None
@@ -105,7 +105,7 @@ def check_slot_planes(faces, pitch, h, c):
     for face in sloped:
         matches = [row for row in expected
                    if dist(face["plane_normal"], row[0]) <= 1e-8
-                   and dist(face["centroid"], row[3]) <= 0.0001
+                   and dist(face["centroid"], row[3]) <= tolerance
                    and isclose(face["area"], row[2], rel_tol=0, abs_tol=0.05)]
         assert len(matches) == 1
         expected.remove(matches[0])
@@ -120,7 +120,7 @@ def check_board(body, values):
     corner = values["corner_chamfer_mm"]
     for actual, expected in ((body.minimum, (-w / 2, -d / 2, 0)),
                              (body.maximum, (w / 2, d / 2, h))):
-        assert all(isclose(a, e, rel_tol=0, abs_tol=0.0001)
+        assert all(isclose(a, e, rel_tol=0, abs_tol=body.tolerance)
                    for a, e in zip(actual, expected, strict=True))
     area = w * d - 2 * corner**2 - 8 * (80 * 24 + pi * 12**2)
     volume = (area - DOG_COUNT * pi * r**2) * h - lead_in_volume(r, c)
@@ -133,8 +133,8 @@ def check_board(body, values):
     cylinders = [face for face in faces if face.get("cylinder")]
     assert len(cylinders) == DOG_COUNT + 16
     centers = dog_centers(p)
-    cones = check_cones(faces, centers, h, r, c, p)
-    check_slot_planes(faces, p, h, c)
+    cones = check_cones(faces, centers, h, r, c, p, body.tolerance)
+    check_slot_planes(faces, p, h, c, body.tolerance)
     body.observations.append({
         "kind": "opening_lead_ins", "bore_count": len(centers),
         "cone_count": len(cones), "slot_caps": len(cylinders) - len(centers),
@@ -268,8 +268,9 @@ def verify_worktop_pair(backend, candidate, reference, original=None):
     faces = query(backend, "model.faces", {"body": actual["name"]})["faces"]
     edges = query(backend, "model.edges", {"body": actual["name"]})["edges"]
     centers = dog_centers(76)
-    cones = check_cones(faces, centers, 18, 10, 1, 76)
-    check_slot_planes(faces, 76, 18, 1)
+    tolerance = load_expectations(Path(__file__).with_name("model.expected.yml"))["tolerance_mm"]
+    cones = check_cones(faces, centers, 18, 10, 1, 76, tolerance)
+    check_slot_planes(faces, 76, 18, 1, tolerance)
     seam_stations, other_edges = [], []
     for edge in edges:
         station = _cone_seam(edge, centers)

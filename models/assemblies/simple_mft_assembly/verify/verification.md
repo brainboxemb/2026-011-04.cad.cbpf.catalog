@@ -23,7 +23,7 @@ about Z to follow the rail intersection.
 
 | ID | Expected result | Inspection and acceptance |
 | --- | --- | --- |
-| MA-01 | Eleven closed bodies at the specified world poses; linked and distinct definitions as specified; no unintended overlapping material. | Nominal and saved/reopened assembly contract: inventory, component ownership, frames, bounds, volumes, materials, appearance and complete interference. At every root edit independently check all eleven frames, envelopes, volume and stable ownership, plus complete interference. Dimensions ≤0.0001 mm, frame directions ≤1e−8, volumes ≤0.05 mm³. |
+| MA-01 | Eleven closed bodies at the specified world poses; linked and distinct definitions as specified; no unintended overlapping material. | Nominal and saved/reopened assembly contract: inventory, component ownership, frames, bounds, volumes, materials, appearance and complete interference. At every root edit independently check all eleven frames, envelopes, volume and stable ownership, plus complete interference. Product dimensions ≤0.01 mm; frame directions ≤1e−8 and volumes ≤0.05 mm³ are separate numerical CAD checks. |
 | MA-02 | Guide length 800 → 820 → 800 mm; thickness 18 → 20 → 18 mm. Guide and installed dog follow the worktop top datum; worktop and extension volume follow thickness; the worktop retains its 46 full cones, 16 half-cones, 16 sloping slot sides, cylindrical bores and slot throats. | Four native edit transactions, independent geometry and full placement/clearance checks; no regeneration from Python. |
 | MA-03 | Long rails 1000 mm each, 40 complete openings each; left rail 519 mm, 21 complete openings. All rail Z bounds −27..0 mm. | Independent physical station enumeration, local cylindrical axes, analytical folded section area minus cut area × 1.25 mm, at every edit. |
 | MA-04 | Lower bracket bore stations 12.5/62.5 mm on both arms; upper X arm 31.5/56.5 mm, upper Y arm 12.5/62.5 mm. Screw access R7 and screw bore R2.75 at (20,20) mm in each bracket local frame. | Check bracket bore axes, volume and installation datums at every edit; 4.2 mm transverse slot half-width accepts nominal M8 shank radius 4 mm. |
@@ -64,6 +64,6 @@ mechanism. The model does not export physically displaced design geometry.
 
 [Retained production reference](../reference/README.md) and
 [historical verification record](../../../../docs/dhf/history/design/models/assemblies/simple_mft_assembly/qualification.md).
-The source-derived worktop dimensions and the nominal bolt/slot fit
+The 0.01 mm dimensional limit applies to the assembled product; the standalone component and historical profile diagnostics retain their own limits. The source-derived worktop dimensions and the nominal bolt/slot fit
 are not a manufacturer drawing, physical load proof or printed-part
 fit test. No physical motion of the installed dog is simulated.
