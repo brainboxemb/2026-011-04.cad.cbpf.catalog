@@ -10,7 +10,7 @@ assembly:
       closed: true
       minimum: [-33.2, -28, -3.2]
       maximum: [33.2, 28, 13]
-      volume_mm3: 6251.955834078966
+      volume_mm3: 6504.2317862935615
       frame:
         origin: [0, 0, 0]
         x: [1, 0, 0]
@@ -20,9 +20,9 @@ assembly:
       definition: ClampJaw
       definition_key: jaw
       closed: true
-      minimum: [24, -27, 10.307024220738]
+      minimum: [24, -27, 10.9]
       maximum: [33.2, 27, 18.2]
-      volume_mm3: 1510.4650506126977
+      volume_mm3: 1393.3958938834535
       frame:
         origin: [0, 0, 0]
         x: [1, 0, 0]
@@ -32,9 +32,9 @@ assembly:
       definition: ClampJaw
       definition_key: jaw
       closed: true
-      minimum: [-33.2, -27, 10.307024220738]
+      minimum: [-33.2, -27, 10.9]
       maximum: [-24, 27, 18.2]
-      volume_mm3: 1510.4650506126977
+      volume_mm3: 1393.3958938834535
       frame:
         origin: [0, 0, 0]
         x: [-1, 0, 0]
@@ -70,7 +70,8 @@ parameters:
   clamp_length_mm: {unit: mm, value: 56}
   dovetail_count: {unit: '', value: 3}
   dovetail_pitch_mm: {unit: mm, value: 20}
-  dovetail_taper_deg: {unit: deg, value: 8}
+  dovetail_draft_ratio: {unit: '', value: 0.1}
+  dovetail_min_wall_mm: {unit: mm, value: 0.5}
   wall_mm: {unit: mm, value: 3}
   underlap_mm: {unit: mm, value: 4}
   opening_side_margin_mm: {unit: mm, value: 6}
@@ -85,11 +86,11 @@ edits:
     value: 2
     placement_changes:
       Base Frame:
-        volume_mm3: 6591.389992573361
+        volume_mm3: 6759.573960712263
       Right Jaw:
-        volume_mm3: 1366.244168415677
+        volume_mm3: 1288.198063926682
       Left Jaw:
-        volume_mm3: 1366.244168415677
+        volume_mm3: 1288.198063926682
   - name: dovetail_count
     value: 3
     placement_changes: {}

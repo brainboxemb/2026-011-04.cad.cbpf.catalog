@@ -6,10 +6,9 @@ from cbpf import *
 GUIDE_CUT_EXTENSION_MM = 1
 GUIDE_VERTICAL_FLARE_RATIO = 0.5
 GUIDE_KEY_TOP_HALF_MM = 2.25
-GUIDE_KEY_BOTTOM_BELOW_TOP_MM = 1.4
 GUIDE_KEY_TOP_OVERLAP_MM = 0.5
+GUIDE_BOTTOM_CLEARANCE_MM = 0.2
 GUIDE_SOCKET_TOP_HALF_MM = 2.1
-GUIDE_SOCKET_BOTTOM_BELOW_TOP_MM = 1.45
 GUIDE_SOCKET_TOP_EXTENSION_MM = 1
 WOOD_SIDE_CLEARANCE_MM = 0.2
 GRIP_HEIGHT_MM = 1.5
@@ -35,7 +34,8 @@ class AcrylicLetterClamp:
     clamp_length_mm = 56
     dovetail_count = 3
     dovetail_pitch_mm = 20
-    dovetail_taper_deg = 8
+    dovetail_draft_ratio = 0.1
+    dovetail_min_wall_mm = 0.5
     wall_mm = 3
     underlap_mm = 4
     opening_side_margin_mm = 6
@@ -59,7 +59,8 @@ class AcrylicLetterClamp:
             fillet_radius_mm=self.fillet_radius_mm,
             dovetail_count=self.dovetail_count,
             dovetail_pitch_mm=self.dovetail_pitch_mm,
-            dovetail_taper_deg=self.dovetail_taper_deg,
+            dovetail_draft_ratio=self.dovetail_draft_ratio,
+            dovetail_min_wall_mm=self.dovetail_min_wall_mm,
             name="Base Frame",
         )
         jaw = ClampJaw.with_appearance("#287CBA").instance(
@@ -72,7 +73,8 @@ class AcrylicLetterClamp:
             clamp_length_mm=self.clamp_length_mm,
             dovetail_count=self.dovetail_count,
             dovetail_pitch_mm=self.dovetail_pitch_mm,
-            dovetail_taper_deg=self.dovetail_taper_deg,
+            dovetail_draft_ratio=self.dovetail_draft_ratio,
+            dovetail_min_wall_mm=self.dovetail_min_wall_mm,
             name="Right Jaw",
         )
         jaw.copy(name="Left Jaw").rotate(z=180)
@@ -108,14 +110,16 @@ class BaseClamp:
     fillet_radius_mm = 0.2
     dovetail_count = 3
     dovetail_pitch_mm = 20
-    dovetail_taper_deg = 8
+    dovetail_draft_ratio = 0.1
+    dovetail_min_wall_mm = 0.5
 
     def build(self):
         body = self._build_top_clip()
         body = body.fillet(self.fillet_radius_mm, edges=Edges.ALL)
         body = self._cut_x_brace_openings(body)
         body = self._cut_between_clip_pads(body)
-        return self._cut_dovetails(body)
+        body = self._cut_dovetails(body)
+        return self._relieve_dovetail_edges(body)
 
     def _build_top_clip(self):
         # XZ section: draw the left half and reflect it across X=0.
@@ -231,15 +235,20 @@ class BaseClamp:
         inner = self.wood_width_mm / 2 - self.opening_side_margin_mm
         outer = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
         top = self.wood_thickness_mm + self.wall_mm
+        depth_mm = outer - inner + 3 * GUIDE_CUT_EXTENSION_MM
+        bottom_mm = (
+            self.wood_thickness_mm + self.dovetail_min_wall_mm
+            + depth_mm * self.dovetail_draft_ratio
+        )
         cutter = _dovetail(
             "Socket",
             x_mm=outer + GUIDE_CUT_EXTENSION_MM,
             center_y_mm=-self.dovetail_pitch_mm,
-            bottom_mm=top - GUIDE_SOCKET_BOTTOM_BELOW_TOP_MM,
+            bottom_mm=bottom_mm,
             top_mm=top + GUIDE_SOCKET_TOP_EXTENSION_MM,
             upper_half_mm=GUIDE_SOCKET_TOP_HALF_MM,
-            depth_mm=outer - inner + 3 * GUIDE_CUT_EXTENSION_MM,
-            taper_deg=self.dovetail_taper_deg,
+            depth_mm=depth_mm,
+            taper_deg=cadmath.atan(self.dovetail_draft_ratio),
         )
         body = body - cutter
         body = body.linear_pattern(
@@ -248,6 +257,46 @@ class BaseClamp:
             direction=Axis.Y,
         )
         return body.mirror(Plane.YZ, source=[cutter, body])
+
+    def _relieve_dovetail_edges(self, body):
+        # Remove the thin upper corners of each socket.
+        # YZ section through the opening, with a vertical land:
+        #      |     |       0.5 mm straight edge
+        #     /       \\
+        #    +---------+     retained dovetail
+        inner_mm = (self.wood_width_mm / 2 - self.opening_side_margin_mm
+                    - 2 * GUIDE_CUT_EXTENSION_MM)
+        outer_mm = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
+                    + self.wall_mm + GUIDE_CUT_EXTENSION_MM)
+        center_y_mm = -self.dovetail_pitch_mm
+        outer_half_mm = (
+            GUIDE_SOCKET_TOP_HALF_MM
+            + (GUIDE_SOCKET_TOP_EXTENSION_MM + self.dovetail_min_wall_mm)
+            * GUIDE_VERTICAL_FLARE_RATIO
+        )
+        inner_half_mm = outer_half_mm + (
+            (outer_mm - inner_mm) * self.dovetail_draft_ratio
+            * cadmath.sqrt(1 + GUIDE_VERTICAL_FLARE_RATIO ** 2)
+        )
+        relief_z_mm = (self.wood_thickness_mm + self.wall_mm
+                       - self.dovetail_min_wall_mm)
+        with Sketch("Dovetail edge relief", plane=Plane.XY,
+                    offset=relief_z_mm) as sketch:
+            right = Path2D([
+                Start(outer_mm, center_y_mm - outer_half_mm),
+                Up(2 * outer_half_mm),
+                LineTo(inner_mm, center_y_mm + inner_half_mm),
+                Down(2 * inner_half_mm),
+                Close(),
+            ])
+            right.copy().mirror(Axis.Y)
+        relief = sketch.extrude(self.dovetail_min_wall_mm + 1)
+        body = body - relief
+        return body.linear_pattern(
+            relief, count=self.dovetail_count,
+            spacing=2 * self.dovetail_pitch_mm / (self.dovetail_count - 1),
+            direction=Axis.Y,
+        )
 
 
 @component
@@ -263,7 +312,8 @@ class ClampJaw:
     clamp_length_mm = 56
     dovetail_count = 3
     dovetail_pitch_mm = 20
-    dovetail_taper_deg = 8
+    dovetail_draft_ratio = 0.1
+    dovetail_min_wall_mm = 0.5
 
     def build(self):
         arm = self._build_retaining_arm()
@@ -300,15 +350,21 @@ class ClampJaw:
         inner = self.wood_width_mm / 2 - self.opening_side_margin_mm
         outer = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
         top = self.wood_thickness_mm + self.wall_mm
+        # Maintain the floor clearance at every section of the drafted key.
+        bottom_mm = (
+            self.wood_thickness_mm + self.dovetail_min_wall_mm
+            + (outer - inner + 2 * GUIDE_CUT_EXTENSION_MM)
+            * self.dovetail_draft_ratio + GUIDE_BOTTOM_CLEARANCE_MM
+        )
         key = _dovetail(
             "Key",
             x_mm=outer,
             center_y_mm=-self.dovetail_pitch_mm,
-            bottom_mm=top - GUIDE_KEY_BOTTOM_BELOW_TOP_MM,
+            bottom_mm=bottom_mm,
             top_mm=top + GUIDE_KEY_TOP_OVERLAP_MM,
             upper_half_mm=GUIDE_KEY_TOP_HALF_MM,
             depth_mm=outer - inner,
-            taper_deg=self.dovetail_taper_deg,
+            taper_deg=cadmath.atan(self.dovetail_draft_ratio),
         )
         arm = arm + key
         return arm.linear_pattern(
