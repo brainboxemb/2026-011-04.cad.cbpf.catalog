@@ -117,3 +117,7 @@ The live review showed a skipped tangent edge at (27, 0, 24.165247) when using E
 ## Separate circular pattern of the grip fillet
 
 Maintainer requests selecting only the two junctions of one relief and repeating the fillet, rather than listing all twelve points. Keep the existing circular cut pattern first, then apply one R2 fillet to the two +Y junctions and repeat that immediate modifier in a second circular feature pattern. This is distinct from the unsupported grouped cut-and-fillet source in #975. The pinned S146 public circular pattern API explicitly supports immediate fillets on corresponding existing edges. Verify actual engine support, six positions, no seam warning, unchanged independent dimensions and volume limit. The upper continuous crown fillet remains separate. Update the command expectation to two patterns; no other verification limits change.
+
+## Derive the seed edge picks from the model dimensions
+
+The maintainer rejects hardcoded XYZ picks. Calculate the intersections of the concentric head circle and the offset relief circle using their design radii and center distance. For the relief centered on +Y, y = (R² + d² - r²)/(2d), x = ±sqrt(R² - y²), z = shoulder height + half the straight rim height. Resolve these values with num() only where the current point-selection API requires concrete coordinates. This is a calculation of the two authored picks, not a geometry search or kernel algorithm. Saved-document parameter changes must still be checked separately. Retain the single fillet pattern and independent volume contract.
