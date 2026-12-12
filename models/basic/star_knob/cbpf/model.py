@@ -1,4 +1,22 @@
-"""Tutorial star knob with six grip reliefs and lower finishing."""
+"""Tutorial star knob with six grip reliefs and lower finishing.
+
+Related issues (open upstream capabilities):
+- Crown arc radius and center alignment:
+  https://github.com/brainboxemb/lib.py.cad.cbpf/issues/957
+- Blind hole drill point (118 degrees):
+  https://github.com/brainboxemb/lib.py.cad.cbpf/issues/967
+  https://github.com/brainboxemb/lib.py.cad.scpf/issues/1070
+- Bottom face/datum selection and numeric edge picks:
+  https://github.com/brainboxemb/lib.py.cad.cbpf/issues/968
+- Named profile edges after revolve:
+  https://github.com/brainboxemb/lib.py.cad.cbpf/issues/972
+- General capability audit:
+  https://github.com/brainboxemb/lib.py.cad.cbpf/issues/947
+
+Catalog review:
+  https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/437
+  https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/438
+"""
 from cbpf import *
 
 
@@ -21,6 +39,8 @@ class StarKnob:
         knob = self._revolve_blank()
         knob = self._cut_grip_reliefs(knob)
         knob = self._finish_lower_edges(knob)
+        # CBPF #967 / SCPF #1070: flat floor until drill-point support.
+        # CBPF #968: replace absolute entry with .on(knob.bottom).
         return knob + Hole(
             d=self.bore_diameter_mm, depth=self.bore_depth_mm,
         ).at(0, 0, 0)
@@ -39,6 +59,7 @@ class StarKnob:
         radius = self.crown_radius_mm
         ratio = head_r / radius
 
+        # CBPF #957: replace calculated arc points with radius/center intent.
         # The crown is a circular arc centered on the rotation axis.
         mid_z = self.overall_height_mm - radius * (
             1 - cadmath.sqrt(1 - ratio * ratio / 4)
@@ -86,7 +107,8 @@ class StarKnob:
         """Round the shoulder and bevel the outer bottom edge."""
         stem_r = self.stem_diameter_mm / 2
         shoulder_z = self._shoulder_height()
-        # Draft only: replace fixed picks with semantic edges in CBPF #968.
+        # CBPF #968 / #972: replace fixed picks with bottom or named edges.
+        # Chamfer before drilling so the bore rim is never selected.
         knob = knob.fillet(
             self.shoulder_fillet_mm,
             edges=[(num(stem_r), 0, num(shoulder_z))],
