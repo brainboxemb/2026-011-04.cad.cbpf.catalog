@@ -242,6 +242,12 @@ def main(argv=None) -> None:
             if reused_output is not None:
                 selection = replace(selection, tasks=("test",), models=())
                 selected_models = ()
+            elif output_reason == "published-main-runtime-changed":
+                # We observed a new image, so the earlier full proof no
+                # longer establishes the design on the current runtime.
+                selection = replace(selection, verification="full")
+                reason = "promotion-runtime-changed"
+                reused = None
         decision = {"verification": "reuse-pending" if reused_output is not None else selection.verification,
                     "reason": reason,
                     "reused": reused, "publication_reason": output_reason,

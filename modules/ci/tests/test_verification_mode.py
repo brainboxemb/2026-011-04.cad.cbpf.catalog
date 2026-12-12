@@ -225,6 +225,37 @@ class VerificationModeTests(unittest.TestCase):
                     self.assertEqual(execute.call_args.kwargs["models"], ())
                     self.assertEqual(execute.call_args.kwargs["modules"], modules)
 
+    def test_known_runtime_change_requires_fresh_full_main_verification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reused = {"receipt": {}, "stable_source_sha": "target"}
+            models = (ModelConfig("part", root / "models/part", (), (), ()),)
+            with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "push"}, clear=True), \
+                 patch("cad_model_ci.__main__.Path.cwd", return_value=root), \
+                 patch("cad_model_ci.__main__.load_project", return_value=self.project()), \
+                 patch("cad_model_ci.__main__.current_branch", return_value="main"), \
+                 patch("cad_model_ci.__main__.discover_modules", return_value=()), \
+                 patch("cad_model_ci.__main__.discover_models", return_value=models), \
+                 patch("cad_model_ci.__main__.reusable_promotion",
+                       return_value=(reused, "exact-promotion-receipt")), \
+                 patch("cad_model_ci.__main__.reusable_main_output",
+                       return_value=(None, "published-main-runtime-changed")), \
+                 patch("cad_model_ci.__main__.write_receipt"), \
+                 patch("cad_model_ci.__main__.retain_full_publication") as retain_full, \
+                 patch("cad_model_ci.__main__.retain_full_dev_candidate"), \
+                 patch("cad_model_ci.__main__.execute") as execute, \
+                 patch("cad_model_ci.__main__.retain_reused_promotion") as retain:
+                main([])
+                self.assertEqual(execute.call_args.kwargs["selection"].verification, "full")
+                self.assertEqual(execute.call_args.kwargs["selection"].tasks, ("test", "build"))
+                self.assertEqual(execute.call_args.kwargs["models"], models)
+                retain.assert_not_called()
+                retain_full.assert_called_once()
+                decision = json.loads((root / "build/stable-publication-verification.json").read_text())
+                self.assertEqual(decision["verification"], "full")
+                self.assertEqual(decision["reason"], "promotion-runtime-changed")
+                self.assertIsNone(decision["reused"])
+
     def test_explicit_work_branch_selection(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

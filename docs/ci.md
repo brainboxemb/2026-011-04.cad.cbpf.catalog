@@ -44,7 +44,8 @@ the original build source. The decision and full proof are retained as an
 Actions artifact, and Pages renders using the current MAIN source. A changed
 MAIN tree or source after selection rejects publication; a sibling-only update
 does not. Missing or incomplete proof keeps the ordinary baseline or full
-fallback. This is implemented and tested in
+fallback. A known changed runtime image invalidates the earlier full proof
+and selects fresh full CAD verification. This is implemented and tested in
 `cad_model_ci.promotion`, not guessed from a successful build. The existing PR, build and qualification gates remain. TEST requires the original dispatch actor and the rerun initiator to be the personal repository owner. The trusted MAIN Pages assembly is activated through normal promotion.
 
 ## Read the code by responsibility
