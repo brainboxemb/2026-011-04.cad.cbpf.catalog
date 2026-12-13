@@ -1,14 +1,14 @@
 # CAD build verification report
 
-Recorded: 2026-12-12T19:26:01+00:00
-Source: `main` / `e78d0555e880db3c109cdf81124675e2f90d563f`
+Recorded: 2026-12-13T11:01:17+00:00
+Source: `main` / `ee601699ef09980c21716eff4f5677af70684441`
 CBPF: `dddcf95ac88626672de7df427291d2bd9f04e147` (step0146)
 SolidCraft: 0.61.0
 Build result: **passed**
-Total build pipeline: 113.33 s
-CAD build and verification: 96.18 s
+Total build pipeline: 129.61 s
+CAD build and verification: 114.20 s
 
-GitHub Actions run 49015795493, attempt 1.
+GitHub Actions run 49101111237, attempt 1.
 
 This report covers only the selected variants in this attempt. A previous run or an unselected model is not current qualification. Phase and RPC durations are inclusive and can overlap.
 
@@ -16,68 +16,77 @@ This report covers only the selected variants in this attempt. A previous run or
 
 | Variant | Profile | Build | Verification | Coverage | Recorded parameter-change calls | Seconds |
 |---|---|---|---|---|---:|---:|
-| bolted-flange | baseline | passed | passed | deferred | 0 | 1.85 |
-| bracket | baseline | passed | passed | deferred | 0 | 0.57 |
-| csg-cube | baseline | passed | passed | deferred | 0 | 1.66 |
-| hinge | baseline | passed | passed | deferred | 0 | 1.42 |
-| plastic-enclosure | baseline | passed | passed | deferred | 0 | 0.77 |
-| plastic-enclosure-pi | baseline | passed | passed | deferred | 0 | 1.88 |
-| plate | baseline | passed | passed | deferred | 0 | 0.63 |
-| sample-plate | baseline | passed | passed | deferred | 0 | 0.88 |
-| sheet-metal-bracket | baseline | passed | passed | deferred | 0 | 1.30 |
-| vent-plate | baseline | passed | passed | deferred | 0 | 0.55 |
-| wall-hook | baseline | passed | passed | deferred | 0 | 4.74 |
-| corner-bracket | baseline | passed | passed | deferred | 0 | 2.44 |
-| corner-bracket-chamfer | baseline | passed | passed | deferred | 0 | 2.08 |
-| corner-bracket-sharp | baseline | passed | passed | deferred | 0 | 1.99 |
-| flex-bench-dog | baseline | passed | passed | deferred | 0 | 1.89 |
-| guide-rail | baseline | passed | passed | deferred | 0 | 0.86 |
-| guide-rail-makita | baseline | passed | passed | deferred | 0 | 1.73 |
-| hub75-frame-coupler-center | baseline | passed | passed | deferred | 0 | 3.06 |
-| hub75-frame-coupler-corner-left | baseline | passed | passed | deferred | 0 | 1.77 |
-| hub75-frame-coupler-corner-left-tube | baseline | passed | passed | deferred | 0 | 2.23 |
-| hub75-frame-coupler-corner-left-tube-receiver | baseline | passed | passed | deferred | 0 | 2.18 |
-| hub75-frame-coupler-corner-right | baseline | passed | passed | deferred | 0 | 1.85 |
-| hub75-frame-coupler-corner-right-tube | baseline | passed | passed | deferred | 0 | 3.16 |
-| hub75-frame-coupler-corner-right-tube-receiver | baseline | passed | passed | deferred | 0 | 2.61 |
-| hub75-frame-coupler-edge | baseline | passed | passed | deferred | 0 | 2.57 |
-| hub75-frame-coupler-edge-tube | baseline | passed | passed | deferred | 0 | 5.22 |
-| hub75-frame-coupler-edge-tube-receiver | baseline | passed | passed | deferred | 0 | 5.40 |
-| hub75-frame-tube-10mm | baseline | passed | passed | deferred | 0 | 0.56 |
-| hub75-panel | baseline | passed | passed | deferred | 0 | 8.47 |
-| hub75-panel-basic | baseline | passed | passed | deferred | 0 | 0.35 |
-| hub75-tube-clamp | baseline | passed | passed | deferred | 0 | 2.82 |
-| hub75-tube-clamp-male | baseline | passed | passed | deferred | 0 | 1.74 |
-| latch | baseline | passed | passed | deferred | 0 | 8.53 |
-| latch-hook | baseline | passed | passed | deferred | 0 | 0.75 |
-| mft-rail-corner-insert | baseline | passed | passed | deferred | 0 | 1.31 |
-| mounting-rail-m8 | baseline | passed | passed | deferred | 0 | 2.06 |
-| mounting-rail-m8-short-length-driven-qualification | baseline | passed | passed | deferred | 0 | 1.73 |
-| mft-rail-corner-bracket | baseline | passed | passed | deferred | 0 | 1.37 |
-| simple-mft | baseline | passed | passed | deferred | 0 | 9.06 |
-| benchdog-clamp | baseline | passed | passed | deferred | 0 | 1.87 |
-| hub75-display-frame-2panel | baseline | passed | passed | deferred | 0 | 13.64 |
-| hub75-display-frame-2panel-tube | baseline | passed | passed | deferred | 0 | 19.50 |
-| hub75-display-frame-2panel-tube-dovetail | baseline | passed | passed | deferred | 0 | 18.26 |
-| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | baseline | passed | passed | deferred | 0 | 26.72 |
-| hub75-display-frame-2panel-tube-qualification-patterned | baseline | passed | passed | deferred | 0 | 29.00 |
-| hub75-screen | baseline | passed | passed | deferred | 0 | 8.14 |
-| hub75-screen-2panel | baseline | passed | passed | deferred | 0 | 8.94 |
-| mft-rail-corner-assembly | baseline | passed | passed | deferred | 0 | 3.41 |
-| simple-mft-assembly | baseline | passed | passed | deferred | 0 | 22.72 |
-| wood-leddisplay-v1 | baseline | passed | passed | deferred | 0 | 3.87 |
-| wood-leddisplay-v1-detailed | baseline | passed | passed | deferred | 0 | 9.32 |
-| wood-leddisplay-v2 | baseline | passed | passed | deferred | 0 | 4.36 |
-| wood-leddisplay-v2-detailed | baseline | passed | passed | deferred | 0 | 9.46 |
-| simple-box | baseline | passed | passed | deferred | 0 | 0.43 |
+| bolted-flange | baseline | passed | passed | deferred | 0 | 1.75 |
+| bracket | baseline | passed | passed | deferred | 0 | 0.73 |
+| csg-cube | baseline | passed | passed | deferred | 0 | 1.88 |
+| hinge | baseline | passed | passed | deferred | 0 | 1.39 |
+| plastic-enclosure | baseline | passed | passed | deferred | 0 | 1.09 |
+| plastic-enclosure-pi | baseline | passed | passed | deferred | 0 | 1.90 |
+| plate | baseline | passed | passed | deferred | 0 | 0.72 |
+| sample-plate | baseline | passed | passed | deferred | 0 | 0.93 |
+| sheet-metal-bracket | baseline | passed | passed | deferred | 0 | 1.36 |
+| star-knob | baseline | passed | passed | deferred | 0 | 3.55 |
+| star-knob-luxury | baseline | passed | passed | deferred | 0 | 21.09 |
+| vent-plate | baseline | passed | passed | deferred | 0 | 0.94 |
+| wall-hook | baseline | passed | passed | deferred | 0 | 5.18 |
+| busprint-mount | baseline | passed | passed | deferred | 0 | 1.45 |
+| busprint-mount-left-clamp | baseline | passed | passed | deferred | 0 | 1.54 |
+| busprint-mount-right-clamp | baseline | passed | passed | deferred | 0 | 1.55 |
+| busprint-drill-template | baseline | passed | passed | deferred | 0 | 3.32 |
+| busprint-drill-template-left | baseline | passed | passed | deferred | 0 | 3.46 |
+| busprint-drill-template-right | baseline | passed | passed | deferred | 0 | 2.57 |
+| corner-bracket | baseline | passed | passed | deferred | 0 | 4.90 |
+| corner-bracket-chamfer | baseline | passed | passed | deferred | 0 | 1.80 |
+| corner-bracket-sharp | baseline | passed | passed | deferred | 0 | 2.24 |
+| flex-bench-dog | baseline | passed | passed | deferred | 0 | 1.79 |
+| guide-rail | baseline | passed | passed | deferred | 0 | 2.15 |
+| guide-rail-makita | baseline | passed | passed | deferred | 0 | 1.14 |
+| hub75-frame-coupler-center | baseline | passed | passed | deferred | 0 | 2.30 |
+| hub75-frame-coupler-corner-left | baseline | passed | passed | deferred | 0 | 2.87 |
+| hub75-frame-coupler-corner-left-tube | baseline | passed | passed | deferred | 0 | 1.90 |
+| hub75-frame-coupler-corner-left-tube-receiver | baseline | passed | passed | deferred | 0 | 2.57 |
+| hub75-frame-coupler-corner-right | baseline | passed | passed | deferred | 0 | 1.66 |
+| hub75-frame-coupler-corner-right-tube | baseline | passed | passed | deferred | 0 | 2.22 |
+| hub75-frame-coupler-corner-right-tube-receiver | baseline | passed | passed | deferred | 0 | 2.08 |
+| hub75-frame-coupler-edge | baseline | passed | passed | deferred | 0 | 2.30 |
+| hub75-frame-coupler-edge-tube | baseline | passed | passed | deferred | 0 | 5.85 |
+| hub75-frame-coupler-edge-tube-receiver | baseline | passed | passed | deferred | 0 | 4.37 |
+| hub75-frame-tube-10mm | baseline | passed | passed | deferred | 0 | 0.52 |
+| hub75-panel | baseline | passed | passed | deferred | 0 | 9.16 |
+| hub75-panel-basic | baseline | passed | passed | deferred | 0 | 0.38 |
+| hub75-tube-clamp | baseline | passed | passed | deferred | 0 | 2.19 |
+| hub75-tube-clamp-male | baseline | passed | passed | deferred | 0 | 1.80 |
+| latch | baseline | passed | passed | deferred | 0 | 10.28 |
+| latch-hook | baseline | passed | passed | deferred | 0 | 0.85 |
+| mft-rail-corner-insert | baseline | passed | passed | deferred | 0 | 1.30 |
+| mounting-rail-m8 | baseline | passed | passed | deferred | 0 | 1.89 |
+| mounting-rail-m8-short-length-driven-qualification | baseline | passed | passed | deferred | 0 | 1.60 |
+| mft-rail-corner-bracket | baseline | passed | passed | deferred | 0 | 1.52 |
+| simple-mft | baseline | passed | passed | deferred | 0 | 7.11 |
+| benchdog-clamp | baseline | passed | passed | deferred | 0 | 2.28 |
+| hub75-display-frame-2panel | baseline | passed | passed | deferred | 0 | 13.51 |
+| hub75-display-frame-2panel-tube | baseline | passed | passed | deferred | 0 | 20.07 |
+| hub75-display-frame-2panel-tube-dovetail | baseline | passed | passed | deferred | 0 | 14.06 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | baseline | passed | passed | deferred | 0 | 27.23 |
+| hub75-display-frame-2panel-tube-qualification-patterned | baseline | passed | passed | deferred | 0 | 28.29 |
+| hub75-screen | baseline | passed | passed | deferred | 0 | 8.74 |
+| hub75-screen-2panel | baseline | passed | passed | deferred | 0 | 8.04 |
+| mft-rail-corner-assembly | baseline | passed | passed | deferred | 0 | 3.56 |
+| busprint-mount-assembly | baseline | passed | passed | deferred | 0 | 5.83 |
+| simple-mft-assembly | baseline | passed | passed | deferred | 0 | 22.50 |
+| wood-leddisplay-v1 | baseline | passed | passed | deferred | 0 | 3.20 |
+| wood-leddisplay-v1-detailed | baseline | passed | passed | deferred | 0 | 7.83 |
+| wood-leddisplay-v2 | baseline | passed | passed | deferred | 0 | 3.04 |
+| wood-leddisplay-v2-detailed | baseline | passed | passed | deferred | 0 | 9.82 |
+| simple-box | baseline | passed | passed | deferred | 0 | 0.41 |
 
 ### bolted-flange
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/bolted_flange/verify/verification.md): `models/basic/bolted_flange/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/bolted_flange/verify/verification.md): `models/basic/bolted_flange/verify/verification.md`.
 
-Independent expectations: [`models/basic/bolted_flange/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/bolted_flange/verify/model.expected.yml).
+Independent expectations: [`models/basic/bolted_flange/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/bolted_flange/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -110,11 +119,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 0.38 |
-| measure_save | 1 | 0 | 0.31 |
-| snapshot | 1 | 0 | 0.19 |
-| load_model | 1 | 0 | 0.13 |
-| baseline_parameter_verification | 1 | 0 | 0.04 |
+| execute_model | 1 | 0 | 0.36 |
+| measure_save | 1 | 0 | 0.30 |
+| snapshot | 1 | 0 | 0.22 |
+| load_model | 1 | 0 | 0.09 |
+| baseline_parameter_verification | 1 | 0 | 0.05 |
 | build_document_reset | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -122,19 +131,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| model.faces | 1 | 0.02 | 0.02 |
-| view.pick | 1 | 0.01 | 0.01 |
-| file.export | 1 | 0.00 | 0.00 |
+| model.faces | 1 | 0.03 | 0.03 |
+| view.pick | 1 | 0.02 | 0.02 |
 | parameters.list | 3 | 0.00 | 0.00 |
+| file.export | 1 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
 
 ### bracket
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/bracket/verify/verification.md): `models/basic/bracket/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/bracket/verify/verification.md): `models/basic/bracket/verify/verification.md`.
 
-Independent expectations: [`models/basic/bracket/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/bracket/verify/model.expected.yml).
+Independent expectations: [`models/basic/bracket/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/bracket/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -167,9 +176,9 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 1 | 0 | 0.22 |
-| measure_save | 1 | 0 | 0.17 |
-| execute_model | 1 | 0 | 0.10 |
+| measure_save | 1 | 0 | 0.28 |
+| snapshot | 1 | 0 | 0.26 |
+| execute_model | 1 | 0 | 0.11 |
 | load_model | 1 | 0 | 0.04 |
 | baseline_parameter_verification | 1 | 0 | 0.02 |
 | build_document_reset | 1 | 0 | 0.01 |
@@ -180,8 +189,8 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
 | model.faces | 1 | 0.01 | 0.01 |
-| view.pick | 1 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
+| view.pick | 1 | 0.00 | 0.00 |
 | file.new | 1 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
 
@@ -189,9 +198,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/csg_cube/verify/verification.md): `models/basic/csg_cube/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/csg_cube/verify/verification.md): `models/basic/csg_cube/verify/verification.md`.
 
-Independent expectations: [`models/basic/csg_cube/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/csg_cube/verify/model.expected.yml).
+Independent expectations: [`models/basic/csg_cube/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/csg_cube/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -224,31 +233,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| measure_save | 1 | 0 | 0.37 |
-| execute_model | 1 | 0 | 0.37 |
-| snapshot | 1 | 0 | 0.28 |
-| load_model | 1 | 0 | 0.09 |
-| build_document_reset | 1 | 0 | 0.00 |
-| export_step | 1 | 0 | 0.00 |
+| execute_model | 1 | 0 | 0.56 |
+| measure_save | 1 | 0 | 0.38 |
+| snapshot | 1 | 0 | 0.29 |
+| load_model | 1 | 0 | 0.10 |
+| build_document_reset | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
+| export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| parameters.list | 3 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
-| file.export | 1 | 0.00 | 0.00 |
+| parameters.list | 3 | 0.00 | 0.00 |
 | file.new | 1 | 0.00 | 0.00 |
+| file.export | 1 | 0.00 | 0.00 |
 | document.inspect | 1 | 0.00 | 0.00 |
 
 ### hinge
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/hinge/verify/verification.md): `models/basic/hinge/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/hinge/verify/verification.md): `models/basic/hinge/verify/verification.md`.
 
-Independent expectations: [`models/basic/hinge/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/hinge/verify/model.expected.yml).
+Independent expectations: [`models/basic/hinge/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/hinge/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -282,11 +291,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
 | snapshot | 2 | 0 | 0.24 |
-| measure_save | 1 | 0 | 0.14 |
-| load_model | 1 | 0 | 0.13 |
-| execute_model | 1 | 0 | 0.08 |
+| measure_save | 1 | 0 | 0.16 |
+| load_model | 1 | 0 | 0.12 |
+| execute_model | 1 | 0 | 0.07 |
+| joint_baseline | 1 | 0 | 0.01 |
 | build_document_reset | 1 | 0 | 0.01 |
-| joint_baseline | 1 | 0 | 0.00 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -294,19 +303,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| parameters.list | 3 | 0.00 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
+| parameters.list | 3 | 0.01 | 0.00 |
+| joint.inspect | 1 | 0.00 | 0.00 |
 | component.list | 2 | 0.00 | 0.00 |
 | file.export | 1 | 0.00 | 0.00 |
-| joint.inspect | 1 | 0.00 | 0.00 |
+| document.revision | 2 | 0.00 | 0.00 |
 
 ### plastic-enclosure
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/plastic_enclosure/verify/verification.md): `models/basic/plastic_enclosure/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/plastic_enclosure/verify/verification.md): `models/basic/plastic_enclosure/verify/verification.md`.
 
-Independent expectations: [`models/basic/plastic_enclosure/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/plastic_enclosure/verify/model.expected.yml).
+Independent expectations: [`models/basic/plastic_enclosure/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/plastic_enclosure/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -339,11 +348,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| measure_save | 1 | 0 | 0.25 |
+| snapshot | 1 | 0 | 0.34 |
+| measure_save | 1 | 0 | 0.29 |
 | execute_model | 1 | 0 | 0.24 |
-| snapshot | 1 | 0 | 0.22 |
-| load_model | 1 | 0 | 0.03 |
-| baseline_parameter_verification | 1 | 0 | 0.02 |
+| load_model | 1 | 0 | 0.04 |
+| baseline_parameter_verification | 1 | 0 | 0.03 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -351,19 +360,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| model.faces | 1 | 0.01 | 0.01 |
+| model.faces | 1 | 0.02 | 0.02 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
 | file.export | 1 | 0.00 | 0.00 |
+| document.revision | 2 | 0.00 | 0.00 |
 | file.new | 1 | 0.00 | 0.00 |
 
 ### plastic-enclosure-pi
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/plastic_enclosure_pi/verify/verification.md): `models/basic/plastic_enclosure_pi/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/plastic_enclosure_pi/verify/verification.md): `models/basic/plastic_enclosure_pi/verify/verification.md`.
 
-Independent expectations: [`models/basic/plastic_enclosure_pi/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/plastic_enclosure_pi/verify/model.expected.yml).
+Independent expectations: [`models/basic/plastic_enclosure_pi/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/plastic_enclosure_pi/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -396,31 +405,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 1.14 |
+| execute_model | 1 | 0 | 1.01 |
+| measure_save | 1 | 0 | 0.47 |
 | snapshot | 1 | 0 | 0.35 |
-| measure_save | 1 | 0 | 0.32 |
 | load_model | 1 | 0 | 0.04 |
-| baseline_parameter_verification | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.01 |
+| baseline_parameter_verification | 1 | 0 | 0.00 |
 | build_document_reset | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| parameters.list | 3 | 0.01 | 0.00 |
 | file.export | 1 | 0.01 | 0.01 |
-| assembly.mass_properties | 1 | 0.00 | 0.00 |
+| parameters.list | 3 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
+| assembly.mass_properties | 1 | 0.00 | 0.00 |
 | file.new | 1 | 0.00 | 0.00 |
 
 ### plate
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/plate/verify/verification.md): `models/basic/plate/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/plate/verify/verification.md): `models/basic/plate/verify/verification.md`.
 
-Independent expectations: [`models/basic/plate/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/plate/verify/model.expected.yml).
+Independent expectations: [`models/basic/plate/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/plate/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -453,9 +462,9 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 1 | 0 | 0.19 |
-| measure_save | 1 | 0 | 0.19 |
-| execute_model | 1 | 0 | 0.15 |
+| snapshot | 1 | 0 | 0.29 |
+| measure_save | 1 | 0 | 0.21 |
+| execute_model | 1 | 0 | 0.14 |
 | load_model | 1 | 0 | 0.04 |
 | baseline_parameter_verification | 1 | 0 | 0.03 |
 | build_document_reset | 1 | 0 | 0.01 |
@@ -466,18 +475,18 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
 | model.faces | 1 | 0.02 | 0.02 |
-| view.pick | 1 | 0.01 | 0.01 |
+| view.pick | 1 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
 | file.export | 1 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
 
 ### sample-plate
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/sample_plate/verify/verification.md): `models/basic/sample_plate/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/sample_plate/verify/verification.md): `models/basic/sample_plate/verify/verification.md`.
 
-Independent expectations: [`models/basic/sample_plate/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/sample_plate/verify/model.expected.yml).
+Independent expectations: [`models/basic/sample_plate/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/sample_plate/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -510,12 +519,12 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| drawing_artifacts | 1 | 0 | 0.23 |
-| snapshot | 1 | 0 | 0.20 |
-| measure_save | 1 | 0 | 0.18 |
-| execute_model | 1 | 0 | 0.18 |
+| snapshot | 1 | 0 | 0.23 |
+| drawing_artifacts | 1 | 0 | 0.22 |
+| execute_model | 1 | 0 | 0.19 |
+| measure_save | 1 | 0 | 0.19 |
 | load_model | 1 | 0 | 0.04 |
-| baseline_parameter_verification | 1 | 0 | 0.03 |
+| baseline_parameter_verification | 1 | 0 | 0.04 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -523,19 +532,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| model.faces | 1 | 0.02 | 0.02 |
+| model.faces | 1 | 0.03 | 0.03 |
 | view.pick | 1 | 0.01 | 0.01 |
 | file.new | 1 | 0.00 | 0.00 |
+| file.export | 1 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
 
 ### sheet-metal-bracket
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/sheet_metal_bracket/verify/verification.md): `models/basic/sheet_metal_bracket/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/sheet_metal_bracket/verify/verification.md): `models/basic/sheet_metal_bracket/verify/verification.md`.
 
-Independent expectations: [`models/basic/sheet_metal_bracket/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/sheet_metal_bracket/verify/model.expected.yml).
+Independent expectations: [`models/basic/sheet_metal_bracket/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/sheet_metal_bracket/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -569,10 +578,10 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
 | snapshot | 3 | 0 | 0.75 |
-| measure_save | 1 | 0 | 0.29 |
+| measure_save | 1 | 0 | 0.34 |
 | execute_model | 1 | 0 | 0.21 |
-| load_model | 1 | 0 | 0.03 |
-| build_document_reset | 1 | 0 | 0.00 |
+| load_model | 1 | 0 | 0.05 |
+| build_document_reset | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -580,19 +589,135 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
+| document.revision | 2 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
 | file.export | 1 | 0.00 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
 | file.new | 1 | 0.00 | 0.00 |
-| document.inspect | 1 | 0.00 | 0.00 |
+| component.list | 1 | 0.00 | 0.00 |
+
+### star-knob
+
+Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
+
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/star_knob/verify/verification.md): `models/basic/star_knob/verify/verification.md`.
+
+Independent expectations: [`models/basic/star_knob/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/star_knob/verify/model.expected.yml).
+
+Nominal geometry (aggregate overview; individual body checks remain authoritative).
+
+| Quantity | Expected | Observed |
+|---|---:|---:|
+| Bodies | 1 | 1 |
+| Closed bodies | 1 | 1 |
+| Volume (mm³) | 41762.777833 | 41762.777833 |
+| Bounds (mm) | (-27, -25.1410256, 0) to (27, 25.1410256, 35) | (-27, -25.1410256, -6.3504757e-14) to (27, 25.1410256, 35) |
+
+Individual body limits: 0.0001 mm; 0.05 mm³.
+
+
+| Verification evidence | Result |
+|---|---|
+| [Nominal geometry](models/star-knob/measurements.json) | passed |
+| [Parameter verification](models/star-knob/parameter-baseline.json) | passed |
+| Model-specific checks | not requested |
+| Independent STEP comparison | not applicable |
+| Assembly verification | not applicable |
+| Joint verification | not applicable |
+| [Drawing exports](models/star-knob/drawing-artifacts.json) | recorded |
+
+Declared parameter sequence: 0 completed edits; edited reopens passed: 0.
+
+Declared edits: 0 completed / 0 planned.
+Edited assembly reopens: 0 passed / 0 planned.
+
+Model-specific tests: 0 passed / 0 selected; 0 recorded.
+
+| CAD phase | Calls | Failed | Total (s) |
+|---|---:|---:|---:|
+| drawing_artifacts | 1 | 0 | 1.24 |
+| snapshot | 4 | 0 | 1.04 |
+| execute_model | 1 | 0 | 0.87 |
+| measure_save | 1 | 0 | 0.27 |
+| baseline_parameter_verification | 1 | 0 | 0.06 |
+| load_model | 1 | 0 | 0.05 |
+| build_document_reset | 1 | 0 | 0.01 |
+| export_step | 1 | 0 | 0.00 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
+|---|---:|---:|---:|
+| model.faces | 1 | 0.05 | 0.05 |
+| view.pick | 1 | 0.00 | 0.00 |
+| parameters.list | 3 | 0.00 | 0.00 |
+| file.export | 1 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
+
+### star-knob-luxury
+
+Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
+
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/star_knob/verify/verification.md): `models/basic/star_knob/verify/verification.md`.
+
+Independent expectations: [`models/basic/star_knob/verify/variants/luxury.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/star_knob/verify/variants/luxury.expected.yml).
+
+Nominal geometry (aggregate overview; individual body checks remain authoritative).
+
+| Quantity | Expected | Observed |
+|---|---:|---:|
+| Bodies | 1 | 1 |
+| Closed bodies | 1 | 1 |
+| Volume (mm³) | 41629.367913 | 41629.299111 |
+| Bounds (mm) | (-27, -24.8846168, 0) to (27, 24.8846168, 35) | (-27, -24.8846154, -6.3504757e-14) to (27, 24.8846154, 35) |
+
+Individual body limits: 0.0001 mm; 0.1 mm³.
+
+
+| Verification evidence | Result |
+|---|---|
+| [Nominal geometry](models/star-knob-luxury/measurements.json) | passed |
+| [Parameter verification](models/star-knob-luxury/parameter-baseline.json) | passed |
+| Model-specific checks | not applicable |
+| Independent STEP comparison | not applicable |
+| Assembly verification | not applicable |
+| Joint verification | not applicable |
+| [Drawing exports](models/star-knob-luxury/drawing-artifacts.json) | recorded |
+
+Declared parameter sequence: 0 completed edits; edited reopens passed: 0.
+
+Declared edits: 0 completed / 0 planned.
+Edited assembly reopens: 0 passed / 0 planned.
+
+Model-specific tests: 0 passed / 0 selected; 0 recorded.
+
+| CAD phase | Calls | Failed | Total (s) |
+|---|---:|---:|---:|
+| execute_model | 1 | 0 | 11.76 |
+| drawing_artifacts | 1 | 0 | 5.15 |
+| baseline_parameter_verification | 1 | 0 | 2.76 |
+| snapshot | 4 | 0 | 0.84 |
+| measure_save | 1 | 0 | 0.50 |
+| load_model | 1 | 0 | 0.05 |
+| export_step | 1 | 0 | 0.01 |
+| build_document_reset | 1 | 0 | 0.01 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
+|---|---:|---:|---:|
+| model.faces | 1 | 2.75 | 2.75 |
+| file.export | 1 | 0.01 | 0.01 |
+| view.pick | 1 | 0.01 | 0.01 |
+| parameters.list | 3 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
 
 ### vent-plate
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/vent_plate/verify/verification.md): `models/basic/vent_plate/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/vent_plate/verify/verification.md): `models/basic/vent_plate/verify/verification.md`.
 
-Independent expectations: [`models/basic/vent_plate/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/vent_plate/verify/model.expected.yml).
+Independent expectations: [`models/basic/vent_plate/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/vent_plate/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -625,11 +750,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 0.20 |
-| snapshot | 1 | 0 | 0.15 |
-| measure_save | 1 | 0 | 0.13 |
+| execute_model | 1 | 0 | 0.39 |
+| measure_save | 1 | 0 | 0.24 |
+| snapshot | 1 | 0 | 0.21 |
 | load_model | 1 | 0 | 0.04 |
-| baseline_parameter_verification | 1 | 0 | 0.02 |
+| baseline_parameter_verification | 1 | 0 | 0.03 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -638,7 +763,7 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
 | model.faces | 1 | 0.02 | 0.02 |
-| parameters.list | 3 | 0.01 | 0.00 |
+| parameters.list | 3 | 0.00 | 0.00 |
 | file.export | 1 | 0.00 | 0.00 |
 | file.new | 1 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
@@ -647,9 +772,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/wall_hook/verify/verification.md): `models/basic/wall_hook/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/wall_hook/verify/verification.md): `models/basic/wall_hook/verify/verification.md`.
 
-Independent expectations: [`models/basic/wall_hook/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/basic/wall_hook/verify/model.expected.yml).
+Independent expectations: [`models/basic/wall_hook/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/basic/wall_hook/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -682,13 +807,13 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 2.11 |
-| drawing_artifacts | 1 | 0 | 0.99 |
-| snapshot | 3 | 0 | 0.69 |
-| export_stl | 1 | 0 | 0.60 |
-| measure_save | 1 | 0 | 0.18 |
+| execute_model | 1 | 0 | 2.45 |
+| drawing_artifacts | 1 | 0 | 1.01 |
+| export_stl | 1 | 0 | 0.68 |
+| snapshot | 3 | 0 | 0.66 |
+| measure_save | 1 | 0 | 0.19 |
 | baseline_parameter_verification | 1 | 0 | 0.11 |
-| load_model | 1 | 0 | 0.03 |
+| load_model | 1 | 0 | 0.06 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -696,9 +821,357 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.60 | 0.30 |
-| model.faces | 1 | 0.07 | 0.07 |
+| file.export | 2 | 0.69 | 0.34 |
+| model.faces | 1 | 0.08 | 0.08 |
 | view.pick | 1 | 0.03 | 0.03 |
+| parameters.list | 3 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
+
+### busprint-mount
+
+Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
+
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_mount/verify/verification.md): `models/components/busprint_mount/verify/verification.md`.
+
+Independent expectations: [`models/components/busprint_mount/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_mount/verify/model.expected.yml).
+
+Nominal geometry (aggregate overview; individual body checks remain authoritative).
+
+| Quantity | Expected | Observed |
+|---|---:|---:|
+| Bodies | 1 | 1 |
+| Closed bodies | 1 | 1 |
+| Volume (mm³) | 3003.037143 | 3003.037143 |
+| Bounds (mm) | (-41, -12.5, 0) to (41, 12.5, 4) | (-41, -12.5, -2.84217094e-14) to (41, 12.5, 4) |
+
+Individual body limits: 0.0001 mm; 0.01 mm³.
+
+
+| Verification evidence | Result |
+|---|---|
+| [Nominal geometry](models/busprint-mount/measurements.json) | passed |
+| [Parameter verification](models/busprint-mount/parameter-baseline.json) | passed |
+| Model-specific checks | not requested |
+| Independent STEP comparison | not applicable |
+| Assembly verification | not applicable |
+| Joint verification | not applicable |
+| Drawing exports | not applicable |
+
+Declared parameter sequence: 0 completed edits; edited reopens passed: 0.
+
+Declared edits: 0 completed / 0 planned.
+Edited assembly reopens: 0 passed / 0 planned.
+
+Model-specific tests: 0 passed / 0 selected; 0 recorded.
+
+| CAD phase | Calls | Failed | Total (s) |
+|---|---:|---:|---:|
+| execute_model | 1 | 0 | 0.56 |
+| export_stl | 1 | 0 | 0.29 |
+| measure_save | 1 | 0 | 0.27 |
+| snapshot | 1 | 0 | 0.19 |
+| baseline_parameter_verification | 1 | 0 | 0.06 |
+| load_model | 1 | 0 | 0.05 |
+| build_document_reset | 1 | 0 | 0.02 |
+| export_step | 1 | 0 | 0.00 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
+|---|---:|---:|---:|
+| file.export | 2 | 0.29 | 0.14 |
+| model.faces | 1 | 0.04 | 0.04 |
+| view.pick | 1 | 0.01 | 0.01 |
+| file.new | 1 | 0.01 | 0.01 |
+| document.revision | 2 | 0.00 | 0.00 |
+
+### busprint-mount-left-clamp
+
+Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
+
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_mount/verify/verification.md): `models/components/busprint_mount/verify/verification.md`.
+
+Independent expectations: [`models/components/busprint_mount/verify/variants/left_clamp.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_mount/verify/variants/left_clamp.expected.yml).
+
+Nominal geometry (aggregate overview; individual body checks remain authoritative).
+
+| Quantity | Expected | Observed |
+|---|---:|---:|
+| Bodies | 1 | 1 |
+| Closed bodies | 1 | 1 |
+| Volume (mm³) | 2644.790764 | 2644.790763 |
+| Bounds (mm) | (-9, -15.5, 0) to (9, 15.5, 11) | (-9, -15.5, 0) to (9, 15.5, 11) |
+
+Individual body limits: 0.0001 mm; 0.01 mm³.
+
+
+| Verification evidence | Result |
+|---|---|
+| [Nominal geometry](models/busprint-mount-left-clamp/measurements.json) | passed |
+| [Parameter verification](models/busprint-mount-left-clamp/parameter-baseline.json) | passed |
+| Model-specific checks | not requested |
+| Independent STEP comparison | not applicable |
+| Assembly verification | not applicable |
+| Joint verification | not applicable |
+| Drawing exports | not applicable |
+
+Declared parameter sequence: 0 completed edits; edited reopens passed: 0.
+
+Declared edits: 0 completed / 0 planned.
+Edited assembly reopens: 0 passed / 0 planned.
+
+Model-specific tests: 0 passed / 0 selected; 0 recorded.
+
+| CAD phase | Calls | Failed | Total (s) |
+|---|---:|---:|---:|
+| execute_model | 1 | 0 | 0.66 |
+| export_stl | 1 | 0 | 0.30 |
+| measure_save | 1 | 0 | 0.24 |
+| snapshot | 1 | 0 | 0.23 |
+| load_model | 1 | 0 | 0.04 |
+| baseline_parameter_verification | 1 | 0 | 0.04 |
+| build_document_reset | 1 | 0 | 0.01 |
+| export_step | 1 | 0 | 0.00 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
+|---|---:|---:|---:|
+| file.export | 2 | 0.31 | 0.15 |
+| model.faces | 1 | 0.03 | 0.03 |
+| view.pick | 1 | 0.01 | 0.01 |
+| parameters.list | 3 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
+
+### busprint-mount-right-clamp
+
+Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
+
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_mount/verify/verification.md): `models/components/busprint_mount/verify/verification.md`.
+
+Independent expectations: [`models/components/busprint_mount/verify/variants/right_clamp.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_mount/verify/variants/right_clamp.expected.yml).
+
+Nominal geometry (aggregate overview; individual body checks remain authoritative).
+
+| Quantity | Expected | Observed |
+|---|---:|---:|
+| Bodies | 1 | 1 |
+| Closed bodies | 1 | 1 |
+| Volume (mm³) | 2637.064454 | 2637.064453 |
+| Bounds (mm) | (-9, -15.5, 0) to (9, 15.5, 11) | (-9, -15.5, 0) to (9, 15.5, 11) |
+
+Individual body limits: 0.0001 mm; 0.01 mm³.
+
+
+| Verification evidence | Result |
+|---|---|
+| [Nominal geometry](models/busprint-mount-right-clamp/measurements.json) | passed |
+| [Parameter verification](models/busprint-mount-right-clamp/parameter-baseline.json) | passed |
+| Model-specific checks | not requested |
+| Independent STEP comparison | not applicable |
+| Assembly verification | not applicable |
+| Joint verification | not applicable |
+| Drawing exports | not applicable |
+
+Declared parameter sequence: 0 completed edits; edited reopens passed: 0.
+
+Declared edits: 0 completed / 0 planned.
+Edited assembly reopens: 0 passed / 0 planned.
+
+Model-specific tests: 0 passed / 0 selected; 0 recorded.
+
+| CAD phase | Calls | Failed | Total (s) |
+|---|---:|---:|---:|
+| execute_model | 1 | 0 | 0.73 |
+| measure_save | 1 | 0 | 0.26 |
+| export_stl | 1 | 0 | 0.26 |
+| snapshot | 1 | 0 | 0.16 |
+| baseline_parameter_verification | 1 | 0 | 0.04 |
+| load_model | 1 | 0 | 0.04 |
+| build_document_reset | 1 | 0 | 0.01 |
+| export_step | 1 | 0 | 0.01 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
+|---|---:|---:|---:|
+| file.export | 2 | 0.26 | 0.13 |
+| model.faces | 1 | 0.03 | 0.03 |
+| view.pick | 1 | 0.01 | 0.01 |
+| parameters.list | 3 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
+
+### busprint-drill-template
+
+Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
+
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_drill_template/verify/verification.md): `models/components/busprint_drill_template/verify/verification.md`.
+
+Independent expectations: [`models/components/busprint_drill_template/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_drill_template/verify/model.expected.yml).
+
+Nominal geometry (aggregate overview; individual body checks remain authoritative).
+
+| Quantity | Expected | Observed |
+|---|---:|---:|
+| Bodies | 1 | 1 |
+| Closed bodies | 1 | 1 |
+| Volume (mm³) | 4835.884303 | 4835.884303 |
+| Bounds (mm) | (-41, -12.5, 0) to (41, 12.5, 10) | (-41, -12.5, 0) to (41, 12.5, 10) |
+
+Individual body limits: 0.0001 mm; 0.01 mm³.
+
+
+| Verification evidence | Result |
+|---|---|
+| [Nominal geometry](models/busprint-drill-template/measurements.json) | passed |
+| [Parameter verification](models/busprint-drill-template/parameter-baseline.json) | passed |
+| Model-specific checks | not requested |
+| Independent STEP comparison | not applicable |
+| Assembly verification | not applicable |
+| Joint verification | not applicable |
+| Drawing exports | not applicable |
+
+Declared parameter sequence: 0 completed edits; edited reopens passed: 0.
+
+Declared edits: 0 completed / 0 planned.
+Edited assembly reopens: 0 passed / 0 planned.
+
+Model-specific tests: 0 passed / 0 selected; 0 recorded.
+
+| CAD phase | Calls | Failed | Total (s) |
+|---|---:|---:|---:|
+| execute_model | 1 | 0 | 1.28 |
+| export_stl | 1 | 0 | 0.83 |
+| snapshot | 1 | 0 | 0.40 |
+| measure_save | 1 | 0 | 0.39 |
+| baseline_parameter_verification | 1 | 0 | 0.28 |
+| load_model | 1 | 0 | 0.05 |
+| export_step | 1 | 0 | 0.01 |
+| build_document_reset | 1 | 0 | 0.01 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
+|---|---:|---:|---:|
+| file.export | 2 | 0.84 | 0.42 |
+| model.faces | 1 | 0.20 | 0.20 |
+| view.pick | 1 | 0.07 | 0.07 |
+| parameters.list | 3 | 0.01 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
+
+### busprint-drill-template-left
+
+Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
+
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_drill_template/verify/verification.md): `models/components/busprint_drill_template/verify/verification.md`.
+
+Independent expectations: [`models/components/busprint_drill_template/verify/variants/left.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_drill_template/verify/variants/left.expected.yml).
+
+Nominal geometry (aggregate overview; individual body checks remain authoritative).
+
+| Quantity | Expected | Observed |
+|---|---:|---:|
+| Bodies | 1 | 1 |
+| Closed bodies | 1 | 1 |
+| Volume (mm³) | 1881.942151 | 1881.942151 |
+| Bounds (mm) | (-41, -12.5, 0) to (-18, 12.5, 10) | (-41, -12.5, 0) to (-18, 12.5, 10) |
+
+Individual body limits: 0.0001 mm; 0.01 mm³.
+
+
+| Verification evidence | Result |
+|---|---|
+| [Nominal geometry](models/busprint-drill-template-left/measurements.json) | passed |
+| [Parameter verification](models/busprint-drill-template-left/parameter-baseline.json) | passed |
+| Model-specific checks | not requested |
+| Independent STEP comparison | not applicable |
+| Assembly verification | not applicable |
+| Joint verification | not applicable |
+| Drawing exports | not applicable |
+
+Declared parameter sequence: 0 completed edits; edited reopens passed: 0.
+
+Declared edits: 0 completed / 0 planned.
+Edited assembly reopens: 0 passed / 0 planned.
+
+Model-specific tests: 0 passed / 0 selected; 0 recorded.
+
+| CAD phase | Calls | Failed | Total (s) |
+|---|---:|---:|---:|
+| execute_model | 1 | 0 | 1.35 |
+| export_stl | 1 | 0 | 0.97 |
+| snapshot | 1 | 0 | 0.58 |
+| measure_save | 1 | 0 | 0.39 |
+| baseline_parameter_verification | 1 | 0 | 0.07 |
+| load_model | 1 | 0 | 0.06 |
+| build_document_reset | 1 | 0 | 0.03 |
+| export_step | 1 | 0 | 0.00 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
+|---|---:|---:|---:|
+| file.export | 2 | 0.97 | 0.48 |
+| model.faces | 1 | 0.05 | 0.05 |
+| view.pick | 1 | 0.01 | 0.01 |
+| document.revision | 2 | 0.01 | 0.01 |
+| file.new | 1 | 0.01 | 0.01 |
+
+### busprint-drill-template-right
+
+Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
+
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_drill_template/verify/verification.md): `models/components/busprint_drill_template/verify/verification.md`.
+
+Independent expectations: [`models/components/busprint_drill_template/verify/variants/right.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/busprint_drill_template/verify/variants/right.expected.yml).
+
+Nominal geometry (aggregate overview; individual body checks remain authoritative).
+
+| Quantity | Expected | Observed |
+|---|---:|---:|
+| Bodies | 1 | 1 |
+| Closed bodies | 1 | 1 |
+| Volume (mm³) | 1881.942151 | 1881.942151 |
+| Bounds (mm) | (18, -12.5, 0) to (41, 12.5, 10) | (18, -12.5, 0) to (41, 12.5, 10) |
+
+Individual body limits: 0.0001 mm; 0.01 mm³.
+
+
+| Verification evidence | Result |
+|---|---|
+| [Nominal geometry](models/busprint-drill-template-right/measurements.json) | passed |
+| [Parameter verification](models/busprint-drill-template-right/parameter-baseline.json) | passed |
+| Model-specific checks | not requested |
+| Independent STEP comparison | not applicable |
+| Assembly verification | not applicable |
+| Joint verification | not applicable |
+| Drawing exports | not applicable |
+
+Declared parameter sequence: 0 completed edits; edited reopens passed: 0.
+
+Declared edits: 0 completed / 0 planned.
+Edited assembly reopens: 0 passed / 0 planned.
+
+Model-specific tests: 0 passed / 0 selected; 0 recorded.
+
+| CAD phase | Calls | Failed | Total (s) |
+|---|---:|---:|---:|
+| execute_model | 1 | 0 | 1.14 |
+| export_stl | 1 | 0 | 0.52 |
+| measure_save | 1 | 0 | 0.41 |
+| snapshot | 1 | 0 | 0.25 |
+| baseline_parameter_verification | 1 | 0 | 0.05 |
+| load_model | 1 | 0 | 0.04 |
+| export_step | 1 | 0 | 0.01 |
+| build_document_reset | 1 | 0 | 0.01 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
+|---|---:|---:|---:|
+| file.export | 2 | 0.53 | 0.26 |
+| model.faces | 1 | 0.04 | 0.04 |
+| view.pick | 1 | 0.01 | 0.01 |
 | parameters.list | 3 | 0.00 | 0.00 |
 | file.new | 1 | 0.00 | 0.00 |
 
@@ -706,9 +1179,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/corner_bracket/verify/verification.md): `models/components/corner_bracket/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/corner_bracket/verify/verification.md): `models/components/corner_bracket/verify/verification.md`.
 
-Independent expectations: [`models/components/corner_bracket/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/corner_bracket/verify/model.expected.yml).
+Independent expectations: [`models/components/corner_bracket/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/corner_bracket/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -741,31 +1214,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 0.99 |
-| snapshot | 3 | 0 | 0.92 |
-| measure_save | 1 | 0 | 0.30 |
-| baseline_parameter_verification | 1 | 0 | 0.13 |
-| load_model | 1 | 0 | 0.05 |
-| export_step | 1 | 0 | 0.01 |
-| build_document_reset | 1 | 0 | 0.01 |
+| snapshot | 3 | 0 | 2.03 |
+| execute_model | 1 | 0 | 2.00 |
+| measure_save | 1 | 0 | 0.32 |
+| baseline_parameter_verification | 1 | 0 | 0.30 |
+| load_model | 1 | 0 | 0.16 |
+| build_document_reset | 1 | 0 | 0.05 |
+| export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| model.faces | 1 | 0.08 | 0.08 |
+| model.faces | 1 | 0.26 | 0.26 |
 | view.pick | 1 | 0.04 | 0.04 |
-| file.export | 1 | 0.01 | 0.01 |
-| file.new | 1 | 0.01 | 0.01 |
-| parameters.list | 3 | 0.00 | 0.00 |
+| file.new | 1 | 0.02 | 0.02 |
+| document.revision | 2 | 0.01 | 0.01 |
+| parameters.list | 3 | 0.01 | 0.00 |
 
 ### corner-bracket-chamfer
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/corner_bracket/verify/verification.md): `models/components/corner_bracket/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/corner_bracket/verify/verification.md): `models/components/corner_bracket/verify/verification.md`.
 
-Independent expectations: [`models/components/corner_bracket/verify/variants/chamfer.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/corner_bracket/verify/variants/chamfer.expected.yml).
+Independent expectations: [`models/components/corner_bracket/verify/variants/chamfer.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/corner_bracket/verify/variants/chamfer.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -798,11 +1271,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 3 | 0 | 1.00 |
-| execute_model | 1 | 0 | 0.64 |
-| measure_save | 1 | 0 | 0.28 |
-| baseline_parameter_verification | 1 | 0 | 0.10 |
-| load_model | 1 | 0 | 0.03 |
+| execute_model | 1 | 0 | 0.78 |
+| snapshot | 3 | 0 | 0.64 |
+| measure_save | 1 | 0 | 0.24 |
+| baseline_parameter_verification | 1 | 0 | 0.06 |
+| load_model | 1 | 0 | 0.04 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -810,19 +1283,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| model.faces | 1 | 0.08 | 0.08 |
-| view.pick | 1 | 0.02 | 0.02 |
-| parameters.list | 3 | 0.01 | 0.00 |
+| model.faces | 1 | 0.05 | 0.05 |
+| view.pick | 1 | 0.01 | 0.01 |
+| file.new | 1 | 0.01 | 0.01 |
+| parameters.list | 3 | 0.00 | 0.00 |
 | file.export | 1 | 0.00 | 0.00 |
-| file.new | 1 | 0.00 | 0.00 |
 
 ### corner-bracket-sharp
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/corner_bracket/verify/verification.md): `models/components/corner_bracket/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/corner_bracket/verify/verification.md): `models/components/corner_bracket/verify/verification.md`.
 
-Independent expectations: [`models/components/corner_bracket/verify/variants/sharp.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/corner_bracket/verify/variants/sharp.expected.yml).
+Independent expectations: [`models/components/corner_bracket/verify/variants/sharp.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/corner_bracket/verify/variants/sharp.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -855,31 +1328,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 3 | 0 | 0.79 |
-| execute_model | 1 | 0 | 0.69 |
-| measure_save | 1 | 0 | 0.29 |
-| baseline_parameter_verification | 1 | 0 | 0.10 |
-| load_model | 1 | 0 | 0.07 |
-| build_document_reset | 1 | 0 | 0.01 |
+| execute_model | 1 | 0 | 0.98 |
+| snapshot | 3 | 0 | 0.81 |
+| measure_save | 1 | 0 | 0.23 |
+| load_model | 1 | 0 | 0.10 |
+| baseline_parameter_verification | 1 | 0 | 0.07 |
+| build_document_reset | 1 | 0 | 0.02 |
 | export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| model.faces | 1 | 0.07 | 0.07 |
+| model.faces | 1 | 0.05 | 0.05 |
 | view.pick | 1 | 0.02 | 0.02 |
 | file.new | 1 | 0.01 | 0.01 |
-| parameters.list | 3 | 0.00 | 0.00 |
+| document.revision | 2 | 0.01 | 0.00 |
 | file.export | 1 | 0.00 | 0.00 |
 
 ### flex-bench-dog
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/flex_bench_dog/verify/verification.md): `models/components/flex_bench_dog/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/flex_bench_dog/verify/verification.md): `models/components/flex_bench_dog/verify/verification.md`.
 
-Independent expectations: [`models/components/flex_bench_dog/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/flex_bench_dog/verify/model.expected.yml).
+Independent expectations: [`models/components/flex_bench_dog/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/flex_bench_dog/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -912,20 +1385,20 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 0.60 |
-| snapshot | 2 | 0 | 0.58 |
-| export_stl | 1 | 0 | 0.39 |
-| measure_save | 1 | 0 | 0.23 |
-| load_model | 1 | 0 | 0.06 |
+| snapshot | 2 | 0 | 0.75 |
+| execute_model | 1 | 0 | 0.51 |
+| export_stl | 1 | 0 | 0.25 |
+| measure_save | 1 | 0 | 0.18 |
+| load_model | 1 | 0 | 0.05 |
 | build_document_reset | 1 | 0 | 0.01 |
-| baseline_parameter_verification | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
+| baseline_parameter_verification | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.40 | 0.20 |
+| file.export | 2 | 0.25 | 0.13 |
 | file.new | 1 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
@@ -935,9 +1408,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/guide_rail/verify/verification.md): `models/components/guide_rail/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/guide_rail/verify/verification.md): `models/components/guide_rail/verify/verification.md`.
 
-Independent expectations: [`models/components/guide_rail/verify/festool.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/guide_rail/verify/festool.expected.yml).
+Independent expectations: [`models/components/guide_rail/verify/festool.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/guide_rail/verify/festool.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -970,31 +1443,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 1 | 0 | 0.38 |
-| measure_save | 1 | 0 | 0.35 |
-| execute_model | 1 | 0 | 0.08 |
-| load_model | 1 | 0 | 0.03 |
+| measure_save | 1 | 0 | 1.02 |
+| snapshot | 1 | 0 | 0.96 |
+| execute_model | 1 | 0 | 0.09 |
+| load_model | 1 | 0 | 0.04 |
 | build_document_reset | 1 | 0 | 0.01 |
-| baseline_parameter_verification | 1 | 0 | 0.00 |
-| export_step | 1 | 0 | 0.00 |
+| baseline_parameter_verification | 1 | 0 | 0.01 |
+| export_step | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 1 | 0.00 | 0.00 |
-| parameters.list | 3 | 0.00 | 0.00 |
-| file.new | 1 | 0.00 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
+| file.new | 1 | 0.01 | 0.01 |
+| file.export | 1 | 0.01 | 0.01 |
 | assembly.mass_properties | 1 | 0.00 | 0.00 |
+| parameters.list | 3 | 0.00 | 0.00 |
+| document.revision | 2 | 0.00 | 0.00 |
 
 ### guide-rail-makita
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/guide_rail/verify/verification.md): `models/components/guide_rail/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/guide_rail/verify/verification.md): `models/components/guide_rail/verify/verification.md`.
 
-Independent expectations: [`models/components/guide_rail/verify/makita.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/guide_rail/verify/makita.expected.yml).
+Independent expectations: [`models/components/guide_rail/verify/makita.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/guide_rail/verify/makita.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1027,20 +1500,20 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| measure_save | 1 | 0 | 0.91 |
-| snapshot | 1 | 0 | 0.60 |
-| execute_model | 1 | 0 | 0.16 |
-| load_model | 1 | 0 | 0.04 |
+| measure_save | 1 | 0 | 0.51 |
+| snapshot | 1 | 0 | 0.48 |
+| execute_model | 1 | 0 | 0.10 |
+| load_model | 1 | 0 | 0.03 |
 | build_document_reset | 1 | 0 | 0.01 |
-| export_step | 1 | 0 | 0.01 |
-| baseline_parameter_verification | 1 | 0 | 0.01 |
+| baseline_parameter_verification | 1 | 0 | 0.00 |
+| export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 1 | 0.01 | 0.01 |
 | file.new | 1 | 0.00 | 0.00 |
+| file.export | 1 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
 | assembly.mass_properties | 1 | 0.00 | 0.00 |
@@ -1049,9 +1522,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/center/variants/plain.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/center/variants/plain.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/center/variants/plain.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/center/variants/plain.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1084,11 +1557,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 1.22 |
-| snapshot | 4 | 0 | 0.88 |
-| measure_save | 1 | 0 | 0.51 |
-| export_stl | 1 | 0 | 0.31 |
-| load_model | 1 | 0 | 0.10 |
+| execute_model | 1 | 0 | 0.96 |
+| snapshot | 4 | 0 | 0.70 |
+| measure_save | 1 | 0 | 0.33 |
+| export_stl | 1 | 0 | 0.19 |
+| load_model | 1 | 0 | 0.07 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
@@ -1097,19 +1570,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.31 | 0.16 |
+| file.export | 2 | 0.20 | 0.10 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| file.new | 1 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
 | appearance.list | 1 | 0.00 | 0.00 |
 
 ### hub75-frame-coupler-corner-left
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/left.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/corner/left.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/left.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/corner/left.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1142,32 +1615,32 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 4 | 0 | 0.75 |
+| snapshot | 4 | 0 | 1.44 |
+| measure_save | 1 | 0 | 0.53 |
 | execute_model | 1 | 0 | 0.49 |
-| measure_save | 1 | 0 | 0.26 |
-| export_stl | 1 | 0 | 0.15 |
-| load_model | 1 | 0 | 0.06 |
-| baseline_parameter_verification | 1 | 0 | 0.02 |
+| export_stl | 1 | 0 | 0.27 |
+| load_model | 1 | 0 | 0.07 |
 | build_document_reset | 1 | 0 | 0.01 |
+| baseline_parameter_verification | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.16 | 0.08 |
+| file.export | 2 | 0.28 | 0.14 |
 | parameters.list | 3 | 0.01 | 0.00 |
-| file.new | 1 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
-| appearance.list | 1 | 0.00 | 0.00 |
+| component.list | 1 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
 
 ### hub75-frame-coupler-corner-left-tube
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/left_tube.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/corner/left_tube.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/left_tube.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/corner/left_tube.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1200,11 +1673,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 0.99 |
-| snapshot | 4 | 0 | 0.68 |
-| measure_save | 1 | 0 | 0.30 |
-| export_stl | 1 | 0 | 0.16 |
-| load_model | 1 | 0 | 0.07 |
+| execute_model | 1 | 0 | 0.86 |
+| snapshot | 4 | 0 | 0.59 |
+| measure_save | 1 | 0 | 0.26 |
+| export_stl | 1 | 0 | 0.11 |
+| load_model | 1 | 0 | 0.06 |
 | build_document_reset | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
@@ -1213,19 +1686,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.17 | 0.08 |
+| file.export | 2 | 0.11 | 0.05 |
 | file.new | 1 | 0.01 | 0.01 |
 | parameters.list | 3 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
-| appearance.list | 1 | 0.00 | 0.00 |
+| document.inspect | 1 | 0.00 | 0.00 |
 
 ### hub75-frame-coupler-corner-left-tube-receiver
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/left_tube_receiver.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/corner/left_tube_receiver.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/left_tube_receiver.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/corner/left_tube_receiver.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1258,22 +1731,22 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 0.91 |
-| snapshot | 4 | 0 | 0.67 |
-| measure_save | 1 | 0 | 0.35 |
-| export_stl | 1 | 0 | 0.16 |
-| load_model | 1 | 0 | 0.07 |
+| execute_model | 1 | 0 | 1.44 |
+| snapshot | 4 | 0 | 0.49 |
+| measure_save | 1 | 0 | 0.36 |
+| export_stl | 1 | 0 | 0.14 |
+| load_model | 1 | 0 | 0.10 |
+| baseline_parameter_verification | 1 | 0 | 0.01 |
 | build_document_reset | 1 | 0 | 0.01 |
-| baseline_parameter_verification | 1 | 0 | 0.00 |
-| export_step | 1 | 0 | 0.00 |
+| export_step | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.17 | 0.08 |
+| file.export | 2 | 0.14 | 0.07 |
+| parameters.list | 3 | 0.01 | 0.00 |
 | file.new | 1 | 0.00 | 0.00 |
-| parameters.list | 3 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
 | appearance.list | 1 | 0.00 | 0.00 |
 
@@ -1281,9 +1754,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/right.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/corner/right.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/right.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/corner/right.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1316,12 +1789,12 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 4 | 0 | 0.68 |
-| execute_model | 1 | 0 | 0.63 |
-| measure_save | 1 | 0 | 0.27 |
-| export_stl | 1 | 0 | 0.14 |
-| load_model | 1 | 0 | 0.08 |
-| build_document_reset | 1 | 0 | 0.03 |
+| execute_model | 1 | 0 | 0.73 |
+| snapshot | 4 | 0 | 0.52 |
+| measure_save | 1 | 0 | 0.22 |
+| export_stl | 1 | 0 | 0.09 |
+| load_model | 1 | 0 | 0.07 |
+| build_document_reset | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -1329,19 +1802,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.14 | 0.07 |
-| document.revision | 2 | 0.01 | 0.01 |
+| file.export | 2 | 0.10 | 0.05 |
 | file.new | 1 | 0.01 | 0.01 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| component.list | 1 | 0.00 | 0.00 |
+| document.revision | 2 | 0.00 | 0.00 |
+| appearance.list | 1 | 0.00 | 0.00 |
 
 ### hub75-frame-coupler-corner-right-tube
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/right_tube.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/corner/right_tube.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/right_tube.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/corner/right_tube.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1374,11 +1847,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 1.93 |
-| snapshot | 4 | 0 | 0.65 |
-| measure_save | 1 | 0 | 0.32 |
-| export_stl | 1 | 0 | 0.17 |
-| load_model | 1 | 0 | 0.07 |
+| execute_model | 1 | 0 | 1.29 |
+| snapshot | 4 | 0 | 0.49 |
+| measure_save | 1 | 0 | 0.28 |
+| export_stl | 1 | 0 | 0.08 |
+| load_model | 1 | 0 | 0.06 |
 | build_document_reset | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
@@ -1387,8 +1860,8 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.17 | 0.09 |
-| file.new | 1 | 0.01 | 0.01 |
+| file.export | 2 | 0.08 | 0.04 |
+| file.new | 1 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
 | appearance.list | 1 | 0.00 | 0.00 |
@@ -1397,9 +1870,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/right_tube_receiver.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/corner/right_tube_receiver.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/corner/right_tube_receiver.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/corner/right_tube_receiver.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1432,32 +1905,32 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 1.24 |
-| snapshot | 4 | 0 | 0.68 |
-| measure_save | 1 | 0 | 0.37 |
-| export_stl | 1 | 0 | 0.20 |
-| load_model | 1 | 0 | 0.08 |
+| execute_model | 1 | 0 | 0.85 |
+| snapshot | 4 | 0 | 0.76 |
+| measure_save | 1 | 0 | 0.23 |
+| export_stl | 1 | 0 | 0.16 |
+| load_model | 1 | 0 | 0.05 |
 | build_document_reset | 1 | 0 | 0.01 |
-| baseline_parameter_verification | 1 | 0 | 0.00 |
+| baseline_parameter_verification | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.20 | 0.10 |
-| file.new | 1 | 0.01 | 0.01 |
+| file.export | 2 | 0.16 | 0.08 |
 | parameters.list | 3 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
-| component.list | 1 | 0.00 | 0.00 |
+| appearance.list | 1 | 0.00 | 0.00 |
 
 ### hub75-frame-coupler-edge
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/edge/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/edge/model.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/edge/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/edge/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1490,32 +1963,32 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 1.25 |
+| execute_model | 1 | 0 | 1.05 |
 | snapshot | 4 | 0 | 0.61 |
-| measure_save | 1 | 0 | 0.35 |
-| export_stl | 1 | 0 | 0.16 |
-| load_model | 1 | 0 | 0.16 |
+| measure_save | 1 | 0 | 0.29 |
+| export_stl | 1 | 0 | 0.20 |
+| load_model | 1 | 0 | 0.11 |
 | build_document_reset | 1 | 0 | 0.01 |
+| export_step | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.01 |
-| export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.17 | 0.08 |
+| file.export | 2 | 0.21 | 0.10 |
+| document.revision | 2 | 0.01 | 0.00 |
 | file.new | 1 | 0.01 | 0.01 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
 | appearance.list | 1 | 0.00 | 0.00 |
 
 ### hub75-frame-coupler-edge-tube
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/edge/tube.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/edge/tube.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/edge/tube.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/edge/tube.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1548,32 +2021,32 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 3.16 |
-| snapshot | 4 | 0 | 0.84 |
-| measure_save | 1 | 0 | 0.55 |
-| export_stl | 1 | 0 | 0.39 |
-| load_model | 1 | 0 | 0.22 |
-| build_document_reset | 1 | 0 | 0.03 |
-| export_step | 1 | 0 | 0.01 |
+| execute_model | 1 | 0 | 3.73 |
+| measure_save | 1 | 0 | 0.88 |
+| snapshot | 4 | 0 | 0.67 |
+| load_model | 1 | 0 | 0.27 |
+| export_stl | 1 | 0 | 0.26 |
+| build_document_reset | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.01 |
+| export_step | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.40 | 0.20 |
-| document.revision | 2 | 0.01 | 0.01 |
+| file.export | 2 | 0.26 | 0.13 |
 | file.new | 1 | 0.01 | 0.01 |
-| parameters.list | 3 | 0.01 | 0.00 |
-| document.inspect | 1 | 0.01 | 0.01 |
+| parameters.list | 3 | 0.00 | 0.00 |
+| document.revision | 2 | 0.00 | 0.00 |
+| appearance.list | 1 | 0.00 | 0.00 |
 
 ### hub75-frame-coupler-edge-tube-receiver
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/verification.md): `models/components/hub75_frame_coupler/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_coupler/verify/edge/tube_receiver.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_coupler/verify/edge/tube_receiver.expected.yml).
+Independent expectations: [`models/components/hub75_frame_coupler/verify/edge/tube_receiver.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_coupler/verify/edge/tube_receiver.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1606,12 +2079,12 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 3.07 |
-| snapshot | 4 | 0 | 0.89 |
-| measure_save | 1 | 0 | 0.62 |
-| export_stl | 1 | 0 | 0.55 |
-| load_model | 1 | 0 | 0.21 |
-| build_document_reset | 1 | 0 | 0.02 |
+| execute_model | 1 | 0 | 2.64 |
+| snapshot | 4 | 0 | 0.68 |
+| measure_save | 1 | 0 | 0.51 |
+| export_stl | 1 | 0 | 0.33 |
+| load_model | 1 | 0 | 0.17 |
+| build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.01 |
 
@@ -1619,19 +2092,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.56 | 0.28 |
+| file.export | 2 | 0.33 | 0.17 |
 | file.new | 1 | 0.01 | 0.01 |
+| parameters.list | 3 | 0.01 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
-| parameters.list | 3 | 0.00 | 0.00 |
-| component.list | 1 | 0.00 | 0.00 |
+| document.inspect | 1 | 0.00 | 0.00 |
 
 ### hub75-frame-tube-10mm
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_tube/verify/verification.md): `models/components/hub75_frame_tube/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_tube/verify/verification.md): `models/components/hub75_frame_tube/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_frame_tube/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_frame_tube/verify/model.expected.yml).
+Independent expectations: [`models/components/hub75_frame_tube/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_frame_tube/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1664,12 +2137,12 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 3 | 0 | 0.34 |
+| snapshot | 3 | 0 | 0.32 |
 | measure_save | 1 | 0 | 0.10 |
-| load_model | 1 | 0 | 0.04 |
+| load_model | 1 | 0 | 0.03 |
 | execute_model | 1 | 0 | 0.03 |
 | baseline_parameter_verification | 1 | 0 | 0.02 |
-| build_document_reset | 1 | 0 | 0.02 |
+| build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
@@ -1686,9 +2159,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_panel/verify/verification.md): `models/components/hub75_panel/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_panel/verify/verification.md): `models/components/hub75_panel/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_panel/verify/detailed.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_panel/verify/detailed.expected.yml).
+Independent expectations: [`models/components/hub75_panel/verify/detailed.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_panel/verify/detailed.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1721,31 +2194,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 6.83 |
-| measure_save | 1 | 0 | 0.82 |
-| snapshot | 1 | 0 | 0.23 |
-| load_model | 1 | 0 | 0.16 |
-| build_document_reset | 1 | 0 | 0.05 |
-| baseline_parameter_verification | 1 | 0 | 0.01 |
+| execute_model | 1 | 0 | 7.78 |
+| measure_save | 1 | 0 | 0.60 |
+| snapshot | 1 | 0 | 0.26 |
+| load_model | 1 | 0 | 0.13 |
+| build_document_reset | 1 | 0 | 0.02 |
 | export_step | 1 | 0 | 0.01 |
+| baseline_parameter_verification | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 0.15 | 0.15 |
-| model.faces | 1 | 0.12 | 0.12 |
-| file.new | 1 | 0.03 | 0.03 |
-| view.pick | 1 | 0.03 | 0.03 |
-| document.revision | 2 | 0.01 | 0.01 |
+| inspect.interference | 1 | 0.14 | 0.14 |
+| model.faces | 1 | 0.13 | 0.13 |
+| view.pick | 1 | 0.02 | 0.02 |
+| file.new | 1 | 0.02 | 0.02 |
+| file.export | 1 | 0.01 | 0.01 |
 
 ### hub75-panel-basic
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_panel/verify/verification.md): `models/components/hub75_panel/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_panel/verify/verification.md): `models/components/hub75_panel/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_panel/verify/basic.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_panel/verify/basic.expected.yml).
+Independent expectations: [`models/components/hub75_panel/verify/basic.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_panel/verify/basic.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1778,10 +2251,10 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 1 | 0 | 0.17 |
-| measure_save | 1 | 0 | 0.08 |
-| load_model | 1 | 0 | 0.03 |
-| build_document_reset | 1 | 0 | 0.03 |
+| snapshot | 1 | 0 | 0.19 |
+| measure_save | 1 | 0 | 0.06 |
+| build_document_reset | 1 | 0 | 0.05 |
+| load_model | 1 | 0 | 0.04 |
 | execute_model | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
@@ -1790,8 +2263,8 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.new | 1 | 0.02 | 0.02 |
-| document.revision | 2 | 0.00 | 0.00 |
+| file.new | 1 | 0.04 | 0.04 |
+| document.revision | 2 | 0.01 | 0.00 |
 | component.list | 2 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
 | model.faces | 1 | 0.00 | 0.00 |
@@ -1800,9 +2273,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_tube_clamp/verify/verification.md): `models/components/hub75_tube_clamp/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_tube_clamp/verify/verification.md): `models/components/hub75_tube_clamp/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_tube_clamp/verify/female.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_tube_clamp/verify/female.expected.yml).
+Independent expectations: [`models/components/hub75_tube_clamp/verify/female.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_tube_clamp/verify/female.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1835,32 +2308,32 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 4 | 0 | 1.09 |
-| execute_model | 1 | 0 | 0.68 |
-| export_stl | 1 | 0 | 0.61 |
-| measure_save | 1 | 0 | 0.30 |
-| baseline_parameter_verification | 1 | 0 | 0.06 |
-| load_model | 1 | 0 | 0.04 |
+| snapshot | 4 | 0 | 0.73 |
+| execute_model | 1 | 0 | 0.54 |
+| export_stl | 1 | 0 | 0.46 |
+| measure_save | 1 | 0 | 0.31 |
+| baseline_parameter_verification | 1 | 0 | 0.05 |
+| load_model | 1 | 0 | 0.05 |
 | build_document_reset | 1 | 0 | 0.03 |
-| export_step | 1 | 0 | 0.00 |
+| export_step | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.61 | 0.31 |
-| model.faces | 1 | 0.05 | 0.05 |
-| file.new | 1 | 0.03 | 0.03 |
-| parameters.list | 3 | 0.01 | 0.00 |
-| view.pick | 1 | 0.00 | 0.00 |
+| file.export | 2 | 0.47 | 0.23 |
+| model.faces | 1 | 0.03 | 0.03 |
+| file.new | 1 | 0.02 | 0.02 |
+| parameters.list | 3 | 0.02 | 0.01 |
+| document.revision | 2 | 0.00 | 0.00 |
 
 ### hub75-tube-clamp-male
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_tube_clamp/verify/verification.md): `models/components/hub75_tube_clamp/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_tube_clamp/verify/verification.md): `models/components/hub75_tube_clamp/verify/verification.md`.
 
-Independent expectations: [`models/components/hub75_tube_clamp/verify/male.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/hub75_tube_clamp/verify/male.expected.yml).
+Independent expectations: [`models/components/hub75_tube_clamp/verify/male.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/hub75_tube_clamp/verify/male.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1893,12 +2366,12 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 4 | 0 | 0.82 |
-| export_stl | 1 | 0 | 0.33 |
-| execute_model | 1 | 0 | 0.27 |
-| measure_save | 1 | 0 | 0.24 |
-| load_model | 1 | 0 | 0.05 |
-| baseline_parameter_verification | 1 | 0 | 0.03 |
+| snapshot | 4 | 0 | 0.89 |
+| measure_save | 1 | 0 | 0.34 |
+| export_stl | 1 | 0 | 0.26 |
+| execute_model | 1 | 0 | 0.25 |
+| load_model | 1 | 0 | 0.03 |
+| baseline_parameter_verification | 1 | 0 | 0.02 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -1906,19 +2379,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.33 | 0.16 |
-| model.faces | 1 | 0.02 | 0.02 |
+| file.export | 2 | 0.26 | 0.13 |
+| model.faces | 1 | 0.01 | 0.01 |
 | file.new | 1 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
+| view.pick | 1 | 0.00 | 0.00 |
 
 ### latch
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/latch/verify/verification.md): `models/components/latch/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/latch/verify/verification.md): `models/components/latch/verify/verification.md`.
 
-Independent expectations: [`models/components/latch/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/latch/verify/model.expected.yml).
+Independent expectations: [`models/components/latch/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/latch/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -1951,12 +2424,12 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 6.93 |
-| measure_save | 1 | 0 | 0.76 |
-| snapshot | 3 | 0 | 0.54 |
-| load_model | 1 | 0 | 0.05 |
-| export_step | 1 | 0 | 0.01 |
+| execute_model | 1 | 0 | 8.64 |
+| measure_save | 1 | 0 | 0.73 |
+| snapshot | 3 | 0 | 0.58 |
+| load_model | 1 | 0 | 0.06 |
 | build_document_reset | 1 | 0 | 0.01 |
+| export_step | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
@@ -1965,7 +2438,7 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 |---|---:|---:|---:|
 | inspect.interference | 1 | 0.20 | 0.20 |
 | file.export | 1 | 0.01 | 0.01 |
-| appearance.list | 8 | 0.00 | 0.00 |
+| appearance.list | 8 | 0.01 | 0.00 |
 | sheet.flat_pattern | 4 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
 
@@ -1973,9 +2446,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/latch_hook/verify/verification.md): `models/components/latch_hook/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/latch_hook/verify/verification.md): `models/components/latch_hook/verify/verification.md`.
 
-Independent expectations: [`models/components/latch_hook/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/latch_hook/verify/model.expected.yml).
+Independent expectations: [`models/components/latch_hook/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/latch_hook/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2008,11 +2481,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 3 | 0 | 0.33 |
-| measure_save | 1 | 0 | 0.21 |
-| execute_model | 1 | 0 | 0.13 |
+| snapshot | 3 | 0 | 0.39 |
+| measure_save | 1 | 0 | 0.26 |
+| execute_model | 1 | 0 | 0.12 |
 | load_model | 1 | 0 | 0.04 |
-| baseline_parameter_verification | 1 | 0 | 0.03 |
+| baseline_parameter_verification | 1 | 0 | 0.02 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -2022,17 +2495,17 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 |---|---:|---:|---:|
 | model.faces | 1 | 0.02 | 0.02 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| file.export | 1 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
-| assembly.mass_properties | 1 | 0.00 | 0.00 |
+| file.export | 1 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
 
 ### mft-rail-corner-insert
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/mft_rail_corner_insert/verify/verification.md): `models/components/mft_rail_corner_insert/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/mft_rail_corner_insert/verify/verification.md): `models/components/mft_rail_corner_insert/verify/verification.md`.
 
-Independent expectations: [`models/components/mft_rail_corner_insert/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/mft_rail_corner_insert/verify/model.expected.yml).
+Independent expectations: [`models/components/mft_rail_corner_insert/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/mft_rail_corner_insert/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2065,11 +2538,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 0.40 |
-| snapshot | 3 | 0 | 0.38 |
+| snapshot | 3 | 0 | 0.42 |
+| execute_model | 1 | 0 | 0.36 |
 | export_stl | 1 | 0 | 0.27 |
-| measure_save | 1 | 0 | 0.16 |
-| load_model | 1 | 0 | 0.04 |
+| measure_save | 1 | 0 | 0.13 |
+| load_model | 1 | 0 | 0.05 |
 | build_document_reset | 1 | 0 | 0.03 |
 | baseline_parameter_verification | 1 | 0 | 0.02 |
 | export_step | 1 | 0 | 0.00 |
@@ -2081,16 +2554,16 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 | file.export | 2 | 0.27 | 0.14 |
 | file.new | 1 | 0.02 | 0.02 |
 | model.faces | 1 | 0.01 | 0.01 |
-| document.revision | 2 | 0.00 | 0.00 |
+| document.revision | 2 | 0.01 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
 
 ### mounting-rail-m8
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/mounting_rail_m8/verify/verification.md): `models/components/mounting_rail_m8/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/mounting_rail_m8/verify/verification.md): `models/components/mounting_rail_m8/verify/verification.md`.
 
-Independent expectations: [`models/components/mounting_rail_m8/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/mounting_rail_m8/verify/model.expected.yml).
+Independent expectations: [`models/components/mounting_rail_m8/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/mounting_rail_m8/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2123,31 +2596,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 4 | 0 | 0.98 |
-| execute_model | 1 | 0 | 0.56 |
-| measure_save | 1 | 0 | 0.46 |
+| snapshot | 4 | 0 | 0.74 |
+| execute_model | 1 | 0 | 0.58 |
+| measure_save | 1 | 0 | 0.50 |
 | load_model | 1 | 0 | 0.04 |
-| build_document_reset | 1 | 0 | 0.01 |
-| baseline_parameter_verification | 1 | 0 | 0.01 |
+| build_document_reset | 1 | 0 | 0.02 |
+| baseline_parameter_verification | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 1 | 0.00 | 0.00 |
+| document.revision | 2 | 0.01 | 0.00 |
+| file.new | 1 | 0.01 | 0.01 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| file.new | 1 | 0.00 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
+| file.export | 1 | 0.00 | 0.00 |
 | assembly.mass_properties | 1 | 0.00 | 0.00 |
 
 ### mounting-rail-m8-short-length-driven-qualification
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/mounting_rail_m8/verify/verification.md): `models/components/mounting_rail_m8/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/mounting_rail_m8/verify/verification.md): `models/components/mounting_rail_m8/verify/verification.md`.
 
-Independent expectations: [`models/components/mounting_rail_m8/verify/variants/short.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/mounting_rail_m8/verify/variants/short.expected.yml).
+Independent expectations: [`models/components/mounting_rail_m8/verify/variants/short.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/mounting_rail_m8/verify/variants/short.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2180,12 +2653,12 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 0.77 |
-| measure_save | 1 | 0 | 0.51 |
-| snapshot | 4 | 0 | 0.38 |
-| load_model | 1 | 0 | 0.04 |
+| execute_model | 1 | 0 | 0.65 |
+| measure_save | 1 | 0 | 0.53 |
+| snapshot | 4 | 0 | 0.35 |
+| load_model | 1 | 0 | 0.05 |
 | build_document_reset | 1 | 0 | 0.01 |
-| baseline_parameter_verification | 1 | 0 | 0.01 |
+| baseline_parameter_verification | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
@@ -2194,17 +2667,17 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 |---|---:|---:|---:|
 | file.new | 1 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
-| file.export | 1 | 0.00 | 0.00 |
 | document.revision | 2 | 0.00 | 0.00 |
+| file.export | 1 | 0.00 | 0.00 |
 | assembly.mass_properties | 1 | 0.00 | 0.00 |
 
 ### mft-rail-corner-bracket
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/mft_rail_corner_bracket/verify/verification.md): `models/components/mft_rail_corner_bracket/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/mft_rail_corner_bracket/verify/verification.md): `models/components/mft_rail_corner_bracket/verify/verification.md`.
 
-Independent expectations: [`models/components/mft_rail_corner_bracket/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/mft_rail_corner_bracket/verify/model.expected.yml).
+Independent expectations: [`models/components/mft_rail_corner_bracket/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/mft_rail_corner_bracket/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2237,11 +2710,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 0.49 |
-| snapshot | 2 | 0 | 0.42 |
-| measure_save | 1 | 0 | 0.20 |
+| execute_model | 1 | 0 | 0.54 |
+| snapshot | 2 | 0 | 0.52 |
+| measure_save | 1 | 0 | 0.22 |
 | export_stl | 1 | 0 | 0.15 |
-| baseline_parameter_verification | 1 | 0 | 0.05 |
+| baseline_parameter_verification | 1 | 0 | 0.04 |
 | load_model | 1 | 0 | 0.03 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
@@ -2250,7 +2723,7 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.export | 2 | 0.15 | 0.08 |
+| file.export | 2 | 0.15 | 0.07 |
 | model.faces | 1 | 0.03 | 0.03 |
 | view.pick | 1 | 0.01 | 0.01 |
 | parameters.list | 3 | 0.00 | 0.00 |
@@ -2260,9 +2733,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/simple_mft/verify/verification.md): `models/components/simple_mft/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/simple_mft/verify/verification.md): `models/components/simple_mft/verify/verification.md`.
 
-Independent expectations: [`models/components/simple_mft/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/components/simple_mft/verify/model.expected.yml).
+Independent expectations: [`models/components/simple_mft/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/components/simple_mft/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2295,11 +2768,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 6.78 |
-| measure_save | 1 | 0 | 1.12 |
-| baseline_parameter_verification | 1 | 0 | 0.76 |
-| snapshot | 1 | 0 | 0.22 |
-| load_model | 1 | 0 | 0.05 |
+| execute_model | 1 | 0 | 5.79 |
+| measure_save | 1 | 0 | 0.70 |
+| baseline_parameter_verification | 1 | 0 | 0.29 |
+| snapshot | 1 | 0 | 0.23 |
+| load_model | 1 | 0 | 0.04 |
 | build_document_reset | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.01 |
 
@@ -2307,19 +2780,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| model.faces | 1 | 0.50 | 0.50 |
-| view.pick | 1 | 0.23 | 0.23 |
+| view.pick | 1 | 0.18 | 0.18 |
+| model.faces | 1 | 0.09 | 0.09 |
 | file.export | 1 | 0.01 | 0.01 |
-| file.new | 1 | 0.00 | 0.00 |
 | parameters.list | 3 | 0.00 | 0.00 |
+| file.new | 1 | 0.00 | 0.00 |
 
 ### benchdog-clamp
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/benchdog_clamp/verify/verification.md): `models/subassemblies/benchdog_clamp/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/benchdog_clamp/verify/verification.md): `models/subassemblies/benchdog_clamp/verify/verification.md`.
 
-Independent expectations: [`models/subassemblies/benchdog_clamp/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/benchdog_clamp/verify/model.expected.yml).
+Independent expectations: [`models/subassemblies/benchdog_clamp/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/benchdog_clamp/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2352,11 +2825,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 3 | 0 | 0.58 |
-| execute_model | 1 | 0 | 0.53 |
-| measure_save | 1 | 0 | 0.26 |
+| snapshot | 3 | 0 | 0.69 |
+| execute_model | 1 | 0 | 0.54 |
+| measure_save | 1 | 0 | 0.24 |
 | load_model | 1 | 0 | 0.05 |
-| build_document_reset | 1 | 0 | 0.02 |
+| build_document_reset | 1 | 0 | 0.03 |
 | baseline_parameter_verification | 1 | 0 | 0.01 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -2364,19 +2837,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 0.39 | 0.39 |
-| file.new | 1 | 0.01 | 0.01 |
+| inspect.interference | 1 | 0.68 | 0.68 |
+| file.new | 1 | 0.02 | 0.02 |
 | parameters.list | 3 | 0.01 | 0.00 |
-| document.revision | 2 | 0.00 | 0.00 |
-| file.export | 1 | 0.00 | 0.00 |
+| document.revision | 2 | 0.01 | 0.00 |
+| component.list | 2 | 0.00 | 0.00 |
 
 ### hub75-display-frame-2panel
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
 
-Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/standard.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/standard.expected.yml).
+Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/standard.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/standard.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2409,31 +2882,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 9.53 |
-| snapshot | 4 | 0 | 1.54 |
-| measure_save | 1 | 0 | 1.22 |
-| load_model | 1 | 0 | 0.11 |
-| export_step | 1 | 0 | 0.04 |
-| baseline_parameter_verification | 1 | 0 | 0.02 |
+| execute_model | 1 | 0 | 9.59 |
+| snapshot | 4 | 0 | 1.43 |
+| measure_save | 1 | 0 | 1.17 |
+| load_model | 1 | 0 | 0.10 |
+| export_step | 1 | 0 | 0.02 |
+| baseline_parameter_verification | 1 | 0 | 0.01 |
 | build_document_reset | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 1.04 | 1.04 |
-| appearance.list | 17 | 0.05 | 0.00 |
-| file.export | 1 | 0.04 | 0.04 |
-| parameters.list | 3 | 0.02 | 0.01 |
+| inspect.interference | 1 | 1.08 | 1.08 |
+| file.export | 1 | 0.02 | 0.02 |
+| appearance.list | 17 | 0.02 | 0.00 |
+| parameters.list | 3 | 0.01 | 0.00 |
 | file.new | 1 | 0.00 | 0.00 |
 
 ### hub75-display-frame-2panel-tube
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
 
-Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/rail.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/rail.expected.yml).
+Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/rail.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/rail.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2466,20 +2939,20 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 13.53 |
-| snapshot | 4 | 0 | 1.67 |
-| measure_save | 1 | 0 | 1.62 |
-| load_model | 1 | 0 | 0.13 |
-| export_step | 1 | 0 | 0.03 |
+| execute_model | 1 | 0 | 13.65 |
+| snapshot | 4 | 0 | 2.25 |
+| measure_save | 1 | 0 | 1.56 |
+| load_model | 1 | 0 | 0.20 |
+| export_step | 1 | 0 | 0.06 |
+| baseline_parameter_verification | 1 | 0 | 0.02 |
 | build_document_reset | 1 | 0 | 0.01 |
-| baseline_parameter_verification | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 2.38 | 2.38 |
-| file.export | 1 | 0.03 | 0.03 |
+| inspect.interference | 1 | 2.18 | 2.18 |
+| file.export | 1 | 0.06 | 0.06 |
 | appearance.list | 19 | 0.02 | 0.00 |
 | parameters.list | 3 | 0.01 | 0.00 |
 | file.new | 1 | 0.01 | 0.01 |
@@ -2488,9 +2961,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
 
-Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/receiver.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/receiver.expected.yml).
+Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/receiver.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/receiver.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2523,11 +2996,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 12.87 |
-| measure_save | 1 | 0 | 1.95 |
-| snapshot | 4 | 0 | 1.28 |
-| load_model | 1 | 0 | 0.25 |
-| build_document_reset | 1 | 0 | 0.13 |
+| execute_model | 1 | 0 | 9.44 |
+| measure_save | 1 | 0 | 1.57 |
+| snapshot | 4 | 0 | 1.33 |
+| load_model | 1 | 0 | 0.13 |
+| build_document_reset | 1 | 0 | 0.11 |
 | export_step | 1 | 0 | 0.02 |
 | baseline_parameter_verification | 1 | 0 | 0.01 |
 
@@ -2535,19 +3008,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 1.63 | 1.63 |
-| file.new | 1 | 0.12 | 0.12 |
+| inspect.interference | 1 | 1.36 | 1.36 |
+| file.new | 1 | 0.10 | 0.10 |
 | file.export | 1 | 0.02 | 0.02 |
-| appearance.list | 19 | 0.02 | 0.00 |
+| appearance.list | 19 | 0.01 | 0.00 |
 | document.revision | 2 | 0.01 | 0.00 |
 
 ### hub75-display-frame-2panel-tube-dovetail-qualification-patterned
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
 
-Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/receiver_patterned.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/receiver_patterned.expected.yml).
+Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/receiver_patterned.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/receiver_patterned.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2580,20 +3053,20 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 20.71 |
-| measure_save | 1 | 0 | 2.32 |
-| snapshot | 4 | 0 | 1.46 |
+| execute_model | 1 | 0 | 20.83 |
+| measure_save | 1 | 0 | 2.60 |
+| snapshot | 4 | 0 | 1.50 |
 | load_model | 1 | 0 | 0.14 |
-| export_step | 1 | 0 | 0.04 |
-| baseline_parameter_verification | 1 | 0 | 0.01 |
+| export_step | 1 | 0 | 0.06 |
+| baseline_parameter_verification | 1 | 0 | 0.02 |
 | build_document_reset | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 1.90 | 1.90 |
-| file.export | 1 | 0.04 | 0.04 |
+| inspect.interference | 1 | 1.93 | 1.93 |
+| file.export | 1 | 0.06 | 0.06 |
 | appearance.list | 19 | 0.02 | 0.00 |
 | parameters.list | 3 | 0.01 | 0.00 |
 | assembly.mass_properties | 1 | 0.00 | 0.00 |
@@ -2602,9 +3075,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/verification.md): `models/subassemblies/hub75_display_frame_2panel/verify/verification.md`.
 
-Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/rail_patterned.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_display_frame_2panel/verify/rail_patterned.expected.yml).
+Independent expectations: [`models/subassemblies/hub75_display_frame_2panel/verify/rail_patterned.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_display_frame_2panel/verify/rail_patterned.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2637,11 +3110,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 21.75 |
-| measure_save | 1 | 0 | 3.26 |
-| snapshot | 4 | 0 | 1.40 |
-| load_model | 1 | 0 | 0.16 |
-| build_document_reset | 1 | 0 | 0.08 |
+| execute_model | 1 | 0 | 21.60 |
+| measure_save | 1 | 0 | 2.48 |
+| snapshot | 4 | 0 | 1.55 |
+| load_model | 1 | 0 | 0.18 |
+| build_document_reset | 1 | 0 | 0.09 |
 | export_step | 1 | 0 | 0.05 |
 | baseline_parameter_verification | 1 | 0 | 0.01 |
 
@@ -2649,19 +3122,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 2.16 | 2.16 |
+| inspect.interference | 1 | 2.18 | 2.18 |
 | file.new | 1 | 0.07 | 0.07 |
-| file.export | 1 | 0.04 | 0.04 |
+| file.export | 1 | 0.05 | 0.05 |
 | appearance.list | 19 | 0.02 | 0.00 |
-| parameters.list | 3 | 0.01 | 0.00 |
+| document.revision | 2 | 0.01 | 0.01 |
 
 ### hub75-screen
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_screen/verify/verification.md): `models/subassemblies/hub75_screen/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_screen/verify/verification.md): `models/subassemblies/hub75_screen/verify/verification.md`.
 
-Independent expectations: [`models/subassemblies/hub75_screen/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_screen/verify/model.expected.yml).
+Independent expectations: [`models/subassemblies/hub75_screen/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_screen/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2694,31 +3167,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 6.11 |
-| measure_save | 1 | 0 | 0.76 |
-| snapshot | 1 | 0 | 0.33 |
-| build_document_reset | 1 | 0 | 0.16 |
+| execute_model | 1 | 0 | 6.33 |
+| measure_save | 1 | 0 | 0.94 |
+| build_document_reset | 1 | 0 | 0.35 |
+| snapshot | 1 | 0 | 0.34 |
 | load_model | 1 | 0 | 0.07 |
 | export_step | 1 | 0 | 0.01 |
-| baseline_parameter_verification | 1 | 0 | 0.00 |
+| baseline_parameter_verification | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
 | inspect.interference | 1 | 0.63 | 0.63 |
-| file.new | 1 | 0.15 | 0.15 |
+| file.new | 1 | 0.34 | 0.34 |
 | appearance.list | 25 | 0.02 | 0.00 |
-| document.revision | 2 | 0.01 | 0.00 |
+| document.revision | 2 | 0.01 | 0.01 |
 | file.export | 1 | 0.01 | 0.01 |
 
 ### hub75-screen-2panel
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_screen_2panel/verify/verification.md): `models/subassemblies/hub75_screen_2panel/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_screen_2panel/verify/verification.md): `models/subassemblies/hub75_screen_2panel/verify/verification.md`.
 
-Independent expectations: [`models/subassemblies/hub75_screen_2panel/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/hub75_screen_2panel/verify/model.expected.yml).
+Independent expectations: [`models/subassemblies/hub75_screen_2panel/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/hub75_screen_2panel/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2751,11 +3224,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 6.50 |
-| measure_save | 1 | 0 | 1.08 |
-| snapshot | 2 | 0 | 0.81 |
-| build_document_reset | 1 | 0 | 0.15 |
-| load_model | 1 | 0 | 0.04 |
+| execute_model | 1 | 0 | 5.93 |
+| measure_save | 1 | 0 | 0.75 |
+| snapshot | 2 | 0 | 0.73 |
+| build_document_reset | 1 | 0 | 0.18 |
+| load_model | 1 | 0 | 0.07 |
 | export_step | 1 | 0 | 0.01 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 
@@ -2763,19 +3236,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 0.29 | 0.29 |
-| file.new | 1 | 0.15 | 0.15 |
-| appearance.list | 10 | 0.02 | 0.00 |
-| file.export | 1 | 0.01 | 0.01 |
+| inspect.interference | 1 | 0.32 | 0.32 |
+| file.new | 1 | 0.17 | 0.17 |
 | document.revision | 2 | 0.01 | 0.00 |
+| appearance.list | 10 | 0.01 | 0.00 |
+| file.export | 1 | 0.01 | 0.01 |
 
 ### mft-rail-corner-assembly
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/mft_rail_corner_assembly/verify/verification.md): `models/subassemblies/mft_rail_corner_assembly/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/mft_rail_corner_assembly/verify/verification.md): `models/subassemblies/mft_rail_corner_assembly/verify/verification.md`.
 
-Independent expectations: [`models/subassemblies/mft_rail_corner_assembly/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/subassemblies/mft_rail_corner_assembly/verify/model.expected.yml).
+Independent expectations: [`models/subassemblies/mft_rail_corner_assembly/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/subassemblies/mft_rail_corner_assembly/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2808,10 +3281,10 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 1.58 |
-| snapshot | 3 | 0 | 0.73 |
-| measure_save | 1 | 0 | 0.58 |
-| load_model | 1 | 0 | 0.06 |
+| execute_model | 1 | 0 | 1.62 |
+| snapshot | 3 | 0 | 0.70 |
+| measure_save | 1 | 0 | 0.69 |
+| load_model | 1 | 0 | 0.09 |
 | build_document_reset | 1 | 0 | 0.04 |
 | export_step | 1 | 0 | 0.00 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
@@ -2820,19 +3293,76 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 0.37 | 0.37 |
-| file.new | 1 | 0.04 | 0.04 |
-| document.revision | 2 | 0.01 | 0.00 |
+| inspect.interference | 1 | 0.40 | 0.40 |
+| file.new | 1 | 0.03 | 0.03 |
+| document.revision | 2 | 0.00 | 0.00 |
 | file.export | 1 | 0.00 | 0.00 |
 | appearance.list | 4 | 0.00 | 0.00 |
+
+### busprint-mount-assembly
+
+Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
+
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/busprint_mount_assembly/verify/verification.md): `models/assemblies/busprint_mount_assembly/verify/verification.md`.
+
+Independent expectations: [`models/assemblies/busprint_mount_assembly/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/busprint_mount_assembly/verify/model.expected.yml).
+
+Nominal geometry (aggregate overview; individual body checks remain authoritative).
+
+| Quantity | Expected | Observed |
+|---|---:|---:|
+| Bodies | 19 | 19 |
+| Closed bodies | 19 | 19 |
+| Volume (mm³) | 84353.328606 | 84353.328604 |
+| Bounds (mm) | (-52, -27.5, -12) to (52, 27.5, 14.5) | (-52, -27.5, -12) to (52, 27.5, 14.5) |
+
+Individual body limits: 0.0001 mm; 0.01 mm³.
+
+
+| Verification evidence | Result |
+|---|---|
+| [Nominal geometry](models/busprint-mount-assembly/measurements.json) | passed |
+| [Parameter verification](models/busprint-mount-assembly/parameter-baseline.json) | passed |
+| Model-specific checks | not requested |
+| Independent STEP comparison | not applicable |
+| [Assembly verification](models/busprint-mount-assembly/assembly-verification.json) | recorded |
+| Joint verification | not applicable |
+| Drawing exports | not applicable |
+
+Declared parameter sequence: 0 completed edits; edited reopens passed: 0.
+
+Declared edits: 0 completed / 0 planned.
+Edited assembly reopens: 0 passed / 0 planned.
+
+Model-specific tests: 0 passed / 0 selected; 0 recorded.
+
+| CAD phase | Calls | Failed | Total (s) |
+|---|---:|---:|---:|
+| execute_model | 1 | 0 | 3.28 |
+| snapshot | 2 | 0 | 0.61 |
+| measure_save | 1 | 0 | 0.44 |
+| load_model | 1 | 0 | 0.07 |
+| build_document_reset | 1 | 0 | 0.03 |
+| export_step | 1 | 0 | 0.02 |
+| baseline_parameter_verification | 1 | 0 | 0.02 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
+|---|---:|---:|---:|
+| inspect.interference | 1 | 1.21 | 1.21 |
+| appearance.list | 19 | 0.05 | 0.00 |
+| file.new | 1 | 0.03 | 0.03 |
+| file.export | 1 | 0.02 | 0.02 |
+| parameters.list | 3 | 0.02 | 0.01 |
 
 ### simple-mft-assembly
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/simple_mft_assembly/verify/verification.md): `models/assemblies/simple_mft_assembly/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/simple_mft_assembly/verify/verification.md): `models/assemblies/simple_mft_assembly/verify/verification.md`.
 
-Independent expectations: [`models/assemblies/simple_mft_assembly/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/simple_mft_assembly/verify/model.expected.yml).
+Independent expectations: [`models/assemblies/simple_mft_assembly/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/simple_mft_assembly/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2865,31 +3395,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 16.72 |
-| snapshot | 5 | 0 | 2.94 |
-| measure_save | 1 | 0 | 1.53 |
-| load_model | 1 | 0 | 0.05 |
+| execute_model | 1 | 0 | 16.05 |
+| snapshot | 5 | 0 | 2.58 |
+| measure_save | 1 | 0 | 1.99 |
+| load_model | 1 | 0 | 0.16 |
+| build_document_reset | 1 | 0 | 0.04 |
 | export_step | 1 | 0 | 0.03 |
-| build_document_reset | 1 | 0 | 0.03 |
 | baseline_parameter_verification | 1 | 0 | 0.01 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 1.30 | 1.30 |
+| inspect.interference | 1 | 1.55 | 1.55 |
+| file.new | 1 | 0.03 | 0.03 |
 | file.export | 1 | 0.03 | 0.03 |
-| file.new | 1 | 0.01 | 0.01 |
 | appearance.list | 10 | 0.01 | 0.00 |
-| explode.show | 2 | 0.01 | 0.01 |
+| assembly.mass_properties | 1 | 0.01 | 0.01 |
 
 ### wood-leddisplay-v1
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/wood_leddisplay_v1/verify/verification.md): `models/assemblies/wood_leddisplay_v1/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/wood_leddisplay_v1/verify/verification.md): `models/assemblies/wood_leddisplay_v1/verify/verification.md`.
 
-Independent expectations: [`models/assemblies/wood_leddisplay_v1/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/wood_leddisplay_v1/verify/model.expected.yml).
+Independent expectations: [`models/assemblies/wood_leddisplay_v1/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/wood_leddisplay_v1/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2922,31 +3452,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 3 | 0 | 1.11 |
-| execute_model | 1 | 0 | 1.09 |
-| measure_save | 1 | 0 | 0.39 |
-| load_model | 1 | 0 | 0.11 |
-| build_document_reset | 1 | 0 | 0.06 |
-| export_step | 1 | 0 | 0.01 |
+| execute_model | 1 | 0 | 0.89 |
+| snapshot | 3 | 0 | 0.81 |
+| measure_save | 1 | 0 | 0.51 |
+| load_model | 1 | 0 | 0.04 |
+| build_document_reset | 1 | 0 | 0.02 |
+| export_step | 1 | 0 | 0.00 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 0.74 | 0.74 |
-| model.faces | 8 | 0.14 | 0.02 |
-| file.new | 1 | 0.05 | 0.05 |
+| inspect.interference | 1 | 0.64 | 0.64 |
+| model.faces | 8 | 0.11 | 0.01 |
+| file.new | 1 | 0.01 | 0.01 |
 | appearance.list | 15 | 0.01 | 0.00 |
-| explode.list | 2 | 0.01 | 0.01 |
+| document.revision | 2 | 0.00 | 0.00 |
 
 ### wood-leddisplay-v1-detailed
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/wood_leddisplay_v1/verify/verification.md): `models/assemblies/wood_leddisplay_v1/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/wood_leddisplay_v1/verify/verification.md): `models/assemblies/wood_leddisplay_v1/verify/verification.md`.
 
-Independent expectations: [`models/assemblies/wood_leddisplay_v1/verify/detailed.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/wood_leddisplay_v1/verify/detailed.expected.yml).
+Independent expectations: [`models/assemblies/wood_leddisplay_v1/verify/detailed.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/wood_leddisplay_v1/verify/detailed.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -2979,31 +3509,31 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 5.70 |
-| snapshot | 3 | 0 | 0.93 |
-| measure_save | 1 | 0 | 0.84 |
-| build_document_reset | 1 | 0 | 0.08 |
-| load_model | 1 | 0 | 0.05 |
-| export_step | 1 | 0 | 0.02 |
-| baseline_parameter_verification | 1 | 0 | 0.01 |
+| execute_model | 1 | 0 | 5.13 |
+| measure_save | 1 | 0 | 0.73 |
+| snapshot | 3 | 0 | 0.69 |
+| build_document_reset | 1 | 0 | 0.15 |
+| load_model | 1 | 0 | 0.09 |
+| export_step | 1 | 0 | 0.01 |
+| baseline_parameter_verification | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 1.35 | 1.35 |
-| model.faces | 8 | 0.14 | 0.02 |
-| file.new | 1 | 0.07 | 0.07 |
-| appearance.list | 35 | 0.04 | 0.00 |
-| file.export | 1 | 0.02 | 0.02 |
+| inspect.interference | 1 | 0.81 | 0.81 |
+| file.new | 1 | 0.10 | 0.10 |
+| model.faces | 8 | 0.08 | 0.01 |
+| document.revision | 2 | 0.04 | 0.02 |
+| appearance.list | 35 | 0.02 | 0.00 |
 
 ### wood-leddisplay-v2
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/wood_leddisplay_v2/verify/verification.md): `models/assemblies/wood_leddisplay_v2/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/wood_leddisplay_v2/verify/verification.md): `models/assemblies/wood_leddisplay_v2/verify/verification.md`.
 
-Independent expectations: [`models/assemblies/wood_leddisplay_v2/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/wood_leddisplay_v2/verify/model.expected.yml).
+Independent expectations: [`models/assemblies/wood_leddisplay_v2/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/wood_leddisplay_v2/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -3036,11 +3566,11 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 1.92 |
-| measure_save | 1 | 0 | 0.70 |
-| snapshot | 3 | 0 | 0.69 |
-| load_model | 1 | 0 | 0.19 |
-| build_document_reset | 1 | 0 | 0.11 |
+| execute_model | 1 | 0 | 1.09 |
+| snapshot | 3 | 0 | 0.67 |
+| measure_save | 1 | 0 | 0.36 |
+| build_document_reset | 1 | 0 | 0.07 |
+| load_model | 1 | 0 | 0.05 |
 | export_step | 1 | 0 | 0.00 |
 | baseline_parameter_verification | 1 | 0 | 0.00 |
 
@@ -3048,19 +3578,19 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 0.47 | 0.47 |
+| inspect.interference | 1 | 0.49 | 0.49 |
 | model.faces | 11 | 0.11 | 0.01 |
-| file.new | 1 | 0.09 | 0.09 |
+| file.new | 1 | 0.06 | 0.06 |
 | appearance.list | 18 | 0.01 | 0.00 |
-| document.revision | 2 | 0.01 | 0.01 |
+| document.revision | 2 | 0.01 | 0.00 |
 
 ### wood-leddisplay-v2-detailed
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/wood_leddisplay_v2/verify/verification.md): `models/assemblies/wood_leddisplay_v2/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/wood_leddisplay_v2/verify/verification.md): `models/assemblies/wood_leddisplay_v2/verify/verification.md`.
 
-Independent expectations: [`models/assemblies/wood_leddisplay_v2/verify/detailed.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/assemblies/wood_leddisplay_v2/verify/detailed.expected.yml).
+Independent expectations: [`models/assemblies/wood_leddisplay_v2/verify/detailed.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/assemblies/wood_leddisplay_v2/verify/detailed.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -3093,9 +3623,9 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| execute_model | 1 | 0 | 5.97 |
-| measure_save | 1 | 0 | 1.00 |
-| snapshot | 3 | 0 | 0.76 |
+| execute_model | 1 | 0 | 6.48 |
+| measure_save | 1 | 0 | 1.29 |
+| snapshot | 3 | 0 | 0.75 |
 | load_model | 1 | 0 | 0.06 |
 | build_document_reset | 1 | 0 | 0.02 |
 | export_step | 1 | 0 | 0.01 |
@@ -3105,7 +3635,7 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| inspect.interference | 1 | 1.26 | 1.26 |
+| inspect.interference | 1 | 0.94 | 0.94 |
 | model.faces | 11 | 0.11 | 0.01 |
 | appearance.list | 38 | 0.03 | 0.00 |
 | file.new | 1 | 0.01 | 0.01 |
@@ -3115,9 +3645,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 Build: **passed**. Verification: **passed**. Profile: **baseline**. Coverage: **deferred**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/simple_box/verify/verification.md): `models/simple_box/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/simple_box/verify/verification.md): `models/simple_box/verify/verification.md`.
 
-Independent expectations: [`models/simple_box/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/e78d0555e880db3c109cdf81124675e2f90d563f/models/simple_box/verify/model.expected.yml).
+Independent expectations: [`models/simple_box/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/ee601699ef09980c21716eff4f5677af70684441/models/simple_box/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -3148,8 +3678,8 @@ Model-specific tests: 0 passed / 0 selected; 0 recorded.
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| snapshot | 2 | 0 | 0.25 |
-| measure_save | 1 | 0 | 0.10 |
+| snapshot | 2 | 0 | 0.24 |
+| measure_save | 1 | 0 | 0.09 |
 | build_document_reset | 1 | 0 | 0.04 |
 | load_model | 1 | 0 | 0.02 |
 | execute_model | 1 | 0 | 0.01 |
@@ -3160,9 +3690,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| file.new | 1 | 0.04 | 0.04 |
-| document.revision | 2 | 0.01 | 0.00 |
+| file.new | 1 | 0.03 | 0.03 |
+| document.revision | 2 | 0.00 | 0.00 |
 | file.export | 2 | 0.00 | 0.00 |
 | parameters.list | 1 | 0.00 | 0.00 |
-| document.inspect | 1 | 0.00 | 0.00 |
+| component.list | 1 | 0.00 | 0.00 |
 
