@@ -65,6 +65,22 @@ def check(extension, radius):
     for i, (na,a) in enumerate(parts):
         for nb,b in parts[i+1:]:
             assert abs(a.intersect(b).val().Volume()) <= 1e-7, (na,nb)
+    # Bound every X translation from 0 to 10 mm. The lip box
+    # includes the concave R0.2 blend; the collars bound key-root blends.
+    face = 33.2 + extension + .2
+    envelope = cq.Workplane("XY", origin=(face+6.5,0,8)).box(
+        13,54,10.2,centered=(True,True,False))
+    lip = cq.Workplane("XY", origin=((28+face+13)/2,0,16)).box(
+        face+13-28,54,2.2,centered=(True,True,False))
+    envelope = envelope.union(lip)
+    for y in (-20,0,20):
+        key = key_section(face+.5+10,y,True).extrude(-13.5)
+        collar = cq.Workplane("XY", origin=(face+5.15,y,8.5)).box(
+            10.7,8.2,5,centered=(True,True,False))
+        envelope = envelope.union(key).union(collar)
+    assert abs(right.cut(envelope).val().Volume()) <= 1e-7
+    for fixed in (base,wood,acrylic,left):
+        assert abs(envelope.intersect(fixed).val().Volume()) <= 1e-7
     for offset in (10,6,4,3,2,1,.5,0):
         moved = right.translate((offset,0,0))
         for name,fixed in (("frame",base),("wood",wood),("letter",acrylic),("left",left)):

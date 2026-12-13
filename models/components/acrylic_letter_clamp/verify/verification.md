@@ -66,6 +66,6 @@ Three straight trapezoidal keys enter blind sockets in each exterior rail along 
 | TD-02 | Independent nominal frame 10258.579495697182 mm³ and each jaw 2914.124613467679 mm³. |
 | TD-03 | Edit extension 4→5→4 mm; at 5 mm frame 11154.510823111488 mm³ and each jaw 3022.0902771743445 mm³; save and reopen both states. |
 | TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 10262.533751036704 mm³ and each jaw 2915.413640951632 mm³; save and reopen both states. |
-| TD-05 | At all stated configurations, zero positive-volume intersections and eight sampled X insertion positions (10,6,4,3,2,1,0.5,0 mm). Independent reference `reference/transverse_dovetail_reference.py`. |
+| TD-05 | At all stated configurations, zero positive-volume intersections and eight sampled X insertion positions (10,6,4,3,2,1,0.5,0 mm). Independent reference `reference/transverse_dovetail_reference.py`. The continuous swept envelope over X offsets 0–10 mm must contain the rounded jaw and have zero intersection with fixed components. |
 
 Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. Straight profiles do not prevent outward withdrawal along X. The exact final geometry, physical retention, print fit and strength remain WIP.

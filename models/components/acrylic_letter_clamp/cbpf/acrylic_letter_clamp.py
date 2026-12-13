@@ -25,7 +25,6 @@ LIP_THICKNESS_MM = 2
 ACRYLIC_CLEARANCE_MM = 0.2
 SIDE_GUIDE_DEPTH_MM = 3
 TRANSVERSE_KEY_PITCH_MM = 20
-TRANSVERSE_KEY_COUNT = 3
 TRANSVERSE_SOCKET_HALF_HEIGHT_MM = 2.4
 TRANSVERSE_SOCKET_LOWER_HALF_MM = 4
 TRANSVERSE_SOCKET_UPPER_HALF_MM = 2.8
@@ -680,16 +679,19 @@ class TransverseClampJaw:
                 + self.wall_mm + self.rail_extension_mm + ACRYLIC_CLEARANCE_MM)
         center_z = self.wood_thickness_mm + SIDE_RAIL_RISE_MM / 2
         half_height = TRANSVERSE_SOCKET_HALF_HEIGHT_MM - ACRYLIC_CLEARANCE_MM
-        center_y = -TRANSVERSE_KEY_PITCH_MM
-        with Sketch("Transverse male key", plane=Plane.YZ,
-                    offset=face + GUIDE_KEY_TOP_OVERLAP_MM) as section:
-            _transverse_profile(center_y, center_z, half_height,
-                                TRANSVERSE_KEY_LOWER_HALF_MM, TRANSVERSE_KEY_UPPER_HALF_MM)
-        key = section.extrude(SIDE_GUIDE_DEPTH_MM + GUIDE_KEY_TOP_OVERLAP_MM,
-                              dir=Direction.NEGATIVE)
-        jaw = jaw + key
-        return jaw.linear_pattern(key, count=TRANSVERSE_KEY_COUNT,
-                                  spacing=TRANSVERSE_KEY_PITCH_MM, direction=Axis.Y)
+        # These are three fixed physical connections. A variable applied
+        # straight-contour join pattern is not supported by S159 (#475).
+        for center_y in (-TRANSVERSE_KEY_PITCH_MM, 0, TRANSVERSE_KEY_PITCH_MM):
+            with Sketch("Transverse male key", plane=Plane.YZ,
+                        offset=face + GUIDE_KEY_TOP_OVERLAP_MM) as section:
+                _transverse_profile(
+                    center_y, center_z, half_height,
+                    TRANSVERSE_KEY_LOWER_HALF_MM, TRANSVERSE_KEY_UPPER_HALF_MM,
+                )
+            key = section.extrude(SIDE_GUIDE_DEPTH_MM + GUIDE_KEY_TOP_OVERLAP_MM,
+                                  dir=Direction.NEGATIVE)
+            jaw = jaw + key
+        return jaw
 
 
 @component
@@ -921,12 +923,11 @@ def _transverse_profile(center_y, center_z, half_height, lower_half, upper_half)
 
 
 def _transverse_socket_row(name, x, center_z, depth, direction):
-    """Three identical blind-socket cutters, repeated along local sketch X."""
+    """One finite cut through three fixed, separate YZ contours."""
     with Sketch(name, plane=Plane.YZ, offset=x) as section:
-        seed = _transverse_profile(
-            -TRANSVERSE_KEY_PITCH_MM, center_z, TRANSVERSE_SOCKET_HALF_HEIGHT_MM,
-            TRANSVERSE_SOCKET_LOWER_HALF_MM, TRANSVERSE_SOCKET_UPPER_HALF_MM,
-        )
-        section.linear_pattern(seed, count=TRANSVERSE_KEY_COUNT,
-                               spacing=TRANSVERSE_KEY_PITCH_MM, direction=Axis.X)
+        for center_y in (-TRANSVERSE_KEY_PITCH_MM, 0, TRANSVERSE_KEY_PITCH_MM):
+            _transverse_profile(
+                center_y, center_z, TRANSVERSE_SOCKET_HALF_HEIGHT_MM,
+                TRANSVERSE_SOCKET_LOWER_HALF_MM, TRANSVERSE_SOCKET_UPPER_HALF_MM,
+            )
     return section.extrude(depth, dir=direction)
