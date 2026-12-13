@@ -51,3 +51,4 @@ One final review per accepted functional step (stepNNNN-topic.md) or infrastruct
 - [step0042 — Wall Hook rounded window](step0042-wall-hook-rounded-window.md)
 - [step0043 — Hinge axis source](step0043-hinge-axis-source.md)
 - [step0044 — Simple MFT revolved dog-hole lead-in](step0044-mft-revolve-lead-in.md)
+- [step0047 — Acrylic Letter Clamp top guide](step0047-acrylic-letter-clamp.md)
