@@ -176,4 +176,6 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Show model status and design maturity | [0164-model-status-maturity.md](0164-model-status-maturity.md) |
 
+| Convert the BusPrint mount and drill template | [0166-busprint-mount.md](0166-busprint-mount.md) |
+
 | Show CAD generation dots on model cards | [0167-model-generation-dots.md](0167-model-generation-dots.md) |

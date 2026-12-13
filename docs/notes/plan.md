@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #467 / Step0048 / Change 0166: all seven BusPrint variants passed geometry and edited-state checks in draft #470. Review provisional DejaVu Sans Bold lettering, runtime #54, original reference collisions and the 0.1 mm clamp-seat difference. Preserve the approved symmetric drill-template crop and original source. No TEST publication or integration requested.
+
 - #468 / Change 0167: remove Built and TEST badges from model cards; retain Family for multi-variant models. Show CAD generation as green, red or grey, separate from verification and design classification. Use regular MAIN renderer promotion.
 
 - #468 / Change 0164: DEV accepted via #469; all 56 ordinary and independent DEV cases passed. The published DEV scope has the new metadata but still uses the older MAIN renderer. Complete the normal MAIN promotion and verify displayed labels on cards and model pages. Initial status assignments remain provisional except explicit WIP; all 34 owners start at Low maturity. No CAD or CI policy changes.

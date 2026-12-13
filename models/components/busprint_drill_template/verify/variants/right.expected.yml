@@ -1,0 +1,64 @@
+# Independent analytic reference; see verification.md.
+tolerance_mm: 0.0001
+tolerance_mm3: 0.01
+bodies:
+  - closed: true
+    minimum: [18, -12.5, 0]
+    maximum: [41, 12.5, 10]
+    volume_mm3: 1881.9421514739222
+cylindrical_walls:
+  - center_mm: [28, -0.5]
+    radius_mm: 1.7
+    z_interval_mm: [0.5, 6.65]
+    through: true
+  - center_mm: [28, -0.5]
+    radius_mm: 2.5
+    z_interval_mm: [0, 0.5]
+    through: true
+  - center_mm: [35.5, -6]
+    radius_mm: 1.15
+    z_interval_mm: [0.5, 10]
+    through: true
+  - center_mm: [35.5, -6]
+    radius_mm: 1.9
+    z_interval_mm: [0, 0.5]
+    through: true
+  - center_mm: [35.5, 6]
+    radius_mm: 1.15
+    z_interval_mm: [0.5, 10]
+    through: true
+  - center_mm: [35.5, 6]
+    radius_mm: 1.9
+    z_interval_mm: [0, 0.5]
+    through: true
+parameters:
+  pcb_length_mm: {unit: mm, value: 64}
+  pcb_width_mm: {unit: mm, value: 25}
+  pcb_thickness_mm: {unit: mm, value: 1.65}
+  base_thickness_mm: {unit: mm, value: 2}
+  end_extension_mm: {unit: mm, value: 9}
+  pcb_hole_inset_mm: {unit: mm, value: 4}
+  hole_y_offset_mm: {unit: mm, value: -0.5}
+  outer_hole_offset_mm: {unit: mm, value: 3.5}
+  outer_hole_pitch_mm: {unit: mm, value: 12}
+  guide_diameter_mm: {unit: mm, value: 8}
+  guide_extra_height_mm: {unit: mm, value: 3}
+  drill_bush_height_mm: {unit: mm, value: 10}
+  mounting_bore_mm: {unit: mm, value: 3.4}
+  drill_bit_mm: {unit: mm, value: 2.3}
+  relief_depth_mm: {unit: mm, value: 0.5}
+  inner_relief_diameter_mm: {unit: mm, value: 5}
+  outer_relief_allowance_mm: {unit: mm, value: 1.5}
+  rj45_length_mm: {unit: mm, value: 18}
+  rj45_width_mm: {unit: mm, value: 14}
+  rj45_gap_mm: {unit: mm, value: 10}
+  rj45_y_offset_mm: {unit: mm, value: 0.5}
+  diamond_side_mm: {unit: mm, value: 1.5}
+  underside_diamond_side_mm: {unit: mm, value: 2.5}
+  underside_diamond_depth_mm: {unit: mm, value: 0.4}
+  round_mark_diameter_mm: {unit: mm, value: 1.5}
+  round_relief_diameter_mm: {unit: mm, value: 2}
+  diamond_inset_mm: {unit: mm, value: 12}
+  round_inset_mm: {unit: mm, value: 6}
+  crop_boundary_mm: {unit: mm, value: 18}
+model_checks: true
