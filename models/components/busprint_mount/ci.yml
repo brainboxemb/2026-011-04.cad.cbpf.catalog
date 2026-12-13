@@ -1,5 +1,13 @@
 schema: 1
 id: busprint-mount
 builder: forge
-source: cbpf/model.py
+variants:
+  - id: busprint-mount
+    source: cbpf/model.py
+  - id: busprint-mount-left-clamp
+    source: cbpf/variants/left_clamp.py
+  - id: busprint-mount-right-clamp
+    source: cbpf/variants/right_clamp.py
 process: false
+artifacts:
+  - stl

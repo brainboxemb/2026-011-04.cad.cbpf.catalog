@@ -1,0 +1,111 @@
+"""BusPrint clamp geometry at the corresponding PCB end, before lettering."""
+from cbpf import *
+
+
+class _ClampGeometry:
+    pcb_width_mm = 25
+    pcb_thickness_mm = 1.65
+    base_thickness_mm = 2
+    spacer_height_mm = 2
+    top_thickness_mm = 5.35
+    end_extension_mm = 9
+    side_wall_mm = 3
+    pcb_hole_inset_mm = 4
+    hole_y_offset_mm = -0.5
+    outer_hole_offset_mm = 3.5
+    outer_hole_pitch_mm = 12
+    outer_boss_diameter_mm = 7
+    clearance_mm = 0.3
+    ear_diameter_mm = 10
+    pcb_overlap_mm = 10
+    clamp_bore_mm = 3.5
+
+    @property
+    def _pcb_z(self):
+        return self.base_thickness_mm + self.spacer_height_mm
+
+    @property
+    def _height(self):
+        return self._pcb_z + self.pcb_thickness_mm + self.top_thickness_mm
+
+    def _build_clamp(self, seat_end):
+        # Author the right-hand frame: PCB extends towards -X; outside
+        # edge at +X. The left clamp reflects this frame after machining.
+        #             PCB edge X=0
+        #   ear           | outer block
+        #   (-4,-.5)      | (0..9, -15.5..15.5)
+        #       O---------+------o  Y=+6
+        #                 |      o  Y=-6
+        body = self._blank()
+        body = self._clear_mounting_spacers(body)
+        body = self._cut_seats(body, seat_end)
+        return self._drill(body)
+
+    def _blank(self):
+        body = Box(self.end_extension_mm,
+                   self.pcb_width_mm + 2 * self.side_wall_mm,
+                   self._height, anchor=Anchor.BOTTOM_LEFT)
+        ear_height = self.pcb_thickness_mm + self.top_thickness_mm
+        ear = Cylinder(d=self.ear_diameter_mm, h=ear_height,
+                       anchor=Anchor.BOTTOM).move(
+            x=-self.pcb_hole_inset_mm, y=self.hole_y_offset_mm, z=self._pcb_z,
+        )
+        bridge = Box(self.pcb_hole_inset_mm, self.ear_diameter_mm, ear_height,
+                     anchor=Anchor.BOTTOM_RIGHT).move(
+            y=self.hole_y_offset_mm, z=self._pcb_z,
+        )
+        # Join the bridge before its ear so each material join is connected.
+        return (body + bridge) + ear
+
+    def _clear_mounting_spacers(self, body):
+        # Two open-ended circular reliefs, cut upwards from the wood datum.
+        diameter = self.outer_boss_diameter_mm + 2 * self.clearance_mm
+        with Sketch("Outer spacer clearance", plane=Plane.XY) as sketch:
+            Circle2D(d=diameter).move(
+                x=self.outer_hole_offset_mm, y=-self.outer_hole_pitch_mm / 2,
+            )
+            Circle2D(d=diameter).move(
+                x=self.outer_hole_offset_mm, y=self.outer_hole_pitch_mm / 2,
+            )
+        return body - sketch.extrude(self._pcb_z + 0.05)
+
+    def _cut_seats(self, body, seat_end):
+        width = self.pcb_width_mm + 2 * self.clearance_mm
+        # Source relief extends 0.05 mm above the base and leaves side rails.
+        base_relief = Box(self.end_extension_mm + 2, width,
+                          self.base_thickness_mm + 0.1,
+                          anchor=Anchor.BOTTOM_LEFT).move(x=-1, z=-0.05)
+        body = body - base_relief
+
+        # Preserve the source's 0.1 mm left/right seat difference.
+        pcb_relief = Box(self.pcb_overlap_mm + 0.1, width,
+                         self.pcb_thickness_mm + 0.1,
+                         anchor=Anchor.BOTTOM_RIGHT).move(
+            x=seat_end, z=self._pcb_z,
+        )
+        return body - pcb_relief
+
+    def _drill(self, body):
+        pcb_hole = Hole(d=self.clamp_bore_mm, through_all=True).at(
+            -self.pcb_hole_inset_mm, self.hole_y_offset_mm, self._height,
+        )
+        body = body + pcb_hole
+        outer_hole = Hole(d=self.clamp_bore_mm, through_all=True).at(
+            self.outer_hole_offset_mm, -self.outer_hole_pitch_mm / 2, self._height,
+        )
+        body = body + outer_hole
+        return body.rectangular_pattern(
+            outer_hole, count=(1, 2), spacing=self.outer_hole_pitch_mm,
+        )
+
+
+@component
+class BusPrintRightClamp(_ClampGeometry):
+    def build(self):
+        return self._build_clamp(0.1)
+
+
+@component
+class BusPrintLeftClamp(_ClampGeometry):
+    def build(self):
+        return self._build_clamp(0).mirror(Plane.YZ)
