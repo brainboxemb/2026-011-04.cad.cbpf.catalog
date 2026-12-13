@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #468 / Change 0164: independent model status and maturity metadata and display. All current owners start at Low maturity; initial status assignments are provisional except explicit WIP. No CAD or CI policy changes.
+- #468 / Change 0164: DEV accepted via #469; all 56 ordinary and independent DEV cases passed. The published DEV scope has the new metadata but still uses the older MAIN renderer. Complete the normal MAIN promotion and verify displayed labels on cards and model pages. Initial status assignments remain provisional except explicit WIP; all 34 owners start at Low maturity. No CAD or CI policy changes.
 
 - #133 / Change 0163: complete the approved ten-class Stepdown refactor, keeping geometry, parameters, references and all existing checks unchanged. Full affected-owner and dependent assembly checks before DEV integration.
 

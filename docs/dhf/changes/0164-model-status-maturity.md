@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | DEV accepted; MAIN renderer rollout pending |
 | Author | Catalog development agent |
 | Decision | Maintainer, 2026-12-13 |
 | Issue | #468 |
@@ -52,6 +52,20 @@ CAD changes, CI policy changes, automatic status transitions and automatic physi
 ## Risks and rollback
 A shared renderer must tolerate older metadata without these fields. Revert via normal change review if a render or metadata check fails. Do not mark unconfirmed physical models as realized.
 
+## Recorded results (2026-12-13)
+| Gate | Result and evidence |
+| --- | --- |
+| Candidate metadata and Pages tests | [PR #469](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/469), [CI 49075898109](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49075898109): 62 tests, one skipped, no failures. The [candidate Pages run 49075898107](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49075898107) passed preview assembly and verification. |
+| DEV integration | Repository merge policy accepted PR #469 at 07:32:56 UTC. Exact DEV revision: `ebd606ba21720f5efb476d2723c3ae31c7fe2fbe`. |
+| Ordinary DEV | [CI 49082368391](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49082368391): 56 cases passed; CAD build and verification 126.97 s; total build pipeline 141.89 s. |
+| Independent DEV verification | [Qualification 49082377589](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49082377589): 56 cases passed; CAD build and verification 334.98 s; total build pipeline 350.20 s. |
+| Published Pages | [Pages 49082643591](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49082643591) and [deployment 49082709672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49082709672) passed. Published DEV provenance records the accepted DEV revision but the older MAIN renderer `e78d0555e880db3c109cdf81124675e2f90d563f`. The published Bracket page does not display the new labels yet. |
+| Branch cleanup | [Sweep 49082369993](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49082369993) passed; the merged source branch is gone. The unmerged `issue/undefined-model-status` still exists and contains the initial change record. Do not delete it through a policy bypass. |
+
+The initial 34 owners have Low maturity, one WIP and 33 provisional Concept statuses. The DEV checks passed. The current published site still uses the old renderer; the visual rollout needs the normal MAIN promotion. The promotion includes other DEV changes and must be qualified as a separate delivery.
+
 ## Open questions
 - [ ] Initial individual status assignments other than explicitly documented WIP are provisional. Confirm printed/realized and other draft/WIP designs with the maintainer.
-- [ ] Candidate and publication evidence pending.
+- [x] Candidate and permanent DEV checks passed; exact evidence recorded above.
+- [ ] Promote the accepted renderer through the normal MAIN gate and verify actual card and model-page labels.
+- [ ] Maintainer or authorized branch owner: remove the obsolete, unmerged temporary branch after checking its contents.
