@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft — S157 selected-face review |
+| Status | Integration candidate — verified top guide, WIP design |
 | Author | ChatGPT |
-| Decision | Owner review pending |
+| Decision | Maintainer requests catalog publication as WIP, 2026-12-13 |
 | Issue | #455 |
 | Pull request | #457 |
 | Base | DEV 7abb61ff0304ad73e386a261d4ec8d4a1fb208b4; existing draft 899d89a6f67189856a3fb0586698849819853919 |
@@ -160,3 +160,9 @@ Executed CadQuery 2.8.0 with the existing reference profile and independent rule
 
 ### S157 complete assembly and additional edit checks
 Exact source 23eeaefc03553d4f8527956793b2739bc5991dec passed [CI 49093594686](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49093594686): nominal assembly, both count edits, both edited reopens; CAD build and verification 16.71 s; total build pipeline 31.09 s. This verifies the actual catalog consumer on accepted S157. Repeat the independent reference in CadQuery 2.8.0 and extend it to two additional individually edited configurations. Use ratio 0.11 at land 0.5 mm and land 0.6 mm at ratio 0.1; these deliberately retain the 0.2 mm minimum per-side neck clearance and the shoulder below the relief. Both cases passed closure, ten pairwise intersection checks and eight sampled insertion positions in the independent computation. Add four saved edits (two edits and restores) to the existing count sequence, using the independent volumes in AC-10/11. Do not infer safety of arbitrary ratio/land combinations. All dimensional and volume limits remain unchanged. No model geometry change beyond a comment correction. Request the rolling TEST preview after the earlier exact assembly has passed; the previous BusPrint review has already been integrated on DEV. The new CI attempt must establish the additional edits and TEST publication independently. No permanent integration requested.
+
+
+## Integrate the verified top-guide model as WIP (2026-12-13)
+The maintainer requested the Acrylic Letter Clamp on MAIN. The current top-guide model at bee3c20c036b5b6a2a3fd3cf41b9d8b6f8bda16d passed CI 49093968474 with all six parameter edits and all six saved reopens (30.74 s CAD build and verification, 46.27 s pipeline). Retain every model source, expected value and test limit unchanged. Synchronize with DEV c50ac0a5088ec9cc8f72dfde8a67e91937abf239; preserve the immutable S157 pin 7cde17ecd24600ff372ee3808ff864babefd1994 because it is the exact accepted dependency already tested by this model. S158 and S159 exist but are not needed for this delivery. The previous TEST publication 49094066055 failed because the rolling inventory did not describe all active public models after BusPrint integration. Select all modules and all models with full verification, including the complete active public inventory for TEST publication. A global dependency upgrade requires all catalog cases, not only the clamp. Require ordinary and independent DEV checks, a normal MAIN promotion and actual published HTML before declaring delivery complete.
+
+The product remains WIP/Low, not a finished production design. The existing all-edge rounding request, mechanical retention and printed fit remain explicitly open. The separate longitudinal side-guide idea is not part of this acceptance candidate; do not activate unverified geometry. This is a decision to publish a verified design preview, not acceptance of final manufacturing readiness. No changes to the verification or publication gates.

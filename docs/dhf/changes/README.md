@@ -181,3 +181,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Show CAD generation dots on model cards | [0167-model-generation-dots.md](0167-model-generation-dots.md) |
 
 | Flat acrylic letter clamp (WIP) | [0168-acrylic-letter-clamp.md](0168-acrylic-letter-clamp.md) |
+
+| Restore catalog publication after Bus Print title failures | [0169-restore-catalog-publication.md](0169-restore-catalog-publication.md) |
