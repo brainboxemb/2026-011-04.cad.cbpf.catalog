@@ -1,0 +1,2852 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wood_width_mm",
+        "expression": 60.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "underlap_mm",
+        "expression": 4.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wood_thickness_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_extension_mm",
+        "expression": 4.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clamp_length_mm",
+        "expression": 56.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "brace_width_mm",
+        "expression": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "brace_station_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "opening_side_margin_mm",
+        "expression": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clip_pad_length_mm",
+        "expression": 8.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fillet_radius_mm",
+        "expression": 0.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "acrylic_thickness_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wood_length_mm",
+        "expression": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "character_offset_mm",
+        "expression": 0.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "TransverseAcrylicLetterClamp",
+        "parent": 0,
+        "activate": true,
+        "grounded": false
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "TransverseBaseClamp",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Inverted U with retaining hooks",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(((wood_width_mm / 2) + 0.2 mm) + wall_mm))",
+            "(-0.2 mm - wall_mm)"
+          ],
+          [
+            "((-(((wood_width_mm / 2) + 0.2 mm) + wall_mm)) + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - underlap_mm)) - 1 mm))",
+            "(-0.2 mm - wall_mm)"
+          ],
+          [
+            "(-((wood_width_mm / 2) - underlap_mm))",
+            -1.7
+          ],
+          [
+            "(-((wood_width_mm / 2) - underlap_mm))",
+            -0.19999999999999996
+          ],
+          [
+            "((-((wood_width_mm / 2) - underlap_mm)) + (-(((wood_width_mm / 2) + 0.2 mm) - ((wood_width_mm / 2) - underlap_mm))))",
+            -0.19999999999999996
+          ],
+          [
+            "((-((wood_width_mm / 2) - underlap_mm)) + (-(((wood_width_mm / 2) + 0.2 mm) - ((wood_width_mm / 2) - underlap_mm))))",
+            2.7
+          ],
+          [
+            "(-(wood_width_mm / 2))",
+            3.2
+          ],
+          [
+            "(-(wood_width_mm / 2))",
+            4.7
+          ],
+          [
+            "(-((wood_width_mm / 2) + 0.2 mm))",
+            5.2
+          ],
+          [
+            "(-((wood_width_mm / 2) + 0.2 mm))",
+            "wood_thickness_mm"
+          ],
+          [
+            "((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm))",
+            "wood_thickness_mm"
+          ],
+          [
+            "((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm))",
+            "(wood_thickness_mm + wall_mm)"
+          ],
+          [
+            "(((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm)))",
+            "(wood_thickness_mm + wall_mm)"
+          ],
+          [
+            "(((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm)))",
+            "((wood_thickness_mm + wall_mm) + 2 mm)"
+          ],
+          [
+            "((((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm))) + (-rail_extension_mm))",
+            "((wood_thickness_mm + wall_mm) + 2 mm)"
+          ],
+          [
+            "((((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm))) + (-rail_extension_mm))",
+            "(((wood_thickness_mm + wall_mm) + 2 mm) + (-((2 * wall_mm) + 2 mm)))"
+          ],
+          [
+            "(((((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm))) + (-rail_extension_mm)) + rail_extension_mm)",
+            "(((wood_thickness_mm + wall_mm) + 2 mm) + (-((2 * wall_mm) + 2 mm)))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6",
+          "l7",
+          "l8",
+          "l9",
+          "l10",
+          "l11",
+          "l12",
+          "l13",
+          "l14",
+          "l15",
+          "l16",
+          "l17"
+        ],
+        "line": "y"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 5
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "clamp_length_mm",
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Compact X openings",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "wood_thickness_mm"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((brace_width_mm / 2) * 1.4142135623730951)",
+            0
+          ],
+          [
+            "brace_station_mm",
+            "(-(brace_station_mm - (brace_width_mm / 2)))"
+          ],
+          [
+            "((wood_width_mm / 2) - opening_side_margin_mm)",
+            "(-(brace_station_mm - (brace_width_mm / 2)))"
+          ],
+          [
+            "((wood_width_mm / 2) - opening_side_margin_mm)",
+            "(brace_station_mm - (brace_width_mm / 2))"
+          ],
+          [
+            "brace_station_mm",
+            "(brace_station_mm - (brace_width_mm / 2))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-((brace_width_mm / 2) * 1.4142135623730951))",
+            0
+          ],
+          [
+            "(-brace_station_mm)",
+            "(-(brace_station_mm - (brace_width_mm / 2)))"
+          ],
+          [
+            "(-((wood_width_mm / 2) - opening_side_margin_mm))",
+            "(-(brace_station_mm - (brace_width_mm / 2)))"
+          ],
+          [
+            "(-((wood_width_mm / 2) - opening_side_margin_mm))",
+            "(brace_station_mm - (brace_width_mm / 2))"
+          ],
+          [
+            "(-brace_station_mm)",
+            "(brace_station_mm - (brace_width_mm / 2))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "((brace_width_mm / 2) * 1.4142135623730951)"
+          ],
+          [
+            "brace_station_mm",
+            "(brace_station_mm + (brace_width_mm / 2))"
+          ],
+          [
+            "((wood_width_mm / 2) - opening_side_margin_mm)",
+            "(brace_station_mm + (brace_width_mm / 2))"
+          ],
+          [
+            "((wood_width_mm / 2) - opening_side_margin_mm)",
+            "((clamp_length_mm / 2) + 1 mm)"
+          ],
+          [
+            "(-((wood_width_mm / 2) - opening_side_margin_mm))",
+            "((clamp_length_mm / 2) + 1 mm)"
+          ],
+          [
+            "(-((wood_width_mm / 2) - opening_side_margin_mm))",
+            "(brace_station_mm + (brace_width_mm / 2))"
+          ],
+          [
+            "(-brace_station_mm)",
+            "(brace_station_mm + (brace_width_mm / 2))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "(-((brace_width_mm / 2) * 1.4142135623730951))"
+          ],
+          [
+            "brace_station_mm",
+            "(-(brace_station_mm + (brace_width_mm / 2)))"
+          ],
+          [
+            "((wood_width_mm / 2) - opening_side_margin_mm)",
+            "(-(brace_station_mm + (brace_width_mm / 2)))"
+          ],
+          [
+            "((wood_width_mm / 2) - opening_side_margin_mm)",
+            "(-((clamp_length_mm / 2) + 1 mm))"
+          ],
+          [
+            "(-((wood_width_mm / 2) - opening_side_margin_mm))",
+            "(-((clamp_length_mm / 2) + 1 mm))"
+          ],
+          [
+            "(-((wood_width_mm / 2) - opening_side_margin_mm))",
+            "(-(brace_station_mm + (brace_width_mm / 2)))"
+          ],
+          [
+            "(-brace_station_mm)",
+            "(-(brace_station_mm + (brace_width_mm / 2)))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 7,
+        "direction": "positive",
+        "operation": "cut",
+        "distance": "(wall_mm + 1 mm)",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Separate retaining pads",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "((-0.2 mm - wall_mm) - 1 mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "corner": [
+          "(0 mm + ((wood_width_mm + (2 * (((wall_mm + 0.2 mm) + rail_extension_mm) + 1 mm)))) / 2)",
+          "(0 mm + ((2 * (brace_station_mm - (clip_pad_length_mm / 2)))) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          "(((brace_station_mm + (clip_pad_length_mm / 2)) + ((clamp_length_mm / 2) + 1 mm)) / 2)"
+        ],
+        "corner": [
+          "(0 mm + ((wood_width_mm + (2 * (((wall_mm + 0.2 mm) + rail_extension_mm) + 1 mm)))) / 2)",
+          "((((brace_station_mm + (clip_pad_length_mm / 2)) + ((clamp_length_mm / 2) + 1 mm)) / 2) + ((((clamp_length_mm / 2) + 1 mm) - (brace_station_mm + (clip_pad_length_mm / 2)))) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          "((-((brace_station_mm + (clip_pad_length_mm / 2)) + ((clamp_length_mm / 2) + 1 mm))) / 2)"
+        ],
+        "corner": [
+          "(0 mm + ((wood_width_mm + (2 * (((wall_mm + 0.2 mm) + rail_extension_mm) + 1 mm)))) / 2)",
+          "(((-((brace_station_mm + (clip_pad_length_mm / 2)) + ((clamp_length_mm / 2) + 1 mm))) / 2) + ((((clamp_length_mm / 2) + 1 mm) - (brace_station_mm + (clip_pad_length_mm / 2)))) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 9
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 9,
+        "direction": "positive",
+        "operation": "cut",
+        "distance": "((wood_thickness_mm - wall_mm) - ((-0.2 mm - wall_mm) - 1 mm))",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Right socket row",
+        "plane": {
+          "origin": [
+            "(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 1 mm)",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -24,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            -16,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            -17.2,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ],
+          [
+            -22.799999999999997,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -4,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            4,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            2.8,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ],
+          [
+            -2.8,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            16,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            24,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            22.8,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ],
+          [
+            17.200000000000003,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 11,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": 4,
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Left socket row",
+        "plane": {
+          "origin": [
+            "(-(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 1 mm))",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -24,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            -16,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            -17.2,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ],
+          [
+            -22.799999999999997,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -4,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            4,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            2.8,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ],
+          [
+            -2.8,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            16,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            24,
+            "((wood_thickness_mm + 1 mm) - 2.4 mm)"
+          ],
+          [
+            22.8,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ],
+          [
+            17.200000000000003,
+            "((wood_thickness_mm + 1 mm) + 2.4 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 13,
+        "direction": "positive",
+        "operation": "cut",
+        "distance": 4,
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          {
+            "body": "Body1",
+            "index": 0
+          },
+          {
+            "body": "Body1",
+            "index": 1
+          },
+          {
+            "body": "Body1",
+            "index": 2
+          },
+          {
+            "body": "Body1",
+            "index": 3
+          },
+          {
+            "body": "Body1",
+            "index": 4
+          },
+          {
+            "body": "Body1",
+            "index": 5
+          },
+          {
+            "body": "Body1",
+            "index": 6
+          },
+          {
+            "body": "Body1",
+            "index": 7
+          },
+          {
+            "body": "Body1",
+            "index": 8
+          },
+          {
+            "body": "Body1",
+            "index": 9
+          },
+          {
+            "body": "Body1",
+            "index": 10
+          },
+          {
+            "body": "Body1",
+            "index": 11
+          },
+          {
+            "body": "Body1",
+            "index": 12
+          },
+          {
+            "body": "Body1",
+            "index": 13
+          },
+          {
+            "body": "Body1",
+            "index": 14
+          },
+          {
+            "body": "Body1",
+            "index": 15
+          },
+          {
+            "body": "Body1",
+            "index": 16
+          },
+          {
+            "body": "Body1",
+            "index": 17
+          },
+          {
+            "body": "Body1",
+            "index": 18
+          },
+          {
+            "body": "Body1",
+            "index": 19
+          },
+          {
+            "body": "Body1",
+            "index": 20
+          },
+          {
+            "body": "Body1",
+            "index": 21
+          },
+          {
+            "body": "Body1",
+            "index": 22
+          },
+          {
+            "body": "Body1",
+            "index": 23
+          },
+          {
+            "body": "Body1",
+            "index": 24
+          },
+          {
+            "body": "Body1",
+            "index": 25
+          },
+          {
+            "body": "Body1",
+            "index": 26
+          },
+          {
+            "body": "Body1",
+            "index": 27
+          },
+          {
+            "body": "Body1",
+            "index": 28
+          },
+          {
+            "body": "Body1",
+            "index": 29
+          },
+          {
+            "body": "Body1",
+            "index": 30
+          },
+          {
+            "body": "Body1",
+            "index": 31
+          },
+          {
+            "body": "Body1",
+            "index": 32
+          },
+          {
+            "body": "Body1",
+            "index": 33
+          },
+          {
+            "body": "Body1",
+            "index": 34
+          },
+          {
+            "body": "Body1",
+            "index": 35
+          },
+          {
+            "body": "Body1",
+            "index": 36
+          },
+          {
+            "body": "Body1",
+            "index": 37
+          },
+          {
+            "body": "Body1",
+            "index": 38
+          },
+          {
+            "body": "Body1",
+            "index": 39
+          },
+          {
+            "body": "Body1",
+            "index": 40
+          },
+          {
+            "body": "Body1",
+            "index": 41
+          },
+          {
+            "body": "Body1",
+            "index": 42
+          },
+          {
+            "body": "Body1",
+            "index": 43
+          },
+          {
+            "body": "Body1",
+            "index": 44
+          },
+          {
+            "body": "Body1",
+            "index": 45
+          },
+          {
+            "body": "Body1",
+            "index": 46
+          },
+          {
+            "body": "Body1",
+            "index": 47
+          },
+          {
+            "body": "Body1",
+            "index": 48
+          },
+          {
+            "body": "Body1",
+            "index": 49
+          },
+          {
+            "body": "Body1",
+            "index": 50
+          },
+          {
+            "body": "Body1",
+            "index": 51
+          },
+          {
+            "body": "Body1",
+            "index": 52
+          },
+          {
+            "body": "Body1",
+            "index": 53
+          },
+          {
+            "body": "Body1",
+            "index": 54
+          },
+          {
+            "body": "Body1",
+            "index": 55
+          },
+          {
+            "body": "Body1",
+            "index": 56
+          },
+          {
+            "body": "Body1",
+            "index": 57
+          },
+          {
+            "body": "Body1",
+            "index": 58
+          },
+          {
+            "body": "Body1",
+            "index": 59
+          },
+          {
+            "body": "Body1",
+            "index": 60
+          },
+          {
+            "body": "Body1",
+            "index": 61
+          },
+          {
+            "body": "Body1",
+            "index": 62
+          },
+          {
+            "body": "Body1",
+            "index": 63
+          },
+          {
+            "body": "Body1",
+            "index": 64
+          },
+          {
+            "body": "Body1",
+            "index": 65
+          },
+          {
+            "body": "Body1",
+            "index": 66
+          },
+          {
+            "body": "Body1",
+            "index": 67
+          },
+          {
+            "body": "Body1",
+            "index": 68
+          },
+          {
+            "body": "Body1",
+            "index": 69
+          },
+          {
+            "body": "Body1",
+            "index": 70
+          },
+          {
+            "body": "Body1",
+            "index": 71
+          },
+          {
+            "body": "Body1",
+            "index": 72
+          },
+          {
+            "body": "Body1",
+            "index": 73
+          },
+          {
+            "body": "Body1",
+            "index": 74
+          },
+          {
+            "body": "Body1",
+            "index": 75
+          },
+          {
+            "body": "Body1",
+            "index": 76
+          },
+          {
+            "body": "Body1",
+            "index": 77
+          },
+          {
+            "body": "Body1",
+            "index": 78
+          },
+          {
+            "body": "Body1",
+            "index": 79
+          },
+          {
+            "body": "Body1",
+            "index": 80
+          },
+          {
+            "body": "Body1",
+            "index": 81
+          },
+          {
+            "body": "Body1",
+            "index": 82
+          },
+          {
+            "body": "Body1",
+            "index": 83
+          },
+          {
+            "body": "Body1",
+            "index": 84
+          },
+          {
+            "body": "Body1",
+            "index": 85
+          },
+          {
+            "body": "Body1",
+            "index": 86
+          },
+          {
+            "body": "Body1",
+            "index": 87
+          },
+          {
+            "body": "Body1",
+            "index": 88
+          },
+          {
+            "body": "Body1",
+            "index": 89
+          },
+          {
+            "body": "Body1",
+            "index": 90
+          },
+          {
+            "body": "Body1",
+            "index": 91
+          },
+          {
+            "body": "Body1",
+            "index": 92
+          },
+          {
+            "body": "Body1",
+            "index": 93
+          },
+          {
+            "body": "Body1",
+            "index": 94
+          },
+          {
+            "body": "Body1",
+            "index": 95
+          },
+          {
+            "body": "Body1",
+            "index": 96
+          },
+          {
+            "body": "Body1",
+            "index": 97
+          },
+          {
+            "body": "Body1",
+            "index": 98
+          },
+          {
+            "body": "Body1",
+            "index": 99
+          },
+          {
+            "body": "Body1",
+            "index": 100
+          },
+          {
+            "body": "Body1",
+            "index": 101
+          },
+          {
+            "body": "Body1",
+            "index": 102
+          },
+          {
+            "body": "Body1",
+            "index": 103
+          },
+          {
+            "body": "Body1",
+            "index": 104
+          },
+          {
+            "body": "Body1",
+            "index": 105
+          },
+          {
+            "body": "Body1",
+            "index": 106
+          },
+          {
+            "body": "Body1",
+            "index": 107
+          },
+          {
+            "body": "Body1",
+            "index": 108
+          },
+          {
+            "body": "Body1",
+            "index": 109
+          },
+          {
+            "body": "Body1",
+            "index": 110
+          },
+          {
+            "body": "Body1",
+            "index": 111
+          },
+          {
+            "body": "Body1",
+            "index": 112
+          },
+          {
+            "body": "Body1",
+            "index": 113
+          },
+          {
+            "body": "Body1",
+            "index": 114
+          },
+          {
+            "body": "Body1",
+            "index": 115
+          },
+          {
+            "body": "Body1",
+            "index": 116
+          },
+          {
+            "body": "Body1",
+            "index": 117
+          },
+          {
+            "body": "Body1",
+            "index": 118
+          },
+          {
+            "body": "Body1",
+            "index": 119
+          },
+          {
+            "body": "Body1",
+            "index": 120
+          },
+          {
+            "body": "Body1",
+            "index": 121
+          },
+          {
+            "body": "Body1",
+            "index": 122
+          },
+          {
+            "body": "Body1",
+            "index": 123
+          },
+          {
+            "body": "Body1",
+            "index": 124
+          },
+          {
+            "body": "Body1",
+            "index": 125
+          },
+          {
+            "body": "Body1",
+            "index": 126
+          },
+          {
+            "body": "Body1",
+            "index": 127
+          },
+          {
+            "body": "Body1",
+            "index": 128
+          },
+          {
+            "body": "Body1",
+            "index": 129
+          },
+          {
+            "body": "Body1",
+            "index": 130
+          },
+          {
+            "body": "Body1",
+            "index": 131
+          },
+          {
+            "body": "Body1",
+            "index": 132
+          },
+          {
+            "body": "Body1",
+            "index": 133
+          },
+          {
+            "body": "Body1",
+            "index": 134
+          },
+          {
+            "body": "Body1",
+            "index": 135
+          },
+          {
+            "body": "Body1",
+            "index": 136
+          },
+          {
+            "body": "Body1",
+            "index": 137
+          },
+          {
+            "body": "Body1",
+            "index": 138
+          },
+          {
+            "body": "Body1",
+            "index": 139
+          },
+          {
+            "body": "Body1",
+            "index": 140
+          },
+          {
+            "body": "Body1",
+            "index": 141
+          },
+          {
+            "body": "Body1",
+            "index": 142
+          },
+          {
+            "body": "Body1",
+            "index": 143
+          },
+          {
+            "body": "Body1",
+            "index": 144
+          },
+          {
+            "body": "Body1",
+            "index": 145
+          },
+          {
+            "body": "Body1",
+            "index": 146
+          },
+          {
+            "body": "Body1",
+            "index": 147
+          },
+          {
+            "body": "Body1",
+            "index": 148
+          },
+          {
+            "body": "Body1",
+            "index": 149
+          },
+          {
+            "body": "Body1",
+            "index": 150
+          },
+          {
+            "body": "Body1",
+            "index": 151
+          },
+          {
+            "body": "Body1",
+            "index": 152
+          },
+          {
+            "body": "Body1",
+            "index": 153
+          },
+          {
+            "body": "Body1",
+            "index": 154
+          },
+          {
+            "body": "Body1",
+            "index": 155
+          },
+          {
+            "body": "Body1",
+            "index": 156
+          },
+          {
+            "body": "Body1",
+            "index": 157
+          },
+          {
+            "body": "Body1",
+            "index": 158
+          },
+          {
+            "body": "Body1",
+            "index": 159
+          },
+          {
+            "body": "Body1",
+            "index": 160
+          },
+          {
+            "body": "Body1",
+            "index": 161
+          },
+          {
+            "body": "Body1",
+            "index": 162
+          },
+          {
+            "body": "Body1",
+            "index": 163
+          },
+          {
+            "body": "Body1",
+            "index": 164
+          },
+          {
+            "body": "Body1",
+            "index": 165
+          },
+          {
+            "body": "Body1",
+            "index": 166
+          },
+          {
+            "body": "Body1",
+            "index": 167
+          },
+          {
+            "body": "Body1",
+            "index": 168
+          },
+          {
+            "body": "Body1",
+            "index": 169
+          },
+          {
+            "body": "Body1",
+            "index": 170
+          },
+          {
+            "body": "Body1",
+            "index": 171
+          },
+          {
+            "body": "Body1",
+            "index": 172
+          },
+          {
+            "body": "Body1",
+            "index": 173
+          },
+          {
+            "body": "Body1",
+            "index": 174
+          },
+          {
+            "body": "Body1",
+            "index": 175
+          },
+          {
+            "body": "Body1",
+            "index": 176
+          },
+          {
+            "body": "Body1",
+            "index": 177
+          },
+          {
+            "body": "Body1",
+            "index": 178
+          },
+          {
+            "body": "Body1",
+            "index": 179
+          },
+          {
+            "body": "Body1",
+            "index": 180
+          },
+          {
+            "body": "Body1",
+            "index": 181
+          },
+          {
+            "body": "Body1",
+            "index": 182
+          },
+          {
+            "body": "Body1",
+            "index": 183
+          },
+          {
+            "body": "Body1",
+            "index": 184
+          },
+          {
+            "body": "Body1",
+            "index": 185
+          },
+          {
+            "body": "Body1",
+            "index": 186
+          },
+          {
+            "body": "Body1",
+            "index": 187
+          },
+          {
+            "body": "Body1",
+            "index": 188
+          },
+          {
+            "body": "Body1",
+            "index": 189
+          },
+          {
+            "body": "Body1",
+            "index": 190
+          },
+          {
+            "body": "Body1",
+            "index": 191
+          },
+          {
+            "body": "Body1",
+            "index": 192
+          },
+          {
+            "body": "Body1",
+            "index": 193
+          },
+          {
+            "body": "Body1",
+            "index": 194
+          },
+          {
+            "body": "Body1",
+            "index": 195
+          },
+          {
+            "body": "Body1",
+            "index": 196
+          },
+          {
+            "body": "Body1",
+            "index": 197
+          },
+          {
+            "body": "Body1",
+            "index": 198
+          },
+          {
+            "body": "Body1",
+            "index": 199
+          },
+          {
+            "body": "Body1",
+            "index": 200
+          },
+          {
+            "body": "Body1",
+            "index": 201
+          },
+          {
+            "body": "Body1",
+            "index": 202
+          },
+          {
+            "body": "Body1",
+            "index": 203
+          },
+          {
+            "body": "Body1",
+            "index": 204
+          },
+          {
+            "body": "Body1",
+            "index": 205
+          },
+          {
+            "body": "Body1",
+            "index": 206
+          },
+          {
+            "body": "Body1",
+            "index": 207
+          },
+          {
+            "body": "Body1",
+            "index": 208
+          },
+          {
+            "body": "Body1",
+            "index": 209
+          },
+          {
+            "body": "Body1",
+            "index": 210
+          },
+          {
+            "body": "Body1",
+            "index": 211
+          },
+          {
+            "body": "Body1",
+            "index": 212
+          },
+          {
+            "body": "Body1",
+            "index": 213
+          },
+          {
+            "body": "Body1",
+            "index": 214
+          },
+          {
+            "body": "Body1",
+            "index": 215
+          },
+          {
+            "body": "Body1",
+            "index": 216
+          },
+          {
+            "body": "Body1",
+            "index": 217
+          },
+          {
+            "body": "Body1",
+            "index": 218
+          },
+          {
+            "body": "Body1",
+            "index": 219
+          },
+          {
+            "body": "Body1",
+            "index": 220
+          },
+          {
+            "body": "Body1",
+            "index": 221
+          },
+          {
+            "body": "Body1",
+            "index": 222
+          },
+          {
+            "body": "Body1",
+            "index": 223
+          },
+          {
+            "body": "Body1",
+            "index": 224
+          },
+          {
+            "body": "Body1",
+            "index": 225
+          },
+          {
+            "body": "Body1",
+            "index": 226
+          },
+          {
+            "body": "Body1",
+            "index": 227
+          },
+          {
+            "body": "Body1",
+            "index": 228
+          },
+          {
+            "body": "Body1",
+            "index": 229
+          },
+          {
+            "body": "Body1",
+            "index": 230
+          },
+          {
+            "body": "Body1",
+            "index": 231
+          },
+          {
+            "body": "Body1",
+            "index": 232
+          },
+          {
+            "body": "Body1",
+            "index": 233
+          },
+          {
+            "body": "Body1",
+            "index": 234
+          },
+          {
+            "body": "Body1",
+            "index": 235
+          },
+          {
+            "body": "Body1",
+            "index": 236
+          },
+          {
+            "body": "Body1",
+            "index": 237
+          },
+          {
+            "body": "Body1",
+            "index": 238
+          },
+          {
+            "body": "Body1",
+            "index": 239
+          },
+          {
+            "body": "Body1",
+            "index": 240
+          },
+          {
+            "body": "Body1",
+            "index": 241
+          },
+          {
+            "body": "Body1",
+            "index": 242
+          },
+          {
+            "body": "Body1",
+            "index": 243
+          },
+          {
+            "body": "Body1",
+            "index": 244
+          },
+          {
+            "body": "Body1",
+            "index": 245
+          },
+          {
+            "body": "Body1",
+            "index": 246
+          },
+          {
+            "body": "Body1",
+            "index": 247
+          },
+          {
+            "body": "Body1",
+            "index": 248
+          },
+          {
+            "body": "Body1",
+            "index": 249
+          },
+          {
+            "body": "Body1",
+            "index": 250
+          },
+          {
+            "body": "Body1",
+            "index": 251
+          },
+          {
+            "body": "Body1",
+            "index": 252
+          },
+          {
+            "body": "Body1",
+            "index": 253
+          },
+          {
+            "body": "Body1",
+            "index": 254
+          },
+          {
+            "body": "Body1",
+            "index": 255
+          },
+          {
+            "body": "Body1",
+            "index": 256
+          },
+          {
+            "body": "Body1",
+            "index": 257
+          },
+          {
+            "body": "Body1",
+            "index": 258
+          },
+          {
+            "body": "Body1",
+            "index": 259
+          },
+          {
+            "body": "Body1",
+            "index": 260
+          },
+          {
+            "body": "Body1",
+            "index": 261
+          },
+          {
+            "body": "Body1",
+            "index": 262
+          },
+          {
+            "body": "Body1",
+            "index": 263
+          },
+          {
+            "body": "Body1",
+            "index": 264
+          },
+          {
+            "body": "Body1",
+            "index": 265
+          },
+          {
+            "body": "Body1",
+            "index": 266
+          },
+          {
+            "body": "Body1",
+            "index": 267
+          },
+          {
+            "body": "Body1",
+            "index": 268
+          },
+          {
+            "body": "Body1",
+            "index": 269
+          },
+          {
+            "body": "Body1",
+            "index": 270
+          },
+          {
+            "body": "Body1",
+            "index": 271
+          },
+          {
+            "body": "Body1",
+            "index": 272
+          },
+          {
+            "body": "Body1",
+            "index": 273
+          },
+          {
+            "body": "Body1",
+            "index": 274
+          },
+          {
+            "body": "Body1",
+            "index": 275
+          },
+          {
+            "body": "Body1",
+            "index": 276
+          },
+          {
+            "body": "Body1",
+            "index": 277
+          },
+          {
+            "body": "Body1",
+            "index": 278
+          },
+          {
+            "body": "Body1",
+            "index": 279
+          },
+          {
+            "body": "Body1",
+            "index": 280
+          },
+          {
+            "body": "Body1",
+            "index": 281
+          },
+          {
+            "body": "Body1",
+            "index": 282
+          },
+          {
+            "body": "Body1",
+            "index": 283
+          },
+          {
+            "body": "Body1",
+            "index": 284
+          },
+          {
+            "body": "Body1",
+            "index": 285
+          },
+          {
+            "body": "Body1",
+            "index": 286
+          },
+          {
+            "body": "Body1",
+            "index": 287
+          },
+          {
+            "body": "Body1",
+            "index": 288
+          },
+          {
+            "body": "Body1",
+            "index": 289
+          },
+          {
+            "body": "Body1",
+            "index": 290
+          },
+          {
+            "body": "Body1",
+            "index": 291
+          },
+          {
+            "body": "Body1",
+            "index": 292
+          },
+          {
+            "body": "Body1",
+            "index": 293
+          },
+          {
+            "body": "Body1",
+            "index": 294
+          },
+          {
+            "body": "Body1",
+            "index": 295
+          },
+          {
+            "body": "Body1",
+            "index": 296
+          },
+          {
+            "body": "Body1",
+            "index": 297
+          },
+          {
+            "body": "Body1",
+            "index": 298
+          },
+          {
+            "body": "Body1",
+            "index": 299
+          },
+          {
+            "body": "Body1",
+            "index": 300
+          },
+          {
+            "body": "Body1",
+            "index": 301
+          },
+          {
+            "body": "Body1",
+            "index": 302
+          },
+          {
+            "body": "Body1",
+            "index": 303
+          },
+          {
+            "body": "Body1",
+            "index": 304
+          },
+          {
+            "body": "Body1",
+            "index": 305
+          },
+          {
+            "body": "Body1",
+            "index": 306
+          },
+          {
+            "body": "Body1",
+            "index": 307
+          },
+          {
+            "body": "Body1",
+            "index": 308
+          },
+          {
+            "body": "Body1",
+            "index": 309
+          },
+          {
+            "body": "Body1",
+            "index": 310
+          },
+          {
+            "body": "Body1",
+            "index": 311
+          }
+        ],
+        "tangent_chain": false,
+        "radius": "fillet_radius_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "color": "#50545B"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "TransverseClampJaw",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Transverse retaining arm",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm)",
+            "(wood_thickness_mm - 2 mm)"
+          ],
+          [
+            "((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + wall_mm)",
+            "(wood_thickness_mm - 2 mm)"
+          ],
+          [
+            "((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + wall_mm)",
+            "((wood_thickness_mm - 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (wood_thickness_mm - 2 mm)))"
+          ],
+          [
+            "(((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + wall_mm) + (-(((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - 2 mm))))",
+            "((wood_thickness_mm - 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (wood_thickness_mm - 2 mm)))"
+          ],
+          [
+            "(((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + wall_mm) + (-(((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - 2 mm))))",
+            "(((wood_thickness_mm - 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (wood_thickness_mm - 2 mm))) + -2 mm)"
+          ],
+          [
+            "((((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + wall_mm) + (-(((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - 2 mm)))) + ((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) - ((wood_width_mm / 2) - 2 mm)))",
+            "(((wood_thickness_mm - 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (wood_thickness_mm - 2 mm))) + -2 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 18,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(clamp_length_mm - 2 mm)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Transverse male key",
+        "plane": {
+          "origin": [
+            "((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + 0.5 mm)",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -23.7,
+            "((wood_thickness_mm + 1 mm) - 2.1999999999999997 mm)"
+          ],
+          [
+            -16.299999999999997,
+            "((wood_thickness_mm + 1 mm) - 2.1999999999999997 mm)"
+          ],
+          [
+            -17.4,
+            "((wood_thickness_mm + 1 mm) + 2.1999999999999997 mm)"
+          ],
+          [
+            -22.599999999999998,
+            "((wood_thickness_mm + 1 mm) + 2.1999999999999997 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 20,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 3.5
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body2",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Transverse male key (2)",
+        "plane": {
+          "origin": [
+            "((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + 0.5 mm)",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -3.7,
+            "((wood_thickness_mm + 1 mm) - 2.1999999999999997 mm)"
+          ],
+          [
+            3.7,
+            "((wood_thickness_mm + 1 mm) - 2.1999999999999997 mm)"
+          ],
+          [
+            2.6,
+            "((wood_thickness_mm + 1 mm) + 2.1999999999999997 mm)"
+          ],
+          [
+            -2.6,
+            "((wood_thickness_mm + 1 mm) + 2.1999999999999997 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 23,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 3.5
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body2",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Transverse male key (3)",
+        "plane": {
+          "origin": [
+            "((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 0.2 mm) + 0.5 mm)",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            16.3,
+            "((wood_thickness_mm + 1 mm) - 2.1999999999999997 mm)"
+          ],
+          [
+            23.700000000000003,
+            "((wood_thickness_mm + 1 mm) - 2.1999999999999997 mm)"
+          ],
+          [
+            22.6,
+            "((wood_thickness_mm + 1 mm) + 2.1999999999999997 mm)"
+          ],
+          [
+            17.400000000000002,
+            "((wood_thickness_mm + 1 mm) + 2.1999999999999997 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 26,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 3.5
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body2",
+        "tools": [
+          "Body5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body2"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body2"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body2",
+        "edges": [
+          {
+            "body": "Body2",
+            "index": 0
+          },
+          {
+            "body": "Body2",
+            "index": 1
+          },
+          {
+            "body": "Body2",
+            "index": 2
+          },
+          {
+            "body": "Body2",
+            "index": 3
+          },
+          {
+            "body": "Body2",
+            "index": 4
+          },
+          {
+            "body": "Body2",
+            "index": 5
+          },
+          {
+            "body": "Body2",
+            "index": 6
+          },
+          {
+            "body": "Body2",
+            "index": 7
+          },
+          {
+            "body": "Body2",
+            "index": 8
+          },
+          {
+            "body": "Body2",
+            "index": 9
+          },
+          {
+            "body": "Body2",
+            "index": 10
+          },
+          {
+            "body": "Body2",
+            "index": 11
+          },
+          {
+            "body": "Body2",
+            "index": 12
+          },
+          {
+            "body": "Body2",
+            "index": 13
+          },
+          {
+            "body": "Body2",
+            "index": 14
+          },
+          {
+            "body": "Body2",
+            "index": 15
+          },
+          {
+            "body": "Body2",
+            "index": 16
+          },
+          {
+            "body": "Body2",
+            "index": 17
+          },
+          {
+            "body": "Body2",
+            "index": 18
+          },
+          {
+            "body": "Body2",
+            "index": 19
+          },
+          {
+            "body": "Body2",
+            "index": 20
+          },
+          {
+            "body": "Body2",
+            "index": 21
+          },
+          {
+            "body": "Body2",
+            "index": 22
+          },
+          {
+            "body": "Body2",
+            "index": 23
+          },
+          {
+            "body": "Body2",
+            "index": 24
+          },
+          {
+            "body": "Body2",
+            "index": 25
+          },
+          {
+            "body": "Body2",
+            "index": 26
+          },
+          {
+            "body": "Body2",
+            "index": 27
+          },
+          {
+            "body": "Body2",
+            "index": 28
+          },
+          {
+            "body": "Body2",
+            "index": 29
+          },
+          {
+            "body": "Body2",
+            "index": 30
+          },
+          {
+            "body": "Body2",
+            "index": 31
+          },
+          {
+            "body": "Body2",
+            "index": 32
+          },
+          {
+            "body": "Body2",
+            "index": 33
+          },
+          {
+            "body": "Body2",
+            "index": 34
+          },
+          {
+            "body": "Body2",
+            "index": 35
+          },
+          {
+            "body": "Body2",
+            "index": 36
+          },
+          {
+            "body": "Body2",
+            "index": 37
+          },
+          {
+            "body": "Body2",
+            "index": 38
+          },
+          {
+            "body": "Body2",
+            "index": 39
+          },
+          {
+            "body": "Body2",
+            "index": 40
+          },
+          {
+            "body": "Body2",
+            "index": 41
+          },
+          {
+            "body": "Body2",
+            "index": 42
+          },
+          {
+            "body": "Body2",
+            "index": 43
+          },
+          {
+            "body": "Body2",
+            "index": 44
+          },
+          {
+            "body": "Body2",
+            "index": 45
+          },
+          {
+            "body": "Body2",
+            "index": 46
+          },
+          {
+            "body": "Body2",
+            "index": 47
+          },
+          {
+            "body": "Body2",
+            "index": 48
+          },
+          {
+            "body": "Body2",
+            "index": 49
+          },
+          {
+            "body": "Body2",
+            "index": 50
+          },
+          {
+            "body": "Body2",
+            "index": 51
+          },
+          {
+            "body": "Body2",
+            "index": 52
+          },
+          {
+            "body": "Body2",
+            "index": 53
+          }
+        ],
+        "tangent_chain": false,
+        "radius": "fillet_radius_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body2"
+        ],
+        "color": "#287CBA"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "WoodenSlat",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "wood_width_mm",
+        "width": "wood_length_mm",
+        "height": "wood_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-(wood_thickness_mm * 0.5)))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "color": "#C79B65"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "AcrylicCharacter",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Acrylic character",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(wood_thickness_mm + wall_mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "H",
+        "height": "wood_width_mm",
+        "font": "DejaVu Sans Bold",
+        "at": [
+          "(character_offset_mm - (0.5740120562625586 * wood_width_mm))",
+          "((-wood_width_mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 35
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 35,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "acrylic_thickness_mm",
+        "profiles": [
+          {
+            "curves": [
+              "l1",
+              "l12",
+              "l11",
+              "l10",
+              "l9",
+              "l8",
+              "l7",
+              "l6",
+              "l5",
+              "l4",
+              "l3",
+              "l2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 17
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 37,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 34,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    }
+  ]
+}
