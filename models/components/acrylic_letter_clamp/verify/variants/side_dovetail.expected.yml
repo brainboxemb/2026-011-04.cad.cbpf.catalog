@@ -9,7 +9,7 @@ assembly:
       closed: true
       minimum: [-37.2, -28, -3.2]
       maximum: [37.2, 28, 15]
-      volume_mm3: 9576.470008485096
+      volume_mm3: 9568.360122086493
       frame: {origin: [0, 0, 0], x: [1, 0, 0], "y": [0, 1, 0], z: [0, 0, 1]}
     - label: Right Jaw
       definition: SideClampJaw
@@ -64,7 +64,7 @@ edits:
       Base Frame:
         minimum: [-38.2, -28, -3.2]
         maximum: [38.2, 28, 15]
-        volume_mm3: 10472.401335900107
+        volume_mm3: 10464.291449507655
       Right Jaw:
         maximum: [41.4, 27, 18.2]
         volume_mm3: 2999.191646422977
@@ -73,4 +73,18 @@ edits:
         volume_mm3: 2999.191646422977
   - name: rail_extension_mm
     value: 4
+    placement_changes: {}
+  - name: fillet_radius_mm
+    value: 0.15
+    placement_changes:
+      Base Frame:
+        volume_mm3: 9572.717879222082
+      Right Jaw:
+        minimum: [28, -27, 8.924780549675086]
+        volume_mm3: 2892.611621971813
+      Left Jaw:
+        minimum: [-40.4, -27, 8.924780549675086]
+        volume_mm3: 2892.611621971813
+  - name: fillet_radius_mm
+    value: 0.2
     placement_changes: {}

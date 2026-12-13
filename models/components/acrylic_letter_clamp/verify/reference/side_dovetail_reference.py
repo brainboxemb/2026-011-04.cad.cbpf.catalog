@@ -6,7 +6,7 @@ import cadquery as cq
 from fontTools.ttLib import TTFont
 
 
-def frame(extension, rise=2):
+def frame(extension, rise=2, final_radius=None):
     # Raised side rails extend outward between Z7 and Z15.
     left = [
         (-33.2, -3.2), (-27, -3.2), (-26, -1.7), (-26, -0.2),
@@ -25,16 +25,18 @@ def frame(extension, rise=2):
             (33.2, 7), (mouth, 7), (mouth, 13),
             (-mouth, 13), (-mouth, 7), (-33.2, 7),
         ]
-    body = cq.Workplane("XZ").polyline(section).close().extrude(28, both=True).edges().fillet(0.2)
+    body = cq.Workplane("XZ").polyline(section).close().extrude(28, both=True)
+    if final_radius is None:
+        body = body.edges().fillet(0.2)
     tip = 3 * math.sqrt(2)
     side = [(tip, 0), (10, -7), (24, -7), (24, 7), (10, 7)]
     end = [(0, tip), (10, 13), (24, 13), (24, 29),
            (-24, 29), (-24, 13), (-10, 13)]
     for points in (side, [(-x, y) for x, y in side], end, [(x, -y) for x, y in end]):
         wire = cq.Workplane("XY").polyline(points).close().val()
-        tool = cq.Solid.extrudeLinear(
-            wire.fillet2D(0.2, wire.Vertices()), [], cq.Vector(0, 0, 4),
-        )
+        if final_radius is None:
+            wire = wire.fillet2D(0.2, wire.Vertices())
+        tool = cq.Solid.extrudeLinear(wire, [], cq.Vector(0, 0, 4))
         body = body.cut(tool.translate((0, 0, 10)))
     for center, length in ((0, 12), (23, 18), (-23, 18)):
         body = body.cut(
@@ -51,7 +53,7 @@ def frame(extension, rise=2):
             (sign * root, z + 2.4),
         ]
         body = body.cut(cq.Workplane("XZ").polyline(points).close().extrude(29, both=True))
-    return body
+    return body.edges().fillet(final_radius) if final_radius is not None else body
 
 
 def jaw(extension, rise=2, length=54, radius=0):
@@ -83,8 +85,8 @@ def letter():
     return cq.Workplane("XY", origin=(0, 0, 13)).polyline(poly).close().extrude(3)
 
 
-def check(extension, rise, radius=0):
-    base = frame(extension, rise)
+def check(extension, rise, radius=0, frame_radius=None):
+    base = frame(extension, rise, final_radius=frame_radius)
     right = jaw(extension, rise, radius=radius)
     left = right.rotate((0, 0, 0), (0, 0, 1), 180)
     wood = cq.Workplane("XY").box(60, 100, 10, centered=(True, True, False))
@@ -123,3 +125,7 @@ if __name__ == "__main__":
     for extension, rise, radius in ((4, 0, 0), (4, 2, 0), (5, 2, 0),
                                     (4, 1.5, 0), (4, 2, 0.2), (5, 2, 0.2)):
         check(extension, rise, radius)
+    # Final all-edge rounds on the frame and jaw; the 0.15 mm edit is
+    # independent of the rail extension edit. 0.25 mm is not accepted.
+    for extension, radius in ((4, 0.2), (5, 0.2), (4, 0.15)):
+        check(extension, 2, radius, frame_radius=radius)

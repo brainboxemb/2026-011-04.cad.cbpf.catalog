@@ -441,10 +441,10 @@ class SideBaseClamp:
 
     def build(self):
         body = self._build_top_clip()
-        body = body.fillet(self.fillet_radius_mm, edges=Edges.ALL)
         body = self._cut_x_brace_openings(body)
         body = self._cut_between_clip_pads(body)
-        return self._cut_side_guides(body)
+        body = self._cut_side_guides(body)
+        return body.fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
     def _build_top_clip(self):
         # XZ section: widen the upper rail outward, not over the wood.
@@ -495,7 +495,7 @@ class SideBaseClamp:
             clamp_length_mm=self.clamp_length_mm,
             opening_side_margin_mm=self.opening_side_margin_mm,
             station_mm=self.brace_station_mm, brace_width_mm=self.brace_width_mm,
-            wall_mm=self.wall_mm, fillet_radius_mm=self.fillet_radius_mm,
+            wall_mm=self.wall_mm, fillet_radius_mm=None,
         )
 
     def _cut_between_clip_pads(self, body):
