@@ -31,7 +31,7 @@ class _ClampGeometry:
     def _height(self):
         return self._pcb_z + self.pcb_thickness_mm + self.top_thickness_mm
 
-    def _build_clamp(self, seat_end):
+    def _build_clamp(self, seat_end, *, engrave_right=False):
         # Author the right-hand frame: PCB extends towards -X; outside
         # edge at +X. The left clamp reflects this frame after machining.
         #             PCB edge X=0
@@ -39,15 +39,19 @@ class _ClampGeometry:
         #   (-4,-.5)      | (0..9, -15.5..15.5)
         #       O---------+------o  Y=+6
         #                 |      o  Y=-6
-        body = self._blank()
+        body = self._blank(engrave_right=engrave_right)
         body = self._clear_mounting_spacers(body)
         body = self._cut_seats(body, seat_end)
         return self._drill(body)
 
-    def _blank(self):
+    def _blank(self, *, engrave_right):
         body = Box(self.end_extension_mm,
                    self.pcb_width_mm + 2 * self.side_wall_mm,
                    self._height, anchor=Anchor.BOTTOM_LEFT)
+        # Mark the right block while its top is still a unique planar face.
+        # Subsequent reliefs create other upward-facing faces.
+        if engrave_right:
+            body = self._engrave(body, "R", self.end_extension_mm / 2, 0.5046495064)
         ear_height = self.pcb_thickness_mm + self.top_thickness_mm
         ear = Cylinder(d=self.ear_diameter_mm, h=ear_height,
                        anchor=Anchor.BOTTOM).move(
@@ -103,13 +107,12 @@ class _ClampGeometry:
 
 
     def _engrave(self, body, letter, center_x, baseline_factor):
-        # The source used OpenSCAD size=5 and Arial Bold. Its local
-        # substitute Arimo Bold has the same L/R outlines as Liberation
-        # Sans Bold. Convert OpenSCAD size and center alignment to the
-        # public Text2D capital height and baseline coordinates.
+        # Provisional review font: DejaVu Sans Bold is available in the
+        # managed runtime. The source-matched Liberation Sans Bold is
+        # blocked by runtime issue #54; do not treat this as font parity.
         with Sketch("Clamp identification", plane=body.face(Faces.TOP)) as sketch:
             Text2D(letter, height=0.955538 * self.label_size_mm,
-                   font="Liberation Sans Bold").move(
+                   font="DejaVu Sans Bold").move(
                 x=center_x - baseline_factor * self.label_size_mm,
                 y=-0.466874 * self.label_size_mm,
             )
@@ -120,12 +123,11 @@ class _ClampGeometry:
 @component
 class BusPrintRightClamp(_ClampGeometry):
     def build(self):
-        body = self._build_clamp(0.1)
-        return self._engrave(body, "R", self.end_extension_mm / 2, 0.4897458)
+        return self._build_clamp(0.1, engrave_right=True)
 
 
 @component
 class BusPrintLeftClamp(_ClampGeometry):
     def build(self):
         body = self._build_clamp(0).mirror(Plane.YZ)
-        return self._engrave(body, "L", -self.end_extension_mm / 2, 0.4142478)
+        return self._engrave(body, "L", -self.end_extension_mm / 2, 0.4176078667)

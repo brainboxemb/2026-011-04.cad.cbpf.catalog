@@ -1,4 +1,4 @@
-"""Independent checks for the source-matched editable clamp lettering."""
+"""Independent checks for the provisional editable clamp lettering."""
 from __future__ import annotations
 
 from dataclasses import asdict
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 def exercise(model: NativeModelProbe, side: str) -> None:
-    nominal_area = {"left": 6.760958366209483, "right": 12.333214083446812}[side]
+    nominal_area = {"left": 7.900672695915435, "right": 13.364237681059377}[side]
     blank_volume = {"left": 2649.531167693609, "right": 2645.0829968794224}[side]
     states = ((4, 0.6), (4, 0.8), (5, 0.8), (5, 0.6))
     changes = (("label_size_mm", 4), ("engraving_depth_mm", 0.8),
@@ -51,12 +51,12 @@ def _check(model: NativeModelProbe, body: Body, side: str, size: float,
     body.require_cylindrical_walls(model.contract["cylindrical_walls"],
                                    holes=model.contract["holes"])
 
-    # The independent outline has a vertical stem between x=0.4645 and
-    # 1.4648 mm from its baseline at nominal size. Sample the center of
+    # The independent outline has a vertical stem between x=0.6016 and
+    # 1.8336 mm from its baseline at nominal size. Sample the center of
     # that stem and an unaffected nearby top-surface point.
     center_x = -4.5 if side == "left" else 4.5
-    baseline = center_x - size * (0.4142478 if side == "left" else 0.4897458)
-    x = baseline + 0.95 * size / 5
+    baseline = center_x - size * (0.4176078667 if side == "left" else 0.5046495064)
+    x = baseline + 1.2 * size / 5
     y = -0.466874 * size + 2.4 * size / 5
     rays = [{"origin": [x, y, 20], "dir": [0, 0, -1]},
             {"origin": [center_x, 3.5, 20], "dir": [0, 0, -1]}]
