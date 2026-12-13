@@ -39,17 +39,16 @@ class BusPrintBase:
         return self._drill_mounting_holes(body)
 
     def _cut_connector_openings(self, body):
-        # The connectors are symmetric about the YZ plane.
-        connector = Box(self.rj45_length_mm, self.rj45_width_mm,
-                        self.base_thickness_mm + 2,
-                        anchor=Anchor.BOTTOM).move(
-            x=self.rj45_gap_mm / 2 + self.rj45_length_mm / 2,
-            y=self.rj45_y_offset_mm, z=-1,
-        )
-        body = body - connector
-        body = body.mirror(Plane.YZ, source=connector)
+        # The connector footprints are reflected about the PCB centerline.
+        with Sketch("RJ45 openings", plane=body.face(Faces.TOP)) as sketch:
+            opening = Rectangle2D(self.rj45_length_mm, self.rj45_width_mm).move(
+                x=(self.rj45_gap_mm + self.rj45_length_mm) / 2,
+                y=self.rj45_y_offset_mm,
+            )
+            sketch.mirror(opening, Axis.Y)
+        body = body - sketch.extrude(through_all=True)
 
-        # The cable notch opens at the +Y edge of the plate.
+        # The notch overlaps the connector openings and exits the +Y edge.
         notch = Box(self.notch_width_mm, self.notch_depth_mm + 1,
                     self.base_thickness_mm + 2,
                     anchor=Anchor.FRONT_BOTTOM).move(
@@ -60,46 +59,39 @@ class BusPrintBase:
     def _add_spacers(self, body):
         inner_x = self.pcb_length_mm / 2 - self.pcb_hole_inset_mm
         outer_x = self.pcb_length_mm / 2 + self.outer_hole_offset_mm
+
+        # Draw the six circular feet on the plate and raise them together.
+        with Sketch("Spacer stations", plane=body.face(Faces.TOP)) as sketch:
+            inner = Circle2D(d=self.inner_boss_diameter_mm).move(
+                x=-inner_x, y=self.hole_y_offset_mm,
+            )
+            sketch.mirror(inner, Axis.Y)
+
+            outer = Circle2D(d=self.outer_boss_diameter_mm).move(
+                x=-outer_x, y=-self.outer_hole_pitch_mm / 2,
+            )
+            sketch.rectangular_pattern(
+                outer, count=(2, 2), spacing=(2 * outer_x, self.outer_hole_pitch_mm),
+            )
+        return body + sketch.extrude(self.spacer_height_mm)
+
+    def _drill_mounting_holes(self, body):
+        inner_x = self.pcb_length_mm / 2 - self.pcb_hole_inset_mm
+        outer_x = self.pcb_length_mm / 2 + self.outer_hole_offset_mm
         height = self.base_thickness_mm + self.spacer_height_mm
 
-        # Each seed overlaps the plate, as in the original construction.
-        inner = Cylinder(d=self.inner_boss_diameter_mm, h=height,
-                         anchor=Anchor.BOTTOM).move(
-            x=-inner_x, y=self.hole_y_offset_mm,
+        inner = Hole(d=self.mounting_bore_mm, through_all=True).at(
+            -inner_x, self.hole_y_offset_mm, height,
         )
         body = body + inner
         body = body.rectangular_pattern(
             inner, count=(2, 1), spacing=(2 * inner_x, self.outer_hole_pitch_mm),
         )
 
-        outer = Cylinder(d=self.outer_boss_diameter_mm, h=height,
-                         anchor=Anchor.BOTTOM).move(
-            x=-outer_x, y=-self.outer_hole_pitch_mm / 2,
+        outer = Hole(d=self.mounting_bore_mm, through_all=True).at(
+            -outer_x, -self.outer_hole_pitch_mm / 2, height,
         )
         body = body + outer
-        return body.rectangular_pattern(
-            outer, count=(2, 2), spacing=(2 * outer_x, self.outer_hole_pitch_mm),
-        )
-
-    def _drill_mounting_holes(self, body):
-        inner_x = self.pcb_length_mm / 2 - self.pcb_hole_inset_mm
-        outer_x = self.pcb_length_mm / 2 + self.outer_hole_offset_mm
-        height = self.base_thickness_mm + self.spacer_height_mm + 2
-
-        inner = Cylinder(d=self.mounting_bore_mm, h=height,
-                         anchor=Anchor.BOTTOM).move(
-            x=-inner_x, y=self.hole_y_offset_mm, z=-1,
-        )
-        body = body - inner
-        body = body.rectangular_pattern(
-            inner, count=(2, 1), spacing=(2 * inner_x, self.outer_hole_pitch_mm),
-        )
-
-        outer = Cylinder(d=self.mounting_bore_mm, h=height,
-                         anchor=Anchor.BOTTOM).move(
-            x=-outer_x, y=-self.outer_hole_pitch_mm / 2, z=-1,
-        )
-        body = body - outer
         return body.rectangular_pattern(
             outer, count=(2, 2), spacing=(2 * outer_x, self.outer_hole_pitch_mm),
         )
