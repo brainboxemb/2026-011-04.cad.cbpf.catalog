@@ -349,7 +349,7 @@ class ClampJaw:
         # Match the socket's vertical neck and sloping retaining flanks.
         #      |     |    neck
         #     /       \\
-        #    +---------+  foot, trimmed parallel to the wood
+        #    +---------+  foot, kept parallel to the wood
         inner_mm = self.wood_width_mm / 2 - self.opening_side_margin_mm
         outer_mm = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm
         top_mm = self.wood_thickness_mm + self.wall_mm

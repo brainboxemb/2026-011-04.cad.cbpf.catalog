@@ -17,9 +17,11 @@ The 6 mm X ribs end at Y ±10, between the guide stations, and connect to four 8
 | AC-07 | Check zero positive-volume intersections among five components; linked jaw definition |
 | AC-09 | Check that the socket opens at the wood datum, the upper vertical land is 0.5 mm and the male neck clears the socket by at least 0.2 mm per side and the key underside is uniformly 0.2 mm above the wood. Verify section dimensions from the independent profile and draft calculation. |
 | AC-08 | Two-key independent reference: frame 6377.086420708442 mm³; each jaw 1451.6636664247958 mm³ |
+| AC-10 | With three keys, change draft ratio to 0.11 and restore 0.1. Frame 5909.660464837353 mm³; each jaw 1646.3655769015022 mm³ at 0.11. All five bounds, closure, links and zero interference remain unchanged. Save and reopen after both edits. |
+| AC-11 | With three keys, change the upper land to 0.6 mm and restore 0.5 mm. Frame 5927.46962673877 mm³; each jaw 1637.701380362638 mm³ at 0.6 mm. Retain the same bounds, closure, links and zero interference; save and reopen after both edits. |
 
 Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. Reference script uses
 CadQuery and fontTools offline. Count, outer station, draft ratio and upper land height are declared parameters. The socket cut starts at Z9.9 and stays at that level. The male underside stays parallel to the wood at Z10.2 without a separate bottom trim. Count edits from three to two and back must retain the independent assembly volumes. The default H is centered
 using its baseline; other glyphs may need longitudinal adjustment and rounded
 glyphs can overshoot the nominal capital height. Their actual fit is not tested.
-Independent reference: both counts produce five valid solids, ten zero pairwise intersections and zero frame/jaw overlap at inward offsets 10, 8, 6, 4, 2, 1, 0.5 and 0 mm. This samples insertion and is not a continuous swept-volume proof. Snap fit, retention, actual saved edits and rounding of the new pad cut edges remain open.
+Independent reference: both nominal count states and the two additional edited states produce five valid solids, ten zero pairwise intersections and zero frame/jaw overlap at inward offsets 10, 8, 6, 4, 2, 1, 0.5 and 0 mm. This samples insertion and is not a continuous swept-volume proof. Snap fit, retention, parameter combinations beyond the stated cases and rounding of the new pad cut edges remain open.
