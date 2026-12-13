@@ -1,14 +1,14 @@
-# 0164 — Review a flat acrylic letter clamp
+# 0168 — Review a flat acrylic letter clamp
 
 | Field | Value |
 |---|---|
-| Status | Draft retaining-hook revision; all-edge rounds remain open |
+| Status | Draft — S157 selected-face review |
 | Author | ChatGPT |
 | Decision | Owner review pending |
 | Issue | #455 |
 | Pull request | #457 |
-| Base | DEV d09fd1c5; CBPF S146 |
-| Dependencies | CBPF dddcf95ac88626672de7df427291d2bd9f04e147; SolidCraft 0.61.0 |
+| Base | DEV 7abb61ff0304ad73e386a261d4ec8d4a1fb208b4; existing draft 899d89a6f67189856a3fb0586698849819853919 |
+| Dependencies | CBPF S157 7cde17ecd24600ff372ee3808ff864babefd1994; SolidCraft 0.61.0 |
 
 ## Summary
 Use a top-mounted open frame and two double dovetail jaws. Remove the lower
@@ -146,3 +146,9 @@ The owner observed a gap beneath the key and an unmatched upper shoulder. The pr
 
 ## WIP label and DEV synchronization (2026-12-13)
 The owner requested a visible WIP label. The catalog tagline and opening description now state that this is a design preview, not a finished production design. The existing model source, geometry, verification expectations and TEST-only CBPF candidate are unchanged. DEV assigned change 0163 to the class build Stepdown refactor; move this unaccepted draft record to the next unused change 0164. Keep its prior record in Git history. Synchronize the review branch with DEV 740bc701143fbdeeebc62a7a743d685d4fde2de6 while preserving the explicit single-owner TEST build selection. Verify the exact review build and rendered WIP label; no permanent activation or dependency promotion is requested.
+
+
+## S157 selected-face Draft review (2026-12-13)
+The maintainer requested continuing the Acrylic Letter Clamp with the new accepted step. Reserve Change 0168 against the latest DEV index; the old draft number 0164 is already used by the catalog classification. Preserve the earlier record in Git history. Synchronize only the draft with current DEV. Replace the unaccepted tapered-extrusion dependency with immutable S157 (7cde17ecd24600ff372ee3808ff864babefd1994), whose accepted source and independent tool-row checks are recorded in CBPF #1010 and step0157 review. Use the documented named original profile segments, a one-sided straight extrusion, a translated YZ neutral plane and negative X pull. Apply outward Draft to the two inclined socket flanks and four key flank/neck faces; keep horizontal faces at their original Z. Keep the 0.5 mm socket relief, the 0.2 mm key-to-wood clearance and the same count pattern and reflected cut row. Remove the now-unnecessary key underside trim. Retain the upper trim because it clears the acrylic support. No change to other components or all-edge fillet acceptance (#982).
+
+Acceptance: five closed assembly components and the existing 0.0001 mm bounds / 0.05 mm³ volume limits; no positive-volume intersections; 2 and 3 guides at the existing stations and saved count edit/reopen; independent nominal geometry from the existing reference script updated for fixed top and bottom faces. Check the actual model, not just the library's representative receiver. Keep WIP and Low maturity. No permanent dependency promotion. The current TEST scope is a separate rolling review; retain the focused build and do not replace TEST until the new geometry is verified.

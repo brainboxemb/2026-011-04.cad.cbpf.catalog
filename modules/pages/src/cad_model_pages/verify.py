@@ -45,7 +45,21 @@ def _load_yaml(path: Path) -> dict:
     return value
 
 
+MODEL_STATUSES = ("wip", "draft", "concept", "realized", "printed")
+MODEL_MATURITIES = ("low", "medium", "high")
+
+
+def _validate_model_classification(model: dict, path: Path) -> None:
+    """Older source snapshots may omit both presentation fields."""
+    if "status" not in model and "maturity" not in model:
+        return
+    for key, allowed in (("status", MODEL_STATUSES), ("maturity", MODEL_MATURITIES)):
+        if model.get(key) not in allowed:
+            raise PagesVerificationError(f"{path}: invalid model {key} {model.get(key)!r}")
+
+
 def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
+    _validate_model_classification(model, path)
     variants = model.get("variants")
     if variants is None:
         return model
@@ -60,10 +74,57 @@ def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
     # other variant-owned resources keep their existing separate contracts.
     inherited = {
         key: model[key]
-        for key in ("title", "tagline", "description", "parameters", "stages")
+        for key in ("title", "tagline", "description", "parameters", "stages", "status", "maturity")
         if key in model
     }
-    return {**inherited, **value}
+    effective = {**inherited, **value}
+    _validate_model_classification(effective, path)
+    return effective
+
+
+def _generation_state(row: dict) -> str:
+    """Use the attempt result before any retained preview."""
+    review = row.get("review")
+    if review is not None:
+        status = review.get("build_status")
+        return status if status in {"passed", "failed"} else "unknown"
+    return "passed" if (row.get("native") or {}).get("sc") else "unknown"
+
+
+def _owner_generation_state(rows: list[dict]) -> str:
+    states = [_generation_state(row) for row in rows]
+    if "failed" in states:
+        return "failed"
+    return "passed" if states and all(state == "passed" for state in states) else "unknown"
+
+
+class _GenerationCards(HTMLParser):
+    """Read generation markers on catalog cards, including minified HTML."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.states: dict[str, list[str | None]] = {}
+        self.old_badges = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        fields = dict(attrs)
+        classes = (fields.get("class") or "").split()
+        if "cad-card-state" in classes:
+            self.old_badges = True
+        if tag == "a" and "cad-model-card" in classes:
+            href = urlsplit(fields.get("href") or "").path
+            self.states.setdefault(href, []).append(fields.get("data-cad-generation"))
+
+
+def _verify_generation_card(html: str, href: str, state: str) -> None:
+    cards = _GenerationCards()
+    cards.feed(html)
+    if cards.old_badges:
+        raise PagesVerificationError("obsolete model card badge")
+    matches = [value for path, values in cards.states.items()
+               if path.endswith(href) for value in values]
+    if not matches or any(value != state for value in matches):
+        raise PagesVerificationError(f"{href}: expected generation card state {state!r}")
 
 
 class _AnchorLinks(HTMLParser):
@@ -422,6 +483,11 @@ def verify(
                 f"{category}: missing model-owner link for {variant_id}"
             )
 
+        owner_rows = [item for item in rows if item.get("id") in owner_variant_ids]
+        generation = (_owner_generation_state(owner_rows) if has_owner_page
+                      else _generation_state(row))
+        _verify_generation_card(category_html[category], expected_catalog_href, generation)
+
         if group is not None:
             group_html = category_html[category]
             group_markers = (
@@ -456,6 +522,7 @@ def verify(
             assert owner_page_path is not None
             _require_file(owner_page_path)
             owner_html = owner_page_path.read_text(encoding="utf-8")
+            _verify_generation_card(owner_html, f"/models/{variant_id}/", _generation_state(row))
             if f"/models/{variant_id}/" not in owner_html:
                 raise PagesVerificationError(
                     f"{owner_page_path}: missing variant link for {variant_id}"
@@ -464,6 +531,15 @@ def verify(
                 raise PagesVerificationError(
                     f"{page_path}: missing physical-owner back link"
                 )
+
+        for key in ("status", "maturity"):
+            if key in metadata:
+                marker = f"data-cad-model-{key}={metadata[key]}"
+                quoted = f'data-cad-model-{key}="{metadata[key]}"'
+                if marker not in html and quoted not in html:
+                    raise PagesVerificationError(
+                        f"{page_path}: missing rendered model {key} {metadata[key]!r}"
+                    )
 
         runtime_version = _model_runtime_version(row, plan)
         runtime_text = (f"Built in SolidCraft {runtime_version}" if runtime_version
