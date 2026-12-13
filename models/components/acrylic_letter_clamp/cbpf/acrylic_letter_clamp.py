@@ -228,72 +228,25 @@ class BaseClamp:
         return section.extrude(self.clamp_length_mm, dir=Direction.BOTH)
 
     def _cut_x_brace_openings(self, body):
-        # XY: the X ends in the gaps between the three guide stations.
-        #       side rail          side rail
-        #           |                  |
-        #     +20   |                  |   guide
-        #     +10   +-----\\    /-----+   clip pad
-        #       0   |       XX        |   guide
-        #     -10   +-----/    \\-----+   clip pad
-        #     -20   |                  |   guide
-        half_width = self.wood_width_mm / 2 - self.opening_side_margin_mm
-        half_length = self.clamp_length_mm / 2
-        station = self.dovetail_pitch_mm / 2
-        half_rib = self.brace_width_mm / 2
-        tip = half_rib * cadmath.sqrt(2)
-        inner_y = station - half_rib
-        outer_y = station + half_rib
-        end_y = half_length + 1
-        radius = self.fillet_radius_mm
-
-        with Sketch("Compact X openings", plane=Plane.XY,
-                    offset=self.wood_thickness_mm) as opening:
-            side = Path2D([
-                Start(tip, 0),
-                LineTo(station, -inner_y, radius=radius),
-                LineTo(half_width, -inner_y, radius=radius),
-                LineTo(half_width, inner_y, radius=radius),
-                LineTo(station, inner_y, radius=radius),
-                Close(radius=radius),
-            ])
-            side.copy().mirror(Axis.Y)
-            end = Path2D([
-                Start(0, tip),
-                LineTo(station, outer_y, radius=radius),
-                LineTo(half_width, outer_y, radius=radius),
-                LineTo(half_width, end_y, radius=radius),
-                LineTo(-half_width, end_y, radius=radius),
-                LineTo(-half_width, outer_y, radius=radius),
-                LineTo(-station, outer_y, radius=radius),
-                Close(radius=radius),
-            ])
-            end.copy().mirror(Axis.X)
-        return body - opening.extrude(self.wall_mm + 1)
+        return _cut_x_brace_openings(
+            body, wood_width_mm=self.wood_width_mm,
+            wood_thickness_mm=self.wood_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm,
+            opening_side_margin_mm=self.opening_side_margin_mm,
+            station_mm=self.dovetail_pitch_mm / 2, brace_width_mm=self.brace_width_mm,
+            wall_mm=self.wall_mm, fillet_radius_mm=self.fillet_radius_mm,
+        )
 
     def _cut_between_clip_pads(self, body):
-        # Leave two short retaining hooks per side at the X end stations.
-        # Keep a continuous upper rail below the dovetail sockets.
-        station = self.dovetail_pitch_mm / 2
-        half_pad = self.clip_pad_length_mm / 2
-        half_length = self.clamp_length_mm / 2
-        bottom = -HOOK_CLEARANCE_MM - self.wall_mm - 1
-        cut_top = self.wood_thickness_mm - self.wall_mm
         width = self.wood_width_mm + 2 * (
             self.wall_mm + WOOD_SIDE_CLEARANCE_MM + 1
         )
-        outer_start = station + half_pad
-        outer_end = half_length + 1
-
-        with Sketch("Separate retaining pads", plane=Plane.XY,
-                    offset=bottom) as opening:
-            Rectangle2D(width, 2 * (station - half_pad))
-            Rectangle2D(width, outer_end - outer_start).move(
-                y=(outer_start + outer_end) / 2,
-            )
-            Rectangle2D(width, outer_end - outer_start).move(
-                y=-(outer_start + outer_end) / 2,
-            )
-        return body - opening.extrude(cut_top - bottom)
+        return _cut_between_clip_pads(
+            body, wood_thickness_mm=self.wood_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm,
+            station_mm=self.dovetail_pitch_mm / 2, clip_pad_length_mm=self.clip_pad_length_mm,
+            wall_mm=self.wall_mm, width=width,
+        )
 
     def _cut_dovetails(self, body):
         # YZ section at the outer edge; draft only the two sloping flanks.
@@ -535,72 +488,25 @@ class SideBaseClamp:
         return section.extrude(self.clamp_length_mm, dir=Direction.BOTH)
 
     def _cut_x_brace_openings(self, body):
-        # XY: the X ends in the four retaining-pad stations.
-        #       side rail          side rail
-        #           |                  |
-        #     +20   |                  |   guide
-        #     +10   +-----\\    /-----+   clip pad
-        #       0   |       XX        |   guide
-        #     -10   +-----/    \\-----+   clip pad
-        #     -20   |                  |   guide
-        half_width = self.wood_width_mm / 2 - self.opening_side_margin_mm
-        half_length = self.clamp_length_mm / 2
-        station = self.brace_station_mm
-        half_rib = self.brace_width_mm / 2
-        tip = half_rib * cadmath.sqrt(2)
-        inner_y = station - half_rib
-        outer_y = station + half_rib
-        end_y = half_length + 1
-        radius = self.fillet_radius_mm
-
-        with Sketch("Compact X openings", plane=Plane.XY,
-                    offset=self.wood_thickness_mm) as opening:
-            side = Path2D([
-                Start(tip, 0),
-                LineTo(station, -inner_y, radius=radius),
-                LineTo(half_width, -inner_y, radius=radius),
-                LineTo(half_width, inner_y, radius=radius),
-                LineTo(station, inner_y, radius=radius),
-                Close(radius=radius),
-            ])
-            side.copy().mirror(Axis.Y)
-            end = Path2D([
-                Start(0, tip),
-                LineTo(station, outer_y, radius=radius),
-                LineTo(half_width, outer_y, radius=radius),
-                LineTo(half_width, end_y, radius=radius),
-                LineTo(-half_width, end_y, radius=radius),
-                LineTo(-half_width, outer_y, radius=radius),
-                LineTo(-station, outer_y, radius=radius),
-                Close(radius=radius),
-            ])
-            end.copy().mirror(Axis.X)
-        return body - opening.extrude(self.wall_mm + 1)
+        return _cut_x_brace_openings(
+            body, wood_width_mm=self.wood_width_mm,
+            wood_thickness_mm=self.wood_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm,
+            opening_side_margin_mm=self.opening_side_margin_mm,
+            station_mm=self.brace_station_mm, brace_width_mm=self.brace_width_mm,
+            wall_mm=self.wall_mm, fillet_radius_mm=self.fillet_radius_mm,
+        )
 
     def _cut_between_clip_pads(self, body):
-        # Leave two short retaining hooks per side at the X end stations.
-        # Keep a continuous upper rail for the longitudinal guide.
-        station = self.brace_station_mm
-        half_pad = self.clip_pad_length_mm / 2
-        half_length = self.clamp_length_mm / 2
-        bottom = -HOOK_CLEARANCE_MM - self.wall_mm - 1
-        cut_top = self.wood_thickness_mm - self.wall_mm
         width = self.wood_width_mm + 2 * (
             self.wall_mm + WOOD_SIDE_CLEARANCE_MM + self.rail_extension_mm + 1
         )
-        outer_start = station + half_pad
-        outer_end = half_length + 1
-
-        with Sketch("Separate retaining pads", plane=Plane.XY,
-                    offset=bottom) as opening:
-            Rectangle2D(width, 2 * (station - half_pad))
-            Rectangle2D(width, outer_end - outer_start).move(
-                y=(outer_start + outer_end) / 2,
-            )
-            Rectangle2D(width, outer_end - outer_start).move(
-                y=-(outer_start + outer_end) / 2,
-            )
-        return body - opening.extrude(cut_top - bottom)
+        return _cut_between_clip_pads(
+            body, wood_thickness_mm=self.wood_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm,
+            station_mm=self.brace_station_mm, clip_pad_length_mm=self.clip_pad_length_mm,
+            wall_mm=self.wall_mm, width=width,
+        )
 
     def _cut_side_guides(self, body):
         # XZ: widest at the guide root; opening faces outward.
@@ -730,3 +636,67 @@ def _socket_dovetail(name, x_mm, center_y_mm, bottom_mm, top_mm,
     )
 
 
+def _cut_x_brace_openings(body, *, wood_width_mm, wood_thickness_mm,
+                          clamp_length_mm, opening_side_margin_mm,
+                          station_mm, brace_width_mm, wall_mm, fillet_radius_mm):
+    """Open the four regions around the X brace and retaining pads."""
+    # XY: the diagonal ribs meet the side rails at Y +/- station_mm.
+    #   |-----\\    /-----|   +station
+    #   |       XX       |
+    #   |-----/    \\-----|   -station
+    half_width = wood_width_mm / 2 - opening_side_margin_mm
+    half_length = clamp_length_mm / 2
+    station = station_mm
+    half_rib = brace_width_mm / 2
+    tip = half_rib * cadmath.sqrt(2)
+    inner_y = station - half_rib
+    outer_y = station + half_rib
+    end_y = half_length + 1
+    radius = fillet_radius_mm
+
+    with Sketch("Compact X openings", plane=Plane.XY,
+                offset=wood_thickness_mm) as opening:
+        side = Path2D([
+            Start(tip, 0),
+            LineTo(station, -inner_y, radius=radius),
+            LineTo(half_width, -inner_y, radius=radius),
+            LineTo(half_width, inner_y, radius=radius),
+            LineTo(station, inner_y, radius=radius),
+            Close(radius=radius),
+        ])
+        side.copy().mirror(Axis.Y)
+        end = Path2D([
+            Start(0, tip),
+            LineTo(station, outer_y, radius=radius),
+            LineTo(half_width, outer_y, radius=radius),
+            LineTo(half_width, end_y, radius=radius),
+            LineTo(-half_width, end_y, radius=radius),
+            LineTo(-half_width, outer_y, radius=radius),
+            LineTo(-station, outer_y, radius=radius),
+            Close(radius=radius),
+        ])
+        end.copy().mirror(Axis.X)
+    return body - opening.extrude(wall_mm + 1)
+
+
+def _cut_between_clip_pads(body, *, wood_thickness_mm, clamp_length_mm,
+                           station_mm, clip_pad_length_mm, wall_mm, width):
+    """Leave two retaining hooks per side at the X brace stations."""
+    station = station_mm
+    half_pad = clip_pad_length_mm / 2
+    half_length = clamp_length_mm / 2
+    bottom = -HOOK_CLEARANCE_MM - wall_mm - 1
+    cut_top = wood_thickness_mm - wall_mm
+    outer_start = station + half_pad
+    outer_end = half_length + 1
+
+    with Sketch("Separate retaining pads", plane=Plane.XY,
+                offset=bottom) as opening:
+        Rectangle2D(width, 2 * (station - half_pad))
+        Rectangle2D(width, outer_end - outer_start).move(
+            y=(outer_start + outer_end) / 2,
+        )
+        Rectangle2D(width, outer_end - outer_start).move(
+            y=-(outer_start + outer_end) / 2,
+        )
+    return body - opening.extrude(cut_top - bottom)
