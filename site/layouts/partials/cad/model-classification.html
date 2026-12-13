@@ -1,0 +1,9 @@
+{{ $model := index . "model" }}
+{{ $family := index . "family" }}
+{{ $compact := index . "compact" }}
+{{ with index $model "status" }}
+  <span class="cad-status {{ if $compact }}cad-design-label{{ else }}cad-design-status-{{ . }}{{ end }}" data-cad-model-status="{{ . }}">{{ if $compact }}Status{{ else if $family }}Family status{{ else }}Model status{{ end }}: {{ if eq . "wip" }}WIP{{ else }}{{ title . }}{{ end }}</span>
+{{ end }}
+{{ with index $model "maturity" }}
+  <span class="cad-status cad-design-maturity" data-cad-model-maturity="{{ . }}">Maturity: {{ title . }}</span>
+{{ end }}

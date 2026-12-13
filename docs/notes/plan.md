@@ -23,13 +23,23 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #453 / i006 / Change 0160: separate TEST previews from verification. Retain built outputs and explicit failure status; preserve permanent gates and trusted publication. Star Knob #438 is the review consumer.
+- #468 / Change 0169: restore the failed DEV title checks using readable Bus Print titles only. Verify DEV and #472 promotion before publishing the accepted classification and generation indicators.
+
+- #467 / Step0048 / Change 0166: all seven BusPrint variants passed geometry and edited-state checks in draft #470. Review provisional DejaVu Sans Bold lettering, runtime #54, original reference collisions and the 0.1 mm clamp-seat difference. Preserve the approved symmetric drill-template crop and original source. No TEST publication or integration requested.
+
+- #468 / Change 0167: remove Built and TEST badges from model cards; retain Family for multi-variant models. Show CAD generation as green, red or grey, separate from verification and design classification. Use regular MAIN renderer promotion.
+
+- #468 / Change 0164: DEV accepted via #469; all 56 ordinary and independent DEV cases passed. The published DEV scope has the new metadata but still uses the older MAIN renderer. Complete the normal MAIN promotion and verify displayed labels on cards and model pages. Initial status assignments remain provisional except explicit WIP; all 34 owners start at Low maturity. No CAD or CI policy changes.
+
+- #133 / Change 0163: complete the approved ten-class Stepdown refactor, keeping geometry, parameters, references and all existing checks unchanged. Full affected-owner and dependent assembly checks before DEV integration.
+
+- #437 / Step0046 / Change 0148: deliver the owner-accepted Star Knob Standard and Luxury through #464, superseding #438. The independent volume reference remains unchanged; the Luxury-only acceptance limit reflects the approved small blend difference. Retain the upstream capability requests independently.
 
 - #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
 
 - #444 / Changes 0151 and 0158: installed through #445 and #450. Two Star Knob reviews published automatically using one selected CAD model. The second adds an orthographic side view without changing geometry. Actual end-to-end times 134 s and 130 s; no manual publication and no other CAD builds. Keep the 60 s target open as a performance goal, not a correctness waiver.
 
-- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. Star Knob #438 remains draft-only, with two successful automatic reviews. Resume model work; defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
+- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. The Star Knob review route is demonstrated on MAIN; defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
 
 - #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.
 

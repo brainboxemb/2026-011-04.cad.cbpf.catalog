@@ -152,6 +152,7 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Show shared HUB75 coupler sources | [0145-coupler-presentation-sources.md](0145-coupler-presentation-sources.md) |
 | Remove five central MFT dog holes | [0146-mft-central-cross.md](0146-mft-central-cross.md) |
 | Consistent 1 mm upper opening chamfers | [0147-mft-opening-chamfers.md](0147-mft-opening-chamfers.md) |
+| Star Knob Standard and Luxury | [0148-star-knob-revolved-blank.md](0148-star-knob-revolved-blank.md) |
 | Owner-authorized rolling TEST publication | [0149-activate-test-publication.md](0149-activate-test-publication.md) |
 | Readable change-report authoring skill | [0150-change-report-authoring.md](0150-change-report-authoring.md) |
 | Separate TEST publication from CAD builds | [0151-separate-test-publication.md](0151-separate-test-publication.md) |
@@ -170,3 +171,13 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Link TEST status to exact CI attempt | [0161-test-review-links.md](0161-test-review-links.md) |
 
 | Verify rendered TEST CI links | [0162-test-link-render-check.md](0162-test-link-render-check.md) |
+
+| Make complex class builds read as construction steps | [0163-class-build-stepdown.md](0163-class-build-stepdown.md) |
+
+| Show model status and design maturity | [0164-model-status-maturity.md](0164-model-status-maturity.md) |
+
+| Convert the BusPrint mount and drill template | [0166-busprint-mount.md](0166-busprint-mount.md) |
+
+| Show CAD generation dots on model cards | [0167-model-generation-dots.md](0167-model-generation-dots.md) |
+
+| Restore catalog publication after Bus Print title failures | [0169-restore-catalog-publication.md](0169-restore-catalog-publication.md) |

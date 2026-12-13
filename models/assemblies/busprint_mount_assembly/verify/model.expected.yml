@@ -1,0 +1,344 @@
+# Independently specified physical reference assembly, including L/R engraving.
+tolerance_mm: 0.0001
+tolerance_mm3: 0.01
+unordered_bodies: true
+assembly:
+  placements:
+    - label: "Wood reference"
+      definition: BusPrintWoodReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [0,0,0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-52,-27.5,-12]
+      maximum: [52,27.5,0]
+      volume_mm3: 65112
+      closed: true
+      color: "#A0522D"
+    - label: "Base"
+      definition: BusPrintBase
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [0,0,0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-41,-12.5,0]
+      maximum: [41,12.5,4]
+      volume_mm3: 3003.0371434285585
+      closed: true
+      color: "#1E90FF"
+    - label: "Left clamp"
+      definition: BusPrintLeftClamp
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [-32,0,0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-41,-15.5,0]
+      maximum: [-23,15.5,11]
+      volume_mm3: 2644.7907640760595
+      closed: true
+      color: "#FFA500"
+    - label: "Right clamp"
+      definition: BusPrintRightClamp
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [32,0,0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [23,-15.5,0]
+      maximum: [41,15.5,11]
+      volume_mm3: 2637.064454270787
+      closed: true
+      color: "#FFA500"
+    - label: "PCB reference"
+      definition: BusPrintPCBReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [0,0,4]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-32,-12.5,4]
+      maximum: [32,12.5,5.65]
+      volume_mm3: 2640
+      closed: true
+      color: "#228B22"
+    - label: "Left RJ45 reference"
+      definition: BusPrintRJ45Reference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [-14,0.5,4]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-23,-6.5,-9]
+      maximum: [-5,7.5,4]
+      volume_mm3: 3276
+      closed: true
+      color: "#C0C0C0"
+    - label: "Left PCB washer"
+      definition: BusPrintWasherReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [-28,-0.5,11]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-32,-4.5,11]
+      maximum: [-24,3.5,12]
+      volume_mm3: 50.26548245743669
+      closed: true
+      color: "#696969"
+    - label: "Left PCB screw"
+      definition: BusPrintScrewReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [-28,-0.5,12]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-31.25,-3.75,-8]
+      maximum: [-24.75,2.75,14.5]
+      volume_mm3: 243.80722487265294
+      closed: true
+      color: "#C0C0C0"
+    - label: "Left Front washer"
+      definition: BusPrintWasherReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [-35.5,-6,11]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-39.5,-10,11]
+      maximum: [-31.5,-2,12]
+      volume_mm3: 50.26548245743669
+      closed: true
+      color: "#696969"
+    - label: "Left Front screw"
+      definition: BusPrintScrewReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [-35.5,-6,12]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-38.75,-9.25,-8]
+      maximum: [-32.25,-2.75,14.5]
+      volume_mm3: 243.80722487265294
+      closed: true
+      color: "#C0C0C0"
+    - label: "Left Back washer"
+      definition: BusPrintWasherReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [-35.5,6,11]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-39.5,2,11]
+      maximum: [-31.5,10,12]
+      volume_mm3: 50.26548245743669
+      closed: true
+      color: "#696969"
+    - label: "Left Back screw"
+      definition: BusPrintScrewReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [-35.5,6,12]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-38.75,2.75,-8]
+      maximum: [-32.25,9.25,14.5]
+      volume_mm3: 243.80722487265294
+      closed: true
+      color: "#C0C0C0"
+    - label: "Right RJ45 reference"
+      definition: BusPrintRJ45Reference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [14,0.5,4]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [5,-6.5,-9]
+      maximum: [23,7.5,4]
+      volume_mm3: 3276
+      closed: true
+      color: "#C0C0C0"
+    - label: "Right PCB washer"
+      definition: BusPrintWasherReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [28,-0.5,11]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [24,-4.5,11]
+      maximum: [32,3.5,12]
+      volume_mm3: 50.26548245743669
+      closed: true
+      color: "#696969"
+    - label: "Right PCB screw"
+      definition: BusPrintScrewReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [28,-0.5,12]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [24.75,-3.75,-8]
+      maximum: [31.25,2.75,14.5]
+      volume_mm3: 243.80722487265294
+      closed: true
+      color: "#C0C0C0"
+    - label: "Right Front washer"
+      definition: BusPrintWasherReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [35.5,-6,11]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [31.5,-10,11]
+      maximum: [39.5,-2,12]
+      volume_mm3: 50.26548245743669
+      closed: true
+      color: "#696969"
+    - label: "Right Front screw"
+      definition: BusPrintScrewReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [35.5,-6,12]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [32.25,-9.25,-8]
+      maximum: [38.75,-2.75,14.5]
+      volume_mm3: 243.80722487265294
+      closed: true
+      color: "#C0C0C0"
+    - label: "Right Back washer"
+      definition: BusPrintWasherReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [35.5,6,11]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [31.5,2,11]
+      maximum: [39.5,10,12]
+      volume_mm3: 50.26548245743669
+      closed: true
+      color: "#696969"
+    - label: "Right Back screw"
+      definition: BusPrintScrewReference
+      parent_definition: BusPrintMountAssembly
+      no_children: true
+      frame:
+        origin: [35.5,6,12]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [32.25,2.75,-8]
+      maximum: [38.75,9.25,14.5]
+      volume_mm3: 243.80722487265294
+      closed: true
+      color: "#C0C0C0"
+  contacts:
+    - placements: ["Wood reference","Left RJ45 reference"]
+      volume_mm3: 504
+    - placements: ["Wood reference","Left PCB screw"]
+      volume_mm3: 64.33981754551897
+    - placements: ["Left PCB washer","Left PCB screw"]
+      volume_mm3: 8.042477193189871
+    - placements: ["PCB reference","Left PCB screw"]
+      volume_mm3: 13.270087368763287
+    - placements: ["Wood reference","Left Front screw"]
+      volume_mm3: 64.33981754551897
+    - placements: ["Left Front washer","Left Front screw"]
+      volume_mm3: 8.042477193189871
+    - placements: ["Wood reference","Left Back screw"]
+      volume_mm3: 64.33981754551897
+    - placements: ["Left Back washer","Left Back screw"]
+      volume_mm3: 8.042477193189871
+    - placements: ["Wood reference","Right RJ45 reference"]
+      volume_mm3: 504
+    - placements: ["Wood reference","Right PCB screw"]
+      volume_mm3: 64.33981754551897
+    - placements: ["Right PCB washer","Right PCB screw"]
+      volume_mm3: 8.042477193189871
+    - placements: ["PCB reference","Right PCB screw"]
+      volume_mm3: 13.270087368763287
+    - placements: ["Wood reference","Right Front screw"]
+      volume_mm3: 64.33981754551897
+    - placements: ["Right Front washer","Right Front screw"]
+      volume_mm3: 8.042477193189871
+    - placements: ["Wood reference","Right Back screw"]
+      volume_mm3: 64.33981754551897
+    - placements: ["Right Back washer","Right Back screw"]
+      volume_mm3: 8.042477193189871
+parameters:
+  pcb_length_mm: {unit: mm, value: 64}
+  pcb_width_mm: {unit: mm, value: 25}
+  pcb_thickness_mm: {unit: mm, value: 1.65}
+  base_thickness_mm: {unit: mm, value: 2}
+  spacer_height_mm: {unit: mm, value: 2}
+  end_extension_mm: {unit: mm, value: 9}
+  pcb_hole_inset_mm: {unit: mm, value: 4}
+  hole_y_offset_mm: {unit: mm, value: -0.5}
+  outer_hole_offset_mm: {unit: mm, value: 3.5}
+  outer_hole_pitch_mm: {unit: mm, value: 12}
+  inner_boss_diameter_mm: {unit: mm, value: 8}
+  outer_boss_diameter_mm: {unit: mm, value: 7}
+  mounting_bore_mm: {unit: mm, value: 3.4}
+  rj45_length_mm: {unit: mm, value: 18}
+  rj45_width_mm: {unit: mm, value: 14}
+  rj45_gap_mm: {unit: mm, value: 10}
+  rj45_y_offset_mm: {unit: mm, value: 0.5}
+  notch_width_mm: {unit: mm, value: 20}
+  notch_depth_mm: {unit: mm, value: 14}
+  top_thickness_mm: {unit: mm, value: 5.35}
+  side_wall_mm: {unit: mm, value: 3}
+  clearance_mm: {unit: mm, value: 0.3}
+  ear_diameter_mm: {unit: mm, value: 10}
+  pcb_overlap_mm: {unit: mm, value: 10}
+  clamp_bore_mm: {unit: mm, value: 3.5}
+  rj45_height_mm: {unit: mm, value: 13}
+  wood_thickness_mm: {unit: mm, value: 12}
+  wood_length_extra_mm: {unit: mm, value: 40}
+  wood_width_extra_mm: {unit: mm, value: 30}
+  screw_length_mm: {unit: mm, value: 20}
+  screw_diameter_mm: {unit: mm, value: 3.2}
+  screw_head_diameter_mm: {unit: mm, value: 6.5}
+  screw_head_height_mm: {unit: mm, value: 2.5}
+  washer_diameter_mm: {unit: mm, value: 8}
+  washer_height_mm: {unit: mm, value: 1}
+  label_size_mm: {unit: mm, value: 5}
+  engraving_depth_mm: {unit: mm, value: 0.6}
+model_checks: true
