@@ -1,0 +1,713 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "end_extension_mm",
+        "expression": 9.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pcb_width_mm",
+        "expression": 25.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "side_wall_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_thickness_mm",
+        "expression": 2.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "spacer_height_mm",
+        "expression": 2.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pcb_thickness_mm",
+        "expression": 1.65,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "top_thickness_mm",
+        "expression": 5.35,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "label_size_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "engraving_depth_mm",
+        "expression": 0.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pcb_hole_inset_mm",
+        "expression": 4.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ear_diameter_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_y_offset_mm",
+        "expression": -0.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_boss_diameter_mm",
+        "expression": 7.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_mm",
+        "expression": 0.3,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_hole_offset_mm",
+        "expression": 3.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_hole_pitch_mm",
+        "expression": 12.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pcb_overlap_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clamp_bore_mm",
+        "expression": 3.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "BusPrintRightClamp",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "end_extension_mm",
+        "width": "(pcb_width_mm + (2 * side_wall_mm))",
+        "height": "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)",
+        "operation": "new",
+        "center": [
+          "(-(-(end_extension_mm * 0.5)))",
+          0.0,
+          "(-(-((((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm) * 0.5)))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Clamp identification",
+        "plane": {
+          "face": [
+            3.859987608431027,
+            -11.640012391568973,
+            11.0
+          ],
+          "body": "Box",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "R",
+        "height": "(0.955538 * label_size_mm)",
+        "font": "DejaVu Sans Bold",
+        "at": [
+          "((end_extension_mm / 2) - (0.5046495064 * label_size_mm))",
+          "(-0.466874 * label_size_mm)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 4
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 4,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": "engraving_depth_mm",
+        "targets": [
+          "Box"
+        ],
+        "profiles": [
+          {
+            "curves": [
+              "l4",
+              "l11",
+              "n12",
+              "n11",
+              "l10",
+              "l9",
+              "l8",
+              "n10",
+              "n9",
+              "n8",
+              "n7",
+              "n6",
+              "n5",
+              "l7",
+              "l6",
+              "l5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "pcb_hole_inset_mm",
+        "width": "ear_diameter_mm",
+        "height": "(pcb_thickness_mm + top_thickness_mm)",
+        "operation": "new",
+        "center": [
+          "(-(pcb_hole_inset_mm * 0.5))",
+          0.0,
+          "(-(-((pcb_thickness_mm + top_thickness_mm) * 0.5)))"
+        ],
+        "body_name": "Box3"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box3"
+        ],
+        "translate": [
+          0.0,
+          "hole_y_offset_mm",
+          "(base_thickness_mm + spacer_height_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Box",
+        "tools": [
+          "Box3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "ear_diameter_mm",
+        "height": "(pcb_thickness_mm + top_thickness_mm)",
+        "base": [
+          0.0,
+          0.0,
+          "((-(-((pcb_thickness_mm + top_thickness_mm) * 0.5))) + ((pcb_thickness_mm + top_thickness_mm) * -0.5))"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder6"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder6"
+        ],
+        "translate": [
+          "(-pcb_hole_inset_mm)",
+          "hole_y_offset_mm",
+          "(base_thickness_mm + spacer_height_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Box",
+        "tools": [
+          "Cylinder6"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Outer spacer clearance",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "outer_hole_offset_mm",
+          "((-outer_hole_pitch_mm) / 2)"
+        ],
+        "diameter": "(outer_boss_diameter_mm + (2 * clearance_mm))"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "outer_hole_offset_mm",
+          "(outer_hole_pitch_mm / 2)"
+        ],
+        "diameter": "(outer_boss_diameter_mm + (2 * clearance_mm))"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 12,
+        "direction": "positive",
+        "operation": "cut",
+        "distance": "((base_thickness_mm + spacer_height_mm) + 0.05 mm)",
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(end_extension_mm + 2 mm)",
+        "width": "(pcb_width_mm + (2 * clearance_mm))",
+        "height": "(base_thickness_mm + 0.1 mm)",
+        "operation": "cut",
+        "center": [
+          "(-1 mm + (-(-((end_extension_mm + 2 mm) * 0.5))))",
+          0.0,
+          "(-0.05 mm + (-(-((base_thickness_mm + 0.1 mm) * 0.5))))"
+        ],
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(pcb_overlap_mm + 0.1 mm)",
+        "width": "(pcb_width_mm + (2 * clearance_mm))",
+        "height": "(pcb_thickness_mm + 0.1 mm)",
+        "operation": "new",
+        "center": [
+          "(-((pcb_overlap_mm + 0.1 mm) * 0.5))",
+          0.0,
+          "(-(-((pcb_thickness_mm + 0.1 mm) * 0.5)))"
+        ],
+        "body_name": "Box11"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box11"
+        ],
+        "translate": [
+          0.1,
+          0.0,
+          "(base_thickness_mm + spacer_height_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Box11"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "(-pcb_hole_inset_mm)",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "hole_y_offset_mm",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              -4.0,
+              -0.5,
+              11.001
+            ],
+            "dir": [
+              -0.0,
+              -0.0,
+              -1.0
+            ]
+          }
+        ],
+        "bodies": [
+          "Box"
+        ],
+        "clouds": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Box"
+        ],
+        "position": [
+          "(-pcb_hole_inset_mm)",
+          "hole_y_offset_mm",
+          "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)"
+        ],
+        "diameter": "clamp_bore_mm"
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "outer_hole_offset_mm",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "((-outer_hole_pitch_mm) / 2)",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "expr.evaluate",
+      "params": {
+        "expression": "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)",
+        "kind": "length"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              3.5,
+              -6.0,
+              11.001
+            ],
+            "dir": [
+              -0.0,
+              -0.0,
+              -1.0
+            ]
+          }
+        ],
+        "bodies": [
+          "Box"
+        ],
+        "clouds": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Box"
+        ],
+        "position": [
+          "outer_hole_offset_mm",
+          "((-outer_hole_pitch_mm) / 2)",
+          "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)"
+        ],
+        "diameter": "clamp_bore_mm"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 19
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 1,
+        "spacing1": "outer_hole_pitch_mm",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": 2,
+        "spacing2": "outer_hole_pitch_mm",
+        "dir2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "features": [
+          "Hole2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "color": "#FFA500"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              -4,
+              -0.5,
+              12
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              -4,
+              -0.5,
+              4.75
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              3.5,
+              -6,
+              12
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              3.5,
+              -6,
+              3.05
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              3.5,
+              6,
+              12
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              3.5,
+              6,
+              3.05
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "bodies": [
+          "Box"
+        ],
+        "clouds": false
+      }
+    }
+  ]
+}
