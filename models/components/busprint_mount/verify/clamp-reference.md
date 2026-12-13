@@ -40,3 +40,18 @@ Read the installed Arimo Bold 1.33 and Liberation Sans Bold 2.10 TrueType outlin
 Run 49088564341 rejected Liberation Sans Bold as unavailable in the pinned managed runtime. The exact font target above remains open in [runtime issue #54](https://github.com/brainboxemb/docker.cad.solidcraft/issues/54); no dependency changed. The right clamp also had four upward-facing planar faces after machining, so its engraving must be made on the original block's unique top before the lower reliefs. The left clamp uses the reflected body and is marked after reflection, preserving the normal letter orientation.
 
 For visual review only, use the already supported DejaVu Sans Bold 2.37, with the same cap height and depth. Its independent outline areas at 4.77769 mm capital height are 7.900672695915435 mm² and 13.364237681059377 mm². The advance-centered baseline offsets are −2.0880393336 mm and −2.5232475318 mm relative to the original nominal letter center. This intentionally changes the glyph contours, not the mechanical dimensions. The candidate volume targets are 2644.7907640760595 mm³ (L) and 2637.064454270787 mm³ (R). Keep the 0.01 mm³ limit, depth and editable tests. Do not mark the source-matched font requirement accepted on the strength of this alternative; owner review must select it or adopt the exact font runtime.
+
+## Independent source mesh cross-check
+
+OpenSCAD 2021.01 local exports of each clamp were also checked individually. All four meshes are single watertight solids with the nominal clamp bounds.
+
+| Source mesh | Volume (mm³) |
+|---|---:|
+| Left, unengraved | 2649.891862 |
+| Left, engraved | 2645.835306 |
+| Right, unengraved | 2645.443400 |
+| Right, engraved | 2638.044167 |
+
+These faceted mesh values are distinct from the independent exact-solid targets above. The two engraved volumes sum to the original clamp pair's 5283.8803 mm³.
+
+The provisional candidate passed both nominal and edited engraving checks in run 49088786603. Measured volumes: left 2644.790763 mm³, right 2637.064453 mm³. Neither original glyph parity nor owner visual approval is implied.

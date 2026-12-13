@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | Draft review; first checkpoint is the mount base |
+| Status | Draft review; all seven variants verified with provisional lettering |
 | Decision | Owner requested conversion of the OpenSCAD design on 2026-12-13 |
 | Issue | #467 |
 | Base revision | 740bc701143fbdeeebc62a7a743d685d4fde2de6 |
@@ -62,7 +62,7 @@ The original split limits are asymmetric by 1 mm. The owner identified this as a
 - [ ] Confirm full model review before integration.
 
 ## Retained source and intentional correction
-The original supplied OpenSCAD file is stored byte-for-byte in `models/components/busprint_mount/reference/BusPrint_mout_v0p9.scad` (SHA-256 `a44e77fc99f7e15ca39661add1cdd21c104a400cb40a31a8aa5091e8c9e4a1fc`). On 2026-12-13 the owner identified the 1 mm difference as a likely mistake and requested preservation of the original as a reference. Use the existing right-hand split at X=18 mm and its reflection X=-18 mm. Both new partial templates are 23 mm long at nominal dimensions. An independent OpenSCAD 2021.01 run with only the left crop extended by 1 mm produced one watertight solid, bounds [-41,-12.5,0] to [-18,12.5,10], and tessellated volume 1879.6394621272957 mm³, matching the original right volume. The original left reference remains 1857.6394621272955 mm³. The full template and mounting hole positions are unchanged. SolidCraft implementation and geometric verification remain pending.
+The original supplied OpenSCAD file is stored byte-for-byte in `models/components/busprint_mount/reference/BusPrint_mout_v0p9.scad` (SHA-256 `a44e77fc99f7e15ca39661add1cdd21c104a400cb40a31a8aa5091e8c9e4a1fc`). On 2026-12-13 the owner identified the 1 mm difference as a likely mistake and requested preservation of the original as a reference. Use the existing right-hand split at X=18 mm and its reflection X=-18 mm. Both new partial templates are 23 mm long at nominal dimensions. An independent OpenSCAD 2021.01 run with only the left crop extended by 1 mm produced one watertight solid, bounds [-41,-12.5,0] to [-18,12.5,10], and tessellated volume 1879.6394621272957 mm³, matching the original right volume. The original left reference remains 1857.6394621272955 mm³. The full template and mounting hole positions are unchanged. This was the independent source checkpoint; the later CAD verification results are recorded below.
 
 ## First build and construction review
 
@@ -111,3 +111,21 @@ Independent local OpenSCAD and font-outline checks found that the installed Arim
 Run 49088564341 at efcba541ca9e4b2c5aecf33c5ac11dff7082d failed: the managed runtime lacks Liberation Sans Bold and the right clamp's final TOP face is ambiguous (four upward planar faces). Runtime issue brainboxemb/docker.cad.solidcraft#54 requests the source-matched font; no image or dependency change. Move the right engraving to the initial block's unique top before the lower machining operations. Preserve the left engraving after reflection. To give the owner a usable WIP review candidate while the exact font is unavailable, explicitly test DejaVu Sans Bold with the same measured capital height and 0.6 mm depth. This is a proposed cosmetic difference, not acceptance of source font parity. The source-matched geometry contract remains recorded in clamp-reference.md; the alternative has independently calculated glyph areas and volumes, with unchanged measurement limits. Do not merge or claim final font acceptance.
 
 CBPF #475 was also updated with the S156 source audit (the symbolic Cylinder restriction remains apparent in source, not re-executed) and the drill template's spherical cut-pattern consumer case.
+
+## Full candidate verification
+
+Run [49088786603](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49088786603) passed at `5a1bc0227b84d679bb63a121f6bc3b497c5b292a`. All seven variants passed independent geometry and parameter inventory checks. Seven model-specific tests passed, including 18 parameter edits and seven edited-state save/reopen checks. CAD build and verification: 23.88 s; complete build pipeline: 36.28 s.
+
+| Target | Expected volume (mm³) | Measured volume (mm³) |
+|---|---:|---:|
+| Base | 3003.037143 | 3003.037143 |
+| Left clamp, provisional lettering | 2644.790764 | 2644.790763 |
+| Right clamp, provisional lettering | 2637.064454 | 2637.064453 |
+| Full drill template | 4835.884303 | 4835.884303 |
+| Left drill template | 1881.942151 | 1881.942151 |
+| Right drill template | 1881.942151 | 1881.942151 |
+| Installed assembly (sum of bodies) | 84353.328606 | 84353.328604 |
+
+The two clamps passed independent letter volume, engraving-floor and bore checks at edited size and depth. The installed assembly retained its exact reference intersections and named Exploded presentation while the PCB length changed and after reopen. This verifies the provisional DejaVu Sans Bold geometry, not the original Arial/Arimo glyph contours.
+
+All owners remain WIP, Low maturity and process-disabled. No TEST publication, dependency change or DEV integration. Remaining review: lettering approval or runtime #54, original reference interference disposition, the original 0.1 mm clamp-seat difference, and visual inspection of generated model outputs. The pattern limitation is tracked in CBPF #475; the four spherical relief cuts are explicitly authored with symbolic positions using the public API.
