@@ -175,3 +175,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Make complex class builds read as construction steps | [0163-class-build-stepdown.md](0163-class-build-stepdown.md) |
 
 | Show model status and design maturity | [0164-model-status-maturity.md](0164-model-status-maturity.md) |
+
+| Show CAD generation dots on model cards | [0167-model-generation-dots.md](0167-model-generation-dots.md) |

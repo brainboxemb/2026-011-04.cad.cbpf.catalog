@@ -1,0 +1,14 @@
+{{/* Generation is independent of verification and physical manufacture. */}}
+{{ $state := "unknown" }}
+{{ with index . "review" }}
+  {{ if eq (index . "build_status") "failed" }}
+    {{ $state = "failed" }}
+  {{ else if eq (index . "build_status") "passed" }}
+    {{ $state = "passed" }}
+  {{ end }}
+{{ else }}
+  {{ with index . "native" }}
+    {{ if index . "sc" }}{{ $state = "passed" }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $state }}

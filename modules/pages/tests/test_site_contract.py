@@ -141,6 +141,18 @@ class SiteContractTests(unittest.TestCase):
             self.assertIn('partial "cad/model-classification.html"',
                           (SITE / template).read_text(encoding="utf-8"))
 
+    def test_model_card_has_generation_dot_instead_of_badges(self):
+        card = (SITE / "layouts/partials/cad/model-card.html").read_text(encoding="utf-8")
+        self.assertIn("data-cad-generation", card)
+        self.assertIn("cad-generation-dot", card)
+        self.assertIn('aria-label="{{ $generationLabel }}"', card)
+        self.assertIn('title="{{ $generationLabel }}"', card)
+        self.assertNotIn("cad-card-state", card)
+        self.assertIn('{{ if $isOwner }}<span class="cad-status cad-card-family"', card)
+        self.assertIn(">Family</span>", card)
+        self.assertNotIn("verification_status", card)
+        self.assertIn('Params.cadVariant', card)
+
     def test_supplementary_sources_are_metadata_driven(self):
         adapter = (SITE / "content/models/_content.gotmpl").read_text(
             encoding="utf-8"
