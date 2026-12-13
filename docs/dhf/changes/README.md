@@ -172,4 +172,6 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Verify rendered TEST CI links | [0162-test-link-render-check.md](0162-test-link-render-check.md) |
 
-| Flat acrylic letter clamp | [0163-acrylic-letter-clamp.md](0163-acrylic-letter-clamp.md) |
+| Make complex class builds read as construction steps | [0163-class-build-stepdown.md](0163-class-build-stepdown.md) |
+
+| Flat acrylic letter clamp (WIP) | [0164-acrylic-letter-clamp.md](0164-acrylic-letter-clamp.md) |

@@ -53,28 +53,34 @@ class CornerGeometry:
         top = inside_top + self.wall_mm
         bottom = inside_bottom - self.wall_mm
         stock_body = self._build_rounded_blank(half, outside_x, arm_x, top, bottom)
-        body = stock_body
-        # Reinforce the screw/bushing station before cutting the fitted recess.
         support_z = -dims.EDGE_SCREW_IN_MM-dims.BUSHING_Z_MM
-        support = Cylinder(r=dims.BUSHING_RADIUS_MM+dims.BUSHING_GAP_MM+self.wall_mm,
-                           h=self.base_depth_mm+self.guide_depth_mm,
-                           axis=Axis.Y, anchor=Anchor.FRONT)
-        body = body + support.at(x=self.screw_x_mm, y=-self.base_depth_mm, z=support_z)
+        body = self._add_screw_support(stock_body, support_z)
         body = body - self._rib_clearance(inside_x, inside_top, inside_bottom)
         body = self._mounting_features(body, support_z)
-        # Optional retained-source markings belong to the stock's front face.
         if self.reference_pattern:
-            body = cut_reference_marks(body, stock_body.front, self.base_depth_mm, (
-                (Axis.X, -1, 4), (Axis.X, 1, 10),
-                (Axis.Y, -1, 10), (Axis.Y, 1, 4),
-            ))
-            body = cut_corner_reference_holes(
-                body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
-            )
+            body = self._cut_reference_features(body, stock_body, arm_x, bottom)
         body = self._tube_interface(body)
         # Reflect the entire finished part, including its tube interface.
         if self.right:
             body = body.mirror(Plane.YZ)
+        return body
+
+    def _add_screw_support(self, body, support_z):
+        # Reinforce the screw/bushing station before cutting the fitted recess.
+        support = Cylinder(r=dims.BUSHING_RADIUS_MM+dims.BUSHING_GAP_MM+self.wall_mm,
+                           h=self.base_depth_mm+self.guide_depth_mm,
+                           axis=Axis.Y, anchor=Anchor.FRONT)
+        return body + support.at(x=self.screw_x_mm, y=-self.base_depth_mm, z=support_z)
+
+    def _cut_reference_features(self, body, stock_body, arm_x, bottom):
+        # Optional retained-source markings belong to the stock's front face.
+        body = cut_reference_marks(body, stock_body.front, self.base_depth_mm, (
+            (Axis.X, -1, 4), (Axis.X, 1, 10),
+            (Axis.Y, -1, 10), (Axis.Y, 1, 4),
+        ))
+        body = cut_corner_reference_holes(
+            body, self.size_mm, self.base_depth_mm, arm_x, -bottom,
+        )
         return body
 
     def _build_rounded_blank(self, half, outside_x, arm_x, top, bottom):

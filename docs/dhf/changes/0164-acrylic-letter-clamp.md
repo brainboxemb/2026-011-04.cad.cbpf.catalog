@@ -1,4 +1,4 @@
-# 0163 — Review a flat acrylic letter clamp
+# 0164 — Review a flat acrylic letter clamp
 
 | Field | Value |
 |---|---|
@@ -143,3 +143,6 @@ The owner clarified that no printed socket floor is needed: the base sits on the
 
 ## Match the male key to the open socket
 The owner observed a gap beneath the key and an unmatched upper shoulder. The previous draft gave the key bottom Z11.12 at the outer edge and Z10.2 at its inner tip, despite the flat wood at Z10. Replace the male trapezoid by a closed six-sided profile with a vertical neck, retain the tapered extrusion and applied linear pattern, then trim the patterned keys at Z10.2. The socket remains unchanged. At the nominal 1:10 draft, the neck clears the female vertical opening by at least 0.2118 mm per side; the male shoulder remains at or below Z12.5 throughout the insertion depth. The bottom has constant 0.2 mm wood clearance. The male neck allowance of 0.1 mm at the seed is a design choice accounting for the different draft start planes. No loft or Python geometry loop in the model. The independent CadQuery 2.8.0 run on the revised geometry gave two-key jaw 1451.6636664247958 mm³ and three-key jaw 1638.5942976330045 mm³; frame unchanged. For both counts all five solids valid, all ten pair intersections zero, and all eight sampled jaw insertion intersections zero. Retain the exact previous bounds, volume tolerances, and count edit/reopen checks. Mechanical retention, actual print fit and other draft/land settings remain untested. Prior open-socket CI 49027780251 passed. New SolidCraft build and TEST publication remain pending.
+
+## WIP label and DEV synchronization (2026-12-13)
+The owner requested a visible WIP label. The catalog tagline and opening description now state that this is a design preview, not a finished production design. The existing model source, geometry, verification expectations and TEST-only CBPF candidate are unchanged. DEV assigned change 0163 to the class build Stepdown refactor; move this unaccepted draft record to the next unused change 0164. Keep its prior record in Git history. Synchronize the review branch with DEV 740bc701143fbdeeebc62a7a743d685d4fde2de6 while preserving the explicit single-owner TEST build selection. Verify the exact review build and rendered WIP label; no permanent activation or dependency promotion is requested.
