@@ -19,7 +19,7 @@ The architecture follows the [model-project template](https://github.com/brainbo
 | Root [build.yml](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/build.yml) | Tasks and selection for a matching work branch. Not a model registry. |
 | Module-local ci.yml | Module identity, watched files and change impact. Tests live with the module. |
 | Model-local ci.yml | Model identity, sources, variants, dependencies, activation and qualification cases. |
-| Model-local model.yml | Presentation only: titles, descriptions, displayed sources and views. |
+| Model-local model.yml | Presentation only: titles, descriptions, model status and maturity, displayed sources and views. |
 | Model source, verify/ and reference/ | Construction, independent requirements, checks and reference provenance. |
 | Generated build branch | CAD artifacts and plans; not a source branch. |
 | Generated gh-pages branch | Rendered website; never builds CAD. |

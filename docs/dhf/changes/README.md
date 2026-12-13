@@ -173,3 +173,7 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Verify rendered TEST CI links | [0162-test-link-render-check.md](0162-test-link-render-check.md) |
 
 | Make complex class builds read as construction steps | [0163-class-build-stepdown.md](0163-class-build-stepdown.md) |
+
+| Show model status and design maturity | [0164-model-status-maturity.md](0164-model-status-maturity.md) |
+
+| Convert the BusPrint mount and drill template | [0166-busprint-mount.md](0166-busprint-mount.md) |

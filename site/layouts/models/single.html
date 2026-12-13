@@ -36,6 +36,7 @@
   </section>
 
   <div class="cad-model-statusbar">
+    {{ partial "cad/model-classification.html" (dict "model" $m "family" true) }}
     <span class="cad-status">{{ len .Params.ownerVariantIds }} variants</span>
     <span class="cad-status">Physical owner <code>{{ .Params.cadRoot }}</code></span>
   </div>
@@ -119,6 +120,7 @@
   </header>
 
   <div class="cad-model-statusbar">
+    {{ partial "cad/model-classification.html" (dict "model" $m "family" false) }}
     {{ with index $solidcraft "version" }}<span class="cad-status cad-status-built">Built in SolidCraft {{ . }}</span>{{ else }}<span class="cad-status">Build runtime not recorded</span>{{ end }}
     {{ if gt $commandCount 0 }}<span class="cad-status">{{ $commandCount }} commands</span>{{ end }}
     {{ with .Params.cadOwnerPath }}<a class="cad-status cad-owner-link" href="{{ printf "models/%s/" . | relURL }}">{{ $.Params.cadOwnerTitle }} · all variants</a>{{ end }}

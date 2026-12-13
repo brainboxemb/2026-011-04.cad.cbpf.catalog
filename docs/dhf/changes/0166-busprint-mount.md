@@ -1,4 +1,4 @@
-# Step0048 — Convert the BusPrint mount and drill template
+# Step0048 / Change 0166 — Convert the BusPrint mount and drill template
 
 | Item | Value |
 |---|---|
@@ -77,3 +77,9 @@ Run 49081755453 at 02fbb05200f48713c0f817dc55daf85c89a4c13f reports successful n
 ## Clamp construction checkpoint
 
 Add distinct left and right unengraved component targets on the draft branch. The local frame is at the corresponding PCB end. Construct block, bridge, ear, spacer reliefs, base/PCB seats and three drilled bores; use the feature pattern for the outer pair. Reflect the left body with its original seat endpoint before lettering. The source has a 0.1 mm PCB-seat asymmetry; retain it pending owner review. The separate circular clearance sketch deliberately uses two explicit profiles: the selected revision qualifies finite multi-region detached cuts without sketch patterns, not detached patterned cuts. No private API is used. Independent section-volume evidence is recorded in verify/clamp-reference.md. Font choice and centered L/R lettering remain open; the variants are process-disabled WIP and are not finished printable delivery. The base acceptance limits and dependency pin are unchanged.
+
+## Branch reconciliation
+
+Change 0164 was concurrently accepted on DEV for model status and maturity (PR #469); the Acrylic Letter Clamp draft #457 also originally used 0164. Reserve 0166 for this delivery, leaving 0165 available to that earlier draft. Reconcile this branch with DEV ddc6cdd3b284d8d994c68e4aa9d6945c7ccde8e2, preserving the existing model source and selecting only BusPrint Mount. The new owner declares WIP and Low maturity. Prior reference and CI evidence retains its original commit identity. The branch had conflicting build.yml changes; no new run was visible for ed084b4 or 021ca97. Do not retry an obsolete source. Recheck the new exact head before accepting any CI result.
+
+The clamp section volumes were independently reproduced using Shapely 2D Boolean cross-sections with 32768 segments per circle. Values agree with the recorded unengraved targets to substantially better than 0.01 mm³. This is independent reference evidence, not a SolidCraft measurement.

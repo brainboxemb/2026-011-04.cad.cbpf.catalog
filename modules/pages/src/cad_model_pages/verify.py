@@ -45,7 +45,21 @@ def _load_yaml(path: Path) -> dict:
     return value
 
 
+MODEL_STATUSES = ("wip", "draft", "concept", "realized", "printed")
+MODEL_MATURITIES = ("low", "medium", "high")
+
+
+def _validate_model_classification(model: dict, path: Path) -> None:
+    """Older source snapshots may omit both presentation fields."""
+    if "status" not in model and "maturity" not in model:
+        return
+    for key, allowed in (("status", MODEL_STATUSES), ("maturity", MODEL_MATURITIES)):
+        if model.get(key) not in allowed:
+            raise PagesVerificationError(f"{path}: invalid model {key} {model.get(key)!r}")
+
+
 def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
+    _validate_model_classification(model, path)
     variants = model.get("variants")
     if variants is None:
         return model
@@ -60,10 +74,12 @@ def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
     # other variant-owned resources keep their existing separate contracts.
     inherited = {
         key: model[key]
-        for key in ("title", "tagline", "description", "parameters", "stages")
+        for key in ("title", "tagline", "description", "parameters", "stages", "status", "maturity")
         if key in model
     }
-    return {**inherited, **value}
+    effective = {**inherited, **value}
+    _validate_model_classification(effective, path)
+    return effective
 
 
 class _AnchorLinks(HTMLParser):
@@ -464,6 +480,15 @@ def verify(
                 raise PagesVerificationError(
                     f"{page_path}: missing physical-owner back link"
                 )
+
+        for key in ("status", "maturity"):
+            if key in metadata:
+                marker = f"data-cad-model-{key}={metadata[key]}"
+                quoted = f'data-cad-model-{key}="{metadata[key]}"'
+                if marker not in html and quoted not in html:
+                    raise PagesVerificationError(
+                        f"{page_path}: missing rendered model {key} {metadata[key]!r}"
+                    )
 
         runtime_version = _model_runtime_version(row, plan)
         runtime_text = (f"Built in SolidCraft {runtime_version}" if runtime_version

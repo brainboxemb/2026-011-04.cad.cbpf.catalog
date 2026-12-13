@@ -34,11 +34,17 @@
   <span class="cad-card-tagline">{{ index $m "tagline" }}</span>
   {{ if $isOwner }}
     <small class="cad-card-parameters">{{ len $page.Params.ownerVariantIds }} variants</small>
-    <b class="cad-card-state">family</b>
+
   {{ else }}
     <small class="cad-card-parameters">{{ index $m "parameters" }}</small>
-    {{ with index $build "review" }}
-      <b class="cad-card-state">TEST: {{ if ne (index . "build_status") "passed" }}build {{ index . "build_status" }}{{ else }}verification {{ index . "verification_status" }}{{ end }}</b>
-    {{ else }}<b class="cad-card-state">built</b>{{ end }}
   {{ end }}
+  <span class="cad-card-badges">
+    {{ partial "cad/model-classification.html" (dict "model" $m "family" $isOwner) }}
+    {{ if $isOwner }}<b class="cad-card-state">family</b>
+    {{ else }}
+      {{ with index $build "review" }}
+        <b class="cad-card-state">TEST: {{ if ne (index . "build_status") "passed" }}build {{ index . "build_status" }}{{ else }}verification {{ index . "verification_status" }}{{ end }}</b>
+      {{ else }}<b class="cad-card-state">built</b>{{ end }}
+    {{ end }}
+  </span>
 </a>
