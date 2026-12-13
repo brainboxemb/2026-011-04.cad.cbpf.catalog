@@ -1,11 +1,77 @@
 {
   "status": "passed",
   "python_pid": 1,
+  "workers": [
+    {
+      "worker": 1,
+      "variants": [
+        "busprint-mount",
+        "busprint-drill-template",
+        "busprint-mount-assembly"
+      ],
+      "estimated_seconds": 3.0,
+      "returncode": 0,
+      "python_pid": 11,
+      "elapsed_seconds": 23.88718204,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 15
+        },
+        {
+          "role": "verify",
+          "pid": 80
+        }
+      ]
+    },
+    {
+      "worker": 2,
+      "variants": [
+        "busprint-mount-left-clamp",
+        "busprint-drill-template-left"
+      ],
+      "estimated_seconds": 2.0,
+      "returncode": 0,
+      "python_pid": 12,
+      "elapsed_seconds": 13.487359906000023,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 35
+        },
+        {
+          "role": "verify",
+          "pid": 144
+        }
+      ]
+    },
+    {
+      "worker": 3,
+      "variants": [
+        "busprint-mount-right-clamp",
+        "busprint-drill-template-right"
+      ],
+      "estimated_seconds": 2.0,
+      "returncode": 0,
+      "python_pid": 14,
+      "elapsed_seconds": 15.413033402999986,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 37
+        },
+        {
+          "role": "verify",
+          "pid": 174
+        }
+      ]
+    }
+  ],
   "process_starts": [
     {
       "role": "build",
-      "pid": 8,
-      "startup_seconds": 0.0069982680000038044,
+      "pid": 15,
+      "startup_seconds": 0.009115775999987363,
       "initialization": [
         {
           "request": {
@@ -60,8 +126,232 @@
     },
     {
       "role": "verify",
-      "pid": 72,
-      "startup_seconds": 0.0062151209999967705,
+      "pid": 80,
+      "startup_seconds": 0.006893126999983679,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "pid": 35,
+      "startup_seconds": 0.009108972999996467,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "pid": 144,
+      "startup_seconds": 0.00860925900002485,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "pid": 37,
+      "startup_seconds": 0.009139039000018556,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "pid": 174,
+      "startup_seconds": 0.011054085000012037,
       "initialization": [
         {
           "request": {
@@ -117,69 +407,139 @@
   ],
   "models": [
     {
-      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/model.py",
-      "document_id": "f2cdc0d9c6e55997f44db5afe1a20d03-2",
-      "elapsed_seconds": 21.034126799,
-      "id": "acrylic-letter-clamp"
+      "source": "/workspace/models/components/busprint_mount/cbpf/model.py",
+      "document_id": "f4dcfe30779905eee7df7589784ab096-2",
+      "elapsed_seconds": 4.009214283999995,
+      "id": "busprint-mount"
+    },
+    {
+      "source": "/workspace/models/components/busprint_mount/cbpf/variants/left_clamp.py",
+      "document_id": "81793edb816b1de0c1f92b76d086fccc-2",
+      "elapsed_seconds": 4.718814299999991,
+      "id": "busprint-mount-left-clamp"
+    },
+    {
+      "source": "/workspace/models/components/busprint_mount/cbpf/variants/right_clamp.py",
+      "document_id": "ef42fa6b3889f5df8be1a9bf7cbe2316-2",
+      "elapsed_seconds": 7.933917413000017,
+      "id": "busprint-mount-right-clamp"
+    },
+    {
+      "source": "/workspace/models/components/busprint_drill_template/cbpf/model.py",
+      "document_id": "f4dcfe30779905eee7df7589784ab096-3",
+      "elapsed_seconds": 8.557127812000004,
+      "id": "busprint-drill-template"
+    },
+    {
+      "source": "/workspace/models/components/busprint_drill_template/cbpf/variants/left.py",
+      "document_id": "81793edb816b1de0c1f92b76d086fccc-3",
+      "elapsed_seconds": 8.522435765999973,
+      "id": "busprint-drill-template-left"
+    },
+    {
+      "source": "/workspace/models/components/busprint_drill_template/cbpf/variants/right.py",
+      "document_id": "ef42fa6b3889f5df8be1a9bf7cbe2316-3",
+      "elapsed_seconds": 7.2669809900000075,
+      "id": "busprint-drill-template-right"
+    },
+    {
+      "source": "/workspace/models/assemblies/busprint_mount_assembly/cbpf/model.py",
+      "document_id": "f4dcfe30779905eee7df7589784ab096-4",
+      "elapsed_seconds": 11.161408857999987,
+      "id": "busprint-mount-assembly"
     }
   ],
   "snapshot_cli_invocations": [],
   "native_snapshots": [
     {
-      "path": "/output/models/acrylic-letter-clamp/model.png",
-      "camera": {
-        "distance": 130,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          0,
-          0,
-          10
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 126101,
-      "git_blob": "cb51272ba9fc4d51fa03f5414f425b2af8630e06",
-      "sha256": "1a577cc51ca0aa18e25c7af823fb76f96bbc09e804d688670f7cfbde9e8bda95",
-      "elapsed_seconds": 0.2782032250000057
+      "path": "/output/models/busprint-mount/model.png",
+      "camera": null,
+      "bytes": 80751,
+      "git_blob": "63399fefc45d8d9f1ec1f37c894dae048c101548",
+      "sha256": "7ce2146c839e991a88e058d011600989077f5f0647edbd2831bec9097a9d7b8f",
+      "elapsed_seconds": 0.17311185799999862
     },
     {
-      "path": "/output/models/acrylic-letter-clamp/top.png",
-      "camera": {
-        "distance": 110,
-        "fov": 0,
-        "pitch": 1.57079632679,
-        "target": [
-          0,
-          0,
-          10
-        ],
-        "yaw": 0
-      },
-      "bytes": 37584,
-      "git_blob": "740438e93273fca7907557a78f1794cabeceaffb",
-      "sha256": "ceeec2b88c6ab110cbccdd0ebc871b8562292b8e76d824ea525911f48e6ba7d5",
-      "elapsed_seconds": 0.36480784999999827
+      "path": "/output/models/busprint-drill-template/model.png",
+      "camera": null,
+      "bytes": 77844,
+      "git_blob": "0c288c9fdb4d82d76a50c6f861b7ca0b253b86da",
+      "sha256": "a18760630601fe3ac8822b50f70ac2e6d1c936fc09446630a163da7a82a9161a",
+      "elapsed_seconds": 0.2919249750000006
     },
     {
-      "path": "/output/models/acrylic-letter-clamp/side.png",
+      "path": "/output/models/busprint-mount-assembly/model.png",
       "camera": {
-        "distance": 110,
+        "distance": 145,
         "fov": 0,
-        "pitch": 0,
+        "pitch": 0.45,
         "target": [
           0,
           0,
-          10
+          1
         ],
-        "yaw": 1.57079632679
+        "yaw": -0.65
       },
-      "bytes": 30082,
-      "git_blob": "7477055bb5bdad5c836094b57503a3d56d99b112",
-      "sha256": "3f9d811820497854e8d8528f685c678066ff69969bdf7d4a0ff715b44d725223",
-      "elapsed_seconds": 0.15671681600000653
+      "bytes": 98724,
+      "git_blob": "82c8da6ac15f1ba7625081c6c9a1626f2345132d",
+      "sha256": "2f675b6463c5cfab666a2c7b61fdf9baef2db293f68bbe614c9c313510b81f9c",
+      "elapsed_seconds": 0.262301855000004
+    },
+    {
+      "path": "/output/models/busprint-mount-assembly/exploded.png",
+      "camera": {
+        "distance": 260,
+        "fov": 0,
+        "pitch": 0.28,
+        "target": [
+          0,
+          0,
+          75
+        ],
+        "yaw": -0.65
+      },
+      "bytes": 82958,
+      "git_blob": "5b972f1d1c60db4e6a12362b61d0e380f35a6f71",
+      "sha256": "4a4b30f8bec574d58d9c81e9595ea1c543afa1d0333bd1e7fb9431ad60713604",
+      "elapsed_seconds": 0.14873941900000887,
+      "exploded_view": "Exploded",
+      "view_id": 88,
+      "assembled_restored": true
+    },
+    {
+      "path": "/output/models/busprint-mount-left-clamp/model.png",
+      "camera": null,
+      "bytes": 59937,
+      "git_blob": "e1131be7e251df9aabc9b1c8561dff1d311c5203",
+      "sha256": "d1eb40458f9e87b8236caee38cc2fec053a3e977b48524b08cfb384a18530f20",
+      "elapsed_seconds": 0.4201993009999967
+    },
+    {
+      "path": "/output/models/busprint-drill-template-left/model.png",
+      "camera": null,
+      "bytes": 70367,
+      "git_blob": "2aec36a7d3fd5d1de4229ce3a6fbff1a6a117c93",
+      "sha256": "730b3f39ae3f6311cc1e4e3217e5f4fdb22bf97915cc1f090ced311ef79f3940",
+      "elapsed_seconds": 0.31349926200002187
+    },
+    {
+      "path": "/output/models/busprint-mount-right-clamp/model.png",
+      "camera": null,
+      "bytes": 61570,
+      "git_blob": "e55a5b28057492989b300ff600a9c350c4d69ac3",
+      "sha256": "0dd60ab1db95ef4d79d654f3770782f4a472e7549e94c235dc84671ea35eb714",
+      "elapsed_seconds": 0.2879107269999963
+    },
+    {
+      "path": "/output/models/busprint-drill-template-right/model.png",
+      "camera": null,
+      "bytes": 71386,
+      "git_blob": "376ff7e31d8e47beda89bb16ab76e452845c3e57",
+      "sha256": "c8082cc6fdca6ff7f29dd88624721f25538dddc02509d441655c394d6a8edee9",
+      "elapsed_seconds": 0.39175817200001006
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 21.183867988000003
+  "elapsed_seconds": 24.159035529999983,
+  "worker_errors": []
 }

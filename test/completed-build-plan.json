@@ -7,74 +7,230 @@
   },
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
-    "snapshot": "step0153",
-    "version": "0fb26387ba27b64b4881562b45a42492c1b56c9d"
+    "snapshot": "step0146",
+    "version": "dddcf95ac88626672de7df427291d2bd9f04e147"
   },
   "models": [
     {
       "artifact_options": {},
-      "artifacts": [],
-      "built_source_sha": "899d89a6f67189856a3fb0586698849819853919",
-      "commands": "models/acrylic-letter-clamp/solidcraft.json",
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "2a569067e11ac27ec26d97e3fa219879de1ccf14",
+      "commands": "models/busprint-mount/solidcraft.json",
       "dependencies": [],
       "drawings": [],
       "execution_dependencies": [],
-      "id": "acrylic-letter-clamp",
+      "id": "busprint-mount",
       "native": {
-        "png": "models/acrylic-letter-clamp/model.png",
-        "sc": "models/acrylic-letter-clamp/model.sc",
-        "step": "models/acrylic-letter-clamp/model.step",
+        "png": "models/busprint-mount/model.png",
+        "sc": "models/busprint-mount/model.sc",
+        "step": "models/busprint-mount/model.step",
+        "stl": "models/busprint-mount/model.stl"
+      },
+      "owner": "busprint-mount",
+      "priority": 20,
+      "root": "models/components/busprint_mount",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/busprint_mount/cbpf/model.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "2a569067e11ac27ec26d97e3fa219879de1ccf14",
+      "commands": "models/busprint-mount-left-clamp/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "busprint-mount-left-clamp",
+      "native": {
+        "png": "models/busprint-mount-left-clamp/model.png",
+        "sc": "models/busprint-mount-left-clamp/model.sc",
+        "step": "models/busprint-mount-left-clamp/model.step",
+        "stl": "models/busprint-mount-left-clamp/model.stl"
+      },
+      "owner": "busprint-mount",
+      "priority": 20,
+      "root": "models/components/busprint_mount",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/busprint_mount/cbpf/variants/left_clamp.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "2a569067e11ac27ec26d97e3fa219879de1ccf14",
+      "commands": "models/busprint-mount-right-clamp/solidcraft.json",
+      "dependencies": [],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "busprint-mount-right-clamp",
+      "native": {
+        "png": "models/busprint-mount-right-clamp/model.png",
+        "sc": "models/busprint-mount-right-clamp/model.sc",
+        "step": "models/busprint-mount-right-clamp/model.step",
+        "stl": "models/busprint-mount-right-clamp/model.stl"
+      },
+      "owner": "busprint-mount",
+      "priority": 20,
+      "root": "models/components/busprint_mount",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/busprint_mount/cbpf/variants/right_clamp.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "2a569067e11ac27ec26d97e3fa219879de1ccf14",
+      "commands": "models/busprint-drill-template/solidcraft.json",
+      "dependencies": [
+        "busprint-mount"
+      ],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "busprint-drill-template",
+      "native": {
+        "png": "models/busprint-drill-template/model.png",
+        "sc": "models/busprint-drill-template/model.sc",
+        "step": "models/busprint-drill-template/model.step",
+        "stl": "models/busprint-drill-template/model.stl"
+      },
+      "owner": "busprint-drill-template",
+      "priority": 20,
+      "root": "models/components/busprint_drill_template",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/busprint_drill_template/cbpf/model.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "2a569067e11ac27ec26d97e3fa219879de1ccf14",
+      "commands": "models/busprint-drill-template-left/solidcraft.json",
+      "dependencies": [
+        "busprint-mount"
+      ],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "busprint-drill-template-left",
+      "native": {
+        "png": "models/busprint-drill-template-left/model.png",
+        "sc": "models/busprint-drill-template-left/model.sc",
+        "step": "models/busprint-drill-template-left/model.step",
+        "stl": "models/busprint-drill-template-left/model.stl"
+      },
+      "owner": "busprint-drill-template",
+      "priority": 20,
+      "root": "models/components/busprint_drill_template",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/busprint_drill_template/cbpf/variants/left.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "2a569067e11ac27ec26d97e3fa219879de1ccf14",
+      "commands": "models/busprint-drill-template-right/solidcraft.json",
+      "dependencies": [
+        "busprint-mount"
+      ],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "busprint-drill-template-right",
+      "native": {
+        "png": "models/busprint-drill-template-right/model.png",
+        "sc": "models/busprint-drill-template-right/model.sc",
+        "step": "models/busprint-drill-template-right/model.step",
+        "stl": "models/busprint-drill-template-right/model.stl"
+      },
+      "owner": "busprint-drill-template",
+      "priority": 20,
+      "root": "models/components/busprint_drill_template",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/busprint_drill_template/cbpf/variants/right.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "2a569067e11ac27ec26d97e3fa219879de1ccf14",
+      "commands": "models/busprint-mount-assembly/solidcraft.json",
+      "dependencies": [
+        "busprint-mount"
+      ],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "busprint-mount-assembly",
+      "native": {
+        "png": "models/busprint-mount-assembly/model.png",
+        "sc": "models/busprint-mount-assembly/model.sc",
+        "step": "models/busprint-mount-assembly/model.step",
         "stl": null
       },
-      "owner": "acrylic-letter-clamp",
-      "priority": 20,
-      "root": "models/components/acrylic_letter_clamp",
+      "owner": "busprint-mount-assembly",
+      "priority": 40,
+      "root": "models/assemblies/busprint_mount_assembly",
       "snapshot": {
         "camera": {
-          "distance": 130,
+          "distance": 145,
           "fov": 0,
-          "pitch": 0.55,
+          "pitch": 0.45,
           "target": [
             0,
             0,
-            10
+            1
           ],
-          "yaw": -0.75
+          "yaw": -0.65
         }
       },
       "snapshots": [
         {
           "camera": {
-            "distance": 110,
+            "distance": 260,
             "fov": 0,
-            "pitch": 1.57079632679,
+            "pitch": 0.28,
             "target": [
               0,
               0,
-              10
+              75
             ],
-            "yaw": 0
+            "yaw": -0.65
           },
-          "name": "top.png",
-          "path": "models/acrylic-letter-clamp/top.png"
-        },
-        {
-          "camera": {
-            "distance": 110,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              0,
-              0,
-              10
-            ],
-            "yaw": 1.57079632679
-          },
-          "name": "side.png",
-          "path": "models/acrylic-letter-clamp/side.png"
+          "exploded_view": "Exploded",
+          "name": "exploded.png",
+          "path": "models/busprint-mount-assembly/exploded.png"
         }
       ],
-      "source": "models/components/acrylic_letter_clamp/cbpf/model.py",
+      "source": "models/assemblies/busprint_mount_assembly/cbpf/model.py",
       "verification": "full"
     }
   ],
@@ -87,7 +243,7 @@
     "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
     "version": "0.61.0"
   },
-  "source_ref": "issue/455-acrylic-letter-clamp",
-  "source_sha": "899d89a6f67189856a3fb0586698849819853919",
+  "source_ref": "issue/467-busprint-mount",
+  "source_sha": "2a569067e11ac27ec26d97e3fa219879de1ccf14",
   "verification": "full"
 }
