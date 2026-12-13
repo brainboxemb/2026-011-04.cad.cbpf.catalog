@@ -25,3 +25,7 @@ CadQuery and fontTools offline. Count, outer station, draft ratio and upper land
 using its baseline; other glyphs may need longitudinal adjustment and rounded
 glyphs can overshoot the nominal capital height. Their actual fit is not tested.
 Independent reference: both nominal count states and the two additional edited states produce five valid solids, ten zero pairwise intersections and zero frame/jaw overlap at inward offsets 10, 8, 6, 4, 2, 1, 0.5 and 0 mm. This samples insertion and is not a continuous swept-volume proof. Snap fit, retention, parameter combinations beyond the stated cases and rounding of the new pad cut edges remain open.
+
+## Side Dovetail variant
+
+The second variant uses one continuous side guide per side. The frame width is 74.4 mm and the assembled jaw width is 80.8 mm. The independent geometry checks five closed solids, the same wood and character dimensions, zero pairwise intersections and longitudinal insertion at nine offsets. The side-specific expected YAML checks rail extension 4 → 5 → 4 mm and saved reopening, with the same dimensional and volume limits. Side jaws remain sharp in this first review; neither longitudinal retention nor printed fit is proven.

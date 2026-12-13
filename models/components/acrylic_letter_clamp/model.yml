@@ -4,7 +4,8 @@ purpose: [example]
 section: components
 priority: 90
 title: Acrylic Letter Clamp
-tagline: "WIP — X-braced frame with two multi-key retaining jaws"
+tagline: "WIP — compare top-mounted keys and longitudinal side guides"
+source_files: [cbpf/acrylic_letter_clamp.py]
 description: >
   WIP (Work in progress): design preview only. Geometry, fit, retention and
   final edge rounding remain under review; not a finished production design.
@@ -17,3 +18,22 @@ stages:
   - Cut four mirrored openings to form the compact X and isolate the retaining pads, then cut dovetail sockets
   - Construct the two linked retaining jaws
   - Add the wood and rotated acrylic character
+variants:
+  acrylic-letter-clamp:
+    title: Acrylic Letter Clamp — Top Dovetail
+    tagline: Three transverse keys per jaw, or two outer keys
+  acrylic-letter-clamp-side:
+    title: Acrylic Letter Clamp — Side Dovetail
+    tagline: Longitudinal side guides outside the wooden slat
+    description: >-
+      WIP. One continuous dovetail per side runs along the wooden slat.
+      The wider upper rails leave the X-braced top free of guide cuts.
+      The jaws slide along the length of the frame. Final retention and
+      edge rounding are not established.
+    parameters: 60 x 100 x 10 mm wood; 56 mm frame; 54 mm jaws; 4 mm rail extension per side; 3 mm guide depth; 80.8 mm total width
+    stages:
+      - Extrude and round the wider hooked frame
+      - Cut the compact X openings and isolate four retaining pads
+      - Cut both longitudinal side guides
+      - Extrude the two linked constant-section jaws
+      - Add the wood and rotated acrylic character
