@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Status | Integration candidate — verified top guide, WIP design |
+| Status | Top-guide preview published on MAIN; design remains WIP |
 | Author | ChatGPT |
 | Decision | Maintainer requests catalog publication as WIP, 2026-12-13 |
 | Issue | #455 |
 | Pull request | #457 |
 | Base | DEV 7abb61ff0304ad73e386a261d4ec8d4a1fb208b4; existing draft 899d89a6f67189856a3fb0586698849819853919 |
-| Dependencies | CBPF S157 7cde17ecd24600ff372ee3808ff864babefd1994; SolidCraft 0.61.0 |
+| Dependencies | CBPF S159 4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f; SolidCraft 0.61.0 |
 
 ## Summary
 Use a top-mounted open frame and two double dovetail jaws. Remove the lower
@@ -172,3 +172,7 @@ The product remains WIP/Low, not a finished production design. The existing all-
 The maintainer explicitly requests the latest accepted step and integration of the Acrylic Letter Clamp. The preceding S157 candidate 0ce3869e698e605f6b02e6173d27d80166f5eeb7 passed the complete 64-case catalog run 49137456428 (443.49 s CAD; 461.26 s pipeline). TEST publication 49138375048, Pages 49138450754 and deployment 49138540671 succeeded; the published TEST plan records a passed build and passed verification for the clamp.
 
 Replace only the dependency pin with S159, immutable snapshot 4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f. The upstream S159 full Ready run 49100184357, permanent primary 49100675450 and independent Extended 49101138563 passed. No S160 snapshot exists at the time of this decision. S159 adds bounded attached extrusion pattern tools; the clamp retains its proven S157 selected-face Draft construction. SolidCraft 0.61.0 and every CAD source, expectation, tolerance and CI selection remain unchanged. Repeat all module tests and all 64 catalog cases on the new exact head; do not reuse S157 test results as S159 evidence. After acceptance, use the normal DEV merge, permanent checks and MAIN promotion, then inspect the published clamp and its WIP/Low labels. The experimental side-guide branch remains outside this integration.
+
+
+## Delivery result
+The top guide is accepted for catalog publication as WIP/Low, not for manufacture. PR #457 merged to DEV at 6c92a0cd4047f73980dadda2e08f66db3a7409d5; PR #475 merged to MAIN at 288b801ad4ec0bdd48eabb28bc004b646cd51992. All 64 cases passed on S159 in the exact PR, permanent DEV ordinary and independent checks, promotion, and permanent MAIN. The published MAIN plan and actual card confirm S159, green generation, WIP and Low. The [delivery review](../history/reviews/step0047-acrylic-letter-clamp.md) records the exact runs and remaining requirements. The all-edge R0.2 target, physical snap fit and longitudinal retention of the alternative side design are not accepted by this publication. Change 0170 remains separate.
