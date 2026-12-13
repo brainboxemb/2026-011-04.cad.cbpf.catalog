@@ -38,5 +38,4 @@ remove 4.003968319 mm³ per end.
 
 The analytic volumes are independent of SolidCraft. The original
 50-segment OpenSCAD mesh volumes differ from exact circular geometry.
-Additional visual checks and edited-state verification remain required
-before final acceptance.
+Verify length edits 64→68→64 mm, save/reopen the 68 mm state, and check all moving bore and alignment-mark stations. From below, ray-pick the through marks and the independently calculated diamond and spherical relief depths. Visual review remains required.
