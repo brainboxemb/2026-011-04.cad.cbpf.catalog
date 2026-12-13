@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #468 / Change 0169: restore the failed DEV title checks using readable Bus Print titles only. Verify DEV and #472 promotion before publishing the accepted classification and generation indicators.
+
 - #467 / Step0048 / Change 0166: all seven BusPrint variants passed geometry and edited-state checks in draft #470. Review provisional DejaVu Sans Bold lettering, runtime #54, original reference collisions and the 0.1 mm clamp-seat difference. Preserve the approved symmetric drill-template crop and original source. No TEST publication or integration requested.
 
 - #468 / Change 0167: remove Built and TEST badges from model cards; retain Family for multi-variant models. Show CAD generation as green, red or grey, separate from verification and design classification. Use regular MAIN renderer promotion.
