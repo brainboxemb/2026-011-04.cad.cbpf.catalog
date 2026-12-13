@@ -40,7 +40,7 @@ Physical redesign, external dependency updates, and fixes to the original wood/P
 |---|---|---|
 | V1 | R1 | Independent area/volume calculation, six bore centers, bounds and closed solid. Exact cylinder volume 3003.0371434285585 mm³; bounds ±41, ±12.5, Z0–4. |
 | V2 | R2 | Compare each original printed clamp's profile, dimensions, bore locations and engraving. Font mapping is a review item. |
-| V3 | R3 | Compare independent tool reference, all guide and alignment features, cropped bounds X −41..−19 and 18..41. |
+| V3 | R3 | Compare independent tool reference, all guide and alignment features, corrected symmetric cropped bounds X −41..−18 and 18..41; both 23 mm long. |
 | V4 | R4 | Check installed components, named exploded display and measured intersections; report original wood/PCB reference conflicts separately. |
 | V5 | R5 | PCB length 64 → 68 → 64; verify base length 82 → 86 → 82 and shifted bore centers. |
 
@@ -53,10 +53,13 @@ OpenSCAD 2021.01 local STL exports are all watertight: base 3002.2744 mm³ (one 
 4. Review the full set of outputs and parameter edits with the owner. Integrate only through the usual DEV policy.
 
 ## Risks and rollback
-The original split limits are asymmetric by 1 mm. The PCB reference has no screw bores and the wood recesses are only 7 mm deep; preserve the initial comparison and disclose collisions. The drill template's spherical relief and text need actual backend checks. Keep the existing DEV and TEST outputs unchanged; abandon or revise this draft if a feature is unsupported.
+The original split limits are asymmetric by 1 mm. The owner identified this as a likely error; use ±18 mm for the new model while retaining the original source unchanged. The PCB reference has no screw bores and the wood recesses are only 7 mm deep; preserve the initial comparison and disclose collisions. The drill template's spherical relief and text need actual backend checks. Keep the existing DEV and TEST outputs unchanged; abandon or revise this draft if a feature is unsupported.
 
 ## Open questions
-- [ ] Confirm intended split symmetry.
+- [x] Treat the asymmetric split as a source defect; use the existing right-hand 18 mm station on both sides.
 - [ ] Confirm whether PCB and wood reference collisions should be corrected after conversion.
 - [ ] Confirm lettering font and size interpretation.
 - [ ] Confirm full model review before integration.
+
+## Retained source and intentional correction
+The original supplied OpenSCAD file is stored byte-for-byte in `models/components/busprint_mount/reference/BusPrint_mout_v0p9.scad` (SHA-256 `a44e77fc99f7e15ca39661add1cdd21c104a400cb40a31a8aa5091e8c9e4a1fc`). On 2026-12-13 the owner identified the 1 mm difference as a likely mistake and requested preservation of the original as a reference. Use the existing right-hand split at X=18 mm and its reflection X=-18 mm. Both new partial templates are 23 mm long at nominal dimensions. An independent OpenSCAD 2021.01 run with only the left crop extended by 1 mm produced one watertight solid, bounds [-41,-12.5,0] to [-18,12.5,10], and tessellated volume 1879.6394621272957 mm³, matching the original right volume. The original left reference remains 1857.6394621272955 mm³. The full template and mounting hole positions are unchanged. SolidCraft implementation and geometric verification remain pending.
