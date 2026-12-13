@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #468 / Change 0167: remove Built and Family badges from model cards. Show CAD generation as green, red or grey, separate from verification and design classification. Use regular MAIN renderer promotion.
+- #468 / Change 0167: remove Built and TEST badges from model cards; retain Family for multi-variant models. Show CAD generation as green, red or grey, separate from verification and design classification. Use regular MAIN renderer promotion.
 
 - #468 / Change 0164: DEV accepted via #469; all 56 ordinary and independent DEV cases passed. The published DEV scope has the new metadata but still uses the older MAIN renderer. Complete the normal MAIN promotion and verify displayed labels on cards and model pages. Initial status assignments remain provisional except explicit WIP; all 34 owners start at Low maturity. No CAD or CI policy changes.
 

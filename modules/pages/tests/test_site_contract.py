@@ -148,6 +148,8 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn('aria-label="{{ $generationLabel }}"', card)
         self.assertIn('title="{{ $generationLabel }}"', card)
         self.assertNotIn("cad-card-state", card)
+        self.assertIn('{{ if $isOwner }}<span class="cad-status cad-card-family"', card)
+        self.assertIn(">Family</span>", card)
         self.assertNotIn("verification_status", card)
         self.assertIn('Params.cadVariant', card)
 

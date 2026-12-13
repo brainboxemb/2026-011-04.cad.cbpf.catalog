@@ -45,6 +45,8 @@ class GenerationTests(unittest.TestCase):
         card = ('<a class=cad-model-card href=/dev/models/sample/ '
                 'data-cad-generation=failed>Sample</a>')
         _verify_generation_card(card, "/models/sample/", "failed")
+        family = card.replace("Sample</a>", 'Sample<span class="cad-status cad-card-family">Family</span></a>')
+        _verify_generation_card(family, "/models/sample/", "failed")
         for bad in (card.replace("failed", "passed"),
                     card.replace("data-cad-generation=failed", ""),
                     card + '<b class=cad-card-state>built</b>'):

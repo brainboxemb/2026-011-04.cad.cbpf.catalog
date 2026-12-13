@@ -59,5 +59,6 @@
   {{ end }}
   <span class="cad-card-badges">
     {{ partial "cad/model-classification.html" (dict "model" $m "family" $isOwner "compact" true) }}
+    {{ if $isOwner }}<span class="cad-status cad-card-family" title="Model with multiple variants">Family</span>{{ end }}
   </span>
 </a>
