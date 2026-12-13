@@ -2,12 +2,12 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Research prototype; not an integration candidate |
+| Status | Draft geometry test candidate; not an integration candidate |
 | Author | ChatGPT |
 | Decision | Maintainer requested a second variant on 2026-12-13 |
 | Issue | #455 |
-| Base | Top-guide integration candidate 0ce3869e698e605f6b02e6173d27d80166f5eeb7 |
-| Dependencies | Change 0168, CBPF S157 |
+| Base | DEV 6c92a0cd4047f73980dadda2e08f66db3a7409d5 |
+| Dependencies | Change 0168, CBPF S159 |
 
 ## Summary
 Keep the existing transverse top-guide model. Add a second design with one continuous guide entirely outside each side of the wooden slat. Compare the larger side rails and simpler jaw construction before selecting a design.
@@ -56,3 +56,7 @@ Local CadQuery 2.8.0 execution reproduced both extension states. Each has five v
 
 ### Compact extension diagnostics
 The same local CadQuery 2.8.0 reference also passed closure, ten pairwise intersections and nine insertion positions at extensions 2 and 3 mm. At 2 mm the assembled width is 76.8 mm, frame 7336.738803935678 mm³, each jaw 2840.4 mm³. At 3 mm the assembled width is 78.8 mm, frame 8008.67013135064 mm³, each jaw 2948.4 mm³. These are diagnostic geometry states only; retain 4 mm as the candidate default and 5 mm as the specified saved edit until rail thickness and locking are reviewed. At 4 mm the nominal material above and below the groove root is 0.6 mm. No mechanical load claim. The top-guide model is unchanged in design but moves to the shared module, so its parameter exposure and six edits must be reverified. The side-specific independent reference is stored under verify/reference. No review PR or publication is started on this branch while the first variant is undergoing full catalog checks.
+
+
+## First SolidCraft comparison candidate
+The top-guide S159 candidate passed all 64 catalog cases and is merged to DEV. The normal MAIN promotion is independent and remains the priority. Transfer the existing prototype to that DEV tree, retaining the exact S159 pin. Source comparison confirms that AcrylicLetterClamp, BaseClamp, ClampJaw, WoodenSlat, AcrylicCharacter and the drafted socket helper are unchanged apart from the module location and removal of the final selected root. The public top ID and all its six expected edits remain unchanged. S159's public Path2D, sketch extrusion, sketch and contour mirror, fillet and assembly contracts were reviewed. Side guide uses a constant section and straight symmetric extrusion, not a Draft feature. No new library capability is assumed. The family description now distinguishes the two alternatives. Run Pages, project inventory and focused full CAD tests of both variants. No TEST request or integration of the side branch until comparison and source review. The nominal 0.6 mm upper/lower groove-root wall is thin and the guide lacks a longitudinal lock; no strength or print-readiness assertion. Duplicated frame operations remain a source-review item before acceptance; do not refactor the proven geometry during the first comparison.

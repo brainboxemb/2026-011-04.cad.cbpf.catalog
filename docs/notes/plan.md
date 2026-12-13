@@ -23,9 +23,9 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #455 / Change 0170: side-guide research prototype. Keep separate until the top-guide integration candidate is accepted; no TEST publication or integration requested yet.
+- #455 / Change 0170: separate draft comparison of top and longitudinal side guides on accepted S159. Focused geometry and inventory checks only; no permanent integration or rolling TEST request yet.
 
-- #455 / Step0047 / Change 0168: publish the verified top-guide Acrylic Letter Clamp as WIP/Low. Pin accepted S157, run all catalog cases and module tests, then ordinary and independent DEV checks and normal MAIN promotion. The side-guide alternative, physical fit and final rounds remain separate open work.
+- #455 / Step0047 / Change 0168: publish the verified top-guide Acrylic Letter Clamp as WIP/Low. Pin latest accepted S159, run all catalog cases and module tests, then ordinary and independent DEV checks and normal MAIN promotion. The side-guide alternative, physical fit and final rounds remain separate open work.
 
 - #468 / Change 0169: restore the failed DEV title checks using readable Bus Print titles only. Verify DEV and #472 promotion before publishing the accepted classification and generation indicators.
 

@@ -1,4 +1,4 @@
-"""Top-mounted frame, double dovetail jaws and wooden slat."""
+"""Acrylic letter clamp with top or longitudinal side dovetail guides."""
 from cbpf import *
 
 
