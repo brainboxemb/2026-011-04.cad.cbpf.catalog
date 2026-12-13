@@ -1,4 +1,4 @@
-"""Acrylic letter clamp with top or longitudinal side dovetail guides."""
+"""Acrylic letter clamp with top, longitudinal and transverse side guides."""
 from cbpf import *
 
 
@@ -24,6 +24,14 @@ LIP_OVERLAP_MM = 2
 LIP_THICKNESS_MM = 2
 ACRYLIC_CLEARANCE_MM = 0.2
 SIDE_GUIDE_DEPTH_MM = 3
+TRANSVERSE_KEY_PITCH_MM = 20
+TRANSVERSE_KEY_COUNT = 3
+TRANSVERSE_SOCKET_HALF_HEIGHT_MM = 2.4
+TRANSVERSE_SOCKET_LOWER_HALF_MM = 4
+TRANSVERSE_SOCKET_UPPER_HALF_MM = 2.8
+TRANSVERSE_KEY_LOWER_HALF_MM = 3.7
+TRANSVERSE_KEY_UPPER_HALF_MM = 2.6
+TRANSVERSE_JAW_BOTTOM_OFFSET_MM = 2
 SIDE_RAIL_RISE_MM = 2
 SIDE_GUIDE_ROOT_HALF_MM = 2.4
 SIDE_GUIDE_MOUTH_HALF_MM = 1.4
@@ -137,6 +145,69 @@ class SideAcrylicLetterClamp:
             name="Base Frame",
         )
         jaw = SideClampJaw.with_appearance("#287CBA").instance(
+            wood_width_mm=self.wood_width_mm,
+            wood_thickness_mm=self.wood_thickness_mm,
+            wall_mm=self.wall_mm,
+            acrylic_thickness_mm=self.acrylic_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm,
+            rail_extension_mm=self.rail_extension_mm,
+            fillet_radius_mm=self.fillet_radius_mm,
+            name="Right Jaw",
+        )
+        jaw.copy(name="Left Jaw").rotate(z=180)
+        WoodenSlat.with_appearance("#C79B65")(
+            width_mm=self.wood_width_mm,
+            thickness_mm=self.wood_thickness_mm,
+            length_mm=self.wood_length_mm,
+            name="Wooden Slat",
+        )
+
+        AcrylicCharacter(
+            character=self.character,
+            width_mm=self.wood_width_mm,
+            thickness_mm=self.acrylic_thickness_mm,
+            support_z_mm=self.wood_thickness_mm + self.wall_mm,
+            character_offset_mm=self.character_offset_mm,
+            name="Acrylic Character",
+        ).rotate(z=90)
+
+
+@assembly
+class TransverseAcrylicLetterClamp:
+    """Three separate printed parts installed on the wooden slat."""
+
+    wood_width_mm = 60
+    wood_thickness_mm = 10
+    wood_length_mm = 100
+    clamp_length_mm = 56
+    rail_extension_mm = 4
+    brace_station_mm = 10
+    wall_mm = 3
+    underlap_mm = 4
+    opening_side_margin_mm = 6
+    brace_width_mm = 6
+    clip_pad_length_mm = 8
+    acrylic_thickness_mm = 3
+    character = "H"  # Change to A-Z or 0-9 and run again.
+    character_offset_mm = 0
+    fillet_radius_mm = 0.2
+
+    def build(self):
+        TransverseBaseClamp.with_appearance("#50545B")(
+            wood_width_mm=self.wood_width_mm,
+            wood_thickness_mm=self.wood_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm,
+            wall_mm=self.wall_mm,
+            underlap_mm=self.underlap_mm,
+            opening_side_margin_mm=self.opening_side_margin_mm,
+            brace_width_mm=self.brace_width_mm,
+            clip_pad_length_mm=self.clip_pad_length_mm,
+            brace_station_mm=self.brace_station_mm,
+            fillet_radius_mm=self.fillet_radius_mm,
+            rail_extension_mm=self.rail_extension_mm,
+            name="Base Frame",
+        )
+        jaw = TransverseClampJaw.with_appearance("#287CBA").instance(
             wood_width_mm=self.wood_width_mm,
             wood_thickness_mm=self.wood_thickness_mm,
             wall_mm=self.wall_mm,
@@ -447,46 +518,12 @@ class SideBaseClamp:
         return body.fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
     def _build_top_clip(self):
-        # XZ section: widen the upper rail outward, not over the wood.
-        #     +-------------------------+
-        #     | +---------------------+ |
-        #     | |       wood          | |
-        #     | +---------------------+ |
-        #     +-----+             +-----+
-        #         4 mm  open 52 mm  4 mm
-        half_width = self.wood_width_mm / 2
-        inner = half_width + WOOD_SIDE_CLEARANCE_MM
-        outer = inner + self.wall_mm
-        tip = half_width - self.underlap_mm
-        hook_top = -HOOK_CLEARANCE_MM
-        bottom = hook_top - self.wall_mm
-        ramp_start = GRIP_START_MM
-        grip_start = ramp_start + GRIP_RAMP_MM
-        grip_end = grip_start + GRIP_HEIGHT_MM
-        ramp_end = grip_end + GRIP_RAMP_MM
-        with Sketch("Inverted U with retaining hooks", plane=Plane.XZ) as section:
-            half = Path2D([
-                Start(-outer, bottom),
-                Right(outer - tip - HOOK_RAMP_WIDTH_MM),
-                LineTo(-tip, hook_top - HOOK_RAMP_HEIGHT_MM),
-                Up(HOOK_RAMP_HEIGHT_MM),
-                Left(inner - tip),
-                Up(ramp_start - hook_top),
-                LineTo(-half_width, grip_start),
-                Up(GRIP_HEIGHT_MM),
-                LineTo(-inner, ramp_end),
-                LineTo(-inner, self.wood_thickness_mm),
-                Right(inner),
-                Up(self.wall_mm),
-                Left(outer),
-                Up(SIDE_RAIL_RISE_MM),
-                Left(self.rail_extension_mm),
-                Down(2 * self.wall_mm + SIDE_RAIL_RISE_MM),
-                Right(self.rail_extension_mm),
-                Close(),
-            ])
-            section.mirror(half, Axis.Y)
-        return section.extrude(self.clamp_length_mm, dir=Direction.BOTH)
+        return _build_raised_clip(
+            wood_width_mm=self.wood_width_mm,
+            wood_thickness_mm=self.wood_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm, wall_mm=self.wall_mm,
+            underlap_mm=self.underlap_mm, rail_extension_mm=self.rail_extension_mm,
+        )
 
     def _cut_x_brace_openings(self, body):
         return _cut_x_brace_openings(
@@ -530,6 +567,129 @@ class SideBaseClamp:
             self.clamp_length_mm + 2 * GUIDE_CUT_EXTENSION_MM,
             dir=Direction.BOTH,
         )
+
+
+@component
+class TransverseBaseClamp:
+    """Open X frame with blind transverse sockets outside the wood."""
+
+    wood_width_mm = 60
+    wood_thickness_mm = 10
+    clamp_length_mm = 56
+    wall_mm = 3
+    underlap_mm = 4
+    opening_side_margin_mm = 6
+    brace_width_mm = 6
+    clip_pad_length_mm = 8
+    brace_station_mm = 10
+    fillet_radius_mm = 0.2
+    rail_extension_mm = 4
+
+    def build(self):
+        body = self._build_top_clip()
+        body = self._cut_x_brace_openings(body)
+        body = self._cut_between_clip_pads(body)
+        body = self._cut_transverse_sockets(body)
+        return body.fillet(self.fillet_radius_mm, edges=Edges.ALL)
+
+    def _build_top_clip(self):
+        return _build_raised_clip(
+            wood_width_mm=self.wood_width_mm,
+            wood_thickness_mm=self.wood_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm, wall_mm=self.wall_mm,
+            underlap_mm=self.underlap_mm, rail_extension_mm=self.rail_extension_mm,
+        )
+
+    def _cut_x_brace_openings(self, body):
+        return _cut_x_brace_openings(
+            body, wood_width_mm=self.wood_width_mm,
+            wood_thickness_mm=self.wood_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm,
+            opening_side_margin_mm=self.opening_side_margin_mm,
+            station_mm=self.brace_station_mm, brace_width_mm=self.brace_width_mm,
+            wall_mm=self.wall_mm, fillet_radius_mm=None,
+        )
+
+    def _cut_between_clip_pads(self, body):
+        width = self.wood_width_mm + 2 * (
+            self.wall_mm + WOOD_SIDE_CLEARANCE_MM + self.rail_extension_mm + 1
+        )
+        return _cut_between_clip_pads(
+            body, wood_thickness_mm=self.wood_thickness_mm,
+            clamp_length_mm=self.clamp_length_mm,
+            station_mm=self.brace_station_mm, clip_pad_length_mm=self.clip_pad_length_mm,
+            wall_mm=self.wall_mm, width=width,
+        )
+
+    def _cut_transverse_sockets(self, body):
+        # YZ profile, insertion along X. Each socket is blind in the side rail.
+        #      +-----+       Z13.4
+        #     /       \\
+        #    +---------+     Z8.6
+        mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm + self.rail_extension_mm
+        center_z = self.wood_thickness_mm + SIDE_RAIL_RISE_MM / 2
+        outer = mouth + GUIDE_CUT_EXTENSION_MM
+        depth = SIDE_GUIDE_DEPTH_MM + GUIDE_CUT_EXTENSION_MM
+        right = _transverse_socket_row("Right socket row", outer, center_z, depth, Direction.NEGATIVE)
+        body = body - right
+        left = _transverse_socket_row("Left socket row", -outer, center_z, depth, Direction.POSITIVE)
+        return body - left
+
+
+@component
+class TransverseClampJaw:
+    """A retaining lip with three keys entering the side rail along X."""
+
+    wood_width_mm = 60
+    wood_thickness_mm = 10
+    wall_mm = 3
+    acrylic_thickness_mm = 3
+    clamp_length_mm = 56
+    rail_extension_mm = 4
+    fillet_radius_mm = 0.2
+
+    def build(self):
+        jaw = self._build_retaining_arm()
+        jaw = self._add_transverse_keys(jaw)
+        return jaw.fillet(self.fillet_radius_mm, edges=Edges.ALL)
+
+    def _build_retaining_arm(self):
+        face = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
+                + self.wall_mm + self.rail_extension_mm + ACRYLIC_CLEARANCE_MM)
+        bottom = self.wood_thickness_mm - TRANSVERSE_JAW_BOTTOM_OFFSET_MM
+        lip_inner = self.wood_width_mm / 2 - LIP_OVERLAP_MM
+        lip_bottom = (self.wood_thickness_mm + self.wall_mm
+                      + self.acrylic_thickness_mm + ACRYLIC_CLEARANCE_MM)
+        with Sketch("Transverse retaining arm", plane=Plane.XZ) as section:
+            Path2D([
+                Start(face, bottom),
+                Right(self.wall_mm),
+                Up(lip_bottom + LIP_THICKNESS_MM - bottom),
+                Left(face + self.wall_mm - lip_inner),
+                Down(LIP_THICKNESS_MM),
+                Right(face - lip_inner),
+                Close(),
+            ])
+        return section.extrude(
+            self.clamp_length_mm - 2 * JAW_END_MARGIN_MM, dir=Direction.BOTH,
+        )
+
+    def _add_transverse_keys(self, jaw):
+        # YZ trapezoids overlap the arm by 0.5 mm and stop short of the socket floor.
+        face = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
+                + self.wall_mm + self.rail_extension_mm + ACRYLIC_CLEARANCE_MM)
+        center_z = self.wood_thickness_mm + SIDE_RAIL_RISE_MM / 2
+        half_height = TRANSVERSE_SOCKET_HALF_HEIGHT_MM - ACRYLIC_CLEARANCE_MM
+        center_y = -TRANSVERSE_KEY_PITCH_MM
+        with Sketch("Transverse male key", plane=Plane.YZ,
+                    offset=face + GUIDE_KEY_TOP_OVERLAP_MM) as section:
+            _transverse_profile(center_y, center_z, half_height,
+                                TRANSVERSE_KEY_LOWER_HALF_MM, TRANSVERSE_KEY_UPPER_HALF_MM)
+        key = section.extrude(SIDE_GUIDE_DEPTH_MM + GUIDE_KEY_TOP_OVERLAP_MM,
+                              dir=Direction.NEGATIVE)
+        jaw = jaw + key
+        return jaw.linear_pattern(key, count=TRANSVERSE_KEY_COUNT,
+                                  spacing=TRANSVERSE_KEY_PITCH_MM, direction=Axis.Y)
 
 
 @component
@@ -703,3 +863,70 @@ def _cut_between_clip_pads(body, *, wood_thickness_mm, clamp_length_mm,
             y=-(outer_start + outer_end) / 2,
         )
     return body - opening.extrude(cut_top - bottom)
+
+
+def _build_raised_clip(*, wood_width_mm, wood_thickness_mm, clamp_length_mm,
+                       wall_mm, underlap_mm, rail_extension_mm):
+    # XZ section: widen the upper rail outward, not over the wood.
+    #     +-------------------------+
+    #     | +---------------------+ |
+    #     | |       wood          | |
+    #     | +---------------------+ |
+    #     +-----+             +-----+
+    #         4 mm  open 52 mm  4 mm
+    half_width = wood_width_mm / 2
+    inner = half_width + WOOD_SIDE_CLEARANCE_MM
+    outer = inner + wall_mm
+    tip = half_width - underlap_mm
+    hook_top = -HOOK_CLEARANCE_MM
+    bottom = hook_top - wall_mm
+    ramp_start = GRIP_START_MM
+    grip_start = ramp_start + GRIP_RAMP_MM
+    grip_end = grip_start + GRIP_HEIGHT_MM
+    ramp_end = grip_end + GRIP_RAMP_MM
+    with Sketch("Inverted U with retaining hooks", plane=Plane.XZ) as section:
+        half = Path2D([
+            Start(-outer, bottom),
+            Right(outer - tip - HOOK_RAMP_WIDTH_MM),
+            LineTo(-tip, hook_top - HOOK_RAMP_HEIGHT_MM),
+            Up(HOOK_RAMP_HEIGHT_MM),
+            Left(inner - tip),
+            Up(ramp_start - hook_top),
+            LineTo(-half_width, grip_start),
+            Up(GRIP_HEIGHT_MM),
+            LineTo(-inner, ramp_end),
+            LineTo(-inner, wood_thickness_mm),
+            Right(inner),
+            Up(wall_mm),
+            Left(outer),
+            Up(SIDE_RAIL_RISE_MM),
+            Left(rail_extension_mm),
+            Down(2 * wall_mm + SIDE_RAIL_RISE_MM),
+            Right(rail_extension_mm),
+            Close(),
+        ])
+        section.mirror(half, Axis.Y)
+    return section.extrude(clamp_length_mm, dir=Direction.BOTH)
+
+
+def _transverse_profile(center_y, center_z, half_height, lower_half, upper_half):
+    """Trapezoid in YZ, wide at the bottom, narrow at the top."""
+    return Path2D([
+        Start(center_y - lower_half, center_z - half_height),
+        Right(2 * lower_half),
+        LineTo(center_y + upper_half, center_z + half_height),
+        Left(2 * upper_half),
+        Close(),
+    ])
+
+
+def _transverse_socket_row(name, x, center_z, depth, direction):
+    """Three identical blind-socket cutters, repeated along local sketch X."""
+    with Sketch(name, plane=Plane.YZ, offset=x) as section:
+        seed = _transverse_profile(
+            -TRANSVERSE_KEY_PITCH_MM, center_z, TRANSVERSE_SOCKET_HALF_HEIGHT_MM,
+            TRANSVERSE_SOCKET_LOWER_HALF_MM, TRANSVERSE_SOCKET_UPPER_HALF_MM,
+        )
+        section.linear_pattern(seed, count=TRANSVERSE_KEY_COUNT,
+                               spacing=TRANSVERSE_KEY_PITCH_MM, direction=Axis.X)
+    return section.extrude(depth, dir=direction)

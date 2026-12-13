@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #455 / Change 0170: separate draft comparison of top and longitudinal side guides on accepted S159. Focused geometry and inventory checks only; no permanent integration or rolling TEST request yet.
+- #455 / Change 0170: retain top and longitudinal side guides; add a transverse YZ-profile side guide for comparison on TEST. Verify all three variants; no permanent integration requested.
 
 - #455 / Step0047 / Change 0168: publish the verified top-guide Acrylic Letter Clamp as WIP/Low. Pin latest accepted S159, run all catalog cases and module tests, then ordinary and independent DEV checks and normal MAIN promotion. The side-guide alternative, physical fit and final rounds remain separate open work.
 
