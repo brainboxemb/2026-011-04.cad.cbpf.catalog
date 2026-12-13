@@ -29,6 +29,7 @@ VERTICAL_TAIL_MOUTH_HALF_MM = 2.4
 VERTICAL_TAIL_SLOPE = 0.4
 VERTICAL_SOCKET_FLOOR_DROP_MM = 0.8
 SIDE_RAIL_RISE_MM = 2
+VERTICAL_RAIL_RISE_MM = 0.5
 SIDE_GUIDE_ROOT_HALF_MM = 2.4
 SIDE_GUIDE_MOUTH_HALF_MM = 1.4
 SIDE_GUIDE_SLOPE = (SIDE_GUIDE_ROOT_HALF_MM - SIDE_GUIDE_MOUTH_HALF_MM) / SIDE_GUIDE_DEPTH_MM
@@ -596,6 +597,7 @@ class TransverseBaseClamp:
             wood_thickness_mm=self.wood_thickness_mm,
             clamp_length_mm=self.clamp_length_mm, wall_mm=self.wall_mm,
             underlap_mm=self.underlap_mm, rail_extension_mm=self.rail_extension_mm,
+            rail_rise_mm=VERTICAL_RAIL_RISE_MM,
         )
 
     def _cut_x_brace_openings(self, body):
@@ -627,7 +629,7 @@ class TransverseBaseClamp:
         # Cut across the added rail in X, leaving the original frame behind it.
         mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
                  + self.wall_mm + self.rail_extension_mm)
-        rail_top = self.wood_thickness_mm + self.wall_mm + SIDE_RAIL_RISE_MM
+        rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
         bottom = self.wood_thickness_mm - VERTICAL_SOCKET_FLOOR_DROP_MM
         depth = self.rail_extension_mm + GUIDE_CUT_EXTENSION_MM
         outer = mouth + GUIDE_CUT_EXTENSION_MM
@@ -641,7 +643,7 @@ class TransverseBaseClamp:
 
 @component
 class TransverseClampJaw:
-    """Upper retaining lip with three exposed downward dovetail teeth."""
+    """Continuous retaining jaw with three exposed downward dovetails."""
 
     wood_width_mm = 60
     wood_thickness_mm = 10
@@ -653,52 +655,65 @@ class TransverseClampJaw:
     fillet_radius_mm = 0.2
 
     def build(self):
-        jaw = self._build_retaining_lip()
+        jaw = self._build_retaining_jaw()
         jaw = self._add_vertical_teeth(jaw)
         return jaw.fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
-    def _build_retaining_lip(self):
-        # The lip stops flush with the outside of the frame.
-        # No continuous vertical wall covers the mating dovetails.
+    def _build_retaining_jaw(self):
+        # XZ: continuous side face and inner wall capture the acrylic.
+        #                    +-----------+ Z lip top
+        # acrylic +----------+           |
+        #         |          +           | outer face flush with frame
+        #         |          |           |
+        # support +----------+-----------+ jaw bottom clears the rail
         mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
                  + self.wall_mm + self.rail_extension_mm)
-        inner = self.wood_width_mm / 2 - LIP_OVERLAP_MM
-        bottom = (self.wood_thickness_mm + self.wall_mm
-                  + self.acrylic_thickness_mm + ACRYLIC_CLEARANCE_MM)
-        with Sketch("Acrylic retaining lip", plane=Plane.XY, offset=bottom) as section:
-            Rectangle2D(mouth - inner,
-                        self.clamp_length_mm - 2 * JAW_END_MARGIN_MM).move(
-                x=(mouth + inner) / 2,
-            )
-        return section.extrude(LIP_THICKNESS_MM)
+        inner = self.wood_width_mm / 2 + ACRYLIC_CLEARANCE_MM
+        lip_inner = self.wood_width_mm / 2 - LIP_OVERLAP_MM
+        rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
+        bottom = rail_top + ACRYLIC_CLEARANCE_MM
+        lip_bottom = (self.wood_thickness_mm + self.wall_mm
+                      + self.acrylic_thickness_mm + ACRYLIC_CLEARANCE_MM)
+        lip_top = lip_bottom + LIP_THICKNESS_MM
+        with Sketch("Continuous retaining jaw", plane=Plane.XZ) as section:
+            Path2D([
+                Start(inner, bottom),
+                Right(mouth - inner),
+                Up(lip_top - bottom),
+                Left(mouth - lip_inner),
+                Down(LIP_THICKNESS_MM),
+                Right(inner - lip_inner),
+                Close(),
+            ])
+        return section.extrude(
+            self.clamp_length_mm - 2 * JAW_END_MARGIN_MM, dir=Direction.BOTH,
+        )
 
     def _add_vertical_teeth(self, jaw):
-        # YZ: a narrow neck joins the lip to a wider foot.
-        #     ===============  retaining lip
-        #          |   |
+        # YZ: a straight taper joins the wider foot to the continuous jaw.
+        #     ===============  retaining jaw
+        #          /   \\
         #         /     \\
         #        +-------+
         # Teeth and rail have the same outer X face.
         mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
                  + self.wall_mm + self.rail_extension_mm)
-        rail_top = self.wood_thickness_mm + self.wall_mm + SIDE_RAIL_RISE_MM
+        rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
         bottom = (self.wood_thickness_mm - VERTICAL_SOCKET_FLOOR_DROP_MM
                   + ACRYLIC_CLEARANCE_MM)
         # Horizontal clearance per flank; the socket stays unchanged.
         neck_half = VERTICAL_TAIL_MOUTH_HALF_MM - self.dovetail_side_clearance_mm
         foot_half = neck_half + (rail_top - bottom) * VERTICAL_TAIL_SLOPE
-        top = (self.wood_thickness_mm + self.wall_mm + self.acrylic_thickness_mm
-               + ACRYLIC_CLEARANCE_MM + GUIDE_KEY_TOP_OVERLAP_MM)
+        top = rail_top + ACRYLIC_CLEARANCE_MM + GUIDE_KEY_TOP_OVERLAP_MM
+        top_half = neck_half - (top - rail_top) * VERTICAL_TAIL_SLOPE
         # Three fixed teeth; an editable straight contour join pattern is open in #475.
         for center_y in (-TRANSVERSE_KEY_PITCH_MM, 0, TRANSVERSE_KEY_PITCH_MM):
             with Sketch("Vertical male dovetail", plane=Plane.YZ, offset=mouth) as section:
                 Path2D([
                     Start(center_y - foot_half, bottom),
                     Right(2 * foot_half),
-                    LineTo(center_y + neck_half, rail_top),
-                    Up(top - rail_top),
-                    Left(2 * neck_half),
-                    Down(top - rail_top),
+                    LineTo(center_y + top_half, top),
+                    Left(2 * top_half),
                     Close(),
                 ])
             tooth = section.extrude(self.rail_extension_mm - ACRYLIC_CLEARANCE_MM,
@@ -881,7 +896,8 @@ def _cut_between_clip_pads(body, *, wood_thickness_mm, clamp_length_mm,
 
 
 def _build_raised_clip(*, wood_width_mm, wood_thickness_mm, clamp_length_mm,
-                       wall_mm, underlap_mm, rail_extension_mm):
+                       wall_mm, underlap_mm, rail_extension_mm,
+                       rail_rise_mm=SIDE_RAIL_RISE_MM):
     # XZ section: widen the upper rail outward, not over the wood.
     #     +-------------------------+
     #     | +---------------------+ |
@@ -914,9 +930,9 @@ def _build_raised_clip(*, wood_width_mm, wood_thickness_mm, clamp_length_mm,
             Right(inner),
             Up(wall_mm),
             Left(outer),
-            Up(SIDE_RAIL_RISE_MM),
+            Up(rail_rise_mm),
             Left(rail_extension_mm),
-            Down(2 * wall_mm + SIDE_RAIL_RISE_MM),
+            Down(2 * wall_mm + rail_rise_mm),
             Right(rail_extension_mm),
             Close(),
         ])

@@ -58,29 +58,32 @@ mechanical loads, wear and printed tolerances remain open.
 
 ## Vertical Side Dovetail variant
 
-The three downward teeth mate with top-open sockets at Y -20, 0 and +20.
+Three downward teeth mate with top-open sockets at Y -20, 0 and +20.
 The visible joint lies in YZ, with insertion along X. Each socket is 4.8 mm
-wide at the Z15 mouth and 9.44 mm wide at the Z9.2 floor. The corresponding
-tooth is 4.32 mm wide at the neck and 8.8 mm wide at the Z9.4 foot.
-The nominal inner-face and floor clearances are 0.2 mm. The lateral
-clearance per side at equal elevations is 0.24 mm by default. The editable
-`dovetail_side_clearance_mm` changes only the male neck and foot widths. The outer faces of both
-parts are flush; there is no wall over the dovetails. The 54 mm retaining
-lip is at Z16.2–18.2 with 2 mm letter overlap. Nominal assembled width is
-74.4 mm. Both printed parts receive one final R0.2 round on every edge.
+wide at the Z13.5 mouth and 8.24 mm wide at the Z9.2 floor. The corresponding
+tooth is 4.32 mm wide at Z13.5 and 7.6 mm wide at its Z9.4 foot.
+The nominal inner-face and floor clearances are 0.2 mm. The editable
+`dovetail_side_clearance_mm` changes the male widths; default horizontal
+clearance per flank is 0.24 mm. The jaw is a continuous L-section:
+its underside is Z13.7, 0.2 mm above the rail, and its inner wall at X30.2
+overlaps the acrylic edge from Z13.7 to Z16. The lip is Z16.2–18.2
+with 2 mm letter overlap. Both outer faces are flush at X ±37.2, with
+no wall over the exposed dovetail connection. Nominal assembled width
+is 74.4 mm. Both printed parts receive one final R0.2 round on every edge.
 
 | Check | Method and expected result |
 |---|---|
 | TD-01 | Five closed solids, linked jaws, same wood and letter; bounds in `variants/transverse_dovetail.expected.yml`. |
-| TD-02 | Independent nominal frame 9853.75038528328 mm³ and each jaw 1468.0529150151315 mm³. |
-| TD-03 | Edit extension 4→5→4 mm; at 5 mm frame 10501.905712696544 mm³, each jaw 1701.7103105896058 mm³, width 76.4 mm; save and reopen both states. |
-| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 9858.239500205764 mm³ and each jaw 1469.550322932635 mm³; save and reopen both states. |
+| TD-02 | Independent nominal frame 9500.549590 mm³ and each jaw 2223.909715 mm³. |
+| TD-03 | Edit extension 4→5→4 mm; at 5 mm frame 10060.264917 mm³, each jaw 2542.727378 mm³, width 76.4 mm; save and reopen both states. |
+| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 9504.794055 mm³ and each jaw 2225.183504 mm³; save and reopen both states. |
 | TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The swept envelope must contain the rounded jaw and have zero intersection with fixed components. |
-| TD-06 | With the jaw inserted, a direct upward 1 mm displacement must intersect the frame by more than 0.01 mm³, confirming the geometric undercut. This is not a mechanical load test. |
-| TD-07 | At 4 mm extension and R0.2, edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16 mm is 1480.456115 mm³; at 0.32 mm it is 1455.649715 mm³. Frame, wood, letter, placement bounds and linked jaws remain unchanged. Apply TD-05 and TD-06 to both additional independent reference states. |
+| TD-06 | At +1 mm jaw Z displacement the frame must intersect it by more than 0.01 mm³, demonstrating geometric capture. |
+| TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 2231.752915/2216.066515 mm³. Frame, wood, letter, bounds and linked jaws remain unchanged. |
+| TD-08 | With the jaws fixed in place, independently translate the acrylic by ±1 mm along X and +1 mm along Z. It must intersect the corresponding jaw(s) by more than 0.01 mm³ at each checked state. |
 
 Independent reference: `reference/transverse_dovetail_reference.py` (CadQuery 2.8.0).
-Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The five
-specified configurations are checked; no unrestricted parameter range
-is claimed. Outward removal along X remains possible. Printed fit,
-mechanical loads, wear and locking remain open.
+Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The five specified
+configurations are checked. Geometric capture is not clamping force.
+Outward jaw removal along X and sliding of the letter along Y remain open.
+Physical fit, loads, wear and locking remain unverified.
