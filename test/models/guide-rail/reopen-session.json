@@ -1,0 +1,423 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 916,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 916,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"2209a8f1003d0b4f2ca07c71559ba584-85\",\n  \"revision\": 1713409528925513\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 917,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 917,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 918,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 918,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"2209a8f1003d0b4f2ca07c71559ba584-86\",\n  \"revision\": 1713409528925515\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 919,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 919,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 920,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 920,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 921,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 921,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 922,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 922,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 923,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/guide-rail/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 923,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 2,\n  \"name\": \"model\",\n  \"path\": \"/output/models/guide-rail/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 924,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 924,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          184.2,\n          300.0,\n          10.5\n        ],\n        \"min\": [\n          0.0,\n          -300.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 61,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 268064.22\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 268064.22\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 925,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 925,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 1,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 600.0,\n      \"error\": null,\n      \"expression\": \"600\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 600.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 926,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 926,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 2,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 600.0,\n      \"error\": null,\n      \"expression\": \"600\",\n      \"favorite\": false,\n      \"name\": \"length_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 600.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 600.0,\n      \"error\": null,\n      \"expression\": \"length_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"length_mm\"\n      ],\n      \"value\": 600.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 927,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "assembly.mass_properties",
+          "params": {
+            "every_placement": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 927,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"groups\": [\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 0,\n      \"group\": 0,\n      \"mass\": null,\n      \"occurrences\": [\n        0\n      ]\n    },\n    {\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"frame_occurrence\": 2,\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          82.63740186027064,\n          0.0,\n          3.453522415263029\n        ],\n        \"center_of_mass_mm\": [\n          82.63740186027064,\n          0.0,\n          3.453522415263029\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            21717.42841193311,\n            0.0,\n            21.550350547124822\n          ],\n          [\n            0.0,\n            2089.34786146841,\n            0.0\n          ],\n          [\n            21.550350547124822,\n            0.0,\n            23798.323089535323\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            21717.42841193311,\n            0.0,\n            21.550350547124822\n          ],\n          [\n            0.0,\n            2089.34786146841,\n            0.0\n          ],\n          [\n            21.550350547124822,\n            0.0,\n            23798.323089535323\n          ]\n        ],\n        \"mass_kg\": 0.723773394\n      },\n      \"occurrences\": [\n        2\n      ]\n    }\n  ],\n  \"occurrences\": [\n    {\n      \"bodies\": [],\n      \"component\": 0,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 0,\n      \"mass\": null,\n      \"name\": \"model\",\n      \"occurrence\": 0,\n      \"open_bodies_skipped\": 0,\n      \"path\": []\n    },\n    {\n      \"bodies\": [\n        {\n          \"closed\": true,\n          \"density_g_cm3\": 2.7,\n          \"mass_kg\": 0.723773394,\n          \"material\": \"Aluminium\",\n          \"name\": \"Body1\",\n          \"volume_mm3\": 268064.22\n        }\n      ],\n      \"component\": 1,\n      \"fixed\": true,\n      \"frame\": {\n        \"origin\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"x\": [\n          1.0,\n          0.0,\n          0.0\n        ],\n        \"y\": [\n          0.0,\n          1.0,\n          0.0\n        ],\n        \"z\": [\n          0.0,\n          0.0,\n          1.0\n        ]\n      },\n      \"group\": 1,\n      \"mass\": {\n        \"center_of_mass_local_mm\": [\n          82.63740186027064,\n          0.0,\n          3.453522415263029\n        ],\n        \"center_of_mass_mm\": [\n          82.63740186027064,\n          0.0,\n          3.453522415263029\n        ],\n        \"inertia_local_kg_mm2\": [\n          [\n            21717.42841193311,\n            0.0,\n            21.550350547124822\n          ],\n          [\n            0.0,\n            2089.34786146841,\n            0.0\n          ],\n          [\n            21.550350547124822,\n            0.0,\n            23798.323089535323\n          ]\n        ],\n        \"inertia_world_kg_mm2\": [\n          [\n            21717.42841193311,\n            0.0,\n            21.550350547124822\n          ],\n          [\n            0.0,\n            2089.34786146841,\n            0.0\n          ],\n          [\n            21.550350547124822,\n            0.0,\n            23798.323089535323\n          ]\n        ],\n        \"mass_kg\": 0.723773394\n      },\n      \"name\": \"GuideRail:1\",\n      \"occurrence\": 2,\n      \"open_bodies_skipped\": 0,\n      \"path\": [\n        2\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 928,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "material.inspect",
+          "params": {
+            "material": "Aluminium"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 928,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"appearance\": {\n    \"color\": \"#c4c8cb\",\n    \"name\": \"Aluminium\",\n    \"opacity\": 1.0\n  },\n  \"density_g_cm3\": 2.7,\n  \"name\": \"Aluminium\",\n  \"physical_card\": null,\n  \"user\": true\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 929,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "appearance.list",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 929,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": {},\n  \"body\": {\n    \"appearance\": {\n      \"color\": \"#c4c8cb\",\n      \"name\": \"Aluminium\",\n      \"opacity\": 1.0\n    },\n    \"color\": [\n      0.7686274647712708,\n      0.7843137383460999,\n      0.7960784435272217\n    ],\n    \"faces\": [],\n    \"name\": \"Body1\"\n  },\n  \"components\": [],\n  \"faces\": [],\n  \"in_design\": [\n    {\n      \"bodies\": [],\n      \"color\": \"#c4c8cb\",\n      \"components\": [],\n      \"faces\": [],\n      \"imported_bodies\": [],\n      \"imported_faces\": [],\n      \"material_bodies\": [\n        \"Body1\"\n      ],\n      \"name\": \"Aluminium\",\n      \"opacity\": 1.0,\n      \"sources\": [\n        \"material\"\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

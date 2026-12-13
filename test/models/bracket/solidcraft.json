@@ -181,49 +181,6 @@
       }
     },
     {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "hole_x_mm",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "(-((width_mm / 2) - hole_offset_mm))",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body1"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              25.0,
-              -15.0,
-              0.001
-            ],
-            "dir": [
-              0.0,
-              -0.0,
-              -1.0
-            ]
-          }
-        ],
-        "bodies": [
-          "Body1"
-        ],
-        "clouds": false
-      }
-    },
-    {
       "command": "solid.hole",
       "params": {
         "targets": [
@@ -238,49 +195,6 @@
       }
     },
     {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "hole_x_mm",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "((width_mm / 2) - hole_offset_mm)",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body1"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              25.0,
-              15.0,
-              0.001
-            ],
-            "dir": [
-              -0.0,
-              0.0,
-              -1.0
-            ]
-          }
-        ],
-        "bodies": [
-          "Body1"
-        ],
-        "clouds": false
-      }
-    },
-    {
       "command": "solid.hole",
       "params": {
         "targets": [
@@ -292,83 +206,6 @@
           0.0
         ],
         "diameter": "hole_diameter_mm"
-      }
-    },
-    {
-      "command": "parameters.list",
-      "params": {
-        "filter": "user"
-      }
-    },
-    {
-      "command": "parameters.list",
-      "params": {
-        "filter": "all"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body1"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              25,
-              15,
-              1
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              25,
-              15,
-              -7
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              25,
-              -15,
-              1
-            ],
-            "dir": [
-              0,
-              0,
-              -1
-            ]
-          },
-          {
-            "origin": [
-              25,
-              -15,
-              -7
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          }
-        ],
-        "bodies": [
-          "Body1"
-        ],
-        "clouds": false
       }
     }
   ]

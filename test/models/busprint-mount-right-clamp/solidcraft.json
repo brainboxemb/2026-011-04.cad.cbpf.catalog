@@ -434,56 +434,6 @@
       }
     },
     {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "(-pcb_hole_inset_mm)",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "hole_y_offset_mm",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Box"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              -4.0,
-              -0.5,
-              11.001
-            ],
-            "dir": [
-              -0.0,
-              -0.0,
-              -1.0
-            ]
-          }
-        ],
-        "bodies": [
-          "Box"
-        ],
-        "clouds": false
-      }
-    },
-    {
       "command": "solid.hole",
       "params": {
         "targets": [
@@ -495,56 +445,6 @@
           "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)"
         ],
         "diameter": "clamp_bore_mm"
-      }
-    },
-    {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "outer_hole_offset_mm",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "((-outer_hole_pitch_mm) / 2)",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "expr.evaluate",
-      "params": {
-        "expression": "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)",
-        "kind": "length"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Box"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              3.5,
-              -6.0,
-              11.001
-            ],
-            "dir": [
-              -0.0,
-              -0.0,
-              -1.0
-            ]
-          }
-        ],
-        "bodies": [
-          "Box"
-        ],
-        "clouds": false
       }
     },
     {
