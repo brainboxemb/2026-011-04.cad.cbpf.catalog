@@ -54,7 +54,7 @@ def frame(extension, rise=2):
     return body
 
 
-def jaw(extension, rise=2):
+def jaw(extension, rise=2, length=54, radius=0):
     mouth = 33.2 + extension
     inner = mouth - 3 + 0.2
     face = mouth + 0.2
@@ -67,7 +67,8 @@ def jaw(extension, rise=2):
         (28, 18.2), (28, 16.2), (face, 16.2),
         (face, z + neck_half), (inner, z + inner_half),
     ]
-    return cq.Workplane("XZ").polyline(points).close().extrude(27, both=True)
+    body = cq.Workplane("XZ").polyline(points).close().extrude(length / 2, both=True)
+    return body.edges().fillet(radius) if radius else body
 
 
 def letter():
@@ -82,15 +83,15 @@ def letter():
     return cq.Workplane("XY", origin=(0, 0, 13)).polyline(poly).close().extrude(3)
 
 
-def check(extension, rise):
+def check(extension, rise, radius=0):
     base = frame(extension, rise)
-    right = jaw(extension, rise)
+    right = jaw(extension, rise, radius=radius)
     left = right.rotate((0, 0, 0), (0, 0, 1), 180)
     wood = cq.Workplane("XY").box(60, 100, 10, centered=(True, True, False))
     acrylic = letter()
     parts = [("frame", base), ("right", right), ("left", left),
              ("wood", wood), ("letter", acrylic)]
-    print("extension", extension, "rise", rise)
+    print("extension", extension, "rise", rise, "jaw radius", radius)
     for name, part in parts:
         shape = part.val()
         bounds = shape.BoundingBox()
@@ -108,5 +109,17 @@ def check(extension, rise):
 
 
 if __name__ == "__main__":
-    for extension, rise in ((4, 0), (4, 2), (5, 2), (4, 1.5)):
-        check(extension, rise)
+    # The unrounded jaw has a constant section. Its exact swept solid
+    # covers every translation from completely outside to fully inserted.
+    for extension in (2, 3, 4, 5):
+        base = frame(extension, 2)
+        right = jaw(extension, 2)
+        sweep = jaw(extension, 2, length=110).translate((0, -28, 0))
+        left = right.rotate((0, 0, 0), (0, 0, 1), 180)
+        wood = cq.Workplane("XY").box(60, 100, 10, centered=(True, True, False))
+        for fixed in (base, left, wood, letter()):
+            assert abs(sweep.intersect(fixed).val().Volume()) <= 1e-7
+    # Retain sharp historical cases; check the current rounded jaw too.
+    for extension, rise, radius in ((4, 0, 0), (4, 2, 0), (5, 2, 0),
+                                    (4, 1.5, 0), (4, 2, 0.2), (5, 2, 0.2)):
+        check(extension, rise, radius)

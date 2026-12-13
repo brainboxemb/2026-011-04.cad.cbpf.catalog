@@ -143,6 +143,7 @@ class SideAcrylicLetterClamp:
             acrylic_thickness_mm=self.acrylic_thickness_mm,
             clamp_length_mm=self.clamp_length_mm,
             rail_extension_mm=self.rail_extension_mm,
+            fillet_radius_mm=self.fillet_radius_mm,
             name="Right Jaw",
         )
         jaw.copy(name="Left Jaw").rotate(z=180)
@@ -541,6 +542,7 @@ class SideClampJaw:
     acrylic_thickness_mm = 3
     clamp_length_mm = 56
     rail_extension_mm = 4
+    fillet_radius_mm = 0.2
 
     def build(self):
         # XZ: one profile combines the key and the retaining arm.
@@ -574,9 +576,10 @@ class SideClampJaw:
                 LineTo(root, z + root_half),
                 Close(),
             ])
-        return section.extrude(
+        jaw = section.extrude(
             self.clamp_length_mm - 2 * JAW_END_MARGIN_MM, dir=Direction.BOTH,
         )
+        return jaw.fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
 
 @component
