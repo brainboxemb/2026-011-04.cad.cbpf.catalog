@@ -101,6 +101,14 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "dovetail_side_clearance_mm",
+        "expression": 0.24,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "wood_length_mm",
         "expression": 100.0,
         "unit": "mm"
@@ -2246,27 +2254,27 @@
       "params": {
         "points": [
           [
-            "(-20 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
+            "(-20 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
             "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
           ],
           [
-            "((-20 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
+            "((-20 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
             "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
           ],
           [
-            -17.84,
+            "(-20 mm + (2.4 mm - dovetail_side_clearance_mm))",
             "((wood_thickness_mm + wall_mm) + 2 mm)"
           ],
           [
-            -17.84,
+            "(-20 mm + (2.4 mm - dovetail_side_clearance_mm))",
             "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
           ],
           [
-            -22.16,
+            "((-20 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
             "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
           ],
           [
-            -22.16,
+            "((-20 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
             "((((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))) + (-(((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))))"
           ]
         ],
@@ -2335,27 +2343,27 @@
       "params": {
         "points": [
           [
-            "(0 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
+            "(0 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
             "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
           ],
           [
-            "((0 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
+            "((0 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
             "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
           ],
           [
-            2.16,
+            "(0 mm + (2.4 mm - dovetail_side_clearance_mm))",
             "((wood_thickness_mm + wall_mm) + 2 mm)"
           ],
           [
-            2.16,
+            "(0 mm + (2.4 mm - dovetail_side_clearance_mm))",
             "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
           ],
           [
-            -2.16,
+            "((0 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
             "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
           ],
           [
-            -2.16,
+            "((0 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
             "((((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))) + (-(((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))))"
           ]
         ],
@@ -2424,27 +2432,27 @@
       "params": {
         "points": [
           [
-            "(20 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
+            "(20 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
             "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
           ],
           [
-            "((20 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
+            "((20 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
             "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
           ],
           [
-            22.16,
+            "(20 mm + (2.4 mm - dovetail_side_clearance_mm))",
             "((wood_thickness_mm + wall_mm) + 2 mm)"
           ],
           [
-            22.16,
+            "(20 mm + (2.4 mm - dovetail_side_clearance_mm))",
             "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
           ],
           [
-            17.84,
+            "((20 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
             "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
           ],
           [
-            17.84,
+            "((20 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
             "((((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))) + (-(((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))))"
           ]
         ],

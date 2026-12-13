@@ -20,7 +20,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"2ce5152ced36824de6c8d41051caaba0-1\",\n  \"revision\": 4375125440591480\n}",
+            "text": "{\n  \"document_id\": \"75b7d4437e582607e21e3af963c3708a-1\",\n  \"revision\": 222544842122347\n}",
             "type": "text"
           }
         ]
@@ -82,7 +82,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"2ce5152ced36824de6c8d41051caaba0-2\",\n  \"revision\": 4375125440591482\n}",
+            "text": "{\n  \"document_id\": \"75b7d4437e582607e21e3af963c3708a-2\",\n  \"revision\": 222544842122349\n}",
             "type": "text"
           }
         ]
@@ -601,8 +601,8 @@
         "arguments": {
           "command": "parameters.add",
           "params": {
-            "name": "wood_length_mm",
-            "expression": 100.0,
+            "name": "dovetail_side_clearance_mm",
+            "expression": 0.24,
             "unit": "mm"
           }
         }
@@ -616,7 +616,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"display_value\": 100.0,\n  \"name\": \"wood_length_mm\",\n  \"unit\": \"mm\",\n  \"value\": 100.0\n}",
+            "text": "{\n  \"display_value\": 0.24,\n  \"name\": \"dovetail_side_clearance_mm\",\n  \"unit\": \"mm\",\n  \"value\": 0.24\n}",
             "type": "text"
           }
         ]
@@ -633,6 +633,38 @@
         "arguments": {
           "command": "parameters.add",
           "params": {
+            "name": "wood_length_mm",
+            "expression": 100.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 100.0,\n  \"name\": \"wood_length_mm\",\n  \"unit\": \"mm\",\n  \"value\": 100.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
             "name": "character_offset_mm",
             "expression": 0.0,
             "unit": "mm"
@@ -643,7 +675,7 @@
   },
   {
     "response": {
-      "id": 22,
+      "id": 23,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -658,7 +690,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 23,
+      "id": 24,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -676,7 +708,7 @@
   },
   {
     "response": {
-      "id": 23,
+      "id": 24,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -691,7 +723,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 24,
+      "id": 25,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -708,7 +740,7 @@
   },
   {
     "response": {
-      "id": 24,
+      "id": 25,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -723,7 +755,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 25,
+      "id": 26,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -741,12 +773,12 @@
   },
   {
     "response": {
-      "id": 25,
+      "id": 26,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 18,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 16,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.24\",\n      \"model\": false,\n      \"name\": \"dovetail_side_clearance_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.24\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 19,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 17,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -756,7 +788,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 26,
+      "id": 27,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -789,7 +821,7 @@
   },
   {
     "response": {
-      "id": 26,
+      "id": 27,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -804,7 +836,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 27,
+      "id": 28,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -895,7 +927,7 @@
   },
   {
     "response": {
-      "id": 27,
+      "id": 28,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -910,7 +942,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 28,
+      "id": 29,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -944,7 +976,7 @@
   },
   {
     "response": {
-      "id": 28,
+      "id": 29,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -959,7 +991,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 29,
+      "id": 30,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -972,7 +1004,7 @@
   },
   {
     "response": {
-      "id": 29,
+      "id": 30,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -987,7 +1019,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 30,
+      "id": 31,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1002,7 +1034,7 @@
   },
   {
     "response": {
-      "id": 30,
+      "id": 31,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1017,7 +1049,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 31,
+      "id": 32,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1036,12 +1068,12 @@
   },
   {
     "response": {
-      "id": 31,
+      "id": 32,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 6,\n  \"ms\": 23.267153,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 6,\n  \"ms\": 14.643730000000001,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1051,7 +1083,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 32,
+      "id": 33,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1090,7 +1122,7 @@
   },
   {
     "response": {
-      "id": 32,
+      "id": 33,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1105,7 +1137,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 33,
+      "id": 34,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1148,7 +1180,7 @@
   },
   {
     "response": {
-      "id": 33,
+      "id": 34,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1163,7 +1195,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 34,
+      "id": 35,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1200,7 +1232,7 @@
   },
   {
     "response": {
-      "id": 34,
+      "id": 35,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1215,7 +1247,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 35,
+      "id": 36,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1260,7 +1292,7 @@
   },
   {
     "response": {
-      "id": 35,
+      "id": 36,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1275,7 +1307,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 36,
+      "id": 37,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1320,7 +1352,7 @@
   },
   {
     "response": {
-      "id": 36,
+      "id": 37,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1335,7 +1367,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 37,
+      "id": 38,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1348,7 +1380,7 @@
   },
   {
     "response": {
-      "id": 37,
+      "id": 38,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1363,7 +1395,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 38,
+      "id": 39,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1384,12 +1416,12 @@
   },
   {
     "response": {
-      "id": 38,
+      "id": 39,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 72.508532,\n  \"name\": \"Extrude2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 48.160320999999996,\n  \"name\": \"Extrude2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1399,7 +1431,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 39,
+      "id": 40,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1438,7 +1470,7 @@
   },
   {
     "response": {
-      "id": 39,
+      "id": 40,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1453,7 +1485,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 40,
+      "id": 41,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1481,7 +1513,7 @@
   },
   {
     "response": {
-      "id": 40,
+      "id": 41,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1496,7 +1528,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 41,
+      "id": 42,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1518,7 +1550,7 @@
   },
   {
     "response": {
-      "id": 41,
+      "id": 42,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1533,7 +1565,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 42,
+      "id": 43,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1555,7 +1587,7 @@
   },
   {
     "response": {
-      "id": 42,
+      "id": 43,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1570,7 +1602,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 43,
+      "id": 44,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1583,7 +1615,7 @@
   },
   {
     "response": {
-      "id": 43,
+      "id": 44,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1598,7 +1630,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 44,
+      "id": 45,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1613,7 +1645,7 @@
   },
   {
     "response": {
-      "id": 44,
+      "id": 45,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1628,7 +1660,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 45,
+      "id": 46,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1649,12 +1681,12 @@
   },
   {
     "response": {
-      "id": 45,
+      "id": 46,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 103.629413,\n  \"name\": \"Extrude3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 89.450375,\n  \"name\": \"Extrude3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1664,7 +1696,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 46,
+      "id": 47,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1703,7 +1735,7 @@
   },
   {
     "response": {
-      "id": 46,
+      "id": 47,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1718,7 +1750,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 47,
+      "id": 48,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1757,7 +1789,7 @@
   },
   {
     "response": {
-      "id": 47,
+      "id": 48,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1772,7 +1804,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 48,
+      "id": 49,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1805,7 +1837,7 @@
   },
   {
     "response": {
-      "id": 48,
+      "id": 49,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1820,7 +1852,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 49,
+      "id": 50,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1853,7 +1885,7 @@
   },
   {
     "response": {
-      "id": 49,
+      "id": 50,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1868,7 +1900,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 50,
+      "id": 51,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1881,7 +1913,7 @@
   },
   {
     "response": {
-      "id": 50,
+      "id": 51,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1896,7 +1928,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 51,
+      "id": 52,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1917,12 +1949,12 @@
   },
   {
     "response": {
-      "id": 51,
+      "id": 52,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 65.408682,\n  \"name\": \"Extrude4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 52.6609,\n  \"name\": \"Extrude4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -1932,7 +1964,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 52,
+      "id": 53,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1971,7 +2003,7 @@
   },
   {
     "response": {
-      "id": 52,
+      "id": 53,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1986,7 +2018,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 53,
+      "id": 54,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2025,7 +2057,7 @@
   },
   {
     "response": {
-      "id": 53,
+      "id": 54,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2040,7 +2072,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 54,
+      "id": 55,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2073,7 +2105,7 @@
   },
   {
     "response": {
-      "id": 54,
+      "id": 55,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2088,7 +2120,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 55,
+      "id": 56,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2121,7 +2153,7 @@
   },
   {
     "response": {
-      "id": 55,
+      "id": 56,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2136,7 +2168,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 56,
+      "id": 57,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2149,7 +2181,7 @@
   },
   {
     "response": {
-      "id": 56,
+      "id": 57,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2164,7 +2196,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 57,
+      "id": 58,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2185,12 +2217,12 @@
   },
   {
     "response": {
-      "id": 57,
+      "id": 58,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 14,\n  \"ms\": 120.603824,\n  \"name\": \"Extrude5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 14,\n  \"ms\": 91.603669,\n  \"name\": \"Extrude5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -2200,7 +2232,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 58,
+      "id": 59,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2221,7 +2253,7 @@
   },
   {
     "response": {
-      "id": 58,
+      "id": 59,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2236,7 +2268,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 59,
+      "id": 60,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2251,7 +2283,7 @@
   },
   {
     "response": {
-      "id": 59,
+      "id": 60,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2266,7 +2298,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 60,
+      "id": 61,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3630,12 +3662,12 @@
   },
   {
     "response": {
-      "id": 60,
+      "id": 61,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 15,\n  \"ms\": 27911.701936,\n  \"name\": \"Fillet1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 15,\n  \"ms\": 23054.693919,\n  \"name\": \"Fillet1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -3645,7 +3677,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 61,
+      "id": 62,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3669,7 +3701,7 @@
   },
   {
     "response": {
-      "id": 61,
+      "id": 62,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3684,7 +3716,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 62,
+      "id": 63,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3699,7 +3731,7 @@
   },
   {
     "response": {
-      "id": 62,
+      "id": 63,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3714,7 +3746,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 63,
+      "id": 64,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3731,7 +3763,7 @@
   },
   {
     "response": {
-      "id": 63,
+      "id": 64,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3746,7 +3778,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 64,
+      "id": 65,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3764,12 +3796,12 @@
   },
   {
     "response": {
-      "id": 64,
+      "id": 65,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 11,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 52,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 35,\n      \"dof\": 0,\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"profiles\": 2,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 24,\n      \"dof\": 0,\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"profiles\": 4,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 18,\n      \"dof\": 0,\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Fillet1\",\n      \"type\": \"FilletFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 44,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 11,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.24\",\n      \"model\": false,\n      \"name\": \"dovetail_side_clearance_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.24\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 53,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 35,\n      \"dof\": 0,\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"profiles\": 2,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 24,\n      \"dof\": 0,\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"profiles\": 4,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 18,\n      \"dof\": 0,\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Fillet1\",\n      \"type\": \"FilletFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 45,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -3779,7 +3811,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 65,
+      "id": 66,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3812,7 +3844,7 @@
   },
   {
     "response": {
-      "id": 65,
+      "id": 66,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3827,7 +3859,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 66,
+      "id": 67,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3855,7 +3887,7 @@
   },
   {
     "response": {
-      "id": 66,
+      "id": 67,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3870,7 +3902,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 67,
+      "id": 68,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3883,7 +3915,7 @@
   },
   {
     "response": {
-      "id": 67,
+      "id": 68,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3898,7 +3930,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 68,
+      "id": 69,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3913,7 +3945,7 @@
   },
   {
     "response": {
-      "id": 68,
+      "id": 69,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3928,7 +3960,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 69,
+      "id": 70,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3946,12 +3978,12 @@
   },
   {
     "response": {
-      "id": 69,
+      "id": 70,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body2\"\n  ],\n  \"feature\": 19,\n  \"ms\": 7.829414,\n  \"name\": \"Extrude6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body2\"\n  ],\n  \"feature\": 19,\n  \"ms\": 8.030278000000001,\n  \"name\": \"Extrude6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -3961,7 +3993,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 70,
+      "id": 71,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4000,7 +4032,7 @@
   },
   {
     "response": {
-      "id": 70,
+      "id": 71,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4015,7 +4047,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 71,
+      "id": 72,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4024,27 +4056,27 @@
           "params": {
             "points": [
               [
-                "(-20 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
+                "(-20 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
                 "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
               ],
               [
-                "((-20 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
+                "((-20 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
                 "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
               ],
               [
-                -17.84,
+                "(-20 mm + (2.4 mm - dovetail_side_clearance_mm))",
                 "((wood_thickness_mm + wall_mm) + 2 mm)"
               ],
               [
-                -17.84,
+                "(-20 mm + (2.4 mm - dovetail_side_clearance_mm))",
                 "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
               ],
               [
-                -22.16,
+                "((-20 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
                 "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
               ],
               [
-                -22.16,
+                "((-20 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
                 "((((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))) + (-(((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))))"
               ]
             ],
@@ -4062,7 +4094,7 @@
   },
   {
     "response": {
-      "id": 71,
+      "id": 72,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4077,7 +4109,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 72,
+      "id": 73,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4090,7 +4122,7 @@
   },
   {
     "response": {
-      "id": 72,
+      "id": 73,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4105,7 +4137,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 73,
+      "id": 74,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4123,12 +4155,12 @@
   },
   {
     "response": {
-      "id": 73,
+      "id": 74,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body3\"\n  ],\n  \"feature\": 21,\n  \"ms\": 5.258352,\n  \"name\": \"Extrude7\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body3\"\n  ],\n  \"feature\": 21,\n  \"ms\": 14.509312999999999,\n  \"name\": \"Extrude7\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -4138,7 +4170,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 74,
+      "id": 75,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4164,12 +4196,12 @@
   },
   {
     "response": {
-      "id": 74,
+      "id": 75,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 22,\n  \"ms\": 9.107132,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Body3\"\n  ],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 22,\n  \"ms\": 16.819931,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Body3\"\n  ],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -4179,7 +4211,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 75,
+      "id": 76,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4203,12 +4235,12 @@
   },
   {
     "response": {
-      "id": 75,
+      "id": 76,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 16,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 61,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 35,\n      \"dof\": 0,\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"profiles\": 2,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 24,\n      \"dof\": 0,\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"profiles\": 4,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 18,\n      \"dof\": 0,\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Fillet1\",\n      \"type\": \"FilletFeature\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Extrude6\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Extrude7\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Combine1\",\n      \"type\": \"CombineFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 51,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 16,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.24\",\n      \"model\": false,\n      \"name\": \"dovetail_side_clearance_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.24\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 62,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 35,\n      \"dof\": 0,\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"profiles\": 2,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 24,\n      \"dof\": 0,\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"profiles\": 4,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 18,\n      \"dof\": 0,\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Fillet1\",\n      \"type\": \"FilletFeature\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Extrude6\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Extrude7\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Combine1\",\n      \"type\": \"CombineFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 52,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -4218,7 +4250,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 76,
+      "id": 77,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4251,7 +4283,7 @@
   },
   {
     "response": {
-      "id": 76,
+      "id": 77,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4266,7 +4298,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 77,
+      "id": 78,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4275,27 +4307,27 @@
           "params": {
             "points": [
               [
-                "(0 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
+                "(0 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
                 "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
               ],
               [
-                "((0 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
+                "((0 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
                 "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
               ],
               [
-                2.16,
+                "(0 mm + (2.4 mm - dovetail_side_clearance_mm))",
                 "((wood_thickness_mm + wall_mm) + 2 mm)"
               ],
               [
-                2.16,
+                "(0 mm + (2.4 mm - dovetail_side_clearance_mm))",
                 "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
               ],
               [
-                -2.16,
+                "((0 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
                 "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
               ],
               [
-                -2.16,
+                "((0 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
                 "((((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))) + (-(((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))))"
               ]
             ],
@@ -4313,7 +4345,7 @@
   },
   {
     "response": {
-      "id": 77,
+      "id": 78,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4328,7 +4360,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 78,
+      "id": 79,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4341,7 +4373,7 @@
   },
   {
     "response": {
-      "id": 78,
+      "id": 79,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4356,7 +4388,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 79,
+      "id": 80,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4374,12 +4406,12 @@
   },
   {
     "response": {
-      "id": 79,
+      "id": 80,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Body4\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body4\"\n  ],\n  \"feature\": 24,\n  \"ms\": 5.260065,\n  \"name\": \"Extrude8\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Body4\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body4\"\n  ],\n  \"feature\": 24,\n  \"ms\": 5.265556999999999,\n  \"name\": \"Extrude8\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -4389,7 +4421,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 80,
+      "id": 81,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4415,12 +4447,12 @@
   },
   {
     "response": {
-      "id": 80,
+      "id": 81,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 25,\n  \"ms\": 11.473521999999999,\n  \"name\": \"Combine2\",\n  \"removed_bodies\": [\n    \"Body4\"\n  ],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 25,\n  \"ms\": 11.054103,\n  \"name\": \"Combine2\",\n  \"removed_bodies\": [\n    \"Body4\"\n  ],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -4430,7 +4462,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 81,
+      "id": 82,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4454,12 +4486,12 @@
   },
   {
     "response": {
-      "id": 81,
+      "id": 82,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 19,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 66,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 35,\n      \"dof\": 0,\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"profiles\": 2,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 24,\n      \"dof\": 0,\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"profiles\": 4,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 18,\n      \"dof\": 0,\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 23,\n      \"name\": \"Vertical male dovetail (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Fillet1\",\n      \"type\": \"FilletFeature\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Extrude6\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Extrude7\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Combine1\",\n      \"type\": \"CombineFeature\"\n    },\n    {\n      \"id\": 23,\n      \"name\": \"Vertical male dovetail (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 24,\n      \"name\": \"Extrude8\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Combine2\",\n      \"type\": \"CombineFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 55,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 19,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.24\",\n      \"model\": false,\n      \"name\": \"dovetail_side_clearance_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.24\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 67,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 35,\n      \"dof\": 0,\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"profiles\": 2,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 24,\n      \"dof\": 0,\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"profiles\": 4,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 18,\n      \"dof\": 0,\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 23,\n      \"name\": \"Vertical male dovetail (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Fillet1\",\n      \"type\": \"FilletFeature\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Extrude6\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Extrude7\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Combine1\",\n      \"type\": \"CombineFeature\"\n    },\n    {\n      \"id\": 23,\n      \"name\": \"Vertical male dovetail (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 24,\n      \"name\": \"Extrude8\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Combine2\",\n      \"type\": \"CombineFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 56,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -4469,7 +4501,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 82,
+      "id": 83,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4502,7 +4534,7 @@
   },
   {
     "response": {
-      "id": 82,
+      "id": 83,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4517,7 +4549,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 83,
+      "id": 84,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4526,27 +4558,27 @@
           "params": {
             "points": [
               [
-                "(20 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
+                "(20 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4)))",
                 "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
               ],
               [
-                "((20 mm - (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * (2.16 mm + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
+                "((20 mm - ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))) + (2 * ((2.4 mm - dovetail_side_clearance_mm) + ((((wood_thickness_mm + wall_mm) + 2 mm) - ((wood_thickness_mm - 0.8 mm) + 0.2 mm)) * 0.4))))",
                 "((wood_thickness_mm - 0.8 mm) + 0.2 mm)"
               ],
               [
-                22.16,
+                "(20 mm + (2.4 mm - dovetail_side_clearance_mm))",
                 "((wood_thickness_mm + wall_mm) + 2 mm)"
               ],
               [
-                22.16,
+                "(20 mm + (2.4 mm - dovetail_side_clearance_mm))",
                 "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
               ],
               [
-                17.84,
+                "((20 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
                 "(((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm)))"
               ],
               [
-                17.84,
+                "((20 mm + (2.4 mm - dovetail_side_clearance_mm)) + (-(2 * (2.4 mm - dovetail_side_clearance_mm))))",
                 "((((wood_thickness_mm + wall_mm) + 2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))) + (-(((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 0.5 mm) - ((wood_thickness_mm + wall_mm) + 2 mm))))"
               ]
             ],
@@ -4564,7 +4596,7 @@
   },
   {
     "response": {
-      "id": 83,
+      "id": 84,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4579,7 +4611,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 84,
+      "id": 85,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4592,7 +4624,7 @@
   },
   {
     "response": {
-      "id": 84,
+      "id": 85,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4607,7 +4639,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 85,
+      "id": 86,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4625,12 +4657,12 @@
   },
   {
     "response": {
-      "id": 85,
+      "id": 86,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Body5\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body5\"\n  ],\n  \"feature\": 27,\n  \"ms\": 5.207637999999999,\n  \"name\": \"Extrude9\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Body5\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body5\"\n  ],\n  \"feature\": 27,\n  \"ms\": 5.260822,\n  \"name\": \"Extrude9\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -4640,7 +4672,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 86,
+      "id": 87,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4666,12 +4698,12 @@
   },
   {
     "response": {
-      "id": 86,
+      "id": 87,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 28,\n  \"ms\": 14.303948,\n  \"name\": \"Combine3\",\n  \"removed_bodies\": [\n    \"Body5\"\n  ],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 28,\n  \"ms\": 25.548661,\n  \"name\": \"Combine3\",\n  \"removed_bodies\": [\n    \"Body5\"\n  ],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -4681,7 +4713,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 87,
+      "id": 88,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4702,7 +4734,7 @@
   },
   {
     "response": {
-      "id": 87,
+      "id": 88,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4717,7 +4749,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 88,
+      "id": 89,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4732,7 +4764,7 @@
   },
   {
     "response": {
-      "id": 88,
+      "id": 89,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4747,7 +4779,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 89,
+      "id": 90,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5031,12 +5063,12 @@
   },
   {
     "response": {
-      "id": 89,
+      "id": 90,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 29,\n  \"ms\": 3904.223502,\n  \"name\": \"Fillet2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 29,\n  \"ms\": 3407.999893,\n  \"name\": \"Fillet2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -5046,7 +5078,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 90,
+      "id": 91,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5070,7 +5102,7 @@
   },
   {
     "response": {
-      "id": 90,
+      "id": 91,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5085,7 +5117,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 91,
+      "id": 92,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5100,7 +5132,7 @@
   },
   {
     "response": {
-      "id": 91,
+      "id": 92,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5115,7 +5147,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 92,
+      "id": 93,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5132,7 +5164,7 @@
   },
   {
     "response": {
-      "id": 92,
+      "id": 93,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5147,7 +5179,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 93,
+      "id": 94,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5171,12 +5203,12 @@
   },
   {
     "response": {
-      "id": 93,
+      "id": 94,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 32,\n  \"ms\": 3.806406,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 32,\n  \"ms\": 4.268695,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -5186,7 +5218,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 94,
+      "id": 95,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5210,7 +5242,7 @@
   },
   {
     "response": {
-      "id": 94,
+      "id": 95,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5225,7 +5257,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 95,
+      "id": 96,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5240,7 +5272,7 @@
   },
   {
     "response": {
-      "id": 95,
+      "id": 96,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5255,7 +5287,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 96,
+      "id": 97,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5272,7 +5304,7 @@
   },
   {
     "response": {
-      "id": 96,
+      "id": 97,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5287,7 +5319,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 97,
+      "id": 98,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5305,12 +5337,12 @@
   },
   {
     "response": {
-      "id": 97,
+      "id": 98,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 24,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 79,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 35,\n      \"dof\": 0,\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"profiles\": 2,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 24,\n      \"dof\": 0,\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"profiles\": 4,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 18,\n      \"dof\": 0,\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 23,\n      \"name\": \"Vertical male dovetail (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 26,\n      \"name\": \"Vertical male dovetail (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Fillet1\",\n      \"type\": \"FilletFeature\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Extrude6\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Extrude7\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Combine1\",\n      \"type\": \"CombineFeature\"\n    },\n    {\n      \"id\": 23,\n      \"name\": \"Vertical male dovetail (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 24,\n      \"name\": \"Extrude8\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Combine2\",\n      \"type\": \"CombineFeature\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"Vertical male dovetail (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Extrude9\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Combine3\",\n      \"type\": \"CombineFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Fillet2\",\n      \"type\": \"FilletFeature\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Box1\",\n      \"type\": \"BoxFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 65,\n  \"units\": \"mm\"\n}",
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 24,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"60\",\n      \"model\": false,\n      \"name\": \"wood_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 60.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"wall_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"underlap_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"wood_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"rail_extension_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"56\",\n      \"model\": false,\n      \"name\": \"clamp_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 56.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"brace_width_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"10\",\n      \"model\": false,\n      \"name\": \"brace_station_mm\",\n      \"unit\": \"mm\",\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"6\",\n      \"model\": false,\n      \"name\": \"opening_side_margin_mm\",\n      \"unit\": \"mm\",\n      \"value\": 6.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"8\",\n      \"model\": false,\n      \"name\": \"clip_pad_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.2\",\n      \"model\": false,\n      \"name\": \"fillet_radius_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.2\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"3\",\n      \"model\": false,\n      \"name\": \"acrylic_thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0.24\",\n      \"model\": false,\n      \"name\": \"dovetail_side_clearance_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.24\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"100\",\n      \"model\": false,\n      \"name\": \"wood_length_mm\",\n      \"unit\": \"mm\",\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"0\",\n      \"model\": false,\n      \"name\": \"character_offset_mm\",\n      \"unit\": \"mm\",\n      \"value\": 0.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 80,\n  \"selection\": [],\n  \"sketches\": [\n    {\n      \"curves\": 35,\n      \"dof\": 0,\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"profiles\": 2,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 24,\n      \"dof\": 0,\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"profiles\": 4,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 18,\n      \"dof\": 0,\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 12,\n      \"dof\": 0,\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"profiles\": 3,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 23,\n      \"name\": \"Vertical male dovetail (2)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    },\n    {\n      \"curves\": 6,\n      \"dof\": 0,\n      \"id\": 26,\n      \"name\": \"Vertical male dovetail (3)\",\n      \"profiles\": 1,\n      \"status\": \"solved\",\n      \"visible\": false,\n      \"wires_ok\": true\n    }\n  ],\n  \"timeline\": [\n    {\n      \"id\": 5,\n      \"name\": \"Inverted U with retaining hooks\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Extrude1\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Compact X openings\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Extrude2\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Separate retaining pads\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Extrude3\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Right vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Extrude4\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Left vertical dovetails\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Extrude5\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Fillet1\",\n      \"type\": \"FilletFeature\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Acrylic retaining lip\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Extrude6\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"Vertical male dovetail\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Extrude7\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Combine1\",\n      \"type\": \"CombineFeature\"\n    },\n    {\n      \"id\": 23,\n      \"name\": \"Vertical male dovetail (2)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 24,\n      \"name\": \"Extrude8\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Combine2\",\n      \"type\": \"CombineFeature\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"Vertical male dovetail (3)\",\n      \"type\": \"Sketch\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Extrude9\",\n      \"type\": \"ExtrudeFeature\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Combine3\",\n      \"type\": \"CombineFeature\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Fillet2\",\n      \"type\": \"FilletFeature\"\n    },\n    {\n      \"id\": 32,\n      \"name\": \"Box1\",\n      \"type\": \"BoxFeature\"\n    }\n  ],\n  \"timeline_folders\": [],\n  \"undo\": 66,\n  \"units\": \"mm\"\n}",
             "type": "text"
           }
         ]
@@ -5320,7 +5352,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 98,
+      "id": 99,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5353,7 +5385,7 @@
   },
   {
     "response": {
-      "id": 98,
+      "id": 99,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5368,7 +5400,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 99,
+      "id": 100,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5395,7 +5427,7 @@
   },
   {
     "response": {
-      "id": 99,
+      "id": 100,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5410,7 +5442,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 100,
+      "id": 101,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5423,7 +5455,7 @@
   },
   {
     "response": {
-      "id": 100,
+      "id": 101,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5438,7 +5470,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 101,
+      "id": 102,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5453,7 +5485,7 @@
   },
   {
     "response": {
-      "id": 101,
+      "id": 102,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5468,7 +5500,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 102,
+      "id": 103,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5504,12 +5536,12 @@
   },
   {
     "response": {
-      "id": 102,
+      "id": 103,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Box\",\n    \"Body6\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body6\"\n  ],\n  \"feature\": 36,\n  \"ms\": 8.164414,\n  \"name\": \"Extrude10\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\",\n    \"Box\",\n    \"Body6\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body6\"\n  ],\n  \"feature\": 36,\n  \"ms\": 8.65216,\n  \"name\": \"Extrude10\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -5519,7 +5551,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 103,
+      "id": 104,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5538,7 +5570,7 @@
   },
   {
     "response": {
-      "id": 103,
+      "id": 104,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5553,7 +5585,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 104,
+      "id": 105,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5568,7 +5600,7 @@
   },
   {
     "response": {
-      "id": 104,
+      "id": 105,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5583,7 +5615,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 105,
+      "id": 106,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5598,7 +5630,7 @@
   },
   {
     "response": {
-      "id": 105,
+      "id": 106,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5613,7 +5645,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 106,
+      "id": 107,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5628,7 +5660,7 @@
   },
   {
     "response": {
-      "id": 106,
+      "id": 107,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5643,7 +5675,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 107,
+      "id": 108,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5656,7 +5688,7 @@
   },
   {
     "response": {
-      "id": 107,
+      "id": 108,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5671,7 +5703,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 108,
+      "id": 109,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5714,7 +5746,7 @@
   },
   {
     "response": {
-      "id": 108,
+      "id": 109,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5729,7 +5761,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 109,
+      "id": 110,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5772,7 +5804,7 @@
   },
   {
     "response": {
-      "id": 109,
+      "id": 110,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5787,7 +5819,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 110,
+      "id": 111,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5800,7 +5832,7 @@
   },
   {
     "response": {
-      "id": 110,
+      "id": 111,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5815,7 +5847,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 111,
+      "id": 112,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5864,7 +5896,7 @@
   },
   {
     "response": {
-      "id": 111,
+      "id": 112,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5879,7 +5911,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 112,
+      "id": 113,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5894,7 +5926,7 @@
   },
   {
     "response": {
-      "id": 112,
+      "id": 113,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5909,7 +5941,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 113,
+      "id": 114,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -5921,7 +5953,7 @@
   },
   {
     "response": {
-      "id": 113,
+      "id": 114,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5936,7 +5968,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 114,
+      "id": 115,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -5949,12 +5981,12 @@
   },
   {
     "response": {
-      "id": 114,
+      "id": 115,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 2806965,\n  \"name\": \"model\",\n  \"path\": \"/output/models/acrylic-letter-clamp-transverse/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 2807092,\n  \"name\": \"model\",\n  \"path\": \"/output/models/acrylic-letter-clamp-transverse/model.sc\"\n}",
             "type": "text"
           }
         ]
