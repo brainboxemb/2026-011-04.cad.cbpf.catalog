@@ -6,10 +6,10 @@ from fontTools.ttLib import TTFont
 
 
 def drafted_dovetail(x0, x1, bottom, top, upper_half, y):
-    """Calculate parallel offset intersections independently of the CAD draft."""
+    """Intersect the two outward-offset flanks with fixed horizontal caps."""
     def wire(x):
         delta = abs(x - x0) * 0.1
-        z0, z1 = bottom - delta, top + delta
+        z0, z1 = bottom, top
         intercept = upper_half + 0.5 * top + delta * math.sqrt(1.25)
         a, b = intercept - 0.5 * z1, intercept - 0.5 * z0
         return (cq.Workplane("YZ", origin=(x, y, 0))
@@ -60,7 +60,7 @@ def drafted_key(y):
     """Independently intersect offset flank, shoulder and neck lines."""
     def wire(x):
         d = (33.2 - x) * 0.1
-        top, bottom = 13.5 + d, 10.2 - d
+        top, bottom = 13.5, 10.2
         half = 2.75 + d
         shoulder = 12.25 + 2 * d * (math.sqrt(1.25) - 1)
         foot = 2.75 + 0.5 * (12.25 - bottom) + d * math.sqrt(1.25)
@@ -79,8 +79,7 @@ def jaw(count):
         y = (i - (count - 1) / 2) * 20 * (2 if count == 2 else 1)
         arm = arm.union(drafted_key(y))
     trim = cq.Workplane("XY", origin=(15.1, 0, 13)).rect(30.2, 54).extrude(3)
-    bottom = cq.Workplane("XY", origin=(0, 0, 10.2)).rect(70, 56).extrude(-3)
-    return arm.cut(trim).cut(bottom)
+    return arm.cut(trim)
 
 
 def letter():

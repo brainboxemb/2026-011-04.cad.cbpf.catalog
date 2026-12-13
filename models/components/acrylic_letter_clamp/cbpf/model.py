@@ -229,7 +229,7 @@ class BaseClamp:
         return body - opening.extrude(cut_top - bottom)
 
     def _cut_dovetails(self, body):
-        # YZ section at the outer edge, extruded inward with widening draft.
+        # YZ section at the outer edge; draft only the two sloping flanks.
         #      +-----+       narrow opening at the top
         #     /       \\
         #    +---------+     wider foot
@@ -318,8 +318,7 @@ class ClampJaw:
         arm = self._build_retaining_arm()
         arm = arm.fillet(self.fillet_radius_mm, edges=Edges.ALL)
         arm = self._add_dovetails(arm)
-        arm = self._trim_key_tops(arm)
-        return self._trim_key_bottoms(arm)
+        return self._trim_key_tops(arm)
 
     def _build_retaining_arm(self):
         # XZ section, right-hand jaw. The letter sits on the frame.
@@ -368,16 +367,23 @@ class ClampJaw:
         with Sketch("Male dovetail", plane=Plane.YZ, offset=outer_mm) as section:
             Path2D([
                 Start(center_y_mm - foot_half_mm, bottom_mm),
-                Right(2 * foot_half_mm),
-                LineTo(center_y_mm + neck_half_mm, shoulder_mm),
-                Up(top_mm + GUIDE_KEY_TOP_OVERLAP_MM - shoulder_mm),
-                Left(2 * neck_half_mm),
-                Down(top_mm + GUIDE_KEY_TOP_OVERLAP_MM - shoulder_mm),
-                Close(),
+                Right(2 * foot_half_mm, name="bottom"),
+                LineTo(center_y_mm + neck_half_mm, shoulder_mm, name="right_flank"),
+                Up(top_mm + GUIDE_KEY_TOP_OVERLAP_MM - shoulder_mm, name="right_neck"),
+                Left(2 * neck_half_mm, name="top"),
+                Down(top_mm + GUIDE_KEY_TOP_OVERLAP_MM - shoulder_mm, name="left_neck"),
+                Close(name="left_flank"),
             ])
-        key = section.extrude(
-            outer_mm - inner_mm, dir=Direction.NEGATIVE,
-            taper_deg=cadmath.atan(self.dovetail_draft_ratio),
+        key = section.extrude(outer_mm - inner_mm, dir=Direction.NEGATIVE)
+        # Keep the horizontal wood clearance and overlap faces fixed.
+        key = key.draft(
+            angle_deg=-cadmath.atan(self.dovetail_draft_ratio),
+            faces=(
+                key.segments["right_flank"], key.segments["right_neck"],
+                key.segments["left_neck"], key.segments["left_flank"],
+            ),
+            neutral_plane=Plane.YZ.move(x=outer_mm),
+            pull=-Axis.X,
         )
         arm = arm + key
         return arm.linear_pattern(
@@ -394,22 +400,6 @@ class ClampJaw:
         with Sketch("Flush acrylic support", plane=Plane.XY, offset=top) as trim:
             Rectangle2D(inner, length).move(x=inner / 2)
         return body - trim.extrude(self.wall_mm)
-
-    def _trim_key_bottoms(self, body):
-        # The whole key clears the wood by the same amount, not just its tip.
-        bottom_mm = self.wood_thickness_mm + GUIDE_BOTTOM_CLEARANCE_MM
-        width_mm = self.wood_width_mm + 2 * (
-            self.wall_mm + WOOD_SIDE_CLEARANCE_MM + GUIDE_CUT_EXTENSION_MM
-        )
-        with Sketch("Flat key underside", plane=Plane.XY,
-                    offset=bottom_mm) as trim:
-            Rectangle2D(width_mm, self.clamp_length_mm)
-        return body - trim.extrude(
-            (self.opening_side_margin_mm + self.wall_mm
-             + WOOD_SIDE_CLEARANCE_MM) * self.dovetail_draft_ratio
-            + GUIDE_CUT_EXTENSION_MM,
-            dir=Direction.NEGATIVE,
-        )
 
 
 @component
@@ -455,12 +445,18 @@ def _socket_dovetail(name, x_mm, center_y_mm, bottom_mm, top_mm,
     with Sketch(name, plane=Plane.YZ, offset=x_mm) as section:
         Path2D([
             Start(center_y_mm - lower_half, bottom_mm),
-            Right(2 * lower_half),
-            LineTo(center_y_mm + upper_half_mm, top_mm),
-            Left(2 * upper_half_mm),
-            Close(),
+            Right(2 * lower_half, name="bottom"),
+            LineTo(center_y_mm + upper_half_mm, top_mm, name="right_flank"),
+            Left(2 * upper_half_mm, name="top"),
+            Close(name="left_flank"),
         ])
-    return section.extrude(depth_mm, dir=Direction.NEGATIVE, taper_deg=taper_deg)
+    cutter = section.extrude(depth_mm, dir=Direction.NEGATIVE)
+    return cutter.draft(
+        angle_deg=-taper_deg,
+        faces=(cutter.segments["right_flank"], cutter.segments["left_flank"]),
+        neutral_plane=Plane.YZ.move(x=x_mm),
+        pull=-Axis.X,
+    )
 
 
 model = AcrylicLetterClamp()
