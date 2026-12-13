@@ -1,20 +1,21 @@
 """BusPrint clamp geometry at the corresponding PCB end, before lettering."""
 from cbpf import *
+import busprint_dimensions as dimensions
 
 
 class _ClampGeometry:
-    pcb_width_mm = 25
-    pcb_thickness_mm = 1.65
-    base_thickness_mm = 2
-    spacer_height_mm = 2
+    pcb_width_mm = dimensions.PCB_WIDTH_MM
+    pcb_thickness_mm = dimensions.PCB_THICKNESS_MM
+    base_thickness_mm = dimensions.BASE_THICKNESS_MM
+    spacer_height_mm = dimensions.SPACER_HEIGHT_MM
     top_thickness_mm = 5.35
-    end_extension_mm = 9
+    end_extension_mm = dimensions.END_EXTENSION_MM
     side_wall_mm = 3
-    pcb_hole_inset_mm = 4
-    hole_y_offset_mm = -0.5
-    outer_hole_offset_mm = 3.5
-    outer_hole_pitch_mm = 12
-    outer_boss_diameter_mm = 7
+    pcb_hole_inset_mm = dimensions.PCB_HOLE_INSET_MM
+    hole_y_offset_mm = dimensions.HOLE_Y_OFFSET_MM
+    outer_hole_offset_mm = dimensions.OUTER_HOLE_OFFSET_MM
+    outer_hole_pitch_mm = dimensions.OUTER_HOLE_PITCH_MM
+    outer_boss_diameter_mm = dimensions.OUTER_BOSS_DIAMETER_MM
     clearance_mm = 0.3
     ear_diameter_mm = 10
     pcb_overlap_mm = 10

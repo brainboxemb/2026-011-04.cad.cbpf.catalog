@@ -1,25 +1,26 @@
 """BusPrint mounting base, in its installed XY frame."""
 from cbpf import *
+import busprint_dimensions as dimensions
 
 
 @component
 class BusPrintBase:
-    pcb_length_mm = 64
-    pcb_width_mm = 25
-    base_thickness_mm = 2
-    spacer_height_mm = 2
-    end_extension_mm = 9
-    pcb_hole_inset_mm = 4
-    hole_y_offset_mm = -0.5
-    outer_hole_offset_mm = 3.5
-    outer_hole_pitch_mm = 12
-    inner_boss_diameter_mm = 8
-    outer_boss_diameter_mm = 7
-    mounting_bore_mm = 3.4
-    rj45_length_mm = 18
-    rj45_width_mm = 14
-    rj45_gap_mm = 10
-    rj45_y_offset_mm = 0.5
+    pcb_length_mm = dimensions.PCB_LENGTH_MM
+    pcb_width_mm = dimensions.PCB_WIDTH_MM
+    base_thickness_mm = dimensions.BASE_THICKNESS_MM
+    spacer_height_mm = dimensions.SPACER_HEIGHT_MM
+    end_extension_mm = dimensions.END_EXTENSION_MM
+    pcb_hole_inset_mm = dimensions.PCB_HOLE_INSET_MM
+    hole_y_offset_mm = dimensions.HOLE_Y_OFFSET_MM
+    outer_hole_offset_mm = dimensions.OUTER_HOLE_OFFSET_MM
+    outer_hole_pitch_mm = dimensions.OUTER_HOLE_PITCH_MM
+    inner_boss_diameter_mm = dimensions.INNER_BOSS_DIAMETER_MM
+    outer_boss_diameter_mm = dimensions.OUTER_BOSS_DIAMETER_MM
+    mounting_bore_mm = dimensions.MOUNTING_BORE_MM
+    rj45_length_mm = dimensions.RJ45_LENGTH_MM
+    rj45_width_mm = dimensions.RJ45_WIDTH_MM
+    rj45_gap_mm = dimensions.RJ45_GAP_MM
+    rj45_y_offset_mm = dimensions.RJ45_Y_OFFSET_MM
     notch_width_mm = 20
     notch_depth_mm = 14
 
