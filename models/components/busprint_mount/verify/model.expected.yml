@@ -1,0 +1,42 @@
+# Independently derived from the source dimensions, not the candidate output.
+tolerance_mm: 0.0001
+tolerance_mm3: 0.01
+bodies:
+  - closed: true
+    minimum: [-41, -12.5, 0]
+    maximum: [41, 12.5, 4]
+    volume_mm3: 3003.0371434285585
+holes:
+  radius_mm: 1.7
+  centers: [[-28,-0.5],[28,-0.5],[-35.5,-6],[-35.5,6],[35.5,-6],[35.5,6]]
+cylindrical_walls:
+  - center_mm: [-28,-0.5]
+    radius_mm: 1.7
+    z_interval_mm: [0, 4]
+    through: true
+  - center_mm: [28,-0.5]
+    radius_mm: 1.7
+    z_interval_mm: [0, 4]
+    through: true
+  - center_mm: [-35.5,-6]
+    radius_mm: 1.7
+    z_interval_mm: [0, 4]
+    through: true
+  - center_mm: [-35.5,6]
+    radius_mm: 1.7
+    z_interval_mm: [0, 4]
+    through: true
+  - center_mm: [35.5,-6]
+    radius_mm: 1.7
+    z_interval_mm: [0, 4]
+    through: true
+  - center_mm: [35.5,6]
+    radius_mm: 1.7
+    z_interval_mm: [0, 4]
+    through: true
+parameters:
+  pcb_length_mm: {unit: mm, value: 64}
+  pcb_width_mm: {unit: mm, value: 25}
+  base_thickness_mm: {unit: mm, value: 2}
+  spacer_height_mm: {unit: mm, value: 2}
+  mounting_bore_mm: {unit: mm, value: 3.4}
