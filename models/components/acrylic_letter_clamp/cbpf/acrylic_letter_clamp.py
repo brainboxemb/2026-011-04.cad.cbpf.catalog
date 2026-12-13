@@ -651,7 +651,9 @@ class SideClampJaw:
         root_half = SIDE_GUIDE_ROOT_HALF_MM - SIDE_GUIDE_SLOPE * ACRYLIC_CLEARANCE_MM - ACRYLIC_CLEARANCE_MM
         neck_half = SIDE_GUIDE_MOUTH_HALF_MM - SIDE_GUIDE_SLOPE * ACRYLIC_CLEARANCE_MM - ACRYLIC_CLEARANCE_MM
         lip_inner = self.wood_width_mm / 2 - LIP_OVERLAP_MM
-        lip_bottom = z + self.wall_mm + self.acrylic_thickness_mm + ACRYLIC_CLEARANCE_MM
+        # The lip follows the acrylic support, not the guide center.
+        lip_bottom = (self.wood_thickness_mm + self.wall_mm
+                      + self.acrylic_thickness_mm + ACRYLIC_CLEARANCE_MM)
         lip_top = lip_bottom + LIP_THICKNESS_MM
         with Sketch("Side sliding jaw", plane=Plane.XZ) as section:
             Path2D([
