@@ -3,7 +3,10 @@ import unittest
 
 import yaml
 
-from cad_model_pages.verify import _extra_source_files, _metadata_for_variant
+from cad_model_pages.verify import (
+    MODEL_MATURITIES, MODEL_STATUSES, PagesVerificationError,
+    _extra_source_files, _metadata_for_variant,
+)
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -77,6 +80,8 @@ class SiteContractTests(unittest.TestCase):
                 continue
             model_path = ci_path.with_name("model.yml")
             root = yaml.safe_load(model_path.read_text(encoding="utf-8"))
+            self.assertIn(root.get("status"), MODEL_STATUSES)
+            self.assertIn(root.get("maturity"), MODEL_MATURITIES)
             for entry in ci.get("variants", [{"id": ci["id"]}]):
                 variant_id = entry["id"]
                 with self.subTest(model=ci_path.parent.name, variant=variant_id):
@@ -92,10 +97,49 @@ class SiteContractTests(unittest.TestCase):
         adapter = (SITE / "content/models/_content.gotmpl").read_text(
             encoding="utf-8"
         )
-        self.assertIn('slice "title" "tagline" "description" "parameters" "stages"', adapter)
+        self.assertIn('slice "title" "tagline" "description" "parameters" "stages" "status" "maturity"', adapter)
         self.assertIn('not (isset $variantMeta $key)', adapter)
         self.assertIn('isset $rootMeta $key', adapter)
         self.assertIn('merge (dict $key (index $rootMeta $key)) $meta', adapter)
+
+    def test_classification_inheritance_and_override(self):
+        path = Path("model.yml")
+        root = {"status": "concept", "maturity": "low", "variants": {
+            "standard": {}, "printed": {"status": "printed"},
+            "refined": {"maturity": "high"},
+        }}
+        for variant, status, maturity in (
+            ("standard", "concept", "low"), ("printed", "printed", "low"),
+            ("refined", "concept", "high"),
+        ):
+            metadata = _metadata_for_variant(root, variant, path)
+            self.assertEqual((metadata["status"], metadata["maturity"]), (status, maturity))
+
+    def test_classification_rejects_invalid_values_and_allows_legacy_absence(self):
+        path = Path("model.yml")
+        for status in MODEL_STATUSES:
+            for maturity in MODEL_MATURITIES:
+                _metadata_for_variant({"status": status, "maturity": maturity}, "model", path)
+        for root in (
+            {"status": "built", "maturity": "low"},
+            {"status": "concept", "maturity": "complete"},
+            {"status": "concept"},
+            {"status": "wip", "maturity": "low", "variants": {"model": {"status": None}}},
+        ):
+            with self.subTest(root=root), self.assertRaises(PagesVerificationError):
+                _metadata_for_variant(root, "model", path)
+        self.assertEqual(_metadata_for_variant({"title": "Legacy"}, "model", path),
+                         {"title": "Legacy"})
+
+    def test_classification_is_rendered_separately_from_build_state(self):
+        partial = (SITE / "layouts/partials/cad/model-classification.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("data-cad-model-status", partial)
+        self.assertIn("data-cad-model-maturity", partial)
+        for template in ("layouts/partials/cad/model-card.html", "layouts/models/single.html"):
+            self.assertIn('partial "cad/model-classification.html"',
+                          (SITE / template).read_text(encoding="utf-8"))
 
     def test_supplementary_sources_are_metadata_driven(self):
         adapter = (SITE / "content/models/_content.gotmpl").read_text(
