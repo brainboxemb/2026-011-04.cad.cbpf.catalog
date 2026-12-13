@@ -29,3 +29,7 @@ Independent reference: both nominal count states and the two additional edited s
 ## Side Dovetail variant
 
 The second variant uses one continuous side guide per side. The frame width is 74.4 mm and the assembled jaw width is 80.8 mm. The independent geometry checks five closed solids, the same wood and character dimensions, zero pairwise intersections and longitudinal insertion at nine offsets. The side-specific expected YAML checks rail extension 4 → 5 → 4 mm and saved reopening, with the same dimensional and volume limits. Side jaws remain sharp in this first review; neither longitudinal retention nor printed fit is proven.
+
+
+### Raised side rails
+The initial flat rail passed SolidCraft CI 49148859393: both variants, all eight declared edits and eight reopens. Its groove leaves only 0.6 mm above and below the root. Raise the side rail by 2 mm outside the wood and move the guide center from Z10 to Z11. The top support stays at Z13; the overall jaw height and width do not change. Nominal root wall becomes 1.6 mm above and below (before edge rounds). Independent CadQuery 2.8.0 reference passed five closed solids, ten zero pairwise intersections and nine insertion samples for extension 4 and 5 mm. Frame volumes 9576.470008485096 and 10472.401335900107 mm³; each jaw 2894.4 and 3002.4 mm³ respectively. Frame top Z15, jaw bottom Z8.866666666666667. Existing tolerances unchanged. This is not a strength verification; longitudinal locking and physical fit remain open.

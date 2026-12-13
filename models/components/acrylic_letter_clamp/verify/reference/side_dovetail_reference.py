@@ -6,18 +6,25 @@ import cadquery as cq
 from fontTools.ttLib import TTFont
 
 
-def frame(extension):
-    # Integral side rails extend outward between Z7 and Z13.
+def frame(extension, rise=2):
+    # Raised side rails extend outward between Z7 and Z15.
     left = [
         (-33.2, -3.2), (-27, -3.2), (-26, -1.7), (-26, -0.2),
         (-30.2, -0.2), (-30.2, 2.7), (-30, 3.2), (-30, 4.7),
         (-30.2, 5.2), (-30.2, 10),
     ]
     right = [(-x, z) for x, z in reversed(left)]
+    mouth = 33.2 + extension
     section = left + right + [
-        (33.2, 7), (33.2 + extension, 7), (33.2 + extension, 13),
-        (-33.2 - extension, 13), (-33.2 - extension, 7), (-33.2, 7),
+        (33.2, 7), (mouth, 7), (mouth, 13 + rise),
+        (33.2, 13 + rise), (33.2, 13), (-33.2, 13),
+        (-33.2, 13 + rise), (-mouth, 13 + rise), (-mouth, 7), (-33.2, 7),
     ]
+    if rise == 0:
+        section = left + right + [
+            (33.2, 7), (mouth, 7), (mouth, 13),
+            (-mouth, 13), (-mouth, 7), (-33.2, 7),
+        ]
     body = cq.Workplane("XZ").polyline(section).close().extrude(28, both=True).edges().fillet(0.2)
     tip = 3 * math.sqrt(2)
     side = [(tip, 0), (10, -7), (24, -7), (24, 7), (10, 7)]
@@ -35,28 +42,30 @@ def frame(extension):
         )
     mouth = 33.2 + extension
     root = mouth - 3
+    z = 10 + rise / 2
     for sign in (-1, 1):
         points = [
-            (sign * root, 7.6),
-            (sign * (mouth + 1), 10 - 1.4 + 1 / 3),
-            (sign * (mouth + 1), 10 + 1.4 - 1 / 3),
-            (sign * root, 12.4),
+            (sign * root, z - 2.4),
+            (sign * (mouth + 1), z - 1.4 + 1 / 3),
+            (sign * (mouth + 1), z + 1.4 - 1 / 3),
+            (sign * root, z + 2.4),
         ]
         body = body.cut(cq.Workplane("XZ").polyline(points).close().extrude(29, both=True))
     return body
 
 
-def jaw(extension):
+def jaw(extension, rise=2):
     mouth = 33.2 + extension
     inner = mouth - 3 + 0.2
     face = mouth + 0.2
     inner_half = 2.4 - 0.2 / 3 - 0.2
     neck_half = 1.4 - 0.2 / 3 - 0.2
+    z = 10 + rise / 2
     points = [
-        (inner, 10 - inner_half), (face, 10 - neck_half),
-        (face + 3, 10 - neck_half), (face + 3, 18.2),
+        (inner, z - inner_half), (face, z - neck_half),
+        (face + 3, z - neck_half), (face + 3, 18.2),
         (28, 18.2), (28, 16.2), (face, 16.2),
-        (face, 10 + neck_half), (inner, 10 + inner_half),
+        (face, z + neck_half), (inner, z + inner_half),
     ]
     return cq.Workplane("XZ").polyline(points).close().extrude(27, both=True)
 
@@ -73,15 +82,15 @@ def letter():
     return cq.Workplane("XY", origin=(0, 0, 13)).polyline(poly).close().extrude(3)
 
 
-def check(extension):
-    base = frame(extension)
-    right = jaw(extension)
+def check(extension, rise):
+    base = frame(extension, rise)
+    right = jaw(extension, rise)
     left = right.rotate((0, 0, 0), (0, 0, 1), 180)
     wood = cq.Workplane("XY").box(60, 100, 10, centered=(True, True, False))
     acrylic = letter()
     parts = [("frame", base), ("right", right), ("left", left),
              ("wood", wood), ("letter", acrylic)]
-    print("extension", extension)
+    print("extension", extension, "rise", rise)
     for name, part in parts:
         shape = part.val()
         bounds = shape.BoundingBox()
@@ -99,5 +108,5 @@ def check(extension):
 
 
 if __name__ == "__main__":
-    for value in (2, 3, 4, 5):
-        check(value)
+    for extension, rise in ((4, 0), (4, 2), (5, 2), (4, 1.5)):
+        check(extension, rise)

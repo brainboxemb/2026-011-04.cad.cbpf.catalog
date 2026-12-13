@@ -24,6 +24,7 @@ LIP_OVERLAP_MM = 2
 LIP_THICKNESS_MM = 2
 ACRYLIC_CLEARANCE_MM = 0.2
 SIDE_GUIDE_DEPTH_MM = 3
+SIDE_RAIL_RISE_MM = 2
 SIDE_GUIDE_ROOT_HALF_MM = 2.4
 SIDE_GUIDE_MOUTH_HALF_MM = 1.4
 SIDE_GUIDE_SLOPE = (SIDE_GUIDE_ROOT_HALF_MM - SIDE_GUIDE_MOUTH_HALF_MM) / SIDE_GUIDE_DEPTH_MM
@@ -523,8 +524,10 @@ class SideBaseClamp:
                 LineTo(-inner, self.wood_thickness_mm),
                 Right(inner),
                 Up(self.wall_mm),
-                Left(outer + self.rail_extension_mm),
-                Down(2 * self.wall_mm),
+                Left(outer),
+                Up(SIDE_RAIL_RISE_MM),
+                Left(self.rail_extension_mm),
+                Down(2 * self.wall_mm + SIDE_RAIL_RISE_MM),
                 Right(self.rail_extension_mm),
                 Close(),
             ])
@@ -604,7 +607,7 @@ class SideBaseClamp:
         # Sliding direction is Y, along the wooden slat.
         mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm + self.rail_extension_mm
         root = mouth - SIDE_GUIDE_DEPTH_MM
-        z = self.wood_thickness_mm
+        z = self.wood_thickness_mm + SIDE_RAIL_RISE_MM / 2
         root_half = SIDE_GUIDE_ROOT_HALF_MM
         outer_half = SIDE_GUIDE_MOUTH_HALF_MM - SIDE_GUIDE_SLOPE * GUIDE_CUT_EXTENSION_MM
         with Sketch("Longitudinal side guides", plane=Plane.XZ) as section:
@@ -644,7 +647,7 @@ class SideClampJaw:
         mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm + self.rail_extension_mm
         face = mouth + ACRYLIC_CLEARANCE_MM
         root = mouth - SIDE_GUIDE_DEPTH_MM + ACRYLIC_CLEARANCE_MM
-        z = self.wood_thickness_mm
+        z = self.wood_thickness_mm + SIDE_RAIL_RISE_MM / 2
         root_half = SIDE_GUIDE_ROOT_HALF_MM - SIDE_GUIDE_SLOPE * ACRYLIC_CLEARANCE_MM - ACRYLIC_CLEARANCE_MM
         neck_half = SIDE_GUIDE_MOUTH_HALF_MM - SIDE_GUIDE_SLOPE * ACRYLIC_CLEARANCE_MM - ACRYLIC_CLEARANCE_MM
         lip_inner = self.wood_width_mm / 2 - LIP_OVERLAP_MM
