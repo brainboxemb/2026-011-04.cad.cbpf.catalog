@@ -28,7 +28,6 @@ TRANSVERSE_KEY_PITCH_MM = 20
 VERTICAL_TAIL_MOUTH_HALF_MM = 2.4
 VERTICAL_TAIL_SLOPE = 0.4
 VERTICAL_SOCKET_FLOOR_DROP_MM = 0.8
-VERTICAL_TAIL_SIDE_CLEARANCE_MM = 0.24
 SIDE_RAIL_RISE_MM = 2
 SIDE_GUIDE_ROOT_HALF_MM = 2.4
 SIDE_GUIDE_MOUTH_HALF_MM = 1.4
@@ -178,6 +177,7 @@ class TransverseAcrylicLetterClamp:
     wood_length_mm = 100
     clamp_length_mm = 56
     rail_extension_mm = 4
+    dovetail_side_clearance_mm = 0.24
     brace_station_mm = 10
     wall_mm = 3
     underlap_mm = 4
@@ -211,6 +211,7 @@ class TransverseAcrylicLetterClamp:
             acrylic_thickness_mm=self.acrylic_thickness_mm,
             clamp_length_mm=self.clamp_length_mm,
             rail_extension_mm=self.rail_extension_mm,
+            dovetail_side_clearance_mm=self.dovetail_side_clearance_mm,
             fillet_radius_mm=self.fillet_radius_mm,
             name="Right Jaw",
         )
@@ -648,6 +649,7 @@ class TransverseClampJaw:
     acrylic_thickness_mm = 3
     clamp_length_mm = 56
     rail_extension_mm = 4
+    dovetail_side_clearance_mm = 0.24
     fillet_radius_mm = 0.2
 
     def build(self):
@@ -682,7 +684,8 @@ class TransverseClampJaw:
         rail_top = self.wood_thickness_mm + self.wall_mm + SIDE_RAIL_RISE_MM
         bottom = (self.wood_thickness_mm - VERTICAL_SOCKET_FLOOR_DROP_MM
                   + ACRYLIC_CLEARANCE_MM)
-        neck_half = VERTICAL_TAIL_MOUTH_HALF_MM - VERTICAL_TAIL_SIDE_CLEARANCE_MM
+        # Horizontal clearance per flank; the socket stays unchanged.
+        neck_half = VERTICAL_TAIL_MOUTH_HALF_MM - self.dovetail_side_clearance_mm
         foot_half = neck_half + (rail_top - bottom) * VERTICAL_TAIL_SLOPE
         top = (self.wood_thickness_mm + self.wall_mm + self.acrylic_thickness_mm
                + ACRYLIC_CLEARANCE_MM + GUIDE_KEY_TOP_OVERLAP_MM)

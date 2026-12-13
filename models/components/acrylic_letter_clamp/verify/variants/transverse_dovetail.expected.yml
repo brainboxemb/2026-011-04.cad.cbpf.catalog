@@ -48,6 +48,7 @@ parameters:
   wood_length_mm: {unit: mm, value: 100}
   clamp_length_mm: {unit: mm, value: 56}
   rail_extension_mm: {unit: mm, value: 4}
+  dovetail_side_clearance_mm: {unit: mm, value: 0.24}
   brace_station_mm: {unit: mm, value: 10}
   wall_mm: {unit: mm, value: 3}
   underlap_mm: {unit: mm, value: 4}
@@ -87,4 +88,21 @@ edits:
         volume_mm3: 1469.550322932635
   - name: fillet_radius_mm
     value: 0.2
+    placement_changes: {}
+  - name: dovetail_side_clearance_mm
+    value: 0.16
+    placement_changes:
+      Right Jaw:
+        volume_mm3: 1480.4561150019463
+      Left Jaw:
+        volume_mm3: 1480.4561150019463
+  - name: dovetail_side_clearance_mm
+    value: 0.32
+    placement_changes:
+      Right Jaw:
+        volume_mm3: 1455.6497150019459
+      Left Jaw:
+        volume_mm3: 1455.6497150019459
+  - name: dovetail_side_clearance_mm
+    value: 0.24
     placement_changes: {}

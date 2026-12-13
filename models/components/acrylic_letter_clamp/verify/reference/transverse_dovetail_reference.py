@@ -29,10 +29,13 @@ def female(x, y):
     ]).close()
 
 
-def male(x, y):
+def male(x, y, clearance):
+    # Clearance measured along Y, at equal Z, not normal to the flank.
+    neck = 2.4 - clearance
+    foot = neck + (15 - 9.4) * 0.4
     return cq.Workplane("YZ", origin=(x, 0, 0)).polyline([
-        (y - 4.4, 9.4), (y + 4.4, 9.4), (y + 2.16, 15),
-        (y + 2.16, 16.7), (y - 2.16, 16.7), (y - 2.16, 15),
+        (y - foot, 9.4), (y + foot, 9.4), (y + neck, 15),
+        (y + neck, 16.7), (y - neck, 16.7), (y - neck, 15),
     ]).close()
 
 
@@ -45,24 +48,24 @@ def frame(extension, radius):
     return body.edges().fillet(radius)
 
 
-def jaw(extension, radius):
+def jaw(extension, radius, clearance=0.24):
     mouth = 33.2 + extension
     body = cq.Workplane("XY", origin=((28 + mouth) / 2, 0, 16.2)).box(
         mouth - 28, 54, 2, centered=(True, True, False))
     for y in (-20, 0, 20):
-        body = body.union(male(mouth, y).extrude(-(extension - .2)))
+        body = body.union(male(mouth, y, clearance).extrude(-(extension - .2)))
     return body.edges().fillet(radius)
 
 
-def check(extension, radius):
+def check(extension, radius, clearance=0.24):
     base = frame(extension, radius)
-    right = jaw(extension, radius)
+    right = jaw(extension, radius, clearance)
     left = right.rotate((0, 0, 0), (0, 0, 1), 180)
     wood = cq.Workplane("XY").box(60, 100, 10, centered=(True, True, False))
     acrylic = letter()
     parts = [("frame", base), ("right", right), ("left", left),
              ("wood", wood), ("letter", acrylic)]
-    print("CASE", extension, radius)
+    print("CASE", extension, radius, clearance)
     for name, part in parts:
         shape = part.val()
         b = shape.BoundingBox()
@@ -81,9 +84,10 @@ def check(extension, radius):
     swept = cq.Workplane("XY", origin=((28 + mouth + 10) / 2, 0, 16)).box(
         mouth + 10 - 28, 54, 2.2, centered=(True, True, False))
     for y in (-20, 0, 20):
-        swept = swept.union(male(mouth + 10, y).extrude(-(extension - .2 + 10)))
+        swept = swept.union(male(mouth + 10, y, clearance).extrude(-(extension - .2 + 10)))
         collar = cq.Workplane("XY", origin=((33.4 + mouth + 10) / 2, y, 14.9)).box(
-            mouth + 10 - 33.4, 4.4, .2, centered=(True, True, False))
+            mouth + 10 - 33.4, 2 * (2.4 - clearance) + 0.08, .2,
+            centered=(True, True, False))
         swept = swept.union(collar)
     assert abs(right.cut(swept).val().Volume()) <= 1e-7
     for part in fixed:
@@ -95,3 +99,5 @@ def check(extension, radius):
 if __name__ == "__main__":
     for extension, radius in ((4, .2), (5, .2), (4, .15)):
         check(extension, radius)
+    for clearance in (0.16, 0.32):
+        check(4, 0.2, clearance)

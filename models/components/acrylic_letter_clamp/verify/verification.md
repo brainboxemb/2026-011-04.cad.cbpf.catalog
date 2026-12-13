@@ -63,7 +63,8 @@ The visible joint lies in YZ, with insertion along X. Each socket is 4.8 mm
 wide at the Z15 mouth and 9.44 mm wide at the Z9.2 floor. The corresponding
 tooth is 4.32 mm wide at the neck and 8.8 mm wide at the Z9.4 foot.
 The nominal inner-face and floor clearances are 0.2 mm. The lateral
-clearance per side at equal elevations is 0.24 mm. The outer faces of both
+clearance per side at equal elevations is 0.24 mm by default. The editable
+`dovetail_side_clearance_mm` changes only the male neck and foot widths. The outer faces of both
 parts are flush; there is no wall over the dovetails. The 54 mm retaining
 lip is at Z16.2–18.2 with 2 mm letter overlap. Nominal assembled width is
 74.4 mm. Both printed parts receive one final R0.2 round on every edge.
@@ -76,9 +77,10 @@ lip is at Z16.2–18.2 with 2 mm letter overlap. Nominal assembled width is
 | TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 9858.239500205764 mm³ and each jaw 1469.550322932635 mm³; save and reopen both states. |
 | TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The swept envelope must contain the rounded jaw and have zero intersection with fixed components. |
 | TD-06 | With the jaw inserted, a direct upward 1 mm displacement must intersect the frame by more than 0.01 mm³, confirming the geometric undercut. This is not a mechanical load test. |
+| TD-07 | At 4 mm extension and R0.2, edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16 mm is 1480.456115 mm³; at 0.32 mm it is 1455.649715 mm³. Frame, wood, letter, placement bounds and linked jaws remain unchanged. Apply TD-05 and TD-06 to both additional independent reference states. |
 
 Independent reference: `reference/transverse_dovetail_reference.py` (CadQuery 2.8.0).
-Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The three
+Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The five
 specified configurations are checked; no unrestricted parameter range
 is claimed. Outward removal along X remains possible. Printed fit,
 mechanical loads, wear and locking remain open.
