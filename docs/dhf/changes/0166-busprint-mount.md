@@ -129,3 +129,7 @@ Run [49088786603](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/ac
 The two clamps passed independent letter volume, engraving-floor and bore checks at edited size and depth. The installed assembly retained its exact reference intersections and named Exploded presentation while the PCB length changed and after reopen. This verifies the provisional DejaVu Sans Bold geometry, not the original Arial/Arimo glyph contours.
 
 All owners remain WIP, Low maturity and process-disabled. No TEST publication, dependency change or DEV integration. Remaining review: lettering approval or runtime #54, original reference interference disposition, the original 0.1 mm clamp-seat difference, and visual inspection of generated model outputs. The pattern limitation is tracked in CBPF #475; the four spherical relief cuts are explicitly authored with symbolic positions using the public API.
+
+## TEST publication checkpoint
+
+Owner requested TEST review. Candidate-only activation and explicit TEST output at 2a569067e11ac27ec26d97e3fa219879de1ccf14 passed CI 49089861997 and trusted TEST publication 49089943872. All seven generated targets are present on build/test. Pages run 49089992842 failed in the stable verifier because the new owner metadata omitted the required parameters summary. Add that presentation field to all three owners, preserving geometry, acceptance tolerances, WIP and Low classification. Request TEST again through the same trusted route; no direct generated-site edits or source merge.
