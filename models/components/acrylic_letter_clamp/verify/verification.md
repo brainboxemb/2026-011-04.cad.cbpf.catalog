@@ -56,16 +56,29 @@ states, not accepted dimensions. Actual snap fit, longitudinal locking,
 mechanical loads, wear and printed tolerances remain open.
 
 
-## Transverse Side Dovetail variant
+## Vertical Side Dovetail variant
 
-Three straight trapezoidal keys enter blind sockets in each exterior rail along X. The female profiles lie in YZ at Y−20, 0 and +20. At 4 mm extension the right sockets span X34.2–37.2; the left side is reflected. The section is 8 mm wide at Z8.6 and 5.6 mm wide at Z13.4. The male profile is 7.4 mm wide at Z8.8 and 5.2 mm at Z13.2, with nominal 0.2 mm clearance at the socket floor. The jaws extend down to Z8. The 56 mm frame, 54 mm jaws, letter support Z13 and 80.8 mm assembled width are retained. The final round is R0.2 on all frame and jaw edges.
+The three downward teeth mate with top-open sockets at Y -20, 0 and +20.
+The visible joint lies in YZ, with insertion along X. Each socket is 4.8 mm
+wide at the Z15 mouth and 9.44 mm wide at the Z9.2 floor. The corresponding
+tooth is 4.32 mm wide at the neck and 8.8 mm wide at the Z9.4 foot.
+The nominal inner-face and floor clearances are 0.2 mm. The lateral
+clearance per side at equal elevations is 0.24 mm. The outer faces of both
+parts are flush; there is no wall over the dovetails. The 54 mm retaining
+lip is at Z16.2–18.2 with 2 mm letter overlap. Nominal assembled width is
+74.4 mm. Both printed parts receive one final R0.2 round on every edge.
 
 | Check | Method and expected result |
 |---|---|
 | TD-01 | Five closed solids, linked jaws, same wood and letter; bounds in `variants/transverse_dovetail.expected.yml`. |
-| TD-02 | Independent nominal frame 10258.579495697182 mm³ and each jaw 2914.124613467679 mm³. |
-| TD-03 | Edit extension 4→5→4 mm; at 5 mm frame 11154.510823111488 mm³ and each jaw 3022.0902771743445 mm³; save and reopen both states. |
-| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 10262.533751036704 mm³ and each jaw 2915.413640951632 mm³; save and reopen both states. |
-| TD-05 | At all stated configurations, zero positive-volume intersections and eight sampled X insertion positions (10,6,4,3,2,1,0.5,0 mm). Independent reference `reference/transverse_dovetail_reference.py`. The continuous swept envelope over X offsets 0–10 mm must contain the rounded jaw and have zero intersection with fixed components. |
+| TD-02 | Independent nominal frame 9853.75038528328 mm³ and each jaw 1468.0529150151315 mm³. |
+| TD-03 | Edit extension 4→5→4 mm; at 5 mm frame 10501.905712696544 mm³, each jaw 1701.7103105896058 mm³, width 76.4 mm; save and reopen both states. |
+| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 9858.239500205764 mm³ and each jaw 1469.550322932635 mm³; save and reopen both states. |
+| TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The swept envelope must contain the rounded jaw and have zero intersection with fixed components. |
+| TD-06 | With the jaw inserted, a direct upward 1 mm displacement must intersect the frame by more than 0.01 mm³, confirming the geometric undercut. This is not a mechanical load test. |
 
-Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. Straight profiles do not prevent outward withdrawal along X. The exact final geometry, physical retention, print fit and strength remain WIP.
+Independent reference: `reference/transverse_dovetail_reference.py` (CadQuery 2.8.0).
+Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The three
+specified configurations are checked; no unrestricted parameter range
+is claimed. Outward removal along X remains possible. Printed fit,
+mechanical loads, wear and locking remain open.

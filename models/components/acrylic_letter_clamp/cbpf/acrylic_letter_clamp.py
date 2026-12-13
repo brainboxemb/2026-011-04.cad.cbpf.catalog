@@ -25,12 +25,10 @@ LIP_THICKNESS_MM = 2
 ACRYLIC_CLEARANCE_MM = 0.2
 SIDE_GUIDE_DEPTH_MM = 3
 TRANSVERSE_KEY_PITCH_MM = 20
-TRANSVERSE_SOCKET_HALF_HEIGHT_MM = 2.4
-TRANSVERSE_SOCKET_LOWER_HALF_MM = 4
-TRANSVERSE_SOCKET_UPPER_HALF_MM = 2.8
-TRANSVERSE_KEY_LOWER_HALF_MM = 3.7
-TRANSVERSE_KEY_UPPER_HALF_MM = 2.6
-TRANSVERSE_JAW_BOTTOM_OFFSET_MM = 2
+VERTICAL_TAIL_MOUTH_HALF_MM = 2.4
+VERTICAL_TAIL_SLOPE = 0.4
+VERTICAL_SOCKET_FLOOR_DROP_MM = 0.8
+VERTICAL_TAIL_SIDE_CLEARANCE_MM = 0.24
 SIDE_RAIL_RISE_MM = 2
 SIDE_GUIDE_ROOT_HALF_MM = 2.4
 SIDE_GUIDE_MOUTH_HALF_MM = 1.4
@@ -570,7 +568,7 @@ class SideBaseClamp:
 
 @component
 class TransverseBaseClamp:
-    """Open X frame with blind transverse sockets outside the wood."""
+    """Open X frame with exposed vertical dovetails outside the wood."""
 
     wood_width_mm = 60
     wood_thickness_mm = 10
@@ -621,23 +619,28 @@ class TransverseBaseClamp:
         )
 
     def _cut_transverse_sockets(self, body):
-        # YZ profile, insertion along X. Each socket is blind in the side rail.
-        #      +-----+       Z13.4
-        #     /       \\
-        #    +---------+     Z8.6
-        mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.wall_mm + self.rail_extension_mm
-        center_z = self.wood_thickness_mm + SIDE_RAIL_RISE_MM / 2
+        # YZ: the female sockets open at the upper edge of the side rail.
+        #       |   |     narrow mouth at rail top
+        #      /     \\
+        #     +-------+   wider floor
+        # Cut across the added rail in X, leaving the original frame behind it.
+        mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
+                 + self.wall_mm + self.rail_extension_mm)
+        rail_top = self.wood_thickness_mm + self.wall_mm + SIDE_RAIL_RISE_MM
+        bottom = self.wood_thickness_mm - VERTICAL_SOCKET_FLOOR_DROP_MM
+        depth = self.rail_extension_mm + GUIDE_CUT_EXTENSION_MM
         outer = mouth + GUIDE_CUT_EXTENSION_MM
-        depth = SIDE_GUIDE_DEPTH_MM + GUIDE_CUT_EXTENSION_MM
-        right = _transverse_socket_row("Right socket row", outer, center_z, depth, Direction.NEGATIVE)
+        right = _vertical_socket_row("Right vertical dovetails", outer, bottom,
+                                     rail_top, depth, Direction.NEGATIVE)
         body = body - right
-        left = _transverse_socket_row("Left socket row", -outer, center_z, depth, Direction.POSITIVE)
+        left = _vertical_socket_row("Left vertical dovetails", -outer, bottom,
+                                    rail_top, depth, Direction.POSITIVE)
         return body - left
 
 
 @component
 class TransverseClampJaw:
-    """A retaining lip with three keys entering the side rail along X."""
+    """Upper retaining lip with three exposed downward dovetail teeth."""
 
     wood_width_mm = 60
     wood_thickness_mm = 10
@@ -648,49 +651,56 @@ class TransverseClampJaw:
     fillet_radius_mm = 0.2
 
     def build(self):
-        jaw = self._build_retaining_arm()
-        jaw = self._add_transverse_keys(jaw)
+        jaw = self._build_retaining_lip()
+        jaw = self._add_vertical_teeth(jaw)
         return jaw.fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
-    def _build_retaining_arm(self):
-        face = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
-                + self.wall_mm + self.rail_extension_mm + ACRYLIC_CLEARANCE_MM)
-        bottom = self.wood_thickness_mm - TRANSVERSE_JAW_BOTTOM_OFFSET_MM
-        lip_inner = self.wood_width_mm / 2 - LIP_OVERLAP_MM
-        lip_bottom = (self.wood_thickness_mm + self.wall_mm
-                      + self.acrylic_thickness_mm + ACRYLIC_CLEARANCE_MM)
-        with Sketch("Transverse retaining arm", plane=Plane.XZ) as section:
-            Path2D([
-                Start(face, bottom),
-                Right(self.wall_mm),
-                Up(lip_bottom + LIP_THICKNESS_MM - bottom),
-                Left(face + self.wall_mm - lip_inner),
-                Down(LIP_THICKNESS_MM),
-                Right(face - lip_inner),
-                Close(),
-            ])
-        return section.extrude(
-            self.clamp_length_mm - 2 * JAW_END_MARGIN_MM, dir=Direction.BOTH,
-        )
+    def _build_retaining_lip(self):
+        # The lip stops flush with the outside of the frame.
+        # No continuous vertical wall covers the mating dovetails.
+        mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
+                 + self.wall_mm + self.rail_extension_mm)
+        inner = self.wood_width_mm / 2 - LIP_OVERLAP_MM
+        bottom = (self.wood_thickness_mm + self.wall_mm
+                  + self.acrylic_thickness_mm + ACRYLIC_CLEARANCE_MM)
+        with Sketch("Acrylic retaining lip", plane=Plane.XY, offset=bottom) as section:
+            Rectangle2D(mouth - inner,
+                        self.clamp_length_mm - 2 * JAW_END_MARGIN_MM).move(
+                x=(mouth + inner) / 2,
+            )
+        return section.extrude(LIP_THICKNESS_MM)
 
-    def _add_transverse_keys(self, jaw):
-        # YZ trapezoids overlap the arm by 0.5 mm and stop short of the socket floor.
-        face = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
-                + self.wall_mm + self.rail_extension_mm + ACRYLIC_CLEARANCE_MM)
-        center_z = self.wood_thickness_mm + SIDE_RAIL_RISE_MM / 2
-        half_height = TRANSVERSE_SOCKET_HALF_HEIGHT_MM - ACRYLIC_CLEARANCE_MM
-        # These are three fixed physical connections. A variable applied
-        # straight-contour join pattern is not supported by S159 (#475).
+    def _add_vertical_teeth(self, jaw):
+        # YZ: a narrow neck joins the lip to a wider foot.
+        #     ===============  retaining lip
+        #          |   |
+        #         /     \\
+        #        +-------+
+        # Teeth and rail have the same outer X face.
+        mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
+                 + self.wall_mm + self.rail_extension_mm)
+        rail_top = self.wood_thickness_mm + self.wall_mm + SIDE_RAIL_RISE_MM
+        bottom = (self.wood_thickness_mm - VERTICAL_SOCKET_FLOOR_DROP_MM
+                  + ACRYLIC_CLEARANCE_MM)
+        neck_half = VERTICAL_TAIL_MOUTH_HALF_MM - VERTICAL_TAIL_SIDE_CLEARANCE_MM
+        foot_half = neck_half + (rail_top - bottom) * VERTICAL_TAIL_SLOPE
+        top = (self.wood_thickness_mm + self.wall_mm + self.acrylic_thickness_mm
+               + ACRYLIC_CLEARANCE_MM + GUIDE_KEY_TOP_OVERLAP_MM)
+        # Three fixed teeth; an editable straight contour join pattern is open in #475.
         for center_y in (-TRANSVERSE_KEY_PITCH_MM, 0, TRANSVERSE_KEY_PITCH_MM):
-            with Sketch("Transverse male key", plane=Plane.YZ,
-                        offset=face + GUIDE_KEY_TOP_OVERLAP_MM) as section:
-                _transverse_profile(
-                    center_y, center_z, half_height,
-                    TRANSVERSE_KEY_LOWER_HALF_MM, TRANSVERSE_KEY_UPPER_HALF_MM,
-                )
-            key = section.extrude(SIDE_GUIDE_DEPTH_MM + GUIDE_KEY_TOP_OVERLAP_MM,
-                                  dir=Direction.NEGATIVE)
-            jaw = jaw + key
+            with Sketch("Vertical male dovetail", plane=Plane.YZ, offset=mouth) as section:
+                Path2D([
+                    Start(center_y - foot_half, bottom),
+                    Right(2 * foot_half),
+                    LineTo(center_y + neck_half, rail_top),
+                    Up(top - rail_top),
+                    Left(2 * neck_half),
+                    Down(top - rail_top),
+                    Close(),
+                ])
+            tooth = section.extrude(self.rail_extension_mm - ACRYLIC_CLEARANCE_MM,
+                                    dir=Direction.NEGATIVE)
+            jaw = jaw + tooth
         return jaw
 
 
@@ -911,23 +921,20 @@ def _build_raised_clip(*, wood_width_mm, wood_thickness_mm, clamp_length_mm,
     return section.extrude(clamp_length_mm, dir=Direction.BOTH)
 
 
-def _transverse_profile(center_y, center_z, half_height, lower_half, upper_half):
-    """Trapezoid in YZ, wide at the bottom, narrow at the top."""
-    return Path2D([
-        Start(center_y - lower_half, center_z - half_height),
-        Right(2 * lower_half),
-        LineTo(center_y + upper_half, center_z + half_height),
-        Left(2 * upper_half),
-        Close(),
-    ])
-
-
-def _transverse_socket_row(name, x, center_z, depth, direction):
-    """One finite cut through three fixed, separate YZ contours."""
+def _vertical_socket_row(name, x, bottom, rail_top, depth, direction):
+    """Three top-open female dovetail contours in the YZ plane."""
+    top = rail_top + GUIDE_CUT_EXTENSION_MM
+    lower_half = (VERTICAL_TAIL_MOUTH_HALF_MM
+                  + (rail_top - bottom) * VERTICAL_TAIL_SLOPE)
+    upper_half = (VERTICAL_TAIL_MOUTH_HALF_MM
+                  - GUIDE_CUT_EXTENSION_MM * VERTICAL_TAIL_SLOPE)
     with Sketch(name, plane=Plane.YZ, offset=x) as section:
         for center_y in (-TRANSVERSE_KEY_PITCH_MM, 0, TRANSVERSE_KEY_PITCH_MM):
-            _transverse_profile(
-                center_y, center_z, TRANSVERSE_SOCKET_HALF_HEIGHT_MM,
-                TRANSVERSE_SOCKET_LOWER_HALF_MM, TRANSVERSE_SOCKET_UPPER_HALF_MM,
-            )
+            Path2D([
+                Start(center_y - lower_half, bottom),
+                Right(2 * lower_half),
+                LineTo(center_y + upper_half, top),
+                Left(2 * upper_half),
+                Close(),
+            ])
     return section.extrude(depth, dir=direction)
