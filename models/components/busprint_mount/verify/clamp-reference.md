@@ -28,3 +28,9 @@ Check one closed solid, bounds X ±9, Y ±15.5, Z 0..11, and the three
 bore axes and wall intervals at 0.0001 mm. Verify volume at 0.01 mm³.
 These are explicitly unengraved intermediate targets, not acceptance of
 the original finished clamps. L/R engraving and comparison remain open.
+
+## Lettering reference
+
+The original OpenSCAD `text(size=5, font="Arial:style=Bold", halign="center", valign="center")` resolves to Arimo Bold on the local reference host. Independent OpenSCAD 2021.01 extrusions of the individual letters give a 4.77769 mm capital height. Their left-aligned baseline-to-centered shifts are −2.071239 mm (L), −2.448729 mm (R), and −2.33437 mm in Y. The original extrusion enters the clamp by 0.6 mm.
+
+Read the installed Arimo Bold 1.33 and Liberation Sans Bold 2.10 TrueType outlines with FontTools. Both fonts have the same L and R outline areas and bounds at the matched capital height. This is a glyph-specific local reference check, not a claim that every Arial installation uses the same outlines. The exact quadratic outline areas are 6.7609583662 mm² for L and 12.3332140834 mm² for R. OpenSCAD's faceted letter meshes have 6.7609266713 and 12.3320478907 mm³ at 1 mm thickness. The exact independent engraved volumes are 2645.4745926738833 mm³ and 2637.683068429354 mm³. Retain the 0.01 mm³ acceptance limit. The CBPF candidate uses Liberation Sans Bold and the matched baseline conversion; the managed CAD runtime must demonstrate that the font is available. If absent, do not silently substitute another font or relax the geometric checks.

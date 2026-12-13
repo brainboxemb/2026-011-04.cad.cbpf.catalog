@@ -1,4 +1,4 @@
-# Independently specified physical reference assembly, before L/R engraving.
+# Independently specified physical reference assembly, including L/R engraving.
 tolerance_mm: 0.0001
 tolerance_mm3: 0.01
 unordered_bodies: true
@@ -43,7 +43,7 @@ assembly:
         z: [0, 0, 1]
       minimum: [-41,-15.5,0]
       maximum: [-23,15.5,11]
-      volume_mm3: 2649.531167693609
+      volume_mm3: 2645.4745926738833
       closed: true
       color: "#FFA500"
     - label: "Right clamp"
@@ -57,7 +57,7 @@ assembly:
         z: [0, 0, 1]
       minimum: [23,-15.5,0]
       maximum: [41,15.5,11]
-      volume_mm3: 2645.0829968794224
+      volume_mm3: 2637.683068429354
       closed: true
       color: "#FFA500"
     - label: "PCB reference"
@@ -339,4 +339,6 @@ parameters:
   screw_head_height_mm: {unit: mm, value: 2.5}
   washer_diameter_mm: {unit: mm, value: 8}
   washer_height_mm: {unit: mm, value: 1}
+  label_size_mm: {unit: mm, value: 5}
+  engraving_depth_mm: {unit: mm, value: 0.6}
 model_checks: true

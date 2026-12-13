@@ -1,4 +1,4 @@
-"""BusPrint clamp geometry at the corresponding PCB end, before lettering."""
+"""BusPrint clamp geometry at the corresponding PCB end."""
 from cbpf import *
 import busprint_dimensions as dimensions
 
@@ -20,6 +20,8 @@ class _ClampGeometry:
     ear_diameter_mm = 10
     pcb_overlap_mm = 10
     clamp_bore_mm = 3.5
+    label_size_mm = 5
+    engraving_depth_mm = 0.6
 
     @property
     def _pcb_z(self):
@@ -100,13 +102,30 @@ class _ClampGeometry:
         )
 
 
+    def _engrave(self, body, letter, center_x, baseline_factor):
+        # The source used OpenSCAD size=5 and Arial Bold. Its local
+        # substitute Arimo Bold has the same L/R outlines as Liberation
+        # Sans Bold. Convert OpenSCAD size and center alignment to the
+        # public Text2D capital height and baseline coordinates.
+        with Sketch("Clamp identification", plane=body.face(Faces.TOP)) as sketch:
+            Text2D(letter, height=0.955538 * self.label_size_mm,
+                   font="Liberation Sans Bold").move(
+                x=center_x - baseline_factor * self.label_size_mm,
+                y=-0.466874 * self.label_size_mm,
+            )
+        return body - sketch.extrude(self.engraving_depth_mm,
+                                     dir=Direction.NEGATIVE)
+
+
 @component
 class BusPrintRightClamp(_ClampGeometry):
     def build(self):
-        return self._build_clamp(0.1)
+        body = self._build_clamp(0.1)
+        return self._engrave(body, "R", self.end_extension_mm / 2, 0.4897458)
 
 
 @component
 class BusPrintLeftClamp(_ClampGeometry):
     def build(self):
-        return self._build_clamp(0).mirror(Plane.YZ)
+        body = self._build_clamp(0).mirror(Plane.YZ)
+        return self._engrave(body, "L", -self.end_extension_mm / 2, 0.4142478)

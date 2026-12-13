@@ -3,8 +3,7 @@
 The assembled document retains the three printable component definitions
 and the original non-printing reference envelopes. The base and clamps
 are owned by [BusPrint Mount](../../../components/busprint_mount/verify/verification.md).
-The physical origin is the wood top at the PCB center. The unengraved
-clamps remain intermediate WIP targets.
+The physical origin is the wood top at the PCB center. The clamps carry recessed L/R identification; final visual review remains open.
 
 ## Installed inventory and geometry
 

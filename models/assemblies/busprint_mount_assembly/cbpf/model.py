@@ -107,6 +107,8 @@ class BusPrintMountAssembly:
     ear_diameter_mm = 10
     pcb_overlap_mm = 10
     clamp_bore_mm = 3.5
+    label_size_mm = 5
+    engraving_depth_mm = 0.6
     rj45_height_mm = 13
     wood_thickness_mm = 12
     wood_length_extra_mm = 40
@@ -186,6 +188,8 @@ class BusPrintMountAssembly:
             ear_diameter_mm=self.ear_diameter_mm,
             pcb_overlap_mm=self.pcb_overlap_mm,
             clamp_bore_mm=self.clamp_bore_mm,
+            label_size_mm=self.label_size_mm,
+            engraving_depth_mm=self.engraving_depth_mm,
         )
         BusPrintLeftClamp.with_appearance("#FFA500")(
             name="Left clamp", **clamp_dimensions,
