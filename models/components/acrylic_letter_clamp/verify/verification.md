@@ -28,14 +28,29 @@ Independent reference: both nominal count states and the two additional edited s
 
 ## Side Dovetail variant
 
-The second variant uses one continuous side guide per side. The frame width is 74.4 mm and the assembled jaw width is 80.8 mm. The independent geometry checks five closed solids, the same wood and character dimensions, zero pairwise intersections and longitudinal insertion at nine offsets. The side-specific expected YAML checks rail extension 4 → 5 → 4 mm and saved reopening, with the same dimensional and volume limits. Side jaws remain sharp in this first review; neither longitudinal retention nor printed fit is proven.
+One continuous guide runs along each outside rail. The frame is 56 mm long
+and 74.4 mm wide; the two 54 mm jaws span 80.8 mm across the slat. Each
+rail extends 4 mm beyond the original frame and rises 2 mm above the Z13
+acrylic support. The groove has a 3 mm depth, 4.8 mm root height and 2.8 mm
+mouth height, centered at Z11. Its root is at X ±34.2. Nominal material
+above and below the groove root is 1.6 mm before edge rounds. The lip
+underside stays at Z16.2. The frame and each jaw receive one final
+all-edge R0.2 fillet.
 
+| Check | Method and expected result |
+|---|---|
+| SD-01 | Measure five closed single solids, the same wood and letter references, two linked jaws and all placement bounds in `variants/side_dovetail.expected.yml`. Frame Z−3.2 to 15, jaw Z8.944151844011227 to 18.2 at R0.2. |
+| SD-02 | Independent volume at rail extension 4 mm, R0.2: frame 9568.360122086493 mm³; each jaw 2891.225982716869 mm³. |
+| SD-03 | Edit extension to 5 mm and restore 4 mm. At 5 mm frame width 76.4 mm, total jaw width 82.8 mm; frame 10464.291449507655 mm³; each jaw 2999.191646422977 mm³. Save and reopen after both edits. |
+| SD-04 | With 4 mm extension, edit radius to 0.15 mm and restore 0.2 mm. At 0.15 mm frame 9572.717879222082 mm³, each jaw 2892.611621971813 mm³, jaw Z minimum 8.924780549675086. Save and reopen after both edits. |
+| SD-05 | Verify no positive-volume intersections between the five components at every specified state. Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. |
+| SD-06 | Independent insertion check: at offsets 56, 48, 40, 32, 24, 16, 8, 1 and 0 mm along Y, the moving jaw clears the frame, wood, letter and opposite jaw. Also bound the complete continuous sweep with an extrusion of the rounded longitudinal profile. The actual rounded jaw must be contained in that envelope; the swept envelope must have zero overlap with fixed components. |
 
-### Raised side rails
-The initial flat rail passed SolidCraft CI 49148859393: both variants, all eight declared edits and eight reopens. Its groove leaves only 0.6 mm above and below the root. Raise the side rail by 2 mm outside the wood and move the guide center from Z10 to Z11. The top support stays at Z13; the overall jaw height and width do not change. Nominal root wall becomes 1.6 mm above and below (before edge rounds). Independent CadQuery 2.8.0 reference passed five closed solids, ten zero pairwise intersections and nine insertion samples for extension 4 and 5 mm. Frame volumes 9576.470008485096 and 10472.401335900107 mm³; each jaw 2894.4 and 3002.4 mm³ respectively. Frame top Z15, jaw bottom Z8.866666666666667. Existing tolerances unchanged. This is not a strength verification; longitudinal locking and physical fit remain open.
-
-### Rounded side jaw
-The side jaw uses the same 0.2 mm fillet parameter as the frame. Apply a single all-edge fillet after the straight extrusion. At 4 mm rail extension, independent CadQuery geometry gives 2891.225982716869 mm³ per jaw; at 5 mm, 2999.191646422977 mm³. The rounded bottom bound is Z8.944151844011227 in both states. All other nominal bounds, component links, fit limits and frame volumes remain unchanged. The independent computation verified the rounded jaw with the unchanged frame at both widths. The full frame R0.2 target remains open; the remaining cut edges are not silently accepted as rounded.
-
-### Final frame fillet candidate
-Keep the frame stock and all cut edges sharp until the last operation, then apply R0.2 to every edge. The side jaw already uses one final all-edge fillet. The nominal frame volumes are 9568.360122086493 mm³ at 4 mm rail extension and 10464.291449507655 mm³ at 5 mm. The independent 0.15 mm radius edit at 4 mm gives frame 9572.717879222082 mm³ and each jaw 2892.611621971813 mm³, jaw Z minimum 8.924780549675086. The 0.25 mm diagnostic gives a positive frame/wood intersection (0.009314654008704194 mm³) and is not accepted. No arbitrary radius range is established. Use the same dimensional and volume limits and saved-edit checks; restore the original 0.2 mm. The top-guide model remains unchanged with its separate incomplete edge-rounding requirement.
+Reference: `reference/side_dovetail_reference.py` (CadQuery 2.8.0 and
+fontTools). The permitted checked configurations are 4 and 5 mm extension
+at R0.2, and 4 mm extension at R0.15. No unrestricted parameter range is
+claimed. Extension 2 mm opens the raised root through the lower stock;
+extension 3 mm places it at the rounded rail shoulder. Radius 0.25 mm
+introduces a positive frame/wood intersection. These are diagnostic
+states, not accepted dimensions. Actual snap fit, longitudinal locking,
+mechanical loads, wear and printed tolerances remain open.

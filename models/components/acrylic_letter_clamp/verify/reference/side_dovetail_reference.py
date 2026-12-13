@@ -104,6 +104,15 @@ def check(extension, rise, radius=0, frame_radius=None):
     for i, (name_a, a) in enumerate(parts):
         for name_b, b in parts[i + 1:]:
             assert abs(a.intersect(b).val().Volume()) <= 1e-7, (name_a, name_b)
+    if frame_radius is not None:
+        # End rounds remove material from the rounded longitudinal profile.
+        # Bound the entire continuous translation, not just sampled positions.
+        envelope = jaw(extension, rise).edges("|Y").fillet(radius)
+        sweep = (jaw(extension, rise, length=110).edges("|Y").fillet(radius)
+                 .translate((0, -28, 0)))
+        assert abs(right.cut(envelope).val().Volume()) <= 1e-7
+        for fixed in (base, wood, acrylic, left):
+            assert abs(sweep.intersect(fixed).val().Volume()) <= 1e-7
     for offset in (56, 48, 40, 32, 24, 16, 8, 1, 0):
         moved = right.translate((0, offset, 0))
         for name, fixed in (("frame", base), ("wood", wood), ("letter", acrylic), ("left", left)):
