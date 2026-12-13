@@ -151,6 +151,7 @@ samp{
 }
 .cad-model-card:hover,.cad-category-card:hover{border-color:#8fb5df;box-shadow:var(--cad-shadow);text-decoration:none}
 .cad-card-picture{
+  position:relative;
   grid-area:picture;
   width:100%;
   height:100%;
@@ -1193,3 +1194,12 @@ html:not(.dark) .hextra-search-trigger{font-size:.9rem}
 .cad-design-status-concept{background:#eaf3ff!important;color:#19518e!important}
 .cad-design-status-realized,.cad-design-status-printed{background:#e5f6e9!important;color:#166534!important}
 .cad-design-maturity{background:#e5e7eb!important;color:#374151!important}
+
+/* The dot describes CAD generation, not design maturity or verification. */
+.cad-generation-dot{position:absolute;top:.55rem;right:.55rem;width:.7rem;height:.7rem;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #64748b}
+.cad-generation-passed{background:#16a34a}
+.cad-generation-failed{background:#dc2626}
+.cad-generation-unknown{background:#94a3b8}
+.cad-card-badges .cad-design-label{background:#e5e7eb;color:#374151}
+
+.cad-card-badges .cad-card-family{background:#e5e7eb;color:#374151}

@@ -90,7 +90,7 @@ groups:
                 link = (
                     '<section class="cad-catalog-group" data-cad-group="mft">'
                     '<h2>MFT</h2><div class="cad-model-grid">'
-                    '<a href="/models/variant-a/">Variant A</a>'
+                    '<a class="cad-model-card" data-cad-generation="passed" href="/models/variant-a/">Variant A</a>'
                     '</div></section>'
                     if category == "components"
                     else '<div class="cad-model-grid"></div>'
@@ -333,6 +333,7 @@ groups:
             row["review"].update(preview="stale", build_status="failed",
                                  verification_status="not_run")
             (build / "build-plan.json").write_text(json.dumps(plan))
+            component_index.write_text(grouped_html.replace('data-cad-generation="passed"', 'data-cad-generation="failed"'), encoding="utf-8")
             stale_html = test_html + "TEST review · Build: failed · Verification: not_run" + review_link
             detail.write_text(stale_html)
             with self.assertRaisesRegex(PagesVerificationError, "stale preview has no provenance"):
@@ -482,7 +483,7 @@ groups:
                     link = (
                         '<section class="cad-catalog-group" data-cad-group="mft">'
                         '<h2>MFT</h2><div class="cad-model-grid">'
-                        '<a href="/models/variant-a/">Variant A</a>'
+                        '<a class="cad-model-card" data-cad-generation="passed" href="/models/variant-a/">Variant A</a>'
                         '</div></section>'
                         if category == "components"
                         else '<div class="cad-model-grid"></div>'

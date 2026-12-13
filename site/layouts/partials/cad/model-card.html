@@ -7,6 +7,25 @@
 {{ $pngPath := index $native "png" }}
 {{ $rawBase := printf "https://raw.githubusercontent.com/%s/%s/%s/" site.Params.cadSourceRepository site.Params.buildRef site.Params.buildScope }}
 {{ $isOwner := eq $page.Params.cadOwnerIndex true }}
+{{ $generation := partial "cad/generation-state.html" $build }}
+{{ if $isOwner }}
+  {{/* The first variant supplies the preview, not the family result. */}}
+  {{ $states := slice }}
+  {{ range where (where site.RegularPages "Params.cadRoot" $page.Params.cadRoot) "Params.cadVariant" true }}
+    {{ $states = $states | append (partial "cad/generation-state.html" .Params.build) }}
+  {{ end }}
+  {{ $generation = "unknown" }}
+  {{ if in $states "failed" }}
+    {{ $generation = "failed" }}
+  {{ else if and (eq (len $states) (len $page.Params.ownerVariantIds)) (gt (len $states) 0) (not (in $states "unknown")) }}
+    {{ $generation = "passed" }}
+  {{ end }}
+{{ end }}
+{{ $generationLabel := index (dict "passed" "CAD generation succeeded" "failed" "CAD generation failed" "unknown" "CAD generation not recorded") $generation }}
+{{ if $isOwner }}
+  {{ $generationLabel = index (dict "passed" "CAD generation succeeded for all variants" "failed" "CAD generation failed for at least one variant" "unknown" "CAD generation not recorded for all variants") $generation }}
+{{ end }}
+
 
 {{ $catalog := hugo.Data.cad.catalog }}
 {{ $sectionLabel := $page.Params.cadSection }}
@@ -26,8 +45,8 @@
   {{ $taxonomyLabel = printf "%s · %s" $sectionLabel $groupLabel }}
 {{ end }}
 
-<a class="cad-model-card{{ if $showSection }} cad-model-card-has-section{{ end }}{{ if $showUpdated }} cad-model-card-has-updated{{ end }}" href="{{ $page.RelPermalink }}">
-  <span class="cad-card-picture">{{ with $pngPath }}<img src="{{ printf "%s%s" $rawBase . }}" alt="" loading="lazy" decoding="async">{{ end }}</span>
+<a class="cad-model-card{{ if $showSection }} cad-model-card-has-section{{ end }}{{ if $showUpdated }} cad-model-card-has-updated{{ end }}" href="{{ $page.RelPermalink }}" data-cad-generation="{{ $generation }}">
+  <span class="cad-card-picture">{{ with $pngPath }}<img src="{{ printf "%s%s" $rawBase . }}" alt="" loading="lazy" decoding="async">{{ end }}<span class="cad-generation-dot cad-generation-{{ $generation }}" role="img" aria-label="{{ $generationLabel }}" title="{{ $generationLabel }}"></span></span>
   {{ if $showSection }}<span class="cad-card-section">{{ $taxonomyLabel }}</span>{{ end }}
   <strong class="cad-card-title">{{ $page.Title }}</strong>
   {{ if $showUpdated }}<small class="cad-card-updated">Updated {{ $page.Lastmod.Format "2 Jan 2006" }}</small>{{ end }}
@@ -39,12 +58,7 @@
     <small class="cad-card-parameters">{{ index $m "parameters" }}</small>
   {{ end }}
   <span class="cad-card-badges">
-    {{ partial "cad/model-classification.html" (dict "model" $m "family" $isOwner) }}
-    {{ if $isOwner }}<b class="cad-card-state">family</b>
-    {{ else }}
-      {{ with index $build "review" }}
-        <b class="cad-card-state">TEST: {{ if ne (index . "build_status") "passed" }}build {{ index . "build_status" }}{{ else }}verification {{ index . "verification_status" }}{{ end }}</b>
-      {{ else }}<b class="cad-card-state">built</b>{{ end }}
-    {{ end }}
+    {{ partial "cad/model-classification.html" (dict "model" $m "family" $isOwner "compact" true) }}
+    {{ if $isOwner }}<span class="cad-status cad-card-family" title="Model with multiple variants">Family</span>{{ end }}
   </span>
 </a>
