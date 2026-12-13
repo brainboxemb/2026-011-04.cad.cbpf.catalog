@@ -1,5 +1,5 @@
 {
-  "status": "passed",
+  "status": "failed",
   "python_pid": 1,
   "workers": [
     {
@@ -10,15 +10,15 @@
       "estimated_seconds": 1.0,
       "returncode": 0,
       "python_pid": 10,
-      "elapsed_seconds": 35.11626687699999,
+      "elapsed_seconds": 50.088778667,
       "process_starts": [
         {
           "role": "build",
-          "pid": 12
+          "pid": 22
         },
         {
           "role": "verify",
-          "pid": 95
+          "pid": 104
         }
       ]
     },
@@ -29,25 +29,42 @@
       ],
       "estimated_seconds": 1.0,
       "returncode": 0,
-      "python_pid": 11,
-      "elapsed_seconds": 50.045160562000035,
+      "python_pid": 12,
+      "elapsed_seconds": 69.97453568499999,
       "process_starts": [
         {
           "role": "build",
-          "pid": 13
+          "pid": 14
         },
         {
           "role": "verify",
-          "pid": 202
+          "pid": 209
         }
       ]
+    },
+    {
+      "worker": 3,
+      "variants": [
+        "acrylic-letter-clamp-transverse"
+      ],
+      "estimated_seconds": 1.0,
+      "returncode": 1,
+      "python_pid": 13,
+      "elapsed_seconds": 1.084071238000007,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 24
+        }
+      ],
+      "error": "native subprocess failed"
     }
   ],
   "process_starts": [
     {
       "role": "build",
-      "pid": 12,
-      "startup_seconds": 0.006160980000004201,
+      "pid": 22,
+      "startup_seconds": 0.008422129999999584,
       "initialization": [
         {
           "request": {
@@ -102,8 +119,8 @@
     },
     {
       "role": "verify",
-      "pid": 95,
-      "startup_seconds": 0.0054637279999951716,
+      "pid": 104,
+      "startup_seconds": 0.006390029000002073,
       "initialization": [
         {
           "request": {
@@ -158,8 +175,8 @@
     },
     {
       "role": "build",
-      "pid": 13,
-      "startup_seconds": 0.00596319100003484,
+      "pid": 14,
+      "startup_seconds": 0.006874539999998319,
       "initialization": [
         {
           "request": {
@@ -214,8 +231,64 @@
     },
     {
       "role": "verify",
-      "pid": 202,
-      "startup_seconds": 0.006757891000006566,
+      "pid": 209,
+      "startup_seconds": 0.00772466899999813,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "pid": 24,
+      "startup_seconds": 0.007778229999999553,
       "initialization": [
         {
           "request": {
@@ -272,15 +345,20 @@
   "models": [
     {
       "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/model.py",
-      "document_id": "6d3a5b6911b337382134c21dad7c2b11-2",
-      "elapsed_seconds": 34.96238805600001,
+      "document_id": "2a0d296171ac7995dec7cfdc055cd63a-2",
+      "elapsed_seconds": 49.87672675600001,
       "id": "acrylic-letter-clamp"
     },
     {
       "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/variants/side_dovetail.py",
-      "document_id": "4ce1acfa93dbf11e0ccc35e48592b962-2",
-      "elapsed_seconds": 49.923018687000024,
+      "document_id": "1eafcbcd66feebcad44b1beee4db3a32-2",
+      "elapsed_seconds": 69.82845803999999,
       "id": "acrylic-letter-clamp-side"
+    },
+    {
+      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/variants/transverse_dovetail.py",
+      "document_id": "d3a82c4d3701c4c7dda68d044a2df08c-2",
+      "id": "acrylic-letter-clamp-transverse"
     }
   ],
   "snapshot_cli_invocations": [],
@@ -301,7 +379,7 @@
       "bytes": 125734,
       "git_blob": "06f9d7c415c9ccd0281e6ea9bb9d9f49431c3230",
       "sha256": "5af07b2cae7c58751f990ed524b01fb1453c04edd8c4152f704ba64ca999e7f0",
-      "elapsed_seconds": 0.20439900600001693
+      "elapsed_seconds": 0.27197571899999673
     },
     {
       "path": "/output/models/acrylic-letter-clamp/top.png",
@@ -319,7 +397,7 @@
       "bytes": 37855,
       "git_blob": "ea3ab93ac3df3dc6dbf61b6eb29cd1d3a7ce09d9",
       "sha256": "29c7bfdee5674c9609dd585465db52745fdda8f8cae922dde09e2bf74716f8e1",
-      "elapsed_seconds": 0.19844178400001056
+      "elapsed_seconds": 0.25958388799999454
     },
     {
       "path": "/output/models/acrylic-letter-clamp/side.png",
@@ -337,7 +415,7 @@
       "bytes": 29900,
       "git_blob": "eaa16fa711a060d126b8562120e064dc45a5ae87",
       "sha256": "d66b1d7372a48e962ef77546a34ac68f9c0abb1019f87c4430ff6c281db01abd",
-      "elapsed_seconds": 0.12160800099997005
+      "elapsed_seconds": 0.1771125859999927
     },
     {
       "path": "/output/models/acrylic-letter-clamp/end.png",
@@ -355,7 +433,7 @@
       "bytes": 26366,
       "git_blob": "8a3d2f6e1e7c1f89fc96e334e704ab8050fd8088",
       "sha256": "ac6099cfb124bee4278ccec273eb97b07f6fc4ebb1ea90b07ed6a5649392fa47",
-      "elapsed_seconds": 0.09778932599999735
+      "elapsed_seconds": 0.1254424800000038
     },
     {
       "path": "/output/models/acrylic-letter-clamp-side/model.png",
@@ -373,7 +451,7 @@
       "bytes": 127550,
       "git_blob": "6f1a996e379cb373e516197ec92a471a7320e798",
       "sha256": "38675bc6c9dbda3c17d2c3082b580f25a4d36f90133637bb3fbfab013d67103c",
-      "elapsed_seconds": 0.32483607800003256
+      "elapsed_seconds": 0.37855715700000303
     },
     {
       "path": "/output/models/acrylic-letter-clamp-side/top.png",
@@ -391,7 +469,7 @@
       "bytes": 41001,
       "git_blob": "9c95846cc0ff96d1d93c3c00bc02bf4d26d33c71",
       "sha256": "0257325366327fed05cf010cb00080a37d0e7e85098059690d6a899514980144",
-      "elapsed_seconds": 0.3266644729999939
+      "elapsed_seconds": 0.4076198709999943
     },
     {
       "path": "/output/models/acrylic-letter-clamp-side/side.png",
@@ -409,7 +487,7 @@
       "bytes": 29863,
       "git_blob": "5b5832f584a78d6d0160169109906ba017b7c7fb",
       "sha256": "1981923bf2079b5d8b9ca21677e78b992a82a20f339b18375b192eeb2c7d1c13",
-      "elapsed_seconds": 0.22893669199999067
+      "elapsed_seconds": 0.27573034099999916
     },
     {
       "path": "/output/models/acrylic-letter-clamp-side/end.png",
@@ -427,10 +505,12 @@
       "bytes": 33590,
       "git_blob": "df5e7ea4b96893f2159e4213c986f879703b6e0c",
       "sha256": "fb9f0ccb3f07a2dbf76f4977448dcedea23167b7c6f15b957375e21432aec20b",
-      "elapsed_seconds": 0.17154005899999447
+      "elapsed_seconds": 0.22088147200000208
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 50.219092977,
-  "worker_errors": []
+  "elapsed_seconds": 70.21432745099999,
+  "worker_errors": [
+    "worker 3: native subprocess failed"
+  ]
 }
