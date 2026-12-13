@@ -5,32 +5,69 @@
     {
       "worker": 1,
       "variants": [
-        "star-knob"
+        "sample-plate",
+        "corner-bracket-chamfer",
+        "hub75-frame-coupler-corner-right",
+        "hub75-frame-coupler-edge-tube-receiver",
+        "hub75-display-frame-2panel-tube-qualification-patterned",
+        "wood-leddisplay-v1",
+        "wood-leddisplay-v1-detailed",
+        "wood-leddisplay-v2"
       ],
-      "estimated_seconds": 1.0,
+      "estimated_seconds": 93.21000000000001,
       "returncode": 0,
-      "python_pid": 10,
-      "elapsed_seconds": 3.335160506000001,
+      "python_pid": 9,
+      "elapsed_seconds": 77.362825482,
       "process_starts": [
         {
           "role": "build",
-          "pid": 17
+          "pid": 14
         }
       ]
     },
     {
       "worker": 2,
       "variants": [
-        "star-knob-luxury"
+        "hub75-frame-coupler-corner-left",
+        "hub75-frame-coupler-corner-left-tube",
+        "hub75-frame-coupler-corner-left-tube-receiver",
+        "hub75-frame-coupler-corner-right-tube-receiver",
+        "hub75-frame-coupler-edge",
+        "hub75-frame-coupler-edge-tube",
+        "hub75-display-frame-2panel",
+        "hub75-display-frame-2panel-tube-dovetail-qualification-patterned"
       ],
-      "estimated_seconds": 1.0,
+      "estimated_seconds": 94.126,
       "returncode": 0,
       "python_pid": 11,
-      "elapsed_seconds": 19.259263041999994,
+      "elapsed_seconds": 73.97528396599999,
       "process_starts": [
         {
           "role": "build",
-          "pid": 12
+          "pid": 264
+        }
+      ]
+    },
+    {
+      "worker": 3,
+      "variants": [
+        "corner-bracket",
+        "corner-bracket-sharp",
+        "hub75-frame-coupler-center",
+        "hub75-frame-coupler-corner-right-tube",
+        "benchdog-clamp",
+        "hub75-display-frame-2panel-tube",
+        "hub75-display-frame-2panel-tube-dovetail",
+        "wood-leddisplay-v2-detailed"
+      ],
+      "estimated_seconds": 94.449,
+      "returncode": 0,
+      "python_pid": 13,
+      "elapsed_seconds": 77.902240354,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 251
         }
       ]
     }
@@ -38,8 +75,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 17,
-      "startup_seconds": 0.006546331000002681,
+      "pid": 14,
+      "startup_seconds": 0.007158208999996418,
       "initialization": [
         {
           "request": {
@@ -94,8 +131,64 @@
     },
     {
       "role": "build",
-      "pid": 12,
-      "startup_seconds": 0.0073447219999991376,
+      "pid": 264,
+      "startup_seconds": 0.008780206000011503,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "pid": 251,
+      "startup_seconds": 0.009172481000007338,
       "initialization": [
         {
           "request": {
@@ -151,146 +244,1698 @@
   ],
   "models": [
     {
-      "source": "/workspace/models/basic/star_knob/cbpf/model.py",
-      "document_id": "b9952410114d1df55fdd072395638c80-2",
-      "elapsed_seconds": 3.2246515260000024,
-      "id": "star-knob"
+      "source": "/workspace/models/basic/sample_plate/cbpf/model.py",
+      "document_id": "76f3acc8aba48ad9e5fd95b16ba8d084-2",
+      "elapsed_seconds": 1.4814695439999923,
+      "id": "sample-plate"
     },
     {
-      "source": "/workspace/models/basic/star_knob/cbpf/variants/luxury.py",
-      "document_id": "1d039047432592c73c952d06d4d75530-2",
-      "elapsed_seconds": 19.149424311000004,
-      "id": "star-knob-luxury"
+      "source": "/workspace/models/components/corner_bracket/cbpf/model.py",
+      "document_id": "be84ff3c278b8e787a6e5c45c97dbbbf-2",
+      "elapsed_seconds": 3.3859555829999977,
+      "id": "corner-bracket"
+    },
+    {
+      "source": "/workspace/models/components/corner_bracket/cbpf/variants/chamfer.py",
+      "document_id": "76f3acc8aba48ad9e5fd95b16ba8d084-3",
+      "elapsed_seconds": 2.436291152999999,
+      "id": "corner-bracket-chamfer"
+    },
+    {
+      "source": "/workspace/models/components/corner_bracket/cbpf/variants/sharp.py",
+      "document_id": "be84ff3c278b8e787a6e5c45c97dbbbf-3",
+      "elapsed_seconds": 2.1660771349999948,
+      "id": "corner-bracket-sharp"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/center/variants/plain.py",
+      "document_id": "be84ff3c278b8e787a6e5c45c97dbbbf-4",
+      "elapsed_seconds": 2.869328385000003,
+      "id": "hub75-frame-coupler-center"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/left.py",
+      "document_id": "91eb53bab49b0aaed024031d86c05b30-2",
+      "elapsed_seconds": 2.7457765159999923,
+      "id": "hub75-frame-coupler-corner-left"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/left_tube.py",
+      "document_id": "91eb53bab49b0aaed024031d86c05b30-3",
+      "elapsed_seconds": 2.0093902699999973,
+      "id": "hub75-frame-coupler-corner-left-tube"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/left_tube_receiver.py",
+      "document_id": "91eb53bab49b0aaed024031d86c05b30-4",
+      "elapsed_seconds": 1.8872252930000002,
+      "id": "hub75-frame-coupler-corner-left-tube-receiver"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/right.py",
+      "document_id": "76f3acc8aba48ad9e5fd95b16ba8d084-4",
+      "elapsed_seconds": 1.9520604000000077,
+      "id": "hub75-frame-coupler-corner-right"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/right_tube.py",
+      "document_id": "be84ff3c278b8e787a6e5c45c97dbbbf-5",
+      "elapsed_seconds": 4.073828538000001,
+      "id": "hub75-frame-coupler-corner-right-tube"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/right_tube_receiver.py",
+      "document_id": "91eb53bab49b0aaed024031d86c05b30-5",
+      "elapsed_seconds": 2.725740549000008,
+      "id": "hub75-frame-coupler-corner-right-tube-receiver"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/edge/model.py",
+      "document_id": "91eb53bab49b0aaed024031d86c05b30-6",
+      "elapsed_seconds": 3.9017859749999957,
+      "id": "hub75-frame-coupler-edge"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/edge/tube.py",
+      "document_id": "91eb53bab49b0aaed024031d86c05b30-7",
+      "elapsed_seconds": 5.722430786000004,
+      "id": "hub75-frame-coupler-edge-tube"
+    },
+    {
+      "source": "/workspace/models/components/hub75_frame_coupler/cbpf/edge/tube_receiver.py",
+      "document_id": "76f3acc8aba48ad9e5fd95b16ba8d084-5",
+      "elapsed_seconds": 6.323472863999996,
+      "id": "hub75-frame-coupler-edge-tube-receiver"
+    },
+    {
+      "source": "/workspace/models/subassemblies/benchdog_clamp/cbpf/model.py",
+      "document_id": "be84ff3c278b8e787a6e5c45c97dbbbf-6",
+      "elapsed_seconds": 2.600098686999999,
+      "id": "benchdog-clamp"
+    },
+    {
+      "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/standard.py",
+      "document_id": "91eb53bab49b0aaed024031d86c05b30-8",
+      "elapsed_seconds": 19.500713637999993,
+      "id": "hub75-display-frame-2panel"
+    },
+    {
+      "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/rail.py",
+      "document_id": "be84ff3c278b8e787a6e5c45c97dbbbf-7",
+      "elapsed_seconds": 25.383406090999998,
+      "id": "hub75-display-frame-2panel-tube"
+    },
+    {
+      "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/receiver.py",
+      "document_id": "be84ff3c278b8e787a6e5c45c97dbbbf-8",
+      "elapsed_seconds": 21.392900366999996,
+      "id": "hub75-display-frame-2panel-tube-dovetail"
+    },
+    {
+      "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/receiver_patterned.py",
+      "document_id": "91eb53bab49b0aaed024031d86c05b30-9",
+      "elapsed_seconds": 35.06323487200001,
+      "id": "hub75-display-frame-2panel-tube-dovetail-qualification-patterned"
+    },
+    {
+      "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/rail_patterned.py",
+      "document_id": "76f3acc8aba48ad9e5fd95b16ba8d084-6",
+      "elapsed_seconds": 39.08437950400001,
+      "id": "hub75-display-frame-2panel-tube-qualification-patterned"
+    },
+    {
+      "source": "/workspace/models/assemblies/wood_leddisplay_v1/cbpf/model.py",
+      "document_id": "76f3acc8aba48ad9e5fd95b16ba8d084-7",
+      "elapsed_seconds": 4.439240432999995,
+      "id": "wood-leddisplay-v1"
+    },
+    {
+      "source": "/workspace/models/assemblies/wood_leddisplay_v1/cbpf/detailed.py",
+      "document_id": "76f3acc8aba48ad9e5fd95b16ba8d084-8",
+      "elapsed_seconds": 17.062299124999996,
+      "id": "wood-leddisplay-v1-detailed"
+    },
+    {
+      "source": "/workspace/models/assemblies/wood_leddisplay_v2/cbpf/model.py",
+      "document_id": "76f3acc8aba48ad9e5fd95b16ba8d084-9",
+      "elapsed_seconds": 4.424951695999994,
+      "id": "wood-leddisplay-v2"
+    },
+    {
+      "source": "/workspace/models/assemblies/wood_leddisplay_v2/cbpf/detailed.py",
+      "document_id": "be84ff3c278b8e787a6e5c45c97dbbbf-9",
+      "elapsed_seconds": 15.769943455000003,
+      "id": "wood-leddisplay-v2-detailed"
     }
   ],
   "snapshot_cli_invocations": [],
   "native_snapshots": [
     {
-      "path": "/output/models/star-knob/model.png",
+      "path": "/output/models/sample-plate/model.png",
       "camera": null,
-      "bytes": 62350,
-      "git_blob": "34b05d197473d72cb791aad77bc37410b58774cb",
-      "sha256": "0ccf6e501747feee55296d4d60595869231fb3a13cadcdb1584d563391830f71",
-      "elapsed_seconds": 0.17190206699999777
+      "bytes": 69253,
+      "git_blob": "6fd9454f73924b07b046c9ed22cf291b0ab7abee",
+      "sha256": "dc3610c9ae6d41b7d08fa91ebc011a095094313f70708425472c097516c31ed7",
+      "elapsed_seconds": 0.19849863099999254
     },
     {
-      "path": "/output/models/star-knob/side.png",
+      "path": "/output/models/corner-bracket-chamfer/model.png",
       "camera": {
-        "distance": 100,
+        "distance": 125,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          24,
+          0,
+          -24
+        ],
+        "yaw": -0.45
+      },
+      "bytes": 66804,
+      "git_blob": "f38407243ac043650cd1cc13a08106ea8893ae33",
+      "sha256": "41f073792ff4a97447218108b0f8febb5cca862d2a86918cd5ccd8aa9472d58a",
+      "elapsed_seconds": 0.24592018399999915
+    },
+    {
+      "path": "/output/models/corner-bracket-chamfer/horizontal-tip.png",
+      "camera": {
+        "distance": 42,
+        "fov": 0,
+        "pitch": 0.2,
+        "target": [
+          58,
+          0,
+          0
+        ],
+        "yaw": -0.65
+      },
+      "bytes": 83989,
+      "git_blob": "7e478d044a1133859116a53c132cab09ca45ccbb",
+      "sha256": "27f6ef66d5ce73ec4ffa006e201a6ba753abaefb5805ec32d46d21c24a4d9183",
+      "elapsed_seconds": 0.31841044300000476
+    },
+    {
+      "path": "/output/models/corner-bracket-chamfer/vertical-tip.png",
+      "camera": {
+        "distance": 42,
+        "fov": 0,
+        "pitch": 0.2,
+        "target": [
+          0,
+          0,
+          -58
+        ],
+        "yaw": -0.65
+      },
+      "bytes": 44324,
+      "git_blob": "4b66c07e2d75632ba4d75e088602fe06ff1cb223",
+      "sha256": "abdfe8e94443f2b22f96d2e4ee878d39e935d26c594d2ff71f471129f210ff12",
+      "elapsed_seconds": 0.3261465829999963
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right/model.png",
+      "camera": {
+        "distance": 150,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -0.62
+      },
+      "bytes": 78036,
+      "git_blob": "7f0c9aec60d4d52285e9098c7cca265c79c5061e",
+      "sha256": "b7f8d25e0ce3c61d3d750a02cab3254c18de7659d1be4a7403fb4301acc83d5a",
+      "elapsed_seconds": 0.17276963899999487
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right/front.png",
+      "camera": {
+        "distance": 145,
         "fov": 0,
         "pitch": 0,
         "target": [
           0,
           0,
-          17.5
+          -10
         ],
         "yaw": 0
       },
-      "bytes": 42488,
-      "git_blob": "99bd1564baf49f6b7551028289b4aba19f97dd16",
-      "sha256": "762697bd06d081780e84235ca1708a94b227f28adaee17ef7a8e23c81cc4bc42",
-      "elapsed_seconds": 0.14753439300000082
+      "bytes": 35598,
+      "git_blob": "2bf5c107e568a4ad4aac06837e1ea27ee30e9038",
+      "sha256": "a541c7bcbf4eb3d2c45a60e7d25aa0880daace725801b5d0463e1fa3bd5ab43f",
+      "elapsed_seconds": 0.17294399499999713
     },
     {
-      "path": "/output/models/star-knob/top.png",
+      "path": "/output/models/hub75-frame-coupler-corner-right/rear.png",
       "camera": {
-        "distance": 100,
-        "fov": 0,
-        "pitch": 1.57079632679,
-        "target": [
-          0,
-          0,
-          17.5
-        ],
-        "yaw": 0
-      },
-      "bytes": 88527,
-      "git_blob": "159a6c960c32efc6dc8a66b932a7ae8a93fe6630",
-      "sha256": "074fcb16784a004b9e8bccbfaa478da4552d075d33e3c183c0ffe8a6c24c8ced",
-      "elapsed_seconds": 0.2115532599999952
-    },
-    {
-      "path": "/output/models/star-knob/underside.png",
-      "camera": {
-        "distance": 100,
-        "fov": 0,
-        "pitch": -0.65,
-        "target": [
-          0,
-          0,
-          17.5
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 80535,
-      "git_blob": "c114d3150fedcb5597a40236b07df863b3a7c0f6",
-      "sha256": "4bf9383fd6f0a08c82d1d368086a3c3fbab820081838d704636615d7c408f0ad",
-      "elapsed_seconds": 0.19538920699999807
-    },
-    {
-      "path": "/output/models/star-knob-luxury/model.png",
-      "camera": null,
-      "bytes": 86335,
-      "git_blob": "d660ed6373a5168b8806af59b751f50dd77e7f31",
-      "sha256": "33c26b267c261cdb1df614e4992e107a6460a1f61c66f0d5f4ed9ff2702a14f0",
-      "elapsed_seconds": 0.2685135889999941
-    },
-    {
-      "path": "/output/models/star-knob-luxury/side.png",
-      "camera": {
-        "distance": 100,
+        "distance": 145,
         "fov": 0,
         "pitch": 0,
         "target": [
           0,
           0,
-          17.5
+          -10
         ],
-        "yaw": 0
+        "yaw": 3.14
       },
-      "bytes": 57167,
-      "git_blob": "451981906ef07205fa1436e2a779b236cc900cd0",
-      "sha256": "805599509279be26718899f76f3c1c5352b2e1f28eee364ed2f54286b12273a8",
-      "elapsed_seconds": 0.24064812600001062
+      "bytes": 41702,
+      "git_blob": "84faa3366f191fd5ed1b8e58ec86ff3fd7dcac52",
+      "sha256": "b31005fa2c412b1ab75321e2ded38914cddd5f08419a17a2d54bdd0f0e0ae2b8",
+      "elapsed_seconds": 0.1772933570000106
     },
     {
-      "path": "/output/models/star-knob-luxury/top.png",
+      "path": "/output/models/hub75-frame-coupler-corner-right/side.png",
       "camera": {
-        "distance": 100,
+        "distance": 145,
         "fov": 0,
-        "pitch": 1.57079632679,
+        "pitch": 0,
         "target": [
           0,
           0,
-          17.5
+          -10
         ],
-        "yaw": 0
+        "yaw": -1.57
       },
-      "bytes": 133379,
-      "git_blob": "c7d7bc77e63d8e1232acc63eb9ddcd88b2e89ee8",
-      "sha256": "f247065ad2f26b787c25e5d3abb09b0dd6bd78da710aa0cd7483e4f245cf380d",
-      "elapsed_seconds": 0.274520097000007
+      "bytes": 26707,
+      "git_blob": "b4956927a453f85ef4d76712014b24a9023daed6",
+      "sha256": "a6170b9d16e8c067d80b970a3736e8bd356a6de17eb9a84aef56cb53af65bb2c",
+      "elapsed_seconds": 0.17185670099999584
     },
     {
-      "path": "/output/models/star-knob-luxury/underside.png",
+      "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/model.png",
       "camera": {
-        "distance": 100,
+        "distance": 150,
         "fov": 0,
-        "pitch": -0.65,
+        "pitch": 0.35,
         "target": [
           0,
           0,
-          17.5
+          -10
         ],
-        "yaw": -0.75
+        "yaw": -0.62
       },
-      "bytes": 88620,
-      "git_blob": "944310a45f4dd23c0b6c3a7d3e3ad5f88ed9aa0a",
-      "sha256": "75a9190231fbcbf3e81d53e793c7c6bdd5c8bafa59f44de759b27a73c70e9d20",
-      "elapsed_seconds": 0.18679006000000697
+      "bytes": 95537,
+      "git_blob": "ba0884b6eeb67b29d31d9b57d3378c22b39b8003",
+      "sha256": "457ad7c915b890e87c2f6c1866bc90d3dfadd540e6d807d4e336afdbdc709765",
+      "elapsed_seconds": 0.30268377500000554
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/front.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 0
+      },
+      "bytes": 38212,
+      "git_blob": "cedb01bf6efecf889ff13139378b11d1d2bb51d3",
+      "sha256": "46dab4cc3b4727a1773bc778e8a1238e4a5ce9aba4858f20da0d72d8de710c9d",
+      "elapsed_seconds": 0.2736582989999903
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/rear.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 3.14
+      },
+      "bytes": 50571,
+      "git_blob": "88c95d0393ed78aa6972833f0c7071b2e2b81928",
+      "sha256": "1bff7f76479b04649b279b4a4290a3dee282d6c598c2a0c3258376837a567906",
+      "elapsed_seconds": 0.3214072250000015
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/side.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 27699,
+      "git_blob": "6fe69eccf5b5178968f04f86b44083a9b79838d3",
+      "sha256": "e309ce3f07088bc3aa1401ff7ce6d1bfb3153a0e10794a7a0bec5f459e8be388",
+      "elapsed_seconds": 0.17762399400000106
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-qualification-patterned/model.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.22,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -0.32
+      },
+      "bytes": 194527,
+      "git_blob": "1a6e231d3ee716aecf49b9a38602d506883a0c59",
+      "sha256": "daf9b5bca1e6963c803c7e053c87b199cb11d15b8c11056a8c932b4e10192fff",
+      "elapsed_seconds": 0.5217962239999991
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-qualification-patterned/rear.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.16,
+        "target": [
+          0,
+          -12,
+          160
+        ],
+        "yaw": 2.88
+      },
+      "bytes": 84556,
+      "git_blob": "05c5cff7de93cbd3e94834730887572f4fdc6acc",
+      "sha256": "5356386964e7efecca7cd910cd2426c869b84ffac97676e0b8b411c5eefd62a9",
+      "elapsed_seconds": 0.44398241099999325
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-qualification-patterned/front.png",
+      "camera": {
+        "distance": 500,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          160
+        ],
+        "yaw": 0
+      },
+      "bytes": 96295,
+      "git_blob": "f6747d93cc4bb1edef3de791aaa3ad87ed6d49e6",
+      "sha256": "0c44cb2f8e57550b8e1e6f338e304bf4cece3714230b8e76ad15cb5bdc49b434",
+      "elapsed_seconds": 0.591502473999995
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-qualification-patterned/side.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 31122,
+      "git_blob": "ea770cd831dcec28f5fcd4276b9d86cd2a2c79fb",
+      "sha256": "3cd09a15a4a328ac3c68e453cc4d7378d9855fa15c9a7891a8fc9d56998d238e",
+      "elapsed_seconds": 0.1913119759999944
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v1/model.png",
+      "camera": {
+        "distance": 1020,
+        "fov": 0,
+        "pitch": 0.25,
+        "target": [
+          0,
+          28,
+          181
+        ],
+        "yaw": -0.4
+      },
+      "bytes": 88486,
+      "git_blob": "f6de9a3ad14baff52c7724e5e93aeb382f33b5d6",
+      "sha256": "0f9e7add4d3eb33766a1f5a9a77479a8b4af8f48d1e23d9b6865edf4a82b2d22",
+      "elapsed_seconds": 0.5814125650000079
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v1/exploded.png",
+      "camera": {
+        "distance": 2000,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          0,
+          -300,
+          193
+        ],
+        "yaw": -1.2
+      },
+      "bytes": 86300,
+      "git_blob": "3e481c8e6ca92e9c8d8445fecfd067f2b5c818cb",
+      "sha256": "95f7602670d834457e385cf7ed950e6733c4d53ac875562dbf5597159d9366f6",
+      "elapsed_seconds": 0.39427110100000107,
+      "exploded_view": "Assembly review",
+      "view_id": 68,
+      "assembled_restored": true
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v1/rear-exploded.png",
+      "camera": {
+        "distance": 2000,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          0,
+          -300,
+          193
+        ],
+        "yaw": 1.94
+      },
+      "bytes": 86190,
+      "git_blob": "36ec038234e5d27dd8d3a6a25a3634d5ef95c663",
+      "sha256": "a270e5136e55da197920e1f9ac2c4d95de8f80f391332c77d6e2aad99a98a9c2",
+      "elapsed_seconds": 0.20563024900000926,
+      "exploded_view": "Assembly review",
+      "view_id": 68,
+      "assembled_restored": true
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v1-detailed/model.png",
+      "camera": {
+        "distance": 1020,
+        "fov": 0,
+        "pitch": 0.25,
+        "target": [
+          0,
+          28,
+          181
+        ],
+        "yaw": -0.4
+      },
+      "bytes": 88486,
+      "git_blob": "f6de9a3ad14baff52c7724e5e93aeb382f33b5d6",
+      "sha256": "0f9e7add4d3eb33766a1f5a9a77479a8b4af8f48d1e23d9b6865edf4a82b2d22",
+      "elapsed_seconds": 1.0833607250000057
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v1-detailed/exploded.png",
+      "camera": {
+        "distance": 2000,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          0,
+          -300,
+          193
+        ],
+        "yaw": -1.2
+      },
+      "bytes": 107625,
+      "git_blob": "94cbcf88444af6d807830f7a57f14f8cde26cf57",
+      "sha256": "d68bd77f3613b5b9c5706aeaae5d59ab42fc1dc65e747976108b01181b547e06",
+      "elapsed_seconds": 0.32905236400000604,
+      "exploded_view": "Assembly review",
+      "view_id": 130,
+      "assembled_restored": true
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v1-detailed/rear-exploded.png",
+      "camera": {
+        "distance": 2000,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          0,
+          -300,
+          193
+        ],
+        "yaw": 1.94
+      },
+      "bytes": 122852,
+      "git_blob": "aa499af64ff0d04bde7e64e0800bb5dc59a50fa9",
+      "sha256": "70c8dca706cb7cb4ee165307a6f733e04928431c142777598835e19445a24aba",
+      "elapsed_seconds": 0.2723414969999851,
+      "exploded_view": "Assembly review",
+      "view_id": 130,
+      "assembled_restored": true
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v2/model.png",
+      "camera": {
+        "distance": 1100,
+        "fov": 0,
+        "pitch": 0.25,
+        "target": [
+          0,
+          28,
+          234
+        ],
+        "yaw": -0.4
+      },
+      "bytes": 102037,
+      "git_blob": "884232f1e8488c035edb442b0067fe6f12070c7f",
+      "sha256": "076950a735ed3a4bc599abc6f4a03d975e953b307a3dcfd590538cb4defa8c58",
+      "elapsed_seconds": 0.7350957829999913
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v2/exploded.png",
+      "camera": {
+        "distance": 2050,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          0,
+          -300,
+          234
+        ],
+        "yaw": -1.2
+      },
+      "bytes": 93888,
+      "git_blob": "ce72833a4e7cb6151304c8784cf9fcba94f7c86e",
+      "sha256": "194c26d422c48da3867b78e3047bc267996a3aef4598c8824562261bf75a657a",
+      "elapsed_seconds": 0.18403250099999013,
+      "exploded_view": "Assembly review",
+      "view_id": 80,
+      "assembled_restored": true
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v2/rear-exploded.png",
+      "camera": {
+        "distance": 2050,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          0,
+          -300,
+          234
+        ],
+        "yaw": 1.94
+      },
+      "bytes": 96496,
+      "git_blob": "53ecd8423c5b6118cba0389f0bd97695f73632d1",
+      "sha256": "1fa4c9ebe3a1464e524f11505500eec04e068b98e115237e830d7e1817460571",
+      "elapsed_seconds": 0.15373803900001803,
+      "exploded_view": "Assembly review",
+      "view_id": 80,
+      "assembled_restored": true
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left/model.png",
+      "camera": {
+        "distance": 150,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -0.62
+      },
+      "bytes": 71627,
+      "git_blob": "b65b49a290a251cc1a09bde49c940df1c64c0a79",
+      "sha256": "b9ca5ba49e94ddf745bde997dd990d269ef21c92e05f317a9c548ea2d95b2ecf",
+      "elapsed_seconds": 0.18046086200000389
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left/front.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 0
+      },
+      "bytes": 35232,
+      "git_blob": "6ae29c35555c9f630293f6fd19d7b77b28b3fce5",
+      "sha256": "f70e2aa03c7cec5afbb6b1c4fc9d7c795850f1bb1213af6974047bd48eaf8223",
+      "elapsed_seconds": 0.12980533500000035
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left/rear.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 3.14
+      },
+      "bytes": 40782,
+      "git_blob": "6af5d960c4a2371a85904c45450687e479723b99",
+      "sha256": "960f1607816fa08df7e65c5f4e828ccc289881186830799f7ab502c58de2bfc9",
+      "elapsed_seconds": 0.20953195100000244
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left/side.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 26919,
+      "git_blob": "dbd825f1114a472f9ba9e60849891a5fc3d4a149",
+      "sha256": "00170bccbde604d2cf4c5dabb411c0bef65daa08072fff1cd80a91f7b34b3e49",
+      "elapsed_seconds": 0.16265150300000641
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left-tube/model.png",
+      "camera": {
+        "distance": 150,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -0.62
+      },
+      "bytes": 70667,
+      "git_blob": "fed39d66614eba16e54f122ea231e8c29ebfb5ca",
+      "sha256": "c974d552bfe7d03e93e7b8fbf55157f0ca1d39d887cf9b3ed357511ebd0f1261",
+      "elapsed_seconds": 0.18401368700000376
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left-tube/front.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 0
+      },
+      "bytes": 35258,
+      "git_blob": "daf54b2ba5612e5686b2aa5f91bb441ff1960d5e",
+      "sha256": "e7bd0735424aefc9650b856590f06c10d94018b21d5cf7e6c191bb1fb8d796a0",
+      "elapsed_seconds": 0.1424963919999982
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left-tube/rear.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 3.14
+      },
+      "bytes": 43529,
+      "git_blob": "e2779f9f58a91d07ad652672eb17cd3e0b142cc0",
+      "sha256": "7cc2899d931f4e19500ee992aefe2594676ffeb2a0e59e488ff6fab0d0b6fce0",
+      "elapsed_seconds": 0.16653437700000495
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left-tube/side.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 28489,
+      "git_blob": "f171a91c91a091a3602f8c98847152f3475d6c2a",
+      "sha256": "b6823f302f28608dbad70c7f9f5ca15be42bab76c212e425c5b3ef5f20e16282",
+      "elapsed_seconds": 0.14623323400000743
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver/model.png",
+      "camera": {
+        "distance": 150,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -0.62
+      },
+      "bytes": 70663,
+      "git_blob": "3363ddce4744be5967a38309668b0e35ddd45c39",
+      "sha256": "55013da222bc01c37ccf2ec18f655d57c107badc5938a32578f29fd0dc34a22c",
+      "elapsed_seconds": 0.18869717299999422
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver/front.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 0
+      },
+      "bytes": 35256,
+      "git_blob": "b8fb85c09da8ce322df659524138af4fb41aa2d9",
+      "sha256": "71e75ca9eec45c6bfd89bc1c5e4c43a21303835f03004bcbfa2b586872996483",
+      "elapsed_seconds": 0.16026083500000254
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver/rear.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 3.14
+      },
+      "bytes": 43344,
+      "git_blob": "fa38b42d564db4848717497b28fb14a1014d3573",
+      "sha256": "9ec59d68bbc8d9bf65d457c0b619b25b9ff2e421358e927dac22fc0dad83eb23",
+      "elapsed_seconds": 0.21346250300000236
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver/side.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 28588,
+      "git_blob": "2f609cbd9fbcf768bfdb1845f3e547897f07ba30",
+      "sha256": "9609d36c9692a1f26225ce84be418dbe61dbcd924793ad494bded7ef4bf0dfad",
+      "elapsed_seconds": 0.12951691600000004
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right-tube-receiver/model.png",
+      "camera": {
+        "distance": 150,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -0.62
+      },
+      "bytes": 77079,
+      "git_blob": "7d1cf915ae9e787e8a97f6cb9b6fbc5cf4650752",
+      "sha256": "815f50039f33829cd276647323e24e2322a4dddde28c6885d200a6b1fadf174e",
+      "elapsed_seconds": 0.18189831600000161
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right-tube-receiver/front.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 0
+      },
+      "bytes": 35624,
+      "git_blob": "c525a0bf4555cfce2a7f6d965cc90e09a567ef1d",
+      "sha256": "94c347be3676ccb772f7849f4029ce79519f8795e96812cceb77ce9a4ad33275",
+      "elapsed_seconds": 0.1908039669999937
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right-tube-receiver/rear.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 3.14
+      },
+      "bytes": 44516,
+      "git_blob": "69c1fa5685d43e25425dabe6229ec064593afe5d",
+      "sha256": "906d0a0f71332282d0601ba3e710dfe1f91f2150d33bc7ca69b871670b6e59ac",
+      "elapsed_seconds": 0.21416662500000427
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right-tube-receiver/side.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 28390,
+      "git_blob": "f1e9e0ab07afe710fb45724466bbc668b6dac5b8",
+      "sha256": "1e344e5d025db156c3894fe8a55c4a087d1825cad1d7c841387f96599a5d2a20",
+      "elapsed_seconds": 0.1547828320000093
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge/model.png",
+      "camera": {
+        "distance": 150,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -0.62
+      },
+      "bytes": 87442,
+      "git_blob": "2c889e83f5e15e1066e962d0c7d9a17c8cb7f325",
+      "sha256": "746139cf08e411ac03f9e4bb2d297d60a5064257d374ba31324bc58d94424c8c",
+      "elapsed_seconds": 0.21569059099999777
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge/front.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 0
+      },
+      "bytes": 33914,
+      "git_blob": "7317a60cff3a6b664c9736e9f18fde0a086daa09",
+      "sha256": "77eec17dd72ef6d8c9cb3970839c27ab7c8dfe3027635fe1d8d1705d2b9a4d43",
+      "elapsed_seconds": 0.21514704599999845
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge/rear.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 3.14
+      },
+      "bytes": 45529,
+      "git_blob": "3f97f0a555596a3d2709e930a36d03fc6d122c63",
+      "sha256": "2cb39c7fd05290990f1f9dd188f62f21e30e82871b4ed33fe4abab9e1e5a01ab",
+      "elapsed_seconds": 0.24763779599999225
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge/side.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 26500,
+      "git_blob": "304ad2862ad664319282829bc5a0d497f4cb76ce",
+      "sha256": "df4063d55ec02efc7fec816b9649c59db9ae91153fe62850e1fc0d88a2a75974",
+      "elapsed_seconds": 0.20615799299999082
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge-tube/model.png",
+      "camera": {
+        "distance": 150,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -0.62
+      },
+      "bytes": 94099,
+      "git_blob": "de1ccf202711e7d2b8662a7db70288f5428d17ee",
+      "sha256": "ef0f78477c50b8509f44510244f0850792a288cfdd6ebf2ff7bfda7f0924fec3",
+      "elapsed_seconds": 0.23512784599999748
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge-tube/front.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 0
+      },
+      "bytes": 38177,
+      "git_blob": "dd8f5dade868f4e4d006dce1e71b0bc755ae5423",
+      "sha256": "1154ebe26df5a20827ba511031d285367830583099218683e66a2c67fda1df49",
+      "elapsed_seconds": 0.23373999599999706
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge-tube/rear.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 3.14
+      },
+      "bytes": 51076,
+      "git_blob": "a448b2b9958d98ddb3338b7237509d6e381d1e6a",
+      "sha256": "0c5a3b2a036b52ac05af6d3dc9ff569851c4197de70b69fce389438987ec8497",
+      "elapsed_seconds": 0.2825415530000015
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-edge-tube/side.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 27653,
+      "git_blob": "a5faa1795bf5cc2779676077eeab4803b33a4f01",
+      "sha256": "4b1b4af3ed9780d07e4ee560d2e46601d1d16eee47bd3ca0ecd30e314c54dfc0",
+      "elapsed_seconds": 0.16871859600000505
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel/model.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.22,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -0.32
+      },
+      "bytes": 143221,
+      "git_blob": "911003eadca2419773e578ae2ba892eefc17d9c6",
+      "sha256": "bb946c94b59c353fba33948bc0871721f1ad251ad5b91c9734c188e5890e3fd8",
+      "elapsed_seconds": 0.7565889950000013
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel/rear.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.16,
+        "target": [
+          0,
+          -12,
+          160
+        ],
+        "yaw": 2.88
+      },
+      "bytes": 50735,
+      "git_blob": "5232fb5a2d6a60443b74bfc582d2030993ed9222",
+      "sha256": "9e3d8b1e71cfc86bdbb577bacc3e478922e5f0ca77e01fcc57e44428d89ef6f2",
+      "elapsed_seconds": 0.5677295309999977
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel/front.png",
+      "camera": {
+        "distance": 500,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          160
+        ],
+        "yaw": 0
+      },
+      "bytes": 72296,
+      "git_blob": "e5e71cde281777338e6eee4a8145cf236ccd716a",
+      "sha256": "e91c120e0e9a9e284c3f04104429c6a3f057ce0f571e5bc1eb81e9d8b97e8b8d",
+      "elapsed_seconds": 0.6966466709999963
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel/side.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 28038,
+      "git_blob": "6594db69d51bab581309c5f2e8da85910a805852",
+      "sha256": "1f8adbaa39030590dd580fcdec596047504a5d394ddeb0bdada5557ea702c83b",
+      "elapsed_seconds": 0.3039823780000006
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-dovetail-qualification-patterned/model.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.22,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -0.32
+      },
+      "bytes": 194544,
+      "git_blob": "44af60bbf80c7b55059e01f7a223a37964654c63",
+      "sha256": "e415734937af10dde58f5c79e30ba00d342caeeec141807fdc3bf82098b3d66d",
+      "elapsed_seconds": 0.6085054920000061
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-dovetail-qualification-patterned/rear.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.16,
+        "target": [
+          0,
+          -12,
+          160
+        ],
+        "yaw": 2.88
+      },
+      "bytes": 84923,
+      "git_blob": "71748b2e82688bdab4c09a8b91d2f9a65703e3e7",
+      "sha256": "70ab594b43bbadf23bc750a501e90f6137850cb1f25474fcdc62cee0e5f91aa7",
+      "elapsed_seconds": 0.41228786100001
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-dovetail-qualification-patterned/front.png",
+      "camera": {
+        "distance": 500,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          160
+        ],
+        "yaw": 0
+      },
+      "bytes": 96269,
+      "git_blob": "cfdef76ef5a59f6e5a7835964085b0e9b8534d96",
+      "sha256": "575f19b1202bf02f17cca437d69473580d5daa1f4b4a673b8531ef6e79eee936",
+      "elapsed_seconds": 0.47727505099999235
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-dovetail-qualification-patterned/side.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 31103,
+      "git_blob": "703e47842865288bd9caa027072c0ebc6522565f",
+      "sha256": "bd7134137c0b4ab81bf2f14eee18ad155b6b3af60398956415bcc49ecee1e34d",
+      "elapsed_seconds": 0.2047146080000175
+    },
+    {
+      "path": "/output/models/corner-bracket/model.png",
+      "camera": {
+        "distance": 125,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          24,
+          0,
+          -24
+        ],
+        "yaw": -0.45
+      },
+      "bytes": 67104,
+      "git_blob": "5e4ceaeddeb3cf79a234464bc0feb6cfad3d49a8",
+      "sha256": "7a28212359d0185a721fa09d0796810cd85b72c03a5017d239627a6271086894",
+      "elapsed_seconds": 0.18938550800000087
+    },
+    {
+      "path": "/output/models/corner-bracket/horizontal-tip.png",
+      "camera": {
+        "distance": 42,
+        "fov": 0,
+        "pitch": 0.2,
+        "target": [
+          58,
+          0,
+          0
+        ],
+        "yaw": -0.65
+      },
+      "bytes": 83994,
+      "git_blob": "df57083ea23e3359963f5e1f10bb512e73f37575",
+      "sha256": "f2f319ba549912dc06e73efaa186020cf388f1d7099218809ca29d9840426076",
+      "elapsed_seconds": 0.27580456399999775
+    },
+    {
+      "path": "/output/models/corner-bracket/vertical-tip.png",
+      "camera": {
+        "distance": 42,
+        "fov": 0,
+        "pitch": 0.2,
+        "target": [
+          0,
+          0,
+          -58
+        ],
+        "yaw": -0.65
+      },
+      "bytes": 44393,
+      "git_blob": "5a162debbc5556a862279081a3fe59600b33aa14",
+      "sha256": "863d00c531f4ae47123d9c8f8e42c3edc2efa3205aa3abbb1825de7e31b79cca",
+      "elapsed_seconds": 0.26002543200000616
+    },
+    {
+      "path": "/output/models/corner-bracket-sharp/model.png",
+      "camera": {
+        "distance": 125,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          24,
+          0,
+          -24
+        ],
+        "yaw": -0.45
+      },
+      "bytes": 65737,
+      "git_blob": "0aacb16f8230ed25f85fcfa69148d461e475ea27",
+      "sha256": "d9e0d49dbc241321a74809e5df7d6eb5ec4e40caa6a1050593f8866c6d8ecab6",
+      "elapsed_seconds": 0.26451424699999393
+    },
+    {
+      "path": "/output/models/corner-bracket-sharp/horizontal-tip.png",
+      "camera": {
+        "distance": 42,
+        "fov": 0,
+        "pitch": 0.2,
+        "target": [
+          58,
+          0,
+          0
+        ],
+        "yaw": -0.65
+      },
+      "bytes": 84015,
+      "git_blob": "580c8584b994408704b52d09bc7cabdd7ae213b0",
+      "sha256": "a625739bc7aefbd5657c475fb89a043faba77894c6b8937fc8c177a88d291d05",
+      "elapsed_seconds": 0.3168289430000044
+    },
+    {
+      "path": "/output/models/corner-bracket-sharp/vertical-tip.png",
+      "camera": {
+        "distance": 42,
+        "fov": 0,
+        "pitch": 0.2,
+        "target": [
+          0,
+          0,
+          -58
+        ],
+        "yaw": -0.65
+      },
+      "bytes": 44340,
+      "git_blob": "0cb93bbfde6a911deec371fb5f8f90be4c9ee79f",
+      "sha256": "92c5110ad8cc5425d5283b4680a7659d5caf926ae1866009772bfc42050bfb12",
+      "elapsed_seconds": 0.23209774900000468
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-center/model.png",
+      "camera": {
+        "distance": 150,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -0.62
+      },
+      "bytes": 57783,
+      "git_blob": "efa62b1f95a545f10313a5636ce5f85e88a3116b",
+      "sha256": "b4f49d102c1db7c61f4741ebae1c6a82c8da2f512aef6d76197076c44bd8bc9f",
+      "elapsed_seconds": 0.20832721099999674
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-center/front.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 0
+      },
+      "bytes": 37168,
+      "git_blob": "0327fcb1aebe0bef7a77c7a85a9fecf7de7c1581",
+      "sha256": "84d8e772f33e86b04a94f1ebd29c145a5ba79f60a1b8b28fd9f1a54e8a49a77c",
+      "elapsed_seconds": 0.25232372199999986
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-center/rear.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 3.14
+      },
+      "bytes": 49446,
+      "git_blob": "90774d712d83804b745e0a7a339e5dfc4a0b99fa",
+      "sha256": "a9d8748037b38d072fe8dff3c92b4fee36d92ca798157c9ef158167ab87424f1",
+      "elapsed_seconds": 0.2939459800000037
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-center/side.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 28060,
+      "git_blob": "ac74b3e74de4825f5cc7feffd658e7e70485c3d5",
+      "sha256": "46c468084fba392abc77e649fa80817c3fe4c54ddeca6143eb0a93e024203c7a",
+      "elapsed_seconds": 0.17574765000000525
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right-tube/model.png",
+      "camera": {
+        "distance": 150,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -0.62
+      },
+      "bytes": 77074,
+      "git_blob": "78f09a60de694164423017cd9b8056ebc25224b7",
+      "sha256": "e7f407055cb5d4f88245daedc580cce9c8cd464916aaaafc71bad21e0802b885",
+      "elapsed_seconds": 0.2736107799999985
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right-tube/front.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 0
+      },
+      "bytes": 35626,
+      "git_blob": "8c35ee89cd703cc3dd20bad28b1849355957f3a4",
+      "sha256": "0b9e6978595cd86452a114f61a9f91c7de3fc43cf9b7eab22140790f074e5ebe",
+      "elapsed_seconds": 0.2170276690000037
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right-tube/rear.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": 3.14
+      },
+      "bytes": 44660,
+      "git_blob": "06e23f2d30e3bf96a90699d8698b8e29173faddb",
+      "sha256": "c383bc8a3c2f9e4ad2265e44a442745eaf3ab15fefd67ca7eb19fa4d401add6f",
+      "elapsed_seconds": 0.21818242599999849
+    },
+    {
+      "path": "/output/models/hub75-frame-coupler-corner-right-tube/side.png",
+      "camera": {
+        "distance": 145,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          -10
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 28371,
+      "git_blob": "9e2bbdef346c8c608da47579a6776869aacf1492",
+      "sha256": "9e596c013f1bcb18ebd2106b917d4cb4c214889d35ea7d7413d9a9f610f44efb",
+      "elapsed_seconds": 0.15825894500000004
+    },
+    {
+      "path": "/output/models/benchdog-clamp/model.png",
+      "camera": {
+        "distance": 115,
+        "fov": 0,
+        "pitch": 0.48,
+        "target": [
+          6,
+          3,
+          9
+        ],
+        "yaw": -0.82
+      },
+      "bytes": 101275,
+      "git_blob": "acbd869e3124625ce0e3a7cc6e7324719f7f4de6",
+      "sha256": "4e7480f00014bc2f1d859828ee655da59c18565fa3c912ad8d079234789765ed",
+      "elapsed_seconds": 0.3062423719999998
+    },
+    {
+      "path": "/output/models/benchdog-clamp/top.png",
+      "camera": {
+        "distance": 115,
+        "fov": 0,
+        "pitch": 1.48,
+        "target": [
+          6,
+          4,
+          7
+        ],
+        "yaw": 0
+      },
+      "bytes": 38737,
+      "git_blob": "3894bb668bbaeff12de11845c79f574443e6f496",
+      "sha256": "1bf3d7647db1fa37b0e46383f05bee454858f7adf3e6eb97340bf6a021159226",
+      "elapsed_seconds": 0.3149310520000057
+    },
+    {
+      "path": "/output/models/benchdog-clamp/side.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0.05,
+        "target": [
+          6,
+          3,
+          9
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 30028,
+      "git_blob": "d750267cfd56fd3707207685d819d575383b1701",
+      "sha256": "bf16403548fc0a428344c553554e98020fe422f8d954973849145d3fac60e3a8",
+      "elapsed_seconds": 0.2336648010000033
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube/model.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.22,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -0.32
+      },
+      "bytes": 173298,
+      "git_blob": "eaac543c0da58274d56037fcaed0c89ccb6bf7f4",
+      "sha256": "b3cd8a1e0ee2bcf095410eba7b6ce6a89d33f419dd6fe31807b51470c4459638",
+      "elapsed_seconds": 0.5793001589999989
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube/rear.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.16,
+        "target": [
+          0,
+          -12,
+          160
+        ],
+        "yaw": 2.88
+      },
+      "bytes": 84557,
+      "git_blob": "032599eae77b0d6633edea17614f4275161514c7",
+      "sha256": "f97b088141f8f026c8db1ca972927ba98d816ca86bfb0469672b054241e1df00",
+      "elapsed_seconds": 0.42478085599999815
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube/front.png",
+      "camera": {
+        "distance": 500,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          160
+        ],
+        "yaw": 0
+      },
+      "bytes": 76103,
+      "git_blob": "401edaca946d50aab01b31c8e4f6f91669ff7d5a",
+      "sha256": "54ebc3f716b9a1a4f57437fbb9ff860aa09c15cf84a6a8161cb3197ad3595f11",
+      "elapsed_seconds": 0.4782089979999995
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube/side.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 31074,
+      "git_blob": "afce6a24aab31ec1de0554b67261f9a6151d25d2",
+      "sha256": "2b63377914530288c24f221f3f3cff51f92637041578b39ca4a301131ce4fcd6",
+      "elapsed_seconds": 0.17341000900000836
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-dovetail/model.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.22,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -0.32
+      },
+      "bytes": 173332,
+      "git_blob": "2b6c127af14a4812bd318ee5dd033d5663095634",
+      "sha256": "4f968b00fb33d3ca1a923eac83893d1ca5f6851c60ceed76ab4f7c1f555db2d0",
+      "elapsed_seconds": 0.574865625000001
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-dovetail/rear.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0.16,
+        "target": [
+          0,
+          -12,
+          160
+        ],
+        "yaw": 2.88
+      },
+      "bytes": 84924,
+      "git_blob": "24cae3a19bb604bf8b7f434ce7cf1227c9dafb8e",
+      "sha256": "85efc0a08f66c97edb96095620e8cc84b0eda7a9209cc6fe2e0b0e7edb931faf",
+      "elapsed_seconds": 0.4629906490000053
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-dovetail/front.png",
+      "camera": {
+        "distance": 500,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          160
+        ],
+        "yaw": 0
+      },
+      "bytes": 76103,
+      "git_blob": "907826cf48d9e4229d0b2f22e7b104e32601533d",
+      "sha256": "ccde95ceaef9118e854bb4c5d56138cba46fbd09df8d9629a60d585c0c052e38",
+      "elapsed_seconds": 0.49786714900000106
+    },
+    {
+      "path": "/output/models/hub75-display-frame-2panel-tube-dovetail/side.png",
+      "camera": {
+        "distance": 520,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          -8,
+          160
+        ],
+        "yaw": -1.57
+      },
+      "bytes": 31054,
+      "git_blob": "8f05ab7b643632ea7f77e8b5d136be34297dba78",
+      "sha256": "ac492f95944b53aee47a9cf6d054492966f93d2948b26d9e5c3b6afc81305a56",
+      "elapsed_seconds": 0.20203509000000963
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v2-detailed/model.png",
+      "camera": {
+        "distance": 1100,
+        "fov": 0,
+        "pitch": 0.25,
+        "target": [
+          0,
+          28,
+          234
+        ],
+        "yaw": -0.4
+      },
+      "bytes": 102037,
+      "git_blob": "884232f1e8488c035edb442b0067fe6f12070c7f",
+      "sha256": "076950a735ed3a4bc599abc6f4a03d975e953b307a3dcfd590538cb4defa8c58",
+      "elapsed_seconds": 0.4597434309999926
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v2-detailed/exploded.png",
+      "camera": {
+        "distance": 2050,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          0,
+          -300,
+          234
+        ],
+        "yaw": -1.2
+      },
+      "bytes": 115050,
+      "git_blob": "ae6c78676d00236c297f7f9fdef2f1c999e6cb27",
+      "sha256": "d5c652929f81ca75320b8834df05db485ab2a5755cc9a831d6a6050a45256f45",
+      "elapsed_seconds": 0.19635978400000909,
+      "exploded_view": "Assembly review",
+      "view_id": 142,
+      "assembled_restored": true
+    },
+    {
+      "path": "/output/models/wood-leddisplay-v2-detailed/rear-exploded.png",
+      "camera": {
+        "distance": 2050,
+        "fov": 0,
+        "pitch": 0.3,
+        "target": [
+          0,
+          -300,
+          234
+        ],
+        "yaw": 1.94
+      },
+      "bytes": 132980,
+      "git_blob": "88371aa485de8e74dbe67bd7067209995971cd2e",
+      "sha256": "47bbede163b04534ba530fe5d90a1dd2d44247de7a1568b9c1bc570b3aee71cc",
+      "elapsed_seconds": 0.18818372900000213,
+      "exploded_view": "Assembly review",
+      "view_id": 142,
+      "assembled_restored": true
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 19.531567028999994,
+  "elapsed_seconds": 78.262892186,
   "worker_errors": []
 }
