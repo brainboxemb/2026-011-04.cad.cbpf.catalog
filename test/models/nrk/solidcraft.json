@@ -910,6 +910,918 @@
       }
     },
     {
+      "command": "component.create",
+      "params": {
+        "name": "PerforatedPanel",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "panel_width_mm",
+        "width": 400.0,
+        "height": "panel_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body8",
+        "edges": [
+          {
+            "body": "Body8",
+            "index": 4
+          },
+          {
+            "body": "Body8",
+            "index": 6
+          },
+          {
+            "body": "Body8",
+            "index": 8
+          },
+          {
+            "body": "Body8",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "radius": 1.0,
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Window",
+        "plane": {
+          "face": [
+            116.57150108775421,
+            -4.5434175724320005e-14,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          78
+        ],
+        "corner": [
+          150.0,
+          133.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 55
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 55,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Body8"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Ventilation slot",
+        "plane": {
+          "face": [
+            93.14043646662454,
+            -113.95788526138898,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            -179,
+            -113
+          ],
+          "p1": [
+            -179,
+            -107
+          ],
+          "width": 3.5,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 3.5,
+          "length": 6.0
+        },
+        "locate": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 57
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 57,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Body8"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 58
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 8,
+        "spacing1": 8,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": 5,
+        "spacing2": 13,
+        "dir2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "features": [
+          "Extrude4"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint6",
+        "plane": {
+          "face": [
+            96.15694269434816,
+            -87.4009745535582,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          -175.0,
+          -120.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entities": [
+          "p1"
+        ],
+        "fixed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body8"
+        ],
+        "sketch": 60,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": 3.5
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 61
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 350,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Hole3"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint8",
+        "plane": {
+          "face": [
+            -108.59091367761823,
+            -159.7267526470645,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          -88.0,
+          -113.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entities": [
+          "p1"
+        ],
+        "fixed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body8"
+        ],
+        "sketch": 63,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": 3.5
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 64
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 23,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": 2,
+        "spacing2": 58,
+        "dir2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "features": [
+          "Hole4"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint10",
+        "plane": {
+          "face": [
+            -58.92893933879368,
+            -159.30566620068322,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          -30.0,
+          -113.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entities": [
+          "p1"
+        ],
+        "fixed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body8"
+        ],
+        "sketch": 66,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": 3.5
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 67
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 105,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": 2,
+        "spacing2": 58,
+        "dir2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "features": [
+          "Hole5"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint12",
+        "plane": {
+          "face": [
+            -27.480065754743855,
+            -159.20101214995648,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          -134.5,
+          163.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entities": [
+          "p1"
+        ],
+        "fixed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body8"
+        ],
+        "sketch": 69,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": 3.5
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 70
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 269,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Hole6"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Lower mounting slot",
+        "plane": {
+          "face": [
+            -27.480065754743855,
+            -159.20101214995648,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            -117.5,
+            -163
+          ],
+          "p1": [
+            -111.5,
+            -163
+          ],
+          "width": 3.5,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 3.5,
+          "length": 6.0
+        },
+        "locate": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 72
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 72,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Body8"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 73
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 229,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Extrude5"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Upper left mounting slot",
+        "plane": {
+          "face": [
+            -26.38719564324087,
+            -12.885472824442406,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            -131.5,
+            171
+          ],
+          "p1": [
+            -131.5,
+            175
+          ],
+          "width": 6.0,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 6.0,
+          "length": 4.0
+        },
+        "locate": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 75
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 75,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Body8"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 76
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 16,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Extrude6"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Upper right mounting slot",
+        "plane": {
+          "face": [
+            -26.38719564324087,
+            -12.885472824442406,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            115.5,
+            171
+          ],
+          "p1": [
+            115.5,
+            175
+          ],
+          "width": 6.0,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 6.0,
+          "length": 4.0
+        },
+        "locate": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 78
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 78,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Body8"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 79
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 16,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Extrude7"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Central mounting slot",
+        "plane": {
+          "face": [
+            -26.38719564324087,
+            -12.885472824442406,
+            6.0
+          ],
+          "body": "Body8",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            -31,
+            13
+          ],
+          "p1": [
+            -29,
+            13
+          ],
+          "width": 6.0,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 6.0,
+          "length": 2.0
+        },
+        "locate": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 81
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 81,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Body8"
+        ]
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
       "command": "component.activate",
       "params": {
         "component": 0
@@ -1303,7 +2215,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 51,
+        "occurrence": 83,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1337,7 +2249,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 51,
+        "occurrence": 83,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1426,6 +2338,74 @@
             1.0,
             0.0,
             27
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 52,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.7071067811865476,
+            0.7071067811865475,
+            0
+          ],
+          [
+            0.0,
+            -0.7071067811865475,
+            0.7071067811865476,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 52,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.7071067811865476,
+            0.7071067811865475,
+            159.89574192415674
+          ],
+          [
+            0.0,
+            -0.7071067811865475,
+            0.7071067811865476,
+            358.26948835834327
           ],
           [
             0,
