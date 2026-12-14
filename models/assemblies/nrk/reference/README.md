@@ -81,3 +81,13 @@ SolidCraft result or an acceptance tolerance change.
 
 ## Standalone targets
 Each separate component target uses the same component definition as the assembly. The independent expectations in `verify/parts/` come from undoing the supplied occurrence pose on the original source solid. The part is centered in its own local machining frame, not exported with the cabinet placement. The shared support is supplied once with a quantity of two.
+
+## Cross panel reconstruction (solids 15 and 16)
+The two horizontal cross panels have common R7 dogbone reliefs and R1 tangent blends at the inside corners. The upper panel has a 226 mm projecting tab, 28 mm shoulder depth, 22 mm tab extension and a 4 mm deep underside recess (193 mm width). The lower panel has a 196 mm wide, 133.5 mm deep open recess and two 60 × 8 mm through slots, 75 mm apart. The source wire and analytic reconstruction use the same local datum dimensions but independent CAD operations.
+
+| Solid | Reference volume (mm³) | Independent reconstruction (mm³) | Absolute symmetric volume residual (mm³) |
+| --- | ---: | ---: | ---: |
+| 15 | 164740.871210689 | 164740.871210609 | <0.000001 |
+| 16 | 564530.029438107 | 564530.029437784 | <0.000001 |
+
+Upper and lower component centers are (0,25,183) and (0,136.25,106) respectively. The R1 transitions are tangent between the nominal flat wall and the R7 relief; a simple R7 fillet would not reproduce the machined opening. SolidCraft acceptance is separate.
