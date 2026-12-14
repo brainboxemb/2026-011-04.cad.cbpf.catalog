@@ -12,3 +12,14 @@ parameters:
   thickness_mm: {unit: mm, value: 12}
 
 model_checks: true
+
+# Independently calculated from rounded rectangle area × thickness.
+# Full verification saves and reopens this edited state.
+edits:
+  - name: width_mm
+    value: 420
+    bodies:
+      - closed: true
+        minimum: [-210,-180.5,-6]
+        maximum: [210,180.5,6]
+        volume_mm3: 1819429.699111843
