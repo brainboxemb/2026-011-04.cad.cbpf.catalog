@@ -35,19 +35,19 @@ class PerforatedPanel:
 
     def _drill_mounting_holes(self, body):
         # Four independently positioned groups from the reference panel.
-        hole = Hole(d=3.5).on(body.top, x=-175, y=-120)
+        hole = Hole(d=3.5).on(body.face(Faces.TOP), x=-175, y=-120)
         body = body + hole
         body = body.linear_pattern(hole, count=2, spacing=350)
 
-        hole = Hole(d=3.5).on(body.top, x=-88, y=-113)
+        hole = Hole(d=3.5).on(body.face(Faces.TOP), x=-88, y=-113)
         body = body + hole
         body = body.rectangular_pattern(hole, count=(2, 2), spacing=(23, 58))
 
-        hole = Hole(d=3.5).on(body.top, x=-30, y=-113)
+        hole = Hole(d=3.5).on(body.face(Faces.TOP), x=-30, y=-113)
         body = body + hole
         body = body.rectangular_pattern(hole, count=(2, 2), spacing=(105, 58))
 
-        hole = Hole(d=3.5).on(body.top, x=-134.5, y=163)
+        hole = Hole(d=3.5).on(body.face(Faces.TOP), x=-134.5, y=163)
         body = body + hole
         return body.linear_pattern(hole, count=2, spacing=269)
 
