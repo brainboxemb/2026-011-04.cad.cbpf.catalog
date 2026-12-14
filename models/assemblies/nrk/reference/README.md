@@ -1,0 +1,48 @@
+# Original NRK design reference
+
+The owner supplied NRK.step (Onshape, HOOPS Exchange 2026.8, AP242, mm,
+exported 2026-12-14T09:54:39+00:00).
+
+- File SHA-256: 8168e548dbf6e89f402a75ac6bf4f2ce002d6a855bd444a4a979b55ca7cbbffe
+- Original file size: 1,010,723 bytes.
+- The exact file is not yet stored in this repository. Do not substitute
+  a newly exported model for these independent source bytes.
+- Issue #480 owns the reconstruction.
+
+## First reconstruction evidence
+
+Open CASCADE imported 23 solids. Five were reconstructed independently
+from local analytic primitives, corner fillets, through bore and full-width
+grooves. Each was placed back in its reference frame. The volume and
+intersection calculations were made on the supplied STEP and independent
+diagnostic solids, not on SolidCraft output.
+
+| Reference solid | Reference volume (mm³) | Reconstructed volume (mm³) | Absolute symmetric volume residual (mm³) |
+| --- | ---: | ---: | ---: |
+| 12 | 2585193.696914059 | 2585193.696914059 | <0.000001 |
+| 17 | 1285589.699111843 | 1285589.699111843 | 0 |
+| 18 | 1732789.699111843 | 1732789.699111843 | 0 |
+| 19 | 850935.000014866 | 850935.000000000 | 0.000015 |
+| 23 | 504789.699083952 | 504789.699111842 | 0.000029 |
+
+A tiny negative residual for solid 19 before taking its absolute value
+comes from numerical integration of the intersection. The diagnostic
+does not establish the CBPF build or saved-edit behavior.
+
+## Reference placement
+
+Panel center and rotation about X, in mm and degrees:
+
+| Solid | X | Y | Z | X rotation |
+| --- | ---: | ---: | ---: | ---: |
+| 12 | -0.5 | -7.5 | -339.831799854 | 90 |
+| 17 | 0 | 363.25 | 127.75 | 90 |
+| 18 | 0 | 180.5 | 6 | 0 |
+| 19 | 0.25 | 224.59879661075 | 412.00681952075 | -45 |
+| 23 | 0 | 31.34231841263634 | 554.7731962751251 | 15 |
+
+The detached panel remains in the exact supplied pose. Center placement
+is provisional where the original feature and assembly constraints are
+not known. The 399 and 399.5 mm widths are modeled as provisional
+clearances relative to the 400 mm panel width; this relationship must
+be confirmed before the completed assembly is accepted.
