@@ -34,3 +34,6 @@ state, reopening and recovery of nominal geometry. Final parameter
 relationships and product tolerances require design review. No completed
 assembly, interference acceptance or editability claim is made by this
 checkpoint.
+
+## Standalone part targets
+Each of the eight currently implemented distinct parts has a separate catalog and Remote target. The nominal part checks use the independent source solid transformed back into its machining frame. Each target must produce one closed body with the local envelope and source volume in its matching `verify/parts/*.expected.yml`. It must publish its own independent dimensions. The assembly must retain all nine original placements. The shared Support Panel has two occurrences but one standalone part definition. Saved parameter edits and full geometry/ownership tests remain pending.

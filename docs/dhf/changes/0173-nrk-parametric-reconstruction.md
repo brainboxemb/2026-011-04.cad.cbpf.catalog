@@ -23,7 +23,7 @@ Reconstruct the supplied NRK assembly as editable components rather than import 
 
 | ID | Requirement | Method and expected result |
 | --- | --- | --- |
-| R1 | Preserve the independent STEP and its identity. | SHA-256 must equal 8168e548dbf6e89f402a75ac6bf4f2ce002d6a855bd444a4a979b55ca7cbbffe. Upload pending. |
+| R1 | Preserve the independent STEP and its identity. | SHA-256 must equal 8168e548dbf6e89f402a75ac6bf4f2ce002d6a855bd444a4a979b55ca7cbbffe. Retained original Git blob fbd7f22f1abc18ca3c6b0e9a5107cc36af87f8e2. |
 | R2 | Reconstruct the five initial panels with exact nominal section, groove and bore dimensions. | Compare reference solids 12, 17, 18, 19, 23 in original placement using independent CAD geometry. Initial diagnostic limits: absolute volume difference and symmetric difference <= 0.01 mm³, envelope difference <= 0.001 mm. These numerical reconstruction limits are not manufacturing tolerances. |
 | R3 | Account for all 23 solids before accepting the whole model. | Map reference solids to physical component definitions and occurrences. Verify placements, feature counts, geometry and interface conditions. Final product limits [TO CONFIRM]. |
 | R4 | Retain editable shared dimensions and local component ownership. | Edit width and thickness, inspect affected geometry and placements, save/reopen, restore nominal state; use independent expected dimensions and volumes. |
@@ -48,7 +48,7 @@ STEP contains no original feature tree. Do not infer shared manufacturing intent
 - [ ] Physical part names and material specifications.
 - [ ] Intended position of the displaced panel.
 - [ ] Final design tolerances and which dimensions must remain linked.
-- [ ] Retain exact STEP bytes in the model owner's reference directory.
+- [x] Retain exact STEP bytes in the model owner's reference directory.
 - [ ] Final catalog-local delivery step number after checking other active work.
 
 ## Evidence
@@ -62,3 +62,8 @@ Source solids 1 and 2 have identical material geometry, including the 12.5 mm wi
 
 ## Owner-requested TEST progress review
 On 14 December the owner requested that intermediate results be visible on TEST. The matching branch build now selects only NRK and requests the existing TEST publication path. The model is active only on this draft branch; no permanent integration is authorized. Each physical panel is a separate component definition or linked occurrence in the NRK assembly. Confirm actual SolidCraft occurrence ownership and saved state separately; nominal geometry checks alone do not prove this. Individual standalone catalog targets and per-part downloads are not yet provided.
+
+## Perforated panel and individual part review
+The perforated panel is reconstructed from all 60 through openings in source solid 21. It uses one applied 8 × 5 feature pattern, mounting hole patterns and local sketches. The first run failed after a patterned cut because a historical TOP datum was unsupported for that body history. The documented explicit component-cardinal face selector resolved the issue. Exact head 9d876c6784162026ddd16200df5c65eae6d82996 passed CI 49264079696: nominal checks, 7.52 s CAD build and verification, 19.69 s total pipeline. Independent Open CASCADE symmetric-volume integration residual was 0.000022 mm³. Full geometry and parameter-edit tests are still pending.
+
+The owner requested separate parts and progress on TEST. Keep one NRK owner with an assembly target and eight standalone part targets, using the existing catalog variant grouping and Remote project schema 2. Geometry is shared, not copied. Standalone expectations come from the original STEP after undoing the occurrence pose. Check all nine targets against the independent nominal contract, then separately verify saved edits and assembly ownership. The original 1,010,723-byte STEP is retained by its verified Git blob ID. No new framework, dependency or permanent branch integration.

@@ -5,8 +5,9 @@ exported 2026-12-14T09:54:39+00:00).
 
 - File SHA-256: 8168e548dbf6e89f402a75ac6bf4f2ce002d6a855bd444a4a979b55ca7cbbffe
 - Original file size: 1,010,723 bytes.
-- The exact file is not yet stored in this repository. Do not substitute
-  a newly exported model for these independent source bytes.
+- Retained original: `NRK.step`; Git blob `fbd7f22f1abc18ca3c6b0e9a5107cc36af87f8e2`.
+  The uploaded Git blob matches the locally calculated original Git blob ID exactly.
+  Do not substitute a newly exported model for these independent source bytes.
 - Issue #480 owns the reconstruction.
 
 ## First reconstruction evidence
@@ -77,3 +78,6 @@ slots and circular cuts gave volume 1504178.748457859 mm³ against
 1504178.748479551 mm³ measured in the centered reference. Absolute
 symmetric-volume integration residual 0.000022 mm³; this is not a
 SolidCraft result or an acceptance tolerance change.
+
+## Standalone targets
+Each separate component target uses the same component definition as the assembly. The independent expectations in `verify/parts/` come from undoing the supplied occurrence pose on the original source solid. The part is centered in its own local machining frame, not exported with the cabinet placement. The shared support is supplied once with a quantity of two.
