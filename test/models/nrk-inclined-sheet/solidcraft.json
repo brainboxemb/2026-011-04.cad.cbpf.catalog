@@ -1,0 +1,43 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 399.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "InclinedSheet",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "width_mm",
+        "width": 426.0,
+        "height": 5.0,
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

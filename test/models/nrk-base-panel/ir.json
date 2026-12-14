@@ -1,0 +1,94 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "BasePanel",
+      "objects": [
+        {
+          "geometry": {
+            "type": "edge_modifier",
+            "kind": "fillet",
+            "source": {
+              "geometry": {
+                "type": "box",
+                "length": {
+                  "type": "parameter",
+                  "name": "width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 400.0
+                  }
+                },
+                "width": {
+                  "type": "parameter",
+                  "name": "depth_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 361.0
+                  }
+                },
+                "height": {
+                  "type": "parameter",
+                  "name": "thickness_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 12.0
+                  }
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "size": 1.0,
+            "edges": {
+              "kind": "vertical",
+              "faces": [],
+              "points": []
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 400.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 361.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.0
+      }
+    }
+  ]
+}

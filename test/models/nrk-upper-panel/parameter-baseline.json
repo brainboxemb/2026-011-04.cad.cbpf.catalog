@@ -1,0 +1,231 @@
+{
+  "parameters": {
+    "user": {
+      "width_mm": {
+        "comment": "",
+        "display_value": 400.0,
+        "error": null,
+        "expression": "400",
+        "favorite": false,
+        "name": "width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d5"
+        ],
+        "uses": [],
+        "value": 400.0
+      },
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d3"
+        ],
+        "uses": [],
+        "value": 12.0
+      }
+    },
+    "all": {
+      "width_mm": {
+        "comment": "",
+        "display_value": 400.0,
+        "error": null,
+        "expression": "400",
+        "favorite": false,
+        "name": "width_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d5"
+        ],
+        "uses": [],
+        "value": 400.0
+      },
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d10",
+          "d3"
+        ],
+        "uses": [],
+        "value": 12.0
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 400.0,
+        "error": null,
+        "expression": "width_mm",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Length",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "width_mm"
+        ],
+        "value": 400.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 108.0,
+        "error": null,
+        "expression": "108",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Width",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 108.0
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "thickness_mm",
+        "favorite": false,
+        "feature": "Box1",
+        "input": "Height",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": 12.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "Fillet1",
+        "input": "Radius",
+        "name": "d4",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 402.0,
+        "error": null,
+        "expression": "(width_mm + 2 mm)",
+        "favorite": false,
+        "feature": "Box2",
+        "input": "Length",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "width_mm"
+        ],
+        "value": 402.0
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 8.5,
+        "error": null,
+        "expression": "8.5",
+        "favorite": false,
+        "feature": "Box2",
+        "input": "Width",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 8.5
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 5.0,
+        "error": null,
+        "expression": "5",
+        "favorite": false,
+        "feature": "Box2",
+        "input": "Height",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 5.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "X distance",
+        "name": "d8",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 44.75,
+        "error": null,
+        "expression": "44.75",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Y distance",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 44.75
+      },
+      "d10": {
+        "comment": "",
+        "display_value": -4.5,
+        "error": null,
+        "expression": "((-((thickness_mm - 4 mm) + 1 mm)) / 2)",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Z distance",
+        "name": "d10",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": -4.5
+      }
+    }
+  },
+  "status": "passed"
+}

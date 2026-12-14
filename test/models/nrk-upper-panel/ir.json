@@ -1,0 +1,167 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "UpperPanel",
+      "objects": [
+        {
+          "geometry": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
+              "geometry": {
+                "type": "edge_modifier",
+                "kind": "fillet",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": {
+                      "type": "parameter",
+                      "name": "width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 400.0
+                      }
+                    },
+                    "width": 108.0,
+                    "height": {
+                      "type": "parameter",
+                      "name": "thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "size": 1.0,
+                "edges": {
+                  "kind": "vertical",
+                  "faces": [],
+                  "points": []
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "right": {
+              "geometry": {
+                "type": "body_move",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": {
+                      "type": "binary",
+                      "operator": "+",
+                      "left": {
+                        "type": "parameter",
+                        "name": "width_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 400.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "width": 8.5,
+                    "height": 5.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "offset": [
+                  0.0,
+                  44.75,
+                  {
+                    "type": "binary",
+                    "operator": "/",
+                    "left": {
+                      "type": "negate",
+                      "operand": {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "binary",
+                          "operator": "-",
+                          "left": {
+                            "type": "parameter",
+                            "name": "thickness_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 12.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 4.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 1.0
+                        }
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 2.0
+                    }
+                  }
+                ]
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 400.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.0
+      }
+    }
+  ]
+}

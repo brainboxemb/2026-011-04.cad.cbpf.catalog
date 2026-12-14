@@ -1,0 +1,264 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "FastenerRail",
+      "objects": [
+        {
+          "geometry": {
+            "type": "body_pattern",
+            "source": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "cut",
+                    "left": {
+                      "geometry": {
+                        "type": "hole",
+                        "source": {
+                          "geometry": {
+                            "type": "edge_modifier",
+                            "kind": "fillet",
+                            "source": {
+                              "geometry": {
+                                "type": "box",
+                                "length": {
+                                  "type": "parameter",
+                                  "name": "width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 400.0
+                                  }
+                                },
+                                "width": 30.0,
+                                "height": {
+                                  "type": "parameter",
+                                  "name": "thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 12.0
+                                  }
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "size": 1.0,
+                            "edges": {
+                              "kind": "vertical",
+                              "faces": [],
+                              "points": []
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "diameter": 5.5,
+                        "depth": "through_all",
+                        "entry": [
+                          0.0,
+                          0.0,
+                          0.0
+                        ],
+                        "direction": null,
+                        "options": null,
+                        "face": "top",
+                        "face_frame": "local"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "body_move",
+                        "source": {
+                          "geometry": {
+                            "type": "extrude",
+                            "source": {
+                              "type": "regular_polygon2d",
+                              "sides": 6,
+                              "across_flats": 8.0,
+                              "across_corners": null,
+                              "position": [
+                                0,
+                                0
+                              ]
+                            },
+                            "distance": 5,
+                            "direction": null
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "offset": [
+                          0.0,
+                          0.0,
+                          {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "parameter",
+                                "name": "thickness_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 12.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 4.0
+                            }
+                          }
+                        ]
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "body_move",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": 3.0,
+                        "height": 5.0,
+                        "axis": "Z"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "anchor": "bottom"
+                    },
+                    "offset": [
+                      3.1188021535170067,
+                      0.0,
+                      {
+                        "type": "binary",
+                        "operator": "-",
+                        "left": {
+                          "type": "binary",
+                          "operator": "/",
+                          "left": {
+                            "type": "parameter",
+                            "name": "thickness_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 12.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 2.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 4.0
+                        }
+                      }
+                    ]
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "kind": "circular",
+            "counts": [
+              6
+            ],
+            "spacing": [],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "direction2": null,
+            "angle": 360,
+            "alignment": [
+              "start"
+            ],
+            "reversed": [
+              false
+            ],
+            "feature": null,
+            "source_step": 0
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 400.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.0
+      }
+    }
+  ]
+}
