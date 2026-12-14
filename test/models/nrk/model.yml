@@ -4,10 +4,10 @@ purpose: [example]
 section: assemblies
 priority: 40
 title: NRK
-tagline: "WIP — first nine solids reconstructed from the supplied assembly"
+tagline: "WIP — first eleven solids reconstructed from the supplied assembly"
 description: >
-  Partial geometry review only. Nine solid occurrences preserve the
-  original STEP positions. The remaining fourteen solids, including both
+  Partial geometry review only. Eleven solid occurrences preserve the
+  original STEP positions. The remaining twelve solids, including both
   side panels and handle assemblies, are not yet modeled.
 parameters: Nominal 400 mm width; 12 mm panel thickness; 361 mm base depth; 5 mm inclined sheet
 stages:
@@ -16,6 +16,7 @@ stages:
   - Form one profiled support and place its linked opposite occurrence
   - Drill and relieve the hexagonal fastener recess
   - Cut the inclined panel window, patterned ventilation slots and mounting openings
+  - Machine the two cross panels with relieved recesses and fixing slots
   - Place the inclined sheet and panels in the reference positions
 
 variant_groups:
@@ -31,12 +32,14 @@ variant_groups:
       - nrk-support-panel
       - nrk-fastener-rail
       - nrk-perforated-panel
+      - nrk-upper-cross-panel
+      - nrk-lower-cross-panel
 variants:
   nrk:
     title: NRK Assembly
-    source_files: [cbpf/nrk_panels.py, cbpf/nrk_fittings.py, cbpf/nrk_perforated_panel.py]
+    source_files: [cbpf/nrk_panels.py, cbpf/nrk_fittings.py, cbpf/nrk_perforated_panel.py, cbpf/nrk_cross_panels.py]
     description: >
-      Partial assembly in the supplied reference placement, nine of 23 solids.
+      Partial assembly in the supplied reference placement, eleven of 23 solids.
   nrk-base-panel:
     title: NRK Base Panel
     source_files: [cbpf/nrk_panels.py]
@@ -101,3 +104,19 @@ variants:
       Standalone machining frame. Uses the same component definition as the assembly.
       Preliminary geometry; not a production release.
     parameters: width mm 400; depth mm 400; thickness mm 12
+  nrk-upper-cross-panel:
+    title: NRK Upper Cross Panel
+    source_files: [cbpf/nrk_cross_panels.py]
+    tagline: "Machined cross panel with relieved corner geometry"
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: 400 mm width; 12 mm thickness
+  nrk-lower-cross-panel:
+    title: NRK Lower Cross Panel
+    source_files: [cbpf/nrk_cross_panels.py]
+    tagline: "Machined cross panel with relieved corner geometry"
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: 400 mm width; 12 mm thickness

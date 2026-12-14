@@ -1,6 +1,7 @@
 """NRK assembly; the parts are built in their own machining frames."""
 
 from cbpf import *
+from nrk_cross_panels import LowerCrossPanel, UpperCrossPanel
 from nrk_fittings import FastenerRail, SupportPanel
 from nrk_panels import BasePanel, DetachedPanel, InclinedSheet, RearPanel, UpperPanel
 from nrk_perforated_panel import PerforatedPanel
@@ -47,9 +48,16 @@ class NRK:
         perforated = PerforatedPanel(
             self.panel_width_mm, 400, self.panel_thickness_mm
         ).rotate(x=-45).move(y=159.89574192415674, z=358.26948835834327)
+        upper_cross = UpperCrossPanel(
+            self.panel_width_mm, self.panel_thickness_mm
+        ).move(y=25, z=183)
+        lower_cross = LowerCrossPanel(
+            self.panel_width_mm, self.panel_thickness_mm
+        ).move(y=136.25, z=106)
         return (
             base + rear + inclined + upper + detached
             + support_right + support_left + rail + perforated
+            + upper_cross + lower_cross
         )
 
 
