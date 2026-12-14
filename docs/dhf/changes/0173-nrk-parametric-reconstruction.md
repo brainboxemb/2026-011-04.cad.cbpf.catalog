@@ -84,3 +84,19 @@ The side-panel baseline passed CI 49266776278 at 4dfaaf4bd0b1ff8b7ce53ba8b4f1ca4
 
 ## Complete nominal candidate
 The eighteen-target baseline passed CI 49267585933 at a2b5976f7c69f9733e03e7a530c793143eb9aa18 (17.14 s CAD / 30.92 s pipeline). Reconstruct the five remaining solids 4,6,7,8,11 using independently measured stock and pocket profiles. Keep separate left/right definitions for non-identical handle machining; share outline, seat and bracket construction functions. The candidate now represents all 23 reference solids and 22 standalone parts plus assembly. The next baseline must pass at the unchanged numeric limits before describing the nominal geometry as verified. Full reference comparison, parameter edits, stored ownership and acceptance remain open. No permanent integration.
+
+## Width datum checkpoint — 14 December 2026
+
+The owner confirmed that the original retained NRK.step, including the perforated panel with 60 openings, remains the design reference. The later ZIP exports do not replace it. The Onshape feature history is unavailable; do not infer original feature relations as facts.
+
+The 400 mm transverse panels define the working cabinet width. As a provisional design decision, move the side panels, supports, handle brackets, upper handle panels and covers with their respective cabinet side when width changes. Keep the central block and central cross-panel openings fixed. The right-side fixing slots follow the right panel edge. Retain the source 0.25 mm longitudinal offset between the two handle groups. Do not change the nominal outline, feature geometry, detached panel pose or original overlap contract. Base depth and thickness interface relationships need a separate design checkpoint.
+
+| Requirement | Check |
+| --- | --- |
+| R8: retain all nominal poses and 23 solids | Existing independent assembly bounds, volume, frames, ownership and 13 source contacts; unchanged limits. |
+| R9: side stations move by half the width change | Edit width 400 to 420 mm, measure both side-panel origins at ±212 mm and the translated side-group bodies; restore 400 mm. Central block stays fixed. All nominal labels and ownership remain. |
+| R10: preserve local edge offsets in lower cross-panel slots | At width 420 mm, cap-center X coordinates 139 and 191 mm, Y coordinates −61.5 and 13.5 mm; R4 walls through 12 mm. The stock grows by 20 mm; the recess and slot sizes remain unchanged. |
+
+Use the existing pinned S159 first-placement `at(x=..., rotation=(...))` contract. Copy the support before assigning an editable placement. The public specification permits a literal rigid orientation in the first symbolic placement; the backend rejects later symbolic composition. Use the documented symbolic endpoints of SlotCenterToCenter2D. Read `docs/dhf/model-authoring.md`, `api/modeling/components/at-component.yml`, `move-component.yml`, `rotate-component.yml`, `docs/dhf/specifications/transformations/occurrence-placement.yml`, the assembly executor preflight, `examples/occurrence_placement/model.py`, `api/modeling/primitives2d/slot-center-to-center.yml` and its example at the pinned revision.
+
+Run the existing focused NRK-only branch gate. The source overlap of solids 7/22 still fails the SolidCraft contact check; it remains a blocker for assembly edit verification and permanent integration. Do not omit that contact or loosen tolerances. Independent part edits can still run. If symbolic placement or slot changes fail, retain the previous reference-state code and report the exact upstream limitation. No dependency change, other owner change or permanent merge.
