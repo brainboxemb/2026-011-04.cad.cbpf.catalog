@@ -100,3 +100,6 @@ class NRK:
 
 
 model = NRK()
+
+# Review presentation only; keep the physical assembly active by default.
+model.with_exploded_view("Exploded", scale=1.5).show_assembled()
