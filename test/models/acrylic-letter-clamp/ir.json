@@ -77,8 +77,9 @@
                                                                     }
                                                                   },
                                                                   "right": {
-                                                                    "type": "literal",
-                                                                    "value": 0.2
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 0.2,
+                                                                    "unit": "mm"
                                                                   }
                                                                 },
                                                                 "right": {
@@ -96,8 +97,12 @@
                                                               "type": "binary",
                                                               "operator": "-",
                                                               "left": {
-                                                                "type": "literal",
-                                                                "value": -0.2
+                                                                "type": "negate",
+                                                                "operand": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.2,
+                                                                  "unit": "mm"
+                                                                }
                                                               },
                                                               "right": {
                                                                 "type": "parameter",
@@ -143,8 +148,9 @@
                                                                       }
                                                                     },
                                                                     "right": {
-                                                                      "type": "literal",
-                                                                      "value": 0.2
+                                                                      "type": "dimensioned_literal",
+                                                                      "value": 0.2,
+                                                                      "unit": "mm"
                                                                     }
                                                                   },
                                                                   "right": {
@@ -188,8 +194,9 @@
                                                                         }
                                                                       },
                                                                       "right": {
-                                                                        "type": "literal",
-                                                                        "value": 0.2
+                                                                        "type": "dimensioned_literal",
+                                                                        "value": 0.2,
+                                                                        "unit": "mm"
                                                                       }
                                                                     },
                                                                     "right": {
@@ -234,8 +241,9 @@
                                                                   }
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 1.0
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.0,
+                                                                  "unit": "mm"
                                                                 }
                                                               }
                                                             },
@@ -243,8 +251,12 @@
                                                               "type": "binary",
                                                               "operator": "-",
                                                               "left": {
-                                                                "type": "literal",
-                                                                "value": -0.2
+                                                                "type": "negate",
+                                                                "operand": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.2,
+                                                                  "unit": "mm"
+                                                                }
                                                               },
                                                               "right": {
                                                                 "type": "parameter",
@@ -294,7 +306,23 @@
                                                                 }
                                                               }
                                                             },
-                                                            -1.7
+                                                            {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "negate",
+                                                                "operand": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.2,
+                                                                  "unit": "mm"
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
                                                           ],
                                                           "name": "vertex3"
                                                         },
@@ -333,7 +361,32 @@
                                                                 }
                                                               }
                                                             },
-                                                            -0.19999999999999996
+                                                            {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "negate",
+                                                                  "operand": {
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 0.2,
+                                                                    "unit": "mm"
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.5,
+                                                                  "unit": "mm"
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
                                                           ],
                                                           "name": "vertex4"
                                                         },
@@ -401,8 +454,9 @@
                                                                       }
                                                                     },
                                                                     "right": {
-                                                                      "type": "literal",
-                                                                      "value": 0.2
+                                                                      "type": "dimensioned_literal",
+                                                                      "value": 0.2,
+                                                                      "unit": "mm"
                                                                     }
                                                                   },
                                                                   "right": {
@@ -438,7 +492,32 @@
                                                                 }
                                                               }
                                                             },
-                                                            -0.19999999999999996
+                                                            {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "negate",
+                                                                  "operand": {
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 0.2,
+                                                                    "unit": "mm"
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.5,
+                                                                  "unit": "mm"
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
                                                           ],
                                                           "name": "vertex5"
                                                         },
@@ -506,8 +585,9 @@
                                                                       }
                                                                     },
                                                                     "right": {
-                                                                      "type": "literal",
-                                                                      "value": 0.2
+                                                                      "type": "dimensioned_literal",
+                                                                      "value": 0.2,
+                                                                      "unit": "mm"
                                                                     }
                                                                   },
                                                                   "right": {
@@ -543,7 +623,53 @@
                                                                 }
                                                               }
                                                             },
-                                                            2.7
+                                                            {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "-",
+                                                                  "left": {
+                                                                    "type": "negate",
+                                                                    "operand": {
+                                                                      "type": "dimensioned_literal",
+                                                                      "value": 0.2,
+                                                                      "unit": "mm"
+                                                                    }
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 1.5,
+                                                                    "unit": "mm"
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.5,
+                                                                  "unit": "mm"
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 2.7,
+                                                                  "unit": "mm"
+                                                                },
+                                                                "right": {
+                                                                  "type": "negate",
+                                                                  "operand": {
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 0.2,
+                                                                    "unit": "mm"
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
                                                           ],
                                                           "name": "vertex6"
                                                         },
@@ -569,7 +695,20 @@
                                                                 }
                                                               }
                                                             },
-                                                            3.2
+                                                            {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 2.7,
+                                                                "unit": "mm"
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 0.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
                                                           ],
                                                           "name": "vertex7"
                                                         },
@@ -595,7 +734,29 @@
                                                                 }
                                                               }
                                                             },
-                                                            4.7
+                                                            {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 2.7,
+                                                                  "unit": "mm"
+                                                                },
+                                                                "right": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.5,
+                                                                  "unit": "mm"
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
                                                           ],
                                                           "name": "vertex8"
                                                         },
@@ -624,12 +785,44 @@
                                                                   }
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 0.2
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.2,
+                                                                  "unit": "mm"
                                                                 }
                                                               }
                                                             },
-                                                            5.2
+                                                            {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "+",
+                                                                  "left": {
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 2.7,
+                                                                    "unit": "mm"
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 0.5,
+                                                                    "unit": "mm"
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.5,
+                                                                  "unit": "mm"
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "dimensioned_literal",
+                                                                "value": 0.5,
+                                                                "unit": "mm"
+                                                              }
+                                                            }
                                                           ],
                                                           "name": "vertex9"
                                                         },
@@ -658,8 +851,9 @@
                                                                   }
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 0.2
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.2,
+                                                                  "unit": "mm"
                                                                 }
                                                               }
                                                             },
@@ -703,8 +897,9 @@
                                                                     }
                                                                   },
                                                                   "right": {
-                                                                    "type": "literal",
-                                                                    "value": 0.2
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 0.2,
+                                                                    "unit": "mm"
                                                                   }
                                                                 }
                                                               },
@@ -729,8 +924,9 @@
                                                                   }
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 0.2
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.2,
+                                                                  "unit": "mm"
                                                                 }
                                                               }
                                                             },
@@ -774,8 +970,9 @@
                                                                     }
                                                                   },
                                                                   "right": {
-                                                                    "type": "literal",
-                                                                    "value": 0.2
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 0.2,
+                                                                    "unit": "mm"
                                                                   }
                                                                 }
                                                               },
@@ -800,8 +997,9 @@
                                                                   }
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 0.2
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.2,
+                                                                  "unit": "mm"
                                                                 }
                                                               }
                                                             },
@@ -861,8 +1059,9 @@
                                                                       }
                                                                     },
                                                                     "right": {
-                                                                      "type": "literal",
-                                                                      "value": 0.2
+                                                                      "type": "dimensioned_literal",
+                                                                      "value": 0.2,
+                                                                      "unit": "mm"
                                                                     }
                                                                   }
                                                                 },
@@ -887,8 +1086,9 @@
                                                                     }
                                                                   },
                                                                   "right": {
-                                                                    "type": "literal",
-                                                                    "value": 0.2
+                                                                    "type": "dimensioned_literal",
+                                                                    "value": 0.2,
+                                                                    "unit": "mm"
                                                                   }
                                                                 }
                                                               },
@@ -918,8 +1118,9 @@
                                                                       }
                                                                     },
                                                                     "right": {
-                                                                      "type": "literal",
-                                                                      "value": 0.2
+                                                                      "type": "dimensioned_literal",
+                                                                      "value": 0.2,
+                                                                      "unit": "mm"
                                                                     }
                                                                   },
                                                                   "right": {
@@ -3015,8 +3216,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.2
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
                                                       }
                                                     },
                                                     "right": {
@@ -3114,8 +3316,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.2
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
                                                       }
                                                     },
                                                     "right": {
@@ -3308,8 +3511,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.2
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
                                                       }
                                                     },
                                                     "right": {
@@ -3476,8 +3680,12 @@
                                               "type": "binary",
                                               "operator": "-",
                                               "left": {
-                                                "type": "literal",
-                                                "value": -0.2
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
+                                                }
                                               },
                                               "right": {
                                                 "type": "parameter",
@@ -3527,8 +3735,12 @@
                                               "type": "binary",
                                               "operator": "-",
                                               "left": {
-                                                "type": "literal",
-                                                "value": -0.2
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
+                                                }
                                               },
                                               "right": {
                                                 "type": "parameter",
@@ -3596,8 +3808,9 @@
                                                         "type": "binary",
                                                         "operator": "+",
                                                         "left": {
-                                                          "type": "literal",
-                                                          "value": 2.1
+                                                          "type": "dimensioned_literal",
+                                                          "value": 2.1,
+                                                          "unit": "mm"
                                                         },
                                                         "right": {
                                                           "type": "binary",
@@ -3631,8 +3844,9 @@
                                                                 }
                                                               },
                                                               "right": {
-                                                                "type": "literal",
-                                                                "value": 1.0
+                                                                "type": "dimensioned_literal",
+                                                                "value": 1.0,
+                                                                "unit": "mm"
                                                               }
                                                             },
                                                             "right": {
@@ -3648,8 +3862,9 @@
                                                                 }
                                                               },
                                                               "right": {
-                                                                "type": "literal",
-                                                                "value": 0.1
+                                                                "type": "dimensioned_literal",
+                                                                "value": 0.1,
+                                                                "unit": "mm"
                                                               }
                                                             }
                                                           },
@@ -3673,8 +3888,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.1
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.1,
+                                                        "unit": "mm"
                                                       }
                                                     }
                                                   ],
@@ -3704,8 +3920,9 @@
                                                           "type": "binary",
                                                           "operator": "+",
                                                           "left": {
-                                                            "type": "literal",
-                                                            "value": 2.1
+                                                            "type": "dimensioned_literal",
+                                                            "value": 2.1,
+                                                            "unit": "mm"
                                                           },
                                                           "right": {
                                                             "type": "binary",
@@ -3739,8 +3956,9 @@
                                                                   }
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 1.0
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.0,
+                                                                  "unit": "mm"
                                                                 }
                                                               },
                                                               "right": {
@@ -3756,8 +3974,9 @@
                                                                   }
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 0.1
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.1,
+                                                                  "unit": "mm"
                                                                 }
                                                               }
                                                             },
@@ -3779,8 +3998,9 @@
                                                           "type": "binary",
                                                           "operator": "+",
                                                           "left": {
-                                                            "type": "literal",
-                                                            "value": 2.1
+                                                            "type": "dimensioned_literal",
+                                                            "value": 2.1,
+                                                            "unit": "mm"
                                                           },
                                                           "right": {
                                                             "type": "binary",
@@ -3814,8 +4034,9 @@
                                                                   }
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 1.0
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 1.0,
+                                                                  "unit": "mm"
                                                                 }
                                                               },
                                                               "right": {
@@ -3831,8 +4052,9 @@
                                                                   }
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 0.1
+                                                                  "type": "dimensioned_literal",
+                                                                  "value": 0.1,
+                                                                  "unit": "mm"
                                                                 }
                                                               }
                                                             },
@@ -3857,8 +4079,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.1
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.1,
+                                                        "unit": "mm"
                                                       }
                                                     }
                                                   ],
@@ -3882,8 +4105,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 2.1
+                                                        "type": "dimensioned_literal",
+                                                        "value": 2.1,
+                                                        "unit": "mm"
                                                       }
                                                     },
                                                     {
@@ -3912,8 +4136,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 1.0
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
                                                       }
                                                     }
                                                   ],
@@ -3940,13 +4165,26 @@
                                                           }
                                                         },
                                                         "right": {
-                                                          "type": "literal",
-                                                          "value": 2.1
+                                                          "type": "dimensioned_literal",
+                                                          "value": 2.1,
+                                                          "unit": "mm"
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": -4.2
+                                                        "type": "negate",
+                                                        "operand": {
+                                                          "type": "binary",
+                                                          "operator": "*",
+                                                          "left": {
+                                                            "type": "literal",
+                                                            "value": 2.0
+                                                          },
+                                                          "right": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 2.1,
+                                                            "unit": "mm"
+                                                          }
+                                                        }
                                                       }
                                                     },
                                                     {
@@ -3975,8 +4213,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 1.0
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
                                                       }
                                                     }
                                                   ],
@@ -4034,8 +4273,9 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 0.2
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
@@ -4049,8 +4289,9 @@
                                               }
                                             },
                                             "right": {
-                                              "type": "literal",
-                                              "value": 1.0
+                                              "type": "dimensioned_literal",
+                                              "value": 1.0,
+                                              "unit": "mm"
                                             }
                                           }
                                         },
@@ -4084,8 +4325,9 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 0.2
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
@@ -4130,8 +4372,17 @@
                                             }
                                           },
                                           "right": {
-                                            "type": "literal",
-                                            "value": 3.0
+                                            "type": "binary",
+                                            "operator": "*",
+                                            "left": {
+                                              "type": "literal",
+                                              "value": 3.0
+                                            },
+                                            "right": {
+                                              "type": "dimensioned_literal",
+                                              "value": 1.0,
+                                              "unit": "mm"
+                                            }
                                           }
                                         },
                                         "direction": "negative"
@@ -4199,8 +4450,9 @@
                                                 }
                                               },
                                               "right": {
-                                                "type": "literal",
-                                                "value": 0.2
+                                                "type": "dimensioned_literal",
+                                                "value": 0.2,
+                                                "unit": "mm"
                                               }
                                             },
                                             "right": {
@@ -4214,8 +4466,9 @@
                                             }
                                           },
                                           "right": {
-                                            "type": "literal",
-                                            "value": 1.0
+                                            "type": "dimensioned_literal",
+                                            "value": 1.0,
+                                            "unit": "mm"
                                           }
                                         },
                                         0.0,
@@ -4368,8 +4621,9 @@
                                             }
                                           },
                                           "right": {
-                                            "type": "literal",
-                                            "value": 0.2
+                                            "type": "dimensioned_literal",
+                                            "value": 0.2,
+                                            "unit": "mm"
                                           }
                                         },
                                         "right": {
@@ -4383,8 +4637,9 @@
                                         }
                                       },
                                       "right": {
-                                        "type": "literal",
-                                        "value": 1.0
+                                        "type": "dimensioned_literal",
+                                        "value": 1.0,
+                                        "unit": "mm"
                                       }
                                     },
                                     {
@@ -4406,8 +4661,9 @@
                                         "type": "binary",
                                         "operator": "+",
                                         "left": {
-                                          "type": "literal",
-                                          "value": 2.1
+                                          "type": "dimensioned_literal",
+                                          "value": 2.1,
+                                          "unit": "mm"
                                         },
                                         "right": {
                                           "type": "binary",
@@ -4416,8 +4672,9 @@
                                             "type": "binary",
                                             "operator": "+",
                                             "left": {
-                                              "type": "literal",
-                                              "value": 1.0
+                                              "type": "dimensioned_literal",
+                                              "value": 1.0,
+                                              "unit": "mm"
                                             },
                                             "right": {
                                               "type": "parameter",
@@ -4468,8 +4725,9 @@
                                             }
                                           },
                                           "right": {
-                                            "type": "literal",
-                                            "value": 0.2
+                                            "type": "dimensioned_literal",
+                                            "value": 0.2,
+                                            "unit": "mm"
                                           }
                                         },
                                         "right": {
@@ -4483,8 +4741,9 @@
                                         }
                                       },
                                       "right": {
-                                        "type": "literal",
-                                        "value": 1.0
+                                        "type": "dimensioned_literal",
+                                        "value": 1.0,
+                                        "unit": "mm"
                                       }
                                     },
                                     {
@@ -4509,8 +4768,9 @@
                                           "type": "binary",
                                           "operator": "+",
                                           "left": {
-                                            "type": "literal",
-                                            "value": 2.1
+                                            "type": "dimensioned_literal",
+                                            "value": 2.1,
+                                            "unit": "mm"
                                           },
                                           "right": {
                                             "type": "binary",
@@ -4519,8 +4779,9 @@
                                               "type": "binary",
                                               "operator": "+",
                                               "left": {
-                                                "type": "literal",
-                                                "value": 1.0
+                                                "type": "dimensioned_literal",
+                                                "value": 1.0,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "parameter",
@@ -4550,8 +4811,9 @@
                                           "type": "binary",
                                           "operator": "+",
                                           "left": {
-                                            "type": "literal",
-                                            "value": 2.1
+                                            "type": "dimensioned_literal",
+                                            "value": 2.1,
+                                            "unit": "mm"
                                           },
                                           "right": {
                                             "type": "binary",
@@ -4560,8 +4822,9 @@
                                               "type": "binary",
                                               "operator": "+",
                                               "left": {
-                                                "type": "literal",
-                                                "value": 1.0
+                                                "type": "dimensioned_literal",
+                                                "value": 1.0,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "parameter",
@@ -4620,8 +4883,17 @@
                                         }
                                       },
                                       "right": {
-                                        "type": "literal",
-                                        "value": 2.0
+                                        "type": "binary",
+                                        "operator": "*",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        },
+                                        "right": {
+                                          "type": "dimensioned_literal",
+                                          "value": 1.0,
+                                          "unit": "mm"
+                                        }
                                       }
                                     },
                                     {
@@ -4646,8 +4918,9 @@
                                           "type": "binary",
                                           "operator": "+",
                                           "left": {
-                                            "type": "literal",
-                                            "value": 2.1
+                                            "type": "dimensioned_literal",
+                                            "value": 2.1,
+                                            "unit": "mm"
                                           },
                                           "right": {
                                             "type": "binary",
@@ -4656,8 +4929,9 @@
                                               "type": "binary",
                                               "operator": "+",
                                               "left": {
-                                                "type": "literal",
-                                                "value": 1.0
+                                                "type": "dimensioned_literal",
+                                                "value": 1.0,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "parameter",
@@ -4711,8 +4985,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.2
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -4726,8 +5001,9 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 1.0
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.0,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
@@ -4764,8 +5040,17 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 2.0
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "literal",
+                                                    "value": 2.0
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
+                                                  }
                                                 }
                                               }
                                             },
@@ -4825,8 +5110,17 @@
                                         }
                                       },
                                       "right": {
-                                        "type": "literal",
-                                        "value": 2.0
+                                        "type": "binary",
+                                        "operator": "*",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        },
+                                        "right": {
+                                          "type": "dimensioned_literal",
+                                          "value": 1.0,
+                                          "unit": "mm"
+                                        }
                                       }
                                     },
                                     {
@@ -4854,8 +5148,9 @@
                                             "type": "binary",
                                             "operator": "+",
                                             "left": {
-                                              "type": "literal",
-                                              "value": 2.1
+                                              "type": "dimensioned_literal",
+                                              "value": 2.1,
+                                              "unit": "mm"
                                             },
                                             "right": {
                                               "type": "binary",
@@ -4864,8 +5159,9 @@
                                                 "type": "binary",
                                                 "operator": "+",
                                                 "left": {
-                                                  "type": "literal",
-                                                  "value": 1.0
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.0,
+                                                  "unit": "mm"
                                                 },
                                                 "right": {
                                                   "type": "parameter",
@@ -4919,8 +5215,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.2
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
                                                       }
                                                     },
                                                     "right": {
@@ -4934,8 +5231,9 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 1.0
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
@@ -4972,8 +5270,17 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 2.0
+                                                    "type": "binary",
+                                                    "operator": "*",
+                                                    "left": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
+                                                    }
                                                   }
                                                 }
                                               },
@@ -5010,8 +5317,9 @@
                                               "type": "binary",
                                               "operator": "+",
                                               "left": {
-                                                "type": "literal",
-                                                "value": 2.1
+                                                "type": "dimensioned_literal",
+                                                "value": 2.1,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "binary",
@@ -5020,8 +5328,9 @@
                                                   "type": "binary",
                                                   "operator": "+",
                                                   "left": {
-                                                    "type": "literal",
-                                                    "value": 1.0
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
                                                   },
                                                   "right": {
                                                     "type": "parameter",
@@ -5075,8 +5384,9 @@
                                                           }
                                                         },
                                                         "right": {
-                                                          "type": "literal",
-                                                          "value": 0.2
+                                                          "type": "dimensioned_literal",
+                                                          "value": 0.2,
+                                                          "unit": "mm"
                                                         }
                                                       },
                                                       "right": {
@@ -5090,8 +5400,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 1.0
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -5128,8 +5439,17 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 2.0
+                                                      "type": "binary",
+                                                      "operator": "*",
+                                                      "left": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
+                                                      }
                                                     }
                                                   }
                                                 },
@@ -5213,8 +5533,9 @@
                                               }
                                             },
                                             "right": {
-                                              "type": "literal",
-                                              "value": 0.2
+                                              "type": "dimensioned_literal",
+                                              "value": 0.2,
+                                              "unit": "mm"
                                             }
                                           },
                                           "right": {
@@ -5228,8 +5549,9 @@
                                           }
                                         },
                                         "right": {
-                                          "type": "literal",
-                                          "value": 1.0
+                                          "type": "dimensioned_literal",
+                                          "value": 1.0,
+                                          "unit": "mm"
                                         }
                                       }
                                     },
@@ -5252,8 +5574,9 @@
                                         "type": "binary",
                                         "operator": "+",
                                         "left": {
-                                          "type": "literal",
-                                          "value": 2.1
+                                          "type": "dimensioned_literal",
+                                          "value": 2.1,
+                                          "unit": "mm"
                                         },
                                         "right": {
                                           "type": "binary",
@@ -5262,8 +5585,9 @@
                                             "type": "binary",
                                             "operator": "+",
                                             "left": {
-                                              "type": "literal",
-                                              "value": 1.0
+                                              "type": "dimensioned_literal",
+                                              "value": 1.0,
+                                              "unit": "mm"
                                             },
                                             "right": {
                                               "type": "parameter",
@@ -5316,8 +5640,9 @@
                                               }
                                             },
                                             "right": {
-                                              "type": "literal",
-                                              "value": 0.2
+                                              "type": "dimensioned_literal",
+                                              "value": 0.2,
+                                              "unit": "mm"
                                             }
                                           },
                                           "right": {
@@ -5331,8 +5656,9 @@
                                           }
                                         },
                                         "right": {
-                                          "type": "literal",
-                                          "value": 1.0
+                                          "type": "dimensioned_literal",
+                                          "value": 1.0,
+                                          "unit": "mm"
                                         }
                                       }
                                     },
@@ -5358,8 +5684,9 @@
                                           "type": "binary",
                                           "operator": "+",
                                           "left": {
-                                            "type": "literal",
-                                            "value": 2.1
+                                            "type": "dimensioned_literal",
+                                            "value": 2.1,
+                                            "unit": "mm"
                                           },
                                           "right": {
                                             "type": "binary",
@@ -5368,8 +5695,9 @@
                                               "type": "binary",
                                               "operator": "+",
                                               "left": {
-                                                "type": "literal",
-                                                "value": 1.0
+                                                "type": "dimensioned_literal",
+                                                "value": 1.0,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "parameter",
@@ -5399,8 +5727,9 @@
                                           "type": "binary",
                                           "operator": "+",
                                           "left": {
-                                            "type": "literal",
-                                            "value": 2.1
+                                            "type": "dimensioned_literal",
+                                            "value": 2.1,
+                                            "unit": "mm"
                                           },
                                           "right": {
                                             "type": "binary",
@@ -5409,8 +5738,9 @@
                                               "type": "binary",
                                               "operator": "+",
                                               "left": {
-                                                "type": "literal",
-                                                "value": 1.0
+                                                "type": "dimensioned_literal",
+                                                "value": 1.0,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "parameter",
@@ -5471,8 +5801,17 @@
                                           }
                                         },
                                         "right": {
-                                          "type": "literal",
-                                          "value": 2.0
+                                          "type": "binary",
+                                          "operator": "*",
+                                          "left": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          },
+                                          "right": {
+                                            "type": "dimensioned_literal",
+                                            "value": 1.0,
+                                            "unit": "mm"
+                                          }
                                         }
                                       }
                                     },
@@ -5498,8 +5837,9 @@
                                           "type": "binary",
                                           "operator": "+",
                                           "left": {
-                                            "type": "literal",
-                                            "value": 2.1
+                                            "type": "dimensioned_literal",
+                                            "value": 2.1,
+                                            "unit": "mm"
                                           },
                                           "right": {
                                             "type": "binary",
@@ -5508,8 +5848,9 @@
                                               "type": "binary",
                                               "operator": "+",
                                               "left": {
-                                                "type": "literal",
-                                                "value": 1.0
+                                                "type": "dimensioned_literal",
+                                                "value": 1.0,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "parameter",
@@ -5563,8 +5904,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.2
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -5578,8 +5920,9 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 1.0
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.0,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
@@ -5616,8 +5959,17 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 2.0
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
+                                                    "type": "literal",
+                                                    "value": 2.0
+                                                  },
+                                                  "right": {
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
+                                                  }
                                                 }
                                               }
                                             },
@@ -5679,8 +6031,17 @@
                                           }
                                         },
                                         "right": {
-                                          "type": "literal",
-                                          "value": 2.0
+                                          "type": "binary",
+                                          "operator": "*",
+                                          "left": {
+                                            "type": "literal",
+                                            "value": 2.0
+                                          },
+                                          "right": {
+                                            "type": "dimensioned_literal",
+                                            "value": 1.0,
+                                            "unit": "mm"
+                                          }
                                         }
                                       }
                                     },
@@ -5709,8 +6070,9 @@
                                             "type": "binary",
                                             "operator": "+",
                                             "left": {
-                                              "type": "literal",
-                                              "value": 2.1
+                                              "type": "dimensioned_literal",
+                                              "value": 2.1,
+                                              "unit": "mm"
                                             },
                                             "right": {
                                               "type": "binary",
@@ -5719,8 +6081,9 @@
                                                 "type": "binary",
                                                 "operator": "+",
                                                 "left": {
-                                                  "type": "literal",
-                                                  "value": 1.0
+                                                  "type": "dimensioned_literal",
+                                                  "value": 1.0,
+                                                  "unit": "mm"
                                                 },
                                                 "right": {
                                                   "type": "parameter",
@@ -5774,8 +6137,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.2
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
                                                       }
                                                     },
                                                     "right": {
@@ -5789,8 +6153,9 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 1.0
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
@@ -5827,8 +6192,17 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 2.0
+                                                    "type": "binary",
+                                                    "operator": "*",
+                                                    "left": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    },
+                                                    "right": {
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
+                                                    }
                                                   }
                                                 }
                                               },
@@ -5865,8 +6239,9 @@
                                               "type": "binary",
                                               "operator": "+",
                                               "left": {
-                                                "type": "literal",
-                                                "value": 2.1
+                                                "type": "dimensioned_literal",
+                                                "value": 2.1,
+                                                "unit": "mm"
                                               },
                                               "right": {
                                                 "type": "binary",
@@ -5875,8 +6250,9 @@
                                                   "type": "binary",
                                                   "operator": "+",
                                                   "left": {
-                                                    "type": "literal",
-                                                    "value": 1.0
+                                                    "type": "dimensioned_literal",
+                                                    "value": 1.0,
+                                                    "unit": "mm"
                                                   },
                                                   "right": {
                                                     "type": "parameter",
@@ -5930,8 +6306,9 @@
                                                           }
                                                         },
                                                         "right": {
-                                                          "type": "literal",
-                                                          "value": 0.2
+                                                          "type": "dimensioned_literal",
+                                                          "value": 0.2,
+                                                          "unit": "mm"
                                                         }
                                                       },
                                                       "right": {
@@ -5945,8 +6322,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 1.0
+                                                      "type": "dimensioned_literal",
+                                                      "value": 1.0,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -5983,8 +6361,17 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 2.0
+                                                      "type": "binary",
+                                                      "operator": "*",
+                                                      "left": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
+                                                      }
                                                     }
                                                   }
                                                 },
@@ -6234,8 +6621,9 @@
                                                 }
                                               },
                                               "right": {
-                                                "type": "literal",
-                                                "value": 0.2
+                                                "type": "dimensioned_literal",
+                                                "value": 0.2,
+                                                "unit": "mm"
                                               }
                                             },
                                             {
@@ -6289,8 +6677,9 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 0.2
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
@@ -6354,8 +6743,9 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 0.2
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
                                                 }
                                               },
                                               "right": {
@@ -6438,13 +6828,15 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.2
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 2.0
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.0,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
@@ -6503,8 +6895,9 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 0.2
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.2,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
@@ -6535,13 +6928,15 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.2
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 2.0
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.0,
+                                                    "unit": "mm"
                                                   }
                                                 }
                                               }
@@ -6616,13 +7011,15 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.2
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 2.0
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.0,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
@@ -6681,8 +7078,9 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 0.2
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.2,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
@@ -6713,13 +7111,15 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.2
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 2.0
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.0,
+                                                    "unit": "mm"
                                                   }
                                                 }
                                               }
@@ -6797,13 +7197,15 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.2
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 2.0
+                                                      "type": "dimensioned_literal",
+                                                      "value": 2.0,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -6831,8 +7233,12 @@
                                                 }
                                               },
                                               "right": {
-                                                "type": "literal",
-                                                "value": -2.0
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 2.0,
+                                                  "unit": "mm"
+                                                }
                                               }
                                             }
                                           ],
@@ -6870,8 +7276,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.2
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.2,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -6902,20 +7309,32 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.2
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 2.0
+                                                      "type": "dimensioned_literal",
+                                                      "value": 2.0,
+                                                      "unit": "mm"
                                                     }
                                                   }
                                                 }
                                               },
                                               "right": {
-                                                "type": "literal",
-                                                "value": 2.2
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.2,
+                                                  "unit": "mm"
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 2.0,
+                                                  "unit": "mm"
+                                                }
                                               }
                                             },
                                             {
@@ -6991,13 +7410,15 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.2
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 2.0
+                                                      "type": "dimensioned_literal",
+                                                      "value": 2.0,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -7025,8 +7446,12 @@
                                                 }
                                               },
                                               "right": {
-                                                "type": "literal",
-                                                "value": -2.0
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 2.0,
+                                                  "unit": "mm"
+                                                }
                                               }
                                             }
                                           ],
@@ -7079,8 +7504,17 @@
                                     }
                                   },
                                   "right": {
-                                    "type": "literal",
-                                    "value": 2.0
+                                    "type": "binary",
+                                    "operator": "*",
+                                    "left": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    },
+                                    "right": {
+                                      "type": "dimensioned_literal",
+                                      "value": 1.0,
+                                      "unit": "mm"
+                                    }
                                   }
                                 },
                                 "direction": "both"
@@ -7153,8 +7587,9 @@
                                                     "type": "binary",
                                                     "operator": "+",
                                                     "left": {
-                                                      "type": "literal",
-                                                      "value": 2.1
+                                                      "type": "dimensioned_literal",
+                                                      "value": 2.1,
+                                                      "unit": "mm"
                                                     },
                                                     "right": {
                                                       "type": "binary",
@@ -7163,8 +7598,9 @@
                                                         "type": "binary",
                                                         "operator": "+",
                                                         "left": {
-                                                          "type": "literal",
-                                                          "value": 1.0
+                                                          "type": "dimensioned_literal",
+                                                          "value": 1.0,
+                                                          "unit": "mm"
                                                         },
                                                         "right": {
                                                           "type": "parameter",
@@ -7183,8 +7619,9 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 0.1
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.1,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
@@ -7249,8 +7686,9 @@
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 0.2
+                                                        "type": "dimensioned_literal",
+                                                        "value": 0.2,
+                                                        "unit": "mm"
                                                       }
                                                     }
                                                   },
@@ -7274,8 +7712,9 @@
                                                 }
                                               },
                                               "right": {
-                                                "type": "literal",
-                                                "value": 0.2
+                                                "type": "dimensioned_literal",
+                                                "value": 0.2,
+                                                "unit": "mm"
                                               }
                                             }
                                           ],
@@ -7311,8 +7750,9 @@
                                                       "type": "binary",
                                                       "operator": "+",
                                                       "left": {
-                                                        "type": "literal",
-                                                        "value": 2.1
+                                                        "type": "dimensioned_literal",
+                                                        "value": 2.1,
+                                                        "unit": "mm"
                                                       },
                                                       "right": {
                                                         "type": "binary",
@@ -7321,8 +7761,9 @@
                                                           "type": "binary",
                                                           "operator": "+",
                                                           "left": {
-                                                            "type": "literal",
-                                                            "value": 1.0
+                                                            "type": "dimensioned_literal",
+                                                            "value": 1.0,
+                                                            "unit": "mm"
                                                           },
                                                           "right": {
                                                             "type": "parameter",
@@ -7341,8 +7782,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.1
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.1,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -7407,8 +7849,9 @@
                                                           }
                                                         },
                                                         "right": {
-                                                          "type": "literal",
-                                                          "value": 0.2
+                                                          "type": "dimensioned_literal",
+                                                          "value": 0.2,
+                                                          "unit": "mm"
                                                         }
                                                       }
                                                     },
@@ -7436,8 +7879,9 @@
                                                       "type": "binary",
                                                       "operator": "+",
                                                       "left": {
-                                                        "type": "literal",
-                                                        "value": 2.1
+                                                        "type": "dimensioned_literal",
+                                                        "value": 2.1,
+                                                        "unit": "mm"
                                                       },
                                                       "right": {
                                                         "type": "binary",
@@ -7446,8 +7890,9 @@
                                                           "type": "binary",
                                                           "operator": "+",
                                                           "left": {
-                                                            "type": "literal",
-                                                            "value": 1.0
+                                                            "type": "dimensioned_literal",
+                                                            "value": 1.0,
+                                                            "unit": "mm"
                                                           },
                                                           "right": {
                                                             "type": "parameter",
@@ -7466,8 +7911,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.1
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.1,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -7532,8 +7978,9 @@
                                                           }
                                                         },
                                                         "right": {
-                                                          "type": "literal",
-                                                          "value": 0.2
+                                                          "type": "dimensioned_literal",
+                                                          "value": 0.2,
+                                                          "unit": "mm"
                                                         }
                                                       }
                                                     },
@@ -7558,8 +8005,9 @@
                                                 }
                                               },
                                               "right": {
-                                                "type": "literal",
-                                                "value": 0.2
+                                                "type": "dimensioned_literal",
+                                                "value": 0.2,
+                                                "unit": "mm"
                                               }
                                             }
                                           ],
@@ -7589,8 +8037,9 @@
                                                   "type": "binary",
                                                   "operator": "+",
                                                   "left": {
-                                                    "type": "literal",
-                                                    "value": 2.1
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.1,
+                                                    "unit": "mm"
                                                   },
                                                   "right": {
                                                     "type": "binary",
@@ -7599,8 +8048,9 @@
                                                       "type": "binary",
                                                       "operator": "+",
                                                       "left": {
-                                                        "type": "literal",
-                                                        "value": 1.0
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
                                                       },
                                                       "right": {
                                                         "type": "parameter",
@@ -7619,8 +8069,9 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 0.1
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.1,
+                                                  "unit": "mm"
                                                 }
                                               }
                                             },
@@ -7694,8 +8145,9 @@
                                                   "type": "binary",
                                                   "operator": "+",
                                                   "left": {
-                                                    "type": "literal",
-                                                    "value": 2.1
+                                                    "type": "dimensioned_literal",
+                                                    "value": 2.1,
+                                                    "unit": "mm"
                                                   },
                                                   "right": {
                                                     "type": "binary",
@@ -7704,8 +8156,9 @@
                                                       "type": "binary",
                                                       "operator": "+",
                                                       "left": {
-                                                        "type": "literal",
-                                                        "value": 1.0
+                                                        "type": "dimensioned_literal",
+                                                        "value": 1.0,
+                                                        "unit": "mm"
                                                       },
                                                       "right": {
                                                         "type": "parameter",
@@ -7724,8 +8177,9 @@
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "literal",
-                                                  "value": 0.1
+                                                  "type": "dimensioned_literal",
+                                                  "value": 0.1,
+                                                  "unit": "mm"
                                                 }
                                               }
                                             },
@@ -7804,8 +8258,9 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 0.5
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.5,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
@@ -7883,8 +8338,9 @@
                                                     "type": "binary",
                                                     "operator": "+",
                                                     "left": {
-                                                      "type": "literal",
-                                                      "value": 2.1
+                                                      "type": "dimensioned_literal",
+                                                      "value": 2.1,
+                                                      "unit": "mm"
                                                     },
                                                     "right": {
                                                       "type": "binary",
@@ -7893,8 +8349,9 @@
                                                         "type": "binary",
                                                         "operator": "+",
                                                         "left": {
-                                                          "type": "literal",
-                                                          "value": 1.0
+                                                          "type": "dimensioned_literal",
+                                                          "value": 1.0,
+                                                          "unit": "mm"
                                                         },
                                                         "right": {
                                                           "type": "parameter",
@@ -7913,8 +8370,9 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 0.1
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.1,
+                                                    "unit": "mm"
                                                   }
                                                 }
                                               },
@@ -7934,8 +8392,9 @@
                                                       "type": "binary",
                                                       "operator": "+",
                                                       "left": {
-                                                        "type": "literal",
-                                                        "value": 2.1
+                                                        "type": "dimensioned_literal",
+                                                        "value": 2.1,
+                                                        "unit": "mm"
                                                       },
                                                       "right": {
                                                         "type": "binary",
@@ -7944,8 +8403,9 @@
                                                           "type": "binary",
                                                           "operator": "+",
                                                           "left": {
-                                                            "type": "literal",
-                                                            "value": 1.0
+                                                            "type": "dimensioned_literal",
+                                                            "value": 1.0,
+                                                            "unit": "mm"
                                                           },
                                                           "right": {
                                                             "type": "parameter",
@@ -7964,8 +8424,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.1
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.1,
+                                                      "unit": "mm"
                                                     }
                                                   }
                                                 }
@@ -8046,8 +8507,9 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 0.5
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.5,
+                                                    "unit": "mm"
                                                   }
                                                 },
                                                 "right": {
@@ -8125,8 +8587,9 @@
                                                     "type": "binary",
                                                     "operator": "+",
                                                     "left": {
-                                                      "type": "literal",
-                                                      "value": 2.1
+                                                      "type": "dimensioned_literal",
+                                                      "value": 2.1,
+                                                      "unit": "mm"
                                                     },
                                                     "right": {
                                                       "type": "binary",
@@ -8135,8 +8598,9 @@
                                                         "type": "binary",
                                                         "operator": "+",
                                                         "left": {
-                                                          "type": "literal",
-                                                          "value": 1.0
+                                                          "type": "dimensioned_literal",
+                                                          "value": 1.0,
+                                                          "unit": "mm"
                                                         },
                                                         "right": {
                                                           "type": "parameter",
@@ -8155,8 +8619,9 @@
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 0.1
+                                                    "type": "dimensioned_literal",
+                                                    "value": 0.1,
+                                                    "unit": "mm"
                                                   }
                                                 }
                                               },
@@ -8176,8 +8641,9 @@
                                                       "type": "binary",
                                                       "operator": "+",
                                                       "left": {
-                                                        "type": "literal",
-                                                        "value": 2.1
+                                                        "type": "dimensioned_literal",
+                                                        "value": 2.1,
+                                                        "unit": "mm"
                                                       },
                                                       "right": {
                                                         "type": "binary",
@@ -8186,8 +8652,9 @@
                                                           "type": "binary",
                                                           "operator": "+",
                                                           "left": {
-                                                            "type": "literal",
-                                                            "value": 1.0
+                                                            "type": "dimensioned_literal",
+                                                            "value": 1.0,
+                                                            "unit": "mm"
                                                           },
                                                           "right": {
                                                             "type": "parameter",
@@ -8206,8 +8673,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.1
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.1,
+                                                      "unit": "mm"
                                                     }
                                                   }
                                                 }
@@ -8291,8 +8759,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.5
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.5,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -8371,8 +8840,9 @@
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 0.5
+                                                      "type": "dimensioned_literal",
+                                                      "value": 0.5,
+                                                      "unit": "mm"
                                                     }
                                                   },
                                                   "right": {
@@ -8481,8 +8951,9 @@
                                         }
                                       },
                                       "right": {
-                                        "type": "literal",
-                                        "value": 0.2
+                                        "type": "dimensioned_literal",
+                                        "value": 0.2,
+                                        "unit": "mm"
                                       }
                                     },
                                     "right": {
@@ -8523,8 +8994,9 @@
                                         }
                                       },
                                       "right": {
-                                        "type": "literal",
-                                        "value": 0.2
+                                        "type": "dimensioned_literal",
+                                        "value": 0.2,
+                                        "unit": "mm"
                                       }
                                     },
                                     "right": {
@@ -8636,8 +9108,9 @@
                                       }
                                     },
                                     "right": {
-                                      "type": "literal",
-                                      "value": 0.2
+                                      "type": "dimensioned_literal",
+                                      "value": 0.2,
+                                      "unit": "mm"
                                     }
                                   },
                                   "right": {
@@ -8779,8 +9252,9 @@
                               }
                             },
                             "right": {
-                              "type": "literal",
-                              "value": 0.2
+                              "type": "dimensioned_literal",
+                              "value": 0.2,
+                              "unit": "mm"
                             }
                           },
                           "width": {
@@ -8796,8 +9270,17 @@
                               }
                             },
                             "right": {
-                              "type": "literal",
-                              "value": 2.0
+                              "type": "binary",
+                              "operator": "*",
+                              "left": {
+                                "type": "literal",
+                                "value": 2.0
+                              },
+                              "right": {
+                                "type": "dimensioned_literal",
+                                "value": 1.0,
+                                "unit": "mm"
+                              }
                             }
                           },
                           "position": [
@@ -8825,8 +9308,9 @@
                                   }
                                 },
                                 "right": {
-                                  "type": "literal",
-                                  "value": 0.2
+                                  "type": "dimensioned_literal",
+                                  "value": 0.2,
+                                  "unit": "mm"
                                 }
                               },
                               "right": {
@@ -9231,57 +9715,5 @@
         "value": 0.0
       }
     }
-  ],
-  "exploded_views": [
-    {
-      "name": "Exploded",
-      "moves": [
-        {
-          "path": [
-            0,
-            1
-          ],
-          "translate": [
-            35,
-            0,
-            0
-          ]
-        },
-        {
-          "path": [
-            0,
-            2
-          ],
-          "translate": [
-            -35,
-            0,
-            0
-          ]
-        },
-        {
-          "path": [
-            0,
-            5
-          ],
-          "translate": [
-            0,
-            0,
-            32
-          ]
-        },
-        {
-          "path": [
-            0,
-            4
-          ],
-          "translate": [
-            0,
-            0,
-            -20
-          ]
-        }
-      ]
-    }
-  ],
-  "active_exploded_view": null
+  ]
 }

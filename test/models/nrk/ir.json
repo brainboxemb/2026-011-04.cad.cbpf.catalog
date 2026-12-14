@@ -1,0 +1,1104 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "NRK",
+      "objects": [
+        {
+          "type": "component",
+          "name": "BasePanel",
+          "objects": [
+            {
+              "geometry": {
+                "type": "edge_modifier",
+                "kind": "fillet",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": {
+                      "type": "parameter",
+                      "name": "panel_width_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 400.0
+                      }
+                    },
+                    "width": {
+                      "type": "parameter",
+                      "name": "base_depth_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 361.0
+                      }
+                    },
+                    "height": {
+                      "type": "parameter",
+                      "name": "panel_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "size": 1.0,
+                "edges": {
+                  "kind": "vertical",
+                  "faces": [],
+                  "points": []
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 0,
+          "operation": "move",
+          "xyz": [
+            0,
+            {
+              "type": "binary",
+              "operator": "/",
+              "left": {
+                "type": "parameter",
+                "name": "base_depth_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 361.0
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 2.0
+              }
+            },
+            {
+              "type": "binary",
+              "operator": "/",
+              "left": {
+                "type": "parameter",
+                "name": "panel_thickness_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 12.0
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 2.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "component",
+          "name": "RearPanel",
+          "objects": [
+            {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "edge_modifier",
+                    "kind": "fillet",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": {
+                          "type": "parameter",
+                          "name": "panel_width_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 400.0
+                          }
+                        },
+                        "width": 272.0,
+                        "height": {
+                          "type": "parameter",
+                          "name": "panel_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 12.0
+                          }
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "size": 1.0,
+                    "edges": {
+                      "kind": "vertical",
+                      "faces": [],
+                      "points": []
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "body_move",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "parameter",
+                            "name": "panel_width_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 400.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 2.0
+                          }
+                        },
+                        "width": 12.5,
+                        "height": 5.0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      0.0,
+                      -121.75,
+                      {
+                        "type": "binary",
+                        "operator": "/",
+                        "left": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "parameter",
+                              "name": "panel_thickness_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 12.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 4.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 1.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 2.0
+                        }
+                      }
+                    ]
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 2,
+          "operation": "rotate",
+          "xyz": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 2,
+          "operation": "move",
+          "xyz": [
+            0,
+            363.25,
+            127.75
+          ]
+        },
+        {
+          "type": "component",
+          "name": "InclinedSheet",
+          "objects": [
+            {
+              "geometry": {
+                "type": "box",
+                "length": {
+                  "type": "binary",
+                  "operator": "-",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 400.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 0.5
+                  }
+                },
+                "width": 426.0,
+                "height": 5.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 5,
+          "operation": "rotate",
+          "xyz": [
+            -45,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 5,
+          "operation": "move",
+          "xyz": [
+            0.25,
+            224.59879661075,
+            412.00681952075
+          ]
+        },
+        {
+          "type": "component",
+          "name": "UpperPanel",
+          "objects": [
+            {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "edge_modifier",
+                    "kind": "fillet",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": {
+                          "type": "parameter",
+                          "name": "panel_width_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 400.0
+                          }
+                        },
+                        "width": 108.0,
+                        "height": {
+                          "type": "parameter",
+                          "name": "panel_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 12.0
+                          }
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "size": 1.0,
+                    "edges": {
+                      "kind": "vertical",
+                      "faces": [],
+                      "points": []
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "body_move",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "parameter",
+                            "name": "panel_width_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 400.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 2.0
+                          }
+                        },
+                        "width": 8.5,
+                        "height": 5.0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      0.0,
+                      44.75,
+                      {
+                        "type": "binary",
+                        "operator": "/",
+                        "left": {
+                          "type": "negate",
+                          "operand": {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "binary",
+                              "operator": "-",
+                              "left": {
+                                "type": "parameter",
+                                "name": "panel_thickness_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 12.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 4.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 1.0
+                            }
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 2.0
+                        }
+                      }
+                    ]
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 8,
+          "operation": "rotate",
+          "xyz": [
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 8,
+          "operation": "move",
+          "xyz": [
+            0,
+            31.34231841263634,
+            554.7731962751251
+          ]
+        },
+        {
+          "type": "component",
+          "name": "DetachedPanel",
+          "objects": [
+            {
+              "geometry": {
+                "type": "hole",
+                "source": {
+                  "geometry": {
+                    "type": "edge_modifier",
+                    "kind": "fillet",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": {
+                          "type": "binary",
+                          "operator": "-",
+                          "left": {
+                            "type": "parameter",
+                            "name": "panel_width_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 400.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 1.0
+                          }
+                        },
+                        "width": 540.0,
+                        "height": {
+                          "type": "parameter",
+                          "name": "panel_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 12.0
+                          }
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "size": 2.0,
+                    "edges": {
+                      "kind": "vertical",
+                      "faces": [],
+                      "points": []
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "diameter": 5.5,
+                "depth": "through_all",
+                "entry": [
+                  0.0,
+                  -239.0,
+                  0.0
+                ],
+                "direction": null,
+                "options": null,
+                "face": "top",
+                "face_frame": "local"
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 11,
+          "operation": "rotate",
+          "xyz": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 11,
+          "operation": "move",
+          "xyz": [
+            -0.5,
+            -7.5,
+            -339.831799854
+          ]
+        },
+        {
+          "type": "component",
+          "name": "SupportPanel",
+          "objects": [
+            {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "contour",
+                      "vertices": [
+                        {
+                          "point": [
+                            -35.0,
+                            -15.0
+                          ],
+                          "name": "vertex1",
+                          "radius": 1.0
+                        },
+                        {
+                          "point": [
+                            29.0,
+                            -30.0
+                          ],
+                          "name": "vertex2",
+                          "radius": 1.0
+                        },
+                        {
+                          "point": [
+                            35.0,
+                            -30.0
+                          ],
+                          "name": "vertex3",
+                          "radius": 1.0
+                        },
+                        {
+                          "point": [
+                            35.0,
+                            30.0
+                          ],
+                          "name": "vertex4",
+                          "radius": 1.0
+                        },
+                        {
+                          "point": [
+                            29.0,
+                            30.0
+                          ],
+                          "name": "vertex5",
+                          "radius": 1.0
+                        },
+                        {
+                          "point": [
+                            -35.0,
+                            15.0
+                          ],
+                          "name": "vertex6",
+                          "radius": 1.0
+                        }
+                      ],
+                      "segments": [
+                        {
+                          "type": "line",
+                          "name": "line1"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line2"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line3"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line4"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line5"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line6"
+                        }
+                      ],
+                      "position": [
+                        0,
+                        0
+                      ]
+                    },
+                    "distance": {
+                      "type": "parameter",
+                      "name": "panel_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 12.0
+                      }
+                    },
+                    "direction": "both"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "body_move",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": 72.0,
+                        "width": 12.5,
+                        "height": 7.0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      0.0,
+                      0.0,
+                      {
+                        "type": "binary",
+                        "operator": "/",
+                        "left": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "parameter",
+                              "name": "panel_thickness_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 12.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 6.0
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 1.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 2.0
+                        }
+                      }
+                    ]
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 14,
+          "operation": "rotate",
+          "xyz": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 14,
+          "operation": "move",
+          "xyz": [
+            165,
+            28.25,
+            183
+          ]
+        },
+        {
+          "type": "occurrence",
+          "source": 14,
+          "name": "Left support"
+        },
+        {
+          "type": "placement",
+          "target": 17,
+          "operation": "rotate",
+          "xyz": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 17,
+          "operation": "move",
+          "xyz": [
+            -330,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "component",
+          "name": "FastenerRail",
+          "objects": [
+            {
+              "geometry": {
+                "type": "body_pattern",
+                "source": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "cut",
+                    "left": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "cut",
+                        "left": {
+                          "geometry": {
+                            "type": "hole",
+                            "source": {
+                              "geometry": {
+                                "type": "edge_modifier",
+                                "kind": "fillet",
+                                "source": {
+                                  "geometry": {
+                                    "type": "box",
+                                    "length": {
+                                      "type": "parameter",
+                                      "name": "panel_width_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 400.0
+                                      }
+                                    },
+                                    "width": 30.0,
+                                    "height": {
+                                      "type": "parameter",
+                                      "name": "panel_thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 12.0
+                                      }
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "size": 1.0,
+                                "edges": {
+                                  "kind": "vertical",
+                                  "faces": [],
+                                  "points": []
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "diameter": 5.5,
+                            "depth": "through_all",
+                            "entry": [
+                              0.0,
+                              0.0,
+                              0.0
+                            ],
+                            "direction": null,
+                            "options": null,
+                            "face": "top",
+                            "face_frame": "local"
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "body_move",
+                            "source": {
+                              "geometry": {
+                                "type": "extrude",
+                                "source": {
+                                  "type": "regular_polygon2d",
+                                  "sides": 6,
+                                  "across_flats": 8.0,
+                                  "across_corners": null,
+                                  "position": [
+                                    0,
+                                    0
+                                  ]
+                                },
+                                "distance": 5,
+                                "direction": null
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "offset": [
+                              0.0,
+                              0.0,
+                              {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "panel_thickness_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 12.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 4.0
+                                }
+                              }
+                            ]
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "body_move",
+                        "source": {
+                          "geometry": {
+                            "type": "cylinder",
+                            "diameter": 3.0,
+                            "height": 5.0,
+                            "axis": "Z"
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "anchor": "bottom"
+                        },
+                        "offset": [
+                          3.1188021535170067,
+                          0.0,
+                          {
+                            "type": "binary",
+                            "operator": "-",
+                            "left": {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "parameter",
+                                "name": "panel_thickness_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 12.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 4.0
+                            }
+                          }
+                        ]
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "kind": "circular",
+                "counts": [
+                  6
+                ],
+                "spacing": [],
+                "direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "direction2": null,
+                "angle": 360,
+                "alignment": [
+                  "start"
+                ],
+                "reversed": [
+                  false
+                ],
+                "feature": null,
+                "source_step": 0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 20,
+          "operation": "rotate",
+          "xyz": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 20,
+          "operation": "move",
+          "xyz": [
+            0,
+            6,
+            27
+          ]
+        }
+      ],
+      "assembly": true
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "panel_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 400.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "base_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 361.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "panel_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.0
+      }
+    }
+  ]
+}

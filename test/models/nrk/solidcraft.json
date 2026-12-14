@@ -1,0 +1,1444 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "panel_width_mm",
+        "expression": 400.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_depth_mm",
+        "expression": 361.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "panel_thickness_mm",
+        "expression": 12.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "NRK",
+        "parent": 0,
+        "activate": true,
+        "grounded": false
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "BasePanel",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "panel_width_mm",
+        "width": "base_depth_mm",
+        "height": "panel_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Box",
+        "edges": [
+          {
+            "body": "Box",
+            "index": 4
+          },
+          {
+            "body": "Box",
+            "index": 6
+          },
+          {
+            "body": "Box",
+            "index": 8
+          },
+          {
+            "body": "Box",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "radius": 1.0,
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "RearPanel",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "panel_width_mm",
+        "width": 272.0,
+        "height": "panel_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          {
+            "body": "Body1",
+            "index": 4
+          },
+          {
+            "body": "Body1",
+            "index": 6
+          },
+          {
+            "body": "Body1",
+            "index": 8
+          },
+          {
+            "body": "Body1",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "radius": 1.0,
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(panel_width_mm + 2 mm)",
+        "width": 12.5,
+        "height": 5.0,
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box3"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box3"
+        ],
+        "translate": [
+          0.0,
+          -121.75,
+          "(((panel_thickness_mm - 4 mm) + 1 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Box3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "InclinedSheet",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(panel_width_mm - 0.5 mm)",
+        "width": 426.0,
+        "height": 5.0,
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "UpperPanel",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "panel_width_mm",
+        "width": 108.0,
+        "height": "panel_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body3"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body3",
+        "edges": [
+          {
+            "body": "Body3",
+            "index": 4
+          },
+          {
+            "body": "Body3",
+            "index": 6
+          },
+          {
+            "body": "Body3",
+            "index": 8
+          },
+          {
+            "body": "Body3",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "radius": 1.0,
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(panel_width_mm + 2 mm)",
+        "width": 8.5,
+        "height": 5.0,
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box3"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box3"
+        ],
+        "translate": [
+          0.0,
+          44.75,
+          "((-((panel_thickness_mm - 4 mm) + 1 mm)) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body3",
+        "tools": [
+          "Box3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "DetachedPanel",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(panel_width_mm - 1 mm)",
+        "width": 540.0,
+        "height": "panel_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body4"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body4"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body4",
+        "edges": [
+          {
+            "body": "Body4",
+            "index": 4
+          },
+          {
+            "body": "Body4",
+            "index": 6
+          },
+          {
+            "body": "Body4",
+            "index": 8
+          },
+          {
+            "body": "Body4",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "radius": 2.0,
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body4"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint3",
+        "plane": {
+          "face": [
+            64.91177509965054,
+            135.41177509964984,
+            6.0
+          ],
+          "body": "Body4",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          0.0,
+          -239.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entities": [
+          "p1"
+        ],
+        "fixed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body4"
+        ],
+        "sketch": 28,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": 5.5
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "SupportPanel",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile1",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -35.0,
+            -15.0
+          ],
+          [
+            29.0,
+            -30.0
+          ],
+          [
+            35.0,
+            -30.0
+          ],
+          [
+            35.0,
+            30.0
+          ],
+          [
+            29.0,
+            30.0
+          ],
+          [
+            -35.0,
+            15.0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l6",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l4",
+        "b": "l5",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l5",
+        "b": "l6",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 32
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 32,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "panel_thickness_mm"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 72.0,
+        "width": 12.5,
+        "height": 7.0,
+        "operation": "new",
+        "corner": [
+          -36.0,
+          -6.25,
+          -3.5
+        ],
+        "body_name": "Box2"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box2"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "(((panel_thickness_mm - 6 mm) + 1 mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body5",
+        "tools": [
+          "Box2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "FastenerRail",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "panel_width_mm",
+        "width": 30.0,
+        "height": "panel_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body6"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body6"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body6",
+        "edges": [
+          {
+            "body": "Body6",
+            "index": 4
+          },
+          {
+            "body": "Body6",
+            "index": 6
+          },
+          {
+            "body": "Body6",
+            "index": 8
+          },
+          {
+            "body": "Body6",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "radius": 1.0,
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body6"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "HolePoint3 (2)",
+        "plane": {
+          "face": [
+            185.4918544703016,
+            0.4918544703015896,
+            6.0
+          ],
+          "body": "Body6",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entities": [
+          "p1"
+        ],
+        "fixed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body6"
+        ],
+        "sketch": 41,
+        "points": [
+          "p1"
+        ],
+        "single": true,
+        "diameter": 5.5
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile4",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 8.0,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 43
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 43,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 5
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body7"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "((panel_thickness_mm / 2) - 4 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body6",
+        "tools": [
+          "Body7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 3.0,
+        "height": 5.0,
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder7"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder7"
+        ],
+        "translate": [
+          3.1188021535170067,
+          0.0,
+          "((panel_thickness_mm / 2) - 4 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body6",
+        "tools": [
+          "Cylinder7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 49
+      }
+    },
+    {
+      "command": "solid.pattern.circular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count": 6,
+        "angle": 360,
+        "axis": {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "features": [
+          "Combine5"
+        ]
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 31
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 4,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            "(base_depth_mm / 2)"
+          ],
+          [
+            0,
+            0,
+            1,
+            "(panel_thickness_mm / 2)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 8,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 8,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            363.25
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            127.75
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 15,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.7071067811865476,
+            0.7071067811865475,
+            0
+          ],
+          [
+            0.0,
+            -0.7071067811865475,
+            0.7071067811865476,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 15,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.7071067811865476,
+            0.7071067811865475,
+            224.59879661075
+          ],
+          [
+            0.0,
+            -0.7071067811865475,
+            0.7071067811865476,
+            412.00681952075
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 18,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.9659258262890683,
+            -0.25881904510252074,
+            0
+          ],
+          [
+            0.0,
+            0.25881904510252074,
+            0.9659258262890683,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 18,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.9659258262890683,
+            -0.25881904510252074,
+            31.34231841263634
+          ],
+          [
+            0.0,
+            0.25881904510252074,
+            0.9659258262890683,
+            554.7731962751251
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 25,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 25,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.5
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            -7.5
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -339.831799854
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 31,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 31,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            165
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            28.25
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            183
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 51,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            165
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            28.25
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            183
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 51,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -165
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            28.25
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            183
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 38,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 38,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            6
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            27
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    }
+  ]
+}
