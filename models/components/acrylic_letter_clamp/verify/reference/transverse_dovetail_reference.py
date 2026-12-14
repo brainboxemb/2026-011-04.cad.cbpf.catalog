@@ -7,8 +7,7 @@ from side_dovetail_reference import letter
 def stock(side_wall):
     mouth = 30.2 + side_wall
     left = [(-mouth,-3.2),(-27,-3.2),(-26,-1.7),(-26,-.2),
-            (-30.2,-.2),(-30.2,2.7),(-30,3.2),(-30,4.7),
-            (-30.2,5.2),(-30.2,10)]
+            (-30.2,-.2),(-30.2,10)]
     right = [(-x,z) for x,z in reversed(left)]
     section = left + right + [(mouth,13.5),(30.2,13.5),(30.2,13),
         (-30.2,13),(-30.2,13.5),(-mouth,13.5)]
@@ -19,7 +18,7 @@ def stock(side_wall):
     for points in (side,[(-x,y) for x,y in side],end,[(x,-y) for x,y in end]):
         body = body.cut(cq.Workplane("XY", origin=(0,0,10)).polyline(points).close().extrude(4))
     for center, length in ((0,12),(23,18),(-23,18)):
-        body = body.cut(cq.Workplane("XY", origin=(0,center,-4.2)).rect(90,length).extrude(8.0))
+        body = body.cut(cq.Workplane("XY", origin=(0,center,-4.2)).rect(90,length).extrude(6.0))
     return body
 
 
@@ -44,7 +43,7 @@ def rail_and_bridge(side_wall, radius):
     mouth = 30.2 + side_wall
     rail = stock(side_wall).intersect(box(24, 40, -28, 28, -4, 14))
     for y in (-20, 0, 20):
-        rail = rail.cut(female(mouth + 1, y).extrude(-side_wall))
+        rail = rail.cut(female(mouth + 1, y).extrude(-(side_wall + 1)))
     for y in (-10, 10):
         socket = cq.Workplane("XY", origin=(0, 0, 9.8)).polyline([
             (23.8, y-3.2), (29, y-4.76), (29, y+4.76), (23.8, y+3.2),
@@ -66,7 +65,7 @@ def jaw(side_wall, radius, clearance=0.24):
         (28,18.2), (28,16.2), (30.2,16.2),
     ]).close().extrude(27, both=True)
     for y in (-20, 0, 20):
-        body = body.union(male(mouth, y, clearance).extrude(-(side_wall - 1.2)))
+        body = body.union(male(mouth, y, clearance).extrude(-side_wall))
     return body.edges().fillet(radius)
 
 
@@ -109,13 +108,13 @@ def check(side_wall, radius, clearance=0.24):
             assert abs(moved.intersect(part).val().Volume()) <= 1e-7
     # Cover all translations in X, including small concave shoulder blends.
     mouth = 30.2 + side_wall
-    swept = box(30, mouth+10, -27, 27, 13.7, 18.2).union(
+    swept = box(30.2, mouth+10, -27, 27, 13.7, 18.2).union(
         box(28, mouth+10, -27, 27, 16, 18.2))
     for y in (-20, 0, 20):
-        swept = swept.union(male(mouth + 10, y, clearance).extrude(-(side_wall - 1.2 + 10)))
+        swept = swept.union(male(mouth + 10, y, clearance).extrude(-(side_wall + 10)))
         collar = 2.4 - clearance + radius
-        swept = swept.union(box(30.99, mouth+10, y-collar-.05, y+collar+.05, 13.5, 13.7))
-        swept = swept.union(box(31.2, mouth+10, y-collar, y+collar, 13.5-radius, 13.5))
+        swept = swept.union(box(30.2, mouth+10, y-collar-.05, y+collar+.05, 13.5, 13.7))
+        swept = swept.union(box(30.2, mouth+10, y-collar, y+collar, 13.5-radius, 13.5))
     assert abs(right.cut(swept).val().Volume()) <= 1e-7
     for part in fixed:
         assert abs(swept.intersect(part).val().Volume()) <= 1e-7

@@ -27,10 +27,9 @@ SIDE_GUIDE_DEPTH_MM = 3
 TRANSVERSE_KEY_PITCH_MM = 20
 VERTICAL_TAIL_MOUTH_HALF_MM = 2.4
 VERTICAL_TAIL_SLOPE = 0.4
-VERTICAL_SOCKET_FLOOR_WEB_MM = 1.0
+VERTICAL_SOCKET_FLOOR_WEB_MM = 3.0
 SIDE_RAIL_RISE_MM = 2
 VERTICAL_RAIL_RISE_MM = 0.5
-VERTICAL_SOCKET_BACKING_MM = 1
 BRIDGE_CLEARANCE_MM = 0.2
 BRIDGE_TAIL_LENGTH_MM = 5
 BRIDGE_TAIL_SLOPE = 0.3
@@ -614,9 +613,6 @@ class TransverseSideRail:
         tip = half_width - self.underlap_mm
         hook_top = -HOOK_CLEARANCE_MM
         bottom = hook_top - self.wall_mm
-        grip_start = GRIP_START_MM + GRIP_RAMP_MM
-        grip_end = grip_start + GRIP_HEIGHT_MM
-        ramp_end = grip_end + GRIP_RAMP_MM
         with Sketch("Flush right side rail", plane=Plane.XZ) as section:
             Path2D([
                 Start(outer, bottom),
@@ -624,11 +620,8 @@ class TransverseSideRail:
                 LineTo(tip, hook_top - HOOK_RAMP_HEIGHT_MM),
                 Up(HOOK_RAMP_HEIGHT_MM),
                 Right(inner - tip),
-                Up(GRIP_START_MM - hook_top),
-                LineTo(half_width, grip_start),
-                Up(GRIP_HEIGHT_MM),
-                LineTo(inner, ramp_end),
-                LineTo(inner, self.wood_thickness_mm),
+                # Straight wood-facing surface; no material behind the tails.
+                Up(self.wood_thickness_mm - hook_top),
                 Left(inner - deck_edge),
                 Up(self.wall_mm),
                 Right(inner - deck_edge),
@@ -655,7 +648,8 @@ class TransverseSideRail:
         mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm
         rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
         bottom = self.wood_thickness_mm / 2 - ACRYLIC_CLEARANCE_MM
-        depth = self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM + GUIDE_CUT_EXTENSION_MM
+        # Open to the wood-facing plane, not a blind pocket.
+        depth = self.side_wall_mm + GUIDE_CUT_EXTENSION_MM
         return rail - _vertical_socket_row(
             "Right vertical dovetails", mouth + GUIDE_CUT_EXTENSION_MM,
             bottom, rail_top, depth, Direction.NEGATIVE,
@@ -794,7 +788,7 @@ class TransverseClampJaw:
                     Close(),
                 ])
             tooth = section.extrude(
-                self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM - ACRYLIC_CLEARANCE_MM,
+                self.side_wall_mm,
                 dir=Direction.NEGATIVE,
             )
             jaw = jaw + tooth
