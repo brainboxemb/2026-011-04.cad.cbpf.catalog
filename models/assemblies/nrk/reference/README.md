@@ -64,3 +64,16 @@ with six overlapping R1.5 circular reliefs centered at a distance
 8/sqrt(3) - 1.5 mm from the axis. Rounding the hexagon corners would
 remove too little material. The independent Boolean comparison establishes
 the relief geometry; the CBPF circular pattern is a separate CAD test.
+
+## Perforated panel (solid 21)
+The local panel measures 400 × 400 × 12 mm with R1 corners and is rotated
+−45° about X. Center in assembly coordinates: (0, 159.89574192415674,
+358.26948835834327) mm. Independent STEP face wires give 60 through
+openings: 40 ventilation slots (3.5 wide, 6 cap-center distance, 8 × 13 mm
+pitch), seven additional mounting slots, twelve Ø3.5 bores and one
+300 × 110 mm rectangular window. The hole pattern is asymmetric.
+An independent Open CASCADE reconstruction using analytic rectangles,
+slots and circular cuts gave volume 1504178.748457859 mm³ against
+1504178.748479551 mm³ measured in the centered reference. Absolute
+symmetric-volume integration residual 0.000022 mm³; this is not a
+SolidCraft result or an acceptance tolerance change.
