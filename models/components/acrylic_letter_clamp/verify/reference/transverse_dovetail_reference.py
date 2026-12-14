@@ -54,9 +54,27 @@ def jaw(side_wall, radius, clearance=0.24):
         (30.2,13.7), (mouth,13.7), (mouth,18.2),
         (28,18.2), (28,16.2), (30.2,16.2),
     ]).close().extrude(27, both=True)
-    for y in (-20, 0, 20):
+    for y in (-20, 20):
         body = body.union(male(mouth, y, clearance).extrude(-(side_wall - 1.2)))
-    return body.edges().fillet(radius)
+    socket = cq.Workplane("YZ", origin=(mouth + 1, 0, 0)).polyline([
+        (-2.28, 13.4), (2.28, 13.4), (4.6, 19.2), (-4.6, 19.2),
+    ]).close().extrude(-side_wall)
+    return body.cut(socket).edges().fillet(radius)
+
+
+def center_profile(x, clearance):
+    neck = 2.36 - clearance
+    foot = 5.8 - clearance
+    top = 4.2 - clearance
+    return cq.Workplane("YZ", origin=(x, 0, 0)).polyline([
+        (-foot, 5), (foot, 5), (neck, 13.6),
+        (top, 18.2), (-top, 18.2), (-neck, 13.6),
+    ]).close()
+
+
+def center_key(side_wall, radius, clearance):
+    return center_profile(30.2 + side_wall, clearance).extrude(
+        -(side_wall - 1.2)).edges().fillet(radius)
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -68,9 +86,12 @@ def check(side_wall, radius, clearance=0.24):
     base = frame(side_wall, radius)
     right = jaw(side_wall, radius, clearance)
     left = right.rotate((0, 0, 0), (0, 0, 1), 180)
+    key = center_key(side_wall, radius, clearance)
+    left_key = key.rotate((0, 0, 0), (0, 0, 1), 180)
     wood = cq.Workplane("XY").box(60, 100, 10, centered=(True, True, False))
     acrylic = letter()
     parts = [("frame", base), ("right", right), ("left", left),
+             ("right key", key), ("left key", left_key),
              ("wood", wood), ("letter", acrylic)]
     print("CASE", side_wall, radius, clearance)
     for name, part in parts:
@@ -98,6 +119,20 @@ def check(side_wall, radius, clearance=0.24):
     assert abs(right.cut(swept).val().Volume()) <= 1e-7
     for part in fixed:
         assert abs(swept.intersect(part).val().Volume()) <= 1e-7
+    # The separately inserted key follows X; its concave neck rounds are
+    # covered by the collar in the conservative envelope.
+    key_fixed = (base, right, left, left_key, wood, acrylic)
+    for offset in (10, 6, 4, 3, 2, 1, .5, 0):
+        for part in key_fixed:
+            assert abs(key.translate((offset, 0, 0)).intersect(part).val().Volume()) <= 1e-7
+    key_sweep = center_profile(mouth + 10, clearance).extrude(-(side_wall - 1.2 + 10))
+    neck = 2.36 - clearance
+    key_sweep = key_sweep.union(box(31.4, mouth + 10, -neck-.12, neck+.12, 13.4, 13.8))
+    assert abs(key.cut(key_sweep).val().Volume()) <= 1e-7
+    for part in key_fixed:
+        assert abs(key_sweep.intersect(part).val().Volume()) <= 1e-7
+    assert right.translate((0, 0, 1)).intersect(key).val().Volume() > .01
+    assert key.translate((0, 0, 1)).intersect(base).val().Volume() > .01
     # The undercut must resist direct upward displacement geometrically.
     assert right.translate((0, 0, 1)).intersect(base).val().Volume() > .01
     # The acrylic cannot translate across the wood or lift past either jaw.

@@ -172,7 +172,7 @@ class SideAcrylicLetterClamp:
 
 @assembly
 class TransverseAcrylicLetterClamp:
-    """Three separate printed parts installed on the wooden slat."""
+    """Five printed parts with removable central dovetail keys."""
 
     wood_width_mm = 60
     wood_thickness_mm = 10
@@ -218,6 +218,17 @@ class TransverseAcrylicLetterClamp:
             name="Right Jaw",
         )
         jaw.copy(name="Left Jaw").rotate(z=180)
+        key = TransverseCenterKey.with_appearance("#5599CC").instance(
+            wood_width_mm=self.wood_width_mm,
+            wood_thickness_mm=self.wood_thickness_mm,
+            wall_mm=self.wall_mm,
+            acrylic_thickness_mm=self.acrylic_thickness_mm,
+            side_wall_mm=self.side_wall_mm,
+            dovetail_side_clearance_mm=self.dovetail_side_clearance_mm,
+            fillet_radius_mm=self.fillet_radius_mm,
+            name="Right Center Key",
+        )
+        key.copy(name="Left Center Key").rotate(z=180)
         WoodenSlat.with_appearance("#C79B65")(
             width_mm=self.wood_width_mm,
             thickness_mm=self.wood_thickness_mm,
@@ -673,7 +684,7 @@ class TransverseBaseClamp:
 
 @component
 class TransverseClampJaw:
-    """Continuous retaining jaw with three exposed downward dovetails."""
+    """Retaining jaw with two integral tails and a removable central key."""
 
     wood_width_mm = 60
     wood_thickness_mm = 10
@@ -687,6 +698,7 @@ class TransverseClampJaw:
     def build(self):
         jaw = self._build_retaining_jaw()
         jaw = self._add_vertical_teeth(jaw)
+        jaw = self._cut_center_key_socket(jaw)
         return jaw.fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
     def _build_retaining_jaw(self):
@@ -735,8 +747,8 @@ class TransverseClampJaw:
         foot_half = neck_half + (rail_top - bottom) * VERTICAL_TAIL_SLOPE
         top = rail_top + ACRYLIC_CLEARANCE_MM + GUIDE_KEY_TOP_OVERLAP_MM
         top_half = neck_half - (top - rail_top) * VERTICAL_TAIL_SLOPE
-        # Three fixed teeth; an editable straight contour join pattern is open in #475.
-        for center_y in (-TRANSVERSE_KEY_PITCH_MM, 0, TRANSVERSE_KEY_PITCH_MM):
+        # Two integral outer teeth; the center connection is a separate component.
+        for center_y in (-TRANSVERSE_KEY_PITCH_MM, TRANSVERSE_KEY_PITCH_MM):
             with Sketch("Vertical male dovetail", plane=Plane.YZ, offset=mouth) as section:
                 Path2D([
                     Start(center_y - foot_half, bottom),
@@ -751,6 +763,77 @@ class TransverseClampJaw:
             )
             jaw = jaw + tooth
         return jaw
+
+    def _cut_center_key_socket(self, jaw):
+        # The upper socket widens toward the top, leaving a continuous
+        # inner wall and lip behind the removable key.
+        mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm
+        rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
+        seam = rail_top + ACRYLIC_CLEARANCE_MM / 2
+        lower = seam - ACRYLIC_CLEARANCE_MM
+        upper = (self.wood_thickness_mm + self.wall_mm + self.acrylic_thickness_mm
+                 + ACRYLIC_CLEARANCE_MM + LIP_THICKNESS_MM + GUIDE_CUT_EXTENSION_MM)
+        neck = VERTICAL_TAIL_MOUTH_HALF_MM - (seam - rail_top) * VERTICAL_TAIL_SLOPE
+        lower_half = neck + (lower - seam) * VERTICAL_TAIL_SLOPE
+        upper_half = neck + (upper - seam) * VERTICAL_TAIL_SLOPE
+        with Sketch("Upper center-key socket", plane=Plane.YZ,
+                    offset=mouth + GUIDE_CUT_EXTENSION_MM) as section:
+            Path2D([
+                Start(-lower_half, lower),
+                Right(2 * lower_half),
+                LineTo(upper_half, upper),
+                Left(2 * upper_half),
+                Close(),
+            ])
+        return jaw - section.extrude(
+            self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM + GUIDE_CUT_EXTENSION_MM,
+            dir=Direction.NEGATIVE,
+        )
+
+
+@component
+class TransverseCenterKey:
+    """Removable double dovetail spanning the jaw/frame seam."""
+
+    wood_width_mm = 60
+    wood_thickness_mm = 10
+    wall_mm = 3
+    acrylic_thickness_mm = 3
+    side_wall_mm = 5
+    dovetail_side_clearance_mm = 0.24
+    fillet_radius_mm = 0.2
+
+    def build(self):
+        # YZ: a bow tie engages the lower frame and the upper jaw.
+        #      +---------+ top flush with jaw
+        #       \\       /
+        #        +-----+  seam
+        #       /       \\
+        #      +---------+ foot halfway down wood
+        mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm
+        rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
+        seam = rail_top + ACRYLIC_CLEARANCE_MM / 2
+        bottom = self.wood_thickness_mm / 2
+        top = (self.wood_thickness_mm + self.wall_mm + self.acrylic_thickness_mm
+               + ACRYLIC_CLEARANCE_MM + LIP_THICKNESS_MM)
+        neck_at_rail = VERTICAL_TAIL_MOUTH_HALF_MM - self.dovetail_side_clearance_mm
+        foot_half = neck_at_rail + (rail_top - bottom) * VERTICAL_TAIL_SLOPE
+        neck_half = neck_at_rail - (seam - rail_top) * VERTICAL_TAIL_SLOPE
+        top_half = neck_half + (top - seam) * VERTICAL_TAIL_SLOPE
+        with Sketch("Separate center dovetail", plane=Plane.YZ, offset=mouth) as section:
+            Path2D([
+                Start(-foot_half, bottom),
+                Right(2 * foot_half),
+                LineTo(neck_half, seam),
+                LineTo(top_half, top),
+                Left(2 * top_half),
+                LineTo(-neck_half, seam),
+                Close(),
+            ])
+        return section.extrude(
+            self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM - ACRYLIC_CLEARANCE_MM,
+            dir=Direction.NEGATIVE,
+        ).fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
 
 @component

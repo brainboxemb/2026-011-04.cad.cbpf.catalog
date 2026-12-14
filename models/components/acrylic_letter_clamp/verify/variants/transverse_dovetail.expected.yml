@@ -17,7 +17,7 @@ assembly:
       closed: true
       minimum: [28, -27, 5]
       maximum: [35.2, 27, 18.2]
-      volume_mm3: 2206.8065396258085
+      volume_mm3: 1835.677556499794
       frame: {origin: [0, 0, 0], x: [1, 0, 0], "y": [0, 1, 0], z: [0, 0, 1]}
     - label: Left Jaw
       definition: TransverseClampJaw
@@ -25,7 +25,23 @@ assembly:
       closed: true
       minimum: [-35.2, -27, 5]
       maximum: [-28, 27, 18.2]
-      volume_mm3: 2206.8065396258085
+      volume_mm3: 1835.677556499794
+      frame: {origin: [0, 0, 0], x: [-1, 0, 0], "y": [0, -1, 0], z: [0, 0, 1]}
+    - label: Right Center Key
+      definition: TransverseCenterKey
+      definition_key: center_key
+      closed: true
+      minimum: [31.4, -5.46459340771462, 5]
+      maximum: [35.2, 5.46459340771462, 18.2]
+      volume_mm3: 356.1657102769602
+      frame: {origin: [0, 0, 0], x: [1, 0, 0], "y": [0, 1, 0], z: [0, 0, 1]}
+    - label: Left Center Key
+      definition: TransverseCenterKey
+      definition_key: center_key
+      closed: true
+      minimum: [-35.2, -5.46459340771462, 5]
+      maximum: [-31.4, 5.46459340771462, 18.2]
+      volume_mm3: 356.1657102769602
       frame: {origin: [0, 0, 0], x: [-1, 0, 0], "y": [0, -1, 0], z: [0, 0, 1]}
     - label: Wooden Slat
       definition: WoodenSlat
@@ -68,10 +84,16 @@ edits:
         volume_mm3: 9986.351532555625
       Right Jaw:
         maximum: [36.2, 27, 18.2]
-        volume_mm3: 2649.1762032574684
+        volume_mm3: 2181.8325585893376
       Left Jaw:
         minimum: [-36.2, -27, 5]
-        volume_mm3: 2649.1762032574684
+        volume_mm3: 2181.8325585893376
+      Right Center Key:
+        maximum: [36.2, 5.46459340771462, 18.2]
+        volume_mm3: 450.1030487105676
+      Left Center Key:
+        minimum: [-36.2, -5.46459340771462, 5]
+        volume_mm3: 450.1030487105676
   - name: side_wall_mm
     value: 5
     placement_changes: {}
@@ -82,10 +104,18 @@ edits:
         volume_mm3: 9112.272147732208
       Right Jaw:
         minimum: [28, -27, 5]
-        volume_mm3: 2208.343168535804
+        volume_mm3: 1837.1057913544375
       Left Jaw:
         minimum: [-35.2, -27, 5]
-        volume_mm3: 2208.343168535804
+        volume_mm3: 1837.1057913544375
+      Right Center Key:
+        minimum: [31.4, -5.488445055785966, 5]
+        maximum: [35.2, 5.488445055785966, 18.2]
+        volume_mm3: 356.64215996068
+      Left Center Key:
+        minimum: [-35.2, -5.488445055785966, 5]
+        maximum: [-31.4, 5.488445055785966, 18.2]
+        volume_mm3: 356.64215996068
   - name: fillet_radius_mm
     value: 0.2
     placement_changes: {}
@@ -93,16 +123,32 @@ edits:
     value: 0.16
     placement_changes:
       Right Jaw:
-        volume_mm3: 2222.6753396240083
+        volume_mm3: 1846.256756498595
       Left Jaw:
-        volume_mm3: 2222.6753396240083
+        volume_mm3: 1846.256756498595
+      Right Center Key:
+        minimum: [31.4, -5.54459340771462, 5]
+        maximum: [35.2, 5.54459340771462, 18.2]
+        volume_mm3: 364.18581647000724
+      Left Center Key:
+        minimum: [-35.2, -5.54459340771462, 5]
+        maximum: [-31.4, 5.54459340771462, 18.2]
+        volume_mm3: 364.18581647000724
   - name: dovetail_side_clearance_mm
     value: 0.32
     placement_changes:
       Right Jaw:
-        volume_mm3: 2190.9377396276086
+        volume_mm3: 1825.0983565009908
       Left Jaw:
-        volume_mm3: 2190.9377396276086
+        volume_mm3: 1825.0983565009908
+      Right Center Key:
+        minimum: [31.4, -5.38459340771462, 5]
+        maximum: [35.2, 5.38459340771462, 18.2]
+        volume_mm3: 348.14560408391344
+      Left Center Key:
+        minimum: [-35.2, -5.38459340771462, 5]
+        maximum: [-31.4, 5.38459340771462, 18.2]
+        volume_mm3: 348.14560408391344
   - name: dovetail_side_clearance_mm
     value: 0.24
     placement_changes: {}
