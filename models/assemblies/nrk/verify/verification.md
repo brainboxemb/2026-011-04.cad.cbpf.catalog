@@ -1,0 +1,32 @@
+# NRK — preliminary panel verification
+
+The first five panels are reconstructed from the supplied NRK assembly.
+This is a partial development checkpoint, not acceptance of the 23-solid
+product. The original component names and functional datum relationships
+are still being recovered.
+
+## Nominal checks
+
+| Part (reference solid) | Section in its local frame | Placement |
+| --- | --- | --- |
+| Base (18) | 400 × 361 × 12 mm, four R1 corners | Center (0, 180.5, 6), horizontal |
+| Rear (17) | 400 × 272 × 12 mm, R1, full-width groove 12.5 × 4 mm | Center (0, 363.25, 127.75), X rotation 90° |
+| Inclined sheet (19) | 399.5 × 426 × 5 mm | X rotation −45° |
+| Upper (23) | 400 × 108 × 12 mm, R1, full-width groove 8.5 × 4 mm | X rotation 15° |
+| Detached (12) | 399 × 540 × 12 mm, R2, Ø5.5 bore 31 mm from lower edge | X rotation 90°, separate original position |
+
+The baseline checks require five closed solids, independently matched
+by their world bounds and volume. The diagnostic tolerances are 0.001 mm
+and 0.01 mm³, chosen for reconstruction of the analytic STEP geometry,
+not as physical manufacturing limits. Exact centers and volumes are
+recorded in model.expected.yml and reference/README.md.
+
+## Further checks before acceptance
+
+Check the groove planes, bore axis and clear bore, full contour geometry,
+all eighteen missing solids and their functional interfaces. Compare
+against the original retained STEP. Test edited shared dimensions, saved
+state, reopening and recovery of nominal geometry. Final parameter
+relationships and product tolerances require design review. No completed
+assembly, interference acceptance or editability claim is made by this
+checkpoint.
