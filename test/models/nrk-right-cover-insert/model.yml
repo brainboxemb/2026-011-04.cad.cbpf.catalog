@@ -4,10 +4,11 @@ purpose: [example]
 section: assemblies
 priority: 40
 title: NRK
-tagline: "WIP — first eighteen solids reconstructed from the supplied assembly"
+tagline: "WIP — all 23 source solids reconstructed from the supplied assembly"
 description: >
-  Partial geometry review only. Eighteen solid occurrences preserve the
-  original STEP positions. The remaining five solids of the handle assemblies, are not yet modeled.
+  Complete nominal geometry candidate; all 23 source solids are represented.
+  The supplied STEP positions, including the detached panel, are preserved.
+  Parameter relationships, interference and full verification remain under review.
 parameters: Nominal 400 mm width; 12 mm panel thickness; 361 mm base depth; 5 mm inclined sheet
 stages:
   - Build rounded base and detached panels
@@ -19,6 +20,7 @@ stages:
   - Build the stepped reference block and thin right cover insert
   - Route the two mirrored side panels
   - Machine the stepped left cover and the distinct upper handle panels
+  - Machine the stepped right cover and four front/rear handle brackets
   - Place the inclined sheet and panels in the reference positions
 
 variant_groups:
@@ -43,12 +45,17 @@ variant_groups:
       - nrk-left-stepped-cover
       - nrk-left-upper-handle-panel
       - nrk-right-upper-handle-panel
+      - nrk-right-recessed-cover
+      - nrk-right-rear-handle-bracket
+      - nrk-left-rear-handle-bracket
+      - nrk-right-front-handle-bracket
+      - nrk-left-front-handle-bracket
 variants:
   nrk:
     title: NRK Assembly
-    source_files: [cbpf/nrk_panels.py, cbpf/nrk_fittings.py, cbpf/nrk_perforated_panel.py, cbpf/nrk_cross_panels.py, cbpf/nrk_stepped_block.py, cbpf/nrk_handle_cover.py, cbpf/nrk_side_panels.py, cbpf/nrk_upper_handle_panels.py]
+    source_files: [cbpf/nrk_panels.py, cbpf/nrk_fittings.py, cbpf/nrk_perforated_panel.py, cbpf/nrk_cross_panels.py, cbpf/nrk_stepped_block.py, cbpf/nrk_handle_cover.py, cbpf/nrk_side_panels.py, cbpf/nrk_upper_handle_panels.py, cbpf/nrk_handle_brackets.py]
     description: >
-      Partial assembly in the supplied reference placement, eighteen of 23 solids.
+      All 23 solids in their supplied reference placement; acceptance pending.
   nrk-base-panel:
     title: NRK Base Panel
     source_files: [cbpf/nrk_panels.py]
@@ -185,3 +192,43 @@ variants:
       Standalone local machining frame. Uses the same component definition as the assembly.
       Preliminary geometry; not a production release.
     parameters: width mm 138.5; height mm 127.5; thickness mm 12
+  nrk-right-recessed-cover:
+    title: NRK Right Recessed Cover
+    source_files: [cbpf/nrk_handle_cover.py]
+    tagline: "Right cover with stepped lip and three-depth connector recess"
+    description: >
+      Standalone local machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 105.1; length mm 138.5; thickness mm 12
+  nrk-right-rear-handle-bracket:
+    title: NRK Right Rear Handle Bracket
+    source_files: [cbpf/nrk_handle_brackets.py]
+    tagline: "Rear bracket with right-specific inclined seating pocket"
+    description: >
+      Standalone local machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: thickness mm 12; seat depth mm 4
+  nrk-left-rear-handle-bracket:
+    title: NRK Left Rear Handle Bracket
+    source_files: [cbpf/nrk_handle_brackets.py]
+    tagline: "Rear bracket with left-specific inclined seating pocket"
+    description: >
+      Standalone local machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: thickness mm 12; seat depth mm 4
+  nrk-right-front-handle-bracket:
+    title: NRK Right Front Handle Bracket
+    source_files: [cbpf/nrk_handle_brackets.py]
+    tagline: "Tall front bracket with extra relieved lower seat"
+    description: >
+      Standalone local machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: thickness mm 12; seat depth mm 4
+  nrk-left-front-handle-bracket:
+    title: NRK Left Front Handle Bracket
+    source_files: [cbpf/nrk_handle_brackets.py]
+    tagline: "Tall front bracket with left-specific lower seat"
+    description: >
+      Standalone local machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: thickness mm 12; seat depth mm 4
