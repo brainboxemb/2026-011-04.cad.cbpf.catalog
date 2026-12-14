@@ -14,7 +14,8 @@ parameters:
 model_checks: true
 
 # Independently calculated from rounded rectangle area × thickness.
-# Full verification saves and reopens this edited state.
+# Full verification opens the saved baseline and checks this edited state.
+# Edited-state persistence still requires a separate check.
 edits:
   - name: width_mm
     value: 420
