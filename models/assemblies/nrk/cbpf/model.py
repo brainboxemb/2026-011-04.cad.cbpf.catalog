@@ -2,6 +2,7 @@
 
 from cbpf import *
 from nrk_fittings import FastenerRail, SupportPanel
+from nrk_perforated_panel import PerforatedPanel
 
 
 @component
@@ -135,7 +136,13 @@ class NRK:
         rail = FastenerRail(self.panel_width_mm, self.panel_thickness_mm).rotate(
             x=90
         ).move(y=6, z=27)
-        return base + rear + inclined + upper + detached + support_right + support_left + rail
+        perforated = PerforatedPanel(
+            self.panel_width_mm, 400, self.panel_thickness_mm
+        ).rotate(x=-45).move(y=159.89574192415674, z=358.26948835834327)
+        return (
+            base + rear + inclined + upper + detached
+            + support_right + support_left + rail + perforated
+        )
 
 
 model = NRK()
