@@ -13,6 +13,14 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "side_wall_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "wall_mm",
         "expression": 3.0,
         "unit": "mm"
@@ -31,14 +39,6 @@
       "params": {
         "name": "wood_thickness_mm",
         "expression": 10.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "rail_extension_mm",
-        "expression": 4.0,
         "unit": "mm"
       }
     },
@@ -151,7 +151,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Inverted U with retaining hooks",
+        "name": "Flush-sided retaining frame",
         "plane": {
           "origin": [
             0,
@@ -177,11 +177,11 @@
       "params": {
         "points": [
           [
-            "(-(((wood_width_mm / 2) + 0.2 mm) + wall_mm))",
+            "(-(((wood_width_mm / 2) + 0.2 mm) + side_wall_mm))",
             "(-0.2 mm - wall_mm)"
           ],
           [
-            "((-(((wood_width_mm / 2) + 0.2 mm) + wall_mm)) + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - underlap_mm)) - 1 mm))",
+            "((-(((wood_width_mm / 2) + 0.2 mm) + side_wall_mm)) + (((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) - ((wood_width_mm / 2) - underlap_mm)) - 1 mm))",
             "(-0.2 mm - wall_mm)"
           ],
           [
@@ -225,24 +225,16 @@
             "(wood_thickness_mm + wall_mm)"
           ],
           [
-            "(((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm)))",
+            "(((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-((wood_width_mm / 2) + 0.2 mm)))",
             "(wood_thickness_mm + wall_mm)"
           ],
           [
-            "(((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm)))",
+            "(((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-((wood_width_mm / 2) + 0.2 mm)))",
             "((wood_thickness_mm + wall_mm) + 0.5 mm)"
           ],
           [
-            "((((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm))) + (-rail_extension_mm))",
+            "((((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-((wood_width_mm / 2) + 0.2 mm))) + (-side_wall_mm))",
             "((wood_thickness_mm + wall_mm) + 0.5 mm)"
-          ],
-          [
-            "((((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm))) + (-rail_extension_mm))",
-            "(((wood_thickness_mm + wall_mm) + 0.5 mm) + (-((2 * wall_mm) + 0.5 mm)))"
-          ],
-          [
-            "(((((-((wood_width_mm / 2) + 0.2 mm)) + ((wood_width_mm / 2) + 0.2 mm)) + (-(((wood_width_mm / 2) + 0.2 mm) + wall_mm))) + (-rail_extension_mm)) + rail_extension_mm)",
-            "(((wood_thickness_mm + wall_mm) + 0.5 mm) + (-((2 * wall_mm) + 0.5 mm)))"
           ]
         ],
         "closed": true
@@ -266,9 +258,7 @@
           "l12",
           "l13",
           "l14",
-          "l15",
-          "l16",
-          "l17"
+          "l15"
         ],
         "line": "y"
       }
@@ -493,7 +483,7 @@
           0
         ],
         "corner": [
-          "(0 mm + ((wood_width_mm + (2 * (((wall_mm + 0.2 mm) + rail_extension_mm) + 1 mm)))) / 2)",
+          "(0 mm + ((wood_width_mm + (2 * ((0.2 mm + side_wall_mm) + 1 mm)))) / 2)",
           "(0 mm + ((2 * (brace_station_mm - (clip_pad_length_mm / 2)))) / 2)"
         ]
       }
@@ -506,7 +496,7 @@
           "(((brace_station_mm + (clip_pad_length_mm / 2)) + ((clamp_length_mm / 2) + 1 mm)) / 2)"
         ],
         "corner": [
-          "(0 mm + ((wood_width_mm + (2 * (((wall_mm + 0.2 mm) + rail_extension_mm) + 1 mm)))) / 2)",
+          "(0 mm + ((wood_width_mm + (2 * ((0.2 mm + side_wall_mm) + 1 mm)))) / 2)",
           "((((brace_station_mm + (clip_pad_length_mm / 2)) + ((clamp_length_mm / 2) + 1 mm)) / 2) + ((((clamp_length_mm / 2) + 1 mm) - (brace_station_mm + (clip_pad_length_mm / 2)))) / 2)"
         ]
       }
@@ -519,7 +509,7 @@
           "((-((brace_station_mm + (clip_pad_length_mm / 2)) + ((clamp_length_mm / 2) + 1 mm))) / 2)"
         ],
         "corner": [
-          "(0 mm + ((wood_width_mm + (2 * (((wall_mm + 0.2 mm) + rail_extension_mm) + 1 mm)))) / 2)",
+          "(0 mm + ((wood_width_mm + (2 * ((0.2 mm + side_wall_mm) + 1 mm)))) / 2)",
           "(((-((brace_station_mm + (clip_pad_length_mm / 2)) + ((clamp_length_mm / 2) + 1 mm))) / 2) + ((((clamp_length_mm / 2) + 1 mm) - (brace_station_mm + (clip_pad_length_mm / 2)))) / 2)"
         ]
       }
@@ -552,7 +542,7 @@
         "name": "Right vertical dovetails",
         "plane": {
           "origin": [
-            "(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 1 mm)",
+            "((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) + 1 mm)",
             0,
             0
           ],
@@ -652,7 +642,7 @@
         "sketch": 11,
         "direction": "negative",
         "operation": "cut",
-        "distance": "(rail_extension_mm + 1 mm)",
+        "distance": "((side_wall_mm - 1 mm) + 1 mm)",
         "targets": [
           "Body1"
         ]
@@ -664,7 +654,7 @@
         "name": "Left vertical dovetails",
         "plane": {
           "origin": [
-            "(-(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) + 1 mm))",
+            "(-((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) + 1 mm))",
             0,
             0
           ],
@@ -764,7 +754,7 @@
         "sketch": 13,
         "direction": "positive",
         "operation": "cut",
-        "distance": "(rail_extension_mm + 1 mm)",
+        "distance": "((side_wall_mm - 1 mm) + 1 mm)",
         "targets": [
           "Body1"
         ]
@@ -2034,102 +2024,6 @@
           {
             "body": "Body1",
             "index": 311
-          },
-          {
-            "body": "Body1",
-            "index": 312
-          },
-          {
-            "body": "Body1",
-            "index": 313
-          },
-          {
-            "body": "Body1",
-            "index": 314
-          },
-          {
-            "body": "Body1",
-            "index": 315
-          },
-          {
-            "body": "Body1",
-            "index": 316
-          },
-          {
-            "body": "Body1",
-            "index": 317
-          },
-          {
-            "body": "Body1",
-            "index": 318
-          },
-          {
-            "body": "Body1",
-            "index": 319
-          },
-          {
-            "body": "Body1",
-            "index": 320
-          },
-          {
-            "body": "Body1",
-            "index": 321
-          },
-          {
-            "body": "Body1",
-            "index": 322
-          },
-          {
-            "body": "Body1",
-            "index": 323
-          },
-          {
-            "body": "Body1",
-            "index": 324
-          },
-          {
-            "body": "Body1",
-            "index": 325
-          },
-          {
-            "body": "Body1",
-            "index": 326
-          },
-          {
-            "body": "Body1",
-            "index": 327
-          },
-          {
-            "body": "Body1",
-            "index": 328
-          },
-          {
-            "body": "Body1",
-            "index": 329
-          },
-          {
-            "body": "Body1",
-            "index": 330
-          },
-          {
-            "body": "Body1",
-            "index": 331
-          },
-          {
-            "body": "Body1",
-            "index": 332
-          },
-          {
-            "body": "Body1",
-            "index": 333
-          },
-          {
-            "body": "Body1",
-            "index": 334
-          },
-          {
-            "body": "Body1",
-            "index": 335
           }
         ],
         "tangent_chain": false,
@@ -2202,23 +2096,23 @@
             "(((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm)"
           ],
           [
-            "(((wood_width_mm / 2) + 0.2 mm) + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) - ((wood_width_mm / 2) + 0.2 mm)))",
+            "(((wood_width_mm / 2) + 0.2 mm) + ((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) - ((wood_width_mm / 2) + 0.2 mm)))",
             "(((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm)"
           ],
           [
-            "(((wood_width_mm / 2) + 0.2 mm) + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) - ((wood_width_mm / 2) + 0.2 mm)))",
+            "(((wood_width_mm / 2) + 0.2 mm) + ((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) - ((wood_width_mm / 2) + 0.2 mm)))",
             "((((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm)))"
           ],
           [
-            "((((wood_width_mm / 2) + 0.2 mm) + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) - ((wood_width_mm / 2) + 0.2 mm))) + (-(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) - ((wood_width_mm / 2) - 2 mm))))",
+            "((((wood_width_mm / 2) + 0.2 mm) + ((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) - ((wood_width_mm / 2) + 0.2 mm))) + (-((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) - ((wood_width_mm / 2) - 2 mm))))",
             "((((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm)))"
           ],
           [
-            "((((wood_width_mm / 2) + 0.2 mm) + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) - ((wood_width_mm / 2) + 0.2 mm))) + (-(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) - ((wood_width_mm / 2) - 2 mm))))",
+            "((((wood_width_mm / 2) + 0.2 mm) + ((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) - ((wood_width_mm / 2) + 0.2 mm))) + (-((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) - ((wood_width_mm / 2) - 2 mm))))",
             "(((((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm))) + -2 mm)"
           ],
           [
-            "(((((wood_width_mm / 2) + 0.2 mm) + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) - ((wood_width_mm / 2) + 0.2 mm))) + (-(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm) - ((wood_width_mm / 2) - 2 mm)))) + (((wood_width_mm / 2) + 0.2 mm) - ((wood_width_mm / 2) - 2 mm)))",
+            "(((((wood_width_mm / 2) + 0.2 mm) + ((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) - ((wood_width_mm / 2) + 0.2 mm))) + (-((((wood_width_mm / 2) + 0.2 mm) + side_wall_mm) - ((wood_width_mm / 2) - 2 mm)))) + (((wood_width_mm / 2) + 0.2 mm) - ((wood_width_mm / 2) - 2 mm)))",
             "(((((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (((wood_thickness_mm + wall_mm) + 0.5 mm) + 0.2 mm))) + -2 mm)"
           ]
         ],
@@ -2244,7 +2138,7 @@
         "name": "Vertical male dovetail",
         "plane": {
           "origin": [
-            "((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm)",
+            "(((wood_width_mm / 2) + 0.2 mm) + side_wall_mm)",
             0,
             0
           ],
@@ -2296,7 +2190,7 @@
         "sketch": 20,
         "direction": "negative",
         "operation": "new",
-        "distance": "(rail_extension_mm - 0.2 mm)"
+        "distance": "((side_wall_mm - 1 mm) - 0.2 mm)"
       }
     },
     {
@@ -2325,7 +2219,7 @@
         "name": "Vertical male dovetail (2)",
         "plane": {
           "origin": [
-            "((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm)",
+            "(((wood_width_mm / 2) + 0.2 mm) + side_wall_mm)",
             0,
             0
           ],
@@ -2377,7 +2271,7 @@
         "sketch": 23,
         "direction": "negative",
         "operation": "new",
-        "distance": "(rail_extension_mm - 0.2 mm)"
+        "distance": "((side_wall_mm - 1 mm) - 0.2 mm)"
       }
     },
     {
@@ -2406,7 +2300,7 @@
         "name": "Vertical male dovetail (3)",
         "plane": {
           "origin": [
-            "((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + rail_extension_mm)",
+            "(((wood_width_mm / 2) + 0.2 mm) + side_wall_mm)",
             0,
             0
           ],
@@ -2458,7 +2352,7 @@
         "sketch": 26,
         "direction": "negative",
         "operation": "new",
-        "distance": "(rail_extension_mm - 0.2 mm)"
+        "distance": "((side_wall_mm - 1 mm) - 0.2 mm)"
       }
     },
     {
