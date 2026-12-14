@@ -1,0 +1,2138 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"21870825b444139390e69a96e4da1b40-2\",\n  \"revision\": 2367144965252172\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"21870825b444139390e69a96e4da1b40-3\",\n  \"revision\": 2367144965252174\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "thickness_mm",
+            "expression": 12.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 12.0,\n  \"name\": \"thickness_mm\",\n  \"unit\": \"mm\",\n  \"value\": 12.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "seat_depth_mm",
+            "expression": 4.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.0,\n  \"name\": \"seat_depth_mm\",\n  \"unit\": \"mm\",\n  \"value\": 4.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "LeftFrontHandleBracket",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"grounded\": true,\n  \"name\": \"LeftFrontHandleBracket\",\n  \"occurrence\": 2,\n  \"parent\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "timeline": "summary",
+            "bodies": false,
+            "measure": false,
+            "sketch_counts": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"dirty\": true,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"12\",\n      \"model\": false,\n      \"name\": \"thickness_mm\",\n      \"unit\": \"mm\",\n      \"value\": 12.0\n    },\n    {\n      \"comment\": \"\",\n      \"error\": null,\n      \"expression\": \"4\",\n      \"model\": false,\n      \"name\": \"seat_depth_mm\",\n      \"unit\": \"mm\",\n      \"value\": 4.0\n    }\n  ],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 5,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 3,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Profile1",
+            "plane": "XY"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 41,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Profile1\",\n  \"projected\": null,\n  \"sketch\": 3,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                199,
+                303
+              ],
+              [
+                187.917096231,
+                303
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 42,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.start\",\n      \"l1.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\"\n  ],\n  \"sketch\": {\n    \"dof\": 4,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 43,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              187.917096231,
+              303
+            ],
+            "end": [
+              187.051070828,
+              302.5
+            ],
+            "through": [
+              187.417096231,
+              302.866025404
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 43,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a1.center\",\n      \"a1.end\"\n    ]\n  },\n  \"curves\": [\n    \"a1\"\n  ],\n  \"sketch\": {\n    \"dof\": 7,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                187.051070828,
+                302.5
+              ],
+              [
+                98.133974596,
+                148.491071666
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 44,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l2.end\"\n    ]\n  },\n  \"curves\": [\n    \"l2\"\n  ],\n  \"sketch\": {\n    \"dof\": 9,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 45,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              98.133974596,
+              148.491071666
+            ],
+            "end": [
+              98,
+              147.991071666
+            ],
+            "through": [
+              98.034074174,
+              148.249890711
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 45,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a2.center\",\n      \"a2.end\"\n    ]\n  },\n  \"curves\": [\n    \"a2\"\n  ],\n  \"sketch\": {\n    \"dof\": 12,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 46,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                98,
+                147.991071666
+              ],
+              [
+                98,
+                13
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 46,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l3\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l3.end\"\n    ]\n  },\n  \"curves\": [\n    \"l3\"\n  ],\n  \"sketch\": {\n    \"dof\": 14,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 47,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              98,
+              13
+            ],
+            "end": [
+              99,
+              12
+            ],
+            "through": [
+              98.292893219,
+              12.292893219
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 47,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a3\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a3.center\",\n      \"a3.end\"\n    ]\n  },\n  \"curves\": [\n    \"a3\"\n  ],\n  \"sketch\": {\n    \"dof\": 17,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 48,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                99,
+                12
+              ],
+              [
+                195,
+                12
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 48,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l4.end\"\n    ]\n  },\n  \"curves\": [\n    \"l4\"\n  ],\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 49,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              195,
+              12
+            ],
+            "end": [
+              196,
+              13
+            ],
+            "through": [
+              195.707106781,
+              12.292893219
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 49,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a4.center\",\n      \"a4.end\"\n    ]\n  },\n  \"curves\": [\n    \"a4\"\n  ],\n  \"sketch\": {\n    \"dof\": 22,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 50,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                196,
+                13
+              ],
+              [
+                196,
+                104.25
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 50,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l5\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l5.end\"\n    ]\n  },\n  \"curves\": [\n    \"l5\"\n  ],\n  \"sketch\": {\n    \"dof\": 24,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 51,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              196,
+              104.25
+            ],
+            "end": [
+              195.222222222,
+              105.224996043
+            ],
+            "through": [
+              195.78173596,
+              104.873609565
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 51,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a5\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a5.center\",\n      \"a5.end\"\n    ]\n  },\n  \"curves\": [\n    \"a5\"\n  ],\n  \"sketch\": {\n    \"dof\": 27,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 52,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              195.222222222,
+              105.224996043
+            ],
+            "end": [
+              192.5,
+              108.637482194
+            ],
+            "through": [
+              193.26392414,
+              106.454848718
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 52,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a6\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a6.center\",\n      \"a6.start\"\n    ]\n  },\n  \"curves\": [\n    \"a6\"\n  ],\n  \"sketch\": {\n    \"dof\": 30,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 53,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                192.5,
+                108.637482194
+              ],
+              [
+                192.5,
+                108.75
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 53,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l6\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l6.end\"\n    ]\n  },\n  \"curves\": [\n    \"l6\"\n  ],\n  \"sketch\": {\n    \"dof\": 32,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 54,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              192.5,
+              108.75
+            ],
+            "end": [
+              196,
+              112.25
+            ],
+            "through": [
+              193.525126266,
+              111.224873734
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 54,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a7\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a7.center\",\n      \"a7.start\"\n    ]\n  },\n  \"curves\": [\n    \"a7\"\n  ],\n  \"sketch\": {\n    \"dof\": 35,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 55,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                196,
+                112.25
+              ],
+              [
+                199,
+                112.25
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 55,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l7\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l7.end\"\n    ]\n  },\n  \"curves\": [\n    \"l7\"\n  ],\n  \"sketch\": {\n    \"dof\": 37,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 56,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              199,
+              112.25
+            ],
+            "end": [
+              200,
+              113.25
+            ],
+            "through": [
+              199.707106781,
+              112.542893219
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 56,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a8\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a8.center\",\n      \"a8.end\"\n    ]\n  },\n  \"curves\": [\n    \"a8\"\n  ],\n  \"sketch\": {\n    \"dof\": 40,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 57,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                200,
+                113.25
+              ],
+              [
+                200,
+                302
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 57,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l8\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l8.end\"\n    ]\n  },\n  \"curves\": [\n    \"l8\"\n  ],\n  \"sketch\": {\n    \"dof\": 42,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 58,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              200,
+              302
+            ],
+            "end": [
+              199,
+              303
+            ],
+            "through": [
+              199.707106781,
+              302.707106781
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 58,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a9\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a9.center\"\n    ]\n  },\n  \"curves\": [\n    \"a9\"\n  ],\n  \"sketch\": {\n    \"dof\": 43,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 59,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 59,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 60,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 60,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        187.917096231,\n        303.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        199.0,\n        303.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        187.91709622961014,\n        302.0000000037304\n      ],\n      \"construction\": false,\n      \"end\": \"a1.end\",\n      \"end_at\": [\n        187.0510708279846,\n        302.5000000000089\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 0.9999999962695938,\n      \"start\": \"l1.end\",\n      \"start_at\": [\n        187.917096231,\n        303.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        98.133974596,\n        148.491071666\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"a1.end\",\n      \"start_at\": [\n        187.0510708279846,\n        302.5000000000089\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        99.00000001139408,\n        147.99107166333368\n      ],\n      \"construction\": false,\n      \"end\": \"a2.end\",\n      \"end_at\": [\n        98.00000000000668,\n        147.991071666\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2\",\n      \"radius\": 1.0000000113874046,\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        98.133974596,\n        148.491071666\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l3.end\",\n      \"end_at\": [\n        98.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"a2.end\",\n      \"start_at\": [\n        98.00000000000668,\n        147.991071666\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a3.center\",\n      \"center_at\": [\n        99.00000000063446,\n        13.00000000063631\n      ],\n      \"construction\": false,\n      \"end\": \"a3.end\",\n      \"end_at\": [\n        99.0,\n        12.000000000001853\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3\",\n      \"radius\": 1.0000000006344578,\n      \"start\": \"l3.end\",\n      \"start_at\": [\n        98.0,\n        13.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l4.end\",\n      \"end_at\": [\n        195.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"a3.end\",\n      \"start_at\": [\n        99.0,\n        12.000000000001853\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a4.center\",\n      \"center_at\": [\n        194.99999999936213,\n        13.000000000642247\n      ],\n      \"construction\": false,\n      \"end\": \"a4.end\",\n      \"end_at\": [\n        196.00000000000438,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a4\",\n      \"radius\": 1.0000000006422471,\n      \"start\": \"l4.end\",\n      \"start_at\": [\n        195.0,\n        12.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l5.end\",\n      \"end_at\": [\n        196.0,\n        104.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5\",\n      \"start\": \"a4.end\",\n      \"start_at\": [\n        196.00000000000438,\n        13.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a5.center\",\n      \"center_at\": [\n        195.00000000150877,\n        104.25000000110882\n      ],\n      \"construction\": false,\n      \"end\": \"a5.end\",\n      \"end_at\": [\n        195.22222222199989,\n        105.22499604299948\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a5\",\n      \"radius\": 0.9999999984912336,\n      \"start\": \"l5.end\",\n      \"start_at\": [\n        196.0,\n        104.25\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a6.center\",\n      \"center_at\": [\n        195.99999999974935,\n        108.63748219340405\n      ],\n      \"construction\": false,\n      \"end\": \"a5.end\",\n      \"end_at\": [\n        195.22222222199989,\n        105.22499604299948\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a6\",\n      \"radius\": 3.499999999749349,\n      \"start\": \"a6.start\",\n      \"start_at\": [\n        192.5,\n        108.637482194\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l6.end\",\n      \"end_at\": [\n        192.5,\n        108.75\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6\",\n      \"start\": \"a6.start\",\n      \"start_at\": [\n        192.5,\n        108.637482194\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a7.center\",\n      \"center_at\": [\n        196.00000000052208,\n        108.74999999947941\n      ],\n      \"construction\": false,\n      \"end\": \"l6.end\",\n      \"end_at\": [\n        192.5,\n        108.75\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a7\",\n      \"radius\": 3.5000000005205862,\n      \"start\": \"a7.start\",\n      \"start_at\": [\n        196.0,\n        112.25\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l7.end\",\n      \"end_at\": [\n        199.0,\n        112.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7\",\n      \"start\": \"a7.start\",\n      \"start_at\": [\n        196.0,\n        112.25\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a8.center\",\n      \"center_at\": [\n        198.99999999936213,\n        113.25000000063264\n      ],\n      \"construction\": false,\n      \"end\": \"a8.end\",\n      \"end_at\": [\n        199.99999999999477,\n        113.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a8\",\n      \"radius\": 1.0000000006326388,\n      \"start\": \"l7.end\",\n      \"start_at\": [\n        199.0,\n        112.25\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l8.end\",\n      \"end_at\": [\n        200.0,\n        302.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l8\",\n      \"start\": \"a8.end\",\n      \"start_at\": [\n        199.99999999999477,\n        113.25\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a9.center\",\n      \"center_at\": [\n        198.99999999936213,\n        301.99999999936546\n      ],\n      \"construction\": false,\n      \"end\": \"l1.start\",\n      \"end_at\": [\n        199.0,\n        303.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a9\",\n      \"radius\": 1.0000000006378684,\n      \"start\": \"l8.end\",\n      \"start_at\": [\n        200.0,\n        302.0\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 43,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 3,\n  \"links\": [],\n  \"name\": \"Profile1\",\n  \"planar_dof\": 43,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        199.0,\n        303.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        199.0,\n        303.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        187.917096231,\n        303.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        187.917096231,\n        303.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        187.91709622961014,\n        302.0000000037304\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        187.91709622961014,\n        302.0000000037304,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        187.0510708279846,\n        302.5000000000089\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.end\",\n      \"link\": null,\n      \"world\": [\n        187.0510708279846,\n        302.5000000000089,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        98.133974596,\n        148.491071666\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        98.133974596,\n        148.491071666,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        99.00000001139408,\n        147.99107166333368\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        99.00000001139408,\n        147.99107166333368,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        98.00000000000668,\n        147.991071666\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.end\",\n      \"link\": null,\n      \"world\": [\n        98.00000000000668,\n        147.991071666,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        98.0,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3.end\",\n      \"link\": null,\n      \"world\": [\n        98.0,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        99.00000000063446,\n        13.00000000063631\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.center\",\n      \"link\": null,\n      \"world\": [\n        99.00000000063446,\n        13.00000000063631,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        99.0,\n        12.000000000001853\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.end\",\n      \"link\": null,\n      \"world\": [\n        99.0,\n        12.000000000001853,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        195.0,\n        12.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4.end\",\n      \"link\": null,\n      \"world\": [\n        195.0,\n        12.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        194.99999999936213,\n        13.000000000642247\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a4.center\",\n      \"link\": null,\n      \"world\": [\n        194.99999999936213,\n        13.000000000642247,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        196.00000000000438,\n        13.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a4.end\",\n      \"link\": null,\n      \"world\": [\n        196.00000000000438,\n        13.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        196.0,\n        104.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5.end\",\n      \"link\": null,\n      \"world\": [\n        196.0,\n        104.25,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        195.00000000150877,\n        104.25000000110882\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a5.center\",\n      \"link\": null,\n      \"world\": [\n        195.00000000150877,\n        104.25000000110882,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        195.22222222199989,\n        105.22499604299948\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a5.end\",\n      \"link\": null,\n      \"world\": [\n        195.22222222199989,\n        105.22499604299948,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        195.99999999974935,\n        108.63748219340405\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a6.center\",\n      \"link\": null,\n      \"world\": [\n        195.99999999974935,\n        108.63748219340405,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        192.5,\n        108.637482194\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a6.start\",\n      \"link\": null,\n      \"world\": [\n        192.5,\n        108.637482194,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        192.5,\n        108.75\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6.end\",\n      \"link\": null,\n      \"world\": [\n        192.5,\n        108.75,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        196.00000000052208,\n        108.74999999947941\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a7.center\",\n      \"link\": null,\n      \"world\": [\n        196.00000000052208,\n        108.74999999947941,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        196.0,\n        112.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a7.start\",\n      \"link\": null,\n      \"world\": [\n        196.0,\n        112.25,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        199.0,\n        112.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7.end\",\n      \"link\": null,\n      \"world\": [\n        199.0,\n        112.25,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        198.99999999936213,\n        113.25000000063264\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a8.center\",\n      \"link\": null,\n      \"world\": [\n        198.99999999936213,\n        113.25000000063264,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        199.99999999999477,\n        113.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a8.end\",\n      \"link\": null,\n      \"world\": [\n        199.99999999999477,\n        113.25,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        200.0,\n        302.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l8.end\",\n      \"link\": null,\n      \"world\": [\n        200.0,\n        302.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        198.99999999936213,\n        301.99999999936546\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a9.center\",\n      \"link\": null,\n      \"world\": [\n        198.99999999936213,\n        301.99999999936546,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 22348.037921502262,\n      \"centroid_sketch\": [\n        154.6428513910214,\n        130.20665252703571\n      ],\n      \"curves\": [\n        \"l1\",\n        \"a1\",\n        \"l2\",\n        \"a2\",\n        \"l3\",\n        \"a3\",\n        \"l4\",\n        \"a4\",\n        \"l5\",\n        \"a5\",\n        \"a6\",\n        \"l6\",\n        \"a7\",\n        \"l7\",\n        \"a8\",\n        \"l8\",\n        \"a9\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 61,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 3,
+            "direction": "symmetric",
+            "operation": "new",
+            "distance": "thickness_mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 61,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 4,\n  \"ms\": 13.396447,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 62,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Profile2",
+            "plane": "XY"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 62,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Profile2\",\n  \"projected\": null,\n  \"sketch\": 5,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 63,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                200,
+                118
+              ],
+              [
+                110.397459622,
+                169.732050808
+              ],
+              [
+                116.647459622,
+                180.557368355
+              ],
+              [
+                120.97758664,
+                178.057368355
+              ],
+              [
+                193.113248654,
+                303
+              ],
+              [
+                199,
+                303
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 63,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\",\n      \"l5\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.start\",\n      \"l1.end\",\n      \"l2.end\",\n      \"l3.end\",\n      \"l4.end\",\n      \"l5.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\",\n    \"l5\"\n  ],\n  \"sketch\": {\n    \"dof\": 12,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 64,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              199,
+              303
+            ],
+            "end": [
+              200,
+              302
+            ],
+            "through": [
+              199.707106781,
+              302.707106781
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 64,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a1.center\",\n      \"a1.start\"\n    ]\n  },\n  \"curves\": [\n    \"a1\"\n  ],\n  \"sketch\": {\n    \"dof\": 15,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 65,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                200,
+                302
+              ],
+              [
+                200,
+                284.92820323
+              ],
+              [
+                133.967967697,
+                170.557368355
+              ],
+              [
+                200,
+                132.43375673
+              ],
+              [
+                200,
+                118
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 65,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l6\",\n      \"l7\",\n      \"l8\",\n      \"l9\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l6.end\",\n      \"l7.end\",\n      \"l8.end\"\n    ]\n  },\n  \"curves\": [\n    \"l6\",\n    \"l7\",\n    \"l8\",\n    \"l9\"\n  ],\n  \"sketch\": {\n    \"dof\": 21,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 66,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 66,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 5\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 67,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 67,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        110.397459622,\n        169.732050808\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        200.0,\n        118.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        116.647459622,\n        180.557368355\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"l1.end\",\n      \"start_at\": [\n        110.397459622,\n        169.732050808\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l3.end\",\n      \"end_at\": [\n        120.97758664,\n        178.057368355\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        116.647459622,\n        180.557368355\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l4.end\",\n      \"end_at\": [\n        193.113248654,\n        303.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"l3.end\",\n      \"start_at\": [\n        120.97758664,\n        178.057368355\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l5.end\",\n      \"end_at\": [\n        199.0,\n        303.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5\",\n      \"start\": \"l4.end\",\n      \"start_at\": [\n        193.113248654,\n        303.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        198.99999999936213,\n        301.9999999993742\n      ],\n      \"construction\": false,\n      \"end\": \"l5.end\",\n      \"end_at\": [\n        199.0,\n        303.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 1.0000000006378684,\n      \"start\": \"a1.start\",\n      \"start_at\": [\n        200.0,\n        302.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l6.end\",\n      \"end_at\": [\n        200.0,\n        284.92820323\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6\",\n      \"start\": \"a1.start\",\n      \"start_at\": [\n        200.0,\n        302.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l7.end\",\n      \"end_at\": [\n        133.967967697,\n        170.557368355\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7\",\n      \"start\": \"l6.end\",\n      \"start_at\": [\n        200.0,\n        284.92820323\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l8.end\",\n      \"end_at\": [\n        200.0,\n        132.43375673\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l8\",\n      \"start\": \"l7.end\",\n      \"start_at\": [\n        133.967967697,\n        170.557368355\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l1.start\",\n      \"end_at\": [\n        200.0,\n        118.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l9\",\n      \"start\": \"l8.end\",\n      \"start_at\": [\n        200.0,\n        132.43375673\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 21,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 5,\n  \"links\": [],\n  \"name\": \"Profile2\",\n  \"planar_dof\": 21,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        200.0,\n        118.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        200.0,\n        118.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        110.397459622,\n        169.732050808\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        110.397459622,\n        169.732050808,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        116.647459622,\n        180.557368355\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        116.647459622,\n        180.557368355,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        120.97758664,\n        178.057368355\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3.end\",\n      \"link\": null,\n      \"world\": [\n        120.97758664,\n        178.057368355,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        193.113248654,\n        303.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4.end\",\n      \"link\": null,\n      \"world\": [\n        193.113248654,\n        303.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        199.0,\n        303.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5.end\",\n      \"link\": null,\n      \"world\": [\n        199.0,\n        303.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        198.99999999936213,\n        301.9999999993742\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        198.99999999936213,\n        301.9999999993742,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        200.0,\n        302.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.start\",\n      \"link\": null,\n      \"world\": [\n        200.0,\n        302.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        200.0,\n        284.92820323\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6.end\",\n      \"link\": null,\n      \"world\": [\n        200.0,\n        284.92820323,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        133.967967697,\n        170.557368355\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7.end\",\n      \"link\": null,\n      \"world\": [\n        133.967967697,\n        170.557368355,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        200.0,\n        132.43375673\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l8.end\",\n      \"link\": null,\n      \"world\": [\n        200.0,\n        132.43375673,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 3382.7245786839694,\n      \"centroid_sketch\": [\n        160.6785737823597,\n        204.3383203626846\n      ],\n      \"curves\": [\n        \"l1\",\n        \"l9\",\n        \"l8\",\n        \"l7\",\n        \"l6\",\n        \"a1\",\n        \"l5\",\n        \"l4\",\n        \"l3\",\n        \"l2\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 68,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 5,
+            "direction": "positive",
+            "operation": "new",
+            "distance": "(seat_depth_mm + 1 mm)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 68,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body2\"\n  ],\n  \"feature\": 6,\n  \"ms\": 5.907259,\n  \"name\": \"Extrude2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 69,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Body2"
+            ],
+            "translate": [
+              0.0,
+              0.0,
+              "(((-thickness_mm) / 2) - 1 mm)"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 69,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body2\"\n  ],\n  \"changed_bodies\": [\n    \"Body2\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 0.135801,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 70,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Body1",
+            "tools": [
+              "Body2"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 70,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 19.925109,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Body2\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 71,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Profile5",
+            "plane": "XY"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 71,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Profile5\",\n  \"projected\": null,\n  \"sketch\": 9,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 72,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                196,
+                104.25
+              ],
+              [
+                196,
+                99.75
+              ],
+              [
+                98,
+                99.75
+              ],
+              [
+                98,
+                112.25
+              ],
+              [
+                196,
+                112.25
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 72,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\",\n      \"l2\",\n      \"l3\",\n      \"l4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.start\",\n      \"l1.end\",\n      \"l2.end\",\n      \"l3.end\",\n      \"l4.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\",\n    \"l2\",\n    \"l3\",\n    \"l4\"\n  ],\n  \"sketch\": {\n    \"dof\": 10,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 73,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              196,
+              112.25
+            ],
+            "end": [
+              192.5,
+              108.75
+            ],
+            "through": [
+              193.525126266,
+              111.224873734
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 73,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a1.center\",\n      \"a1.end\"\n    ]\n  },\n  \"curves\": [\n    \"a1\"\n  ],\n  \"sketch\": {\n    \"dof\": 13,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 74,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                192.5,
+                108.75
+              ],
+              [
+                192.5,
+                108.637482194
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 74,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l5\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l5.end\"\n    ]\n  },\n  \"curves\": [\n    \"l5\"\n  ],\n  \"sketch\": {\n    \"dof\": 15,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 75,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              192.5,
+              108.637482194
+            ],
+            "end": [
+              195.222222222,
+              105.224996043
+            ],
+            "through": [
+              193.26392414,
+              106.454848718
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 75,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a2.center\",\n      \"a2.end\"\n    ]\n  },\n  \"curves\": [\n    \"a2\"\n  ],\n  \"sketch\": {\n    \"dof\": 18,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 76,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              195.222222222,
+              105.224996043
+            ],
+            "end": [
+              196,
+              104.25
+            ],
+            "through": [
+              195.78173596,
+              104.873609565
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 76,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a3\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a3.center\"\n    ]\n  },\n  \"curves\": [\n    \"a3\"\n  ],\n  \"sketch\": {\n    \"dof\": 19,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 77,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 77,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 9\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 78,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 9
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 78,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        196.0,\n        99.75\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        196.0,\n        104.25\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        98.0,\n        99.75\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"l1.end\",\n      \"start_at\": [\n        196.0,\n        99.75\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l3.end\",\n      \"end_at\": [\n        98.0,\n        112.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        98.0,\n        99.75\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l4.end\",\n      \"end_at\": [\n        196.0,\n        112.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"l3.end\",\n      \"start_at\": [\n        98.0,\n        112.25\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        196.00000000052208,\n        108.74999999948014\n      ],\n      \"construction\": false,\n      \"end\": \"a1.end\",\n      \"end_at\": [\n        192.50000000000222,\n        108.75\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 3.5000000005198615,\n      \"start\": \"l4.end\",\n      \"start_at\": [\n        196.0,\n        112.25\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l5.end\",\n      \"end_at\": [\n        192.5,\n        108.637482194\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5\",\n      \"start\": \"a1.end\",\n      \"start_at\": [\n        192.50000000000222,\n        108.75\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        195.99999999974827,\n        108.63748219340296\n      ],\n      \"construction\": false,\n      \"end\": \"a2.end\",\n      \"end_at\": [\n        195.22222222200043,\n        105.22499604300184\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2\",\n      \"radius\": 3.499999999748269,\n      \"start\": \"l5.end\",\n      \"start_at\": [\n        192.5,\n        108.637482194\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a3.center\",\n      \"center_at\": [\n        195.00000000150877,\n        104.25000000110548\n      ],\n      \"construction\": false,\n      \"end\": \"a2.end\",\n      \"end_at\": [\n        195.22222222200043,\n        105.22499604300184\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3\",\n      \"radius\": 0.9999999984912336,\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        196.0,\n        104.25\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 19,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 9,\n  \"links\": [],\n  \"name\": \"Profile5\",\n  \"planar_dof\": 19,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        196.0,\n        104.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        196.0,\n        104.25,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        196.0,\n        99.75\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        196.0,\n        99.75,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        98.0,\n        99.75\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        98.0,\n        99.75,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        98.0,\n        112.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3.end\",\n      \"link\": null,\n      \"world\": [\n        98.0,\n        112.25,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        196.0,\n        112.25\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4.end\",\n      \"link\": null,\n      \"world\": [\n        196.0,\n        112.25,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        196.00000000052208,\n        108.74999999948014\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        196.00000000052208,\n        108.74999999948014,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        192.50000000000222,\n        108.75\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.end\",\n      \"link\": null,\n      \"world\": [\n        192.50000000000222,\n        108.75,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        192.5,\n        108.637482194\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l5.end\",\n      \"link\": null,\n      \"world\": [\n        192.5,\n        108.637482194,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        195.99999999974827,\n        108.63748219340296\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        195.99999999974827,\n        108.63748219340296,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        195.22222222200043,\n        105.22499604300184\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.end\",\n      \"link\": null,\n      \"world\": [\n        195.22222222200043,\n        105.22499604300184,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        195.00000000150877,\n        104.25000000110548\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.center\",\n      \"link\": null,\n      \"world\": [\n        195.00000000150877,\n        104.25000000110548,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 1205.216113385588,\n      \"centroid_sketch\": [\n        146.2201905293245,\n        105.95625882067826\n      ],\n      \"curves\": [\n        \"l1\",\n        \"a3\",\n        \"a2\",\n        \"l5\",\n        \"a1\",\n        \"l4\",\n        \"l3\",\n        \"l2\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 79,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 9,
+            "direction": "positive",
+            "operation": "new",
+            "distance": "(seat_depth_mm + 1 mm)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 79,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body3\"\n  ],\n  \"feature\": 10,\n  \"ms\": 8.161456,\n  \"name\": \"Extrude3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 80,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Body3"
+            ],
+            "translate": [
+              0.0,
+              0.0,
+              "(((-thickness_mm) / 2) - 1 mm)"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 80,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body3\"\n  ],\n  \"changed_bodies\": [\n    \"Body3\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 11,\n  \"ms\": 0.087172,\n  \"name\": \"Move2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 81,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Body1",
+            "tools": [
+              "Body3"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 81,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 27.848105,\n  \"name\": \"Combine2\",\n  \"removed_bodies\": [\n    \"Body3\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 82,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.mirror",
+          "params": {
+            "bodies": [
+              "Body1"
+            ],
+            "plane": "YZ",
+            "combine": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 82,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\",\n    \"Body1 (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1 (2)\"\n  ],\n  \"feature\": 13,\n  \"ms\": 47.370232,\n  \"name\": \"Mirror1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 83,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.remove",
+          "params": {
+            "bodies": [
+              "Body1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 83,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1 (2)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 14,\n  \"ms\": 0.014063,\n  \"name\": \"Remove1\",\n  \"removed_bodies\": [\n    \"Body1\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 84,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 84,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 85,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 85,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          -98.0,\n          303.0000000000033,\n          6.000000000000001\n        ],\n        \"min\": [\n          -200.0,\n          12.0,\n          -6.0000000000000355\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 30,\n      \"name\": \"Body1 (2)\",\n      \"volume_mm3\": 249824.6922897295\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 249824.6922897295\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 86,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/output/models/nrk-left-front-handle-bracket/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 86,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 81690,\n  \"name\": \"model\",\n  \"path\": \"/output/models/nrk-left-front-handle-bracket/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
