@@ -1822,6 +1822,732 @@
       }
     },
     {
+      "command": "component.create",
+      "params": {
+        "name": "UpperCrossPanel",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile1 (2)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((-panel_width_mm) / 2)",
+            -25
+          ],
+          [
+            "(((-panel_width_mm) / 2) + panel_width_mm)",
+            -25
+          ],
+          [
+            "(((-panel_width_mm) / 2) + panel_width_mm)",
+            3
+          ],
+          [
+            "((((-panel_width_mm) / 2) + panel_width_mm) + (-((panel_width_mm / 2) - 113 mm)))",
+            3
+          ],
+          [
+            "((((-panel_width_mm) / 2) + panel_width_mm) + (-((panel_width_mm / 2) - 113 mm)))",
+            25
+          ],
+          [
+            "(((((-panel_width_mm) / 2) + panel_width_mm) + (-((panel_width_mm / 2) - 113 mm))) + -226 mm)",
+            25
+          ],
+          [
+            "(((((-panel_width_mm) / 2) + panel_width_mm) + (-((panel_width_mm / 2) - 113 mm))) + -226 mm)",
+            3
+          ],
+          [
+            "((((((-panel_width_mm) / 2) + panel_width_mm) + (-((panel_width_mm / 2) - 113 mm))) + -226 mm) + (-((panel_width_mm / 2) - 113 mm)))",
+            3
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 7.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l4",
+        "b": "l5",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l5",
+        "b": "l6",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l6",
+        "b": "l7",
+        "radius": 7.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l7",
+        "b": "l8",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 85
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 85,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "panel_thickness_mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile2",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -96.5,
+            26
+          ],
+          [
+            -96.5,
+            -2.7023085283047976
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -96.5,
+          -2.7023085283047976
+        ],
+        "end": [
+          -96.75628156646177,
+          -3.370801528728469
+        ],
+        "through": [
+          -96.5662659817865,
+          -3.0602761011810085
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -96.75628156646177,
+          -3.370801528728469
+        ],
+        "end": [
+          -86.87080152872846,
+          -13.256281566461771
+        ],
+        "through": [
+          -96.5,
+          -13
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -86.87080152872846,
+          -13.256281566461771
+        ],
+        "end": [
+          -86.2023085283048,
+          -13
+        ],
+        "through": [
+          -86.560276101181,
+          -13.066265981786508
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -86.2023085283048,
+            -13
+          ],
+          [
+            86.2023085283048,
+            -13
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          86.2023085283048,
+          -13
+        ],
+        "end": [
+          86.87080152872846,
+          -13.256281566461771
+        ],
+        "through": [
+          86.560276101181,
+          -13.066265981786508
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          86.87080152872846,
+          -13.256281566461771
+        ],
+        "end": [
+          96.75628156646177,
+          -3.370801528728469
+        ],
+        "through": [
+          96.5,
+          -13
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          96.75628156646177,
+          -3.370801528728469
+        ],
+        "end": [
+          96.5,
+          -2.7023085283047976
+        ],
+        "through": [
+          96.5662659817865,
+          -3.0602761011810085
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            96.5,
+            -2.7023085283047976
+          ],
+          [
+            96.5,
+            26
+          ],
+          [
+            -96.5,
+            26
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 87
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 87,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 5
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body10"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "(((-panel_thickness_mm) / 2) - 1 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body9",
+        "tools": [
+          "Body10"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "LowerCrossPanel",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile1 (3)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((-panel_width_mm) / 2)",
+            -92.75
+          ],
+          [
+            -98,
+            -92.75
+          ],
+          [
+            -98,
+            30.452308528304798
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -98,
+          30.452308528304798
+        ],
+        "end": [
+          -98.25628156646177,
+          31.12080152872847
+        ],
+        "through": [
+          -98.0662659817865,
+          30.81027610118101
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -98.25628156646177,
+          31.12080152872847
+        ],
+        "end": [
+          -88.37080152872846,
+          41.00628156646177
+        ],
+        "through": [
+          -98,
+          40.75
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -88.37080152872846,
+          41.00628156646177
+        ],
+        "end": [
+          -87.7023085283048,
+          40.75
+        ],
+        "through": [
+          -88.060276101181,
+          40.81626598178651
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -87.7023085283048,
+            40.75
+          ],
+          [
+            87.7023085283048,
+            40.75
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          87.7023085283048,
+          40.75
+        ],
+        "end": [
+          88.37080152872846,
+          41.00628156646177
+        ],
+        "through": [
+          88.060276101181,
+          40.81626598178651
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          88.37080152872846,
+          41.00628156646177
+        ],
+        "end": [
+          98.25628156646177,
+          31.12080152872847
+        ],
+        "through": [
+          98,
+          40.75
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          98.25628156646177,
+          31.12080152872847
+        ],
+        "end": [
+          98,
+          30.452308528304798
+        ],
+        "through": [
+          98.0662659817865,
+          30.81027610118101
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            98,
+            30.452308528304798
+          ],
+          [
+            98,
+            -92.75
+          ],
+          [
+            "(panel_width_mm / 2)",
+            -92.75
+          ],
+          [
+            "(panel_width_mm / 2)",
+            92.75
+          ],
+          [
+            "((panel_width_mm / 2) + (-panel_width_mm))",
+            92.75
+          ],
+          [
+            "((-panel_width_mm) / 2)",
+            -92.75
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l4",
+        "b": "l5",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l5",
+        "b": "l6",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l6",
+        "b": "l7",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l7",
+        "b": "l8",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 93
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 93,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "panel_thickness_mm"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body11"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Fixing slot",
+        "plane": {
+          "face": [
+            -160.51818878308146,
+            23.88276672611061,
+            5.999999999999959
+          ],
+          "body": "Body11",
+          "index": 0
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            129,
+            -61.5
+          ],
+          "p1": [
+            181,
+            -61.5
+          ],
+          "width": 8.0,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 8.0,
+          "length": 52.0
+        },
+        "locate": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 95
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 95,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Body11"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 96
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 75,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Extrude12"
+        ]
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
       "command": "component.activate",
       "params": {
         "component": 0
@@ -2215,7 +2941,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 83,
+        "occurrence": 98,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2249,7 +2975,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 83,
+        "occurrence": 98,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2406,6 +3132,74 @@
             -0.7071067811865475,
             0.7071067811865476,
             358.26948835834327
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 84,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            25
+          ],
+          [
+            0,
+            0,
+            1,
+            183
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 92,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            136.25
+          ],
+          [
+            0,
+            0,
+            1,
+            106
           ],
           [
             0,
