@@ -39,13 +39,24 @@ def male(x, y, clearance):
     ]).close()
 
 
-def frame(side_wall, radius):
-    body = stock(side_wall)
+def rail_and_bridge(side_wall, radius):
+    # Independent plan outline and through sockets, starting from the original stock.
     mouth = 30.2 + side_wall
+    rail = stock(side_wall).intersect(box(24, 40, -28, 28, -4, 14))
     for y in (-20, 0, 20):
-        tool = female(mouth + 1, y).extrude(-side_wall)
-        body = body.cut(tool).cut(tool.mirror("YZ"))
-    return body.edges().fillet(radius)
+        rail = rail.cut(female(mouth + 1, y).extrude(-side_wall))
+    for y in (-10, 10):
+        socket = cq.Workplane("XY", origin=(0, 0, 9.8)).polyline([
+            (23.8, y-3.2), (29, y-4.76), (29, y+4.76), (23.8, y+3.2),
+        ]).close().extrude(3.4)
+        rail = rail.cut(socket)
+    t = 3 * math.sqrt(2)
+    quadrant = [(t,0),(10,7),(23.8,7),(28.8,5.5),(28.8,14.5),
+                (23.8,13),(10,13),(0,t)]
+    upper = quadrant + [(-x,y) for x,y in reversed(quadrant[:-1])]
+    outline = upper + [(x,-y) for x,y in reversed(upper[1:-1])]
+    bridge = cq.Workplane("XY", origin=(0,0,10)).polyline(outline).close().extrude(3)
+    return rail.edges().fillet(radius), bridge.edges().fillet(radius)
 
 
 def jaw(side_wall, radius, clearance=0.24):
@@ -54,27 +65,9 @@ def jaw(side_wall, radius, clearance=0.24):
         (30.2,13.7), (mouth,13.7), (mouth,18.2),
         (28,18.2), (28,16.2), (30.2,16.2),
     ]).close().extrude(27, both=True)
-    for y in (-20, 20):
+    for y in (-20, 0, 20):
         body = body.union(male(mouth, y, clearance).extrude(-(side_wall - 1.2)))
-    socket = cq.Workplane("YZ", origin=(mouth + 1, 0, 0)).polyline([
-        (-2.28, 13.4), (2.28, 13.4), (4.6, 19.2), (-4.6, 19.2),
-    ]).close().extrude(-side_wall)
-    return body.cut(socket).edges().fillet(radius)
-
-
-def center_profile(x, clearance):
-    neck = 2.36 - clearance
-    foot = 5.8 - clearance
-    top = 4.2 - clearance
-    return cq.Workplane("YZ", origin=(x, 0, 0)).polyline([
-        (-foot, 5), (foot, 5), (neck, 13.6),
-        (top, 18.2), (-top, 18.2), (-neck, 13.6),
-    ]).close()
-
-
-def center_key(side_wall, radius, clearance):
-    return center_profile(30.2 + side_wall, clearance).extrude(
-        -(side_wall - 1.2)).edges().fillet(radius)
+    return body.edges().fillet(radius)
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -83,15 +76,14 @@ def box(x0, x1, y0, y1, z0, z1):
 
 
 def check(side_wall, radius, clearance=0.24):
-    base = frame(side_wall, radius)
+    rail, bridge = rail_and_bridge(side_wall, radius)
+    left_rail = rail.mirror("YZ")
     right = jaw(side_wall, radius, clearance)
     left = right.rotate((0, 0, 0), (0, 0, 1), 180)
-    key = center_key(side_wall, radius, clearance)
-    left_key = key.rotate((0, 0, 0), (0, 0, 1), 180)
     wood = cq.Workplane("XY").box(60, 100, 10, centered=(True, True, False))
     acrylic = letter()
-    parts = [("frame", base), ("right", right), ("left", left),
-             ("right key", key), ("left key", left_key),
+    parts = [("right rail", rail), ("left rail", left_rail), ("bridge", bridge),
+             ("right jaw", right), ("left jaw", left),
              ("wood", wood), ("letter", acrylic)]
     print("CASE", side_wall, radius, clearance)
     for name, part in parts:
@@ -102,7 +94,15 @@ def check(side_wall, radius, clearance=0.24):
     for i, (na, a) in enumerate(parts):
         for nb, b in parts[i+1:]:
             assert abs(a.intersect(b).val().Volume()) <= 1e-7, (na, nb)
-    fixed = (base, wood, acrylic, left)
+    fixed = (rail, left_rail, bridge, wood, acrylic, left)
+    # Install side rails horizontally, then lower the bridge vertically.
+    for offset in (10, 6, 3, 1, .5, 0):
+        assert abs(rail.translate((offset, 0, 0)).intersect(wood).val().Volume()) <= 1e-7
+        assert abs(left_rail.translate((-offset, 0, 0)).intersect(wood).val().Volume()) <= 1e-7
+        for part in (rail, left_rail, wood):
+            assert abs(bridge.translate((0, 0, offset)).intersect(part).val().Volume()) <= 1e-7
+    assert rail.translate((1, 0, 0)).intersect(bridge).val().Volume() > .01
+    assert bridge.translate((0, 0, 1)).intersect(acrylic).val().Volume() > .01
     for offset in (10, 6, 4, 3, 2, 1, .5, 0):
         moved = right.translate((offset, 0, 0))
         for part in fixed:
@@ -119,22 +119,8 @@ def check(side_wall, radius, clearance=0.24):
     assert abs(right.cut(swept).val().Volume()) <= 1e-7
     for part in fixed:
         assert abs(swept.intersect(part).val().Volume()) <= 1e-7
-    # The separately inserted key follows X; its concave neck rounds are
-    # covered by the collar in the conservative envelope.
-    key_fixed = (base, right, left, left_key, wood, acrylic)
-    for offset in (10, 6, 4, 3, 2, 1, .5, 0):
-        for part in key_fixed:
-            assert abs(key.translate((offset, 0, 0)).intersect(part).val().Volume()) <= 1e-7
-    key_sweep = center_profile(mouth + 10, clearance).extrude(-(side_wall - 1.2 + 10))
-    neck = 2.36 - clearance
-    key_sweep = key_sweep.union(box(31.4, mouth + 10, -neck-.12, neck+.12, 13.4, 13.8))
-    assert abs(key.cut(key_sweep).val().Volume()) <= 1e-7
-    for part in key_fixed:
-        assert abs(key_sweep.intersect(part).val().Volume()) <= 1e-7
-    assert right.translate((0, 0, 1)).intersect(key).val().Volume() > .01
-    assert key.translate((0, 0, 1)).intersect(base).val().Volume() > .01
     # The undercut must resist direct upward displacement geometrically.
-    assert right.translate((0, 0, 1)).intersect(base).val().Volume() > .01
+    assert right.translate((0, 0, 1)).intersect(rail).val().Volume() > .01
     # The acrylic cannot translate across the wood or lift past either jaw.
     for dx, jaw_part in ((-1, left), (1, right)):
         assert acrylic.translate((dx, 0, 0)).intersect(jaw_part).val().Volume() > .01

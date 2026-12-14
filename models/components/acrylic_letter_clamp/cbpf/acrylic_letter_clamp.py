@@ -31,6 +31,9 @@ VERTICAL_SOCKET_FLOOR_WEB_MM = 1.0
 SIDE_RAIL_RISE_MM = 2
 VERTICAL_RAIL_RISE_MM = 0.5
 VERTICAL_SOCKET_BACKING_MM = 1
+BRIDGE_CLEARANCE_MM = 0.2
+BRIDGE_TAIL_LENGTH_MM = 5
+BRIDGE_TAIL_SLOPE = 0.3
 SIDE_GUIDE_ROOT_HALF_MM = 2.4
 SIDE_GUIDE_MOUTH_HALF_MM = 1.4
 SIDE_GUIDE_SLOPE = (SIDE_GUIDE_ROOT_HALF_MM - SIDE_GUIDE_MOUTH_HALF_MM) / SIDE_GUIDE_DEPTH_MM
@@ -172,7 +175,7 @@ class SideAcrylicLetterClamp:
 
 @assembly
 class TransverseAcrylicLetterClamp:
-    """Five printed parts with removable central dovetail keys."""
+    """Two side rails connected by an independent X-shaped bridge."""
 
     wood_width_mm = 60
     wood_thickness_mm = 10
@@ -192,7 +195,7 @@ class TransverseAcrylicLetterClamp:
     fillet_radius_mm = 0.2
 
     def build(self):
-        TransverseBaseClamp.with_appearance("#50545B")(
+        rail = TransverseSideRail.with_appearance("#50545B").instance(
             wood_width_mm=self.wood_width_mm,
             wood_thickness_mm=self.wood_thickness_mm,
             clamp_length_mm=self.clamp_length_mm,
@@ -204,7 +207,18 @@ class TransverseAcrylicLetterClamp:
             brace_station_mm=self.brace_station_mm,
             fillet_radius_mm=self.fillet_radius_mm,
             side_wall_mm=self.side_wall_mm,
-            name="Base Frame",
+            name="Right Rail",
+        )
+        rail.copy(name="Left Rail").rotate(z=180)
+        TransverseBridge.with_appearance("#737A82")(
+            wood_width_mm=self.wood_width_mm,
+            wood_thickness_mm=self.wood_thickness_mm,
+            wall_mm=self.wall_mm,
+            opening_side_margin_mm=self.opening_side_margin_mm,
+            brace_station_mm=self.brace_station_mm,
+            brace_width_mm=self.brace_width_mm,
+            fillet_radius_mm=self.fillet_radius_mm,
+            name="Center Bridge",
         )
         jaw = TransverseClampJaw.with_appearance("#287CBA").instance(
             wood_width_mm=self.wood_width_mm,
@@ -218,17 +232,6 @@ class TransverseAcrylicLetterClamp:
             name="Right Jaw",
         )
         jaw.copy(name="Left Jaw").rotate(z=180)
-        key = TransverseCenterKey.with_appearance("#5599CC").instance(
-            wood_width_mm=self.wood_width_mm,
-            wood_thickness_mm=self.wood_thickness_mm,
-            wall_mm=self.wall_mm,
-            acrylic_thickness_mm=self.acrylic_thickness_mm,
-            side_wall_mm=self.side_wall_mm,
-            dovetail_side_clearance_mm=self.dovetail_side_clearance_mm,
-            fillet_radius_mm=self.fillet_radius_mm,
-            name="Right Center Key",
-        )
-        key.copy(name="Left Center Key").rotate(z=180)
         WoodenSlat.with_appearance("#C79B65")(
             width_mm=self.wood_width_mm,
             thickness_mm=self.wood_thickness_mm,
@@ -581,8 +584,8 @@ class SideBaseClamp:
 
 
 @component
-class TransverseBaseClamp:
-    """Open X frame with exposed vertical dovetails outside the wood."""
+class TransverseSideRail:
+    """One full-height hooked side, with upper jaw and bridge sockets."""
 
     wood_width_mm = 60
     wood_thickness_mm = 10
@@ -597,63 +600,50 @@ class TransverseBaseClamp:
     side_wall_mm = 5
 
     def build(self):
-        body = self._build_top_clip()
-        body = self._cut_x_brace_openings(body)
-        body = self._cut_between_clip_pads(body)
-        body = self._cut_transverse_sockets(body)
-        return body.fillet(self.fillet_radius_mm, edges=Edges.ALL)
+        rail = self._build_side()
+        rail = self._cut_between_clip_pads(rail)
+        rail = self._cut_transverse_sockets(rail)
+        rail = self._cut_bridge_sockets(rail)
+        return rail.fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
-    def _build_top_clip(self):
-        # XZ: one outside plane from the hook bottom to the rail top.
-        # The side wall is independent of the roof and hook thickness.
+    def _build_side(self):
         half_width = self.wood_width_mm / 2
         inner = half_width + WOOD_SIDE_CLEARANCE_MM
         outer = inner + self.side_wall_mm
+        deck_edge = half_width - self.opening_side_margin_mm
         tip = half_width - self.underlap_mm
         hook_top = -HOOK_CLEARANCE_MM
         bottom = hook_top - self.wall_mm
-        ramp_start = GRIP_START_MM
-        grip_start = ramp_start + GRIP_RAMP_MM
+        grip_start = GRIP_START_MM + GRIP_RAMP_MM
         grip_end = grip_start + GRIP_HEIGHT_MM
         ramp_end = grip_end + GRIP_RAMP_MM
-        with Sketch("Flush-sided retaining frame", plane=Plane.XZ) as section:
-            half = Path2D([
-                Start(-outer, bottom),
-                Right(outer - tip - HOOK_RAMP_WIDTH_MM),
-                LineTo(-tip, hook_top - HOOK_RAMP_HEIGHT_MM),
+        with Sketch("Flush right side rail", plane=Plane.XZ) as section:
+            Path2D([
+                Start(outer, bottom),
+                Left(outer - tip - HOOK_RAMP_WIDTH_MM),
+                LineTo(tip, hook_top - HOOK_RAMP_HEIGHT_MM),
                 Up(HOOK_RAMP_HEIGHT_MM),
-                Left(inner - tip),
-                Up(ramp_start - hook_top),
-                LineTo(-half_width, grip_start),
+                Right(inner - tip),
+                Up(GRIP_START_MM - hook_top),
+                LineTo(half_width, grip_start),
                 Up(GRIP_HEIGHT_MM),
-                LineTo(-inner, ramp_end),
-                LineTo(-inner, self.wood_thickness_mm),
-                Right(inner),
+                LineTo(inner, ramp_end),
+                LineTo(inner, self.wood_thickness_mm),
+                Left(inner - deck_edge),
                 Up(self.wall_mm),
-                Left(inner),
+                Right(inner - deck_edge),
                 Up(VERTICAL_RAIL_RISE_MM),
-                Left(self.side_wall_mm),
+                Right(self.side_wall_mm),
                 Close(),
             ])
-            section.mirror(half, Axis.Y)
         return section.extrude(self.clamp_length_mm, dir=Direction.BOTH)
 
-    def _cut_x_brace_openings(self, body):
-        return _cut_x_brace_openings(
-            body, wood_width_mm=self.wood_width_mm,
-            wood_thickness_mm=self.wood_thickness_mm,
-            clamp_length_mm=self.clamp_length_mm,
-            opening_side_margin_mm=self.opening_side_margin_mm,
-            station_mm=self.brace_station_mm, brace_width_mm=self.brace_width_mm,
-            wall_mm=self.wall_mm, fillet_radius_mm=None,
-        )
-
-    def _cut_between_clip_pads(self, body):
+    def _cut_between_clip_pads(self, rail):
         width = self.wood_width_mm + 2 * (
             WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm + 1
         )
         return _cut_between_clip_pads(
-            body, wood_thickness_mm=self.wood_thickness_mm,
+            rail, wood_thickness_mm=self.wood_thickness_mm,
             clamp_length_mm=self.clamp_length_mm,
             station_mm=self.brace_station_mm, clip_pad_length_mm=self.clip_pad_length_mm,
             wall_mm=self.wall_mm, width=width,
@@ -661,30 +651,77 @@ class TransverseBaseClamp:
                      - VERTICAL_SOCKET_FLOOR_WEB_MM),
         )
 
-    def _cut_transverse_sockets(self, body):
-        # YZ: the female sockets open at the upper edge of the side rail.
-        #       |   |     narrow mouth at rail top
-        #      /     \\
-        #     +-------+   wider floor
-        # Cut into the straight side wall, retaining a backing behind the sockets.
-        mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
-                 + self.side_wall_mm)
+    def _cut_transverse_sockets(self, rail):
+        mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm
         rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
         bottom = self.wood_thickness_mm / 2 - ACRYLIC_CLEARANCE_MM
-        depth = (self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM
-                 + GUIDE_CUT_EXTENSION_MM)
-        outer = mouth + GUIDE_CUT_EXTENSION_MM
-        right = _vertical_socket_row("Right vertical dovetails", outer, bottom,
-                                     rail_top, depth, Direction.NEGATIVE)
-        body = body - right
-        left = _vertical_socket_row("Left vertical dovetails", -outer, bottom,
-                                    rail_top, depth, Direction.POSITIVE)
-        return body - left
+        depth = self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM + GUIDE_CUT_EXTENSION_MM
+        return rail - _vertical_socket_row(
+            "Right vertical dovetails", mouth + GUIDE_CUT_EXTENSION_MM,
+            bottom, rail_top, depth, Direction.NEGATIVE,
+        )
+
+    def _cut_bridge_sockets(self, rail):
+        # XY dovetails open on the deck's inside edge and through its Z height.
+        root = self.wood_width_mm / 2 - self.opening_side_margin_mm - BRIDGE_CLEARANCE_MM
+        length = BRIDGE_TAIL_LENGTH_MM + BRIDGE_CLEARANCE_MM
+        neck = self.brace_width_mm / 2 + BRIDGE_CLEARANCE_MM
+        foot = neck + length * BRIDGE_TAIL_SLOPE
+        with Sketch("Bridge sockets", plane=Plane.XY,
+                    offset=self.wood_thickness_mm - BRIDGE_CLEARANCE_MM) as section:
+            for center in (-self.brace_station_mm, self.brace_station_mm):
+                Path2D([
+                    Start(root, center - neck),
+                    LineTo(root + length, center - foot),
+                    Up(2 * foot),
+                    LineTo(root, center + neck),
+                    Close(),
+                ])
+        return rail - section.extrude(self.wall_mm + 2 * BRIDGE_CLEARANCE_MM)
+
+
+@component
+class TransverseBridge:
+    """Independent X-shaped connector, installed downward onto both rails."""
+
+    wood_width_mm = 60
+    wood_thickness_mm = 10
+    wall_mm = 3
+    opening_side_margin_mm = 6
+    brace_station_mm = 10
+    brace_width_mm = 6
+    fillet_radius_mm = 0.2
+
+    def build(self):
+        half_rib = self.brace_width_mm / 2
+        station = self.brace_station_mm
+        inner_y = station - half_rib
+        outer_y = station + half_rib
+        tip = half_rib * cadmath.sqrt(2)
+        root = self.wood_width_mm / 2 - self.opening_side_margin_mm - BRIDGE_CLEARANCE_MM
+        end = root + BRIDGE_TAIL_LENGTH_MM
+        flare = BRIDGE_TAIL_LENGTH_MM * BRIDGE_TAIL_SLOPE
+        # One continuous contour avoids tiny shoulder faces at the tail roots.
+        quadrant = [
+            (tip, 0), (station, inner_y), (root, inner_y),
+            (end, inner_y - flare), (end, outer_y + flare),
+            (root, outer_y), (station, outer_y), (0, tip),
+        ]
+        upper = quadrant + [(-x, y) for x, y in reversed(quadrant[:-1])]
+        outline = upper + [(x, -y) for x, y in reversed(upper[1:-1])]
+        with Sketch("X bridge with four dovetail ends", plane=Plane.XY,
+                    offset=self.wood_thickness_mm) as section:
+            Path2D([
+                Start(*outline[0]),
+                *(LineTo(*point) for point in outline[1:]),
+                Close(),
+            ])
+        return section.extrude(self.wall_mm).fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
 
 @component
 class TransverseClampJaw:
-    """Retaining jaw with two integral tails and a removable central key."""
+    """Continuous retaining jaw with three exposed downward dovetails."""
 
     wood_width_mm = 60
     wood_thickness_mm = 10
@@ -698,7 +735,6 @@ class TransverseClampJaw:
     def build(self):
         jaw = self._build_retaining_jaw()
         jaw = self._add_vertical_teeth(jaw)
-        jaw = self._cut_center_key_socket(jaw)
         return jaw.fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
     def _build_retaining_jaw(self):
@@ -747,8 +783,8 @@ class TransverseClampJaw:
         foot_half = neck_half + (rail_top - bottom) * VERTICAL_TAIL_SLOPE
         top = rail_top + ACRYLIC_CLEARANCE_MM + GUIDE_KEY_TOP_OVERLAP_MM
         top_half = neck_half - (top - rail_top) * VERTICAL_TAIL_SLOPE
-        # Two integral outer teeth; the center connection is a separate component.
-        for center_y in (-TRANSVERSE_KEY_PITCH_MM, TRANSVERSE_KEY_PITCH_MM):
+        # Three fixed teeth; an editable straight contour join pattern is open in #475.
+        for center_y in (-TRANSVERSE_KEY_PITCH_MM, 0, TRANSVERSE_KEY_PITCH_MM):
             with Sketch("Vertical male dovetail", plane=Plane.YZ, offset=mouth) as section:
                 Path2D([
                     Start(center_y - foot_half, bottom),
@@ -763,77 +799,6 @@ class TransverseClampJaw:
             )
             jaw = jaw + tooth
         return jaw
-
-    def _cut_center_key_socket(self, jaw):
-        # The upper socket widens toward the top, leaving a continuous
-        # inner wall and lip behind the removable key.
-        mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm
-        rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
-        seam = rail_top + ACRYLIC_CLEARANCE_MM / 2
-        lower = seam - ACRYLIC_CLEARANCE_MM
-        upper = (self.wood_thickness_mm + self.wall_mm + self.acrylic_thickness_mm
-                 + ACRYLIC_CLEARANCE_MM + LIP_THICKNESS_MM + GUIDE_CUT_EXTENSION_MM)
-        neck = VERTICAL_TAIL_MOUTH_HALF_MM - (seam - rail_top) * VERTICAL_TAIL_SLOPE
-        lower_half = neck + (lower - seam) * VERTICAL_TAIL_SLOPE
-        upper_half = neck + (upper - seam) * VERTICAL_TAIL_SLOPE
-        with Sketch("Upper center-key socket", plane=Plane.YZ,
-                    offset=mouth + GUIDE_CUT_EXTENSION_MM) as section:
-            Path2D([
-                Start(-lower_half, lower),
-                Right(2 * lower_half),
-                LineTo(upper_half, upper),
-                Left(2 * upper_half),
-                Close(),
-            ])
-        return jaw - section.extrude(
-            self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM + GUIDE_CUT_EXTENSION_MM,
-            dir=Direction.NEGATIVE,
-        )
-
-
-@component
-class TransverseCenterKey:
-    """Removable double dovetail spanning the jaw/frame seam."""
-
-    wood_width_mm = 60
-    wood_thickness_mm = 10
-    wall_mm = 3
-    acrylic_thickness_mm = 3
-    side_wall_mm = 5
-    dovetail_side_clearance_mm = 0.24
-    fillet_radius_mm = 0.2
-
-    def build(self):
-        # YZ: a bow tie engages the lower frame and the upper jaw.
-        #      +---------+ top flush with jaw
-        #       \\       /
-        #        +-----+  seam
-        #       /       \\
-        #      +---------+ foot halfway down wood
-        mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm
-        rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
-        seam = rail_top + ACRYLIC_CLEARANCE_MM / 2
-        bottom = self.wood_thickness_mm / 2
-        top = (self.wood_thickness_mm + self.wall_mm + self.acrylic_thickness_mm
-               + ACRYLIC_CLEARANCE_MM + LIP_THICKNESS_MM)
-        neck_at_rail = VERTICAL_TAIL_MOUTH_HALF_MM - self.dovetail_side_clearance_mm
-        foot_half = neck_at_rail + (rail_top - bottom) * VERTICAL_TAIL_SLOPE
-        neck_half = neck_at_rail - (seam - rail_top) * VERTICAL_TAIL_SLOPE
-        top_half = neck_half + (top - seam) * VERTICAL_TAIL_SLOPE
-        with Sketch("Separate center dovetail", plane=Plane.YZ, offset=mouth) as section:
-            Path2D([
-                Start(-foot_half, bottom),
-                Right(2 * foot_half),
-                LineTo(neck_half, seam),
-                LineTo(top_half, top),
-                Left(2 * top_half),
-                LineTo(-neck_half, seam),
-                Close(),
-            ])
-        return section.extrude(
-            self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM - ACRYLIC_CLEARANCE_MM,
-            dir=Direction.NEGATIVE,
-        ).fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
 
 @component
