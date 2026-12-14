@@ -1,0 +1,54 @@
+# Change 0173 — Reconstruct NRK as editable CAD components
+
+| Item | Value |
+| --- | --- |
+| Status | In development; not accepted |
+| Issue | [#480](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/480) |
+| Base | DEV, 6c92a0cd4047f73980dadda2e08f66db3a7409d5 |
+| Dependencies | CBPF S159 (4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f), SolidCraft 0.61.0 |
+| Decision | Owner requested reconstruction of the supplied STEP; final tolerances and design intent [TO CONFIRM] |
+
+## Summary
+Reconstruct the supplied NRK assembly as editable components rather than import it as a static solid. Start with five independently measured panels, then recover the machined panels and handle assemblies. Preserve the supplied geometry and original positions until the owner confirms the intended assembled state.
+
+## Problem and behaviour
+
+| Current | Intended |
+| --- | --- |
+| Onshape STEP with 23 solids and no feature history | Readable CBPF construction with 23 accounted-for solids |
+| No catalog model or editable inputs | A dedicated model owner with shared dimensions, local component frames and a Remote project |
+| One panel displaced from the main group | Preserve the supplied placement; review the functional position separately |
+
+## Requirements and verification
+
+| ID | Requirement | Method and expected result |
+| --- | --- | --- |
+| R1 | Preserve the independent STEP and its identity. | SHA-256 must equal 8168e548dbf6e89f402a75ac6bf4f2ce002d6a855bd444a4a979b55ca7cbbffe. Upload pending. |
+| R2 | Reconstruct the five initial panels with exact nominal section, groove and bore dimensions. | Compare reference solids 12, 17, 18, 19, 23 in original placement using independent CAD geometry. Initial diagnostic limits: absolute volume difference and symmetric difference <= 0.01 mm³, envelope difference <= 0.001 mm. These numerical reconstruction limits are not manufacturing tolerances. |
+| R3 | Account for all 23 solids before accepting the whole model. | Map reference solids to physical component definitions and occurrences. Verify placements, feature counts, geometry and interface conditions. Final product limits [TO CONFIRM]. |
+| R4 | Retain editable shared dimensions and local component ownership. | Edit width and thickness, inspect affected geometry and placements, save/reopen, restore nominal state; use independent expected dimensions and volumes. |
+| R5 | Keep partial work out of permanent builds. | Explicitly select only the NRK owner on its DEV-based review branch; process false until acceptance. Do not merge the partial candidate or publish without the normal owner-authorized TEST path. |
+
+## Out of scope
+No dependency upgrade, change to other models, new framework, inferred material specification or modification of reference geometry.
+
+## Rollout
+1. Reserve this change and preserve the STEP identity.
+2. Recover profiles and local frames, first for five simple panels.
+3. Translate confirmed features into public CBPF operations and review source intent.
+4. Add remaining machined and perforated panels and distinct handle components.
+5. Establish independent geometry and edit checks, then run focused and permanent acceptance according to catalog policy.
+6. Obtain owner review through the existing TEST route before integration.
+
+## Risks and rollback
+STEP contains no original feature tree. Do not infer shared manufacturing intent from bounding-box similarity alone. Keep the candidate isolated on its draft branch and retain the original reference. Reject the candidate if checks fail; no permanent lane changes are needed to roll back partial work.
+
+## Open questions
+- [ ] Physical part names and material specifications.
+- [ ] Intended position of the displaced panel.
+- [ ] Final design tolerances and which dimensions must remain linked.
+- [ ] Retain exact STEP bytes in the model owner's reference directory.
+- [ ] Final catalog-local delivery step number after checking other active work.
+
+## Evidence
+The first five panel profiles were independently reconstructed in Open CASCADE from the STEP, with nominal volume differences below 0.00003 mm³. This is a geometric feasibility check, not a CBPF or SolidCraft test. CBPF implementation and CAD acceptance are pending.
