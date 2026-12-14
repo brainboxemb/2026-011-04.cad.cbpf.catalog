@@ -1,6 +1,6 @@
 # NRK — preliminary panel verification
 
-The first eight solid occurrences are reconstructed from the supplied NRK assembly.
+The first nine solid occurrences are reconstructed from the supplied NRK assembly.
 This is a partial development checkpoint, not acceptance of the 23-solid
 product. The original component names and functional datum relationships
 are still being recovered.
@@ -17,7 +17,9 @@ are still being recovered.
 | Support pair (1, 2) | 70 × 60 × 12 mm maximum, R1, symmetric sloped profile, groove 12.5 × 6 mm | Centers X ±165, Y 28.25, Z 183; one shared definition |
 | Fastener rail (13) | 400 × 30 × 12 mm, R1, Ø5.5 bore, 8 mm across-flats hex recess 4 mm deep, six R1.5 reliefs | Center (0, 6, 27), X rotation 90° |
 
-The baseline checks require eight closed solids, independently matched
+| Perforated panel (21) | 400 × 400 × 12 mm, R1, 300 × 110 mm window, 47 slots and 12 bores | Center (0, 159.895741924, 358.269488358), X rotation −45° |
+
+The baseline checks require nine closed solids, independently matched
 by their world bounds and volume. The diagnostic tolerances are 0.001 mm
 and 0.01 mm³, chosen for reconstruction of the analytic STEP geometry,
 not as physical manufacturing limits. Exact centers and volumes are
@@ -26,7 +28,7 @@ recorded in model.expected.yml and reference/README.md.
 ## Further checks before acceptance
 
 Check the groove planes, bore axis and clear bore, full contour geometry,
-all fifteen missing solids and their functional interfaces. Compare
+all fourteen missing solids and their functional interfaces. Compare
 against the original retained STEP. Test edited shared dimensions, saved
 state, reopening and recovery of nominal geometry. Final parameter
 relationships and product tolerances require design review. No completed
