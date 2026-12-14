@@ -19,23 +19,23 @@ def stock(side_wall):
     for points in (side,[(-x,y) for x,y in side],end,[(x,-y) for x,y in end]):
         body = body.cut(cq.Workplane("XY", origin=(0,0,10)).polyline(points).close().extrude(4))
     for center, length in ((0,12),(23,18),(-23,18)):
-        body = body.cut(cq.Workplane("XY", origin=(0,center,-4.2)).rect(90,length).extrude(11.2))
+        body = body.cut(cq.Workplane("XY", origin=(0,center,-4.2)).rect(90,length).extrude(7.4))
     return body
 
 
 def female(x, y):
     return cq.Workplane("YZ", origin=(x, 0, 0)).polyline([
-        (y - 4.12, 9.2), (y + 4.12, 9.2), (y + 2, 14.5), (y - 2, 14.5),
+        (y - 5.88, 4.8), (y + 5.88, 4.8), (y + 2, 14.5), (y - 2, 14.5),
     ]).close()
 
 
 def male(x, y, clearance):
     # Clearance measured along Y, at equal Z, not normal to the flank.
     neck = 2.4 - clearance
-    foot = neck + (13.5 - 9.4) * 0.4
+    foot = neck + (13.5 - 5.0) * 0.4
     top = neck - (14.2 - 13.5) * 0.4
     return cq.Workplane("YZ", origin=(x, 0, 0)).polyline([
-        (y - foot, 9.4), (y + foot, 9.4), (y + top, 14.2), (y - top, 14.2),
+        (y - foot, 5.0), (y + foot, 5.0), (y + top, 14.2), (y - top, 14.2),
     ]).close()
 
 

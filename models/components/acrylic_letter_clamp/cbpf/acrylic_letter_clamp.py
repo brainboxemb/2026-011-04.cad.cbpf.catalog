@@ -27,7 +27,7 @@ SIDE_GUIDE_DEPTH_MM = 3
 TRANSVERSE_KEY_PITCH_MM = 20
 VERTICAL_TAIL_MOUTH_HALF_MM = 2.4
 VERTICAL_TAIL_SLOPE = 0.4
-VERTICAL_SOCKET_FLOOR_DROP_MM = 0.8
+VERTICAL_SOCKET_FLOOR_WEB_MM = 1.6
 SIDE_RAIL_RISE_MM = 2
 VERTICAL_RAIL_RISE_MM = 0.5
 VERTICAL_SOCKET_BACKING_MM = 1
@@ -646,6 +646,8 @@ class TransverseBaseClamp:
             clamp_length_mm=self.clamp_length_mm,
             station_mm=self.brace_station_mm, clip_pad_length_mm=self.clip_pad_length_mm,
             wall_mm=self.wall_mm, width=width,
+            cut_top=(self.wood_thickness_mm / 2 - ACRYLIC_CLEARANCE_MM
+                     - VERTICAL_SOCKET_FLOOR_WEB_MM),
         )
 
     def _cut_transverse_sockets(self, body):
@@ -657,7 +659,7 @@ class TransverseBaseClamp:
         mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
                  + self.side_wall_mm)
         rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
-        bottom = self.wood_thickness_mm - VERTICAL_SOCKET_FLOOR_DROP_MM
+        bottom = self.wood_thickness_mm / 2 - ACRYLIC_CLEARANCE_MM
         depth = (self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM
                  + GUIDE_CUT_EXTENSION_MM)
         outer = mouth + GUIDE_CUT_EXTENSION_MM
@@ -727,8 +729,7 @@ class TransverseClampJaw:
         mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
                  + self.side_wall_mm)
         rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
-        bottom = (self.wood_thickness_mm - VERTICAL_SOCKET_FLOOR_DROP_MM
-                  + ACRYLIC_CLEARANCE_MM)
+        bottom = self.wood_thickness_mm / 2
         # Horizontal clearance per flank; the socket stays unchanged.
         neck_half = VERTICAL_TAIL_MOUTH_HALF_MM - self.dovetail_side_clearance_mm
         foot_half = neck_half + (rail_top - bottom) * VERTICAL_TAIL_SLOPE
@@ -903,13 +904,15 @@ def _cut_x_brace_openings(body, *, wood_width_mm, wood_thickness_mm,
 
 
 def _cut_between_clip_pads(body, *, wood_thickness_mm, clamp_length_mm,
-                           station_mm, clip_pad_length_mm, wall_mm, width):
+                           station_mm, clip_pad_length_mm, wall_mm, width,
+                           cut_top=None):
     """Leave two retaining hooks per side at the X brace stations."""
     station = station_mm
     half_pad = clip_pad_length_mm / 2
     half_length = clamp_length_mm / 2
     bottom = -HOOK_CLEARANCE_MM - wall_mm - 1
-    cut_top = wood_thickness_mm - wall_mm
+    if cut_top is None:
+        cut_top = wood_thickness_mm - wall_mm
     outer_start = station + half_pad
     outer_end = half_length + 1
 

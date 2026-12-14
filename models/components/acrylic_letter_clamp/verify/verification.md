@@ -60,28 +60,29 @@ mechanical loads, wear and printed tolerances remain open.
 
 Three downward teeth mate with top-open sockets at Y -20, 0 and +20.
 The visible joint lies in YZ, with insertion along X. Each socket is 4.8 mm
-wide at the Z13.5 mouth and 8.24 mm wide at the Z9.2 floor. The corresponding
-tooth is 4.32 mm wide at Z13.5 and 7.6 mm wide at its Z9.4 foot.
+wide at the Z13.5 mouth and 11.76 mm wide at the Z4.8 floor. The corresponding
+tooth is 4.32 mm wide at Z13.5 and 11.12 mm wide at its Z5 foot.
 The nominal inner-face and floor clearances are 0.2 mm. The editable
 `dovetail_side_clearance_mm` changes the male widths; default horizontal
 clearance per flank is 0.24 mm. The jaw is a continuous L-section:
 its underside is Z13.7, 0.2 mm above the rail, and its inner wall at X30.2
 overlaps the acrylic edge from Z13.7 to Z16. The lip is Z16.2–18.2
 with 2 mm letter overlap. The 5 mm side wall carries a 4 mm socket with 1 mm nominal backing.
-The outer face is X ±35.2 from the lower hooks to the jaw, with no
+The tooth ends at half the wood thickness. Between the lower hooks, the wall extends down to Z3.2, leaving a nominal 1.6 mm web below the socket. The outer face is X ±35.2 from the lower hooks to the jaw, with no
 step or cover over the exposed dovetails. Nominal assembled width is 70.4 mm. Both printed parts receive one final R0.2 round on every edge.
 
 | Check | Method and expected result |
 |---|---|
 | TD-01 | Five closed solids, linked jaws, same wood and letter; bounds in `variants/transverse_dovetail.expected.yml`. |
-| TD-02 | Independent nominal frame 8865.608329 mm³ and each jaw 1737.978387 mm³. |
-| TD-03 | Edit side wall 5→6→5 mm; at 6 mm frame 9751.723656 mm³, each jaw 2056.796051 mm³, width 72.4 mm; save and reopen both states. |
-| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 8869.743958 mm³ and each jaw 1739.222133 mm³; save and reopen both states. |
+| TD-02 | Independent nominal frame 9357.876380 mm³ and each jaw 2206.806540 mm³. |
+| TD-03 | Edit side wall 5→6→5 mm; at 6 mm frame 10283.991708 mm³, each jaw 2649.176203 mm³, width 72.4 mm; save and reopen both states. |
+| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 9361.894796 mm³ and each jaw 2208.343169 mm³; save and reopen both states. |
 | TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The swept envelope must contain the rounded jaw and have zero intersection with fixed components. |
 | TD-06 | At +1 mm jaw Z displacement the frame must intersect it by more than 0.01 mm³, demonstrating geometric capture. |
-| TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 1745.821587/1730.135187 mm³. Frame, wood, letter, bounds and linked jaws remain unchanged. |
+| TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 2222.675340/2190.937740 mm³. Frame, wood, letter, bounds and linked jaws remain unchanged. |
 | TD-08 | With the jaws fixed in place, independently translate the acrylic by ±1 mm along X and +1 mm along Z. It must intersect the corresponding jaw(s) by more than 0.01 mm³ at each checked state. |
 | TD-09 | At a hook station, the lower hook, rail and jaw exterior are all on X ±35.2 mm (±36.2 mm after the 6 mm wall edit), excluding the R0.2 or R0.15 edge rounds and the 0.2 mm joint seam. Inspect the generated end view for absence of the previous 4 mm shoulder. |
+| TD-10 | The male dovetail foot reaches Z5, female floor Z4.8, and the intervening lower relief ends at Z3.2. Preserve 1.6 mm nominal floor web and the 0.2 mm floor clearance. Inspect the side view. |
 
 Independent reference: `reference/transverse_dovetail_reference.py` (CadQuery 2.8.0).
 Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The five specified
