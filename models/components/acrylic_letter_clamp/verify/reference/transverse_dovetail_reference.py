@@ -38,6 +38,11 @@ def male(x, y, clearance):
     ]).close()
 
 
+def loft(points0, points1, z0, z1):
+    return (cq.Workplane("XY", origin=(0, 0, z0)).polyline(points0).close()
+            .workplane(offset=z1-z0).polyline(points1).close().loft(ruled=True))
+
+
 def rail_and_bridge(side_wall, radius):
     # Independent plan outline and through sockets, starting from the original stock.
     mouth = 30.2 + side_wall
@@ -45,16 +50,24 @@ def rail_and_bridge(side_wall, radius):
     for y in (-20, 0, 20):
         rail = rail.cut(female(mouth + 1, y).extrude(-(side_wall + 1)))
     for y in (-10, 10):
-        socket = cq.Workplane("XY", origin=(0, 0, 9.8)).polyline([
-            (23.8, y-3.2), (29, y-4.76), (29, y+4.76), (23.8, y+3.2),
-        ]).close().extrude(3.4)
-        rail = rail.cut(socket)
+        lower = [(23.6, y-2.72), (29.08, y-4.28),
+                 (29.08, y+4.28), (23.6, y+2.72)]
+        upper = [(22.52, y-3.23), (27.72, y-4.79),
+                 (27.72, y+4.79), (22.52, y+3.23)]
+        rail = rail.cut(loft(lower, upper, 9.8, 13.2))
     t = 3 * math.sqrt(2)
     quadrant = [(t,0),(10,7),(23.8,7),(28.8,5.5),(28.8,14.5),
                 (23.8,13),(10,13),(0,t)]
     upper = quadrant + [(-x,y) for x,y in reversed(quadrant[:-1])]
     outline = upper + [(x,-y) for x,y in reversed(upper[1:-1])]
-    bridge = cq.Workplane("XY", origin=(0,0,10)).polyline(outline).close().extrude(3)
+    # The independent reference moves each outer section by its physical
+    # slope and narrows the lower flanks. The central crossing is unchanged.
+    def profile(z):
+        return [(x-math.copysign(.4*(z-10), x),
+                 y-math.copysign(1, y)*math.copysign(.15*(13-z), abs(y)-10))
+                if abs(x) >= 10 else (x, y) for x, y in outline]
+
+    bridge = loft(profile(10), profile(13), 10, 13)
     return rail.edges().fillet(radius), bridge.edges().fillet(radius)
 
 
@@ -117,13 +130,17 @@ def check(side_wall, radius, clearance=0.24):
         for nb, b in parts[i+1:]:
             assert abs(a.intersect(b).val().Volume()) <= 1e-7, (na, nb)
     fixed = (rail, left_rail, bridge, wood, acrylic, left)
-    # Install side rails horizontally, then lower the bridge vertically.
-    for offset in (10, 6, 3, 1, .5, 0):
-        assert abs(rail.translate((offset, 0, 0)).intersect(wood).val().Volume()) <= 1e-7
-        assert abs(left_rail.translate((-offset, 0, 0)).intersect(wood).val().Volume()) <= 1e-7
-        for part in (rail, left_rail, wood):
-            assert abs(bridge.translate((0, 0, offset)).intersect(part).val().Volume()) <= 1e-7
+    # The rails close while the bridge is lowered, before fitting the letter.
+    for offset in (10, 6, 4, 3, 2, 1, .5, 0):
+        moving = (rail.translate((.4*offset, 0, 0)),
+                  left_rail.translate((-.4*offset, 0, 0)),
+                  bridge.translate((0, 0, offset)), wood)
+        for i, a in enumerate(moving):
+            for b in moving[i+1:]:
+                assert abs(a.intersect(b).val().Volume()) <= 1e-7
     assert rail.translate((1, 0, 0)).intersect(bridge).val().Volume() > .01
+    assert bridge.translate((0, 0, 1)).intersect(rail).val().Volume() > .01
+    assert bridge.translate((0, 0, 1)).intersect(left_rail).val().Volume() > .01
     assert bridge.translate((0, 0, 1)).intersect(acrylic).val().Volume() > .01
     for offset in (10, 6, 4, 3, 2, 1, .5, 0):
         moved = right.translate((offset, 0, 0))

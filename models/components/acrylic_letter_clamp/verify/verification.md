@@ -70,21 +70,21 @@ overlaps the acrylic edge from Z13.7 to Z16. The lip is Z16.2–18.2
 with 2 mm letter overlap. The socket and tooth use the full 5 mm side-wall thickness, open to the wood-facing plane at X30.2. The inner grip ramp is omitted in this variant. The tooth ends at half the wood thickness. Between the lower hooks, the wall extends down to Z1.8, leaving a nominal 3.0 mm web below the socket. The outer face is X ±35.2 from the lower hooks to the jaw, with no
 step or cover over the exposed dovetails. Nominal assembled width is 70.4 mm. All printed parts receive one final R0.2 round on every edge.
 
-The former one-piece base is now two hooked side rails and a separate X-shaped bridge above the wood. Each end of the bridge has two XY dovetail tails, entering vertically into the 3 mm top decks. The bridge lies at Z10–13, with 0.2 mm nominal side/tip clearance. The letter and both jaws are installed after the bridge. The outside YZ dovetails remain integral to the jaws.
+The former one-piece base is now two hooked side rails and a separate X-shaped bridge above the wood. Each end of the bridge has two compound dovetails. The XY tail widens toward the rail, and its upper section is wider than its lower section in YZ. The bridge lies at Z10–13; across that height each end shifts inward 1.2 mm in X and widens 0.45 mm per Y flank. Assembly uses simultaneous inward rail movement of 0.4 mm per 1 mm of bridge descent. The 0.2 mm base clearance defines the socket sections, not a constant surface-normal clearance. The letter and both jaws are installed after the bridge. The outside YZ dovetails remain integral to the jaws.
 
 | Check | Method and expected result |
 |---|---|
 | TD-01 | Seven closed solids, linked rails and jaws, separate bridge, same wood and letter; bounds in `variants/transverse_dovetail.expected.yml`. |
-| TD-02 | Independent nominal each rail 3580.831163 mm³, bridge 2231.298010 mm³ and each jaw 2446.095401 mm³. |
-| TD-03 | Edit side wall 5→6→5 mm; at 6 mm each rail 4099.887008 mm³, each jaw 2888.465065 mm³, width 72.4 mm; save and reopen both states. |
-| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 each rail 3583.105303 mm³, bridge 2233.503351 mm³ and each jaw 2447.629682 mm³; save and reopen both states. |
+| TD-02 | Independent nominal each rail 3616.527220 mm³, bridge 2072.229679 mm³ and each jaw 2446.095401 mm³. |
+| TD-03 | Edit side wall 5→6→5 mm; at 6 mm each rail 4135.583066 mm³, each jaw 2888.465065 mm³, width 72.4 mm; save and reopen both states. |
+| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 each rail 3618.832813 mm³, bridge 2074.643773 mm³ and each jaw 2447.629682 mm³; save and reopen both states. |
 | TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The unextended union of two section prisms and a lip box must contain the rounded jaw. Extending each prism and the box by 10 mm along X must have zero intersection with fixed components. |
 | TD-06 | At +1 mm jaw Z displacement the frame must intersect it by more than 0.01 mm³, demonstrating geometric capture. |
 | TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 2466.975401/2425.215401 mm³. Rails, bridge, wood, letter and jaw bounds remain unchanged. |
 | TD-08 | With the jaws fixed in place, independently translate the acrylic by ±1 mm along X and +1 mm along Z. It must intersect the corresponding jaw(s) by more than 0.01 mm³ at each checked state. |
 | TD-09 | At a hook station, the lower hook, rail and jaw exterior are all on X ±35.2 mm (±36.2 mm after the 6 mm wall edit), excluding the R0.2 or R0.15 edge rounds and the 0.2 mm joint seam. Inspect the generated end view for absence of the previous 4 mm shoulder. |
 | TD-10 | The male dovetail foot reaches Z5, female floor Z4.8, and the intervening lower relief ends at Z1.8. Preserve 3.0 mm nominal floor web and the 0.2 mm floor clearance. Inspect the side view. |
-| TD-11 | Install the rails along X, then lower the separate bridge along Z. Check six sampled positions at offsets 10, 6, 3, 1, 0.5 and 0 mm with zero interference. A direct 1 mm outward rail shift must intersect the bridge, and +1 mm bridge lift must intersect the acrylic. Verify all 21 nominal pair intersections. |
+| TD-11 | With the letter absent, lower the bridge and close the rails simultaneously along the inclined assembly path. At bridge Z offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm, use equal rail X offsets of 0.4 times the bridge offset, outward on both sides. All pair intersections must have zero positive volume. A direct 1 mm outward rail shift must intersect the bridge, and +1 mm bridge lift must intersect both rails without relying on the acrylic. Retain the acrylic lift witness and all 21 nominal pair checks. Sampled bridge positions do not establish a continuous path. |
 | TD-12 | Verify the three sockets are open to the wood-facing plane at X30.2 and the corresponding teeth span the entire side wall. Retain the nominal 0.2 mm gap to the wood. Inspect the part on its X-facing printing surface. |
 
 Independent reference: `reference/transverse_dovetail_reference.py` (CadQuery 2.8.0).
