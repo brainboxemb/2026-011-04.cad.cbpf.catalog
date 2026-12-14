@@ -183,3 +183,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Flat acrylic letter clamp (WIP) | [0168-acrylic-letter-clamp.md](0168-acrylic-letter-clamp.md) |
 
 | Restore catalog publication after Bus Print title failures | [0169-restore-catalog-publication.md](0169-restore-catalog-publication.md) |
+
+| Fetch only the source history needed by Pages | [0172-pages-targeted-source-history.md](0172-pages-targeted-source-history.md) |
