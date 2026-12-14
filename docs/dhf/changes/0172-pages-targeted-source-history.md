@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | Planned diagnostic |
+| Status | Implemented on diagnostic branch; tests pending |
 | Author | ChatGPT, 2026-12-14 |
 | Decision | Owner review pending |
 | Issue | #10; publication latency |
@@ -56,3 +56,6 @@ A shallow history can silently give an incorrect model modification date. Restor
 
 ## Initial evidence
 A disposable local bare Git remote confirmed that fetching the exact depth-one renderer and then unshallowing only its SHA restores stable ancestry without retrieving an unrelated generated commit. This is a feasibility check, not a production benchmark.
+
+## Candidate implementation
+The production checkout is shallow only at first. The assembler restores history of the exact renderer SHA, verifies it is no longer shallow and resolves the declared source revisions before rendering. The real-Git fixture uses four source scopes with different model modification dates and an unrelated generated commit. Two failure tests prevent rendering after an unsuccessful or incomplete history fetch. The PR workflow still uses its existing complete checkout. Actual CI and production timings are pending.

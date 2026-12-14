@@ -21,6 +21,17 @@ def _git(repo: Path, *args: str, check: bool = True):
     return result
 
 
+def _restore_renderer_history(repo: Path, renderer_commit: str) -> None:
+    """Fetch complete ancestry of the exact renderer, not all remote branches."""
+    if _git(repo, "rev-parse", "--is-shallow-repository").stdout.strip() == "true":
+        _git(repo, "fetch", "--unshallow", "--no-tags",
+             "--no-recurse-submodules", "origin", renderer_commit)
+    if _git(repo, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        raise PagesVerificationError("renderer history remains shallow")
+    if git_head(repo) != renderer_commit:
+        raise PagesVerificationError("renderer moved while restoring history")
+
+
 def assemble(*, repo: Path, build_root: Path, destination: Path, base_url: str,
              source_repository: str | None = None, scope: str | None = None,
              expected_source_sha: str | None = None) -> None:
@@ -58,12 +69,17 @@ def assemble(*, repo: Path, build_root: Path, destination: Path, base_url: str,
         if build_checkout_commit(build_root / scope) != build_commit:
             raise PagesVerificationError("generated build checkout moved before assembly")
 
+    # Full history is needed for model modification dates and stable ancestry.
+    _restore_renderer_history(repo, renderer_commit)
+
     # Fetch only a historical source absent from the existing repository.
     # This never writes to the remote. Resolve all sources before rendering.
     for sha in dict.fromkeys(plan["source_sha"] for plan in scopes.values()):
         if _git(repo, "cat-file", "-e", sha + "^{commit}", check=False).returncode:
-            _git(repo, "fetch", "--no-tags", "origin", sha)
+            _git(repo, "fetch", "--no-tags", "--no-recurse-submodules", "origin", sha)
         _git(repo, "cat-file", "-e", sha + "^{commit}")
+    if _git(repo, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        raise PagesVerificationError("model source history remains shallow")
 
     base_url = base_url.rstrip("/") + "/"
     with tempfile.TemporaryDirectory(prefix="cad-pages-source-") as tmp:

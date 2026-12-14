@@ -86,7 +86,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: source-main
-          fetch-depth: 0
+          # The assembler restores the exact renderer ancestry before rendering.
+          fetch-depth: 1
           persist-credentials: true
 
       - name: Check out generated catalog
