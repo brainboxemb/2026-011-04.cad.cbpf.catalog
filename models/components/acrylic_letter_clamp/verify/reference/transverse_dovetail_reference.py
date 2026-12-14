@@ -4,14 +4,14 @@ import cadquery as cq
 from side_dovetail_reference import letter
 
 
-def stock(extension):
-    left = [(-33.2,-3.2),(-27,-3.2),(-26,-1.7),(-26,-.2),
+def stock(side_wall):
+    mouth = 30.2 + side_wall
+    left = [(-mouth,-3.2),(-27,-3.2),(-26,-1.7),(-26,-.2),
             (-30.2,-.2),(-30.2,2.7),(-30,3.2),(-30,4.7),
             (-30.2,5.2),(-30.2,10)]
     right = [(-x,z) for x,z in reversed(left)]
-    mouth = 33.2 + extension
-    section = left + right + [(33.2,7),(mouth,7),(mouth,13.5),(33.2,13.5),
-        (33.2,13),(-33.2,13),(-33.2,13.5),(-mouth,13.5),(-mouth,7),(-33.2,7)]
+    section = left + right + [(mouth,13.5),(30.2,13.5),(30.2,13),
+        (-30.2,13),(-30.2,13.5),(-mouth,13.5)]
     body = cq.Workplane("XZ").polyline(section).close().extrude(28, both=True)
     t = 3 * math.sqrt(2)
     side = [(t,0),(10,-7),(24,-7),(24,7),(10,7)]
@@ -39,23 +39,23 @@ def male(x, y, clearance):
     ]).close()
 
 
-def frame(extension, radius):
-    body = stock(extension)
-    mouth = 33.2 + extension
+def frame(side_wall, radius):
+    body = stock(side_wall)
+    mouth = 30.2 + side_wall
     for y in (-20, 0, 20):
-        tool = female(mouth + 1, y).extrude(-(extension + 1))
+        tool = female(mouth + 1, y).extrude(-side_wall)
         body = body.cut(tool).cut(tool.mirror("YZ"))
     return body.edges().fillet(radius)
 
 
-def jaw(extension, radius, clearance=0.24):
-    mouth = 33.2 + extension
+def jaw(side_wall, radius, clearance=0.24):
+    mouth = 30.2 + side_wall
     body = cq.Workplane("XZ").polyline([
         (30.2,13.7), (mouth,13.7), (mouth,18.2),
         (28,18.2), (28,16.2), (30.2,16.2),
     ]).close().extrude(27, both=True)
     for y in (-20, 0, 20):
-        body = body.union(male(mouth, y, clearance).extrude(-(extension - .2)))
+        body = body.union(male(mouth, y, clearance).extrude(-(side_wall - 1.2)))
     return body.edges().fillet(radius)
 
 
@@ -64,15 +64,15 @@ def box(x0, x1, y0, y1, z0, z1):
         x1-x0, y1-y0, z1-z0, centered=(True, True, False))
 
 
-def check(extension, radius, clearance=0.24):
-    base = frame(extension, radius)
-    right = jaw(extension, radius, clearance)
+def check(side_wall, radius, clearance=0.24):
+    base = frame(side_wall, radius)
+    right = jaw(side_wall, radius, clearance)
     left = right.rotate((0, 0, 0), (0, 0, 1), 180)
     wood = cq.Workplane("XY").box(60, 100, 10, centered=(True, True, False))
     acrylic = letter()
     parts = [("frame", base), ("right", right), ("left", left),
              ("wood", wood), ("letter", acrylic)]
-    print("CASE", extension, radius, clearance)
+    print("CASE", side_wall, radius, clearance)
     for name, part in parts:
         shape = part.val()
         b = shape.BoundingBox()
@@ -87,14 +87,14 @@ def check(extension, radius, clearance=0.24):
         for part in fixed:
             assert abs(moved.intersect(part).val().Volume()) <= 1e-7
     # Cover all translations in X, including small concave shoulder blends.
-    mouth = 33.2 + extension
+    mouth = 30.2 + side_wall
     swept = box(30, mouth+10, -27, 27, 13.7, 18.2).union(
         box(28, mouth+10, -27, 27, 16, 18.2))
     for y in (-20, 0, 20):
-        swept = swept.union(male(mouth + 10, y, clearance).extrude(-(extension - .2 + 10)))
+        swept = swept.union(male(mouth + 10, y, clearance).extrude(-(side_wall - 1.2 + 10)))
         collar = 2.4 - clearance + radius
-        swept = swept.union(box(33.19, mouth+10, y-collar-.05, y+collar+.05, 13.5, 13.7))
-        swept = swept.union(box(33.4, mouth+10, y-collar, y+collar, 13.5-radius, 13.5))
+        swept = swept.union(box(30.99, mouth+10, y-collar-.05, y+collar+.05, 13.5, 13.7))
+        swept = swept.union(box(31.2, mouth+10, y-collar, y+collar, 13.5-radius, 13.5))
     assert abs(right.cut(swept).val().Volume()) <= 1e-7
     for part in fixed:
         assert abs(swept.intersect(part).val().Volume()) <= 1e-7
@@ -108,7 +108,7 @@ def check(extension, radius, clearance=0.24):
 
 
 if __name__ == "__main__":
-    for extension, radius in ((4, .2), (5, .2), (4, .15)):
-        check(extension, radius)
+    for side_wall, radius in ((5, .2), (6, .2), (5, .15)):
+        check(side_wall, radius)
     for clearance in (0.16, 0.32):
-        check(4, 0.2, clearance)
+        check(5, 0.2, clearance)

@@ -67,20 +67,21 @@ The nominal inner-face and floor clearances are 0.2 mm. The editable
 clearance per flank is 0.24 mm. The jaw is a continuous L-section:
 its underside is Z13.7, 0.2 mm above the rail, and its inner wall at X30.2
 overlaps the acrylic edge from Z13.7 to Z16. The lip is Z16.2–18.2
-with 2 mm letter overlap. Both outer faces are flush at X ±37.2, with
-no wall over the exposed dovetail connection. Nominal assembled width
-is 74.4 mm. Both printed parts receive one final R0.2 round on every edge.
+with 2 mm letter overlap. The 5 mm side wall carries a 4 mm socket with 1 mm nominal backing.
+The outer face is X ±35.2 from the lower hooks to the jaw, with no
+step or cover over the exposed dovetails. Nominal assembled width is 70.4 mm. Both printed parts receive one final R0.2 round on every edge.
 
 | Check | Method and expected result |
 |---|---|
 | TD-01 | Five closed solids, linked jaws, same wood and letter; bounds in `variants/transverse_dovetail.expected.yml`. |
-| TD-02 | Independent nominal frame 9500.549590 mm³ and each jaw 2223.909715 mm³. |
-| TD-03 | Edit extension 4→5→4 mm; at 5 mm frame 10060.264917 mm³, each jaw 2542.727378 mm³, width 76.4 mm; save and reopen both states. |
-| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 9504.794055 mm³ and each jaw 2225.183504 mm³; save and reopen both states. |
+| TD-02 | Independent nominal frame 8865.608329 mm³ and each jaw 1737.978387 mm³. |
+| TD-03 | Edit side wall 5→6→5 mm; at 6 mm frame 9751.723656 mm³, each jaw 2056.796051 mm³, width 72.4 mm; save and reopen both states. |
+| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 frame 8869.743958 mm³ and each jaw 1739.222133 mm³; save and reopen both states. |
 | TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The swept envelope must contain the rounded jaw and have zero intersection with fixed components. |
 | TD-06 | At +1 mm jaw Z displacement the frame must intersect it by more than 0.01 mm³, demonstrating geometric capture. |
-| TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 2231.752915/2216.066515 mm³. Frame, wood, letter, bounds and linked jaws remain unchanged. |
+| TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 1745.821587/1730.135187 mm³. Frame, wood, letter, bounds and linked jaws remain unchanged. |
 | TD-08 | With the jaws fixed in place, independently translate the acrylic by ±1 mm along X and +1 mm along Z. It must intersect the corresponding jaw(s) by more than 0.01 mm³ at each checked state. |
+| TD-09 | At a hook station, the lower hook, rail and jaw exterior are all on X ±35.2 mm (±36.2 mm after the 6 mm wall edit), excluding the R0.2 or R0.15 edge rounds and the 0.2 mm joint seam. Inspect the generated end view for absence of the previous 4 mm shoulder. |
 
 Independent reference: `reference/transverse_dovetail_reference.py` (CadQuery 2.8.0).
 Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The five specified

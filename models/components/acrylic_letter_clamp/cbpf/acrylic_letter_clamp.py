@@ -30,6 +30,7 @@ VERTICAL_TAIL_SLOPE = 0.4
 VERTICAL_SOCKET_FLOOR_DROP_MM = 0.8
 SIDE_RAIL_RISE_MM = 2
 VERTICAL_RAIL_RISE_MM = 0.5
+VERTICAL_SOCKET_BACKING_MM = 1
 SIDE_GUIDE_ROOT_HALF_MM = 2.4
 SIDE_GUIDE_MOUTH_HALF_MM = 1.4
 SIDE_GUIDE_SLOPE = (SIDE_GUIDE_ROOT_HALF_MM - SIDE_GUIDE_MOUTH_HALF_MM) / SIDE_GUIDE_DEPTH_MM
@@ -177,7 +178,7 @@ class TransverseAcrylicLetterClamp:
     wood_thickness_mm = 10
     wood_length_mm = 100
     clamp_length_mm = 56
-    rail_extension_mm = 4
+    side_wall_mm = 5
     dovetail_side_clearance_mm = 0.24
     brace_station_mm = 10
     wall_mm = 3
@@ -202,7 +203,7 @@ class TransverseAcrylicLetterClamp:
             clip_pad_length_mm=self.clip_pad_length_mm,
             brace_station_mm=self.brace_station_mm,
             fillet_radius_mm=self.fillet_radius_mm,
-            rail_extension_mm=self.rail_extension_mm,
+            side_wall_mm=self.side_wall_mm,
             name="Base Frame",
         )
         jaw = TransverseClampJaw.with_appearance("#287CBA").instance(
@@ -211,7 +212,7 @@ class TransverseAcrylicLetterClamp:
             wall_mm=self.wall_mm,
             acrylic_thickness_mm=self.acrylic_thickness_mm,
             clamp_length_mm=self.clamp_length_mm,
-            rail_extension_mm=self.rail_extension_mm,
+            side_wall_mm=self.side_wall_mm,
             dovetail_side_clearance_mm=self.dovetail_side_clearance_mm,
             fillet_radius_mm=self.fillet_radius_mm,
             name="Right Jaw",
@@ -582,7 +583,7 @@ class TransverseBaseClamp:
     clip_pad_length_mm = 8
     brace_station_mm = 10
     fillet_radius_mm = 0.2
-    rail_extension_mm = 4
+    side_wall_mm = 5
 
     def build(self):
         body = self._build_top_clip()
@@ -592,13 +593,39 @@ class TransverseBaseClamp:
         return body.fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
     def _build_top_clip(self):
-        return _build_raised_clip(
-            wood_width_mm=self.wood_width_mm,
-            wood_thickness_mm=self.wood_thickness_mm,
-            clamp_length_mm=self.clamp_length_mm, wall_mm=self.wall_mm,
-            underlap_mm=self.underlap_mm, rail_extension_mm=self.rail_extension_mm,
-            rail_rise_mm=VERTICAL_RAIL_RISE_MM,
-        )
+        # XZ: one outside plane from the hook bottom to the rail top.
+        # The side wall is independent of the roof and hook thickness.
+        half_width = self.wood_width_mm / 2
+        inner = half_width + WOOD_SIDE_CLEARANCE_MM
+        outer = inner + self.side_wall_mm
+        tip = half_width - self.underlap_mm
+        hook_top = -HOOK_CLEARANCE_MM
+        bottom = hook_top - self.wall_mm
+        ramp_start = GRIP_START_MM
+        grip_start = ramp_start + GRIP_RAMP_MM
+        grip_end = grip_start + GRIP_HEIGHT_MM
+        ramp_end = grip_end + GRIP_RAMP_MM
+        with Sketch("Flush-sided retaining frame", plane=Plane.XZ) as section:
+            half = Path2D([
+                Start(-outer, bottom),
+                Right(outer - tip - HOOK_RAMP_WIDTH_MM),
+                LineTo(-tip, hook_top - HOOK_RAMP_HEIGHT_MM),
+                Up(HOOK_RAMP_HEIGHT_MM),
+                Left(inner - tip),
+                Up(ramp_start - hook_top),
+                LineTo(-half_width, grip_start),
+                Up(GRIP_HEIGHT_MM),
+                LineTo(-inner, ramp_end),
+                LineTo(-inner, self.wood_thickness_mm),
+                Right(inner),
+                Up(self.wall_mm),
+                Left(inner),
+                Up(VERTICAL_RAIL_RISE_MM),
+                Left(self.side_wall_mm),
+                Close(),
+            ])
+            section.mirror(half, Axis.Y)
+        return section.extrude(self.clamp_length_mm, dir=Direction.BOTH)
 
     def _cut_x_brace_openings(self, body):
         return _cut_x_brace_openings(
@@ -612,7 +639,7 @@ class TransverseBaseClamp:
 
     def _cut_between_clip_pads(self, body):
         width = self.wood_width_mm + 2 * (
-            self.wall_mm + WOOD_SIDE_CLEARANCE_MM + self.rail_extension_mm + 1
+            WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm + 1
         )
         return _cut_between_clip_pads(
             body, wood_thickness_mm=self.wood_thickness_mm,
@@ -626,12 +653,13 @@ class TransverseBaseClamp:
         #       |   |     narrow mouth at rail top
         #      /     \\
         #     +-------+   wider floor
-        # Cut across the added rail in X, leaving the original frame behind it.
+        # Cut into the straight side wall, retaining a backing behind the sockets.
         mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
-                 + self.wall_mm + self.rail_extension_mm)
+                 + self.side_wall_mm)
         rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
         bottom = self.wood_thickness_mm - VERTICAL_SOCKET_FLOOR_DROP_MM
-        depth = self.rail_extension_mm + GUIDE_CUT_EXTENSION_MM
+        depth = (self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM
+                 + GUIDE_CUT_EXTENSION_MM)
         outer = mouth + GUIDE_CUT_EXTENSION_MM
         right = _vertical_socket_row("Right vertical dovetails", outer, bottom,
                                      rail_top, depth, Direction.NEGATIVE)
@@ -650,7 +678,7 @@ class TransverseClampJaw:
     wall_mm = 3
     acrylic_thickness_mm = 3
     clamp_length_mm = 56
-    rail_extension_mm = 4
+    side_wall_mm = 5
     dovetail_side_clearance_mm = 0.24
     fillet_radius_mm = 0.2
 
@@ -667,7 +695,7 @@ class TransverseClampJaw:
         #         |          |           |
         # support +----------+-----------+ jaw bottom clears the rail
         mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
-                 + self.wall_mm + self.rail_extension_mm)
+                 + self.side_wall_mm)
         inner = self.wood_width_mm / 2 + ACRYLIC_CLEARANCE_MM
         lip_inner = self.wood_width_mm / 2 - LIP_OVERLAP_MM
         rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
@@ -697,7 +725,7 @@ class TransverseClampJaw:
         #        +-------+
         # Teeth and rail have the same outer X face.
         mouth = (self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM
-                 + self.wall_mm + self.rail_extension_mm)
+                 + self.side_wall_mm)
         rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
         bottom = (self.wood_thickness_mm - VERTICAL_SOCKET_FLOOR_DROP_MM
                   + ACRYLIC_CLEARANCE_MM)
@@ -716,8 +744,10 @@ class TransverseClampJaw:
                     Left(2 * top_half),
                     Close(),
                 ])
-            tooth = section.extrude(self.rail_extension_mm - ACRYLIC_CLEARANCE_MM,
-                                    dir=Direction.NEGATIVE)
+            tooth = section.extrude(
+                self.side_wall_mm - VERTICAL_SOCKET_BACKING_MM - ACRYLIC_CLEARANCE_MM,
+                dir=Direction.NEGATIVE,
+            )
             jaw = jaw + tooth
         return jaw
 
