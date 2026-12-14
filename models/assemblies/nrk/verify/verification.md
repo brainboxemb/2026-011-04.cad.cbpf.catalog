@@ -68,3 +68,7 @@ The original STEP has 13 positive-volume intersections above 0.001 mm³, measure
 | 16, 22 | Lower cross panel / Right side panel | 1.178019 |
 
 The named automatic exploded view is a presentation-only review aid; the default physical state is unchanged. The native contact regression remains failing at source solids 7/22 even though independent Boolean analysis of the exported geometry confirms the original overlap. See the export comparison report. Do not waive this expected contact.
+
+## Provisional width edit
+
+The owner retained the original perforated-panel reference. For this checkpoint, a 420 mm transverse panel width shifts the entire left and right side groups outward by 10 mm. The central stepped block stays fixed. The support occurrences remain linked; their original rotation and the 0.25 mm longitudinal handle offset are preserved. The lower cross-panel slots keep their cap centers 71 and 19 mm from the right stock edge. Restore 400 mm and compare against the original bounds, origins and volumes at the existing limits. These are reconstruction design assumptions, not confirmed Onshape constraints or manufacturing acceptance. The assembly contact gate must pass before these assembly edit assertions can execute. Base depth, thickness and changed-width contact acceptance remain separate checks.

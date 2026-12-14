@@ -145,8 +145,12 @@ class LowerCrossPanel:
         return profile.extrude(self.thickness_mm, dir=Direction.BOTH)
 
     def _cut_fixing_slots(self, body):
+        # Keep the cap centers 71 and 19 mm from the right stock edge.
+        right_edge = self.width_mm / 2
         with Sketch("Fixing slot", plane=body.face(Faces.TOP)) as sketch:
-            SlotCenterToCenter2D((129, -61.5), (181, -61.5), 8)
+            SlotCenterToCenter2D(
+                (right_edge - 71, -61.5), (right_edge - 19, -61.5), 8
+            )
         cut = sketch.extrude(through_all=True)
         body = body - cut
         return body.linear_pattern(cut, count=2, spacing=75, direction=Axis.Y)
