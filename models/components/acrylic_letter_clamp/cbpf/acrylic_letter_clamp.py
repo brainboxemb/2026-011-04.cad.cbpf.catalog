@@ -721,8 +721,10 @@ class TransverseBridge:
         lower_neck = half_rib - self.wall_mm * BRIDGE_Z_FLARE_RATIO
         # Keep the diagonal edges parallel between the two sections.
         # The central crossing then has planar rather than twisted walls.
-        near_station = tip + (station - tip) * inner_y / (station - lower_neck)
-        far_station = station * (outer_y - tip) / (station + lower_neck - tip)
+        near_ratio = inner_y / (station - lower_neck)
+        far_ratio = (outer_y - tip) / (station + lower_neck - tip)
+        near_station = tip + (station - tip) * near_ratio
+        far_station = station * far_ratio
         root = self.wood_width_mm / 2 - self.opening_side_margin_mm - BRIDGE_CLEARANCE_MM - shift
         end = root + BRIDGE_TAIL_LENGTH_MM
         flare = BRIDGE_TAIL_LENGTH_MM * BRIDGE_TAIL_SLOPE
