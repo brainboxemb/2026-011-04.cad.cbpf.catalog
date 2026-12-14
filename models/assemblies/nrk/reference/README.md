@@ -91,3 +91,9 @@ The two horizontal cross panels have common R7 dogbone reliefs and R1 tangent bl
 | 16 | 564530.029438107 | 564530.029437784 | <0.000001 |
 
 Upper and lower component centers are (0,25,183) and (0,136.25,106) respectively. The R1 transitions are tangent between the nominal flat wall and the R7 relief; a simple R7 fillet would not reproduce the machined opening. SolidCraft acceptance is separate.
+
+## Stepped block and right cover insert (solids 20 and 3)
+Independent measurements from the retained STEP on 14 December:
+- Solid 20: 196 × 164 × 169 mm envelope; rectangular base height 149 mm, top raised 20 mm with 3 mm side/front inset and a central 108 × 49 mm rear tab. Separate raised plus and minus outlines have areas 18.03482 and 6.22509 mm². The reference does not establish a manufacturer or equipment identity. The provisional name is Stepped Block. The calculated volume from these independent areas is 5,321,381.1982 mm³; measured volume 5,321,381.198304 mm³.
+- Solid 3: local 105.1 × 138.5 × 2 mm with 5√3 mm shoulder setback, two R2.6 semicircular reliefs, six R1 corner rounds and 119 mm central extension. The analytical area formula yields 28,729.900538 mm³; measured volume 28,729.900565 mm³. Rotated about Y by 30°, center (161.6570945882,111.25,153.4163429470). No opposite-hand identical insert is assumed; the source has only one thin insert.
+These are independent dimensions and volume calculations, not a CAD build result.
