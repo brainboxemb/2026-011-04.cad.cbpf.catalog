@@ -78,7 +78,7 @@ The former one-piece base is now two hooked side rails and a separate X-shaped b
 | TD-02 | Independent nominal each rail 3580.831163 mm³, bridge 2231.298010 mm³ and each jaw 2446.095401 mm³. |
 | TD-03 | Edit side wall 5→6→5 mm; at 6 mm each rail 4099.887008 mm³, each jaw 2888.465065 mm³, width 72.4 mm; save and reopen both states. |
 | TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 each rail 3583.105303 mm³, bridge 2233.503351 mm³ and each jaw 2447.629682 mm³; save and reopen both states. |
-| TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The swept envelope must contain the rounded jaw and have zero intersection with fixed components. |
+| TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The unextended union of two section prisms and a lip box must contain the rounded jaw. Extending each prism and the box by 10 mm along X must have zero intersection with fixed components. |
 | TD-06 | At +1 mm jaw Z displacement the frame must intersect it by more than 0.01 mm³, demonstrating geometric capture. |
 | TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 2466.975401/2425.215401 mm³. Rails, bridge, wood, letter and jaw bounds remain unchanged. |
 | TD-08 | With the jaws fixed in place, independently translate the acrylic by ±1 mm along X and +1 mm along Z. It must intersect the corresponding jaw(s) by more than 0.01 mm³ at each checked state. |

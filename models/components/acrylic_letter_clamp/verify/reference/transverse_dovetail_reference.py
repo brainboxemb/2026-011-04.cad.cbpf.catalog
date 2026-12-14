@@ -74,6 +74,29 @@ def box(x0, x1, y0, y1, z0, z1):
         x1-x0, y1-y0, z1-z0, centered=(True, True, False))
 
 
+def jaw_envelope(jaw_body, side_wall, travel):
+    """Conservative X sweep, including the actual inner-edge rounding."""
+    inner = 30.2
+    mouth = inner + side_wall
+    near_edge = inner + 0.05
+
+    def section_prism(sample, start, end):
+        section = cq.Workplane("YZ", origin=(sample, 0, 0)).newObject(
+            [jaw_body.val()]).section().val()
+        faces = section.Faces()
+        assert len(faces) == 1
+        face = faces[0].translate((start - sample, 0, 0))
+        solid = cq.Solid.extrudeLinear(
+            face.outerWire(), face.innerWires(), (end - start + travel, 0, 0))
+        return cq.Workplane(obj=solid)
+
+    # A full-depth prism exaggerates the profile at the rounded inner
+    # face. Two prisms retain a conservative bound without that artifact.
+    return (section_prism(near_edge, inner, near_edge)
+            .union(section_prism(inner + side_wall / 2, near_edge, mouth))
+            .union(box(28, mouth + travel, -27, 27, 16, 18.2)))
+
+
 def check(side_wall, radius, clearance=0.24):
     rail, bridge = rail_and_bridge(side_wall, radius)
     left_rail = rail.mirror("YZ")
@@ -106,16 +129,12 @@ def check(side_wall, radius, clearance=0.24):
         moved = right.translate((offset, 0, 0))
         for part in fixed:
             assert abs(moved.intersect(part).val().Volume()) <= 1e-7
-    # Cover all translations in X, including small concave shoulder blends.
-    mouth = 30.2 + side_wall
-    swept = box(30.2, mouth+10, -27, 27, 13.7, 18.2).union(
-        box(28, mouth+10, -27, 27, 16, 18.2))
-    for y in (-20, 0, 20):
-        swept = swept.union(male(mouth + 10, y, clearance).extrude(-(side_wall + 10)))
-        collar = 2.4 - clearance + radius
-        swept = swept.union(box(30.2, mouth+10, y-collar-.05, y+collar+.05, 13.5, 13.7))
-        swept = swept.union(box(30.2, mouth+10, y-collar, y+collar, 13.5-radius, 13.5))
-    assert abs(right.cut(swept).val().Volume()) <= 1e-7
+    # Each prism is an X extrusion. Prove the initial jaw fits their
+    # union, then extend each prism by the full insertion travel.
+    initial_envelope = jaw_envelope(right, side_wall, travel=0)
+    assert abs(right.cut(initial_envelope).val().Volume()) <= 1e-7
+    swept = jaw_envelope(right, side_wall, travel=10)
+    assert abs(right.translate((10, 0, 0)).cut(swept).val().Volume()) <= 1e-7
     for part in fixed:
         assert abs(swept.intersect(part).val().Volume()) <= 1e-7
     # The undercut must resist direct upward displacement geometrically.
