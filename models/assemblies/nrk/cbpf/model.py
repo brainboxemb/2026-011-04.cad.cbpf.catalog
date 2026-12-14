@@ -1,6 +1,7 @@
-"""First five panels of the NRK reference assembly; remaining parts are pending."""
+"""Initial NRK reference assembly; remaining parts are pending."""
 
 from cbpf import *
+from nrk_fittings import FastenerRail, SupportPanel
 
 
 @component
@@ -125,7 +126,16 @@ class NRK:
         detached = DetachedPanel(
             self.panel_width_mm - 1, self.panel_thickness_mm
         ).rotate(x=90).move(x=-0.5, y=-7.5, z=-339.831799854)
-        return base + rear + inclined + upper + detached
+        support_right = SupportPanel(self.panel_thickness_mm).rotate(x=90).move(
+            x=165, y=28.25, z=183
+        )
+        support_left = support_right.copy(name="Left support").rotate(y=180).move(
+            x=-330
+        )
+        rail = FastenerRail(self.panel_width_mm, self.panel_thickness_mm).rotate(
+            x=90
+        ).move(y=6, z=27)
+        return base + rear + inclined + upper + detached + support_right + support_left + rail
 
 
 model = NRK()
