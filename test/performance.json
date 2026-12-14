@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "status": "failed",
-  "source_sha": "a78a4a357fcb6e44cb8f7276af7bfa315bb70822",
+  "status": "passed",
+  "source_sha": "4a8188ec996381627988ca485a3309344bc9b911",
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
     "snapshot": "step0159",
@@ -14,7 +14,7 @@
     "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
     "version": "0.61.0"
   },
-  "elapsed_seconds": 10.472474438999996,
+  "elapsed_seconds": 22.336643865,
   "workers": [
     {
       "worker": 1,
@@ -23,12 +23,12 @@
       ],
       "estimated_seconds": 1.0,
       "returncode": 0,
-      "python_pid": 9,
-      "elapsed_seconds": 6.661282958000001,
+      "python_pid": 10,
+      "elapsed_seconds": 9.915147888000007,
       "process_starts": [
         {
           "role": "build",
-          "pid": 13
+          "pid": 22
         }
       ]
     },
@@ -39,12 +39,12 @@
       ],
       "estimated_seconds": 1.0,
       "returncode": 0,
-      "python_pid": 10,
-      "elapsed_seconds": 10.205915539000003,
+      "python_pid": 12,
+      "elapsed_seconds": 16.243091261999993,
       "process_starts": [
         {
           "role": "build",
-          "pid": 22
+          "pid": 14
         }
       ]
     },
@@ -54,16 +54,15 @@
         "acrylic-letter-clamp-transverse"
       ],
       "estimated_seconds": 1.0,
-      "returncode": 1,
-      "python_pid": 12,
-      "elapsed_seconds": 0.8349911499999934,
+      "returncode": 0,
+      "python_pid": 13,
+      "elapsed_seconds": 22.052087653,
       "process_starts": [
         {
           "role": "build",
           "pid": 24
         }
-      ],
-      "error": "native subprocess failed"
+      ]
     }
   ],
   "verification": "baseline",
@@ -80,7 +79,7 @@
   "environment": {
     "logical_cpu_count": 4,
     "cpu_affinity": 4,
-    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_max": "max"
   },
@@ -88,93 +87,93 @@
     {
       "id": "acrylic-letter-clamp",
       "status": "passed",
-      "elapsed_seconds": 6.629524168000003,
+      "elapsed_seconds": 9.880605571999993,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.004075282000002289,
+          "elapsed_seconds": 0.006379083000012997,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.0952476050000115,
+          "elapsed_seconds": 0.11508466599998712,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 3.4912492889999953,
+          "elapsed_seconds": 4.788677275000012,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.49142366600000287,
+          "elapsed_seconds": 0.8717362370000075,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.009061435999996093,
+          "elapsed_seconds": 0.015601154999998812,
           "failures": 0
         },
         "snapshot": {
           "count": 5,
-          "elapsed_seconds": 0.7907576660000046,
+          "elapsed_seconds": 1.286040552000003,
           "failures": 0
         },
         "baseline_parameter_verification": {
           "count": 1,
-          "elapsed_seconds": 0.0038727849999986574,
+          "elapsed_seconds": 0.004967547000006789,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
           "count": 2,
-          "elapsed_seconds": 0.0015104969999981677,
+          "elapsed_seconds": 0.001985792999988689,
           "failures": 0
         },
         "file.new": {
           "count": 1,
-          "elapsed_seconds": 0.000703057999999146,
+          "elapsed_seconds": 0.001543201999993471,
           "failures": 0
         },
         "parameters.list": {
           "count": 3,
-          "elapsed_seconds": 0.0031817340000230843,
+          "elapsed_seconds": 0.004408414999986121,
           "failures": 0
         },
         "document.inspect": {
           "count": 1,
-          "elapsed_seconds": 0.0004232120000011719,
+          "elapsed_seconds": 0.0006628280000029463,
           "failures": 0
         },
         "component.list": {
           "count": 2,
-          "elapsed_seconds": 0.0014398320000026388,
+          "elapsed_seconds": 0.0026371449999942342,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.008905397999996012,
+          "elapsed_seconds": 0.015436690000001363,
           "failures": 0
         },
         "explode.list": {
           "count": 1,
-          "elapsed_seconds": 0.000992082999999866,
+          "elapsed_seconds": 0.0012897889999976542,
           "failures": 0
         },
         "explode.show": {
           "count": 2,
-          "elapsed_seconds": 0.0015524169999849846,
+          "elapsed_seconds": 0.0020809720000016796,
           "failures": 0
         },
         "assembly.mass_properties": {
           "count": 1,
-          "elapsed_seconds": 0.0012882669999925156,
+          "elapsed_seconds": 0.0020041049999974803,
           "failures": 0
         },
         "inspect.interference": {
           "count": 1,
-          "elapsed_seconds": 1.2420029889999995,
+          "elapsed_seconds": 1.9766132649999975,
           "failures": 0
         }
       }
@@ -182,137 +181,187 @@
     {
       "id": "acrylic-letter-clamp-side",
       "status": "passed",
-      "elapsed_seconds": 10.174294457999991,
+      "elapsed_seconds": 16.210230733999992,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.005831479000008244,
+          "elapsed_seconds": 0.0042526479999907,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.12624844299999438,
+          "elapsed_seconds": 0.09709428800000808,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 7.027593171000007,
+          "elapsed_seconds": 11.936695788999998,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.6989765140000088,
+          "elapsed_seconds": 1.1798154299999908,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.02341874500000074,
+          "elapsed_seconds": 0.03760808599999166,
           "failures": 0
         },
         "snapshot": {
           "count": 5,
-          "elapsed_seconds": 0.937791482999998,
+          "elapsed_seconds": 1.1329578410000067,
           "failures": 0
         },
         "baseline_parameter_verification": {
           "count": 1,
-          "elapsed_seconds": 0.0028028830000010885,
+          "elapsed_seconds": 0.003564943999990078,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
           "count": 2,
-          "elapsed_seconds": 0.0023891510000026983,
+          "elapsed_seconds": 0.001436409999996613,
           "failures": 0
         },
         "file.new": {
           "count": 1,
-          "elapsed_seconds": 0.0008125490000026048,
+          "elapsed_seconds": 0.0007361600000024282,
           "failures": 0
         },
         "parameters.list": {
           "count": 3,
-          "elapsed_seconds": 0.00306477199998767,
+          "elapsed_seconds": 0.0033343999999999596,
           "failures": 0
         },
         "document.inspect": {
           "count": 1,
-          "elapsed_seconds": 0.0005619169999988571,
+          "elapsed_seconds": 0.0005177839999959133,
           "failures": 0
         },
         "component.list": {
           "count": 2,
-          "elapsed_seconds": 0.001354545999987522,
+          "elapsed_seconds": 0.0015050279999968552,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.023286674000004837,
+          "elapsed_seconds": 0.03747340500000007,
           "failures": 0
         },
         "explode.list": {
           "count": 1,
-          "elapsed_seconds": 0.0007856179999947699,
+          "elapsed_seconds": 0.0008584290000044348,
           "failures": 0
         },
         "explode.show": {
           "count": 2,
-          "elapsed_seconds": 0.0012452090000039107,
+          "elapsed_seconds": 0.0014103649999981371,
           "failures": 0
         },
         "assembly.mass_properties": {
           "count": 1,
-          "elapsed_seconds": 0.0011717769999961547,
+          "elapsed_seconds": 0.0015985150000119575,
           "failures": 0
         },
         "inspect.interference": {
           "count": 1,
-          "elapsed_seconds": 0.6331627109999971,
+          "elapsed_seconds": 1.2673077229999876,
           "failures": 0
         }
       }
     },
     {
       "id": "acrylic-letter-clamp-transverse",
-      "status": "failed",
-      "elapsed_seconds": 0.8299014419999935,
+      "status": "passed",
+      "elapsed_seconds": 22.020430035000004,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.005758057999997845,
+          "elapsed_seconds": 0.004631007000000409,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.11881237800000122,
-          "failures": 1
+          "elapsed_seconds": 0.16374760899999785,
+          "failures": 0
+        },
+        "execute_model": {
+          "count": 1,
+          "elapsed_seconds": 14.450924143999998,
+          "failures": 0
+        },
+        "measure_save": {
+          "count": 1,
+          "elapsed_seconds": 2.3302072800000104,
+          "failures": 0
+        },
+        "export_step": {
+          "count": 1,
+          "elapsed_seconds": 0.06773684000000912,
+          "failures": 0
+        },
+        "snapshot": {
+          "count": 5,
+          "elapsed_seconds": 1.0675150560000048,
+          "failures": 0
+        },
+        "baseline_parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.0032493840000000773,
+          "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
           "count": 2,
-          "elapsed_seconds": 0.0013946549999985791,
+          "elapsed_seconds": 0.001427812999992284,
           "failures": 0
         },
         "file.new": {
           "count": 1,
-          "elapsed_seconds": 0.0006223990000080448,
+          "elapsed_seconds": 0.0007373289999890176,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0004840980000011541,
+          "count": 3,
+          "elapsed_seconds": 0.003131035999999199,
           "failures": 0
         },
         "document.inspect": {
           "count": 1,
-          "elapsed_seconds": 0.00044519799999420684,
+          "elapsed_seconds": 0.0005995610000013585,
           "failures": 0
         },
         "component.list": {
+          "count": 2,
+          "elapsed_seconds": 0.0017619329999973843,
+          "failures": 0
+        },
+        "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0021850010000008524,
+          "elapsed_seconds": 0.06759848100000454,
+          "failures": 0
+        },
+        "explode.list": {
+          "count": 1,
+          "elapsed_seconds": 0.000927414999992493,
+          "failures": 0
+        },
+        "explode.show": {
+          "count": 2,
+          "elapsed_seconds": 0.001406570000000329,
+          "failures": 0
+        },
+        "assembly.mass_properties": {
+          "count": 1,
+          "elapsed_seconds": 0.0013672160000055555,
+          "failures": 0
+        },
+        "inspect.interference": {
+          "count": 1,
+          "elapsed_seconds": 3.1193728189999916,
           "failures": 0
         }
       }
