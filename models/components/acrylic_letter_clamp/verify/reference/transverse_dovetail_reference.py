@@ -19,7 +19,7 @@ def stock(side_wall):
     for points in (side,[(-x,y) for x,y in side],end,[(x,-y) for x,y in end]):
         body = body.cut(cq.Workplane("XY", origin=(0,0,10)).polyline(points).close().extrude(4))
     for center, length in ((0,12),(23,18),(-23,18)):
-        body = body.cut(cq.Workplane("XY", origin=(0,center,-4.2)).rect(90,length).extrude(7.4))
+        body = body.cut(cq.Workplane("XY", origin=(0,center,-4.2)).rect(90,length).extrude(8.0))
     return body
 
 
