@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "before": {
+    "user": {
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d5"
+        ],
+        "uses": [],
+        "value": 12.0
+      },
+      "seat_depth_mm": {
+        "comment": "",
+        "display_value": 4.0,
+        "error": null,
+        "expression": "4",
+        "favorite": false,
+        "name": "seat_depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2",
+          "d5"
+        ],
+        "uses": [],
+        "value": 4.0
+      }
+    },
+    "all": {
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d1",
+          "d5"
+        ],
+        "uses": [],
+        "value": 12.0
+      },
+      "seat_depth_mm": {
+        "comment": "",
+        "display_value": 4.0,
+        "error": null,
+        "expression": "4",
+        "favorite": false,
+        "name": "seat_depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2",
+          "d5"
+        ],
+        "uses": [],
+        "value": 4.0
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "thickness_mm",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": 12.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 5.0,
+        "error": null,
+        "expression": "(seat_depth_mm + 1 mm)",
+        "favorite": false,
+        "feature": "Extrude2",
+        "input": "Distance",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "seat_depth_mm"
+        ],
+        "value": 5.0
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "X distance",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Y distance",
+        "name": "d4",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "((thickness_mm / 2) - seat_depth_mm)",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Z distance",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm",
+          "seat_depth_mm"
+        ],
+        "value": 2.0
+      }
+    }
+  },
+  "before_geometry": [
+    {
+      "name": "Body1 (2)",
+      "closed": true,
+      "volume_mm3": 101480.07103879948,
+      "minimum": [
+        -200.0,
+        113.7320508077892,
+        -6.000000000000001
+      ],
+      "maximum": [
+        -108.279031319,
+        303.00000000001205,
+        6.000000000000001
+      ]
+    }
+  ],
+  "edits": []
+}

@@ -1,0 +1,276 @@
+{
+  "status": "passed",
+  "before": {
+    "user": {
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d11",
+          "d12",
+          "d6"
+        ],
+        "uses": [],
+        "value": 12.0
+      },
+      "recess_depth_mm": {
+        "comment": "",
+        "display_value": 4.0,
+        "error": null,
+        "expression": "4",
+        "favorite": false,
+        "name": "recess_depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d11",
+          "d7",
+          "d8"
+        ],
+        "uses": [],
+        "value": 4.0
+      }
+    },
+    "all": {
+      "thickness_mm": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "12",
+        "favorite": false,
+        "name": "thickness_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d11",
+          "d12",
+          "d6"
+        ],
+        "uses": [],
+        "value": 12.0
+      },
+      "recess_depth_mm": {
+        "comment": "",
+        "display_value": 4.0,
+        "error": null,
+        "expression": "4",
+        "favorite": false,
+        "name": "recess_depth_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d11",
+          "d7",
+          "d8"
+        ],
+        "uses": [],
+        "value": 4.0
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "d1",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 6.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "d2",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 6.0
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "d3",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 6.0
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "d4",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 6.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6",
+        "favorite": false,
+        "name": "d5",
+        "source": "sketch",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 6.0
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "thickness_mm",
+        "favorite": false,
+        "feature": "Extrude1",
+        "input": "Distance",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": 12.0
+      },
+      "d7": {
+        "comment": "",
+        "display_value": -4.0,
+        "error": null,
+        "expression": "(-recess_depth_mm)",
+        "favorite": false,
+        "feature": "Extrude2",
+        "input": "Distance",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "recess_depth_mm"
+        ],
+        "value": -4.0
+      },
+      "d8": {
+        "comment": "",
+        "display_value": 5.0,
+        "error": null,
+        "expression": "(recess_depth_mm + 1 mm)",
+        "favorite": false,
+        "feature": "Extrude3",
+        "input": "Distance",
+        "name": "d8",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "recess_depth_mm"
+        ],
+        "value": 5.0
+      },
+      "d9": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "X distance",
+        "name": "d9",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Y distance",
+        "name": "d10",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d11": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "((thickness_mm / 2) - recess_depth_mm)",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Z distance",
+        "name": "d11",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm",
+          "recess_depth_mm"
+        ],
+        "value": 2.0
+      },
+      "d12": {
+        "comment": "",
+        "display_value": 14.0,
+        "error": null,
+        "expression": "(thickness_mm + 2 mm)",
+        "favorite": false,
+        "feature": "Extrude4",
+        "input": "Distance",
+        "name": "d12",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": 14.0
+      }
+    }
+  },
+  "before_geometry": [
+    {
+      "name": "Body1",
+      "closed": true,
+      "volume_mm3": 2153192.294542368,
+      "minimum": [
+        -28.50000000000004,
+        -28.250000000000007,
+        -6.000000000000001
+      ],
+      "maximum": [
+        377.5,
+        582.2683914856503,
+        6.00000000000001
+      ]
+    }
+  ],
+  "edits": []
+}

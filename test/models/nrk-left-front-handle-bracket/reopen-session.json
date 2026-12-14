@@ -1,0 +1,333 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"b20c02e90e9501bbc31b7d8972c100d0-3\",\n  \"revision\": 387078279151992\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"b20c02e90e9501bbc31b7d8972c100d0-4\",\n  \"revision\": 387078279151994\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/nrk-left-front-handle-bracket/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 12,\n  \"name\": \"model\",\n  \"path\": \"/output/models/nrk-left-front-handle-bracket/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          -98.0,\n          303.0000000000033,\n          6.000000000000001\n        ],\n        \"min\": [\n          -200.0,\n          12.0,\n          -6.0000000000000355\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 30,\n      \"name\": \"Body1 (2)\",\n      \"volume_mm3\": 249824.6922897295\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 249824.6922897295\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 2,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.0,\n      \"error\": null,\n      \"expression\": \"12\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\",\n        \"d5\",\n        \"d9\"\n      ],\n      \"uses\": [],\n      \"value\": 12.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"name\": \"seat_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\",\n        \"d6\"\n      ],\n      \"uses\": [],\n      \"value\": 4.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 11,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.0,\n      \"error\": null,\n      \"expression\": \"12\",\n      \"favorite\": false,\n      \"name\": \"thickness_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\",\n        \"d5\",\n        \"d9\"\n      ],\n      \"uses\": [],\n      \"value\": 12.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 4.0,\n      \"error\": null,\n      \"expression\": \"4\",\n      \"favorite\": false,\n      \"name\": \"seat_depth_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d2\",\n        \"d6\"\n      ],\n      \"uses\": [],\n      \"value\": 4.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.0,\n      \"error\": null,\n      \"expression\": \"thickness_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"thickness_mm\"\n      ],\n      \"value\": 12.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"(seat_depth_mm + 1 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"seat_depth_mm\"\n      ],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.0,\n      \"error\": null,\n      \"expression\": \"0\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"X distance\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.0,\n      \"error\": null,\n      \"expression\": \"0\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"Y distance\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -7.0,\n      \"error\": null,\n      \"expression\": \"(((-thickness_mm) / 2) - 1 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"Z distance\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"thickness_mm\"\n      ],\n      \"value\": -7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 5.0,\n      \"error\": null,\n      \"expression\": \"(seat_depth_mm + 1 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"seat_depth_mm\"\n      ],\n      \"value\": 5.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.0,\n      \"error\": null,\n      \"expression\": \"0\",\n      \"favorite\": false,\n      \"feature\": \"Move2\",\n      \"input\": \"X distance\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.0,\n      \"error\": null,\n      \"expression\": \"0\",\n      \"favorite\": false,\n      \"feature\": \"Move2\",\n      \"input\": \"Y distance\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -7.0,\n      \"error\": null,\n      \"expression\": \"(((-thickness_mm) / 2) - 1 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Move2\",\n      \"input\": \"Z distance\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"thickness_mm\"\n      ],\n      \"value\": -7.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

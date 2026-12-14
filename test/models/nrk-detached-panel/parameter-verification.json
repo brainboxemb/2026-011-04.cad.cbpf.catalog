@@ -1,11 +1,12 @@
 {
-  "parameters": {
+  "status": "passed",
+  "before": {
     "user": {
       "width_mm": {
         "comment": "",
-        "display_value": 400.0,
+        "display_value": 399.0,
         "error": null,
-        "expression": "400",
+        "expression": "399",
         "favorite": false,
         "name": "width_mm",
         "source": "user",
@@ -14,22 +15,7 @@
           "d1"
         ],
         "uses": [],
-        "value": 400.0
-      },
-      "depth_mm": {
-        "comment": "",
-        "display_value": 361.0,
-        "error": null,
-        "expression": "361",
-        "favorite": false,
-        "name": "depth_mm",
-        "source": "user",
-        "unit": "mm",
-        "used_by": [
-          "d2"
-        ],
-        "uses": [],
-        "value": 361.0
+        "value": 399.0
       },
       "thickness_mm": {
         "comment": "",
@@ -50,9 +36,9 @@
     "all": {
       "width_mm": {
         "comment": "",
-        "display_value": 400.0,
+        "display_value": 399.0,
         "error": null,
-        "expression": "400",
+        "expression": "399",
         "favorite": false,
         "name": "width_mm",
         "source": "user",
@@ -61,22 +47,7 @@
           "d1"
         ],
         "uses": [],
-        "value": 400.0
-      },
-      "depth_mm": {
-        "comment": "",
-        "display_value": 361.0,
-        "error": null,
-        "expression": "361",
-        "favorite": false,
-        "name": "depth_mm",
-        "source": "user",
-        "unit": "mm",
-        "used_by": [
-          "d2"
-        ],
-        "uses": [],
-        "value": 361.0
+        "value": 399.0
       },
       "thickness_mm": {
         "comment": "",
@@ -95,7 +66,7 @@
       },
       "d1": {
         "comment": "",
-        "display_value": 400.0,
+        "display_value": 399.0,
         "error": null,
         "expression": "width_mm",
         "favorite": false,
@@ -108,13 +79,13 @@
         "uses": [
           "width_mm"
         ],
-        "value": 400.0
+        "value": 399.0
       },
       "d2": {
         "comment": "",
-        "display_value": 361.0,
+        "display_value": 540.0,
         "error": null,
-        "expression": "depth_mm",
+        "expression": "540",
         "favorite": false,
         "feature": "Box1",
         "input": "Width",
@@ -122,10 +93,8 @@
         "source": "feature",
         "unit": "mm",
         "used_by": [],
-        "uses": [
-          "depth_mm"
-        ],
-        "value": 361.0
+        "uses": [],
+        "value": 540.0
       },
       "d3": {
         "comment": "",
@@ -146,9 +115,9 @@
       },
       "d4": {
         "comment": "",
-        "display_value": 1.0,
+        "display_value": 2.0,
         "error": null,
-        "expression": "1",
+        "expression": "2",
         "favorite": false,
         "feature": "Fillet1",
         "input": "Radius",
@@ -157,9 +126,41 @@
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 1.0
+        "value": 2.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 5.5,
+        "error": null,
+        "expression": "5.5",
+        "favorite": false,
+        "feature": "Hole1",
+        "input": "Diameter",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 5.5
       }
     }
   },
-  "status": "passed"
+  "before_geometry": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 2585193.6969140586,
+      "minimum": [
+        -199.5,
+        -270.0,
+        -6.000000000000002
+      ],
+      "maximum": [
+        199.5,
+        270.0,
+        6.000000000000002
+      ]
+    }
+  ],
+  "edits": []
 }

@@ -1,5 +1,6 @@
 {
-  "parameters": {
+  "status": "passed",
+  "before": {
     "user": {
       "width_mm": {
         "comment": "",
@@ -11,8 +12,8 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "Feature:Profile1",
-          "Feature:Fixing slot"
+          "d1",
+          "d5"
         ],
         "uses": [],
         "value": 400.0
@@ -27,7 +28,8 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d7"
+          "d10",
+          "d3"
         ],
         "uses": [],
         "value": 12.0
@@ -44,8 +46,8 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "Feature:Profile1",
-          "Feature:Fixing slot"
+          "d1",
+          "d5"
         ],
         "uses": [],
         "value": 400.0
@@ -60,111 +62,53 @@
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d7"
+          "d10",
+          "d3"
         ],
         "uses": [],
         "value": 12.0
       },
       "d1": {
         "comment": "",
-        "display_value": 1.0,
+        "display_value": 400.0,
         "error": null,
-        "expression": "1",
+        "expression": "width_mm",
         "favorite": false,
+        "feature": "Box1",
+        "input": "Length",
         "name": "d1",
-        "source": "sketch",
+        "source": "feature",
         "unit": "mm",
         "used_by": [],
-        "uses": [],
-        "value": 1.0
+        "uses": [
+          "width_mm"
+        ],
+        "value": 400.0
       },
       "d2": {
         "comment": "",
-        "display_value": 1.0,
+        "display_value": 272.0,
         "error": null,
-        "expression": "1",
+        "expression": "272",
         "favorite": false,
+        "feature": "Box1",
+        "input": "Width",
         "name": "d2",
-        "source": "sketch",
+        "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 1.0
+        "value": 272.0
       },
       "d3": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "1",
-        "favorite": false,
-        "name": "d3",
-        "source": "sketch",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d4": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "1",
-        "favorite": false,
-        "name": "d4",
-        "source": "sketch",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d5": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "1",
-        "favorite": false,
-        "name": "d5",
-        "source": "sketch",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d6": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "1",
-        "favorite": false,
-        "name": "d6",
-        "source": "sketch",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d8": {
-        "comment": "",
-        "display_value": 8.0,
-        "error": null,
-        "expression": "8",
-        "favorite": false,
-        "name": "d8",
-        "source": "sketch",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 8.0
-      },
-      "d7": {
         "comment": "",
         "display_value": 12.0,
         "error": null,
         "expression": "thickness_mm",
         "favorite": false,
-        "feature": "Extrude1",
-        "input": "Distance",
-        "name": "d7",
+        "feature": "Box1",
+        "input": "Height",
+        "name": "d3",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
@@ -173,52 +117,133 @@
         ],
         "value": 12.0
       },
-      "d9": {
+      "d4": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "Fillet1",
+        "input": "Radius",
+        "name": "d4",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d5": {
+        "comment": "",
+        "display_value": 402.0,
+        "error": null,
+        "expression": "(width_mm + 2 mm)",
+        "favorite": false,
+        "feature": "Box2",
+        "input": "Length",
+        "name": "d5",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "width_mm"
+        ],
+        "value": 402.0
+      },
+      "d6": {
+        "comment": "",
+        "display_value": 12.5,
+        "error": null,
+        "expression": "12.5",
+        "favorite": false,
+        "feature": "Box2",
+        "input": "Width",
+        "name": "d6",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 12.5
+      },
+      "d7": {
+        "comment": "",
+        "display_value": 5.0,
+        "error": null,
+        "expression": "5",
+        "favorite": false,
+        "feature": "Box2",
+        "input": "Height",
+        "name": "d7",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 5.0
+      },
+      "d8": {
         "comment": "",
         "display_value": 0.0,
         "error": null,
         "expression": "0",
         "favorite": false,
-        "feature": "Extrude2",
-        "input": "Distance",
-        "name": "d9",
+        "feature": "Move1",
+        "input": "X distance",
+        "name": "d8",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 0.0
       },
-      "d10": {
+      "d9": {
         "comment": "",
-        "display_value": 2.0,
+        "display_value": -121.75,
         "error": null,
-        "expression": "2",
+        "expression": "-121.75",
         "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Quantity",
-        "name": "d10",
-        "source": "feature",
-        "unit": "",
-        "used_by": [],
-        "uses": [],
-        "value": 2.0
-      },
-      "d11": {
-        "comment": "",
-        "display_value": 75.0,
-        "error": null,
-        "expression": "75",
-        "favorite": false,
-        "feature": "RectangularPattern1",
-        "input": "Spacing",
-        "name": "d11",
+        "feature": "Move1",
+        "input": "Y distance",
+        "name": "d9",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 75.0
+        "value": -121.75
+      },
+      "d10": {
+        "comment": "",
+        "display_value": 4.5,
+        "error": null,
+        "expression": "(((thickness_mm - 4 mm) + 1 mm) / 2)",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Z distance",
+        "name": "d10",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "thickness_mm"
+        ],
+        "value": 4.5
       }
     }
   },
-  "status": "passed"
+  "before_geometry": [
+    {
+      "name": "Box",
+      "closed": true,
+      "volume_mm3": 1285589.6991118435,
+      "minimum": [
+        -200.0,
+        -136.0,
+        -6.0
+      ],
+      "maximum": [
+        200.0,
+        136.0,
+        6.0
+      ]
+    }
+  ],
+  "edits": []
 }

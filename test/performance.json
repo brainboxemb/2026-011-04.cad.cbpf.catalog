@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "failed",
-  "source_sha": "ded6bf15403f03e7b222051335c6fcd675832978",
+  "source_sha": "7f469878108d6ed89a50e204e73610cca181b3ab",
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
     "snapshot": "step0159",
@@ -14,7 +14,7 @@
     "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
     "version": "0.61.0"
   },
-  "elapsed_seconds": 22.616795516000003,
+  "elapsed_seconds": 18.754650178999995,
   "workers": [
     {
       "worker": 1,
@@ -31,11 +31,15 @@
       "estimated_seconds": 8.0,
       "returncode": 1,
       "python_pid": 10,
-      "elapsed_seconds": 22.255665846999996,
+      "elapsed_seconds": 18.478979814,
       "process_starts": [
         {
           "role": "build",
-          "pid": 49
+          "pid": 32
+        },
+        {
+          "role": "verify",
+          "pid": 476
         }
       ],
       "error": "native subprocess failed"
@@ -54,16 +58,16 @@
       ],
       "estimated_seconds": 8.0,
       "returncode": 1,
-      "python_pid": 11,
-      "elapsed_seconds": 7.495744688000002,
+      "python_pid": 12,
+      "elapsed_seconds": 7.639644358000005,
       "process_starts": [
         {
           "role": "build",
-          "pid": 14
+          "pid": 34
         },
         {
           "role": "verify",
-          "pid": 30
+          "pid": 93
         }
       ],
       "error": "native subprocess failed"
@@ -80,19 +84,22 @@
         "nrk-support-panel"
       ],
       "estimated_seconds": 7.0,
-      "returncode": 1,
+      "returncode": 0,
       "python_pid": 13,
-      "elapsed_seconds": 13.176441955999998,
+      "elapsed_seconds": 11.322663654000003,
       "process_starts": [
         {
           "role": "build",
-          "pid": 43
+          "pid": 14
+        },
+        {
+          "role": "verify",
+          "pid": 42
         }
-      ],
-      "error": "native subprocess failed"
+      ]
     }
   ],
-  "verification": "focused",
+  "verification": "full",
   "requested_workers": 3,
   "actual_workers": 3,
   "scheduling_weights": {
@@ -126,7 +133,7 @@
   "environment": {
     "logical_cpu_count": 4,
     "cpu_affinity": 4,
-    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_max": "max"
   },
@@ -134,78 +141,78 @@
     {
       "id": "nrk",
       "status": "failed",
-      "elapsed_seconds": 18.29790793,
+      "elapsed_seconds": 15.319213257000001,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.004576665000001867,
+          "elapsed_seconds": 0.00461482600000096,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.21796244600000136,
+          "elapsed_seconds": 0.19482922899999977,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 12.995942619000004,
+          "elapsed_seconds": 11.620367029,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 1.5830703680000013,
+          "elapsed_seconds": 1.1294470779999983,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.029755710999999962,
+          "elapsed_seconds": 0.024634308999999632,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.23322099800000018,
+          "elapsed_seconds": 0.17758059300000184,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
           "count": 2,
-          "elapsed_seconds": 0.0016271830000036402,
+          "elapsed_seconds": 0.0017076179999975238,
           "failures": 0
         },
         "file.new": {
           "count": 1,
-          "elapsed_seconds": 0.0007369950000040149,
+          "elapsed_seconds": 0.0007585749999989844,
           "failures": 0
         },
         "parameters.list": {
           "count": 1,
-          "elapsed_seconds": 0.0005184480000011149,
+          "elapsed_seconds": 0.0004998040000003812,
           "failures": 0
         },
         "document.inspect": {
           "count": 1,
-          "elapsed_seconds": 0.0005458400000009078,
+          "elapsed_seconds": 0.0005195049999997536,
           "failures": 0
         },
         "component.list": {
           "count": 2,
-          "elapsed_seconds": 0.0028822399999981485,
+          "elapsed_seconds": 0.0027405370000010976,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.029602668999999082,
+          "elapsed_seconds": 0.024465395,
           "failures": 0
         },
         "assembly.mass_properties": {
           "count": 1,
-          "elapsed_seconds": 0.003644719000000407,
+          "elapsed_seconds": 0.0027888210000028835,
           "failures": 0
         },
         "inspect.interference": {
           "count": 1,
-          "elapsed_seconds": 2.162722631000001,
+          "elapsed_seconds": 1.3764762529999999,
           "failures": 0
         }
       }
@@ -213,650 +220,770 @@
     {
       "id": "nrk-base-panel",
       "status": "passed",
-      "elapsed_seconds": 1.1359391930000058,
+      "elapsed_seconds": 1.3263262059999974,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.005535270999999398,
+          "elapsed_seconds": 0.004087048999998899,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.08977103000000142,
+          "elapsed_seconds": 0.10643932200000705,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.04252932900000417,
+          "elapsed_seconds": 0.05159518399999996,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.11034830100000192,
+          "elapsed_seconds": 0.12842757399999982,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.001272085000003642,
+          "elapsed_seconds": 0.0023816160000009745,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.14322018099999667,
+          "elapsed_seconds": 0.1602219720000022,
           "failures": 0
         },
-        "baseline_parameter_verification": {
+        "parameter_verification": {
           "count": 1,
-          "elapsed_seconds": 0.004588801000004139,
+          "elapsed_seconds": 0.06963408400000048,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 2,
+          "elapsed_seconds": 0.01773297400000473,
+          "failures": 0
+        },
+        "parameter_edit": {
+          "count": 4,
+          "elapsed_seconds": 0.06480898600000984,
           "failures": 0
         },
         "focused_model_checks": {
           "count": 1,
-          "elapsed_seconds": 0.11873992299999969,
-          "failures": 0
-        },
-        "verify_document_reset_open": {
-          "count": 1,
-          "elapsed_seconds": 0.008570345999999063,
-          "failures": 0
-        },
-        "parameter_edit": {
-          "count": 3,
-          "elapsed_seconds": 0.056150020000011125,
+          "elapsed_seconds": 0.0795556869999956,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 4,
-          "elapsed_seconds": 0.0035820279999967397,
+          "count": 6,
+          "elapsed_seconds": 0.0055796959999909745,
           "failures": 0
         },
         "file.new": {
-          "count": 2,
-          "elapsed_seconds": 0.0018479179999957296,
+          "count": 3,
+          "elapsed_seconds": 0.0025643109999933245,
           "failures": 0
         },
         "parameters.list": {
-          "count": 12,
-          "elapsed_seconds": 0.0124436169999953,
+          "count": 15,
+          "elapsed_seconds": 0.011248713999989945,
           "failures": 0
         },
         "document.inspect": {
-          "count": 2,
-          "elapsed_seconds": 0.0012700309999971182,
+          "count": 3,
+          "elapsed_seconds": 0.0018029909999981442,
           "failures": 0
         },
         "component.list": {
-          "count": 2,
-          "elapsed_seconds": 0.0012004980000028809,
+          "count": 3,
+          "elapsed_seconds": 0.0015384229999995114,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0011802929999973344,
+          "elapsed_seconds": 0.0022263409999965234,
           "failures": 0
         },
         "doc.open": {
-          "count": 1,
-          "elapsed_seconds": 0.003194376000003274,
+          "count": 2,
+          "elapsed_seconds": 0.006938933999990127,
           "failures": 0
         },
         "parameters.change": {
-          "count": 3,
-          "elapsed_seconds": 0.056119622999993624,
+          "count": 4,
+          "elapsed_seconds": 0.06474106199999596,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-detached-panel",
-      "status": "failed",
-      "elapsed_seconds": 1.6238891810000027,
+      "status": "passed",
+      "elapsed_seconds": 0.9146246299999987,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.0063600000000008095,
+          "elapsed_seconds": 0.004164275999997358,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.10677445099999971,
+          "elapsed_seconds": 0.07522944000000109,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.11146632900000242,
+          "elapsed_seconds": 0.07008650699999919,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.2219293910000033,
+          "elapsed_seconds": 0.09965069500000112,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0019591849999969213,
+          "elapsed_seconds": 0.001355396000001008,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.18744919299999907,
+          "elapsed_seconds": 0.1270067889999993,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.033175679000002845,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.008665671000002817,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.002477762000005157,
+          "count": 4,
+          "elapsed_seconds": 0.0029876410000042597,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0007705440000052022,
+          "count": 2,
+          "elapsed_seconds": 0.0014058080000012296,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0007692639999987705,
+          "count": 4,
+          "elapsed_seconds": 0.0022242629999880137,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0008278780000026131,
+          "count": 2,
+          "elapsed_seconds": 0.000863179000006653,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0007881170000061388,
+          "count": 2,
+          "elapsed_seconds": 0.0007962969999937286,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0018036370000018564,
+          "elapsed_seconds": 0.0012402720000039835,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.004641206000002285,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-fastener-rail",
-      "status": "failed",
-      "elapsed_seconds": 0.7198258009999989,
+      "status": "passed",
+      "elapsed_seconds": 0.5945163159999964,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.06971678499999712,
+          "elapsed_seconds": 0.07039736900000548,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.025363604000006035,
+          "elapsed_seconds": 0.019365424000000075,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.3369918360000028,
+          "elapsed_seconds": 0.2730612340000036,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.1470398209999999,
+          "elapsed_seconds": 0.09807597900000076,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.002206567999998299,
+          "elapsed_seconds": 0.0020148619999957873,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.1344182170000039,
+          "elapsed_seconds": 0.08241537399999999,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.04510214700000148,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.011206190000002891,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.004419991999995432,
+          "count": 4,
+          "elapsed_seconds": 0.004757812999997668,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.06248576599999467,
+          "count": 2,
+          "elapsed_seconds": 0.06597906900000794,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.000678860999997255,
+          "count": 4,
+          "elapsed_seconds": 0.002135933999994677,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0006423899999958849,
+          "count": 2,
+          "elapsed_seconds": 0.0008208490000001234,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0005944169999949622,
+          "count": 2,
+          "elapsed_seconds": 0.0007354190000015137,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.002069347999999138,
+          "elapsed_seconds": 0.001903935000001411,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.007266690999998104,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-inclined-sheet",
-      "status": "failed",
-      "elapsed_seconds": 0.3863838679999958,
+      "status": "passed",
+      "elapsed_seconds": 0.28930623699999813,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.007191124000001992,
+          "elapsed_seconds": 0.004745466999999337,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.04538095299999867,
+          "elapsed_seconds": 0.030110182000001373,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.012911801000001333,
+          "elapsed_seconds": 0.00924341300000009,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.11389575500000149,
+          "elapsed_seconds": 0.0787410510000015,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.002611057999999389,
+          "elapsed_seconds": 0.001316678000002014,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.198053539,
+          "elapsed_seconds": 0.1511689879999949,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.010179530999998576,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.006558304000002124,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.002286058999999341,
+          "count": 4,
+          "elapsed_seconds": 0.0030439240000035284,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0012666510000016729,
+          "count": 2,
+          "elapsed_seconds": 0.002221747000000107,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.000893993999994791,
+          "count": 4,
+          "elapsed_seconds": 0.002120960999988597,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0008735139999984654,
+          "count": 2,
+          "elapsed_seconds": 0.0009721979999994801,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0008418570000046088,
+          "count": 2,
+          "elapsed_seconds": 0.0009504489999940802,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0024565639999991618,
+          "elapsed_seconds": 0.0011686939999933088,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.0016540259999970885,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-left-front-handle-bracket",
-      "status": "failed",
-      "elapsed_seconds": 0.7245951959999957,
+      "status": "passed",
+      "elapsed_seconds": 0.5199211250000033,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.0068745579999998085,
+          "elapsed_seconds": 0.003973086999998543,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.0453477869999972,
+          "elapsed_seconds": 0.02445668800000078,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.30138623399999886,
+          "elapsed_seconds": 0.19280316000000397,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.19262782700000258,
+          "elapsed_seconds": 0.13017097000000177,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0028787620000017,
+          "elapsed_seconds": 0.002170325999998113,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.167693811999996,
+          "elapsed_seconds": 0.11738646299999544,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.042601983000004395,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.01560571099999919,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0023090070000009177,
+          "count": 4,
+          "elapsed_seconds": 0.0026768190000012737,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.001098933999998053,
+          "count": 2,
+          "elapsed_seconds": 0.0022913290000019515,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0007811819999972158,
+          "count": 4,
+          "elapsed_seconds": 0.0026660639999889213,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0011494419999991123,
+          "count": 2,
+          "elapsed_seconds": 0.000945216000005189,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.000816904000004115,
+          "count": 2,
+          "elapsed_seconds": 0.0008766130000026351,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0027330039999995392,
+          "elapsed_seconds": 0.002020680999997637,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.010495583000000863,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-left-rear-handle-bracket",
-      "status": "failed",
-      "elapsed_seconds": 0.3800673020000005,
+      "status": "passed",
+      "elapsed_seconds": 0.30294392700000117,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.0066474339999942345,
+          "elapsed_seconds": 0.005853227999999433,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.026226524999998446,
+          "elapsed_seconds": 0.019344857999996634,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.0755459209999998,
+          "elapsed_seconds": 0.059647867999998994,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.14730887800000403,
+          "elapsed_seconds": 0.10814357000000285,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.001830564999998785,
+          "elapsed_seconds": 0.0016080669999993802,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.11763492499999728,
+          "elapsed_seconds": 0.08813565100000176,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.016311678000000995,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.00797985900000242,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0021696520000062947,
+          "count": 4,
+          "elapsed_seconds": 0.003209905999995044,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0018233759999972676,
+          "count": 2,
+          "elapsed_seconds": 0.003268724999998085,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006248529999979269,
+          "count": 4,
+          "elapsed_seconds": 0.0017942990000108239,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0005845450000023789,
+          "count": 2,
+          "elapsed_seconds": 0.0007846859999958156,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006102940000047852,
+          "count": 2,
+          "elapsed_seconds": 0.0007248249999918244,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0017136700000008886,
+          "elapsed_seconds": 0.001497320999995111,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.0038525670000026935,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-left-side-panel",
-      "status": "failed",
-      "elapsed_seconds": 2.2978249579999996,
+      "status": "passed",
+      "elapsed_seconds": 2.0101735450000007,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.005058726000001457,
+          "elapsed_seconds": 0.004802198999996676,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.04702310300000079,
+          "elapsed_seconds": 0.0429921669999942,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 1.5404752039999963,
+          "elapsed_seconds": 1.0739720100000056,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.44658264499999945,
+          "elapsed_seconds": 0.49150437600000174,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.008149471999999491,
+          "elapsed_seconds": 0.005263042999999357,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.2349559410000026,
+          "elapsed_seconds": 0.19859210900000335,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.180707163000001,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.03766459599999905,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.001519461000000888,
+          "count": 4,
+          "elapsed_seconds": 0.003370803000002809,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0010397719999986066,
+          "count": 2,
+          "elapsed_seconds": 0.0020127000000016437,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0005579839999967362,
+          "count": 4,
+          "elapsed_seconds": 0.0027877050000029158,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0005767070000004537,
+          "count": 2,
+          "elapsed_seconds": 0.0010554189999965047,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006049809999950639,
+          "count": 2,
+          "elapsed_seconds": 0.0010006660000030365,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.00799863200000317,
+          "elapsed_seconds": 0.005117785000003039,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.0324915579999967,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-left-stepped-cover",
-      "status": "failed",
-      "elapsed_seconds": 0.6645415280000009,
+      "status": "passed",
+      "elapsed_seconds": 0.5084853609999982,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.008695792000004587,
+          "elapsed_seconds": 0.006724960999996199,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.0522993189999994,
+          "elapsed_seconds": 0.02852799299999731,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.14958010000000144,
+          "elapsed_seconds": 0.12415176900000091,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.20134378499999883,
+          "elapsed_seconds": 0.129509573,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0021643059999973957,
+          "elapsed_seconds": 0.0016240719999984776,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.24411372300000522,
+          "elapsed_seconds": 0.18213198700000532,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.03095747100000068,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.01145807999999704,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0025466570000034494,
+          "count": 4,
+          "elapsed_seconds": 0.003433868000001894,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0027991679999956887,
+          "count": 2,
+          "elapsed_seconds": 0.004235938999997302,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0008136940000014192,
+          "count": 4,
+          "elapsed_seconds": 0.0030199490000129003,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0008002339999961805,
+          "count": 2,
+          "elapsed_seconds": 0.001108768999998233,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0007428790000005847,
+          "count": 2,
+          "elapsed_seconds": 0.0010275270000050796,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0020216469999994047,
+          "elapsed_seconds": 0.0014784120000044254,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.005823524000000191,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-left-upper-handle-panel",
-      "status": "failed",
-      "elapsed_seconds": 0.6375415349999969,
+      "status": "passed",
+      "elapsed_seconds": 0.5109046760000027,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.005745130000001097,
+          "elapsed_seconds": 0.004681208000000936,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.03245530400000263,
+          "elapsed_seconds": 0.02135025500000154,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.23038555200000133,
+          "elapsed_seconds": 0.18338108599999714,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.17928020499999775,
+          "elapsed_seconds": 0.12903535299999902,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0021269719999992276,
+          "elapsed_seconds": 0.0020003200000004995,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.18310278799999935,
+          "elapsed_seconds": 0.1366759590000015,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.029466989999995974,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.010034369999999626,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.001805568000001756,
+          "count": 4,
+          "elapsed_seconds": 0.002773326000003351,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0014325389999996219,
+          "count": 2,
+          "elapsed_seconds": 0.0023565569999988156,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006410240000036538,
+          "count": 4,
+          "elapsed_seconds": 0.00213405200000949,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0005626889999987839,
+          "count": 2,
+          "elapsed_seconds": 0.0007386460000020634,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0005904280000024187,
+          "count": 2,
+          "elapsed_seconds": 0.0007435830000019905,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.001993355999999835,
+          "elapsed_seconds": 0.0018859070000019074,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.0062626950000037596,
           "failures": 0
         }
       }
@@ -864,926 +991,1117 @@
     {
       "id": "nrk-lower-cross-panel",
       "status": "failed",
-      "elapsed_seconds": 0.9804574529999996,
+      "elapsed_seconds": 0.9742446340000015,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.014638184999995474,
+          "elapsed_seconds": 0.023622328000001858,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.029844011999998088,
+          "elapsed_seconds": 0.031856868000005534,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.2782607690000063,
+          "elapsed_seconds": 0.24394299600000124,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.16334486800000292,
+          "elapsed_seconds": 0.16666016600000688,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0019295709999980204,
+          "elapsed_seconds": 0.002554866000004097,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.16208435499999752,
+          "elapsed_seconds": 0.15140387600000338,
           "failures": 0
         },
-        "baseline_parameter_verification": {
+        "parameter_verification": {
           "count": 1,
-          "elapsed_seconds": 0.0025288669999952162,
+          "elapsed_seconds": 0.05999328099999701,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 2,
+          "elapsed_seconds": 0.028190313999999717,
           "failures": 0
         },
         "focused_model_checks": {
           "count": 1,
-          "elapsed_seconds": 0.3224555859999967,
+          "elapsed_seconds": 0.2738041909999964,
           "failures": 1
-        },
-        "verify_document_reset_open": {
-          "count": 1,
-          "elapsed_seconds": 0.012002051999999708,
-          "failures": 0
         },
         "parameter_edit": {
           "count": 1,
-          "elapsed_seconds": 0.25811998900000077,
+          "elapsed_seconds": 0.19692318799999953,
+          "failures": 0
+        }
+      },
+      "direct_rpc": {
+        "document.revision": {
+          "count": 6,
+          "elapsed_seconds": 0.006239227999991215,
+          "failures": 0
+        },
+        "file.new": {
+          "count": 3,
+          "elapsed_seconds": 0.015959982000005368,
+          "failures": 0
+        },
+        "parameters.list": {
+          "count": 9,
+          "elapsed_seconds": 0.011859901000015327,
+          "failures": 0
+        },
+        "document.inspect": {
+          "count": 3,
+          "elapsed_seconds": 0.0016492699999943738,
+          "failures": 0
+        },
+        "component.list": {
+          "count": 3,
+          "elapsed_seconds": 0.0015236690000008934,
+          "failures": 0
+        },
+        "file.export": {
+          "count": 1,
+          "elapsed_seconds": 0.0023867729999977882,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 2,
+          "elapsed_seconds": 0.013262209999993502,
+          "failures": 0
+        },
+        "parameters.change": {
+          "count": 1,
+          "elapsed_seconds": 0.19690750499999865,
+          "failures": 0
+        },
+        "model.faces": {
+          "count": 1,
+          "elapsed_seconds": 0.024246621000003188,
+          "failures": 0
+        },
+        "view.pick": {
+          "count": 1,
+          "elapsed_seconds": 0.00516921300000206,
+          "failures": 0,
+          "items": 8
+        }
+      }
+    },
+    {
+      "id": "nrk-perforated-panel",
+      "status": "passed",
+      "elapsed_seconds": 6.460480817000004,
+      "phases": {
+        "build_document_reset": {
+          "count": 1,
+          "elapsed_seconds": 0.006371862999998257,
+          "failures": 0
+        },
+        "load_model": {
+          "count": 1,
+          "elapsed_seconds": 0.06397886900000316,
+          "failures": 0
+        },
+        "execute_model": {
+          "count": 1,
+          "elapsed_seconds": 5.102728621999994,
+          "failures": 0
+        },
+        "measure_save": {
+          "count": 1,
+          "elapsed_seconds": 0.6685489830000009,
+          "failures": 0
+        },
+        "export_step": {
+          "count": 1,
+          "elapsed_seconds": 0.008652010999995241,
+          "failures": 0
+        },
+        "snapshot": {
+          "count": 1,
+          "elapsed_seconds": 0.1986647029999986,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.3997881060000026,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.15385669799999846,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
           "count": 4,
-          "elapsed_seconds": 0.004298893000004966,
+          "elapsed_seconds": 0.0036668979999987528,
           "failures": 0
         },
         "file.new": {
           "count": 2,
-          "elapsed_seconds": 0.0093457140000055,
+          "elapsed_seconds": 0.003945827999991991,
           "failures": 0
         },
         "parameters.list": {
-          "count": 8,
-          "elapsed_seconds": 0.007068893000003129,
+          "count": 4,
+          "elapsed_seconds": 0.004154868000000533,
           "failures": 0
         },
         "document.inspect": {
           "count": 2,
-          "elapsed_seconds": 0.001407585999999128,
+          "elapsed_seconds": 0.001023660999997844,
           "failures": 0
         },
         "component.list": {
           "count": 2,
-          "elapsed_seconds": 0.0014062280000004534,
+          "elapsed_seconds": 0.0010072649999983696,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0018136129999959394,
+          "elapsed_seconds": 0.00849461199999979,
           "failures": 0
         },
         "doc.open": {
           "count": 1,
-          "elapsed_seconds": 0.006850045000000193,
-          "failures": 0
-        },
-        "parameters.change": {
-          "count": 1,
-          "elapsed_seconds": 0.2581052179999972,
-          "failures": 0
-        }
-      }
-    },
-    {
-      "id": "nrk-perforated-panel",
-      "status": "failed",
-      "elapsed_seconds": 6.551103957999999,
-      "phases": {
-        "build_document_reset": {
-          "count": 1,
-          "elapsed_seconds": 0.00776266899999456,
-          "failures": 0
-        },
-        "load_model": {
-          "count": 1,
-          "elapsed_seconds": 0.08880435400000408,
-          "failures": 0
-        },
-        "execute_model": {
-          "count": 1,
-          "elapsed_seconds": 5.409866405999999,
-          "failures": 0
-        },
-        "measure_save": {
-          "count": 1,
-          "elapsed_seconds": 0.7960126810000006,
-          "failures": 0
-        },
-        "export_step": {
-          "count": 1,
-          "elapsed_seconds": 0.010366207999993549,
-          "failures": 0
-        },
-        "snapshot": {
-          "count": 1,
-          "elapsed_seconds": 0.22449471899999907,
-          "failures": 0
-        }
-      },
-      "direct_rpc": {
-        "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.001985307000005321,
-          "failures": 0
-        },
-        "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0022780749999995464,
-          "failures": 0
-        },
-        "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0008609200000009309,
-          "failures": 0
-        },
-        "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0008608260000002588,
-          "failures": 0
-        },
-        "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0008187370000030114,
-          "failures": 0
-        },
-        "file.export": {
-          "count": 1,
-          "elapsed_seconds": 0.01021160099999463,
+          "elapsed_seconds": 0.1479392869999998,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-rear-panel",
-      "status": "failed",
-      "elapsed_seconds": 0.4058292570000006,
+      "status": "passed",
+      "elapsed_seconds": 0.3100238579999939,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.007575799000001382,
+          "elapsed_seconds": 0.006192869999999573,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.024353204000000517,
+          "elapsed_seconds": 0.018729469000000165,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.044106972999998106,
+          "elapsed_seconds": 0.038014425000000074,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.15408459499999339,
+          "elapsed_seconds": 0.10022902000000045,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0015810859999945137,
+          "elapsed_seconds": 0.0013673350000047435,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.17095502600000145,
+          "elapsed_seconds": 0.12805548400000077,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.014278598000004195,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.006611282000001495,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0024664520000001744,
+          "count": 4,
+          "elapsed_seconds": 0.0032750749999976847,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0023400910000006547,
+          "count": 2,
+          "elapsed_seconds": 0.003709460000003162,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006611129999996024,
+          "count": 4,
+          "elapsed_seconds": 0.001832946000007496,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.000670381999995584,
+          "count": 2,
+          "elapsed_seconds": 0.0007804180000050565,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006073979999996482,
+          "count": 2,
+          "elapsed_seconds": 0.0007016099999930248,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0014546339999981228,
+          "elapsed_seconds": 0.001247343999999373,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.0024887269999993578,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-right-cover-insert",
-      "status": "failed",
-      "elapsed_seconds": 0.5120134519999979,
+      "status": "passed",
+      "elapsed_seconds": 0.5775796440000036,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.010827972999997826,
+          "elapsed_seconds": 0.008653816999995456,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.058418465000002584,
+          "elapsed_seconds": 0.03394372399999668,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.10194492499999797,
+          "elapsed_seconds": 0.08487578500000126,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.14803161799999742,
+          "elapsed_seconds": 0.18597937399999864,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.002437507999999866,
+          "elapsed_seconds": 0.004479972999995141,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.18509889999999984,
+          "elapsed_seconds": 0.20321662799999984,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.04347422499999709,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.020058738999999548,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0030688039999944294,
+          "count": 4,
+          "elapsed_seconds": 0.005722883999993655,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.002389677000003587,
+          "count": 2,
+          "elapsed_seconds": 0.011180146999997476,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0009375939999998195,
+          "count": 4,
+          "elapsed_seconds": 0.0041546819999993545,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.001440219999999215,
+          "count": 2,
+          "elapsed_seconds": 0.0015549779999872726,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0012051409999997986,
+          "count": 2,
+          "elapsed_seconds": 0.0009929600000049277,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.002324221999998599,
+          "elapsed_seconds": 0.004316705999997339,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.003921028000000604,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-right-front-handle-bracket",
-      "status": "failed",
-      "elapsed_seconds": 0.5431641280000008,
+      "status": "passed",
+      "elapsed_seconds": 0.5126385550000023,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.02201159999999902,
+          "elapsed_seconds": 0.025736469999998235,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.051049067000001,
+          "elapsed_seconds": 0.03605870100000175,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.18250075699999968,
+          "elapsed_seconds": 0.15402583400000225,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.12123353000000492,
+          "elapsed_seconds": 0.12840925599999764,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0029726369999991675,
+          "elapsed_seconds": 0.0026688879999952064,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.15518234799999675,
+          "elapsed_seconds": 0.10233139999999707,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.05682005999999973,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.03269704600000267,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.002731621000002349,
+          "count": 4,
+          "elapsed_seconds": 0.00616127000000688,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.01623595000000222,
+          "count": 2,
+          "elapsed_seconds": 0.04053060099999328,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0007303289999995854,
+          "count": 4,
+          "elapsed_seconds": 0.0027313829999968675,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0006946930000069074,
+          "count": 2,
+          "elapsed_seconds": 0.0009573359999990316,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0007210130000032677,
+          "count": 2,
+          "elapsed_seconds": 0.0009289019999982884,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0028487679999997795,
+          "elapsed_seconds": 0.0025190530000003264,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.007102361000001167,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-right-rear-handle-bracket",
-      "status": "failed",
-      "elapsed_seconds": 0.3831132390000036,
+      "status": "passed",
+      "elapsed_seconds": 0.28871243100000044,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.005894005999998342,
+          "elapsed_seconds": 0.004186651000004815,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.02642926299999715,
+          "elapsed_seconds": 0.01913663299999513,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.07865092899999837,
+          "elapsed_seconds": 0.05369608199999476,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.1367156040000026,
+          "elapsed_seconds": 0.09604592499999853,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.001878828000002386,
+          "elapsed_seconds": 0.0015012060000003657,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.12939612499999953,
+          "elapsed_seconds": 0.09555689600000505,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.014968160000002229,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.006795009999997603,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0018158979999967073,
+          "count": 4,
+          "elapsed_seconds": 0.002703271999990875,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0013184020000025498,
+          "count": 2,
+          "elapsed_seconds": 0.002046691000003875,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006740040000039471,
+          "count": 4,
+          "elapsed_seconds": 0.0017508340000063072,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0006557379999989621,
+          "count": 2,
+          "elapsed_seconds": 0.0007355409999973972,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006332970000002547,
+          "count": 2,
+          "elapsed_seconds": 0.0006996959999980845,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0017428859999952806,
+          "elapsed_seconds": 0.0013774499999996692,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.0030501549999968347,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-right-recessed-cover",
-      "status": "failed",
-      "elapsed_seconds": 1.073805010000001,
+      "status": "passed",
+      "elapsed_seconds": 1.1724741250000008,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.01062031499999705,
+          "elapsed_seconds": 0.010483255000004021,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.06221512699999465,
+          "elapsed_seconds": 0.04799868500000315,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.4751768789999957,
+          "elapsed_seconds": 0.49235512599999964,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.2950347089999994,
+          "elapsed_seconds": 0.2810045500000058,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0036974530000009054,
+          "elapsed_seconds": 0.009907525999999223,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.2206198280000038,
+          "elapsed_seconds": 0.2143690030000016,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.10020181599999489,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.022074822000000438,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.005246305999996537,
+          "count": 4,
+          "elapsed_seconds": 0.004112960000007604,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.001934114000000875,
+          "count": 2,
+          "elapsed_seconds": 0.004521565000004557,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.000807401999999513,
+          "count": 4,
+          "elapsed_seconds": 0.0033603229999954465,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0008196809999958532,
+          "count": 2,
+          "elapsed_seconds": 0.0027563999999955513,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0008597929999965004,
+          "count": 2,
+          "elapsed_seconds": 0.0013557669999997302,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.003540624999999409,
+          "elapsed_seconds": 0.009751389000001609,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.01720205699999866,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-right-side-panel",
-      "status": "failed",
-      "elapsed_seconds": 2.516439079999998,
+      "status": "passed",
+      "elapsed_seconds": 1.9206481379999971,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.007406443000000706,
+          "elapsed_seconds": 0.007009801000002369,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.05913917299999838,
+          "elapsed_seconds": 0.039795031000004144,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 1.8394881350000034,
+          "elapsed_seconds": 1.264371128999997,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.3837015980000018,
+          "elapsed_seconds": 0.30082843399999604,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0071858439999985535,
+          "elapsed_seconds": 0.005515918000000397,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.20433857599999783,
+          "elapsed_seconds": 0.16741301799999775,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.12458399200000514,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.0271749899999989,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0019876349999989884,
+          "count": 4,
+          "elapsed_seconds": 0.0035801910000046178,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.002290572999996243,
+          "count": 2,
+          "elapsed_seconds": 0.004218352999998842,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0007479160000016805,
+          "count": 4,
+          "elapsed_seconds": 0.0027959139999964577,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0007638669999963099,
+          "count": 2,
+          "elapsed_seconds": 0.0009028389999983233,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006971379999995975,
+          "count": 2,
+          "elapsed_seconds": 0.0008907900000068025,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.00702460800000182,
+          "elapsed_seconds": 0.00536299699999887,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.02232582900000324,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-right-upper-handle-panel",
-      "status": "failed",
-      "elapsed_seconds": 1.0010292300000003,
+      "status": "passed",
+      "elapsed_seconds": 0.7990160270000004,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.0060408009999974865,
+          "elapsed_seconds": 0.004607337000003042,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.030956258999999875,
+          "elapsed_seconds": 0.023371496999999408,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.5791616260000012,
+          "elapsed_seconds": 0.4559182859999993,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.21523665800000202,
+          "elapsed_seconds": 0.1413065400000022,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0024917360000031863,
+          "elapsed_seconds": 0.0022296620000048506,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.15920856600000377,
+          "elapsed_seconds": 0.11720017799999738,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.0490234570000041,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.014199015999999176,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0019551019999966,
+          "count": 4,
+          "elapsed_seconds": 0.002821326999999485,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0014326189999991357,
+          "count": 2,
+          "elapsed_seconds": 0.002353190000000893,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.000628595999998538,
+          "count": 4,
+          "elapsed_seconds": 0.002137404000009724,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0006127509999984682,
+          "count": 2,
+          "elapsed_seconds": 0.0007170420000051081,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0006312840000006759,
+          "count": 2,
+          "elapsed_seconds": 0.0006898809999995592,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.002360109999997917,
+          "elapsed_seconds": 0.002113676999996983,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.010535282000006418,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-stepped-block",
-      "status": "failed",
-      "elapsed_seconds": 0.6137520859999981,
+      "status": "passed",
+      "elapsed_seconds": 0.6587637960000023,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.008166662999997243,
+          "elapsed_seconds": 0.012391174999997645,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.028723653000000127,
+          "elapsed_seconds": 0.03929296700000151,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.14855761399999778,
+          "elapsed_seconds": 0.15868750699999623,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.17040571200000443,
+          "elapsed_seconds": 0.16500967400000377,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0030943479999976375,
+          "elapsed_seconds": 0.002067145000005155,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.24673904599999474,
+          "elapsed_seconds": 0.23667663599999855,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.03764639799999969,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.02708671799999962,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.001967478000004519,
+          "count": 4,
+          "elapsed_seconds": 0.006134430999992446,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0036067979999998556,
+          "count": 2,
+          "elapsed_seconds": 0.012006664000004719,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.000595864999993978,
+          "count": 4,
+          "elapsed_seconds": 0.004014701000009779,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0006470479999975964,
+          "count": 2,
+          "elapsed_seconds": 0.002054481000008934,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.000609687000000747,
+          "count": 2,
+          "elapsed_seconds": 0.0017681990000042447,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0029558460000060904,
+          "elapsed_seconds": 0.0019282049999986839,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.013486106999998526,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-support-panel",
-      "status": "failed",
-      "elapsed_seconds": 0.5361793719999994,
+      "status": "passed",
+      "elapsed_seconds": 0.4541412420000057,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.012133965000003855,
+          "elapsed_seconds": 0.015914684999998485,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.025019303000000548,
+          "elapsed_seconds": 0.021862758999994014,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.07047952899999643,
+          "elapsed_seconds": 0.06109914999999688,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.2095544000000018,
+          "elapsed_seconds": 0.15629758899999757,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.002873528000002068,
+          "elapsed_seconds": 0.0016112280000015744,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.21041945800000406,
+          "elapsed_seconds": 0.16716354000000422,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.024089290999995683,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.013613845000001845,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.002534436000011908,
+          "count": 4,
+          "elapsed_seconds": 0.005768770999992512,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.007128144999995811,
+          "count": 2,
+          "elapsed_seconds": 0.013318783999991979,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0005907839999963471,
+          "count": 4,
+          "elapsed_seconds": 0.002243085000003475,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0005718479999998749,
+          "count": 2,
+          "elapsed_seconds": 0.0029166670000009276,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0005415480000010575,
+          "count": 2,
+          "elapsed_seconds": 0.0008471310000004451,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.00270114699999624,
+          "elapsed_seconds": 0.001472489000001076,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.0038870280000011803,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-upper-cross-panel",
-      "status": "failed",
-      "elapsed_seconds": 0.3986755680000016,
+      "status": "passed",
+      "elapsed_seconds": 0.31471404599999886,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.009270257000004278,
+          "elapsed_seconds": 0.008666124999997749,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.03508474099999859,
+          "elapsed_seconds": 0.0209233839999996,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.12765885499999996,
+          "elapsed_seconds": 0.09290099600000445,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.11272958699999691,
+          "elapsed_seconds": 0.08241139200000447,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0019028030000001195,
+          "elapsed_seconds": 0.0018054920000025731,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.10792114899999916,
+          "elapsed_seconds": 0.07958768499999991,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.02434197699999885,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.009369825000000276,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0026490489999986266,
+          "count": 4,
+          "elapsed_seconds": 0.0037425520000056167,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.004105963999997186,
+          "count": 2,
+          "elapsed_seconds": 0.006739170000003014,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.000630073000003506,
+          "count": 4,
+          "elapsed_seconds": 0.002007574999993267,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0005721369999989179,
+          "count": 2,
+          "elapsed_seconds": 0.0007851840000085986,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0005814330000006862,
+          "count": 2,
+          "elapsed_seconds": 0.0007582440000035717,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0017970480000002453,
+          "elapsed_seconds": 0.0016769890000034593,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.003959669000003885,
           "failures": 0
         }
       }
     },
     {
       "id": "nrk-upper-panel",
-      "status": "failed",
-      "elapsed_seconds": 0.4805208929999978,
+      "status": "passed",
+      "elapsed_seconds": 0.6041332269999984,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.008224306000002457,
+          "elapsed_seconds": 0.00843437200000352,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.042981519000001356,
+          "elapsed_seconds": 0.033671757999997,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.06272680300000388,
+          "elapsed_seconds": 0.1763123059999998,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.17619483000000002,
+          "elapsed_seconds": 0.13493375399999508,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0017734289999964403,
+          "elapsed_seconds": 0.0020630739999987213,
           "failures": 0
         },
         "snapshot": {
           "count": 1,
-          "elapsed_seconds": 0.18383046399999614,
+          "elapsed_seconds": 0.2010935730000014,
+          "failures": 0
+        },
+        "parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.038339073000003054,
+          "failures": 0
+        },
+        "verify_document_reset_open": {
+          "count": 1,
+          "elapsed_seconds": 0.022694076999997037,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 2,
-          "elapsed_seconds": 0.0029743510000059814,
+          "count": 4,
+          "elapsed_seconds": 0.010427089000003775,
           "failures": 0
         },
         "file.new": {
-          "count": 1,
-          "elapsed_seconds": 0.0017939310000016917,
+          "count": 2,
+          "elapsed_seconds": 0.008549875999996459,
           "failures": 0
         },
         "parameters.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0008410419999975716,
+          "count": 4,
+          "elapsed_seconds": 0.0032164349999987962,
           "failures": 0
         },
         "document.inspect": {
-          "count": 1,
-          "elapsed_seconds": 0.0008468790000009108,
+          "count": 2,
+          "elapsed_seconds": 0.0036074049999967883,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.0007460510000001364,
+          "count": 2,
+          "elapsed_seconds": 0.0011771269999982792,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0016142220000006091,
+          "elapsed_seconds": 0.0019169839999975125,
+          "failures": 0
+        },
+        "doc.open": {
+          "count": 1,
+          "elapsed_seconds": 0.0039283899999986716,
           "failures": 0
         }
       }
