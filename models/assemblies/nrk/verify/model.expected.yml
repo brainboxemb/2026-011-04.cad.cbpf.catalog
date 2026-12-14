@@ -1,5 +1,5 @@
 # Nominal expectations measured independently from the Onshape STEP.
-# Only the five identified reference solids are included at this checkpoint.
+# Only the eight identified reference solids are included at this checkpoint.
 tolerance_mm: 0.001
 tolerance_mm3: 0.01
 unordered_bodies: true
@@ -29,6 +29,20 @@ bodies:
     minimum: [-200, -13.5, -609.831799854]
     maximum: [199, -1.5, -69.831799854]
     volume_mm3: 2585193.696914059
+  # Solids 1 and 2 — linked profiled supports
+  - closed: true
+    minimum: [130, 22.25, 153]
+    maximum: [200, 34.25, 213]
+    volume_mm3: 33621.898845229
+  - closed: true
+    minimum: [-200, 22.25, 153]
+    maximum: [-130, 34.25, 213]
+    volume_mm3: 33621.898845229
+  # Solid 13 — recessed fastener rail
+  - closed: true
+    minimum: [-200, 0, 12]
+    maximum: [200, 12, 42]
+    volume_mm3: 143568.146956980
 parameters:
   panel_width_mm: {unit: mm, value: 400}
   panel_thickness_mm: {unit: mm, value: 12}
