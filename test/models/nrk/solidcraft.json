@@ -2479,21 +2479,20 @@
         "command": "sketch.slot.center_to_center",
         "params": {
           "p0": [
-            129,
+            "((panel_width_mm / 2) - 71 mm)",
             -61.5
           ],
           "p1": [
-            181,
+            "((panel_width_mm / 2) - 19 mm)",
             -61.5
           ],
           "width": 8.0,
           "connect": false
         },
         "dimensions": {
-          "width": 8.0,
-          "length": 52.0
+          "width": 8.0
         },
-        "locate": true
+        "locate": false
       }
     },
     {
@@ -11773,46 +11772,12 @@
         "occurrence": 31,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             1.0,
             0.0,
             0.0,
-            0
-          ],
-          [
-            0.0,
-            0.0,
-            -1.0,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 31,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            165
+            "((panel_width_mm / 2) - 35 mm)"
           ],
           [
             0.0,
@@ -11832,7 +11797,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -11841,12 +11807,12 @@
         "occurrence": 245,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             -1.0,
             0.0,
             0.0,
-            165
+            "(35 mm - (panel_width_mm / 2))"
           ],
           [
             0.0,
@@ -11866,41 +11832,8 @@
             0,
             1
           ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 245,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            -1.0,
-            0.0,
-            0.0,
-            -165
-          ],
-          [
-            0.0,
-            0.0,
-            -1.0,
-            28.25
-          ],
-          [
-            0.0,
-            -1.0,
-            0.0,
-            183
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12147,46 +12080,12 @@
         "occurrence": 111,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             0.8660254037844387,
             0.0,
             0.49999999999999994,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            -0.49999999999999994,
-            0.0,
-            0.8660254037844387,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 111,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            0.8660254037844387,
-            0.0,
-            0.49999999999999994,
-            161.6570945882
+            "(161.6570945882 mm + ((panel_width_mm / 2) - 200 mm))"
           ],
           [
             0.0,
@@ -12206,7 +12105,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12215,12 +12115,12 @@
         "occurrence": 115,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             0.0,
             0.0,
             1.0,
-            0
+            "((-(panel_width_mm / 2)) - 2 mm)"
           ],
           [
             1.0,
@@ -12240,41 +12140,8 @@
             0,
             1
           ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 115,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            0.0,
-            0.0,
-            1.0,
-            -202
-          ],
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12283,12 +12150,12 @@
         "occurrence": 128,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             0.0,
             0.0,
             1.0,
-            0
+            "((panel_width_mm / 2) + 2 mm)"
           ],
           [
             1.0,
@@ -12308,41 +12175,8 @@
             0,
             1
           ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 128,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            0.0,
-            0.0,
-            1.0,
-            202
-          ],
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12351,46 +12185,12 @@
         "occurrence": 143,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             0.8660254037844387,
             0.0,
             -0.49999999999999994,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0.49999999999999994,
-            0.0,
-            0.8660254037844387,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 143,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            0.8660254037844387,
-            0.0,
-            -0.49999999999999994,
-            -159.1570945903
+            "(-159.1570945903 mm - ((panel_width_mm / 2) - 200 mm))"
           ],
           [
             0.0,
@@ -12410,7 +12210,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12419,80 +12220,12 @@
         "occurrence": 151,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             0.0,
-            0.0,
-            1.0,
-            0
-          ],
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 151,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            0.0,
-            0.49999999999999994,
+            0.4999999999999998,
             0.8660254037844387,
-            0
-          ],
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
-          ],
-          [
-            0.0,
-            0.8660254037844387,
-            -0.49999999999999994,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 151,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            0.0,
-            0.49999999999999994,
-            0.8660254037844387,
-            158.4817517651
+            "(158.4817517651 mm + ((panel_width_mm / 2) - 200 mm))"
           ],
           [
             1.0,
@@ -12503,7 +12236,7 @@
           [
             0.0,
             0.8660254037844387,
-            -0.49999999999999994,
+            -0.4999999999999998,
             230.016487846
           ],
           [
@@ -12512,7 +12245,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12521,80 +12255,12 @@
         "occurrence": 172,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             0.0,
-            0.0,
-            1.0,
-            0
-          ],
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 172,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            0.0,
-            -0.49999999999999994,
-            0.8660254037844387,
-            0
-          ],
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
-          ],
-          [
-            0.0,
-            0.8660254037844387,
-            0.49999999999999994,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 172,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            0.0,
-            -0.49999999999999994,
-            0.8660254037844387,
-            -158.4817517649
+            -0.5000000000000001,
+            0.8660254037844386,
+            "(-158.4817517649 mm - ((panel_width_mm / 2) - 200 mm))"
           ],
           [
             1.0,
@@ -12604,8 +12270,8 @@
           ],
           [
             0.0,
-            0.8660254037844387,
-            0.49999999999999994,
+            0.8660254037844386,
+            0.5000000000000001,
             230.0164878461
           ],
           [
@@ -12614,7 +12280,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12623,46 +12290,12 @@
         "occurrence": 184,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             0.8660254037844387,
             0.0,
             0.49999999999999994,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            -0.49999999999999994,
-            0.0,
-            0.8660254037844387,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 184,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            0.8660254037844387,
-            0.0,
-            0.49999999999999994,
-            158.1570945898
+            "(158.1570945898 mm + ((panel_width_mm / 2) - 200 mm))"
           ],
           [
             0.0,
@@ -12682,7 +12315,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12691,46 +12325,12 @@
         "occurrence": 202,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             1.0,
             0.0,
             0.0,
-            0
-          ],
-          [
-            0.0,
-            0.0,
-            -1.0,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 202,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
+            "((panel_width_mm / 2) - 200 mm)"
           ],
           [
             0.0,
@@ -12750,7 +12350,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12759,46 +12360,12 @@
         "occurrence": 214,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             1.0,
             0.0,
             0.0,
-            0
-          ],
-          [
-            0.0,
-            0.0,
-            -1.0,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 214,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
+            "(-((panel_width_mm / 2) - 200 mm))"
           ],
           [
             0.0,
@@ -12818,7 +12385,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12827,46 +12395,12 @@
         "occurrence": 228,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             1.0,
             0.0,
             0.0,
-            0
-          ],
-          [
-            0.0,
-            0.0,
-            -1.0,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 228,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
+            "((panel_width_mm / 2) - 200 mm)"
           ],
           [
             0.0,
@@ -12886,7 +12420,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -12895,46 +12430,12 @@
         "occurrence": 236,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             1.0,
             0.0,
             0.0,
-            0
-          ],
-          [
-            0.0,
-            0.0,
-            -1.0,
-            0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 236,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            0
+            "(-((panel_width_mm / 2) - 200 mm))"
           ],
           [
             0.0,
@@ -12954,7 +12455,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {

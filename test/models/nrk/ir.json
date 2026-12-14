@@ -765,48 +765,86 @@
           ]
         },
         {
-          "type": "placement",
-          "target": 14,
-          "operation": "rotate",
-          "xyz": [
-            90,
-            0,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 14,
-          "operation": "move",
-          "xyz": [
-            165,
-            28.25,
-            183
-          ]
-        },
-        {
           "type": "occurrence",
           "source": 14,
           "name": "Left support"
         },
         {
           "type": "placement",
-          "target": 17,
-          "operation": "rotate",
+          "target": 14,
+          "operation": "at",
           "xyz": [
-            0,
-            180,
-            0
+            {
+              "type": "binary",
+              "operator": "-",
+              "left": {
+                "type": "binary",
+                "operator": "/",
+                "left": {
+                  "type": "parameter",
+                  "name": "panel_width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 400.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 2.0
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 35.0
+              }
+            },
+            28.25,
+            183
+          ],
+          "rotation": [
+            90.0,
+            0.0,
+            0.0
           ]
         },
         {
           "type": "placement",
-          "target": 17,
-          "operation": "move",
+          "target": 15,
+          "operation": "at",
           "xyz": [
-            -330,
-            0,
-            0
+            {
+              "type": "binary",
+              "operator": "-",
+              "left": {
+                "type": "literal",
+                "value": 35.0
+              },
+              "right": {
+                "type": "binary",
+                "operator": "/",
+                "left": {
+                  "type": "parameter",
+                  "name": "panel_width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 400.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 2.0
+                }
+              }
+            },
+            28.25,
+            183
+          ],
+          "rotation": [
+            90.0,
+            180.0,
+            0.0
           ]
         },
         {
@@ -1050,7 +1088,7 @@
         },
         {
           "type": "placement",
-          "target": 20,
+          "target": 18,
           "operation": "rotate",
           "xyz": [
             90,
@@ -1060,7 +1098,7 @@
         },
         {
           "type": "placement",
-          "target": 20,
+          "target": 18,
           "operation": "move",
           "xyz": [
             0,
@@ -11649,7 +11687,7 @@
         },
         {
           "type": "placement",
-          "target": 23,
+          "target": 21,
           "operation": "rotate",
           "xyz": [
             -45,
@@ -11659,7 +11697,7 @@
         },
         {
           "type": "placement",
-          "target": 23,
+          "target": 21,
           "operation": "move",
           "xyz": [
             0,
@@ -12471,7 +12509,7 @@
         },
         {
           "type": "placement",
-          "target": 26,
+          "target": 24,
           "operation": "move",
           "xyz": [
             0,
@@ -13101,11 +13139,59 @@
                               "type": "straight_slot2d",
                               "construction": "center_to_center",
                               "p0": [
-                                129,
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "panel_width_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 400.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 71.0
+                                  }
+                                },
                                 -61.5
                               ],
                               "p1": [
-                                181,
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "panel_width_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 400.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 19.0
+                                  }
+                                },
                                 -61.5
                               ],
                               "width": 8.0,
@@ -13166,7 +13252,7 @@
         },
         {
           "type": "placement",
-          "target": 28,
+          "target": 26,
           "operation": "move",
           "xyz": [
             0,
@@ -13539,7 +13625,7 @@
         },
         {
           "type": "placement",
-          "target": 30,
+          "target": 28,
           "operation": "move",
           "xyz": [
             -0.075617781,
@@ -13702,22 +13788,49 @@
         },
         {
           "type": "placement",
-          "target": 32,
-          "operation": "rotate",
+          "target": 30,
+          "operation": "at",
           "xyz": [
-            0,
-            30,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 32,
-          "operation": "move",
-          "xyz": [
-            161.6570945882,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "literal",
+                "value": 161.6570945882
+              },
+              "right": {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 400.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 200.0
+                }
+              }
+            },
             111.25,
             153.416342947
+          ],
+          "rotation": [
+            0.0,
+            30.0,
+            0.0
           ]
         },
         {
@@ -15714,22 +15827,44 @@
         },
         {
           "type": "placement",
-          "target": 35,
-          "operation": "rotate",
+          "target": 32,
+          "operation": "at",
           "xyz": [
-            90,
-            0,
-            90
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 35,
-          "operation": "move",
-          "xyz": [
-            -202,
+            {
+              "type": "binary",
+              "operator": "-",
+              "left": {
+                "type": "negate",
+                "operand": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 400.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 2.0
+              }
+            },
             0,
             0
+          ],
+          "rotation": [
+            90.0,
+            0.0,
+            90.0
           ]
         },
         {
@@ -17737,22 +17872,41 @@
         },
         {
           "type": "placement",
-          "target": 38,
-          "operation": "rotate",
+          "target": 34,
+          "operation": "at",
           "xyz": [
-            90,
-            0,
-            90
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 38,
-          "operation": "move",
-          "xyz": [
-            202,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "binary",
+                "operator": "/",
+                "left": {
+                  "type": "parameter",
+                  "name": "panel_width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 400.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 2.0
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 2.0
+              }
+            },
             0,
             0
+          ],
+          "rotation": [
+            90.0,
+            0.0,
+            90.0
           ]
         },
         {
@@ -17969,22 +18123,49 @@
         },
         {
           "type": "placement",
-          "target": 41,
-          "operation": "rotate",
+          "target": 36,
+          "operation": "at",
           "xyz": [
-            0,
-            -30,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 41,
-          "operation": "move",
-          "xyz": [
-            -159.1570945903,
+            {
+              "type": "binary",
+              "operator": "-",
+              "left": {
+                "type": "literal",
+                "value": -159.1570945903
+              },
+              "right": {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 400.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 200.0
+                }
+              }
+            },
             111.5,
             149.0862159323
+          ],
+          "rotation": [
+            0.0,
+            -30.0,
+            0.0
           ]
         },
         {
@@ -18647,32 +18828,49 @@
         },
         {
           "type": "placement",
-          "target": 44,
-          "operation": "rotate",
+          "target": 38,
+          "operation": "at",
           "xyz": [
-            90,
-            0,
-            90
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 44,
-          "operation": "rotate",
-          "xyz": [
-            0,
-            30,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 44,
-          "operation": "move",
-          "xyz": [
-            158.4817517651,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "literal",
+                "value": 158.4817517651
+              },
+              "right": {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 400.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 200.0
+                }
+              }
+            },
             111.25,
             230.016487846
+          ],
+          "rotation": [
+            120.0,
+            0.0,
+            90.0
           ]
         },
         {
@@ -19105,32 +19303,49 @@
         },
         {
           "type": "placement",
-          "target": 48,
-          "operation": "rotate",
+          "target": 40,
+          "operation": "at",
           "xyz": [
-            90,
-            0,
-            90
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 48,
-          "operation": "rotate",
-          "xyz": [
-            0,
-            -30,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 48,
-          "operation": "move",
-          "xyz": [
-            -158.4817517649,
+            {
+              "type": "binary",
+              "operator": "-",
+              "left": {
+                "type": "literal",
+                "value": -158.4817517649
+              },
+              "right": {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 400.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 200.0
+                }
+              }
+            },
             111.5,
             230.0164878461
+          ],
+          "rotation": [
+            60.0,
+            0.0,
+            90.0
           ]
         },
         {
@@ -19621,22 +19836,49 @@
         },
         {
           "type": "placement",
-          "target": 52,
-          "operation": "rotate",
+          "target": 42,
+          "operation": "at",
           "xyz": [
-            0,
-            30,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 52,
-          "operation": "move",
-          "xyz": [
-            158.1570945898,
+            {
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "literal",
+                "value": 158.1570945898
+              },
+              "right": {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 400.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 200.0
+                }
+              }
+            },
             111.25,
             147.3541651239
+          ],
+          "rotation": [
+            0.0,
+            30.0,
+            0.0
           ]
         },
         {
@@ -20323,22 +20565,41 @@
         },
         {
           "type": "placement",
-          "target": 55,
-          "operation": "rotate",
+          "target": 44,
+          "operation": "at",
           "xyz": [
-            90,
-            0,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 55,
-          "operation": "move",
-          "xyz": [
-            0,
+            {
+              "type": "binary",
+              "operator": "-",
+              "left": {
+                "type": "binary",
+                "operator": "/",
+                "left": {
+                  "type": "parameter",
+                  "name": "panel_width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 400.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 2.0
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 200.0
+              }
+            },
             40,
             0
+          ],
+          "rotation": [
+            90.0,
+            0.0,
+            0.0
           ]
         },
         {
@@ -20980,22 +21241,44 @@
         },
         {
           "type": "placement",
-          "target": 58,
-          "operation": "rotate",
+          "target": 46,
+          "operation": "at",
           "xyz": [
-            90,
-            0,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 58,
-          "operation": "move",
-          "xyz": [
-            0,
+            {
+              "type": "negate",
+              "operand": {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 400.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 200.0
+                }
+              }
+            },
             40.25,
             0
+          ],
+          "rotation": [
+            90.0,
+            0.0,
+            0.0
           ]
         },
         {
@@ -21339,22 +21622,41 @@
         },
         {
           "type": "placement",
-          "target": 61,
-          "operation": "rotate",
+          "target": 48,
+          "operation": "at",
           "xyz": [
-            90,
-            0,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 61,
-          "operation": "move",
-          "xyz": [
-            0,
+            {
+              "type": "binary",
+              "operator": "-",
+              "left": {
+                "type": "binary",
+                "operator": "/",
+                "left": {
+                  "type": "parameter",
+                  "name": "panel_width_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 400.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 2.0
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 200.0
+              }
+            },
             182.5,
             0
+          ],
+          "rotation": [
+            90.0,
+            0.0,
+            0.0
           ]
         },
         {
@@ -21709,22 +22011,44 @@
         },
         {
           "type": "placement",
-          "target": 64,
-          "operation": "rotate",
+          "target": 50,
+          "operation": "at",
           "xyz": [
-            90,
-            0,
-            0
-          ]
-        },
-        {
-          "type": "placement",
-          "target": 64,
-          "operation": "move",
-          "xyz": [
-            0,
+            {
+              "type": "negate",
+              "operand": {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "panel_width_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 400.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 200.0
+                }
+              }
+            },
             182.75,
             0
+          ],
+          "rotation": [
+            90.0,
+            0.0,
+            0.0
           ]
         }
       ],

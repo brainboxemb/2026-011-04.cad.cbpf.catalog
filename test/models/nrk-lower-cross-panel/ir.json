@@ -623,11 +623,59 @@
                           "type": "straight_slot2d",
                           "construction": "center_to_center",
                           "p0": [
-                            129,
+                            {
+                              "type": "binary",
+                              "operator": "-",
+                              "left": {
+                                "type": "binary",
+                                "operator": "/",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 400.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 71.0
+                              }
+                            },
                             -61.5
                           ],
                           "p1": [
-                            181,
+                            {
+                              "type": "binary",
+                              "operator": "-",
+                              "left": {
+                                "type": "binary",
+                                "operator": "/",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 400.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 19.0
+                              }
+                            },
                             -61.5
                           ],
                           "width": 8.0,
