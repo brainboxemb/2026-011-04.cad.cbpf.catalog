@@ -1,0 +1,187 @@
+status: wip
+maturity: low
+purpose: [example]
+section: assemblies
+priority: 40
+title: NRK
+tagline: "WIP — first eighteen solids reconstructed from the supplied assembly"
+description: >
+  Partial geometry review only. Eighteen solid occurrences preserve the
+  original STEP positions. The remaining five solids of the handle assemblies, are not yet modeled.
+parameters: Nominal 400 mm width; 12 mm panel thickness; 361 mm base depth; 5 mm inclined sheet
+stages:
+  - Build rounded base and detached panels
+  - Machine the two recessed panels
+  - Form one profiled support and place its linked opposite occurrence
+  - Drill and relieve the hexagonal fastener recess
+  - Cut the inclined panel window, patterned ventilation slots and mounting openings
+  - Machine the two cross panels with relieved recesses and fixing slots
+  - Build the stepped reference block and thin right cover insert
+  - Route the two mirrored side panels
+  - Machine the stepped left cover and the distinct upper handle panels
+  - Place the inclined sheet and panels in the reference positions
+
+variant_groups:
+  - title: Assembly
+    variants: [nrk]
+  - title: Individual parts
+    variants:
+      - nrk-base-panel
+      - nrk-rear-panel
+      - nrk-inclined-sheet
+      - nrk-upper-panel
+      - nrk-detached-panel
+      - nrk-support-panel
+      - nrk-fastener-rail
+      - nrk-perforated-panel
+      - nrk-upper-cross-panel
+      - nrk-lower-cross-panel
+      - nrk-stepped-block
+      - nrk-right-cover-insert
+      - nrk-left-side-panel
+      - nrk-right-side-panel
+      - nrk-left-stepped-cover
+      - nrk-left-upper-handle-panel
+      - nrk-right-upper-handle-panel
+variants:
+  nrk:
+    title: NRK Assembly
+    source_files: [cbpf/nrk_panels.py, cbpf/nrk_fittings.py, cbpf/nrk_perforated_panel.py, cbpf/nrk_cross_panels.py, cbpf/nrk_stepped_block.py, cbpf/nrk_handle_cover.py, cbpf/nrk_side_panels.py, cbpf/nrk_upper_handle_panels.py]
+    description: >
+      Partial assembly in the supplied reference placement, eighteen of 23 solids.
+  nrk-base-panel:
+    title: NRK Base Panel
+    source_files: [cbpf/nrk_panels.py]
+    tagline: "Rounded base plate, one required."
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 400; depth mm 361; thickness mm 12
+  nrk-rear-panel:
+    title: NRK Rear Panel
+    source_files: [cbpf/nrk_panels.py]
+    tagline: "Rounded rear plate with full-width groove, one required."
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 400; thickness mm 12
+  nrk-inclined-sheet:
+    title: NRK Inclined Sheet
+    source_files: [cbpf/nrk_panels.py]
+    tagline: "5 mm inclined sheet, one required."
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 399.5
+  nrk-upper-panel:
+    title: NRK Upper Panel
+    source_files: [cbpf/nrk_panels.py]
+    tagline: "Upper rounded plate with full-width underside groove, one required."
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 400; thickness mm 12
+  nrk-detached-panel:
+    title: NRK Detached Panel
+    source_files: [cbpf/nrk_panels.py]
+    tagline: "Detached reference panel with a single bore, one required."
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 399; thickness mm 12
+  nrk-support-panel:
+    title: NRK Support Panel
+    source_files: [cbpf/nrk_fittings.py]
+    tagline: "Profiled grooved support, two linked occurrences required."
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: thickness mm 12
+  nrk-fastener-rail:
+    title: NRK Fastener Rail
+    source_files: [cbpf/nrk_fittings.py]
+    tagline: "Rounded rail with relieved hexagonal pocket and through bore, one required."
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 400; thickness mm 12
+  nrk-perforated-panel:
+    title: NRK Perforated Panel
+    source_files: [cbpf/nrk_perforated_panel.py]
+    tagline: "Inclined panel with a rectangular window, 47 slots and twelve bores, one required."
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 400; depth mm 400; thickness mm 12
+  nrk-upper-cross-panel:
+    title: NRK Upper Cross Panel
+    source_files: [cbpf/nrk_cross_panels.py]
+    tagline: "Machined cross panel with relieved corner geometry"
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: 400 mm width; 12 mm thickness
+  nrk-lower-cross-panel:
+    title: NRK Lower Cross Panel
+    source_files: [cbpf/nrk_cross_panels.py]
+    tagline: "Machined cross panel with relieved corner geometry"
+    description: >
+      Standalone machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: 400 mm width; 12 mm thickness
+  nrk-stepped-block:
+    title: NRK Stepped Block
+    source_files: [cbpf/nrk_stepped_block.py]
+    tagline: "Stepped reference block with raised plus and minus markings"
+    description: >
+      Standalone local frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 196; depth mm 164; base height mm 149
+  nrk-right-cover-insert:
+    title: NRK Right Cover Insert
+    source_files: [cbpf/nrk_handle_cover.py]
+    tagline: "Thin profiled cover insert with semicircular shoulder reliefs"
+    description: >
+      Standalone local frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 105.1; length mm 138.5; thickness mm 2
+  nrk-left-side-panel:
+    title: NRK Left Side Panel
+    source_files: [cbpf/nrk_side_panels.py]
+    tagline: "Routed 12 mm side panel with a hand opening and 4 mm recesses"
+    description: >
+      Standalone cabinet machining frame. Uses the common side panel construction.
+      Irregular routed profile dimensions remain fixed pending design review.
+    parameters: 12 mm thickness; 4 mm recess depth
+  nrk-right-side-panel:
+    title: NRK Right Side Panel
+    source_files: [cbpf/nrk_side_panels.py]
+    tagline: "Routed 12 mm side panel with a hand opening and 4 mm recesses"
+    description: >
+      Standalone cabinet machining frame. Uses the common side panel construction.
+      Irregular routed profile dimensions remain fixed pending design review.
+    parameters: 12 mm thickness; 4 mm recess depth
+  nrk-left-stepped-cover:
+    title: NRK Left Stepped Cover
+    source_files: [cbpf/nrk_handle_cover.py]
+    tagline: "Stepped cover with two underside rebates"
+    description: >
+      Standalone local machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 105.1; length mm 138.5; thickness mm 12
+  nrk-left-upper-handle-panel:
+    title: NRK Left Upper Handle Panel
+    source_files: [cbpf/nrk_upper_handle_panels.py]
+    tagline: "Upper handle panel with square and two relieved connector openings"
+    description: >
+      Standalone local machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 138.5; height mm 127.5; thickness mm 12
+  nrk-right-upper-handle-panel:
+    title: NRK Right Upper Handle Panel
+    source_files: [cbpf/nrk_upper_handle_panels.py]
+    tagline: "Upper handle panel with stepped connector and counterbores"
+    description: >
+      Standalone local machining frame. Uses the same component definition as the assembly.
+      Preliminary geometry; not a production release.
+    parameters: width mm 138.5; height mm 127.5; thickness mm 12
