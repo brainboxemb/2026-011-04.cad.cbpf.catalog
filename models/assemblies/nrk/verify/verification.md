@@ -1,6 +1,6 @@
 # NRK — preliminary panel verification
 
-The first fifteen solid occurrences are reconstructed from the supplied NRK assembly.
+The first eighteen solid occurrences are reconstructed from the supplied NRK assembly.
 This is a partial development checkpoint, not acceptance of the 23-solid
 product. The original component names and functional datum relationships
 are still being recovered.
@@ -27,7 +27,11 @@ are still being recovered.
 
 | Side panels (14, 22) | 406 × 610.518 mm envelope, 12 mm thickness, 4 mm internal routing, 120 mm hand opening with R15/R140 crown | Mirrored, centers X ±202 mm; common local cabinet datums |
 
-The baseline checks require fifteen closed solids, independently matched
+| Left stepped cover (10) | 105.1 × 138.5 × 12 mm, 30° related rebate steps, 4 mm and 6 mm top lands | Center (-159.157095,111.5,149.086216), Y rotation −30° |
+| Left upper handle panel (9) | 138.5 × 127.5 × 12 mm, R1, one 25 mm square, two 18.3 × 15.5 mm relieved openings at 29.6 mm pitch and one 60 × 25 × 4 mm underside recess | Source local frame |
+| Right upper handle panel (5) | 138.5 × 127.5 × 12 mm, R1, distinct relieved connector and counterbore layout | Source local frame |
+
+The baseline checks require eighteen closed solids, independently matched
 by their world bounds and volume. The diagnostic tolerances are 0.001 mm
 and 0.01 mm³, chosen for reconstruction of the analytic STEP geometry,
 not as physical manufacturing limits. Exact centers and volumes are
@@ -36,7 +40,7 @@ recorded in model.expected.yml and reference/README.md.
 ## Further checks before acceptance
 
 Check the groove planes, bore axis and clear bore, full contour geometry,
-all eight missing solids and their functional interfaces. Compare
+all five missing solids and their functional interfaces. Compare
 against the original retained STEP. Test edited shared dimensions, saved
 state, reopening and recovery of nominal geometry. Final parameter
 relationships and product tolerances require design review. No completed
@@ -44,4 +48,4 @@ assembly, interference acceptance or editability claim is made by this
 checkpoint.
 
 ## Standalone part targets
-Each of the fourteen currently implemented distinct parts has a separate catalog and Remote target. The nominal part checks use the independent source solid transformed back into its machining frame. Each target must produce one closed body with the local envelope and source volume in its matching `verify/parts/*.expected.yml`. It must publish its own independent dimensions. The assembly must retain all fifteen original placements. The shared Support Panel has two occurrences but one standalone part definition. Saved parameter edits and full geometry/ownership tests remain pending.
+Each of the seventeen currently implemented distinct parts has a separate catalog and Remote target. The nominal part checks use the independent source solid transformed back into its machining frame. Each target must produce one closed body with the local envelope and source volume in its matching `verify/parts/*.expected.yml`. It must publish its own independent dimensions. The assembly must retain all eighteen original placements. The shared Support Panel has two occurrences but one standalone part definition. Saved parameter edits and full geometry/ownership tests remain pending.

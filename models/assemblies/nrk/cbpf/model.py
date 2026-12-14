@@ -3,7 +3,8 @@
 from cbpf import *
 from nrk_cross_panels import LowerCrossPanel, UpperCrossPanel
 from nrk_fittings import FastenerRail, SupportPanel
-from nrk_handle_cover import RightCoverInsert
+from nrk_handle_cover import LeftSteppedCover, RightCoverInsert
+from nrk_upper_handle_panels import LeftUpperHandlePanel, RightUpperHandlePanel
 from nrk_side_panels import LeftSidePanel, RightSidePanel
 from nrk_stepped_block import SteppedBlock
 from nrk_panels import BasePanel, DetachedPanel, InclinedSheet, RearPanel, UpperPanel
@@ -68,11 +69,21 @@ class NRK:
         right_side = RightSidePanel(self.panel_thickness_mm).rotate(
             x=90, z=90
         ).move(x=202)
+        left_cover = LeftSteppedCover().rotate(y=-30).move(
+            x=-159.1570945903, y=111.5, z=149.0862159323
+        )
+        right_handle_upper = RightUpperHandlePanel().rotate(
+            x=90, z=90
+        ).rotate(y=30).move(x=158.4817517651, y=111.25, z=230.016487846)
+        left_handle_upper = LeftUpperHandlePanel().rotate(
+            x=90, z=90
+        ).rotate(y=-30).move(x=-158.4817517649, y=111.5, z=230.0164878461)
         return (
             base + rear + inclined + upper + detached
             + support_right + support_left + rail + perforated
             + upper_cross + lower_cross + block + cover_insert
-            + left_side + right_side
+            + left_side + right_side + left_cover
+            + right_handle_upper + left_handle_upper
         )
 
 
