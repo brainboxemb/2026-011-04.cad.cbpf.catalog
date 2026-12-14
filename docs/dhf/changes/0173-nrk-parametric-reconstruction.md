@@ -51,4 +51,7 @@ STEP contains no original feature tree. Do not infer shared manufacturing intent
 - [ ] Final catalog-local delivery step number after checking other active work.
 
 ## Evidence
-The first five panel profiles were independently reconstructed in Open CASCADE from the STEP, with nominal volume differences below 0.00003 mm³. This is a geometric feasibility check, not a CBPF or SolidCraft test. CBPF implementation and CAD acceptance are pending.
+The first five panel profiles were independently reconstructed in Open CASCADE from the STEP, with nominal volume differences below 0.00003 mm³. This is a geometric feasibility check, not a CBPF or SolidCraft test. The five components are now authored with public CBPF Box, fillet, Hole, move and assembly placement operations, and independent nominal expectations are committed. The initial focused CI builds only the NRK owner with baseline checks; the owner remains process-disabled. No shared TEST publication is requested until the complete model can be reviewed. Actual SolidCraft build, saved edits and CAD acceptance remain pending.
+
+## Source review
+The S159 model-authoring guide and public Box, fillet, Edges, Hole, Hole.on, Assembly, assembly, Component, component rotation and movement records were read at the pinned revision. Each physical panel has a component-local frame, with placement kept in the assembly. The base depth and the nominal common width and thickness are published; final clearance relationships are provisional. The two inclined placements are literal recovered datum centers, not inferred parametric assembly constraints. The detached panel retains its exported pose. No private commands or imported STEP bodies are used.
