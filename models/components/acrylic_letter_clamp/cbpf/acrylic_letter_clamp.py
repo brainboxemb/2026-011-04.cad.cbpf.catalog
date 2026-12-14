@@ -718,15 +718,20 @@ class TransverseBridge:
         inner_y = station - half_neck
         outer_y = station + half_neck
         tip = half_rib * cadmath.sqrt(2)
+        lower_neck = half_rib - self.wall_mm * BRIDGE_Z_FLARE_RATIO
+        # Keep the diagonal edges parallel between the two sections.
+        # The central crossing then has planar rather than twisted walls.
+        near_station = tip + (station - tip) * inner_y / (station - lower_neck)
+        far_station = station * (outer_y - tip) / (station + lower_neck - tip)
         root = self.wood_width_mm / 2 - self.opening_side_margin_mm - BRIDGE_CLEARANCE_MM - shift
         end = root + BRIDGE_TAIL_LENGTH_MM
         flare = BRIDGE_TAIL_LENGTH_MM * BRIDGE_TAIL_SLOPE
         # XY: the end widens outward. YZ: its upper section is wider.
         # XZ: the upper end is set inward, defining the assembly direction.
         quadrant = [
-            (tip, 0), (station - shift, inner_y), (root, inner_y),
+            (tip, 0), (near_station, inner_y), (root, inner_y),
             (end, inner_y - flare), (end, outer_y + flare),
-            (root, outer_y), (station - shift, outer_y), (0, tip),
+            (root, outer_y), (far_station, outer_y), (0, tip),
         ]
         upper = quadrant + [(-x, y) for x, y in reversed(quadrant[:-1])]
         outline = upper + [(x, -y) for x, y in reversed(upper[1:-1])]

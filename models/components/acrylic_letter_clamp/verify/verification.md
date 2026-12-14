@@ -75,9 +75,9 @@ The former one-piece base is now two hooked side rails and a separate X-shaped b
 | Check | Method and expected result |
 |---|---|
 | TD-01 | Seven closed solids, linked rails and jaws, separate bridge, same wood and letter; bounds in `variants/transverse_dovetail.expected.yml`. |
-| TD-02 | Independent nominal each rail 3616.527220 mm³, bridge 2072.229679 mm³ and each jaw 2446.095401 mm³. |
+| TD-02 | Independent nominal each rail 3616.527220 mm³, bridge 2045.680090 mm³ and each jaw 2446.095401 mm³. |
 | TD-03 | Edit side wall 5→6→5 mm; at 6 mm each rail 4135.583066 mm³, each jaw 2888.465065 mm³, width 72.4 mm; save and reopen both states. |
-| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 each rail 3618.832813 mm³, bridge 2074.643773 mm³ and each jaw 2447.629682 mm³; save and reopen both states. |
+| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 each rail 3618.832813 mm³, bridge 2048.031846 mm³ and each jaw 2447.629682 mm³; save and reopen both states. |
 | TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The unextended union of two section prisms and a lip box must contain the rounded jaw. Extending each prism and the box by 10 mm along X must have zero intersection with fixed components. |
 | TD-06 | At +1 mm jaw Z displacement the frame must intersect it by more than 0.01 mm³, demonstrating geometric capture. |
 | TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 2466.975401/2425.215401 mm³. Rails, bridge, wood, letter and jaw bounds remain unchanged. |

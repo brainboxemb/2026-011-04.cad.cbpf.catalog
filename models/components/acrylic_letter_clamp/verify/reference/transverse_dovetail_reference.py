@@ -56,16 +56,19 @@ def rail_and_bridge(side_wall, radius):
                  (27.72, y+4.79), (22.52, y+3.23)]
         rail = rail.cut(loft(lower, upper, 9.8, 13.2))
     t = 3 * math.sqrt(2)
-    quadrant = [(t,0),(10,7),(23.8,7),(28.8,5.5),(28.8,14.5),
-                (23.8,13),(10,13),(0,t)]
-    upper = quadrant + [(-x,y) for x,y in reversed(quadrant[:-1])]
-    outline = upper + [(x,-y) for x,y in reversed(upper[1:-1])]
-    # The independent reference moves each outer section by its physical
-    # slope and narrows the lower flanks. The central crossing is unchanged.
+    # The crossing keeps its diagonal slopes. The two end sections
+    # retain the inclined double-dovetail profile.
     def profile(z):
-        return [(x-math.copysign(.4*(z-10), x),
-                 y-math.copysign(1, y)*math.copysign(.15*(13-z), abs(y)-10))
-                if abs(x) >= 10 else (x, y) for x, y in outline]
+        inner = 7 + .15*(13-z)
+        outer = 13 - .15*(13-z)
+        near = t + (10-t)*inner/7.45
+        far = 10*(outer-t)/(12.55-t)
+        root = 23.8 - .4*(z-10)
+        end = 28.8 - .4*(z-10)
+        quadrant = [(t,0),(near,inner),(root,inner),(end,inner-1.5),
+                    (end,outer+1.5),(root,outer),(far,outer),(0,t)]
+        upper = quadrant + [(-x,y) for x,y in reversed(quadrant[:-1])]
+        return upper + [(x,-y) for x,y in reversed(upper[1:-1])]
 
     bridge = loft(profile(10), profile(13), 10, 13)
     return rail.edges().fillet(radius), bridge.edges().fillet(radius)
