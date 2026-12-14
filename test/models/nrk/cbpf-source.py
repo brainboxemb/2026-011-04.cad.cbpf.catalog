@@ -29,6 +29,9 @@ class NRK:
         # Each panel is made in its local XY plane before assembly placement.
         # Inclined panel centers and angles preserve the supplied STEP pose;
         # their final functional datum relationships still need confirmation.
+        REFERENCE_HALF_WIDTH_MM = 200
+        half_width = self.panel_width_mm / 2
+        side_shift = half_width - REFERENCE_HALF_WIDTH_MM
         base = BasePanel(
             self.panel_width_mm, self.base_depth_mm, self.panel_thickness_mm
         ).move(y=self.base_depth_mm / 2, z=self.panel_thickness_mm / 2)
@@ -44,12 +47,11 @@ class NRK:
         detached = DetachedPanel(
             self.panel_width_mm - 1, self.panel_thickness_mm
         ).rotate(x=90).move(x=-0.5, y=-7.5, z=-339.831799854)
-        support_right = SupportPanel(self.panel_thickness_mm).rotate(x=90).move(
-            x=165, y=28.25, z=183
-        )
-        support_left = support_right.copy(name="Left support").rotate(y=180).move(
-            x=-330
-        )
+        # Copy at the identity pose, then place each linked support once.
+        support_right = SupportPanel(self.panel_thickness_mm)
+        support_left = support_right.copy(name="Left support")
+        support_right.at(x=half_width - 35, y=28.25, z=183, rotation=(90, 0, 0))
+        support_left.at(x=35 - half_width, y=28.25, z=183, rotation=(90, 180, 0))
         rail = FastenerRail(self.panel_width_mm, self.panel_thickness_mm).rotate(
             x=90
         ).move(y=6, z=27)
@@ -63,32 +65,53 @@ class NRK:
             self.panel_width_mm, self.panel_thickness_mm
         ).move(y=136.25, z=106)
         block = SteppedBlock().move(x=-0.075617781, y=94, z=12)
-        cover_insert = RightCoverInsert().rotate(y=30).move(
-            x=161.6570945882, y=111.25, z=153.4163429470
+        # The side groups follow the transverse panel edge. Their measured
+        # offsets and fixed local angles are retained; the central block
+        # and central recesses remain at their reference stations.
+        #
+        #    left side        cabinet center        right side
+        #        |<------ panel_width_mm ------>|
+        #       -half_width                    +half_width
+        cover_insert = RightCoverInsert().at(
+            x=161.6570945882 + side_shift, y=111.25, z=153.4163429470,
+            rotation=(0, 30, 0),
         )
-        # Machined inside faces point toward the cabinet center.
-        left_side = LeftSidePanel(self.panel_thickness_mm).rotate(
-            x=90, z=90
-        ).move(x=-202)
-        right_side = RightSidePanel(self.panel_thickness_mm).rotate(
-            x=90, z=90
-        ).move(x=202)
-        left_cover = LeftSteppedCover().rotate(y=-30).move(
-            x=-159.1570945903, y=111.5, z=149.0862159323
+        # The side panel centers are 2 mm beyond the transverse panel edges.
+        left_side = LeftSidePanel(self.panel_thickness_mm).at(
+            x=-half_width - 2, rotation=(90, 0, 90)
         )
-        right_handle_upper = RightUpperHandlePanel().rotate(
-            x=90, z=90
-        ).rotate(y=30).move(x=158.4817517651, y=111.25, z=230.016487846)
-        left_handle_upper = LeftUpperHandlePanel().rotate(
-            x=90, z=90
-        ).rotate(y=-30).move(x=-158.4817517649, y=111.5, z=230.0164878461)
-        right_cover = RightRecessedCover().rotate(y=30).move(
-            x=158.1570945898, y=111.25, z=147.3541651239
+        right_side = RightSidePanel(self.panel_thickness_mm).at(
+            x=half_width + 2, rotation=(90, 0, 90)
         )
-        right_front = RightFrontHandleBracket(self.panel_thickness_mm).rotate(x=90).move(y=40)
-        left_front = LeftFrontHandleBracket(self.panel_thickness_mm).rotate(x=90).move(y=40.25)
-        right_rear = RightRearHandleBracket(self.panel_thickness_mm).rotate(x=90).move(y=182.5)
-        left_rear = LeftRearHandleBracket(self.panel_thickness_mm).rotate(x=90).move(y=182.75)
+        left_cover = LeftSteppedCover().at(
+            x=-159.1570945903 - side_shift, y=111.5, z=149.0862159323,
+            rotation=(0, -30, 0),
+        )
+        right_handle_upper = RightUpperHandlePanel().at(
+            x=158.4817517651 + side_shift, y=111.25, z=230.016487846,
+            rotation=(120, 0, 90),
+        )
+        left_handle_upper = LeftUpperHandlePanel().at(
+            x=-158.4817517649 - side_shift, y=111.5, z=230.0164878461,
+            rotation=(60, 0, 90),
+        )
+        right_cover = RightRecessedCover().at(
+            x=158.1570945898 + side_shift, y=111.25, z=147.3541651239,
+            rotation=(0, 30, 0),
+        )
+        # The bracket profiles use the original cabinet X/Z local datums.
+        right_front = RightFrontHandleBracket(self.panel_thickness_mm).at(
+            x=side_shift, y=40, rotation=(90, 0, 0)
+        )
+        left_front = LeftFrontHandleBracket(self.panel_thickness_mm).at(
+            x=-side_shift, y=40.25, rotation=(90, 0, 0)
+        )
+        right_rear = RightRearHandleBracket(self.panel_thickness_mm).at(
+            x=side_shift, y=182.5, rotation=(90, 0, 0)
+        )
+        left_rear = LeftRearHandleBracket(self.panel_thickness_mm).at(
+            x=-side_shift, y=182.75, rotation=(90, 0, 0)
+        )
         return (
             base + rear + inclined + upper + detached
             + support_right + support_left + rail + perforated
