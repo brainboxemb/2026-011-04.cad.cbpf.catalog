@@ -37,15 +37,15 @@ recorded in model.expected.yml and reference/README.md.
 ## Further checks before acceptance
 
 Check the groove planes, bore axis and clear bore, full contour geometry,
-all 23 solids and their functional interfaces. Compare
-against the original retained STEP. Test edited shared dimensions, saved
+all 23 solids and their functional interfaces. The first independent exported STEP comparison is recorded in
+`reference/export-comparison-20261214.md`. Test edited shared dimensions, saved
 state, reopening and recovery of nominal geometry. Final parameter
 relationships and product tolerances require design review. No completed
 assembly, interference acceptance or editability claim is made by this
 checkpoint.
 
 ## Standalone part targets
-Each of the 22 distinct parts has a separate catalog and Remote target. The nominal part checks use the independent source solid transformed back into its machining frame. Each target must produce one closed body with the local envelope and source volume in its matching `verify/parts/*.expected.yml`. It must publish its own independent dimensions. The assembly must retain all 23 original placements. The shared Support Panel has two occurrences but one standalone part definition. Saved parameter edits and full contour comparison remain pending. The assembly contract checks the 23 occurrence frames, 22 definitions and source-state overlap volumes.
+Each of the 22 distinct parts has a separate catalog and Remote target. The nominal part checks use the independent source solid transformed back into its machining frame. Each target must produce one closed body with the local envelope and source volume in its matching `verify/parts/*.expected.yml`. It must publish its own independent dimensions. The assembly must retain all 23 original placements. The shared Support Panel has two occurrences but one standalone part definition. Saved parameter edits and automated full contour verification remain pending. The assembly contract checks the 23 occurrence frames, 22 definitions and source-state overlap volumes.
 
 ## Source-state overlap inventory
 
@@ -66,3 +66,5 @@ The original STEP has 13 positive-volume intersections above 0.001 mm³, measure
 | 15, 22 | Upper cross panel / Right side panel | 108.562252 |
 | 16, 20 | Lower cross panel / Stepped block | 111.353148 |
 | 16, 22 | Lower cross panel / Right side panel | 1.178019 |
+
+The named automatic exploded view is a presentation-only review aid; the default physical state is unchanged. The native contact regression remains failing at source solids 7/22 even though independent Boolean analysis of the exported geometry confirms the original overlap. See the export comparison report. Do not waive this expected contact.
