@@ -277,6 +277,12 @@ def _prepare_worktree(
     # TEST writes a new child of the current generated tip. Permanent
     # publication retains the full-history path for its ancestry checks.
     fetch_options = ["--depth=1"] if shallow else []
+    refspec = f"refs/heads/{branch}:refs/remotes/origin/{branch}"
+    if shallow:
+        # A depth-one fetch cannot prove ancestry to the previous local
+        # tracking ref. Refresh that local ref only; remote pushes remain
+        # ordinary fast-forward pushes, with the existing review-order guard.
+        refspec = "+" + refspec
     fetch = _run(
         [
             "git",
@@ -284,12 +290,14 @@ def _prepare_worktree(
             "--no-tags",
             *fetch_options,
             "origin",
-            f"refs/heads/{branch}:refs/remotes/origin/{branch}",
+            refspec,
         ],
         cwd=repo,
         check=False,
     )
     exists = fetch.returncode == 0
+    if shallow and not exists:
+        raise PublishError("cannot fetch current generated branch for TEST publication")
     if exists:
         _run(
             ["git", "worktree", "add", "--detach", str(target), f"refs/remotes/origin/{branch}"],

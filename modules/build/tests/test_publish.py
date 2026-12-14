@@ -594,6 +594,28 @@ class LocalGitPublicationTests(unittest.TestCase):
         for sibling in ("main", "dev", "exp"):
             self.assertEqual(self.trees()[sibling], before[sibling])
 
+    def test_rolling_publication_failed_fetch_never_creates_a_replacement_branch(self):
+        from cad_model_build import publish as publisher
+        self.materialize(self.repo / "build/test", "test", "topic", ("a",), "candidate")
+        before = self.trees()
+        original_run = publisher._run
+        commands = []
+
+        def failed_fetch(command, *, cwd, check=True):
+            commands.append(command)
+            if command[:2] == ["git", "fetch"]:
+                return subprocess.CompletedProcess(command, 1, "", "fetch failed")
+            return original_run(command, cwd=cwd, check=check)
+
+        with patch("cad_model_build.publish._run", side_effect=failed_fetch):
+            with self.assertRaisesRegex(PublishError, "cannot fetch current generated branch"):
+                publish(repo=self.repo, namespace="test", source_ref="topic",
+                        source_sha=self.sha, full=True, publisher_repo=self.publisher,
+                        review_run={"id": 101, "number": 1, "attempt": 1})
+        self.assertFalse(any(command[:2] == ["git", "push"] for command in commands))
+        self.assertFalse(any(command[:2] == ["git", "switch"] for command in commands))
+        self.assertEqual(self.trees(), before)
+
     def test_stable_reuse_publishes_original_archive_or_leaves_all_scopes_unchanged(self):
         before = self.trees()
         scope = self.repo / "build/main"
