@@ -1,0 +1,35 @@
+# Nominal expectations measured independently from the Onshape STEP.
+# Only the five identified reference solids are included at this checkpoint.
+tolerance_mm: 0.001
+tolerance_mm3: 0.01
+unordered_bodies: true
+bodies:
+  # Solid 18 — base
+  - closed: true
+    minimum: [-200, 0, 0]
+    maximum: [200, 361, 12]
+    volume_mm3: 1732789.699111843
+  # Solid 17 — rear
+  - closed: true
+    minimum: [-200, 357.25, -8.25]
+    maximum: [200, 369.25, 263.75]
+    volume_mm3: 1285589.699111843
+  # Solid 19 — inclined sheet
+  - closed: true
+    minimum: [-199.5, 72.21729, 259.62531]
+    maximum: [200, 376.98031, 564.38833]
+    volume_mm3: 850935
+  # Solid 23 — upper panel
+  - closed: true
+    minimum: [-200, -22.37059, 535.00141]
+    maximum: [200, 85.05523, 574.54498]
+    volume_mm3: 504789.699083952
+  # Solid 12 — detached panel
+  - closed: true
+    minimum: [-200, -13.5, -609.831799854]
+    maximum: [199, -1.5, -69.831799854]
+    volume_mm3: 2585193.696914059
+parameters:
+  panel_width_mm: {unit: mm, value: 400}
+  panel_thickness_mm: {unit: mm, value: 12}
+  base_depth_mm: {unit: mm, value: 361}
