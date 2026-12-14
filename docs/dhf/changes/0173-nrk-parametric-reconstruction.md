@@ -81,3 +81,6 @@ The thirteen-target baseline passed CI 49265933133 at exact source 7b7fd6abbbcad
 
 ## Additional handle machining
 The side-panel baseline passed CI 49266776278 at 4dfaaf4bd0b1ff8b7ce53ba8b4f1ca4121d72adb (15 targets, 11.65 s CAD / 25.11 s pipeline). The authored nested-region pocket and mirror succeeded without tolerance or library changes. Add solids 5, 9 and 10 from independently measured local stock and cut geometry. Share the cover outline and handle-panel blank/relief helpers, not the non-identical finished parts. Preserve the observed 0.25 mm offset of the left handle group. The resulting 18-target baseline and TEST publication remain pending.
+
+## Complete nominal candidate
+The eighteen-target baseline passed CI 49267585933 at a2b5976f7c69f9733e03e7a530c793143eb9aa18 (17.14 s CAD / 30.92 s pipeline). Reconstruct the five remaining solids 4,6,7,8,11 using independently measured stock and pocket profiles. Keep separate left/right definitions for non-identical handle machining; share outline, seat and bracket construction functions. The candidate now represents all 23 reference solids and 22 standalone parts plus assembly. The next baseline must pass at the unchanged numeric limits before describing the nominal geometry as verified. Full reference comparison, parameter edits, stored ownership and acceptance remain open. No permanent integration.

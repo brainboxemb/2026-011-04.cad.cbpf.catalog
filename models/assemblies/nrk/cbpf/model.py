@@ -3,7 +3,11 @@
 from cbpf import *
 from nrk_cross_panels import LowerCrossPanel, UpperCrossPanel
 from nrk_fittings import FastenerRail, SupportPanel
-from nrk_handle_cover import LeftSteppedCover, RightCoverInsert
+from nrk_handle_cover import LeftSteppedCover, RightCoverInsert, RightRecessedCover
+from nrk_handle_brackets import (
+    LeftFrontHandleBracket, LeftRearHandleBracket,
+    RightFrontHandleBracket, RightRearHandleBracket,
+)
 from nrk_upper_handle_panels import LeftUpperHandlePanel, RightUpperHandlePanel
 from nrk_side_panels import LeftSidePanel, RightSidePanel
 from nrk_stepped_block import SteppedBlock
@@ -78,12 +82,20 @@ class NRK:
         left_handle_upper = LeftUpperHandlePanel().rotate(
             x=90, z=90
         ).rotate(y=-30).move(x=-158.4817517649, y=111.5, z=230.0164878461)
+        right_cover = RightRecessedCover().rotate(y=30).move(
+            x=158.1570945898, y=111.25, z=147.3541651239
+        )
+        right_front = RightFrontHandleBracket(self.panel_thickness_mm).rotate(x=90).move(y=40)
+        left_front = LeftFrontHandleBracket(self.panel_thickness_mm).rotate(x=90).move(y=40.25)
+        right_rear = RightRearHandleBracket(self.panel_thickness_mm).rotate(x=90).move(y=182.5)
+        left_rear = LeftRearHandleBracket(self.panel_thickness_mm).rotate(x=90).move(y=182.75)
         return (
             base + rear + inclined + upper + detached
             + support_right + support_left + rail + perforated
             + upper_cross + lower_cross + block + cover_insert
             + left_side + right_side + left_cover
-            + right_handle_upper + left_handle_upper
+            + right_handle_upper + left_handle_upper + right_cover
+            + right_front + left_front + right_rear + left_rear
         )
 
 
