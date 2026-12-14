@@ -271,12 +271,18 @@ def _merge_plan(
     return result
 
 
-def _prepare_worktree(repo: Path, branch: str, target: Path) -> bool:
+def _prepare_worktree(
+    repo: Path, branch: str, target: Path, *, shallow: bool = False,
+) -> bool:
+    # TEST writes a new child of the current generated tip. Permanent
+    # publication retains the full-history path for its ancestry checks.
+    fetch_options = ["--depth=1"] if shallow else []
     fetch = _run(
         [
             "git",
             "fetch",
             "--no-tags",
+            *fetch_options,
             "origin",
             f"refs/heads/{branch}:refs/remotes/origin/{branch}",
         ],
@@ -766,7 +772,10 @@ def publish(
         with tempfile.TemporaryDirectory(prefix="cad-build-publish-") as tmp:
             worktree = Path(tmp) / "build-branch"
             try:
-                _prepare_worktree(publication_repo, project.build_branch, worktree)
+                _prepare_worktree(
+                    publication_repo, project.build_branch, worktree,
+                    shallow=namespace == "test",
+                )
                 if namespace == "test":
                     if not _review_replaces(worktree, candidate_plan, review_run):
                         require_fresh_inputs()

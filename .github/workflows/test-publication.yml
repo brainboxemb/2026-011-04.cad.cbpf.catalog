@@ -36,7 +36,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: source-main
-          fetch-depth: 0
+          # TEST publication needs the exact stable tree, not source history.
+          fetch-depth: 1
           persist-credentials: true
 
       - uses: actions/setup-python@v7

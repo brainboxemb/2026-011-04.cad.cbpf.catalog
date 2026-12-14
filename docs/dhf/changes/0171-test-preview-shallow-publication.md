@@ -1,6 +1,6 @@
 # Change 0171 — Fetch only the revisions needed for TEST publication
 
-Status: planned diagnostic, not accepted. Issue #10. Related review behavior: #453.
+Status: implemented on a draft branch; module tests pending. Not accepted. Issue #10. Related review behavior: #453.
 
 ## Objective
 Shorten the time between completed CAD CI and the TEST review appearing online. Run 49244513357 started at 08:28:52 UTC; deployment 49244929119 completed at 08:31:49 UTC on 2026-12-14 (177 s). CAD pipeline: 29.56 s; CI workflow: 57 s; TEST publication workflow: 44 s; Pages workflow: 54 s; final deployment: 25 s. Workflow intervals overlap slightly and gaps exist; do not sum them as elapsed time. The trusted publisher checkout took about 19.5 s, the stable renderer checkout about 19.6 s. The actual four Hugo runs reported 2.44 s combined. The primary next target is Git transfer, not image generation.
@@ -30,3 +30,6 @@ No CAD changes, toolchain changes, verification reductions, extra publication ro
 4. Only after owner-authorized integration and normal permanent promotion, measure repeated live TEST workflows with exact input identity and compare checkout and end-to-end time.
 
 Risk: a shallow fetch may not support an ancestry check or non-fast-forward retry. Preserve all existing guards, prove the TEST-only path with actual Git remotes, and leave the permanent history path unchanged. Revert this isolated change if equivalent output or ordering cannot be demonstrated. No 60-second end-to-end claim until measured.
+
+## Candidate implementation
+The stable publisher workflow uses checkout depth one; the shared worktree helper adds an explicit `shallow` argument, enabled only for the TEST namespace. The permanent call uses the original fetch behavior. All existing local TEST publisher fixtures now start from a depth-one stable clone; a new real-Git test checks the new generated commit's exact parent, retained history on the remote, absence of the older generated commit in the shallow checkout and unchanged sibling trees. The existing ordering, concurrent push and stale-source tests are unchanged in their assertions. The workflow contract test also checks the checkout depth and credentials. No live timing claim.

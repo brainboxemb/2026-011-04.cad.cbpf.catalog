@@ -504,7 +504,8 @@ class LocalGitPublicationTests(unittest.TestCase):
         self.git(self.seed, "commit", "-m", "generated baseline")
         self.git(self.seed, "push", "origin", "build")
         self.publisher = root / "publisher"
-        self.git(root, "clone", "--branch", "main", str(self.remote), str(self.publisher))
+        self.git(root, "clone", "--no-local", "--depth", "1", "--branch", "main",
+                 str(self.remote), str(self.publisher))
 
     def materialize(self, path, namespace, source_ref, ids, content):
         for name in ids:
@@ -569,6 +570,29 @@ class LocalGitPublicationTests(unittest.TestCase):
                                      plan_digest(json.loads((self.repo / "build/test/build-plan.json").read_text())))
         for branch in ("main", "dev", "exp", "topic"):
             self.assertEqual(self.git(self.remote, "rev-parse", f"refs/heads/{branch}"), self.sha)
+
+    def test_rolling_publication_fetches_only_the_current_generated_tip(self):
+        older = self.git(self.remote, "rev-parse", "refs/heads/build")
+        self.git(self.seed, "commit", "--allow-empty", "-m", "new generated tip")
+        self.git(self.seed, "push", "origin", "build")
+        previous = self.git(self.remote, "rev-parse", "refs/heads/build")
+        self.assertEqual(self.git(self.publisher, "rev-parse", "--is-shallow-repository"),
+                         "true")
+        before = self.trees()
+        self.materialize(self.repo / "build/test", "test", "topic", ("a",), "candidate")
+        commit = publish(repo=self.repo, namespace="test", source_ref="topic",
+                         source_sha=self.sha, full=True, publisher_repo=self.publisher,
+                         review_run={"id": 101, "number": 1, "attempt": 1})
+        self.assertEqual(commit, self.git(self.remote, "rev-parse", "refs/heads/build"))
+        self.assertEqual(self.git(self.remote, "rev-parse", commit + "^"), previous)
+        self.assertEqual(self.git(self.remote, "rev-parse", previous + "^"), older)
+        result = subprocess.run(["git", "cat-file", "-e", older + "^{commit}"],
+                                cwd=self.publisher, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.show("test/models/a/model.sc"), "candidate-a")
+        self.assertEqual(self.show("test/models/b/model.sc"), "old-b")
+        for sibling in ("main", "dev", "exp"):
+            self.assertEqual(self.trees()[sibling], before[sibling])
 
     def test_stable_reuse_publishes_original_archive_or_leaves_all_scopes_unchanged(self):
         before = self.trees()

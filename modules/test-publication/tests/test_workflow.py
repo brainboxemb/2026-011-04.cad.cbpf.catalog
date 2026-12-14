@@ -42,6 +42,8 @@ class TestPublicationWorkflowTests(unittest.TestCase):
         self.assertEqual(len(checkouts), 2)
         self.assertEqual(checkouts[0]["with"]["ref"], "${{ github.sha }}")
         self.assertEqual(checkouts[0]["with"]["path"], "source-main")
+        self.assertEqual(checkouts[0]["with"]["fetch-depth"], 1)
+        self.assertTrue(checkouts[0]["with"]["persist-credentials"])
         self.assertEqual(checkouts[1]["with"]["ref"], "${{ steps.review.outputs.source_sha }}")
         self.assertEqual(checkouts[1]["with"]["path"], "source-pr")
         self.assertFalse(checkouts[1]["with"]["persist-credentials"])
