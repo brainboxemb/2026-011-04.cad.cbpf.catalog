@@ -17,7 +17,7 @@ from nrk_perforated_panel import PerforatedPanel
 
 @assembly
 class NRK:
-    """Partial reference-state reconstruction, with provisional datum centers."""
+    """Complete nominal reference-state reconstruction; functional datums remain provisional."""
 
     def __init__(self, panel_width_mm=400, panel_thickness_mm=12, base_depth_mm=361):
         self.panel_width_mm = panel_width_mm

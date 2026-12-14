@@ -1,123 +1,359 @@
 # Nominal expectations measured independently from the Onshape STEP.
-# Only the 23 reference solids are included at this checkpoint.
+# Nominal reference-state geometry, occurrence frames, and measured overlaps.
 tolerance_mm: 0.001
 tolerance_mm3: 0.01
-unordered_bodies: true
-bodies:
-  # Solid 18 — base
-  - closed: true
-    minimum: [-200, 0, 0]
-    maximum: [200, 361, 12]
-    volume_mm3: 1732789.699111843
-  # Solid 17 — rear
-  - closed: true
-    minimum: [-200, 357.25, -8.25]
-    maximum: [200, 369.25, 263.75]
-    volume_mm3: 1285589.699111843
-  # Solid 19 — inclined sheet
-  - closed: true
-    minimum: [-199.5, 72.21729, 259.62531]
-    maximum: [200, 376.98031, 564.38833]
-    volume_mm3: 850935
-  # Solid 23 — upper panel
-  - closed: true
-    minimum: [-200, -22.37059, 535.00141]
-    maximum: [200, 85.05523, 574.54498]
-    volume_mm3: 504789.699083952
-  # Solid 12 — detached panel
-  - closed: true
-    minimum: [-200, -13.5, -609.831799854]
-    maximum: [199, -1.5, -69.831799854]
-    volume_mm3: 2585193.696914059
-  # Solids 1 and 2 — linked profiled supports
-  - closed: true
-    minimum: [130, 22.25, 153]
-    maximum: [200, 34.25, 213]
-    volume_mm3: 33621.898845229
-  - closed: true
-    minimum: [-200, 22.25, 153]
-    maximum: [-130, 34.25, 213]
-    volume_mm3: 33621.898845229
-  # Solid 13 — recessed fastener rail
-  - closed: true
-    minimum: [-200, 0, 12]
-    maximum: [200, 12, 42]
-    volume_mm3: 143568.146956980
-  # Solid 21 — perforated inclined panel
-  - closed: true
-    minimum: [-200, 14.231744999813452, 212.6054914335]
-    maximum: [200, 305.559738849, 503.93348528318654]
-    volume_mm3: 1504178.7484795547
-  # Solid 15 — Upper Cross Panel
-  - closed: true
-    minimum: [-200,0,177]
-    maximum: [200,50,189]
-    volume_mm3: 164740.87121068942
-  # Solid 16 — Lower Cross Panel
-  - closed: true
-    minimum: [-200,43.5,100]
-    maximum: [200,229,112]
-    volume_mm3: 564530.0294381073
-  # Solid 20 — Stepped Block
-  - closed: true
-    minimum: [-98.075617781,12,12]
-    maximum: [97.924382219,176,181]
-    volume_mm3: 5321381.198303682
-  # Solid 3 — Right Cover Insert
-  - closed: true
-    minimum: [115.64746,42,126.27532]
-    maximum: [207.66673,180.5,180.55737]
-    volume_mm3: 28729.90056459641
-  # Solid 14 — Left Side Panel
-  - closed: true
-    minimum: [-208,-28.5,-28.25]
-    maximum: [-196,377.5,582.268391485]
-    volume_mm3: 2153192.2945494
-  # Solid 22 — Right Side Panel
-  - closed: true
-    minimum: [196,-28.5,-28.25]
-    maximum: [208,377.5,582.268391485]
-    volume_mm3: 2153192.2945494
-  # Solid 10 — Left Stepped Cover
-  - closed: true
-    minimum: [-207.66672956,42.25,121.945190528]
-    maximum: [-110.647459621,180.75,180.557368355]
-    volume_mm3: 165410.98591746858
-  # Solid 9 — Left Upper Handle Panel
-  - closed: true
-    minimum: [-195.552904189,42.25,171.807368355]
-    maximum: [-121.410599342,180.75,288.225607338]
-    volume_mm3: 193762.77978201347
-  # Solid 5 — Right Upper Handle Panel
-  - closed: true
-    minimum: [121.410599342,42,171.807368355]
-    maximum: [195.552904189,180.5,288.225607338]
-    volume_mm3: 189009.30402793584
-  # Solid 6 — Right Recessed Cover
-  - closed: true
-    minimum: [109.647459621,42,120.21313972]
-    maximum: [206.66672956,180.5,178.825317548]
-    volume_mm3: 127636.9819133194
-  # Solid 4 — Right Rear Handle Bracket
-  - closed: true
-    minimum: [108.279031313,176.5,113.732050808]
-    maximum: [200,188.5,303]
-    volume_mm3: 102822.36232085837
-  # Solid 11 — Left Rear Handle Bracket
-  - closed: true
-    minimum: [-200,176.75,113.732050808]
-    maximum: [-108.279031313,188.75,303]
-    volume_mm3: 101480.07103970517
-  # Solid 7 — Right Front Handle Bracket
-  - closed: true
-    minimum: [98,34,12]
-    maximum: [200,46,303]
-    volume_mm3: 249043.26751157836
-  # Solid 8 — Left Front Handle Bracket
-  - closed: true
-    minimum: [-200,34.25,12]
-    maximum: [-98,46.25,303]
-    volume_mm3: 249824.692289556
+unordered_assembly:
+  placements:
+    # Source solid 18
+    - label: "Base panel"
+      definition: BasePanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,180.5,6]
+        "x": [1,0,0]
+        "y": [0,1,0]
+        "z": [0,0,1]
+      minimum: [-200, 0, 0]
+      maximum: [200, 361, 12]
+      volume_mm3: 1732789.699111843
+      closed: true
+    # Source solid 17
+    - label: "Rear panel"
+      definition: RearPanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,363.25,127.75]
+        "x": [1,0,0]
+        "y": [0,0,1]
+        "z": [0,-1,0]
+      minimum: [-200, 357.25, -8.25]
+      maximum: [200, 369.25, 263.75]
+      volume_mm3: 1285589.699111843
+      closed: true
+    # Source solid 19
+    - label: "Inclined sheet"
+      definition: InclinedSheet
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0.25,224.59879661075,412.00681952075]
+        "x": [1,0,0]
+        "y": [0,0.707106781187,-0.707106781187]
+        "z": [0,0.707106781187,0.707106781187]
+      minimum: [-199.5, 72.21729, 259.62531]
+      maximum: [200, 376.98031, 564.38833]
+      volume_mm3: 850935
+      closed: true
+    # Source solid 23
+    - label: "Upper panel"
+      definition: UpperPanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,31.342318412636,554.773196275125]
+        "x": [1,0,0]
+        "y": [0,0.965925826289,0.258819045103]
+        "z": [0,-0.258819045103,0.965925826289]
+      minimum: [-200, -22.37059, 535.00141]
+      maximum: [200, 85.05523, 574.54498]
+      volume_mm3: 504789.699083952
+      closed: true
+    # Source solid 12
+    - label: "Detached panel"
+      definition: DetachedPanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [-0.5,-7.5,-339.831799854]
+        "x": [1,0,0]
+        "y": [0,0,1]
+        "z": [0,-1,0]
+      minimum: [-200, -13.5, -609.831799854]
+      maximum: [199, -1.5, -69.831799854]
+      volume_mm3: 2585193.696914059
+      closed: true
+    # Source solid 1
+    - label: "Right support"
+      definition: SupportPanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [165,28.25,183]
+        "x": [1,0,0]
+        "y": [0,0,1]
+        "z": [0,-1,0]
+      minimum: [130, 22.25, 153]
+      maximum: [200, 34.25, 213]
+      volume_mm3: 33621.898845229
+      closed: true
+    # Source solid 2
+    - label: "Left support"
+      definition: SupportPanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [-165,28.25,183]
+        "x": [-1,0,0]
+        "y": [0,0,-1]
+        "z": [0,-1,0]
+      minimum: [-200, 22.25, 153]
+      maximum: [-130, 34.25, 213]
+      volume_mm3: 33621.898845229
+      closed: true
+    # Source solid 13
+    - label: "Fastener rail"
+      definition: FastenerRail
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,6,27]
+        "x": [1,0,0]
+        "y": [0,0,1]
+        "z": [0,-1,0]
+      minimum: [-200, 0, 12]
+      maximum: [200, 12, 42]
+      volume_mm3: 143568.146956980
+      closed: true
+    # Source solid 21
+    - label: "Perforated panel"
+      definition: PerforatedPanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,159.895741924157,358.269488358343]
+        "x": [1,0,0]
+        "y": [0,0.707106781187,-0.707106781187]
+        "z": [0,0.707106781187,0.707106781187]
+      minimum: [-200, 14.231744999813452, 212.6054914335]
+      maximum: [200, 305.559738849, 503.93348528318654]
+      volume_mm3: 1504178.7484795547
+      closed: true
+    # Source solid 15
+    - label: "Upper cross panel"
+      definition: UpperCrossPanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,25,183]
+        "x": [1,0,0]
+        "y": [0,1,0]
+        "z": [0,0,1]
+      minimum: [-200,0,177]
+      maximum: [200,50,189]
+      volume_mm3: 164740.87121068942
+      closed: true
+    # Source solid 16
+    - label: "Lower cross panel"
+      definition: LowerCrossPanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,136.25,106]
+        "x": [1,0,0]
+        "y": [0,1,0]
+        "z": [0,0,1]
+      minimum: [-200,43.5,100]
+      maximum: [200,229,112]
+      volume_mm3: 564530.0294381073
+      closed: true
+    # Source solid 20
+    - label: "Stepped block"
+      definition: SteppedBlock
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [-0.075617781,94,12]
+        "x": [1,0,0]
+        "y": [0,1,0]
+        "z": [0,0,1]
+      minimum: [-98.075617781,12,12]
+      maximum: [97.924382219,176,181]
+      volume_mm3: 5321381.198303682
+      closed: true
+    # Source solid 3
+    - label: "Right cover insert"
+      definition: RightCoverInsert
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [161.6570945882,111.25,153.416342947]
+        "x": [0.866025403784,0,-0.5]
+        "y": [0,1,0]
+        "z": [0.5,0,0.866025403784]
+      minimum: [115.64746,42,126.27532]
+      maximum: [207.66673,180.5,180.55737]
+      volume_mm3: 28729.90056459641
+      closed: true
+    # Source solid 14
+    - label: "Left side panel"
+      definition: LeftSidePanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [-202,0,0]
+        "x": [0,1,0]
+        "y": [0,0,1]
+        "z": [1,0,0]
+      minimum: [-208,-28.5,-28.25]
+      maximum: [-196,377.5,582.268391485]
+      volume_mm3: 2153192.2945494
+      closed: true
+    # Source solid 22
+    - label: "Right side panel"
+      definition: RightSidePanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [202,0,0]
+        "x": [0,1,0]
+        "y": [0,0,1]
+        "z": [1,0,0]
+      minimum: [196,-28.5,-28.25]
+      maximum: [208,377.5,582.268391485]
+      volume_mm3: 2153192.2945494
+      closed: true
+    # Source solid 10
+    - label: "Left stepped cover"
+      definition: LeftSteppedCover
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [-159.1570945903,111.5,149.0862159323]
+        "x": [0.866025403784,0,0.5]
+        "y": [0,1,0]
+        "z": [-0.5,0,0.866025403784]
+      minimum: [-207.66672956,42.25,121.945190528]
+      maximum: [-110.647459621,180.75,180.557368355]
+      volume_mm3: 165410.98591746858
+      closed: true
+    # Source solid 9
+    - label: "Left upper handle panel"
+      definition: LeftUpperHandlePanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [-158.4817517649,111.5,230.0164878461]
+        "x": [0,1,0]
+        "y": [-0.5,0,0.866025403784]
+        "z": [0.866025403784,0,0.5]
+      minimum: [-195.552904189,42.25,171.807368355]
+      maximum: [-121.410599342,180.75,288.225607338]
+      volume_mm3: 193762.77978201347
+      closed: true
+    # Source solid 5
+    - label: "Right upper handle panel"
+      definition: RightUpperHandlePanel
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [158.4817517651,111.25,230.016487846]
+        "x": [0,1,0]
+        "y": [0.5,0,0.866025403784]
+        "z": [0.866025403784,0,-0.5]
+      minimum: [121.410599342,42,171.807368355]
+      maximum: [195.552904189,180.5,288.225607338]
+      volume_mm3: 189009.30402793584
+      closed: true
+    # Source solid 6
+    - label: "Right recessed cover"
+      definition: RightRecessedCover
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [158.1570945898,111.25,147.3541651239]
+        "x": [0.866025403784,0,-0.5]
+        "y": [0,1,0]
+        "z": [0.5,0,0.866025403784]
+      minimum: [109.647459621,42,120.21313972]
+      maximum: [206.66672956,180.5,178.825317548]
+      volume_mm3: 127636.9819133194
+      closed: true
+    # Source solid 4
+    - label: "Right rear handle bracket"
+      definition: RightRearHandleBracket
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,182.5,0]
+        "x": [1,0,0]
+        "y": [0,0,1]
+        "z": [0,-1,0]
+      minimum: [108.279031313,176.5,113.732050808]
+      maximum: [200,188.5,303]
+      volume_mm3: 102822.36232085837
+      closed: true
+    # Source solid 11
+    - label: "Left rear handle bracket"
+      definition: LeftRearHandleBracket
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,182.75,0]
+        "x": [1,0,0]
+        "y": [0,0,1]
+        "z": [0,-1,0]
+      minimum: [-200,176.75,113.732050808]
+      maximum: [-108.279031313,188.75,303]
+      volume_mm3: 101480.07103970517
+      closed: true
+    # Source solid 7
+    - label: "Right front handle bracket"
+      definition: RightFrontHandleBracket
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,40,0]
+        "x": [1,0,0]
+        "y": [0,0,1]
+        "z": [0,-1,0]
+      minimum: [98,34,12]
+      maximum: [200,46,303]
+      volume_mm3: 249043.26751157836
+      closed: true
+    # Source solid 8
+    - label: "Left front handle bracket"
+      definition: LeftFrontHandleBracket
+      parent_definition: NRK
+      no_children: true
+      frame:
+        origin: [0,40.25,0]
+        "x": [1,0,0]
+        "y": [0,0,1]
+        "z": [0,-1,0]
+      minimum: [-200,34.25,12]
+      maximum: [-98,46.25,303]
+      volume_mm3: 249824.692289556
+      closed: true
+  # Source-state overlap regression only: these are NOT approved design clearances.
+  contacts:
+    - placements: ["Right support","Right front handle bracket"]
+      volume_mm3: 809.83122595
+    - placements: ["Right support","Right side panel"]
+      volume_mm3: 47.80351944
+    - placements: ["Left support","Left side panel"]
+      volume_mm3: 47.80352282
+    - placements: ["Right cover insert","Right side panel"]
+      volume_mm3: 2.35499648
+    - placements: ["Right rear handle bracket","Right recessed cover"]
+      volume_mm3: 577.994669
+    - placements: ["Right front handle bracket","Right side panel"]
+      volume_mm3: 0.03972011
+    - placements: ["Left front handle bracket","Stepped block"]
+      volume_mm3: 119.17695323
+    - placements: ["Left stepped cover","Left side panel"]
+      volume_mm3: 2.32931707
+    - placements: ["Left side panel","Upper cross panel"]
+      volume_mm3: 108.56225396
+    - placements: ["Left side panel","Lower cross panel"]
+      volume_mm3: 1.17801829
+    - placements: ["Upper cross panel","Right side panel"]
+      volume_mm3: 108.56225238
+    - placements: ["Lower cross panel","Stepped block"]
+      volume_mm3: 111.3531476
+    - placements: ["Lower cross panel","Right side panel"]
+      volume_mm3: 1.17801864
 parameters:
   panel_width_mm: {unit: mm, value: 400}
   panel_thickness_mm: {unit: mm, value: 12}
