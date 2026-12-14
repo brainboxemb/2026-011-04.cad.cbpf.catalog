@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "status": "passed",
-  "source_sha": "e8a5bfbfad53b4d5c0cf00b7ed2d37238b7c3810",
-  "plan_sha256": "15485f7c67bf81db1f332c27dc469f09443a36529a0d11020301c9cfb29e5529",
+  "status": "failed",
+  "source_sha": "055014716f87918e520e2bda67ad947fc7763c03",
+  "plan_sha256": "3abf0c995c27fc2ab7ef11a1ea960e98bb6bbc3e419c476a9df4ba85734e9d43",
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
     "version": "4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f",
@@ -21,46 +21,45 @@
       "ghcr.io/brainboxemb/cad-solidcraft@sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947"
     ]
   },
-  "verification": "full",
+  "verification": "baseline",
   "variant_count": 3,
-  "elapsed_seconds": 167.243901028,
+  "elapsed_seconds": 49.85405192699997,
   "environment": {
     "logical_cpu_count": 4,
     "cpu_affinity": 4,
-    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null
   },
   "phases": {
     "prepare_runtime": {
       "count": 1,
-      "elapsed_seconds": 10.519244530999998,
+      "elapsed_seconds": 8.034877373,
       "failures": 0
     },
     "docker_pull": {
       "count": 1,
-      "elapsed_seconds": 10.485373200000002,
+      "elapsed_seconds": 7.138230934999996,
       "failures": 0
     },
     "forge_wheel": {
       "count": 1,
-      "elapsed_seconds": 10.344221641,
+      "elapsed_seconds": 8.034504720000001,
       "failures": 0
     },
     "docker_inspect": {
       "count": 1,
-      "elapsed_seconds": 0.03346271699999903,
+      "elapsed_seconds": 0.031200932999979614,
       "failures": 0
     },
     "docker_run": {
       "count": 1,
-      "elapsed_seconds": 156.72275749,
-      "failures": 0
-    },
-    "finalize_plan": {
-      "count": 1,
-      "elapsed_seconds": 0.0007882639999934327,
-      "failures": 0
+      "elapsed_seconds": 41.817755499999976,
+      "failures": 1
     }
+  },
+  "failure": {
+    "stage": "docker_run",
+    "type": "CalledProcessError"
   }
 }
