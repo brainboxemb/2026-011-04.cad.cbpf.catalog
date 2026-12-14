@@ -46,3 +46,21 @@ is provisional where the original feature and assembly constraints are
 not known. The 399 and 399.5 mm widths are modeled as provisional
 clearances relative to the 400 mm panel width; this relationship must
 be confirmed before the completed assembly is accepted.
+
+## Second group reconstruction evidence
+
+| Solid | Reference volume (mm³) | Independent reconstruction (mm³) | Absolute symmetric volume residual (mm³) |
+| --- | ---: | ---: | ---: |
+| 1 | 33621.898845229 | 33621.898842250 | 0.000003 |
+| 2 | 33621.898845229 | 33621.898842250 | 0.000003 |
+| 13 | 143568.146956980 | 143568.146956972 | <0.000001 |
+
+The pair shares one six-sided section: inner height 30, outer height 60,
+width 70, outer land 6, corners R1, central groove 12.5 wide and 6 deep.
+The left pose is the right pose rotated by 180 degrees about world Y and
+translated by -330 mm in X. No mirrored geometry definition is needed.
+The fastener rail has a 4 mm deep 8 mm across-flats hexagonal pocket,
+with six overlapping R1.5 circular reliefs centered at a distance
+8/sqrt(3) - 1.5 mm from the axis. Rounding the hexagon corners would
+remove too little material. The independent Boolean comparison establishes
+the relief geometry; the CBPF circular pattern is a separate CAD test.
