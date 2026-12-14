@@ -14,7 +14,6 @@ are still being recovered.
 | Inclined sheet (19) | 399.5 × 426 × 5 mm | X rotation −45° |
 | Upper (23) | 400 × 108 × 12 mm, R1, full-width groove 8.5 × 4 mm | X rotation 15° |
 | Detached (12) | 399 × 540 × 12 mm, R2, Ø5.5 bore 31 mm from lower edge | X rotation 90°, separate original position |
-
 | Support pair (1, 2) | 70 × 60 × 12 mm maximum, R1, symmetric sloped profile, groove 12.5 × 6 mm | Centers X ±165, Y 28.25, Z 183; one shared definition |
 | Fastener rail (13) | 400 × 30 × 12 mm, R1, Ø5.5 bore, 8 mm across-flats hex recess 4 mm deep, six R1.5 reliefs | Center (0, 6, 27), X rotation 90° |
 
