@@ -84,8 +84,8 @@ class AssemblyTests(unittest.TestCase):
     def test_targeted_history_preserves_exact_sources_and_model_dates(self):
         model = self.repo / "models/box"
         model.mkdir(parents=True)
-        (model / "model.yml").write_text("title: Box\\n")
-        (model / "ci.yml").write_text("schema: 1\\n")
+        (model / "model.yml").write_text("title: Box\n")
+        (model / "ci.yml").write_text("schema: 1\n")
         self.git(self.repo, "add", ".")
         self.git(self.repo, "commit", "--date=2026-11-01T10:00:00+00:00",
                  "-m", "accepted model")
@@ -98,7 +98,7 @@ class AssemblyTests(unittest.TestCase):
         revisions = {"main": stable}
         for day, scope in enumerate(("dev", "test", "exp"), 3):
             self.git(self.repo, "checkout", "-b", "fixture-" + scope, stable)
-            (model / "model.yml").write_text("title: " + scope + "\\n")
+            (model / "model.yml").write_text("title: " + scope + "\n")
             self.git(self.repo, "commit", f"--date=2026-11-0{day}T10:00:00+00:00",
                      "-am", scope)
             revisions[scope] = git_head(self.repo)
@@ -163,7 +163,7 @@ class AssemblyTests(unittest.TestCase):
                 return subprocess.CompletedProcess(args, 0, "", "")
             return original(repo, *args, **kwargs)
 
-        with patch("cad_model_pages.assemble._git", side_effect=incomplete), \\
+        with patch("cad_model_pages.assemble._git", side_effect=incomplete), \
                 patch("cad_model_pages.assemble.build") as render:
             with self.assertRaisesRegex(PagesVerificationError, "history remains shallow"):
                 assemble(repo=target, build_root=self.generated, destination=self.destination,
