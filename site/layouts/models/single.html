@@ -47,6 +47,8 @@
     <p>{{ index $m "description" }}</p>
   </section>
 
+  {{ partial "cad/model-releases.html" (dict "owner" (index .Params.build "owner") "variant" "") }}
+
   {{ range $variantGroup := $groups }}
     <section class="cad-section cad-owner-group">
       <div class="cad-section-heading">
@@ -196,6 +198,8 @@
       <ul class="cad-stages">{{ range index $m "stages" }}<li>{{ . }}</li>{{ end }}</ul>
     </aside>
   </div>
+
+  {{ partial "cad/model-releases.html" (dict "owner" (index $build "owner") "variant" .Params.cadSlug) }}
 
   {{ if gt (len $drawings) 0 }}
     <section class="cad-panel cad-drawings-panel">
