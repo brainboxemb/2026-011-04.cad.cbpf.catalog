@@ -18,7 +18,7 @@ work with that pin.
 
 ## Model release experiment
 
-[#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) / [Change 0181](../dhf/changes/0181-model-release-exp.md): prepare explicit, versioned packages containing matching model sources and generated CAD files. Use the existing Bolted Flange full build as a fixture. No new active owner, pin change or production release. Read-only assembly, clean full CAD regeneration and the separate publisher are accepted on EXP (#493/#494). Ordinary EXP CI 49575307863 passed and skipped publication without a request. The first explicit Bolted Flange release request is now prepared; live publication, blob comparison and retry evidence remain to be recorded in #492. Production transfer remains separate.
+[#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) / [Change 0181](../dhf/changes/0181-model-release-exp.md): prepare explicit, versioned packages containing matching model sources and generated CAD files. Use the existing Bolted Flange full build as a fixture. No new active owner, pin change or production release. Read-only assembly, clean full CAD regeneration and the separate publisher are accepted on EXP (#493/#494). Ordinary EXP CI 49575307863 passed and skipped publication without a request. The first explicit Bolted Flange release (#495) is published at release-exp `6f4cf2b...`; all copied blobs match and clean full regeneration plus live job-only retry passed. The scoped EXP pilot is complete. Generalize on a fresh DEV-based change using retained completed-plan and full promotion evidence, including assembly dependencies, before production authorization. See #492 for limitations and exact evidence.
 
 ## Remaining work
 
