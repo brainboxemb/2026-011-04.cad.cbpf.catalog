@@ -1,5 +1,5 @@
 {
-  "status": "passed",
+  "status": "failed",
   "python_pid": 1,
   "workers": [
     {
@@ -8,19 +8,20 @@
         "simple-mft-assembly"
       ],
       "estimated_seconds": 68.145,
-      "returncode": 0,
-      "python_pid": 10,
-      "elapsed_seconds": 74.085625489,
+      "returncode": 1,
+      "python_pid": 9,
+      "elapsed_seconds": 50.607632214999995,
       "process_starts": [
         {
           "role": "build",
-          "pid": 17
+          "pid": 13
         },
         {
           "role": "verify",
-          "pid": 376
+          "pid": 395
         }
-      ]
+      ],
+      "error": "native subprocess failed"
     },
     {
       "worker": 2,
@@ -30,7 +31,7 @@
       "estimated_seconds": 1.0,
       "returncode": 0,
       "python_pid": 11,
-      "elapsed_seconds": 2.126072338,
+      "elapsed_seconds": 1.9085827859999824,
       "process_starts": [
         {
           "role": "build",
@@ -46,8 +47,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 17,
-      "startup_seconds": 0.005841801999999063,
+      "pid": 13,
+      "startup_seconds": 0.005635393999995131,
       "initialization": [
         {
           "request": {
@@ -102,8 +103,8 @@
     },
     {
       "role": "verify",
-      "pid": 376,
-      "startup_seconds": 0.005950198999997269,
+      "pid": 395,
+      "startup_seconds": 0.005133397000008699,
       "initialization": [
         {
           "request": {
@@ -159,7 +160,7 @@
     {
       "role": "build",
       "pid": 12,
-      "startup_seconds": 0.006825249000002032,
+      "startup_seconds": 0.00565433799999937,
       "initialization": [
         {
           "request": {
@@ -215,7 +216,7 @@
     {
       "role": "verify",
       "pid": 79,
-      "startup_seconds": 0.006149663999998722,
+      "startup_seconds": 0.00506543299999862,
       "initialization": [
         {
           "request": {
@@ -272,14 +273,13 @@
   "models": [
     {
       "source": "/workspace/models/subassemblies/mft_fence_stop_assembly/cbpf/model.py",
-      "document_id": "a82f858e970c4690369a96b2745eec6c-2",
-      "elapsed_seconds": 2.036769866,
+      "document_id": "373de22e99b51caf2be78acdfb694a25-2",
+      "elapsed_seconds": 1.8301832170000125,
       "id": "mft-fence-stop-assembly"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/model.py",
-      "document_id": "9a82c03a628f623f611f2a9e0c1ae5a5-2",
-      "elapsed_seconds": 73.63151899799999,
+      "document_id": "e0b257e62932e2d7c14eb024e8bbd43e-2",
       "id": "simple-mft-assembly"
     }
   ],
@@ -298,10 +298,10 @@
         ],
         "yaw": -0.65
       },
-      "bytes": 251337,
-      "git_blob": "4f6d84e74a5b58c6f0b7678be039b8167139d7fa",
-      "sha256": "a951a5994289f8237825133c92cc5566ddff0ff65cc3cbe5607af5f7af07960e",
-      "elapsed_seconds": 0.510134468000004
+      "bytes": 252001,
+      "git_blob": "30c09529909bdb61a31770c7f7d0ecda5042c28e",
+      "sha256": "63ee2ebb6d06d3eca42ea348f7756f87e9138e26db88f96d957c5ffecf938fe9",
+      "elapsed_seconds": 0.4681839870000033
     },
     {
       "path": "/output/models/simple-mft-assembly/exploded.png",
@@ -316,12 +316,12 @@
         ],
         "yaw": -0.75
       },
-      "bytes": 165635,
-      "git_blob": "fe66d776b433c9f0edb9ba08ca3bb1cc40d1805f",
-      "sha256": "3ec2f2b1e2e9dada7d90aee096e4c9d57c5e304de594b90abb09df5a8866bf03",
-      "elapsed_seconds": 0.22281572400000016,
+      "bytes": 165685,
+      "git_blob": "3808ac39f58e86adb6125650b50f732687735fcf",
+      "sha256": "dacf3eae753dc8f1adb9d2b3da9f36c0f41a9e4f586cd2755f930190967d5d8f",
+      "elapsed_seconds": 0.2142027060000089,
       "exploded_view": "Assembly review",
-      "view_id": 203,
+      "view_id": 225,
       "assembled_restored": true
     },
     {
@@ -337,10 +337,10 @@
         ],
         "yaw": 0
       },
-      "bytes": 107062,
-      "git_blob": "4a92f89aa773ba3e4ccf2129e1e697bc8eaadd93",
-      "sha256": "7135c653304f3d26a2a4e0e62eb11f5b8cb2379f4180909365c148c0cf7d06ea",
-      "elapsed_seconds": 0.3766804150000098
+      "bytes": 107456,
+      "git_blob": "50eee63b81d8cc3e5eff54114824e5bd8bba25a4",
+      "sha256": "309c0b83a89137e8016ba3c54ac3003fb13813bc43849e0bc061038fd0610006",
+      "elapsed_seconds": 0.3372003839999991
     },
     {
       "path": "/output/models/simple-mft-assembly/support-rails-right.png",
@@ -355,10 +355,10 @@
         ],
         "yaw": 1.5708
       },
-      "bytes": 43820,
-      "git_blob": "e1330855bf73c7d653ae5d3fbc74cb4e360ec62e",
-      "sha256": "ab24f2efb9fb4d8cedfb8ec0c4b6ddd19e250890df7048183dc7701d7ac2c5da",
-      "elapsed_seconds": 0.1870825620000005
+      "bytes": 44056,
+      "git_blob": "a27b17d21e8eb81096e44bb0456314d69b494d04",
+      "sha256": "0b440ecac3b07478be43a4dca9560deacf1ac50d4b473786180ae1c2b8bacc7b",
+      "elapsed_seconds": 0.1682929060000049
     },
     {
       "path": "/output/models/simple-mft-assembly/support-corners-underneath.png",
@@ -374,9 +374,9 @@
         "yaw": -0.75
       },
       "bytes": 192869,
-      "git_blob": "3a7b99741ab733f5beded66b626629d6a43e4c46",
-      "sha256": "0f1357a1da3ce5ea6a735ea658c51ee58833b2314cdb9090735abf9ade09bbf8",
-      "elapsed_seconds": 0.6144070130000046
+      "git_blob": "675252ab6fd04784801c1599b7b12df89bd0fb0e",
+      "sha256": "7e8f1b7fa83f4dfe54461ae7a3400efbc4522d8760403d41eb2b835fa3cbe1a0",
+      "elapsed_seconds": 0.5038505820000125
     },
     {
       "path": "/output/models/simple-mft-assembly/seam-supports-underneath.png",
@@ -391,10 +391,10 @@
         ],
         "yaw": -0.75
       },
-      "bytes": 244744,
-      "git_blob": "18f4274148e977dbfe0a87f4f90f90769a82ab5e",
-      "sha256": "ef2d4311f9170d0c4d4a47aba2719a8dca8b80f8f03845c3354ad9407f7bdd72",
-      "elapsed_seconds": 0.9871838109999942
+      "bytes": 245058,
+      "git_blob": "1d81ccafe6de4572695e25a072d5ad1f5fb24f40",
+      "sha256": "a486cd005fb6fcb68ef7feaa9e39410684d2e81362b0ad1990b7e18c626dc0bc",
+      "elapsed_seconds": 0.9120955690000017
     },
     {
       "path": "/output/models/simple-mft-assembly/fence-overview.png",
@@ -409,10 +409,10 @@
         ],
         "yaw": 2.35
       },
-      "bytes": 335037,
-      "git_blob": "397829116ab93d37f3e157aef4518594dc61993e",
-      "sha256": "55a74bd3dd689c07c6ab4d36f2bdddd0c20bb5c1422b2d696925e7400f455550",
-      "elapsed_seconds": 0.7744959909999949
+      "bytes": 332007,
+      "git_blob": "7aa79d05fbede3c1bd86efa95d7fa0eeb3699509",
+      "sha256": "7364cc511f8877babe7a1e5d414a6e6c8e4d6180d0a990f74619384f31ec2c96",
+      "elapsed_seconds": 0.715169689999982
     },
     {
       "path": "/output/models/simple-mft-assembly/fence-saddle-underneath.png",
@@ -430,7 +430,7 @@
       "bytes": 111225,
       "git_blob": "33473801ae1b543349a949e53855df8256eb1bcc",
       "sha256": "b9eba4bfe675be862519ed18d4cb8403a048db26186be4d3515c7ab6b5bd16fc",
-      "elapsed_seconds": 0.5365138020000018
+      "elapsed_seconds": 0.49326536699999224
     },
     {
       "path": "/output/models/simple-mft-assembly/fence-top-clamp.png",
@@ -448,7 +448,7 @@
       "bytes": 356280,
       "git_blob": "8f08fcdc96defad4e7e09f401964f9d16b0b323d",
       "sha256": "4bd5a57ab24ae5bbe3c8ccdc9935aa55da524e41c890b5148d6b0d03345c0cfd",
-      "elapsed_seconds": 1.4024922199999992
+      "elapsed_seconds": 1.288315995000005
     },
     {
       "path": "/output/models/simple-mft-assembly/fence-stop-clamp.png",
@@ -466,7 +466,7 @@
       "bytes": 237044,
       "git_blob": "ae21b79b6c877f19a7ede4ff06437753e9e0f605",
       "sha256": "9c2311e7e6746e1643538eb91dc01bfa30d26194420136d79ee2fdd04ea00eb3",
-      "elapsed_seconds": 1.547043336999991
+      "elapsed_seconds": 1.4258417120000217
     },
     {
       "path": "/output/models/simple-mft-assembly/fence-rib-detail.png",
@@ -481,10 +481,10 @@
         ],
         "yaw": 1.65
       },
-      "bytes": 192905,
-      "git_blob": "c92396193692f65839e7d3d8fa477a785b955a39",
-      "sha256": "af10284ad9da0504b148db2d8fef05c0ea7ba642576783bfaea56115648526ae",
-      "elapsed_seconds": 0.8559328190000031
+      "bytes": 189827,
+      "git_blob": "d638ce04b4cc046078288b4d47f258f603d9c56c",
+      "sha256": "ef2e7080c43a01282ffc088f2052e041f2d19799b56f3035dc4fcf384dbfcfc6",
+      "elapsed_seconds": 0.7889968460000034
     },
     {
       "path": "/output/models/simple-mft-assembly/fence-guide-detail.png",
@@ -499,12 +499,12 @@
         ],
         "yaw": -1.5
       },
-      "bytes": 34993,
-      "git_blob": "0c11bf37b3502547073cc0b9ad9b08fa30b4afa0",
-      "sha256": "18915aba6a1c2eb780f9bb740a9a5cb10a5c35be7e6ac92e64fc7a094267ed54",
-      "elapsed_seconds": 0.16838910700001009,
+      "bytes": 36738,
+      "git_blob": "0308c3665b8c5e24049463fd336896361c661ca4",
+      "sha256": "910d2f5c42cdf6f18a7950a3fc30b47c0f9ed02eee141db299321fe4a5dd0e73",
+      "elapsed_seconds": 0.16497377499999288,
       "exploded_view": "Assembly review",
-      "view_id": 203,
+      "view_id": 225,
       "assembled_restored": true
     },
     {
@@ -523,7 +523,7 @@
       "bytes": 46576,
       "git_blob": "9fb73adb8854d205e8333bc1226ac925ff657ee5",
       "sha256": "777166dcbe2c3b202ffaaddcb0e606ee3e2a0eabca0acf68db38581b5b6d3f77",
-      "elapsed_seconds": 0.3761390740000081
+      "elapsed_seconds": 0.34348509200000876
     },
     {
       "path": "/output/models/simple-mft-assembly/left-rail-joint-inside.png",
@@ -541,7 +541,7 @@
       "bytes": 50797,
       "git_blob": "e4306224e1a7d728bafbf2ad30a838b77405c2fa",
       "sha256": "6967a8f325a2ec7f882774bc6ceced601d60df4877aeec6324b855749d5c8140",
-      "elapsed_seconds": 0.4160203230000121
+      "elapsed_seconds": 0.37685329199999273
     },
     {
       "path": "/output/models/simple-mft-assembly/left-rail-coupler-exploded.png",
@@ -559,10 +559,46 @@
       "bytes": 91690,
       "git_blob": "598cd794dd2270996550bfbcad2597eda2e356af",
       "sha256": "fc1330becd479cf58cc596bc08e700572f91c48734480d8d56eee9de7674bb29",
-      "elapsed_seconds": 0.21489725899999712,
+      "elapsed_seconds": 0.20509627499998828,
       "exploded_view": "Assembly review",
-      "view_id": 203,
+      "view_id": 225,
       "assembled_restored": true
+    },
+    {
+      "path": "/output/models/simple-mft-assembly/fence-end-keeper-left.png",
+      "camera": {
+        "distance": 170,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          -375,
+          278,
+          10
+        ],
+        "yaw": 2.25
+      },
+      "bytes": 268159,
+      "git_blob": "48b42e0e7ff69ee8ae23df9b3e9ee75eeebfaddf",
+      "sha256": "df9ce74493214f18e3cfc89621661e57fdb91a4b6577ac12e69a7313637ba623",
+      "elapsed_seconds": 0.9868706909999787
+    },
+    {
+      "path": "/output/models/simple-mft-assembly/fence-end-keeper-right.png",
+      "camera": {
+        "distance": 170,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          270,
+          278,
+          10
+        ],
+        "yaw": 0.85
+      },
+      "bytes": 295421,
+      "git_blob": "b92667f77ebd3f2296051138604c379e191370f3",
+      "sha256": "3832e3cf58bdc8b45dd8e0fae0224588a139f2179fd567972db5406f672341ca",
+      "elapsed_seconds": 1.6981870249999815
     },
     {
       "path": "/output/models/mft-fence-stop-assembly/model.png",
@@ -580,7 +616,7 @@
       "bytes": 69393,
       "git_blob": "e7ab1c22e635e859d5ab526d381dd44f2f8d4385",
       "sha256": "c6ace38ca77abf020361e5223ef1250dea1707c7f8739393b2d963c99316cc76",
-      "elapsed_seconds": 0.2215591229999987
+      "elapsed_seconds": 0.2025065530000063
     },
     {
       "path": "/output/models/mft-fence-stop-assembly/exploded.png",
@@ -598,7 +634,7 @@
       "bytes": 60184,
       "git_blob": "d466140681969fc408dabf0763b866181ea2fea4",
       "sha256": "53331e400b1fa63a655583639391d4f65926667205aeaa2e8e97860a332e6046",
-      "elapsed_seconds": 0.14938053299999865,
+      "elapsed_seconds": 0.14257189099998868,
       "exploded_view": "Stop assembly",
       "view_id": 32,
       "assembled_restored": true
@@ -619,10 +655,12 @@
       "bytes": 89238,
       "git_blob": "552594e6a4956255cf5ea601dd51de5293e775c9",
       "sha256": "f1a329c7892e8519d297d7ccffcff1d14f50f5ab8a38093de5c692cf96c55e58",
-      "elapsed_seconds": 0.23431644000000063
+      "elapsed_seconds": 0.2361652319999905
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 74.309677747,
-  "worker_errors": []
+  "elapsed_seconds": 50.818162981,
+  "worker_errors": [
+    "worker 1: native subprocess failed"
+  ]
 }
