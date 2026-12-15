@@ -147,3 +147,7 @@ rail straightness and joint strength are open.
 Historical alternatives and their actual CAD and independent checks
 are recorded in [Change 0178](../../../../docs/dhf/changes/0178-mft-rail-fence.md).
 They are not current design requirements.
+
+## Standalone targets
+
+The family contains 17 distinct physical part targets and the complete MFT plus two subassemblies. Each new part has an independent nominal envelope and volume contract in `verify/parts/`. The retained corner, insert, support and corner assembly checks and their immutable references move with their targets. For the saddle, back support, cap and stop, the standalone frame follows the intended print face. Compare exports to the installed occurrence after undoing the standalone pose; do not treat print orientation as a geometry change. Purchased fastener meshes and the installed dog represent reference geometry only. All previous assembly and edit requirements remain in force.

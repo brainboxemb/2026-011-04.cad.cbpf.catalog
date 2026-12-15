@@ -32,3 +32,7 @@ The fence ends just inside the right edge of the saw guide, rather than extendin
 The guide is shown raised for clearance review. The nominal 5 mm setback from its right edge is not a verified blade clearance. Before cutting, confirm the actual blade path and depth, keep all fasteners outside that envelope, and check workpiece support and resistance of the three hook connections to longitudinal slip. Print fit and fastening strength also remain to be tested.
 
 The detailed parts list, assembly sequence and hardware choices are retained with the model source in `verify/prototype-notes.md`; independent geometry requirements remain in `verify/verification.md`.
+
+### Individual models
+
+The complete MFT, corner and stop subassemblies and all distinct parts share this model family. Select a part for its editable SolidCraft, STEP and STL files. Generic worktop, rail, guide and dog definitions are reused at the exact installed sizes. Steel and installed-dog meshes are references, not instructions to print those parts.
