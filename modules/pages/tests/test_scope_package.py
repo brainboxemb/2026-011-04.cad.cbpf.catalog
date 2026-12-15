@@ -33,7 +33,8 @@ class ScopePackageTests(unittest.TestCase):
         (self.target / "CNAME").write_text("example.invalid")
 
     def identity(self, scope):
-        expected = {"scope": scope, "source": "a" * 40, "renderer": "b" * 40,
+        expected = {"scope": scope, "source": ("b" if scope == "test" else "a") * 40,
+                    "renderer": "b" * 40,
                     "build": "c" * 40, "plan_sha256": "d" * 64}
         (self.site / "pages-build.json").write_text(json.dumps({
             "schema": 1, "namespace": scope, "source_commit": expected["source"],
