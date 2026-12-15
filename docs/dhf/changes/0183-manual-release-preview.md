@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implementation candidate |
+| Status | Read-only preview candidate tested; permanent DEV acceptance pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Provide a manual preview with automatic source and build selection before enabling production publication |
 | Issue | [#492 — Model releases](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) |
@@ -68,3 +68,11 @@ If MAIN has advanced without a matching build, fail rather than fall back to old
 - [ ] Owner to confirm production release rights and branch protection.
 - [ ] Decide whether a release ZIP is stored in Git, GitHub Releases or a separate distribution location.
 - [ ] Support the existing verified report-only MAIN reuse path before relying on it for releases.
+
+## Evidence
+
+Change 0182 passed the ordinary DEV build (49580938010) and independent catalog qualification (49580967516). Change 0183 adds seven preview-specific tests plus a generated-branch merge refusal test. [CI 49591528105](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49591528105) passed 337 build, 183 CI and 23 merge-policy tests (543 total). The initial module run was superseded by the documentation update; no test failure was reported.
+
+[Diagnostic 49591407362](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49591407362) successfully resolved current MAIN `288b801ad4ec0bdd48eabb28bc004b646cd51992` and canonical generated MAIN commit `3a1a4f735dbe491e9f5e40893fd81e92d9b191e8`. The current shared build tip had advanced through unrelated scopes. Two preview calls produced the same ZIP, containing 339 files and 5,808,886 bytes. The diagnostic independently checked every manifest SHA-256 against the ZIP entries. Artifact 16903538314 retains the candidate; it is not a permanent release. Remove the one-off diagnostic before integration. The manual workflow itself is not live on MAIN until promotion.
+
+The repository is public and the GitHub repository license field is unset. Do not infer publication rights or assign a license. The separate production publication decision remains open.
