@@ -169,7 +169,8 @@ def _package_inputs(source, build, source_repo, scope, project, owner_id):
 
 
 def assemble_main_release(*, repo: Path, source_sha: str, build_sha: str,
-                          owner_id: str, version: str, output: Path) -> Path:
+                          owner_id: str, version: str, output: Path,
+                          channel: str = "experimental") -> Path:
     """Prepare a package from an exact completed MAIN publication and full proof."""
     repo = repo.resolve()
     source = GitSnapshot(repo, source_sha)
@@ -185,9 +186,9 @@ def assemble_main_release(*, repo: Path, source_sha: str, build_sha: str,
                 write_package(package=package, source=source, build=build,
                               source_repo=source_repo, project=project, models=models,
                               owner_id=owner_id, version=version, public_rows=rows,
-                              evidence_paths=paths, metadata=metadata)
+                              evidence_paths=paths, metadata=metadata, channel=channel)
             return stage_package(repo=repo, output=output, owner_id=owner_id,
-                                 version=version, writer=writer)
+                                 version=version, writer=writer, channel=channel)
 
 
 def main(argv=None):
