@@ -590,7 +590,7 @@
         "name": "Wood screw and driver",
         "plane": {
           "origin": [
-            "(length_mm / 2)",
+            "((length_mm / 2) - 12.5 mm)",
             "mft_screw_y_mm",
             0.0
           ],
@@ -662,7 +662,111 @@
         "sketch": 15,
         "axis": {
           "origin": [
-            "(length_mm / 2)",
+            "((length_mm / 2) - 12.5 mm)",
+            "mft_screw_y_mm",
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Wood screw and driver (2)",
+        "plane": {
+          "origin": [
+            "((length_mm / 2) + 12.5 mm)",
+            "mft_screw_y_mm",
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "((screwdriver_clearance_diameter_mm / 2) + 0.4 mm)",
+            0
+          ],
+          [
+            "(screwdriver_clearance_diameter_mm / 2)",
+            0.4
+          ],
+          [
+            "(screwdriver_clearance_diameter_mm / 2)",
+            "(0.4 mm + (((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) - (screwdriver_clearance_diameter_mm / 2)) + (mft_screw_head_diameter_mm / 2)) - 0.4 mm))"
+          ],
+          [
+            "(mft_screw_diameter_mm / 2)",
+            "((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) + (mft_screw_head_diameter_mm / 2)) - (mft_screw_diameter_mm / 2))"
+          ],
+          [
+            "(mft_screw_diameter_mm / 2)",
+            "(((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) + (mft_screw_head_diameter_mm / 2)) - (mft_screw_diameter_mm / 2)) + (((27 mm + foot_thickness_mm) - 0.4 mm) - ((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) + (mft_screw_head_diameter_mm / 2)) - (mft_screw_diameter_mm / 2))))"
+          ],
+          [
+            "((mft_screw_diameter_mm / 2) + 0.4 mm)",
+            "(27 mm + foot_thickness_mm)"
+          ],
+          [
+            "((mft_screw_diameter_mm / 2) + 0.4 mm)",
+            "((27 mm + foot_thickness_mm) + 1 mm)"
+          ],
+          [
+            "(((mft_screw_diameter_mm / 2) + 0.4 mm) + (-((mft_screw_diameter_mm / 2) + 0.4 mm)))",
+            "((27 mm + foot_thickness_mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 17,
+        "axis": {
+          "origin": [
+            "((length_mm / 2) + 12.5 mm)",
             "mft_screw_y_mm",
             0.0
           ],
