@@ -243,14 +243,15 @@ def write_package(*, package, source, build, source_repo, project, models, owner
         build.copy(f"{namespace}/{path}", package / "evidence" / path)
     label = ("Experimental release candidate, not a production approval."
              if channel == "experimental" else "Stable model release package.")
+    rights = ("Licensing is not yet approved." if channel == "experimental"
+              else "The package generator does not grant redistribution rights.")
     (package / "README.md").write_text(
         f"# {owner_id} — {version}\n\n{label}\n\n"
         "The source tree contains the requested owner and all declared component owners. "
         "Build files are the original public CAD outputs, including component exports. "
         "Internal qualification cases are evidence only. "
         "See manifest.json for toolchain, source and verification identities. "
-        "External pinned tools must be retrieved separately. "
-        "The package generator does not grant redistribution rights.\n",
+        f"External pinned tools must be retrieved separately. {rights}\n",
         encoding="utf-8",
     )
     manifest = {
