@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Development candidate; no production workflow enabled |
+| Status | Local Git publisher qualified; integration pending; no production workflow enabled |
 | Author | ChatGPT, at maintainer request |
 | Decision | Transfer the proven EXP publisher to stable model packages and test it with a private local Git remote |
 | Issue | [#492 — Model releases](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) |
@@ -64,3 +64,9 @@ Production writes are deliberately not wired to Actions. A normal push cannot ov
 - [ ] Owner to confirm publication rights, release authorization and branch protection.
 - [ ] Decide whether approval selects a preview or resolves current MAIN again.
 - [ ] Production ZIP distribution and website index.
+
+## Evidence
+
+[PR #499](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/499), candidate `56f54a63c077b170780243f317ca76b40ba1a1fa`: [CI 49592788635](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49592788635) passed 337 build tests and 191 CI tests. Eight stable publisher tests cover a parentless initial release, append-only next version, identical retry, unchanged sibling refs and checkout, stale selected build and version refusal, a MAIN advance after assembly, version collision, unrelated release tree, tampered old file, mirrored origin and concurrent release ref movement. All remote writes in these tests target disposable local bare Git repositories. The internal stable publisher has no CLI entrypoint or Actions trigger.
+
+The writer validates existing release manifests and their file hashes before adding another package. It compares the new Git tree with the complete original tree plus the new package. Normal fast-forward protection rejects concurrent divergent writes. Branch protection remains necessary against unauthorized direct edits, manifest replacement, force-push or deletion; GitHub rulesets were empty and the integration could not read classic branch protection (403). The public repository has no GitHub-detected license. No rights or production authorization are inferred.
