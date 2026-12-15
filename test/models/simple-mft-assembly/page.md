@@ -120,9 +120,13 @@ The first 800 mm remains 18 mm high. The 250 mm PETG cap extends 50 mm
 inside the high profile and covers the low section at a total height of
 8 mm. Its 27 mm width matches the front reference face of the steel.
 Print top-down on its flat top surface. The 0.3 mm allowance below the
-tongue is for double-sided tape; the actual compressed tape thickness
-and application sequence must be confirmed. Use thin tape on the flat
-web alongside the perforations; do not obstruct the insertion tongue.
+tongue is for double-sided tape. As a prototype, use two 3 mm wide strips
+on the flat web along the 200 mm low section, beside the perforations.
+Keep the 50 mm insertion tongue free of tape. With the saw guide removed,
+the geometric insertion study permits a 0.15 mm lifted approach before
+seating the cap. This small clearance does not establish a practical
+bonding process or adhesive strength. Check actual compressed tape
+thickness, cut-edge burrs, print fit and the tape application sequence.
 
 The 184.2 mm guide overlaps the low section. The shoulder starts 20.8 mm
 before the left guide edge. Steel and cap finish 5 mm before the modeled
