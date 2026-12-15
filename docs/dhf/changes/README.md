@@ -206,3 +206,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | License catalog designs separately from repository software | [0185-model-and-software-licenses.md](0185-model-and-software-licenses.md) |
 
 | Append explicitly selected model versions to the release branch | [0184-production-release-publisher.md](0184-production-release-publisher.md) |
+
+| Show published model versions on catalog pages | [0187-catalog-release-navigation.md](0187-catalog-release-navigation.md) |
