@@ -162,7 +162,7 @@
         "sketch": 7,
         "direction": "positive",
         "operation": "new",
-        "distance": 10
+        "distance": 23.3
       }
     },
     {
@@ -182,7 +182,7 @@
         "name": "Right deep guide",
         "plane": {
           "origin": [
-            20.0,
+            6.699999999999999,
             0,
             0
           ],
@@ -242,7 +242,7 @@
         "sketch": 10,
         "direction": "positive",
         "operation": "new",
-        "distance": 10
+        "distance": 23.3
       }
     },
     {
@@ -259,74 +259,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Shoe key pocket",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            18.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.rectangle.center",
-      "params": {
-        "center": [
-          0,
-          11
-        ],
-        "corner": [
-          13.2,
-          15.2
-        ]
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 13
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 13,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 3
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body4"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "M6 stop screw clearance",
+        "name": "M8 stop screw clearance",
         "plane": {
           "origin": [
             0,
@@ -352,9 +285,9 @@
       "params": {
         "center": [
           0,
-          11
+          10.5
         ],
-        "diameter": 6.6
+        "diameter": 8.5
       }
     },
     {
@@ -364,7 +297,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 16,
+        "sketch": 13,
         "direction": "positive",
         "operation": "new",
         "distance": 6
@@ -376,7 +309,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body5"
+          "Body4"
         ],
         "keep_tools": false
       }
@@ -432,7 +365,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 19,
+        "sketch": 16,
         "direction": "positive",
         "operation": "new",
         "distance": 39
@@ -444,7 +377,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body6"
+          "Body5"
         ],
         "keep_tools": false
       }
@@ -500,7 +433,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 22,
+        "sketch": 19,
         "direction": "positive",
         "operation": "new",
         "distance": 39
@@ -512,7 +445,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body7"
+          "Body6"
         ],
         "keep_tools": false
       }
@@ -547,7 +480,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "MFTFenceStopShoe",
+        "name": "MFTFenceStopNut",
         "parent": 1,
         "activate": true
       }
@@ -555,33 +488,16 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 36.0,
+        "length": 13.0,
         "width": 13.0,
-        "height": 4.0,
+        "height": 6.5,
         "operation": "new",
         "corner": [
-          -18.0,
-          3.0,
-          12.399999999999999
+          -6.5,
+          4.0,
+          9.899999999999999
         ],
         "body_name": "Box"
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 26.0,
-        "width": 8.0,
-        "height": 3.1,
-        "operation": "join",
-        "corner": [
-          -13.0,
-          7.0,
-          16.4
-        ],
-        "targets": [
-          "Box"
-        ]
       }
     },
     {
@@ -596,12 +512,12 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "M6 thread envelope",
+        "name": "M8 thread envelope",
         "plane": {
           "origin": [
             0,
             0,
-            12.399999999999999
+            9.899999999999999
           ],
           "x_dir": [
             1,
@@ -622,9 +538,9 @@
       "params": {
         "center": [
           0,
-          11
+          10.5
         ],
-        "diameter": 6.2
+        "diameter": 8.2
       }
     },
     {
@@ -634,10 +550,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 29,
+        "sketch": 25,
         "direction": "positive",
         "operation": "new",
-        "distance": 7.1
+        "distance": 6.5
       }
     },
     {
@@ -646,7 +562,7 @@
         "operation": "cut",
         "target": "Box",
         "tools": [
-          "Body8"
+          "Body7"
         ],
         "keep_tools": false
       }
@@ -689,12 +605,12 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 6.0,
-        "height": 11.4,
+        "diameter": 8.0,
+        "height": 16.0,
         "base": [
           0.0,
-          11.0,
-          12.600000000000001
+          10.5,
+          8.0
         ],
         "axis": "Z",
         "operation": "new",
@@ -708,7 +624,7 @@
         "height": 8.0,
         "base": [
           0.0,
-          11.0,
+          10.5,
           24.0
         ],
         "axis": "Z",
@@ -786,7 +702,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 26,
+        "occurrence": 23,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -820,7 +736,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 33,
+        "occurrence": 29,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -857,7 +773,7 @@
         "name": "Stop assembly",
         "moves": [
           {
-            "occurrence": 26,
+            "occurrence": 23,
             "translate": [
               0,
               0,
@@ -865,7 +781,7 @@
             ]
           },
           {
-            "occurrence": 33,
+            "occurrence": 29,
             "translate": [
               0,
               0,
