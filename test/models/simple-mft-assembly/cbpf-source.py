@@ -46,9 +46,13 @@ INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
 
 # Fence rests directly on the MDF. Fixed hooks grip the rear lip;
 # the front lip remains available to the sliding stop.
+# Keep the steel and cap inside the nominal guide's right edge.
+# The real splinterguard and blade path must be checked separately.
+GUIDE_CENTER_X_MM = 414
+FENCE_RIGHT_SETBACK_MM = 5
 FENCE_LENGTH_MM = 1000
-FENCE_OVERHANG_MM = 84
-FENCE_START_X_MM = -WORKTOP_WIDTH_MM / 2 - FENCE_OVERHANG_MM
+FENCE_START_X_MM = GUIDE_CENTER_X_MM + FESTOOL_WIDTH_MM/2 - FENCE_RIGHT_SETBACK_MM - FENCE_LENGTH_MM
+FENCE_OVERHANG_MM = -WORKTOP_WIDTH_MM/2 - FENCE_START_X_MM
 FENCE_HIGH_LENGTH_MM = FENCE_LENGTH_MM - LOW_END_LENGTH_MM
 FENCE_EDGE_Y_MM = WORKTOP_DEPTH_MM / 2
 # Preserve the three existing lower-rail attachment axes.
@@ -82,7 +86,7 @@ FENCE_ADJUST_TRAVEL_MM = 6
 FENCE_STOP_X_MM = -100
 
 # End keepers bear against the rear end face without blocking the stop.
-FENCE_KEEPER_LEFT_REACH_MM = 134
+FENCE_KEEPER_LEFT_REACH_MM = 50 + FENCE_OVERHANG_MM
 FENCE_KEEPER_RIGHT_REACH_MM = 50
 FENCE_KEEPER_HALF_WIDTH_MM = 11
 FENCE_KEEPER_WALL_MM = 8
@@ -99,7 +103,6 @@ class FenceEnd(Enum):
     RIGHT = "right"
 
 # The guide section starts at its local X=0, not its center.
-GUIDE_CENTER_X_MM = 414
 # Raised review pose: the actual workpiece/support is not modeled.
 GUIDE_FENCE_LIFT_MM = 8.5
 
