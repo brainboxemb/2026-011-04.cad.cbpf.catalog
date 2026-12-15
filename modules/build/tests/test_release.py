@@ -8,6 +8,7 @@ import unittest
 from cad_model_build.config import discover_models, load_project
 from cad_model_build.plan import plan_digest, resolve_plan
 from cad_model_build.release import assemble_release, ReleaseError
+from cad_model_build.release_publish import publish_experiment
 from test_config import write_project, write_source
 
 
@@ -163,6 +164,87 @@ class ReleaseTests(unittest.TestCase):
         second = self.assemble(version="0.1.0-exp.2")
         self.assertNotEqual(first, second)
         self.assertEqual((first / "manifest.json").read_bytes(), first_manifest)
+
+    def configure_remote(self):
+        remote = self.root / "remote.git"
+        subprocess.check_call(["git", "init", "--bare", str(remote)],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.git("remote", "add", "origin", str(remote))
+        for branch, sha in (("main", self.source), ("dev", self.source),
+                            ("gh-pages", self.build)):
+            self.git("branch", branch, sha)
+        self.git("push", "origin", "exp", "build", "main", "dev", "gh-pages")
+        return remote
+
+    def remote_refs(self):
+        return {ref: sha for sha, ref in
+                (line.split("\t") for line in self.git("ls-remote", "--heads", "origin").splitlines())}
+
+    def publish(self, **overrides):
+        args = dict(repo=self.repo, source_sha=self.source, build_sha=self.build,
+                    owner_id="assembly", version="0.1.0-exp.1")
+        return publish_experiment(**{**args, **overrides})
+
+    def test_remote_publication_orphan_append_only_and_idempotent(self):
+        remote = self.configure_remote()
+        before = self.remote_refs()
+        first = self.publish()
+        after = self.remote_refs()
+        self.assertEqual(after.pop("refs/heads/release-exp"), first)
+        self.assertEqual(after, before)
+        self.assertEqual(self.git("rev-list", "--parents", "-n", "1", first), first)
+        self.assertEqual(self.publish(), first)
+        first_tree = self.git("rev-parse", f"{first}:models/assembly/0.1.0-exp.1")
+        second = self.publish(version="0.1.0-exp.2")
+        self.assertEqual(self.git("rev-parse", f"{second}^"), first)
+        self.assertEqual(self.git("rev-parse", f"{second}:models/assembly/0.1.0-exp.1"),
+                         first_tree)
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.build)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertEqual(subprocess.check_output(
+            ["git", "-C", str(remote), "show",
+             "release-exp:models/assembly/0.1.0-exp.1/build/models/assembly/model.step"]),
+            b"fixture:model.step")
+        after = self.remote_refs()
+        self.assertEqual(after.pop("refs/heads/release-exp"), second)
+        self.assertEqual(after, before)
+
+    def test_remote_publication_rejects_nonaccepted_build(self):
+        self.configure_remote()
+        before = self.remote_refs()
+        (self.model / "model.step").write_bytes(b"other")
+        unaccepted = self.commit("local build only")
+        with self.assertRaisesRegex(ReleaseError, "origin/build history"):
+            self.publish(build_sha=unaccepted)
+        self.assertEqual(self.remote_refs(), before)
+
+    def test_remote_publication_rejects_version_collision(self):
+        self.configure_remote()
+        first = self.publish()
+        (self.model / "model.step").write_bytes(b"new accepted artifact")
+        second_build = self.commit("new build")
+        self.git("push", "origin", "build")
+        before = self.remote_refs()
+        with self.assertRaisesRegex(ReleaseError, "already exists"):
+            self.publish(build_sha=second_build)
+        self.assertEqual(self.remote_refs(), before)
+        self.assertEqual(before["refs/heads/release-exp"], first)
+
+    def test_remote_publication_rejects_unrelated_existing_branch(self):
+        self.configure_remote()
+        self.git("push", "origin", f"{self.source}:refs/heads/release-exp")
+        before = self.remote_refs()
+        with self.assertRaisesRegex(ReleaseError, "dedicated release tree"):
+            self.publish()
+        self.assertEqual(self.remote_refs(), before)
+
+    def test_remote_publication_rejects_mirror_configuration(self):
+        self.configure_remote()
+        self.git("config", "remote.origin.mirror", "true")
+        before = self.remote_refs()
+        with self.assertRaisesRegex(ReleaseError, "mirrored origin"):
+            self.publish()
+        self.assertEqual(self.remote_refs(), before)
 
 
 if __name__ == "__main__":
