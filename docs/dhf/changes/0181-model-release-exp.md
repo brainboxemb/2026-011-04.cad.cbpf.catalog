@@ -1,6 +1,6 @@
 # Change 0181 — Independent CAD model releases (EXP)
 
-Status: read-only assembly accepted on EXP; publication candidate pending qualification. Controlling issue: [#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492).
+Status: read-only assembly and publisher code accepted on EXP; live experimental release requested. Controlling issue: [#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492).
 
 ## Objective
 
@@ -90,3 +90,11 @@ build_sha: cd1a42acda67eb6d59b82f6a38efc4738bb30535
 ```
 
 Real-Git bare-remote tests must prove a parentless initial release, append-only updates, identical retry, unchanged other refs and input checkout, version collision rejection, unaccepted build rejection, request freshness, and rejection of unrelated existing release branches. Only after these tests and ordinary EXP acceptance may the separate request be committed and the actual isolated release branch published. No production release branch or website change is authorized.
+
+## Publisher acceptance and the first explicit request
+
+PR [#494](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/494) merged at `d65a0c30620063d54a2868491cd5da60495d6c89`. Exact PR CI [49574919243](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49574919243) passed 551 discovered module tests (one skipped), including 16 release tests, and one full CAD variant. Real bare-remote tests proved a parentless initial release commit, append-only updates, identical retry, unchanged other refs and checkout, rejected version collisions, rejected unaccepted build and unrelated release branch, and explicit request authorization. The PR write job was skipped.
+
+The first release request selects the previously independently reproduced Bolted Flange source/build pair, not the current rolling EXP build. Its version is `0.1.0-exp.1`. No actual production release is requested. Verify the resulting remote Git tree against the original source/build blob identities, and verify a release-job retry leaves the branch tip unchanged. Record live evidence in issue #492 after publication.
+
+For the later fresh DEV-based transfer, Changes 0155/0156 already retain and validate the original `completed-build-plan.json`; reuse that instead of the legacy EXP reconstruction. Current MAIN has 61 public variants, 64 completed cases including three private cases, a successful baseline host report and retained full promotion proof in `main/qualification/`. General production release must validate the exact source equivalence and full proof alongside actual artifact provenance, and support dependency-generated inputs. Add explicit generated-branch merge exclusions and agree release rights/protection before production activation.
