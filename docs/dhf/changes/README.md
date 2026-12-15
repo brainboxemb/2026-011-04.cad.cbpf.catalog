@@ -193,3 +193,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Add a straight MFT right support | [0176-mft-right-support.md](0176-mft-right-support.md) |
 
 | Retain inward-inserted acrylic jaws | [0177-acrylic-inward-jaw-stop.md](0177-acrylic-inward-jaw-stop.md) |
+
+| Park the acrylic letter clamp owner | [0179-park-acrylic-letter-clamp.md](0179-park-acrylic-letter-clamp.md) |
