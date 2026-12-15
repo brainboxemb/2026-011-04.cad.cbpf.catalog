@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #485 / Change 0176: design a standalone straight rail support under the right extension; preserve the undecided plank joint and existing left corners. Review geometry before assembly integration.
+
 - #483 / Change 0175: close the MFT corner bracket for flat PETG printing. Retain the rail interfaces and provide 45-degree fastener access roofs. Qualify the bracket and both consuming assemblies; review TEST and physical slicer fit.
 
 - #455 / Change 0174: verify straight vertical bridge insertion with stationary rails; check conditional retention by the acrylic and jaws. Keep the two other clamp variants unchanged. Review TEST before DEV integration.

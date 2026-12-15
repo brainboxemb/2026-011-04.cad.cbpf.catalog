@@ -1,0 +1,53 @@
+# Independent initial CadQuery reference. See verification.md.
+tolerance_mm: 0.0001
+tolerance_mm3: 0.01
+bodies:
+  - closed: true
+    minimum: [0, -18, 0]
+    maximum: [75, 35, 33]
+    volume_mm3: 60914.1220241343
+parameters:
+  length_mm:
+    unit: "mm"
+    value: 75
+  support_depth_mm:
+    unit: "mm"
+    value: 35
+  wall_thickness_mm:
+    unit: "mm"
+    value: 5
+  foot_thickness_mm:
+    unit: "mm"
+    value: 6
+  rail_bolt_diameter_mm:
+    unit: "mm"
+    value: 8.5
+  rail_bolt_end_offset_mm:
+    unit: "mm"
+    value: 12.5
+  mft_screw_y_mm:
+    unit: "mm"
+    value: 22
+  mft_screw_diameter_mm:
+    unit: "mm"
+    value: 5.5
+  mft_screw_head_diameter_mm:
+    unit: "mm"
+    value: 10.5
+  screwdriver_clearance_diameter_mm:
+    unit: "mm"
+    value: 14
+  screw_seat_thickness_mm:
+    unit: "mm"
+    value: 5
+native_commands:
+  "solid.extrude": 3
+  "solid.chamfer": 3
+  "solid.pattern.rectangular": 1
+  "material.create": 1
+  "material.assign": 1
+presentation:
+  material: "PETG prototype"
+  density_g_cm3: 1.27
+  color: "#30343B"
+model_checks: true
