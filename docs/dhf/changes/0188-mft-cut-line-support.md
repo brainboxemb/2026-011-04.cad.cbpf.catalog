@@ -1,4 +1,4 @@
-# Change 0186 — Support the MFT rails below the guide cutting side
+# Change 0188 — Support the MFT rails below the guide cutting side
 
 | Field | Value |
 | --- | --- |
@@ -108,3 +108,5 @@ The public geometry and design story are unchanged.
 
 
 Renumbered from the unmerged Change 0184 because DEV assigned that number to the independent release workstream. Historical commit messages retain the old number.
+
+DEV assigned 0186 to the independent manual-release workflow after the earlier collision. Reserve 0188 for this unmerged design change; original commits and evidence remain immutable.

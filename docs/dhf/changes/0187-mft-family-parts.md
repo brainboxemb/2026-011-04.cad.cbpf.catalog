@@ -7,7 +7,7 @@
 | Decision | 2026-12-15 |
 | Issue | #501 / PR #502 |
 | Base | DEV e2918d33; qualified external support 0eec3549 |
-| Dependencies | Changes 0178, 0186; CBPF S159 |
+| Dependencies | Changes 0178, 0188; CBPF S159 |
 
 ## Summary
 
@@ -41,7 +41,7 @@ No geometry change, physical approval or production release. The prior
 external support is qualified but not integrated. Continue its existing review
 branch to avoid competing deliveries. Refresh it from DEV and retain both
 changes in the same PR. Change 0184 was independently reserved by the release
-workstream; rename the unmerged MFT change to 0186, keeping all evidence.
+workstream; rename the unmerged MFT change to 0188, keeping all evidence.
 Implement model-local targets and generic optional variant-level export/view
 overrides, run module tests and full MFT qualification, inspect TEST.
 Automatic permanent inventory refresh is required when the old owners disappear.
@@ -55,3 +55,9 @@ available; no production model is released by this change.
 - [ ] Standalone STL orientation and mesh validation.
 - [ ] Rendered TEST variant groups and download links.
 - [ ] Physical prototype remains Concept / Low.
+
+## First complete family build
+
+Source 3bd3deda, CI 49630094073: 19 of 20 variants passed, including the complete 24-body assembly, all 17 individual parts and their exports, and the fence-stop subassembly. Existing corner/insert/support edit sequences (9/8/14) and all four main assembly edits passed. The corner subassembly failed because the relocated independent helper still used the old directory depth to find the shared folded-rail profile. Correct the helper path from parents[3] to parents[4]; no test limit or CAD geometry changes. Preserve the independent historical comparison. CAD build and verification 124.44 s, total pipeline 136.85 s. The exact artifact 16921338857 is retained for comparison, not a fully qualified family.
+
+The trusted MAIN TEST publisher reconstructs the plan using its own schema parser. It cannot yet parse variant-level artifacts/snapshots. Do not bypass this gate or claim TEST publication. A normal compatible schema integration and MAIN promotion is required before publishing this family candidate. The existing stable site remains unaffected.

@@ -22,6 +22,7 @@ uses the separate trusted MAIN workflow after completed PR CI
 | ci.yml / catalog-qualification | Explicit qualification dispatch on DEV | Full or impacted regression verification at exact immutable source SHA | Artifacts only |
 | pages.yml | Site PR or explicit dispatch | Build and verify website from prepared CAD output | gh-pages on dispatch only |
 | release-preview.yml | Explicit owner dispatch on MAIN | Prepare verified CAD model release candidate ZIP | Artifacts only |
+| release-model.yml | Confirmed owner dispatch on MAIN | Publish one verified stable model version | release only |
 | merge-policy.yml | Maintainer merge command | Apply repository merge policy | Source branches as authorized |
 | branch-cleanup.yml | Merge or explicit cleanup | Remove merged temporary branches | Temporary branches only |
 
@@ -89,8 +90,13 @@ full promotion proof may support a baseline MAIN build; a reused older
 MAIN source is not yet supported.
 
 The workflow has read-only repository permissions. It never writes
-`release` or `release-exp`. Production release approval, licensing
-and publication are separate work. Normal builds do not create releases.
+`release` or `release-exp`. The separate production workflow requires an explicit confirmed request. Normal builds do not create releases.
+
+## Publish a model release
+
+After the production workflow reaches MAIN, open **Actions → Release CAD model → Run workflow** on branch `main`. Enter the model owner ID and numeric version, and select the confirmation checkbox. The read-only job validates the exact MAIN source and generated files. The separate write job rechecks the same pair and appends the immutable package to `release/models/<owner>/<version>/`. The first accepted request creates the generated branch. The run summary links to the exact release commit. An identical request is a no-op; a changed package at an existing version is refused.
+
+The repository owner must choose the model and version. Do not release a model on an ordinary build or promotion. The model and software license scopes are described in [LICENSE.md](../LICENSE.md). Existing packages are never modified to apply a later license notice.
 
 ## Local verification
 

@@ -5,7 +5,7 @@ from pathlib import Path
 from runpy import run_path
 from cad_model_build.profile_verification import matches_profile_bounds
 
-_shared = run_path(str(Path(__file__).resolve().parents[3] / "components" /
+_shared = run_path(str(Path(__file__).resolve().parents[4] / "components" /
                        "mounting_rail_m8" / "verify" / "folded_rail_profile.py"))
 expectation = _shared["expectation"]
 observe_rail = _shared["observe_rail"]
