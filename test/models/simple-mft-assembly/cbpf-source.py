@@ -38,8 +38,6 @@ BRACKET_FOOT_MM = 6
 # Round holes 762.5 and 812.5 straddle the seam at rail station 787.
 SEAM_SUPPORT_START_MM = 750
 SEAM_SUPPORT_LENGTH_MM = 75
-# Round holes 862.5 and 912.5 straddle the nominal cutting-side datum.
-CUT_SUPPORT_START_MM = 850
 INSERT_END_CLEARANCE_MM = 0.2
 BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
 INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
@@ -84,6 +82,12 @@ FENCE_NUT_RELIEF_WIDTH_MM = 18
 FENCE_CHAMFER_MM = 0.8
 FENCE_ADJUST_TRAVEL_MM = 6
 FENCE_STOP_X_MM = -100
+
+# The external back support reaches the steel, not the top of the cap.
+FENCE_BACK_SUPPORT_WIDTH_MM = 100
+FENCE_BACK_SUPPORT_END_GAP_MM = 5
+FENCE_BACK_SUPPORT_BOLT_SPACING_MM = 50
+FENCE_BACK_SUPPORT_NUT_RELIEF_MM = 24
 
 # The guide section starts at its local X=0, not its center.
 # Raised review pose: the actual workpiece/support is not modeled.
@@ -240,6 +244,79 @@ class MFTFenceSaddle:
 
 
 @component
+class MFTFenceBackSupport:
+    """Short external support for the rear face of the lowered steel fence."""
+
+    worktop_thickness_mm = 18
+
+    def build(self):
+        body = self._back_plate()
+        body = self._rail_register(body)
+        return self._mounting_holes(body)
+
+    def _back_plate(self):
+        """Stop at the steel cut height; leave the cap and guide free."""
+        edge = half(FENCE_BACK_SUPPORT_WIDTH_MM)
+        c = FENCE_CHAMFER_MM
+        top = self.worktop_thickness_mm+LOW_END_HEIGHT_MM
+        # Side section: lower rail at Z=-27..0, MDF at Z=0..18,
+        # shortened steel fence at Z=18..24. No hook over the cap.
+        with Sketch("Low fence back plate", plane=Plane.XZ,
+                    offset=-FENCE_SADDLE_WALL_MM) as plate:
+            Path2D([
+                Start(-edge+c, -25),
+                Right(2*(edge-c)),
+                LineBy(c, c),
+                Up(top+25-2*c),
+                LineBy(-c, c),
+                Left(2*(edge-c)),
+                LineBy(-c, -c),
+                Down(top+25-2*c),
+                Close(),
+            ])
+        return plate.extrude(FENCE_SADDLE_WALL_MM)
+
+    def _rail_register(self, body):
+        """Three locating segments leave both sliding nuts unobstructed."""
+        edge = half(FENCE_BACK_SUPPORT_WIDTH_MM)
+        station = half(FENCE_BACK_SUPPORT_BOLT_SPACING_MM)
+        relief = half(FENCE_BACK_SUPPORT_NUT_RELIEF_MM)
+        lower = RAIL_CENTER_Z_MM-half(FENCE_GUIDE_HEIGHT_MM)
+        upper = RAIL_CENTER_Z_MM+half(FENCE_GUIDE_HEIGHT_MM)
+        depth = FENCE_GUIDE_DEPTH_MM
+        lead = FENCE_GUIDE_LEAD_MM
+        # Keep the existing 0.5 mm total nominal vertical play.
+        # X: | tab | M8 nut | middle tab | M8 nut | tab |
+        for start, end, name in (
+            (-edge, -station-relief, "Left"),
+            (-station+relief, station-relief, "Middle"),
+            (station+relief, edge, "Right"),
+        ):
+            with Sketch(f"{name} back support register", plane=Plane.YZ,
+                        offset=start) as section:
+                Path2D([
+                    Start(0, lower),
+                    Left(depth-lead),
+                    LineTo(-depth, lower+lead),
+                    Up(FENCE_GUIDE_HEIGHT_MM-2*lead),
+                    LineTo(-depth+lead, upper),
+                    Right(depth-lead),
+                    Close(),
+                ])
+            body = body + section.extrude(end-start)
+        return body
+
+    def _mounting_holes(self, body):
+        """Two ordinary M8 clearances; print with the outer face down."""
+        station = half(FENCE_BACK_SUPPORT_BOLT_SPACING_MM)
+        with Sketch("Back support M8 fixings", plane=Plane.XZ,
+                    offset=-FENCE_SADDLE_WALL_MM) as holes:
+            for x in (-station, station):
+                Circle2D(d=8.5).move(x=x, y=RAIL_CENTER_Z_MM)
+        return body - holes.extrude(FENCE_SADDLE_WALL_MM)
+
+
+@component
 class MFTFenceCap:
     """One taped cap for the low fence end, with an internal insertion tongue."""
 
@@ -362,7 +439,7 @@ class SimpleMFTAssembly:
         self._guide()
         self._support_rails()
         self._left_corners()
-        self._rail_supports()
+        self._seam_supports()
         self._fence()
         self._bench_dog()
 
@@ -438,8 +515,8 @@ class SimpleMFTAssembly:
             x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=INSERT_Z_MM, rotation=(0, 0, -90),
         )
 
-    def _rail_supports(self):
-        """Support the worktop seam and the cutting side on both rails."""
+    def _seam_supports(self):
+        """Install two linked supports across the worktop transition."""
         start_x = RAIL_START_X_MM + SEAM_SUPPORT_START_MM
         support = MFTRailSupportBracket.with_material(PETG).instance(
             name="Lower seam support", length_mm=SEAM_SUPPORT_LENGTH_MM,
@@ -447,15 +524,6 @@ class SimpleMFTAssembly:
         ).at(x=start_x, y=-RAIL_SIDE_Y_MM, z=BRACKET_Z_MM)
         support.copy(name="Upper seam support").at(
             x=start_x + SEAM_SUPPORT_LENGTH_MM, y=RAIL_SIDE_Y_MM,
-            z=BRACKET_Z_MM, rotation=(0, 0, 180),
-        )
-
-        cut_start_x = RAIL_START_X_MM + CUT_SUPPORT_START_MM
-        support.copy(name="Lower cutting-side support").at(
-            x=cut_start_x, y=-RAIL_SIDE_Y_MM, z=BRACKET_Z_MM,
-        )
-        support.copy(name="Upper cutting-side support").at(
-            x=cut_start_x + SEAM_SUPPORT_LENGTH_MM, y=RAIL_SIDE_Y_MM,
             z=BRACKET_Z_MM, rotation=(0, 0, 180),
         )
 
@@ -478,6 +546,14 @@ class SimpleMFTAssembly:
             saddle.copy(name=f"Fence saddle {index}").at(
                 x=FENCE_START_X_MM + station, y=FENCE_EDGE_Y_MM,
             )
+        MFTFenceBackSupport.with_material(PETG).instance(
+            name="Low fence back support",
+            worktop_thickness_mm=self.worktop_thickness_mm,
+        ).at(
+            x=FENCE_START_X_MM+FENCE_LENGTH_MM-FENCE_BACK_SUPPORT_END_GAP_MM
+              -half(FENCE_BACK_SUPPORT_WIDTH_MM),
+            y=FENCE_EDGE_Y_MM,
+        )
         stop_front = FENCE_EDGE_Y_MM - PROFILE_WIDTH_MM
         MFTFenceStopAssembly.instance(name="Fence stop assembly").at(
             x=FENCE_STOP_X_MM, y=stop_front, z=self.worktop_thickness_mm,
@@ -514,13 +590,12 @@ model.with_exploded_view(
         (model.child("Upper left insert"), (-230, 145, -250)),
         (model.child("Lower seam support"), (0, -180, -100)),
         (model.child("Upper seam support"), (0, 180, -100)),
-        (model.child("Lower cutting-side support"), (60, -180, -100)),
-        (model.child("Upper cutting-side support"), (60, 180, -100)),
         (model.child("Fence rail"), (0, 310, 170)),
         (model.child("Fence cap"), (0, 310, 225)),
         (model.child("Fence saddle 1"), (0, 260, -40)),
         (model.child("Fence saddle 2"), (0, 260, -40)),
         (model.child("Fence saddle 3"), (0, 260, -40)),
+        (model.child("Low fence back support"), (0, 260, -40)),
         (model.child("Fence stop assembly").child("Fence stop"), (0, 310, 250)),
         (model.child("Fence stop assembly").child("Fence stop nut"), (0, 310, 215)),
         (model.child("Fence stop assembly").child("Fence stop screw"), (0, 310, 295)),
