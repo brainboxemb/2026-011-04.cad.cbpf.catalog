@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Approved design study; verification pending |
+| Status | Implemented; independent study partially verified; SolidCraft pending |
 | Author | ChatGPT |
 | Decision | Maintainer, 2026-12-15 |
 | Issue | #455 |
@@ -55,3 +55,10 @@ The bridge is removable upward until the letter is fitted. The installed letter 
 ## Open questions
 - [ ] Quantify assembled lift and verify the full insertion path.
 - [ ] Physical fit and retention with other characters.
+
+## Independent geometry results
+
+CadQuery 2.8.0 geometry study: constant XY bridge profile, 3 mm Z thickness and four vertical sockets. All seven solids are closed and all 21 pair intersections are zero in all five stated configurations. Nominal each rail 3579.168831 mm³, bridge 2231.298010 mm³. At a 6 mm wall each rail is 4098.228974 mm³; at R0.15 each rail is 3581.434936 mm³ and bridge 2233.503351 mm³. The rounded bridge is contained in the extrusion of the same vertically rounded outline. Extending that envelope by 10 mm in Z clears stationary rails and wood for all three distinct rail/bridge geometry states. The nominal direct outward rail displacement of 1 mm intersects the bridge by 2.523708 mm³. A 1 mm bridge lift clears the bare rails but intersects the installed H by 290.572274 mm³. A 0.2 mm H lift clears both jaws; at 0.21 mm the right jaw intersection is 0.568337 mm³. Full independent insertion, jaw sweep and retention checks passed for the nominal, 6 mm wall and R0.15 cases. The extended process reached its execution limit before reporting both remaining clearance cases; those two were separately checked for closure, all pair intersections and nominal lift witnesses. Repeat the complete remaining jaw-sweep checks before final acceptance. The independent script retains those checks. No change to jaw geometry, existing tolerances or parameter names. No claim of retention if the jaws slide outward or the acrylic slides longitudinally.
+
+## Source review
+Read the pinned S159 model-authoring guide and public Sketch, extrude and fillet contracts, including the extrusion and fillet examples. The bridge now uses one XY sketch and a straight extrusion rather than two loft profiles; the inclined ratios and central taper are removed. Matching rail sockets use vertical extrusion cuts. The first two variants' geometry and expectations are unchanged. Require all three full SolidCraft cases, edited states and actual preview publication before accepting this candidate.
