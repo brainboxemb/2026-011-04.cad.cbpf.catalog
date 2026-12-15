@@ -350,7 +350,8 @@ def _check_fence(state, thickness):
     assert keepers[0].component != keepers[1].component
     for keeper, origin_x in zip(keepers, (-352.5,247.5), strict=True):
         near(keeper.origin[0], origin_x)
-        near(keeper.volume, 17617.799861556276+(thickness-18)*706, 0.05)
+        # The 2 mm worktop edit adds 706 mm³, i.e. 353 per mm.
+        near(keeper.volume, 17833.139861556276+(thickness-18)*353, 0.05)
         near(keeper.size[0], 66.25)
         near(keeper.minimum[1], 273.5)
         near(keeper.maximum[1], 285.5)

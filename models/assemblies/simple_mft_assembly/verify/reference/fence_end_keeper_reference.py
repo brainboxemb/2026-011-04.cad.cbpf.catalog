@@ -26,7 +26,11 @@ def keeper(sign, thickness=18):
              .polyline([(sign*x,z) for x,z in outline]).close().extrude(8).val())
     x0, x1 = sorted((sign*50.25, sign*55.25))
     tab = box(x0,x1,-4,.8,bottom,top-.8)
-    return plate.fuse(tab).cut(cylinder_y(0,0,-13.5,4.25,8)).clean()
+    section=[(0,-20.75),(-1.9,-20.75),(-2.5,-20.15),
+             (-2.5,-6.85),(-1.9,-6.25),(0,-6.25)]
+    registers=[cq.Workplane("YZ",origin=(x,0,0)).polyline(section)
+               .close().extrude(3).val() for x in (-11,8)]
+    return plate.fuse(tab,*registers).cut(cylinder_y(0,0,-13.5,4.25,8)).clean()
 
 
 def overlap(a,b):
@@ -49,7 +53,7 @@ def unique_volume(parts, volume):
 
 def check_sections():
     for thickness in (18,20):
-        expected = 17617.799861556276+(thickness-18)*706
+        expected = 17833.139861556276+(thickness-18)*353
         for sign in (-1,1):
             part=keeper(sign,thickness)
             assert part.isValid() and len(part.Solids())==1
@@ -93,6 +97,12 @@ def check_assembly(path, actual):
             assert max(volumes)<1e-5
         else:
             assert volumes[0 if delta<0 else 1]>.1
+    rear=[p for p in fixed if abs(p.Volume()-78332.40894815483)<.01 and p.BoundingBox().ymin>0]
+    assert len(rear)==1
+    for part in proposed:
+        for delta in (-.26,-.25,0,.25,.26):
+            value=overlap(part.translate((0,0,delta)),rear[0])
+            assert value<1e-5 if abs(delta)<=.25 else value>.01
     # Continuous conservative longitudinal stop sweep including both entry ends.
     for part in stop:
         b=part.BoundingBox()

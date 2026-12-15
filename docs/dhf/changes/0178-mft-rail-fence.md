@@ -277,3 +277,27 @@ rear hook by 0.136446 mm³. Do not adopt this unqualified option or
 reduce the existing hook wall to make it fit. Keep the approved square
 nut and 16 mm screw in this review candidate. Actual nut bearing,
 clamping force and physical slip remain open.
+
+
+### End keeper registration and edited volume correction
+
+The first end-keeper candidate 736bdb17 generated all 24 solids and passed
+the nominal assembly contracts in CI 49578845483. The third edit failed:
+the expected volume expression used 706 mm³ per mm, but the independent
+18/20 mm sections differ by 706 mm³ over 2 mm. Correct the slope to
+353 mm³ per mm without changing the existing tolerance.
+
+Add the same lower rail register principle as the rear hooks to both end
+keepers, rather than relying on one mounting bolt to locate their rotation.
+Two 3 mm wide tabs have 14.5 mm height, 2.5 mm engagement and 0.6 mm
+lead-in bevels. A 16 mm central relief leaves the sliding nut clear.
+Independent local CadQuery study against the actual 81f79270 assembly:
+both parts are valid, volume 17833.139862 mm³ at 18 mm thickness and
+18539.139862 mm³ at 20 mm. Both tabs and all retained parts clear at
+nominal placement. Vertical movement ±0.25 mm is clear; ±0.26 mm
+interferes with the lower steel rail by 0.075 mm³. Rotation about the bolt
+axis by ±1° clears and ±2° produces 0.578818 mm³ interference with the
+lower rail. This is a geometric rotation bound, not a loaded-slip test.
+The 14 mm wide nut envelope remains clear. Print on the outside plate
+face: the tabs and end lug lie within the earlier plate footprint.
+Repeat full assembly verification and actual export checks.

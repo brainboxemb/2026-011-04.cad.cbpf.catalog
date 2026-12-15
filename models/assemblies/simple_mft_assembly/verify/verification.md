@@ -33,7 +33,7 @@ about Z to follow the rail intersection.
 | MA-07 | Two linked seam supports span the transition at X=402.5. | Check both physical frames, two M8 bore axes, two optional wood screw axes, independent volume and zero unintended overlap at each edit. |
 | MA-08 | Fence at X −402.5..297.5, Y 250.5..277.5 and Z 18..36; three saddles at X −290, −40, 210 and a sliding stop at X −100. | Check linked saddle identity, nominal frames and volumes, all 28 fence perforations, both arc axes of each saddle adjustment slot, stop bore, 24.4 mm guide clearance, rear lip capture, peaked slot, 2 mm stop-body clearance, square M8 nut and M8 screw envelope, and thickness-dependent placement at all four edits. Rail rests on MDF. Threads and fixed fasteners are not modeled. |
 | MA-09 | Left coupler supports both rails from below and seats against both outer back webs, with four peaked clearance holes. | Check bounds, analytical volume, 6 mm foot, 5 mm wall, rail underside and back-web datums, and 8.5/6.6 mm arc axes at each edit. |
-| MA-10 | Two mirrored PETG end keepers are mounted 50 mm inward from the fence ends. Each end tab leaves 0.25 mm longitudinal clearance and reaches 4 mm over the rear end face. | Check both distinct definitions, volume 17617.799862 mm³ at 18 mm and 18323.799862 mm³ at 20 mm, full bounds, M8 bore axes, end gaps and complete interference at all four edits. The actual STEP motion study is recorded in Change 0178. |
+| MA-10 | Two mirrored PETG end keepers are mounted 50 mm inward from the fence ends. Each end tab leaves 0.25 mm longitudinal clearance and reaches 4 mm over the rear end face. Two lower locating tabs have 14.5 mm height, 2.5 mm engagement and 16 mm central nut relief. | Check both distinct definitions, volume 17833.139862 mm³ at 18 mm and 18539.139862 mm³ at 20 mm, full bounds, M8 bore axes, end gaps and complete interference at all four edits. The actual STEP motion study is recorded in Change 0178. |
 | MA-06 | Stored Assembly review view separates all twenty-four occurrences without changing physical placements, volumes or BOM. | On the reopened document after restoring both nominal parameter values, select the stored view, compare each displayed body envelope with the assembled envelope plus its exact offset, and verify physical transforms and BOM remain unchanged. Restore assembled in a finally block; verify original envelopes and complete interference. |
 
 The full independent [nominal YAML](model.expected.yml) gives the exact
@@ -108,6 +108,7 @@ The two end keepers mount on the rear support rail, 50 mm from each fence
 end. Each has a 22 mm wide, 8 mm thick mounting plate and a 5 mm wide tab
 extending 4 mm inwards across the rear end face. The 0.25 mm gaps allow
 0.5 mm total nominal longitudinal movement with the keepers held fixed.
+Two 3 mm wide lower tabs fit the 15 mm opening with 0.5 mm total nominal vertical play and leave a 16 mm nut corridor.
 Print on the broad outside plate face. The lower rail nuts rely on
 friction; the design does not establish a mechanical load or slip rating.
 
