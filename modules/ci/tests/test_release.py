@@ -10,7 +10,7 @@ import unittest
 from cad_model_build.config import load_project
 from cad_model_build.plan import plan_digest, resolve_plan
 from cad_model_build.publish import _with_built_toolchain, PublishError
-from cad_model_build.release import ReleaseError
+from cad_model_build.release import GitSnapshot, ReleaseError, verify_package_files
 from cad_model_ci.items import discover_models, discover_modules
 from cad_model_ci.promotion import receipt
 from cad_model_ci.release import assemble_main_release
@@ -184,6 +184,26 @@ class MainAssemblyReleaseTests(unittest.TestCase):
         self.assertEqual(self.assemble(), package)
         self.assertEqual(self.git("show-ref"), refs)
         self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_modified_file_and_rewritten_manifest_still_fail_git_check(self):
+        package = self.assemble()
+        source = GitSnapshot(self.repo, self.source)
+        build = GitSnapshot(self.repo, self.build)
+        counts = verify_package_files(package, source, build, "main")
+        self.assertGreater(counts["source"], 0)
+        self.assertGreater(counts["build"], 0)
+        self.assertGreater(counts["evidence"], 0)
+        rel = "build/models/part/model.step"
+        path = package / rel
+        path.write_text("changed")
+        with self.assertRaisesRegex(ReleaseError, "manifest differs"):
+            verify_package_files(package, source, build, "main")
+        manifest = json.loads((package / "manifest.json").read_text())
+        manifest["files"][rel]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        manifest["files"][rel]["bytes"] = path.stat().st_size
+        self.write(package / "manifest.json", manifest)
+        with self.assertRaisesRegex(ReleaseError, "differs from original Git blob"):
+            verify_package_files(package, source, build, "main")
 
     def test_collision_never_overwrites(self):
         package = self.assemble()
