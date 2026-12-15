@@ -18,6 +18,7 @@ from cad_model_ci.items import discover_models, discover_modules
 from cad_model_ci.promotion import receipt
 from cad_model_ci.release import assemble_main_release
 from cad_model_ci.release_preview import prepare_preview
+from cad_model_ci.release_distribution import archive_package
 from cad_model_ci.release_publish import main as release_main, prepare_selected_release, publish_selected_release
 from cad_model_build.release_publish import append_release
 from zipfile import ZipFile
@@ -322,6 +323,31 @@ class MainAssemblyReleaseTests(unittest.TestCase):
             ["git", "-C", str(remote), "show",
              "release:models/assembly/1.1.0/build/models/part/model.stl"])
         self.assertEqual(artifact, b"fixture:models/part/model.stl")
+
+    def test_archive_uses_exact_fully_verified_published_package(self):
+        self.release_remote()
+        first = self.publish_selected()
+        self.publish_selected(version="1.1.0")
+        before = self.remote_refs()
+        commit, archive = archive_package(self.repo, "assembly", "1.0.0", self.output)
+        self.assertEqual(commit, first)
+        prefix = "models/assembly/1.0.0/"
+        snapshot = GitSnapshot(self.repo, first)
+        expected = snapshot.below(prefix.rstrip("/"))
+        with ZipFile(archive) as result:
+            manifest = json.loads(result.read("manifest.json"))
+            self.assertEqual(manifest["qualification_verification"], "full")
+            self.assertEqual(manifest["version"], "1.0.0")
+            self.assertEqual(set(result.namelist()),
+                             {name.removeprefix(prefix) for name in expected})
+            for name in expected:
+                mode, _, oid = snapshot.entries[name]
+                relative = name.removeprefix(prefix)
+                data = subprocess.check_output(
+                    ["git", "-C", str(self.repo), "cat-file", "blob", oid])
+                self.assertEqual(result.read(relative), data)
+                self.assertEqual(result.getinfo(relative).external_attr >> 16, int(mode, 8))
+        self.assertEqual(self.remote_refs(), before)
 
     def test_stable_release_rejects_stale_build_and_version(self):
         self.release_remote()
