@@ -43,9 +43,11 @@ def support(length=75, depth=35, wall=5, foot=6, bore=8.5, first=12.5,
     if finish:
         points = [(0,0),(r+0.4,0),(r,0.4),(r,lower),(b,upper),
                   (b,height-0.4),(b+0.4,height),(b+0.4,height+1),(0,height+1)]
-    tool = cq.Workplane("XZ",origin=(length/2,screw_y,0)).polyline(
-        points).close().revolve(360,(0,0),(0,1))
-    return body.cut(tool)
+    for x in (length/2-12.5, length/2+12.5):
+        tool = cq.Workplane("XZ",origin=(x,screw_y,0)).polyline(
+            points).close().revolve(360,(0,0),(0,1))
+        body = body.cut(tool)
+    return body
 
 
 def check(p):
@@ -61,12 +63,13 @@ def check(p):
         assert body.intersect(sweep).val().Volume() < 1e-6
     sx, sy, seat = length/2, p.get("screw_y",22), h-p.get("seat",5)
     upper = seat+2.5
-    head = cq.Solid.makeCylinder(5.25,seat,cq.Vector(sx,sy,0),cq.Vector(0,0,1))
-    assert body.intersect(head).val().Volume() < 1e-6
-    shell = cq.Workplane("XZ",origin=(sx,sy,0)).polyline([
-        (5.25,seat),(5.35,seat),(2.85,upper),(2.75,upper)
-    ]).close().revolve(360,(0,0),(0,1))
-    assert abs(body.intersect(shell).val().Volume()-shell.val().Volume()) < 1e-6
+    for sx in (length/2-12.5, length/2+12.5):
+        head = cq.Solid.makeCylinder(5.25,seat,cq.Vector(sx,sy,0),cq.Vector(0,0,1))
+        assert body.intersect(head).val().Volume() < 1e-6
+        shell = cq.Workplane("XZ",origin=(sx,sy,0)).polyline([
+            (5.25,seat),(5.35,seat),(2.85,upper),(2.75,upper)
+        ]).close().revolve(360,(0,0),(0,1))
+        assert abs(body.intersect(shell).val().Volume()-shell.val().Volume()) < 1e-6
     print(p,body.val().Volume(),flush=True)
     return body
 

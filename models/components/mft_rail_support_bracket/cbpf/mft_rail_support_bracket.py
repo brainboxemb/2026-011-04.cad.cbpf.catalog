@@ -12,11 +12,12 @@ ACCESS_HALF_MM = 7
 ACCESS_SHOULDER_MM = 3
 OUTER_CHAMFER_MM = 0.8
 ENTRY_CHAMFER_MM = 0.4
+WOOD_SCREW_SPACING_MM = 25
 
 
 @component
 class MFTRailSupportBracket:
-    """Support one long rail and provide an upward fixing into the worktop."""
+    """Support one long rail and provide two optional upward fixings beside the worktop seam."""
 
     length_mm = 75
     support_depth_mm = 35
@@ -118,7 +119,7 @@ class MFTRailSupportBracket:
         )
 
     def _wood_screw_access(self, body, height):
-        """Keep a continuous 45-degree seat and an accessible driver entry."""
+        """Keep a continuous 45-degree seats and accessible driver entries."""
         radius = half(self.screwdriver_clearance_diameter_mm)
         head = half(self.mft_screw_head_diameter_mm)
         bore = half(self.mft_screw_diameter_mm)
@@ -126,18 +127,24 @@ class MFTRailSupportBracket:
         lower = seat - radius + head
         upper = seat + head - bore
         entry = ENTRY_CHAMFER_MM
-        with Sketch("Wood screw and driver", plane=Plane.XZ,
-                    origin=(half(self.length_mm), self.mft_screw_y_mm, 0)) as section:
-            Path2D([
-                Start(0, 0),
-                Right(radius + entry),
-                LineTo(radius, entry),
-                Up(lower - entry),
-                LineTo(bore, upper),
-                Up(height - entry - upper),
-                LineTo(bore + entry, height),
-                Up(1),
-                Left(bore + entry),
-                Close(),
-            ])
-        return body - section.revolve(axis=Axis.Z)
+        # The seam lies at the bracket centre. Keep the two optional
+        # wood fixings to either side, not through the seam itself.
+        middle = half(self.length_mm)
+        half_spacing = half(WOOD_SCREW_SPACING_MM)
+        for x in (middle - half_spacing, middle + half_spacing):
+            with Sketch("Wood screw and driver", plane=Plane.XZ,
+                        origin=(x, self.mft_screw_y_mm, 0)) as section:
+                Path2D([
+                    Start(0, 0),
+                    Right(radius + entry),
+                    LineTo(radius, entry),
+                    Up(lower - entry),
+                    LineTo(bore, upper),
+                    Up(height - entry - upper),
+                    LineTo(bore + entry, height),
+                    Up(1),
+                    Left(bore + entry),
+                    Close(),
+                ])
+            body = body - section.revolve(axis=Axis.Z)
+        return body

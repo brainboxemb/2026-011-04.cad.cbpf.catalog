@@ -8,15 +8,15 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from cad_model_build.model_probe import NativeModelProbe
 
-BASE_VOLUME = 60914.1220241343
+BASE_VOLUME = 56659.442713226425
 STATES = (
-    ("foot_thickness_mm", 7, 64058.00798410842),
-    ("wall_thickness_mm", 6, 61752.80245211366),
-    ("support_depth_mm", 38, 65478.72581239481),
-    ("rail_bolt_diameter_mm", 9, 60845.14835742472),
-    ("length_mm", 80, 66130.4946180118),
-    ("mft_screw_y_mm", 24, 60914.1220241343),
-    ("screwdriver_clearance_diameter_mm", 15, 60321.745931367266),
+    ("foot_thickness_mm", 7, 59649.390633176015),
+    ("wall_thickness_mm", 6, 57498.123141206),
+    ("support_depth_mm", 38, 61224.04650148716),
+    ("rail_bolt_diameter_mm", 9, 56590.46904651685),
+    ("length_mm", 80, 61687.78008191088),
+    ("mft_screw_y_mm", 24, 56659.442713226425),
+    ("screwdriver_clearance_diameter_mm", 15, 55589.48442329136),
 )
 
 
