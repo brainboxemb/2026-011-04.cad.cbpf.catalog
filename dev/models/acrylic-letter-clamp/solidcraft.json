@@ -186,39 +186,39 @@
         "points": [
           [
             "(-(((wood_width_mm / 2) + 0.2 mm) + wall_mm))",
-            "((-0.2 mm) - wall_mm)"
+            "(-0.2 mm - wall_mm)"
           ],
           [
             "((-(((wood_width_mm / 2) + 0.2 mm) + wall_mm)) + (((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - underlap_mm)) - 1 mm))",
-            "((-0.2 mm) - wall_mm)"
+            "(-0.2 mm - wall_mm)"
           ],
           [
             "(-((wood_width_mm / 2) - underlap_mm))",
-            "((-0.2 mm) - 1.5 mm)"
+            -1.7
           ],
           [
             "(-((wood_width_mm / 2) - underlap_mm))",
-            "(((-0.2 mm) - 1.5 mm) + 1.5 mm)"
+            -0.19999999999999996
           ],
           [
             "((-((wood_width_mm / 2) - underlap_mm)) + (-(((wood_width_mm / 2) + 0.2 mm) - ((wood_width_mm / 2) - underlap_mm))))",
-            "(((-0.2 mm) - 1.5 mm) + 1.5 mm)"
+            -0.19999999999999996
           ],
           [
             "((-((wood_width_mm / 2) - underlap_mm)) + (-(((wood_width_mm / 2) + 0.2 mm) - ((wood_width_mm / 2) - underlap_mm))))",
-            "((((-0.2 mm) - 1.5 mm) + 1.5 mm) + (2.7 mm - (-0.2 mm)))"
+            2.7
           ],
           [
             "(-(wood_width_mm / 2))",
-            "(2.7 mm + 0.5 mm)"
+            3.2
           ],
           [
             "(-(wood_width_mm / 2))",
-            "((2.7 mm + 0.5 mm) + 1.5 mm)"
+            4.7
           ],
           [
             "(-((wood_width_mm / 2) + 0.2 mm))",
-            "(((2.7 mm + 0.5 mm) + 1.5 mm) + 0.5 mm)"
+            5.2
           ],
           [
             "(-((wood_width_mm / 2) + 0.2 mm))",
@@ -942,7 +942,7 @@
           "origin": [
             0,
             0,
-            "(((-0.2 mm) - wall_mm) - 1 mm)"
+            "((-0.2 mm - wall_mm) - 1 mm)"
           ],
           "x_dir": [
             1,
@@ -1013,7 +1013,7 @@
         "sketch": 10,
         "direction": "positive",
         "operation": "cut",
-        "distance": "((wood_thickness_mm - wall_mm) - (((-0.2 mm) - wall_mm) - 1 mm))",
+        "distance": "((wood_thickness_mm - wall_mm) - ((-0.2 mm - wall_mm) - 1 mm))",
         "targets": [
           "Body1"
         ]
@@ -1060,7 +1060,7 @@
             "((wood_thickness_mm + wall_mm) + 1 mm)"
           ],
           [
-            "(((-dovetail_pitch_mm) + 2.1 mm) + (-(2 * 2.1 mm)))",
+            "(((-dovetail_pitch_mm) + 2.1 mm) + -4.2 mm)",
             "((wood_thickness_mm + wall_mm) + 1 mm)"
           ]
         ],
@@ -1077,7 +1077,7 @@
         "sketch": 12,
         "direction": "negative",
         "operation": "new",
-        "distance": "(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - opening_side_margin_mm)) + (3 * 1 mm))"
+        "distance": "(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) - ((wood_width_mm / 2) - opening_side_margin_mm)) + 3 mm)"
       }
     },
     {
@@ -1232,12 +1232,12 @@
             "(((-dovetail_pitch_mm) - (2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5))) + (2 * (2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5))))"
           ],
           [
-            "(((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm))",
-            "((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm))) * dovetail_draft_ratio) * 1.118033988749895)))"
+            "(((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm)",
+            "((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm)) * dovetail_draft_ratio) * 1.118033988749895)))"
           ],
           [
-            "(((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm))",
-            "(((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm))) * dovetail_draft_ratio) * 1.118033988749895))) + (-(2 * ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm))) * dovetail_draft_ratio) * 1.118033988749895)))))"
+            "(((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm)",
+            "(((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm)) * dovetail_draft_ratio) * 1.118033988749895))) + (-(2 * ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm)) * dovetail_draft_ratio) * 1.118033988749895)))))"
           ]
         ],
         "closed": true
@@ -1256,12 +1256,12 @@
             "(((-dovetail_pitch_mm) - (2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5))) + (2 * (2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5))))"
           ],
           [
-            "(-(((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm)))",
-            "((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm))) * dovetail_draft_ratio) * 1.118033988749895)))"
+            "(-(((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm))",
+            "((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm)) * dovetail_draft_ratio) * 1.118033988749895)))"
           ],
           [
-            "(-(((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm)))",
-            "(((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm))) * dovetail_draft_ratio) * 1.118033988749895))) + (-(2 * ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - (2 * 1 mm))) * dovetail_draft_ratio) * 1.118033988749895)))))"
+            "(-(((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm))",
+            "(((-dovetail_pitch_mm) + ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm)) * dovetail_draft_ratio) * 1.118033988749895))) + (-(2 * ((2.1 mm + ((1 mm + dovetail_edge_land_mm) * 0.5)) + (((((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + 1 mm) - (((wood_width_mm / 2) - opening_side_margin_mm) - 2 mm)) * dovetail_draft_ratio) * 1.118033988749895)))))"
           ]
         ],
         "closed": true
@@ -1384,11 +1384,11 @@
           ],
           [
             "((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + (-((wall_mm + 0.2 mm) + 2 mm)))",
-            "(((wood_thickness_mm + wall_mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (wood_thickness_mm + wall_mm))) + (-2 mm))"
+            "(((wood_thickness_mm + wall_mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (wood_thickness_mm + wall_mm))) + -2 mm)"
           ],
           [
-            "(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + (-((wall_mm + 0.2 mm) + 2 mm))) + (0.2 mm + 2 mm))",
-            "(((wood_thickness_mm + wall_mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (wood_thickness_mm + wall_mm))) + (-2 mm))"
+            "(((((wood_width_mm / 2) + 0.2 mm) + wall_mm) + (-((wall_mm + 0.2 mm) + 2 mm))) + 2.2 mm)",
+            "(((wood_thickness_mm + wall_mm) + (((((wood_thickness_mm + wall_mm) + acrylic_thickness_mm) + 0.2 mm) + 2 mm) - (wood_thickness_mm + wall_mm))) + -2 mm)"
           ]
         ],
         "closed": true
@@ -1404,7 +1404,7 @@
         "sketch": 24,
         "direction": "symmetric",
         "operation": "new",
-        "distance": "(clamp_length_mm - (2 * 1 mm))"
+        "distance": "(clamp_length_mm - 2 mm)"
       }
     },
     {
@@ -1705,7 +1705,7 @@
         ],
         "corner": [
           "((((wood_width_mm / 2) + 0.2 mm) / 2) + (((wood_width_mm / 2) + 0.2 mm)) / 2)",
-          "(0 mm + ((clamp_length_mm - (2 * 1 mm))) / 2)"
+          "(0 mm + ((clamp_length_mm - 2 mm)) / 2)"
         ]
       }
     },
@@ -1979,6 +1979,52 @@
     {
       "command": "component.list",
       "params": {}
+    },
+    {
+      "command": "explode.create",
+      "params": {
+        "name": "Exploded",
+        "moves": [
+          {
+            "occurrence": 23,
+            "translate": [
+              35,
+              0,
+              0
+            ]
+          },
+          {
+            "occurrence": 43,
+            "translate": [
+              -35,
+              0,
+              0
+            ]
+          },
+          {
+            "occurrence": 40,
+            "translate": [
+              0,
+              0,
+              32
+            ]
+          },
+          {
+            "occurrence": 37,
+            "translate": [
+              0,
+              0,
+              -20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "explode.show",
+      "params": {
+        "view": null
+      }
     },
     {
       "command": "component.list",
