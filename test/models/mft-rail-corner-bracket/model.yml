@@ -1,11 +1,11 @@
-status: concept
+status: wip
 maturity: low
 purpose: [example]
 section: components
 group: mft
 priority: 35
 title: MFT Rail Corner Bracket
-tagline: Printable 90° bracket with load-bearing rail feet and exact R18 lower corner
+tagline: Closed PETG corner bracket designed for flat printing without supports
 description: >
   Prototype monolithic corner bracket for the Simple MFT support frame. Two
   perpendicular 75 mm arms bolt through the existing round rail perforations at
@@ -14,12 +14,12 @@ description: >
   The two shoes meet through the exact R18 lower outside-corner sector from the
   native source. Exposed corner filling/protection is now owned by the separate
   MFT Rail Corner Insert.
-  Upper and lower triangular gussets stiffen the corner. The upper gusset
-  includes one provisional countersunk fixing hole into the underside of the
-  MFT worktop. The component origin is at the underside of the support feet
-  (Z=0); all four solids extrude in +Z. The assembly supplies the mounting
-  height.
-parameters: 75 mm arms; 5 mm walls/gussets; 33 mm full-height walls to foot underside; 6 mm under-rail feet; exact R18 lower corner; 4 × Ø8.5 rail holes; 1 × Ø5.5 / Ø10.5 countersunk MFT underside fixing
+  A full-height triangular block connects both arms. Bolt-access passages
+  have 45-degree roofs. The worktop screw enters through a tapered
+  vertical passage from the flat underside. Print with Z=0 on the bed.
+  The support-free intent and actual fastener fit require a slicer check
+  and a physical PETG prototype.
+parameters: 75 mm arms; 5 mm walls; 55 mm closed triangular block; 33 mm full-height walls to foot underside; 6 mm under-rail feet; exact R18 lower corner; 4 × Ø8.5 rail holes; 1 × Ø5.5 / Ø10.5 countersunk MFT underside fixing
 source_files:
   - cbpf/mft_rail_corner_bracket.py
 stages:
@@ -27,9 +27,9 @@ stages:
   - Rail fixing — two Ø8.5 holes per arm aligned to the 12.5 / 62.5 mm round rail perforations
   - Rail feet — two 6 mm-thick plastic shoes under the first 75 mm of both rails
   - Lower corner — exact native R18 quarter-round support-foot sector
-  - Top gusset — 55 mm triangular plate flush with the MFT underside at local Z=33
-  - MFT fixing — one provisional Ø5.5 through / Ø10.5 countersunk screw seat
-  - Bottom gusset — matching triangular plate with Ø14 screwdriver access
+  - Closed block — 55 mm triangular section from bed to worktop
+  - Bolt access — 14 mm wide passages with 45-degree roofs
+  - MFT fixing — Ø14 driver entry, 45-degree taper and Ø5.5 screw bore
   - Material — native dark PETG prototype (1.27 g/cm³)
 extra_views:
   title: Prototype corner review
@@ -38,4 +38,4 @@ extra_views:
     - kind: build
       src: underside.png
       alt: Underside view of the MFT rail corner bracket
-      caption: Underside — lower gusset and rail fixing holes
+      caption: Underside — flat base, driver opening and rail fixing holes
