@@ -2,7 +2,7 @@
 
 The assembly combines the 805 × 555 mm perforated MDF worktop with a
 195 mm right extension, an 800 mm Festool guide, four M8 support-rail pieces,
-two left corner brackets and inserts, two linked seam supports, one installed FlexBenchDog, a capped rear fence, three saddles, two adapted end keepers and a three-part sliding stop assembly.
+two left corner brackets and inserts, two linked seam supports, one installed FlexBenchDog, a capped rear fence, three saddles and a three-part sliding stop assembly.
 The worktop is centered in XY and its underside defines world Z=0. Its 46 dog holes and eight slots share a 1 mm × 45 degree top lead-in; the installed dog station and existing assembly root parameters are unchanged.
 
 ## Layout and acceptance
@@ -27,7 +27,7 @@ about Z to follow the rail intersection.
 
 | ID | Expected result | Inspection and acceptance |
 | --- | --- | --- |
-| MA-01 | Twenty-five closed bodies at the specified world poses; linked and distinct definitions as specified; no unintended overlapping material. | Nominal and saved/reopened assembly contract: inventory, component ownership, frames, bounds, volumes, materials, appearance and complete interference. At every root edit independently check all twenty-five frames, envelopes, volume and stable ownership, plus complete interference. Product dimensions ≤0.01 mm; frame directions ≤1e−8 and volumes ≤0.05 mm³ are separate numerical CAD checks. |
+| MA-01 | Twenty-three closed bodies at the specified world poses; linked and distinct definitions as specified; no unintended overlapping material. | Nominal and saved/reopened assembly contract: inventory, component ownership, frames, bounds, volumes, materials, appearance and complete interference. At every root edit independently check all twenty-three frames, envelopes, volume and stable ownership, plus complete interference. Product dimensions ≤0.01 mm; frame directions ≤1e−8 and volumes ≤0.05 mm³ are separate numerical CAD checks. |
 | MA-02 | Guide length 800 → 820 → 800 mm; thickness 18 → 20 → 18 mm. Guide follows the worktop top datum plus 8.5 mm; installed dog follows the top datum; worktop and extension volume follow thickness; the worktop retains its 46 full cones, 16 half-cones, 16 sloping slot sides, cylindrical bores and slot throats. | Four native edit transactions, independent geometry and full placement/clearance checks; no regeneration from Python. |
 | MA-03 | Long rails 1000 mm each, 40 complete openings each; two left rails of 259.5 mm, ten complete openings each. All rail Z bounds −27..0 mm. | Independent physical station enumeration, local cylindrical axes, analytical folded section area minus cut area × 1.25 mm, at every edit. |
 | MA-04 | Both corner brackets have bore stations 12.5/62.5 mm on each arm. Screw access R7 and screw bore R2.75 at (20,20) mm in each bracket local frame. | Check bracket bore axes, independent bracket volume 58804.356597 mm³ each and installation datums at every edit; check both round-hole stations. |
@@ -35,9 +35,8 @@ about Z to follow the rail intersection.
 | MA-07 | Two linked seam supports span the transition at X=402.5. | Check both physical frames, two M8 bore axes, two optional wood screw axes, independent volume and zero unintended overlap at each edit. |
 | MA-08 | Fence at X −498.9..501.1, Y 250.5..277.5 and Z 18..36; three saddles at X −290, −40, 210 and a sliding stop at X −100. | Check linked saddle identity, nominal frames and volumes, all 40 fence perforations, both arc axes of each saddle adjustment slot, stop bore, 20.8 mm shoulder margin and 5 mm setback from the modeled right guide edge, 0.5 mm vertical clearance to the cap, rear lip capture, peaked slot, 2 mm stop-body clearance, square M8 nut and M8 screw envelope, and thickness-dependent placement at all four edits. Rail rests on MDF. Threads and fixed fasteners are not modeled. |
 | MA-09 | Left coupler supports both rails from below and seats against both outer back webs, with four peaked clearance holes. | Check bounds, analytical volume, 6 mm foot, 5 mm wall, rail underside and back-web datums, and 8.5/6.6 mm arc axes at each edit. |
-| MA-10 | Left PETG keeper reaches the overhanging rail end from X=−352.5; right keeper reaches the cut shoulder from X=251.1. Each end tab leaves 0.25 mm longitudinal clearance and reaches 4 mm over the rear end face. Two lower locating tabs have 14.5 mm height, 2.5 mm engagement and 16 mm central nut relief. | Check both distinct definitions, independent volumes 34028.339862 / 16601.889862 mm³ at 18 mm and 35505.539862 / 17307.889862 mm³ at 20 mm, full bounds, M8 bore axes, end gaps and complete interference at all four edits. The actual STEP motion study is recorded in Change 0178. |
 | MA-11 | First 800 mm of steel 18 mm high; last 200 mm 6 mm high; 250 mm PETG cap, 50 mm insertion, total height 8 mm. | Verify independent volumes 70359.787392 and 39212.5 mm³, all bounds, three steel-height rays, nominal 0.3 mm tape gap, 20.8 mm shoulder margin, 5 mm right setback, and clearance in all four edit states. |
-| MA-06 | Stored Assembly review view separates all twenty-five occurrences without changing physical placements, volumes or BOM. | On the reopened document after restoring both nominal parameter values, select the stored view, compare each displayed body envelope with the assembled envelope plus its exact offset, and verify physical transforms and BOM remain unchanged. Restore assembled in a finally block; verify original envelopes and complete interference. |
+| MA-06 | Stored Assembly review view separates all twenty-three occurrences without changing physical placements, volumes or BOM. | On the reopened document after restoring both nominal parameter values, select the stored view, compare each displayed body envelope with the assembled envelope plus its exact offset, and verify physical transforms and BOM remain unchanged. Restore assembled in a finally block; verify original envelopes and complete interference. |
 
 The full independent [nominal YAML](model.expected.yml) gives the exact
 body envelopes, volumes, materials and poses. Materials and appearance
@@ -71,8 +70,6 @@ not design parameters or physical occurrence positions.
 | Fence rail | 0 | 310 | 170 |
 | Fence cap | 0 | 310 | 225 |
 | Fence saddles 1–3 | 0 | 260 | −40 |
-| Fence end keeper left | −110 | 260 | −40 |
-| Fence end keeper right | 110 | 260 | −40 |
 | Fence stop | 0 | 310 | 250 |
 | Fence stop nut | 0 | 310 | 215 |
 | Fence stop screw | 0 | 310 | 295 |
@@ -108,15 +105,13 @@ nut has 0.35 mm lift to contact and 2 mm nominal lip overlap. Volumes:
 cap-down. The independent travel and clamp witnesses are recorded in
 Change 0178; actual thread contact, friction and retention remain open.
 
-The two end keepers mount on the rear support rail at X=−352.5 and
-251.1 mm. The left reaches 146.4 mm to the overhanging end; the right
-reaches 50 mm to the shoulder and starts 8.25 mm above the table.
-Each has a 22 mm wide, 8 mm thick mounting plate and a 5 mm wide tab
-extending 4 mm inwards across the rear steel contact face. The 0.25 mm gaps allow
-0.5 mm total nominal longitudinal movement with the keepers held fixed.
-Two 3 mm wide lower tabs fit the 15 mm opening with 0.5 mm total nominal vertical play and leave a 16 mm nut corridor.
-Print on the broad outside plate face. The lower rail nuts rely on
-friction; the design does not establish a mechanical load or slip rating.
+The three rear hooks are the only fence mounts. They capture the rear
+lip and locate the fence across its width, but do not provide a positive
+longitudinal stop. The maintainer removed the separate end restraints.
+The assembled fence must be fixed against slip along its length before
+use, especially towards the saw blade. The nominal 5 mm setback is not
+a physical safety rating. Confirm retention and real blade clearance
+before cutting.
 
 The guide is shown 8.5 mm above the tabletop to review the 8 mm cap
 with 0.5 mm nominal vertical clearance. The supporting workpiece is not

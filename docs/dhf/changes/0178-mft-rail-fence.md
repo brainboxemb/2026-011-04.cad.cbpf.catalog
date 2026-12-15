@@ -475,3 +475,31 @@ The independent reference script retains the actual export comparison
 and installation checks. Matching by the already specified 0.05 mm³
 volume limit accommodates STEP numerical differences for existing
 chamfered bodies; the Boolean comparison limit is unchanged.
+
+
+### Remove both end keepers — maintainer decision 2026-12-15 17:26 UTC
+
+The maintainer prefers the simpler fence with three existing rear hooks
+and no additional longitudinal end restraints. The two optional printed
+end keepers are removed from the model, BOM, installation instructions,
+stored exploded view and detail images. The 1000 mm rail, 800/200 mm
+height split, 250 mm cap, 50 mm tongue, 5 mm nominal right setback and
+all other physical components and poses remain unchanged.
+
+This supersedes E1/E2 and the keeper portion of F4; retain the historical
+results above. The revised contract requires 23 valid closed solids and
+253 clear unordered pairs, with all retained components matching the
+78cdbb5a qualified geometry and placements. Retain all independent
+reference checks, four root edits and exploded restoration. The separate
+0.5 mm longitudinal end-play limit no longer applies. The 0.5 mm
+vertical locator play of the three rear hooks remains unchanged.
+The cap insertion, tape contact and stop travel checks remain; the
+upper cap clearance witness now uses the guide rather than the removed
+shoulder keeper. No additional restraint is modeled.
+
+The hooks provide crosswise capture but no positive axial end stop.
+Longitudinal slip at their upper and lower connections is an open
+physical acceptance item; the fence must not move towards the blade.
+Do not infer safe retention from nominal interference or clearance.
+The 5 mm setback is relative to the modeled guide edge only, not a
+verified blade clearance. No DEV merge before visual review.

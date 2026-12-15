@@ -1,4 +1,4 @@
-"""Independent low fence, cap and keeper checks using the previous full STEP.
+"""Independent low fence and cap checks using the previous full STEP.
 
 Pass the accepted 79266b38 assembly STEP (artifact 16897954205) as the
 first argument and optionally the new STEP as the second. The stock is
@@ -33,25 +33,6 @@ def cap():
     return segment(tongue,251.1,50).fuse(segment(cover,301.1,200)).clean()
 
 
-def keeper(sign, reach, low, thickness=18):
-    """Independent plate and lower register, with the shoulder tab at low."""
-    bottom, top = thickness+low, thickness+16
-    end = reach+5.25
-    outline = [(-10.2,-25),(10.2,-25),(11,-24.2),(11,6),
-               (end,bottom),(end,top-.8),(end-.8,top),
-               (-10.2,top),(-11,top-.8),(-11,-24.2)]
-    plate = (cq.Workplane("XZ",origin=(0,8,0))
-             .polyline([(sign*x,z) for x,z in outline]).close().extrude(8).val())
-    x0,x1=sorted((sign*(reach+.25),sign*end))
-    tab=box(x0,x1,-4,.8,bottom,top-.8)
-    sec=[(0,-20.75),(-1.9,-20.75),(-2.5,-20.15),
-         (-2.5,-6.85),(-1.9,-6.25),(0,-6.25)]
-    regs=[cq.Workplane("YZ",origin=(x,0,0)).polyline(sec).close().extrude(3).val()
-          for x in (-11,8)]
-    bolt=cq.Solid.makeCylinder(4.25,8,cq.Vector(0,0,-13.5),cq.Vector(0,1,0))
-    return plate.fuse(tab,*regs).cut(bolt).clean()
-
-
 def matches_volume(part, value):
     return abs(part.Volume()-value)<.01
 
@@ -65,31 +46,18 @@ def reference_parts(previous):
     # Rotate the actual formed stock into the fence pose and trim its end.
     rail=(stock.rotate((0,0,0),(1,0,0),90).translate((-114.4,250.5,-241.5))
           .cut(box(301.1,502,249,279,24,38)))
-    left=keeper(-1,146.4,2).translate((-352.5,277.5,0))
-    right=keeper(1,50,8.25).translate((251.1,277.5,0))
-    changed=[rail,cap(),left,right,guide.translate((0,0,8.5))]
+    changed=[rail,cap(),guide.translate((0,0,8.5))]
     retained=[p for p in parts if not any(matches_volume(p,v)
               for v in (357418.96,54832.686263708376,17833.139861556276))]
     assert len(retained)==20
-    for p,v in zip(changed,(70359.78739199738,39212.5,34028.339861556255,
-                           16601.889861556276,357418.96),strict=True):
+    for p,v in zip(changed,(70359.78739199738,39212.5,357418.96),strict=True):
         assert p.isValid() and len(p.Solids())==1
         assert abs(p.Volume()-v)<.001
-    assert abs(keeper(-1,146.4,2,20).Volume()-35505.539861556266)<.001
-    assert abs(keeper(1,50,8.25,20).Volume()-17307.889861556272)<.001
     for i,p in enumerate(changed):
         assert all(overlap(p,q)<1e-5 for q in retained+changed[:i])
-    # The cap and fence move as one assembly against the end keepers.
-    for d in (-.26,-.25,0,.25,.26):
-        moved=rail.translate((d,0,0))
-        v=[overlap(moved,p) for p in (left,right)]
-        if abs(d)<=.25:
-            assert max(v)<1e-5
-        else:
-            assert v[0 if d<0 else 1]>.01
     assert abs(guide.BoundingBox().xmax-rail.BoundingBox().xmax-5)<1e-6
     assert abs(guide.BoundingBox().xmax-changed[1].BoundingBox().xmax-5)<1e-6
-    print("Independent low-fence section, cap, retainers and guide: nominal clear.")
+    print("Independent low-fence section, cap and guide: nominal clear.")
     return retained+changed
 
 
@@ -102,7 +70,6 @@ def check_installation(parts):
     rail = part(70359.78739199738)
     cap_part = part(39212.5)
     guide = part(357418.96)
-    right = part(16601.889861556276)
     fixed = [p for p in parts if p is not cap_part and p is not guide]
     insertion = (0,.25,.5,1,2,5,10,20,30,40,50,100,150,200,250)
     for distance in insertion:
@@ -124,11 +91,11 @@ def check_installation(parts):
         assert all(overlap(moved,p)<1e-5 for p in fixed+tapes)
 
     # One-axis nominal geometric limits, not combined print tolerances.
-    for lift in (-.1,.25):
+    for lift in (-.1,.5):
         moved = cap_part.translate((0,0,lift))
-        assert max(overlap(moved,p) for p in (rail,guide,right))<1e-5
+        assert max(overlap(moved,p) for p in (rail,guide))<1e-5
     assert overlap(cap_part.translate((0,0,-.11)),rail)>.01
-    assert overlap(cap_part.translate((0,0,.26)),right)>.01
+    assert overlap(cap_part.translate((0,0,.51)),guide)>.01
     for sign in (-1,1):
         assert overlap(cap_part.translate((0,sign*.2,0)),rail)<1e-5
         assert overlap(cap_part.translate((0,sign*.21,0)),rail)>.01
@@ -145,7 +112,7 @@ def check_installation(parts):
 
 def compare_actual(expected, path):
     actual=cq.importers.importStep(path).solids().vals()
-    assert len(actual)==25 and all(p.isValid() for p in actual)
+    assert len(actual)==23 and all(p.isValid() for p in actual)
     remaining=list(actual)
     for p in expected:
         b=p.BoundingBox()
@@ -159,7 +126,7 @@ def compare_actual(expected, path):
     assert not remaining
     for i,p in enumerate(actual):
         assert all(overlap(p,q)<1e-5 for q in actual[:i])
-    print("All 25 exported bodies match the independent assembly and 300 pairs clear.")
+    print("All 23 exported bodies match the independent assembly and 253 pairs clear.")
     check_installation(actual)
 
 

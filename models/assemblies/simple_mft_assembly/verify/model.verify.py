@@ -71,8 +71,6 @@ def _check_exploded_view(model):
         "Fence saddle 1": (0, 260, -40),
         "Fence saddle 2": (0, 260, -40),
         "Fence saddle 3": (0, 260, -40),
-        "Fence end keeper left": (-110, 260, -40),
-        "Fence end keeper right": (110, 260, -40),
         "Fence stop": (0, 310, 250),
         "Fence stop nut": (0, 310, 215),
         "Fence stop screw": (0, 310, 295),
@@ -88,13 +86,13 @@ def _check_exploded_view(model):
     assert view["name"] == "Assembly review"
     wanted_moves = {model.labels[label]["path"][-1]: delta
                     for label, delta in offsets.items()}
-    assert len(view["moves"]) == len(wanted_moves) == 25
+    assert len(view["moves"]) == len(wanted_moves) == 23
     assert {identity: tuple(delta) for identity, delta in view["moves"]} == wanted_moves
 
     physical = physical_transforms()
     bom = query(model.backend, "assembly.bom", {})
     before = {body.name: body for body in model.engine.measure()}
-    assert len(before) == 25
+    assert len(before) == 23
     mass = query(model.backend, "assembly.mass_properties", {"every_placement": True})
     names_by_path = {tuple(row["path"]): row["bodies"][0]["name"]
                      for row in mass["occurrences"] if row["bodies"]}
@@ -141,7 +139,7 @@ def _check_exploded_view(model):
 
 
 def _check_edited_placements(state, contract, length, thickness):
-    """Check all twenty-five physical frames and envelopes in the actual edited state."""
+    """Check all twenty-three physical frames and envelopes in the actual edited state."""
     # The nominal YAML is an independent world-space design contract. Only
     # guide length and the worktop upper datum change in this edit sequence.
     thickness_delta = thickness - contract["parameters"]["worktop_thickness_mm"]["value"]
@@ -160,7 +158,7 @@ def _check_edited_placements(state, contract, length, thickness):
             minimum[2] += thickness_delta
             maximum[2] += thickness_delta
             origin[2] += thickness_delta
-        if label.startswith(("Fence saddle ", "Fence end keeper ")):
+        if label.startswith("Fence saddle "):
             maximum[2] += thickness_delta
         if label == "Guide rail":
             minimum[1] -= length_delta / 2
@@ -191,7 +189,7 @@ def _check_work_surface(state, length, thickness):
     near(board.maximum[2], thickness)
     # Worktop geometry is independently checked here. The full assembly
     # material inventory is already checked at nominal and baseline reopen;
-    # a standalone material assertion cannot inspect one of twenty-five bodies.
+    # a standalone material assertion cannot inspect one of twenty-three bodies.
     check_board(board, {**NOMINAL, "thickness_mm": thickness})
     near(extension.maximum[2], thickness)
     near(extension.volume, 195 * 555 * thickness, 0.05)
@@ -375,26 +373,6 @@ def _check_fence(state, thickness):
             *({"axis": "y", "point_mm": [0,0,z], "radius_mm": 4.25}
               for z in (-16.5, -10.5)),
         ])
-    # The extended left keeper captures the overhang; the right keeper
-    # captures the high-to-low shoulder above the cap.
-    keepers = [state.part(f"Fence end keeper {side}") for side in ("left", "right")]
-    assert keepers[0].component != keepers[1].component
-    for keeper, origin_x, width, volume, slope in zip(
-            keepers, (-352.5,251.1), (162.65,66.25),
-            (34028.339861556255,16601.889861556276), (738.6,353), strict=True):
-        near(keeper.origin[0], origin_x)
-        near(keeper.volume, volume+(thickness-18)*slope, 0.05)
-        near(keeper.size[0], width)
-        near(keeper.minimum[1], 273.5)
-        near(keeper.maximum[1], 285.5)
-        near(keeper.maximum[2], thickness+16)
-        keeper.require_bores([
-            {"axis": "y", "point_mm": [0,0,-13.5], "radius_mm": 4.25},
-        ])
-    # The end faces are 5 mm from the outer bounds; the two contact gaps
-    # sum to 0.5 mm. Only the rear rail end wall is captured.
-    near(fence.minimum[0]-(keepers[0].minimum[0]+5), 0.25)
-    near(keepers[1].maximum[0]-5-shoulder, 0.25)
     # The stop, square nut and screw occupy the front side only.
     nut = state.part("Fence stop nut")
     screw = state.part("Fence stop screw")
@@ -434,7 +412,7 @@ def near(a, b, tol=0.01):
 def _check_original_reference(model: NativeModelProbe) -> None:
     """Verify the immutable original assembly and documented design differences."""
     candidates = model.engine.measure()
-    assert len(candidates) == 25 and all(body.closed for body in candidates)
+    assert len(candidates) == 23 and all(body.closed for body in candidates)
     # Select the six retained physical occurrences by their checked paths,
     # not by excluding volumes of new parts. The support design may change
     # without changing which components have a historical reference.
@@ -461,7 +439,7 @@ def _check_original_reference(model: NativeModelProbe) -> None:
         })
         assert imported["content_sha256"] == sha256(data).hexdigest()
         bodies = model.engine.measure()
-        assert len(bodies) == 32
+        assert len(bodies) == 30
         names = {b.name for b in candidates}
         remaining = [b for b in bodies if b.name not in names]
         expected_profiles, used_profiles = profiles(), set()

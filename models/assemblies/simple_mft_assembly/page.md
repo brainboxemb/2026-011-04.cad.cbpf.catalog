@@ -29,13 +29,12 @@ have 40 openings each. The two left corners use identical brackets with
 | Worktop seam support | 2 | PETG |
 | Left rail coupler | 1 | PETG, 120 × 23 × 33 mm |
 | Rear fence hook | 3 | PETG, 50 mm wide |
-| Rear fence end keeper | 2 | PETG, extended left and elevated shoulder versions |
 | Sliding stop block | 1 | PETG, 60 mm wide |
 | Installed bench dog | 1 | Reusable FlexBenchDog |
 | Square nut | 1 | DIN 557 M8, provisional envelope |
 | Thumb screw | 1 | M8 × 16, provisional envelope |
 
-The 25 solid parts in the CAD assembly include the two stop fastener
+The 23 solid parts in the CAD assembly include the two stop fastener
 envelopes, but not the other installation fasteners. The cut rail lengths
 total 3519 mm, excluding saw kerf and stock needed to align the hole patterns.
 Do not cut stock solely by overall length; retain the required standard
@@ -51,7 +50,6 @@ list. No tightening torque or load rating has been established.
 | Left joint, outer stations ±47 mm | 2 × M8 × 20 low-profile button-head bolts, 2 nuts, 4 plain M8 washers |
 | Left joint, inner stations ±22 mm | 2 × M6 × 16 low-profile button-head bolts, 2 nuts, 4 plain M6 washers |
 | Rear hooks | 3 × M8 × 20 bolts, 3 plain M8 washers, 3 compatible 21 × 14 × 4 mm M8 rail nuts |
-| Rear end keepers | 2 × M8 × 20 bolts, 2 plain M8 washers, 2 compatible 21 × 14 × 4 mm M8 rail nuts |
 | Sliding stop | 1 × M8 × 16 thumb screw and 1 × DIN 557 M8 square nut, flat bearing face towards the rail |
 
 Corner, seam-support and wood-fastening hardware is not finalised.
@@ -83,7 +81,7 @@ preview before printing.
 
 ## Removable fence and sliding stop
 
-The 1000 mm steel fence rests on the MDF, with an 96.4 mm left overhang and its outer face flush with the rear table edge. Three PETG hooks retain the rear lip; the front lip
+The 1000 mm steel fence rests on the MDF, with a 96.4 mm left overhang and its outer face flush with the rear table edge. Three PETG hooks retain the rear lip; the front lip
 remains available to the sliding stop. The hooks' locating tabs are 14.5 mm
 high in a nominal 15 mm opening, leaving 0.5 mm total vertical play.
 The central relief lets the lower rail nut bear on steel instead of PETG.
@@ -93,7 +91,7 @@ Check the actual slicer preview and printed fit before installation.
 
 1. Feed the three hooks and the loosely assembled stop into the full-height fence from its open left end. Orient the square nut's flat bearing face towards the front
    lip.
-2. Insert the five sliding nuts in the rear support rail before restricting
+2. Insert the three sliding nuts in the rear support rail before restricting
    access to its ends. Locate the hooks at 208.9, 458.9 and 708.9 mm from
    the left end of the fence.
 3. Bring the fence and hooks towards the table from behind. Seat the fence
@@ -103,11 +101,10 @@ Check the actual slicer preview and printed fit before installation.
    clamping force. A chamfered nut may have substantially less bearing
    area than the nominal CAD envelope.
 
-5. Fit the two adapted end keepers from behind. The left reaches the
-   overhanging end; the right engages the high-to-low shoulder above
-   the cap. Set approximately 0.25 mm at each contact face. The stop
+5. Tighten the three hook connections after alignment. Confirm that the
+   fence cannot slip along its length under the intended load. The stop
    remains on the 800 mm full-height section and is removed from the left.
-   Two lower tabs locate each keeper in the support rail opening.
+   No separate longitudinal restraint is provided in this concept.
 
 This sequence describes the nominal assembly concept. The CAD geometry is
 not proof of physical driver access, squareness, resistance to slip or
@@ -147,7 +144,7 @@ checked with the intended saw and guide.
 - Confirm the square nut is captive, runs freely when released and contacts
   the lip on a flat face. Check that the screw engages without bottoming.
 - Check every fastener for access, adequate thread engagement and seating.
-- Check the end keepers prevent fence movement relative to their tabs. The lower rail fixings must also resist slip under the intended load.
+- Check the fence cannot slide longitudinally relative to the three hooks. The lower rail fixings must also resist slip under the intended load. Do not rely on the nominal right setback as a substitute for verified retention and blade clearance.
 - Measure fence squareness, deflection, slip and repeatability under the
   intended loads. Recheck the PETG joint and hooks after sustained preload.
 - Do not use the prototype as a safety-critical machine restraint until
