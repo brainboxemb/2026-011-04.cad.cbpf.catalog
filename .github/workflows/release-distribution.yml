@@ -60,3 +60,22 @@ jobs:
           asset=$(jq -er '.asset' <<< "$result")
           commit=$(jq -er '.commit' <<< "$result")
           printf 'Download [%s](https://github.com/%s/releases/download/%s/%s)\n\nRelease commit: `%s`\n' "$asset" "$GITHUB_REPOSITORY" "$tag" "$asset" "$commit" >> "$GITHUB_STEP_SUMMARY"
+
+  refresh-pages:
+    needs: distribute
+    if: >-
+      needs.distribute.result == 'success' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      inputs.confirm == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Refresh catalog from current MAIN
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

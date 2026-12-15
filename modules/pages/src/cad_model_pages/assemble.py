@@ -66,7 +66,7 @@ def assemble(*, repo: Path, build_root: Path, destination: Path, base_url: str,
             _git(repo, "fetch", "--no-tags", "origin", sha)
         _git(repo, "cat-file", "-e", sha + "^{commit}")
 
-    release_index = read_release_index(repo) if include_releases else None
+    release_index = read_release_index(repo, source_repository) if include_releases else None
     base_url = base_url.rstrip("/") + "/"
     with tempfile.TemporaryDirectory(prefix="cad-pages-source-") as tmp:
         source = Path(tmp) / "source"
