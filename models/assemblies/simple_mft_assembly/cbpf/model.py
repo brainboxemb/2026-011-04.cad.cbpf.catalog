@@ -1,12 +1,14 @@
 """Simple MFT work surface, guide and installed left support corners."""
 
-from cbpf import BOTTOM, Box, Material, assembly, component
+from cbpf import *
 
 from flex_bench_dog import FlexBenchDog
 from mounting_rail_m8 import (
     MountingRailM8, PROFILE_HEIGHT_MM, PROFILE_WIDTH_MM,
+    THICKNESS_MM as RAIL_SHEET_THICKNESS_MM,
 )
 from simple_mft import SimpleMFT
+from mft_fence_stop_assembly import MFTFenceStopAssembly
 from mft_rail_corner_bracket import MFTRailCornerBracket
 from mft_rail_corner_insert import MFTRailCornerInsert
 from mft_rail_support_bracket import MFTRailSupportBracket
@@ -40,13 +42,41 @@ INSERT_END_CLEARANCE_MM = 0.2
 BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
 INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
 
+# Fence rests directly on the MDF. Fixed hooks grip the rear lip;
+# the front lip remains available to the sliding stop.
+FENCE_LENGTH_MM = 700
+FENCE_START_X_MM = -WORKTOP_WIDTH_MM / 2
+FENCE_EDGE_Y_MM = WORKTOP_DEPTH_MM / 2
+FENCE_STATIONS_MM = (112.5, 362.5, 612.5)
+FENCE_SADDLE_WIDTH_MM = 50
+FENCE_SADDLE_WALL_MM = 12
+FENCE_RIB_PROJECTION_MM = 8
+FENCE_RIB_LAND_MM = 3
+FENCE_HOOK_TOP_MM = 5
+FENCE_HOOK_REACH_MM = 8.5
+FENCE_HOOK_RETURN_MM = 4
+FENCE_HOOK_DEPTH_MM = 4.5
+FENCE_HOOK_UPPER_GAP_MM = 0.3
+FENCE_HOOK_UNDER_MM = 1.6
+FENCE_HOOK_INNER_MM = 6.4
+FENCE_SLOT_RADIUS_MM = 4.25
+FENCE_GUIDE_HEIGHT_MM = 14.5
+FENCE_GUIDE_DEPTH_MM = 2.5
+FENCE_GUIDE_LEAD_MM = 0.6
+FENCE_NUT_RELIEF_WIDTH_MM = 18
+FENCE_CHAMFER_MM = 0.8
+FENCE_ADJUST_TRAVEL_MM = 6
+FENCE_STOP_X_MM = -100
+
 # The guide section starts at its local X=0, not its center.
 GUIDE_CENTER_X_MM = 414
 
-# Cross-rail opening stations measured from its lower end, selected for
-# the upper bracket's two fixings. Its X arm faces back along world -Y.
-UPPER_TRANSVERSE_STATION_MM = 487.5
-UPPER_ROUND_STATION_MM = 462.5
+LEFT_SECTION_LENGTH_MM = CROSS_LENGTH_MM / 2
+LEFT_COUPLER_DEPTH_MM = 12
+LEFT_COUPLER_LENGTH_MM = 120
+LEFT_COUPLER_WIDTH_MM = 24
+LEFT_COUPLER_WEB_BEVEL_MM = 1.5
+LEFT_COUPLER_OUTER_BEVEL_MM = 0.8
 
 
 @component
@@ -59,6 +89,171 @@ class SimpleMFTRightExtension:
 
     def build(self):
         return Box(self.width_mm, self.depth_mm, self.thickness_mm, anchor=BOTTOM)
+
+
+@component
+class MFTFenceSaddle:
+    """Rear-lip hook; print on its side with the slot roof pointing up."""
+
+    worktop_thickness_mm = 18
+
+    def build(self):
+        wall = FENCE_SADDLE_WALL_MM
+        top = self.worktop_thickness_mm + PROFILE_HEIGHT_MM
+        # The return enters the opening and reaches beneath the rear lip.
+        # Slide the hook onto the rail from an end before installing it.
+        with Sketch("Rear lip hook section", plane=Plane.YZ) as section:
+            Path2D([
+                Start(0, -25),
+                Right(wall),
+                Up(top + FENCE_HOOK_TOP_MM + 25),
+                Left(wall + FENCE_HOOK_REACH_MM - FENCE_CHAMFER_MM),
+                LineBy(-FENCE_CHAMFER_MM, -FENCE_CHAMFER_MM),
+                Down(FENCE_HOOK_TOP_MM + FENCE_HOOK_DEPTH_MM - FENCE_CHAMFER_MM),
+                Right(FENCE_HOOK_REACH_MM - FENCE_HOOK_RETURN_MM),
+                Up(FENCE_HOOK_DEPTH_MM - FENCE_HOOK_UNDER_MM),
+                Left(FENCE_HOOK_INNER_MM - FENCE_HOOK_RETURN_MM),
+                Up(FENCE_HOOK_UNDER_MM + FENCE_HOOK_UPPER_GAP_MM),
+                Right(FENCE_HOOK_INNER_MM),
+                Close(),
+            ])
+        body = section.extrude(FENCE_SADDLE_WIDTH_MM, dir=Direction.BOTH)
+        body = self._stiffening_ribs(body, wall, top + FENCE_HOOK_TOP_MM + 25)
+        body = self._rail_register(body)
+        body = self._side_slot(body, wall)
+        body = self._rail_nut_relief(body)
+        return self._upper_end_bevels(body, top + FENCE_HOOK_TOP_MM)
+
+    def _rail_register(self, body):
+        """Locate the mount inside the 15 mm opening of the lower rail."""
+        lower = RAIL_CENTER_Z_MM - half(FENCE_GUIDE_HEIGHT_MM)
+        upper = RAIL_CENTER_Z_MM + half(FENCE_GUIDE_HEIGHT_MM)
+        depth = FENCE_GUIDE_DEPTH_MM
+        lead = FENCE_GUIDE_LEAD_MM
+        with Sketch("Lower rail locating ridge", plane=Plane.YZ) as register:
+            Path2D([
+                Start(0, lower),
+                Left(depth - lead),
+                LineTo(-depth, lower + lead),
+                Up(FENCE_GUIDE_HEIGHT_MM - 2*lead),
+                LineTo(-depth + lead, upper),
+                Right(depth - lead),
+                Close(),
+            ])
+        return body + register.extrude(FENCE_SADDLE_WIDTH_MM, dir=Direction.BOTH)
+
+    def _rail_nut_relief(self, body):
+        """Clear the rail nut behind the lips; leave two locating tabs."""
+        half_width = half(FENCE_NUT_RELIEF_WIDTH_MM)
+        depth = FENCE_GUIDE_DEPTH_MM + .5
+        height = FENCE_GUIDE_HEIGHT_MM + 1.5
+        # The central gap lets the nut bear on steel, not the PETG ridge.
+        # Its tapered ends preserve the +X side-down print direction.
+        with Sketch("Sliding nut relief", plane=Plane.XY,
+                    offset=RAIL_CENTER_Z_MM-half(height)) as relief:
+            Path2D([
+                Start(-half_width, 0),
+                Right(FENCE_NUT_RELIEF_WIDTH_MM),
+                LineTo(half_width+depth, -depth),
+                Left(FENCE_NUT_RELIEF_WIDTH_MM+2*depth),
+                Close(),
+            ])
+        return body - relief.extrude(height)
+
+    def _upper_end_bevels(self, body, top):
+        """Finish the exposed upper ends while preserving the rail datums."""
+        edge = half(FENCE_SADDLE_WIDTH_MM)
+        c = FENCE_CHAMFER_MM
+        outside = FENCE_SADDLE_WALL_MM + FENCE_RIB_PROJECTION_MM + 1
+        inside = FENCE_HOOK_REACH_MM + .5
+        for sign, name in ((-1, "Left"), (1, "Right")):
+            with Sketch(f"{name} hook end bevel", plane=Plane.XZ, offset=-outside) as bevel:
+                Path2D([
+                    Start(sign*(edge-c), top),
+                    LineTo(sign*edge, top-c),
+                    Up(c),
+                    Close(),
+                ])
+            body = body - bevel.extrude(outside + inside)
+        return body
+
+    def _stiffening_ribs(self, body, wall, height):
+        """Two outer ribs leave the central washer and tool corridor open."""
+        edge = half(FENCE_SADDLE_WIDTH_MM)
+        rib = FENCE_RIB_PROJECTION_MM
+        land = FENCE_RIB_LAND_MM
+        # XY cross-section, viewed down the upright:
+        #      ___                       ___
+        #     |   \\_____________________/   |  outside
+        #     |_____________________________|  rail-facing web
+        #     The diagonal is 45 degrees in the +X print direction.
+        # Overlap the web by 1 mm to make the joined construction explicit.
+        for sign, name in ((-1, "Left"), (1, "Right")):
+            with Sketch(f"{name} reinforcing rib", plane=Plane.XY, offset=-25) as rib_section:
+                Path2D([
+                    Start(sign * edge, wall - 1),
+                    LineTo(sign * edge, wall + rib - FENCE_CHAMFER_MM),
+                    LineTo(sign * (edge - FENCE_CHAMFER_MM), wall + rib),
+                    LineTo(sign * (edge - land), wall + rib),
+                    LineTo(sign * (edge - land - rib), wall),
+                    Down(1),
+                    Close(),
+                ])
+            body = body + rib_section.extrude(height)
+        return body
+
+    def _side_slot(self, body, wall):
+        # The round slot ends retain the M8 clearance. Two tangent
+        # 45-degree lines form a peaked roof for printing along +X.
+        radius = FENCE_SLOT_RADIUS_MM
+        travel = half(FENCE_ADJUST_TRAVEL_MM)
+        tangent = radius / cadmath.sqrt(2)
+        center = RAIL_CENTER_Z_MM
+        with Sketch("Support-free clamp adjustment", plane=Plane.XZ, offset=-wall) as side:
+            Path2D([
+                Start(-radius, center-travel),
+                ArcTo(through=(0, center-travel-radius),
+                      end=(tangent, center-travel-tangent)),
+                LineTo(travel+2*tangent, center),
+                LineTo(tangent, center+travel+tangent),
+                ArcTo(through=(0, center+travel+radius),
+                      end=(-radius, center+travel)),
+                Close(),
+            ])
+        return body - side.extrude(wall + FENCE_GUIDE_DEPTH_MM)
+
+
+@component
+class MFTRailStraightCoupler:
+    """Printed internal joiner locating two identical left rail pieces."""
+
+    def build(self):
+        # X=+half_depth seats against the steel back web. Print this
+        # broad face down, with the four bolt holes along the build axis.
+        half_depth = half(LEFT_COUPLER_DEPTH_MM)
+        half_width = half(LEFT_COUPLER_WIDTH_MM)
+        back = LEFT_COUPLER_WEB_BEVEL_MM
+        front = LEFT_COUPLER_OUTER_BEVEL_MM
+        with Sketch("Rail coupler section", plane=Plane.XZ) as section:
+            Path2D([
+                Start(-half_depth, -half_width+front),
+                LineBy(front, -front),
+                Right(LEFT_COUPLER_DEPTH_MM-front-back),
+                LineBy(back, back),
+                Up(LEFT_COUPLER_WIDTH_MM-2*back),
+                LineBy(-back, back),
+                Left(LEFT_COUPLER_DEPTH_MM-front-back),
+                LineBy(-front, -front),
+                Close(),
+            ])
+        body = section.extrude(LEFT_COUPLER_LENGTH_MM, dir=Direction.BOTH)
+        # 47 mm from the seam meets a round M8 hole; 22 mm meets
+        # a longitudinal M6 slot. Threads are not yet modeled.
+        with Sketch("Joint fastener clearances", plane=Plane.YZ, offset=-half(LEFT_COUPLER_DEPTH_MM)) as holes:
+            for sign in (-1, 1):
+                Circle2D(d=8.5).move(x=sign*47)
+                Circle2D(d=6.6).move(x=sign*22)
+        return body - holes.extrude(LEFT_COUPLER_DEPTH_MM)
 
 
 @assembly
@@ -75,6 +270,7 @@ class SimpleMFTAssembly:
         self._support_rails()
         self._left_corners()
         self._seam_supports()
+        self._fence()
         self._bench_dog()
 
     def _work_surface(self):
@@ -115,10 +311,20 @@ class SimpleMFTAssembly:
             name="Lower rail", length_mm=SUPPORT_LENGTH_MM,
         ).at(x=RAIL_START_X_MM, y=-RAIL_SIDE_Y_MM, z=RAIL_CENTER_Z_MM,
              rotation=(0, 90, -90))
-        rail.instance(
-            name="Left rail", length_mm=CROSS_LENGTH_MM,
+        # Both left sections start at the outer corners. Their equal
+        # standard opening patterns meet at the middle, not at a corner.
+        cross = rail.instance(
+            name="Left rail lower", length_mm=LEFT_SECTION_LENGTH_MM,
         ).at(x=RAIL_START_X_MM, y=-RAIL_SIDE_Y_MM, z=RAIL_CENTER_Z_MM,
              rotation=(0, -90, 0))
+        cross.copy(name="Left rail upper").at(
+            x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=RAIL_CENTER_Z_MM,
+            rotation=(180, 90, 0),
+        )
+        MFTRailStraightCoupler.with_material(PETG).instance(name="Left rail coupler").at(
+            x=RAIL_START_X_MM - RAIL_SHEET_THICKNESS_MM - half(LEFT_COUPLER_DEPTH_MM),
+            z=RAIL_CENTER_Z_MM,
+        )
 
     def _left_corners(self):
         """Fit two brackets and two linked inserts at the rail intersections."""
@@ -131,13 +337,9 @@ class SimpleMFTAssembly:
             x=RAIL_START_X_MM, y=-RAIL_SIDE_Y_MM, z=INSERT_Z_MM,
         )
 
-        # At the opposite end the opening pattern is not end-symmetric.
-        # Only the X arm needs different fixing stations.
+        # Both corners now use the same standard hole positions.
         bracket.instance(
-            name="Upper left bracket",
-            foot_thickness_mm=BRACKET_FOOT_MM,
-            rail_hole_first_x_mm=CROSS_LENGTH_MM - UPPER_TRANSVERSE_STATION_MM,
-            rail_hole_second_x_mm=CROSS_LENGTH_MM - UPPER_ROUND_STATION_MM,
+            name="Upper left bracket", foot_thickness_mm=BRACKET_FOOT_MM,
         ).at(x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=BRACKET_Z_MM, rotation=(0, 0, -90))
         insert.instance(name="Upper left insert").at(
             x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=INSERT_Z_MM, rotation=(0, 0, -90),
@@ -153,6 +355,25 @@ class SimpleMFTAssembly:
         support.copy(name="Upper seam support").at(
             x=start_x + SEAM_SUPPORT_LENGTH_MM, y=RAIL_SIDE_Y_MM,
             z=BRACKET_Z_MM, rotation=(0, 0, 180),
+        )
+
+    def _fence(self):
+        """Seat the fence on MDF and keep the two channel lips independent."""
+        MountingRailM8.with_material(STEEL).instance(
+            name="Fence rail", length_mm=FENCE_LENGTH_MM,
+        ).at(x=FENCE_START_X_MM,
+             y=FENCE_EDGE_Y_MM - half(PROFILE_WIDTH_MM),
+             z=self.worktop_thickness_mm, rotation=(0, 0, -90))
+        saddle = MFTFenceSaddle.with_material(PETG).instance(
+            name="Fence saddle 1", worktop_thickness_mm=self.worktop_thickness_mm,
+        ).at(x=FENCE_START_X_MM + FENCE_STATIONS_MM[0], y=FENCE_EDGE_Y_MM)
+        for index, station in enumerate(FENCE_STATIONS_MM[1:], 2):
+            saddle.copy(name=f"Fence saddle {index}").at(
+                x=FENCE_START_X_MM + station, y=FENCE_EDGE_Y_MM,
+            )
+        stop_front = FENCE_EDGE_Y_MM - PROFILE_WIDTH_MM
+        MFTFenceStopAssembly.instance(name="Fence stop assembly").at(
+            x=FENCE_STOP_X_MM, y=stop_front, z=self.worktop_thickness_mm,
         )
 
     def _bench_dog(self):
@@ -177,12 +398,21 @@ model.with_exploded_view(
         (model.child("Bench dog"), (0, -180, 550)),
         (model.child("Upper rail"), (0, 500, -470)),
         (model.child("Lower rail"), (0, -220, 0)),
-        (model.child("Left rail"), (-170, 0, 0)),
+        (model.child("Left rail lower"), (-170, -60, 0)),
+        (model.child("Left rail upper"), (-170, 60, 0)),
+        (model.child("Left rail coupler"), (-240, 0, -50)),
         (model.child("Lower left bracket"), (-310, -210, -75)),
         (model.child("Upper left bracket"), (-310, 210, -405)),
         (model.child("Lower left insert"), (-230, -145, -30)),
         (model.child("Upper left insert"), (-230, 145, -250)),
         (model.child("Lower seam support"), (0, -180, -100)),
         (model.child("Upper seam support"), (0, 180, -100)),
+        (model.child("Fence rail"), (0, 310, 170)),
+        (model.child("Fence saddle 1"), (0, 260, -40)),
+        (model.child("Fence saddle 2"), (0, 260, -40)),
+        (model.child("Fence saddle 3"), (0, 260, -40)),
+        (model.child("Fence stop assembly").child("Fence stop"), (0, 310, 250)),
+        (model.child("Fence stop assembly").child("Fence stop nut"), (0, 310, 215)),
+        (model.child("Fence stop assembly").child("Fence stop screw"), (0, 310, 295)),
     ],
 )
