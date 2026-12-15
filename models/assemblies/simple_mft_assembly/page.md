@@ -28,12 +28,13 @@ have 40 openings each. The two left corners use identical brackets with
 | Worktop seam support | 2 | PETG |
 | Left rail coupler | 1 | PETG, 120 × 23 × 33 mm |
 | Rear fence hook | 3 | PETG, 50 mm wide |
+| Rear fence end keeper | 2 | Mirrored PETG parts, 8 mm plate |
 | Sliding stop block | 1 | PETG, 60 mm wide |
 | Installed bench dog | 1 | Reusable FlexBenchDog |
 | Square nut | 1 | DIN 557 M8, provisional envelope |
 | Thumb screw | 1 | M8 × 16, provisional envelope |
 
-The 22 solid parts in the CAD assembly include the two stop fastener
+The 24 solid parts in the CAD assembly include the two stop fastener
 envelopes, but not the other installation fasteners. The cut rail lengths
 total 3219 mm, excluding saw kerf and stock needed to align the hole patterns.
 Do not cut stock solely by overall length; retain the required standard
@@ -49,6 +50,7 @@ list. No tightening torque or load rating has been established.
 | Left joint, outer stations ±47 mm | 2 × M8 × 20 low-profile button-head bolts, 2 nuts, 4 plain M8 washers |
 | Left joint, inner stations ±22 mm | 2 × M6 × 16 low-profile button-head bolts, 2 nuts, 4 plain M6 washers |
 | Rear hooks | 3 × M8 × 20 bolts, 3 plain M8 washers, 3 compatible 21 × 14 × 4 mm M8 rail nuts |
+| Rear end keepers | 2 × M8 × 20 bolts, 2 plain M8 washers, 2 compatible 21 × 14 × 4 mm M8 rail nuts |
 | Sliding stop | 1 × M8 × 16 thumb screw and 1 × DIN 557 M8 square nut, flat bearing face towards the rail |
 
 Corner, seam-support and wood-fastening hardware is not finalised.
@@ -92,7 +94,7 @@ Check the actual slicer preview and printed fit before installation.
 1. Feed the three hooks and the loosely assembled stop into the fence from
    an open end. Orient the square nut's flat bearing face towards the front
    lip.
-2. Insert the three sliding nuts in the rear support rail before restricting
+2. Insert the five sliding nuts in the rear support rail before restricting
    access to its ends. Locate the hooks at 112.5, 362.5 and 612.5 mm from
    the left end of the fence.
 3. Bring the fence and hooks towards the table from behind. Seat the fence
@@ -101,6 +103,12 @@ Check the actual slicer preview and printed fit before installation.
    Check the actual square nut bears on the front lip before applying
    clamping force. A chamfered nut may have substantially less bearing
    area than the nominal CAD envelope.
+
+5. Fit the two mirrored end keepers from behind. Each mounting axis is
+   50 mm inward from the fence end. Set approximately 0.25 mm clearance
+   at each end before tightening the lower rail fixings. Their tabs engage
+   only the rear end face, leaving the sliding stop channel free.
+   Remove a keeper to take the stop or hooks off that end.
 
 This sequence describes the nominal assembly concept. The CAD geometry is
 not proof of physical driver access, squareness, resistance to slip or
@@ -115,6 +123,7 @@ safe clamping force.
 - Confirm the square nut is captive, runs freely when released and contacts
   the lip on a flat face. Check that the screw engages without bottoming.
 - Check every fastener for access, adequate thread engagement and seating.
+- Check the end keepers prevent fence movement relative to their tabs. The lower rail fixings must also resist slip under the intended load.
 - Measure fence squareness, deflection, slip and repeatability under the
   intended loads. Recheck the PETG joint and hooks after sustained preload.
 - Do not use the prototype as a safety-critical machine restraint until

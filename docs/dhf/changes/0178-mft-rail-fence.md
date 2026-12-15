@@ -220,3 +220,60 @@ The assembled front and inboard images show the common foot and four
 fixing stations. The exploded close-up is partly hidden by the worktop.
 Move its camera back to the outside of the assembly (yaw 1.2). Keep
 all physical geometry and stored exploded movements unchanged.
+
+
+## Rear fence end restraint — 2026-12-15
+
+The supported left joint is published at 81f79270; full CI 49575972735
+passed. The maintainer accepted continued model development. Preserve the
+left support and the three rear hooks. Actual STEP artifact 16898781488
+shows that the fence and its stop can move together by -10, -1, +1 and
++10 mm along X with zero positive-volume interference against the other
+18 solids. The hooks do not establish an axial datum.
+
+Add a reversible pair of mirrored PETG end keepers on the rear lower rail.
+Each uses an 8 mm mounting plate, a 22 mm wide lower fixing and one M8
+sliding nut. The mounting axes are 50 mm inward from the fence ends.
+The 5 mm end tabs extend 4 mm onto the rear end face with 0.25 mm nominal
+clearance per end. The front stop channel stays clear. Fit and remove
+the keepers from behind; no new holes in the MDF or custom steel parts.
+Print on the broad outside face, with the bolt hole vertical.
+
+| Requirement | Verification |
+| --- | --- |
+| E1: retain current geometry, add two mirrored closed parts | Nominal and four root edits: 24 solids, all existing checks, independent keeper bounds and volumes, distinct definitions, bore axes, restored exploded view |
+| E2: limit axial motion relative to fixed keepers | Independent actual STEP test: ±0.25 mm clear, ±0.26 mm positive end-tab contact; no unintended overlaps |
+| E3: keep stop travel and assembly possible | Conservative continuous sweep clears the tabs; sampled rear approach 0..40 mm clears the current assembly; provisional M8 hardware envelopes clear |
+| E4: review before integration | Publish both end details and current assembly on TEST; no DEV merge before review |
+
+Independent local CadQuery study against the exact 22-body STEP:
+each keeper is one valid closed solid, volume 17617.799862 mm³ at
+18 mm thickness. The 20 mm worktop state adds 706 mm³ per keeper.
+Both candidates have zero positive-volume interference with the existing
+assembly. Moving the fence 0.26 mm longitudinally gives 0.165087 mm³
+interference with the corresponding tab; at ±1 mm the overlap is
+12.381531 mm³. The complete conservative front-stop sweep clears both
+keepers, including the knob whose rear limit is Y=273 mm; the keeper
+starts at Y=273.5 mm. Nine sampled rear insertion offsets from 0 to
+40 mm clear the assembly. Provisional M8 × 20 bolt, 16 mm washer and
+21 × 14 × 4 mm sliding-nut envelopes clear at both positions. The
+keepers themselves rely on friction at the lower rail; no positive
+lock against lower-rail slip or physical load rating is claimed.
+
+### Square-nut bearing alternative (not adopted)
+
+A small-series ISO 7092 M8 washer is 14.57..15 mm OD, 8.4..8.62 mm bore
+and 1.4..1.8 mm thick (https://www.fasteners.eu/en/standards/ISO/7092/).
+It could distribute the clamp load over a wider face than a chamfered
+DIN 557 nut. Independent local actual-STEP study added a 15.8 mm wide
+upper guide pocket, 9.5 mm deep guides and M8 × 20 screw. The centered
+washer has 25.16 mm² theoretical lip contact; the minimum-diameter
+washer with 0.31 mm rear offset has 18.77 mm², compared with about
+6.1 mm² for the minimum DIN 557 bearing circle. The modeled stop is
+valid, and the rear washer insertion samples and nominal travel clear.
+However, combining 0.25 mm screw clearance and 0.31 mm washer-bore
+clearance can move the washer 0.56 mm rearwards and interfere with a
+rear hook by 0.136446 mm³. Do not adopt this unqualified option or
+reduce the existing hook wall to make it fit. Keep the approved square
+nut and 16 mm screw in this review candidate. Actual nut bearing,
+clamping force and physical slip remain open.

@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #488 / Change 0178: review the published MFT fence, printed coupler, standard square-nut stop, and mounting hardware; qualify washer seats before DEV review.
+- #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review removable rear end keepers, square-nut stop and standard hardware on TEST. Verify physical print fit, fence slip and actual fasteners before use; no DEV merge before visual review.
 
 - #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
 
