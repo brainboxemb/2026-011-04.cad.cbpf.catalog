@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #455 / Change 0174: verify straight vertical bridge insertion with stationary rails; check conditional retention by the acrylic and jaws. Keep the two other clamp variants unchanged. Review TEST before DEV integration.
+
 - #455 / Change 0170: retain top and longitudinal side guides; add a transverse YZ-profile side guide for comparison on TEST. Verify all three variants; no permanent integration requested.
 
 - #455 / Step0047 / Change 0168: publish the verified top-guide Acrylic Letter Clamp as WIP/Low. Pin latest accepted S159, run all catalog cases and module tests, then ordinary and independent DEV checks and normal MAIN promotion. The side-guide alternative, physical fit and final rounds remain separate open work.

@@ -33,8 +33,6 @@ VERTICAL_RAIL_RISE_MM = 0.5
 BRIDGE_CLEARANCE_MM = 0.2
 BRIDGE_TAIL_LENGTH_MM = 5
 BRIDGE_TAIL_SLOPE = 0.3
-BRIDGE_Z_SHIFT_RATIO = 0.4
-BRIDGE_Z_FLARE_RATIO = 0.15
 SIDE_GUIDE_ROOT_HALF_MM = 2.4
 SIDE_GUIDE_MOUTH_HALF_MM = 1.4
 SIDE_GUIDE_SLOPE = (SIDE_GUIDE_ROOT_HALF_MM - SIDE_GUIDE_MOUTH_HALF_MM) / SIDE_GUIDE_DEPTH_MM
@@ -658,43 +656,28 @@ class TransverseSideRail:
         )
 
     def _cut_bridge_sockets(self, rail):
-        # The XY dovetail also widens upward in YZ. Its end leans inward
-        # along X, allowing the rails to close as the bridge is lowered.
+        # XY dovetail, open upwards: the bridge drops between fixed rails.
         root = self.wood_width_mm / 2 - self.opening_side_margin_mm - BRIDGE_CLEARANCE_MM
-        lower = -BRIDGE_CLEARANCE_MM
-        upper = self.wall_mm + BRIDGE_CLEARANCE_MM
-        for center in (-self.brace_station_mm, self.brace_station_mm):
-            bottom = self._bridge_socket_section(
-                center, lower, root - BRIDGE_CLEARANCE_MM, "Lower bridge socket",
-            )
-            top = self._bridge_socket_section(
-                center, upper, root - BRIDGE_Z_SHIFT_RATIO * upper, "Upper bridge socket",
-            )
-            rail = rail - Loft([bottom, top])
-        return rail
-
-    def _bridge_socket_section(self, center, height, root, name):
-        # Two sections define the same inclined guide at different Z levels.
-        deck_root = self.wood_width_mm / 2 - self.opening_side_margin_mm - BRIDGE_CLEARANCE_MM
+        neck = self.brace_width_mm / 2 + BRIDGE_CLEARANCE_MM
         length = BRIDGE_TAIL_LENGTH_MM + BRIDGE_CLEARANCE_MM
-        end = deck_root + length - BRIDGE_Z_SHIFT_RATIO * height
-        neck = (self.brace_width_mm / 2 + BRIDGE_CLEARANCE_MM
-                - BRIDGE_Z_FLARE_RATIO * (self.wall_mm - height))
         foot = neck + length * BRIDGE_TAIL_SLOPE
-        with Sketch(name, plane=Plane.XY, offset=self.wood_thickness_mm + height) as section:
-            Path2D([
-                Start(root, center - neck),
-                LineTo(end, center - foot),
-                Up(2 * foot),
-                LineTo(root, center + neck),
-                Close(),
-            ])
-        return section
+        end = root + length
+        with Sketch("Vertical bridge sockets", plane=Plane.XY,
+                    offset=self.wood_thickness_mm - BRIDGE_CLEARANCE_MM) as sockets:
+            for center in (-self.brace_station_mm, self.brace_station_mm):
+                Path2D([
+                    Start(root - BRIDGE_CLEARANCE_MM, center - neck),
+                    LineTo(end, center - foot),
+                    Up(2 * foot),
+                    LineTo(root - BRIDGE_CLEARANCE_MM, center + neck),
+                    Close(),
+                ])
+        return rail - sockets.extrude(self.wall_mm + 2 * BRIDGE_CLEARANCE_MM)
 
 
 @component
 class TransverseBridge:
-    """Independent X-shaped connector with compound dovetail ends."""
+    """Independent X-shaped connector with straight vertical dovetail ends."""
 
     wood_width_mm = 60
     wood_thickness_mm = 10
@@ -705,45 +688,31 @@ class TransverseBridge:
     fillet_radius_mm = 0.2
 
     def build(self):
-        # Bottom and top outlines differ in both X and Y.
-        bottom = self._bridge_section(0, "Lower bridge profile")
-        top = self._bridge_section(self.wall_mm, "Upper bridge profile")
-        return Loft([bottom, top]).fillet(self.fillet_radius_mm, edges=Edges.ALL)
-
-    def _bridge_section(self, height, name):
         half_rib = self.brace_width_mm / 2
         station = self.brace_station_mm
-        shift = height * BRIDGE_Z_SHIFT_RATIO
-        half_neck = half_rib - (self.wall_mm - height) * BRIDGE_Z_FLARE_RATIO
-        inner_y = station - half_neck
-        outer_y = station + half_neck
+        inner_y = station - half_rib
+        outer_y = station + half_rib
         tip = half_rib * cadmath.sqrt(2)
-        lower_neck = half_rib - self.wall_mm * BRIDGE_Z_FLARE_RATIO
-        # Keep the diagonal edges parallel between the two sections.
-        # The central crossing then has planar rather than twisted walls.
-        near_ratio = inner_y / (station - lower_neck)
-        far_ratio = (outer_y - tip) / (station + lower_neck - tip)
-        near_station = tip + (station - tip) * near_ratio
-        far_station = station * far_ratio
-        root = self.wood_width_mm / 2 - self.opening_side_margin_mm - BRIDGE_CLEARANCE_MM - shift
+        root = self.wood_width_mm / 2 - self.opening_side_margin_mm - BRIDGE_CLEARANCE_MM
         end = root + BRIDGE_TAIL_LENGTH_MM
         flare = BRIDGE_TAIL_LENGTH_MM * BRIDGE_TAIL_SLOPE
-        # XY: the end widens outward. YZ: its upper section is wider.
-        # XZ: the upper end is set inward, defining the assembly direction.
+        # The XY tails prevent outward rail motion. All sections share
+        # the same outline along Z, so the rails need not move at assembly.
         quadrant = [
-            (tip, 0), (near_station, inner_y), (root, inner_y),
+            (tip, 0), (station, inner_y), (root, inner_y),
             (end, inner_y - flare), (end, outer_y + flare),
-            (root, outer_y), (far_station, outer_y), (0, tip),
+            (root, outer_y), (station, outer_y), (0, tip),
         ]
         upper = quadrant + [(-x, y) for x, y in reversed(quadrant[:-1])]
         outline = upper + [(x, -y) for x, y in reversed(upper[1:-1])]
-        with Sketch(name, plane=Plane.XY, offset=self.wood_thickness_mm + height) as section:
+        with Sketch("X bridge with four dovetails", plane=Plane.XY,
+                    offset=self.wood_thickness_mm) as profile:
             Path2D([
                 Start(*outline[0]),
                 *(LineTo(*point) for point in outline[1:]),
                 Close(),
             ])
-        return section
+        return profile.extrude(self.wall_mm).fillet(self.fillet_radius_mm, edges=Edges.ALL)
 
 
 @component

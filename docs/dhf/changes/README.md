@@ -185,3 +185,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Restore catalog publication after Bus Print title failures | [0169-restore-catalog-publication.md](0169-restore-catalog-publication.md) |
 
 | Compare side-mounted dovetail guides | [0170-acrylic-side-dovetail.md](0170-acrylic-side-dovetail.md) |
+
+| Insert the acrylic clamp bridge vertically | [0174-acrylic-vertical-bridge.md](0174-acrylic-vertical-bridge.md) |
