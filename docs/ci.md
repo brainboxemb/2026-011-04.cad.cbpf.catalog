@@ -405,3 +405,7 @@ recomputed/restored feature counts. These are command latencies, not total
 verification times or proof of the physical recomputation scope. Shared
 edit observations are not counted twice. Historical evidence without a
 per-command duration remains unknown; configuration transitions are separate.
+
+## Distribute a published model release
+
+After this workflow reaches MAIN, the repository owner can open **Actions → Distribute CAD model release → Run workflow** on `main`. Enter an already published model ID and numeric version and confirm distribution. The command reads the package from its introducing commit on `release`, verifies the manifest, and attaches `<owner>-<version>.zip` to GitHub Release `cad-<owner>-v<version>`. It does not rebuild CAD or create a model package. A repeated request verifies the existing download; it never replaces it. If upload fails before publication, retry the same request. An incompatible existing tag or asset must be investigated, not overwritten.
