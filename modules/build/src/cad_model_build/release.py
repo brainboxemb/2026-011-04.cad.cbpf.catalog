@@ -232,6 +232,22 @@ def stage_package(*, repo: Path, output: Path, owner_id: str, version: str,
     return target
 
 
+def package_license_policy(package: Path) -> dict | None:
+    """Read the scoped source policy already copied into this package."""
+    policy = package / "source/LICENSE.policy.json"
+    if not policy.is_file():
+        return None
+    data = json.loads(policy.read_text(encoding="utf-8"))
+    if (not isinstance(data, dict) or data.get("schema") != 1
+            or data.get("notice") != "LICENSE.md"
+            or not (package / "source/LICENSE.md").is_file()
+            or not isinstance(data.get("designs"), dict)
+            or not isinstance(data.get("software"), dict)
+            or not isinstance(data.get("exceptions"), str)):
+        raise ReleaseError("invalid or incomplete source license policy")
+    return data
+
+
 def write_package(*, package, source, build, source_repo, project, models, owner_id,
                   version, public_rows, evidence_paths, metadata, channel="experimental"):
     """Write a package from already-validated immutable release evidence."""
@@ -245,6 +261,10 @@ def write_package(*, package, source, build, source_repo, project, models, owner
              if channel == "experimental" else "Stable model release package.")
     rights = ("Licensing is not yet approved." if channel == "experimental"
               else "The package generator does not grant redistribution rights.")
+    licensing = package_license_policy(package)
+    if licensing is not None:
+        rights = ("See source/LICENSE.md and source/LICENSE.policy.json for the scoped "
+                  "design and software license terms. Third-party rights remain unchanged.")
     (package / "README.md").write_text(
         f"# {owner_id} — {version}\n\n{label}\n\n"
         "The source tree contains the requested owner and all declared component owners. "
@@ -263,6 +283,8 @@ def write_package(*, package, source, build, source_repo, project, models, owner
         "files": file_inventory(package, include_manifest=False),
         **metadata,
     }
+    if licensing is not None:
+        manifest["licensing"] = licensing
     (package / "manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return verify_package_files(package, source, build, namespace)
