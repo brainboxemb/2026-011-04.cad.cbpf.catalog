@@ -18,9 +18,9 @@
             <a href="{{ $tree }}">Release package</a>
             <a href="{{ $tree }}/source">Source</a>
             {{ if $variant }}
-              {{ with index .variants $variant }}
+              {{ with $downloads := index .variants $variant }}
                 {{ range $ext := slice "sc" "step" "stl" }}
-                  {{ with index . $ext }}
+                  {{ with index $downloads $ext }}
                     <a href="{{ printf "https://raw.githubusercontent.com/%s/%s/%s/%s" site.Params.cadSourceRepository $commit $release.path . }}" download>Download {{ upper $ext }}</a>
                   {{ end }}
                 {{ end }}
