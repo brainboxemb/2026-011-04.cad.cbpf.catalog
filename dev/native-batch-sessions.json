@@ -9,44 +9,28 @@
       ],
       "estimated_seconds": 28.43,
       "returncode": 0,
-      "python_pid": 9,
-      "elapsed_seconds": 17.458744343,
+      "python_pid": 10,
+      "elapsed_seconds": 23.25861541399999,
       "process_starts": [
         {
           "role": "build",
-          "pid": 23
+          "pid": 12
         }
       ]
     },
     {
       "worker": 2,
       "variants": [
-        "mft-rail-corner-assembly"
+        "mft-rail-support-bracket"
       ],
-      "estimated_seconds": 4.98,
+      "estimated_seconds": 1.0,
       "returncode": 0,
-      "python_pid": 10,
-      "elapsed_seconds": 4.669235168,
+      "python_pid": 11,
+      "elapsed_seconds": 3.0867424409999984,
       "process_starts": [
         {
           "role": "build",
-          "pid": 13
-        }
-      ]
-    },
-    {
-      "worker": 3,
-      "variants": [
-        "mft-rail-corner-bracket"
-      ],
-      "estimated_seconds": 1.755,
-      "returncode": 0,
-      "python_pid": 12,
-      "elapsed_seconds": 3.7408168050000015,
-      "process_starts": [
-        {
-          "role": "build",
-          "pid": 25
+          "pid": 14
         }
       ]
     }
@@ -54,8 +38,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 23,
-      "startup_seconds": 0.008238904999998908,
+      "pid": 12,
+      "startup_seconds": 0.00809831600000166,
       "initialization": [
         {
           "request": {
@@ -110,64 +94,8 @@
     },
     {
       "role": "build",
-      "pid": 13,
-      "startup_seconds": 0.007143491999997309,
-      "initialization": [
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-              "protocolVersion": "2025-06-18",
-              "capabilities": {},
-              "clientInfo": {
-                "name": "forge-dev",
-                "version": "0.1.0"
-              }
-            }
-          }
-        },
-        {
-          "response": {
-            "id": 1,
-            "jsonrpc": "2.0",
-            "result": {
-              "capabilities": {
-                "completions": {},
-                "prompts": {
-                  "listChanged": false
-                },
-                "resources": {
-                  "listChanged": true,
-                  "subscribe": true
-                },
-                "tools": {
-                  "listChanged": false
-                }
-              },
-              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-              "protocolVersion": "2025-06-18",
-              "serverInfo": {
-                "name": "solidcraft",
-                "title": "SolidCraft",
-                "version": "0.61.0"
-              }
-            }
-          }
-        },
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "method": "notifications/initialized"
-          }
-        }
-      ]
-    },
-    {
-      "role": "build",
-      "pid": 25,
-      "startup_seconds": 0.006083694000004414,
+      "pid": 14,
+      "startup_seconds": 0.007336746999996535,
       "initialization": [
         {
           "request": {
@@ -223,21 +151,15 @@
   ],
   "models": [
     {
-      "source": "/workspace/models/components/mft_rail_corner_bracket/cbpf/model.py",
-      "document_id": "a0adaf70dda31234c4ef8e8ba05a5b45-2",
-      "elapsed_seconds": 3.584445068000001,
-      "id": "mft-rail-corner-bracket"
-    },
-    {
-      "source": "/workspace/models/subassemblies/mft_rail_corner_assembly/cbpf/model.py",
-      "document_id": "2980af3b2960a4ffd881c34a9a366262-2",
-      "elapsed_seconds": 4.559601587000003,
-      "id": "mft-rail-corner-assembly"
+      "source": "/workspace/models/components/mft_rail_support_bracket/cbpf/model.py",
+      "document_id": "313ee9af2776079cd440c0b4c2991db5-2",
+      "elapsed_seconds": 2.9727019389999896,
+      "id": "mft-rail-support-bracket"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/model.py",
-      "document_id": "d225c2a5e39eae04cd25088f7c438779-2",
-      "elapsed_seconds": 17.227728619000004,
+      "document_id": "813feb01901166edd8bb0cd9cbcbf1d7-2",
+      "elapsed_seconds": 23.046128723999985,
       "id": "simple-mft-assembly"
     }
   ],
@@ -259,7 +181,7 @@
       "bytes": 226813,
       "git_blob": "644ee558be1af62aa3acc464428cd73f5f60fb47",
       "sha256": "26fd3dbde2be57bdde4eca91dafed12c8c3f5d7a00665318ea3108d7e2017be5",
-      "elapsed_seconds": 0.4788055220000018
+      "elapsed_seconds": 0.6262892660000148
     },
     {
       "path": "/output/models/simple-mft-assembly/exploded.png",
@@ -274,12 +196,12 @@
         ],
         "yaw": -0.75
       },
-      "bytes": 152147,
-      "git_blob": "4fe05aa2273f0a65c9fcbfcae380e7a682e42789",
-      "sha256": "2af60b0fd3bda796a579ce074326c9fc5ee9358d6191b9afe114a71baf7adf1d",
-      "elapsed_seconds": 0.21077804399999422,
+      "bytes": 154769,
+      "git_blob": "b74f449dc5459ad1e11417ca77818de7beff67b3",
+      "sha256": "751693881f33a42cc541ecf68c8df6878baa94c4d518ae5629fc240bedeeea4f",
+      "elapsed_seconds": 0.26747601499999973,
       "exploded_view": "Assembly review",
-      "view_id": 126,
+      "view_id": 145,
       "assembled_restored": true
     },
     {
@@ -298,7 +220,7 @@
       "bytes": 95635,
       "git_blob": "9cce1ae9781d452c28cb76b9042fac205c3cfe20",
       "sha256": "28d704d3c20b2f976e9f3d64491c4fd21049f46ec9c028771c213cfd4c741ef9",
-      "elapsed_seconds": 0.3640589460000001
+      "elapsed_seconds": 0.4481651489999763
     },
     {
       "path": "/output/models/simple-mft-assembly/support-rails-right.png",
@@ -313,10 +235,10 @@
         ],
         "yaw": 1.5708
       },
-      "bytes": 41029,
-      "git_blob": "0fff18322966b4c93b2c7235db3bbad58d72ed2f",
-      "sha256": "058fadc7c58dcad5d80110eae2050bb10bd4636e76fd562d53372343e8ce512b",
-      "elapsed_seconds": 0.1664878720000047
+      "bytes": 40811,
+      "git_blob": "47dd1ed53b85d913273cd12aa3db4be79dcabab3",
+      "sha256": "867d37f2fc9ae7105442eb3d0ea7062d5852ba1cdde524bec674a834c172f1bf",
+      "elapsed_seconds": 0.21599746500001515
     },
     {
       "path": "/output/models/simple-mft-assembly/support-corners-underneath.png",
@@ -334,100 +256,64 @@
       "bytes": 196378,
       "git_blob": "06c90138f361400df323ff70c928b09a05599162",
       "sha256": "9316294d29d2862199f067a9860ed2f6db1c09d96703fd034d80c4c26994b088",
-      "elapsed_seconds": 0.5065560019999964
+      "elapsed_seconds": 0.6400276650000194
     },
     {
-      "path": "/output/models/mft-rail-corner-assembly/model.png",
+      "path": "/output/models/simple-mft-assembly/seam-supports-underneath.png",
       "camera": {
-        "distance": 245,
+        "distance": 750,
         "fov": 0,
-        "pitch": 0.45,
+        "pitch": -0.65,
         "target": [
-          45,
-          45,
-          -13.5
+          402.5,
+          0,
+          -15
         ],
-        "yaw": -0.78
+        "yaw": -0.75
       },
-      "bytes": 150301,
-      "git_blob": "c556d6e0dd16a1385ff4d72949c5b840ef40ca4c",
-      "sha256": "b7697e485691af8472deae5f11b92c4f206114747e04615ae3ce7e7ee1e2d059",
-      "elapsed_seconds": 0.232671854000003
+      "bytes": 243887,
+      "git_blob": "6bafb89cc7fe7e332cfd029f9408c22a117f8b1f",
+      "sha256": "8d919e5294cc708e1c229a1e354d479df5ab4f60ee78fc1d0fe7060cea81d199",
+      "elapsed_seconds": 1.2161905179999906
     },
     {
-      "path": "/output/models/mft-rail-corner-assembly/top.png",
+      "path": "/output/models/mft-rail-support-bracket/model.png",
       "camera": {
-        "distance": 245,
-        "fov": 0,
-        "pitch": 1.48,
-        "target": [
-          45,
-          45,
-          -5
-        ],
-        "yaw": 0
-      },
-      "bytes": 39539,
-      "git_blob": "cc60f0e05a16a1f431b70eb7ad7475f0a8c8bb95",
-      "sha256": "2dd52dc03413c8b072ba0dcd256e47ad90b27200699d84e83df570f8e3792514",
-      "elapsed_seconds": 0.18248060699999513
-    },
-    {
-      "path": "/output/models/mft-rail-corner-assembly/outside.png",
-      "camera": {
-        "distance": 230,
-        "fov": 0,
-        "pitch": 0.18,
-        "target": [
-          20,
-          20,
-          -13.5
-        ],
-        "yaw": 2.35
-      },
-      "bytes": 108278,
-      "git_blob": "9a4885e23cc7f027bc7b0fd25bf491d041871153",
-      "sha256": "dff1efa3b44818112b40ae6389197c393c40ce67abad4cc7fb0beeed9b062310",
-      "elapsed_seconds": 0.2008718490000021
-    },
-    {
-      "path": "/output/models/mft-rail-corner-bracket/model.png",
-      "camera": {
-        "distance": 165,
+        "distance": 155,
         "fov": 0,
         "pitch": 0.42,
         "target": [
-          28,
-          28,
-          19.5
+          37.5,
+          8,
+          16.5
         ],
-        "yaw": -0.78
+        "yaw": 2.2
       },
-      "bytes": 56396,
-      "git_blob": "cd038cccc6c203417ae69461318ba70bd44ba2b1",
-      "sha256": "9ad49a6189bba7f578c38d91e80e33f79caf600e489a5bf46e0ee325f1bebfe5",
-      "elapsed_seconds": 0.18218683000000624
+      "bytes": 40736,
+      "git_blob": "e99de6a11565f41693e6aef760661fe2596d322b",
+      "sha256": "b70c0fa0f7bc497d7c52250bcbffa4f484437d1f0869b6ed2d27bd6dd0799d9e",
+      "elapsed_seconds": 0.1890637670000075
     },
     {
-      "path": "/output/models/mft-rail-corner-bracket/underside.png",
+      "path": "/output/models/mft-rail-support-bracket/underside.png",
       "camera": {
-        "distance": 165,
+        "distance": 155,
         "fov": 0,
         "pitch": -0.55,
         "target": [
-          25,
-          25,
+          37.5,
+          8,
           15
         ],
-        "yaw": -0.78
+        "yaw": 2.2
       },
-      "bytes": 54901,
-      "git_blob": "9d2b9691955179a5917035ae32cd1320cc969cb3",
-      "sha256": "0df053308085f5a1a7a058d4fdea165386b78217ee5a49b40189e3f9d3617143",
-      "elapsed_seconds": 0.27176122100000555
+      "bytes": 46176,
+      "git_blob": "710bf4868c74bf89900dbe300a3fe33734f84979",
+      "sha256": "669a75c5906943a9c6d70b7a8c5ce5822e3fcf4017e8f193ebcda530eaa24fc8",
+      "elapsed_seconds": 0.20600546000000008
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 17.775428681999998,
+  "elapsed_seconds": 23.54426226400001,
   "worker_errors": []
 }

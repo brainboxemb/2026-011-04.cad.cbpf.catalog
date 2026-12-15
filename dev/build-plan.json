@@ -3563,6 +3563,77 @@
     },
     {
       "artifact_options": {},
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "a8d0a3cf6c4eb11a0a254717c63d622cbd709169",
+      "built_toolchain": {
+        "forge": {
+          "repository": "brainboxemb/lib.py.cad.cbpf",
+          "snapshot": "step0159",
+          "version": "4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f"
+        },
+        "solidcraft": {
+          "allowed_paths": [
+            "/usr/share/fonts"
+          ],
+          "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
+          "version": "0.61.0"
+        }
+      },
+      "commands": "models/mft-rail-support-bracket/solidcraft.json",
+      "dependencies": [
+        "mounting-rail-m8"
+      ],
+      "drawings": [],
+      "execution_dependencies": [
+        "mounting-rail-m8"
+      ],
+      "id": "mft-rail-support-bracket",
+      "native": {
+        "png": "models/mft-rail-support-bracket/model.png",
+        "sc": "models/mft-rail-support-bracket/model.sc",
+        "step": "models/mft-rail-support-bracket/model.step",
+        "stl": "models/mft-rail-support-bracket/model.stl"
+      },
+      "owner": "mft-rail-support-bracket",
+      "priority": 20,
+      "root": "models/components/mft_rail_support_bracket",
+      "snapshot": {
+        "camera": {
+          "distance": 155,
+          "fov": 0,
+          "pitch": 0.42,
+          "target": [
+            37.5,
+            8,
+            16.5
+          ],
+          "yaw": 2.2
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 155,
+            "fov": 0,
+            "pitch": -0.55,
+            "target": [
+              37.5,
+              8,
+              15
+            ],
+            "yaw": 2.2
+          },
+          "name": "underside.png",
+          "path": "models/mft-rail-support-bracket/underside.png"
+        }
+      ],
+      "source": "models/components/mft_rail_support_bracket/cbpf/model.py",
+      "verification": "baseline"
+    },
+    {
+      "artifact_options": {},
       "artifacts": [],
       "built_source_sha": "6c92a0cd4047f73980dadda2e08f66db3a7409d5",
       "built_toolchain": {
@@ -4067,7 +4138,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "112b9d725ca2e1ce76f32972611d4a018d4d1202",
+      "built_source_sha": "a8d0a3cf6c4eb11a0a254717c63d622cbd709169",
       "built_toolchain": {
         "forge": {
           "repository": "brainboxemb/lib.py.cad.cbpf",
@@ -4089,7 +4160,8 @@
         "mounting-rail-m8",
         "flex-bench-dog",
         "mft-rail-corner-bracket",
-        "mft-rail-corner-insert"
+        "mft-rail-corner-insert",
+        "mft-rail-support-bracket"
       ],
       "drawings": [],
       "execution_dependencies": [],
@@ -4177,6 +4249,21 @@
           },
           "name": "support-corners-underneath.png",
           "path": "models/simple-mft-assembly/support-corners-underneath.png"
+        },
+        {
+          "camera": {
+            "distance": 750,
+            "fov": 0,
+            "pitch": -0.65,
+            "target": [
+              402.5,
+              0,
+              -15
+            ],
+            "yaw": -0.75
+          },
+          "name": "seam-supports-underneath.png",
+          "path": "models/simple-mft-assembly/seam-supports-underneath.png"
         }
       ],
       "source": "models/assemblies/simple_mft_assembly/cbpf/model.py",
@@ -4863,6 +4950,6 @@
     "version": "0.61.0"
   },
   "source_ref": "dev",
-  "source_sha": "112b9d725ca2e1ce76f32972611d4a018d4d1202",
+  "source_sha": "a8d0a3cf6c4eb11a0a254717c63d622cbd709169",
   "verification": "baseline"
 }

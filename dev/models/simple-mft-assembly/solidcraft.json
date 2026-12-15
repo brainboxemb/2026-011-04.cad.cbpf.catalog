@@ -3958,6 +3958,720 @@
     {
       "command": "component.create",
       "params": {
+        "name": "MFTRailSupportBracket",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Tapered support",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "75 mm",
+            0
+          ],
+          [
+            "75 mm",
+            5
+          ],
+          [
+            "(75 mm - (75 mm * 0.3))",
+            35
+          ],
+          [
+            "((75 mm - (75 mm * 0.3)) + (-(75 mm - (2 * (75 mm * 0.3)))))",
+            35
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 112,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(27 mm + 6 mm)"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body9"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body9"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body9",
+        "edges": [
+          {
+            "body": "Body9",
+            "index": 6
+          },
+          {
+            "body": "Body9",
+            "index": 8
+          },
+          {
+            "body": "Body9",
+            "index": 10
+          },
+          {
+            "body": "Body9",
+            "index": 12
+          },
+          {
+            "body": "Body9",
+            "index": 14
+          },
+          {
+            "body": "Body9",
+            "index": 16
+          },
+          {
+            "body": "Body9",
+            "index": 0
+          },
+          {
+            "body": "Body9",
+            "index": 1
+          },
+          {
+            "body": "Body9",
+            "index": 2
+          },
+          {
+            "body": "Body9",
+            "index": 3
+          },
+          {
+            "body": "Body9",
+            "index": 4
+          },
+          {
+            "body": "Body9",
+            "index": 5
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.8
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rail seat",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "75 mm",
+            0
+          ],
+          [
+            "75 mm",
+            -18.0
+          ],
+          [
+            "(75 mm + (-75 mm))",
+            -18.0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 115,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "6 mm"
+      }
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 115
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body10"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body10"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body10"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body10"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body10",
+        "edges": [
+          {
+            "body": "Body10",
+            "index": 0
+          },
+          {
+            "body": "Body10",
+            "index": 3
+          },
+          {
+            "body": "Body10",
+            "index": 2
+          },
+          {
+            "body": "Body10",
+            "index": 6
+          },
+          {
+            "body": "Body10",
+            "index": 4
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.8
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body9",
+        "tools": [
+          "Body10"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body9"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body9"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body9",
+        "edges": [
+          {
+            "body": "Body9",
+            "index": 0
+          },
+          {
+            "body": "Body9",
+            "index": 1
+          },
+          {
+            "body": "Body9",
+            "index": 2
+          },
+          {
+            "body": "Body9",
+            "index": 3
+          },
+          {
+            "body": "Body9",
+            "index": 4
+          },
+          {
+            "body": "Body9",
+            "index": 5
+          },
+          {
+            "body": "Body9",
+            "index": 6
+          },
+          {
+            "body": "Body9",
+            "index": 7
+          },
+          {
+            "body": "Body9",
+            "index": 8
+          },
+          {
+            "body": "Body9",
+            "index": 9
+          },
+          {
+            "body": "Body9",
+            "index": 10
+          },
+          {
+            "body": "Body9",
+            "index": 11
+          },
+          {
+            "body": "Body9",
+            "index": 12
+          },
+          {
+            "body": "Body9",
+            "index": 13
+          },
+          {
+            "body": "Body9",
+            "index": 14
+          },
+          {
+            "body": "Body9",
+            "index": 15
+          },
+          {
+            "body": "Body9",
+            "index": 16
+          },
+          {
+            "body": "Body9",
+            "index": 17
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.8
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Bolt access",
+        "plane": {
+          "origin": [
+            0,
+            5.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            5.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            19.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            19.5,
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            12.5,
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            5.5,
+            "((6 mm + 13.5 mm) + 3 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((75 mm - 12.5 mm) - 7 mm)",
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            "(((75 mm - 12.5 mm) - 7 mm) + 14 mm)",
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            "(((75 mm - 12.5 mm) - 7 mm) + 14 mm)",
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            "(75 mm - 12.5 mm)",
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            "((75 mm - 12.5 mm) - 7 mm)",
+            "((6 mm + 13.5 mm) + 3 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 120,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": 35,
+        "targets": [
+          "Body9"
+        ]
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body9"
+        ],
+        "position": [
+          12.5,
+          0.0,
+          "(6 mm + 13.5 mm)"
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "diameter": 8.5,
+        "type": "countersink",
+        "cs_diameter": 9.3,
+        "cs_angle": 90.0,
+        "depth": 5.0
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 122
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": "(75 mm - 25 mm)",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Hole5"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Wood screw and driver",
+        "plane": {
+          "origin": [
+            "((75 mm / 2) - 12.5 mm)",
+            22.0,
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            7.4,
+            0
+          ],
+          [
+            7.0,
+            0.4
+          ],
+          [
+            7.0,
+            "(0.4 mm + (((((27 mm + 6 mm) - 5 mm) - 7 mm) + 5.25 mm) - 0.4 mm))"
+          ],
+          [
+            2.75,
+            "((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm)"
+          ],
+          [
+            2.75,
+            "(((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm) + (((27 mm + 6 mm) - 0.4 mm) - ((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm)))"
+          ],
+          [
+            3.15,
+            "(27 mm + 6 mm)"
+          ],
+          [
+            3.15,
+            "((27 mm + 6 mm) + 1 mm)"
+          ],
+          [
+            0.0,
+            "((27 mm + 6 mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 124,
+        "axis": {
+          "origin": [
+            "((75 mm / 2) - 12.5 mm)",
+            22.0,
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Body9"
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Wood screw and driver (2)",
+        "plane": {
+          "origin": [
+            "((75 mm / 2) + 12.5 mm)",
+            22.0,
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            7.4,
+            0
+          ],
+          [
+            7.0,
+            0.4
+          ],
+          [
+            7.0,
+            "(0.4 mm + (((((27 mm + 6 mm) - 5 mm) - 7 mm) + 5.25 mm) - 0.4 mm))"
+          ],
+          [
+            2.75,
+            "((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm)"
+          ],
+          [
+            2.75,
+            "(((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm) + (((27 mm + 6 mm) - 0.4 mm) - ((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm)))"
+          ],
+          [
+            3.15,
+            "(27 mm + 6 mm)"
+          ],
+          [
+            3.15,
+            "((27 mm + 6 mm) + 1 mm)"
+          ],
+          [
+            0.0,
+            "((27 mm + 6 mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 126,
+        "axis": {
+          "origin": [
+            "((75 mm / 2) + 12.5 mm)",
+            22.0,
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Body9"
+        ]
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body9"
+        ],
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
         "name": "FlexBenchDog",
         "parent": 1,
         "activate": true
@@ -4228,13 +4942,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 119
+        "sketch": 137
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 119,
+        "sketch": 137,
         "direction": "positive",
         "operation": "new",
         "distance": 16.0
@@ -4246,7 +4960,7 @@
         "operation": "cut",
         "target": "FlexBenchDog",
         "tools": [
-          "Body9"
+          "Body11"
         ],
         "keep_tools": false
       }
@@ -4365,13 +5079,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 122
+        "sketch": 140
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 122,
+        "sketch": 140,
         "direction": "negative",
         "operation": "cut",
         "distance": 0.6,
@@ -4410,6 +5124,12 @@
       "command": "occurrence.copy",
       "params": {
         "occurrence": 69
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 111
       }
     },
     {
@@ -4556,7 +5276,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 124,
+        "occurrence": 142,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4726,7 +5446,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 125,
+        "occurrence": 143,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4761,6 +5481,74 @@
       "command": "occurrence.move",
       "params": {
         "occurrence": 111,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            365.5
+          ],
+          [
+            0,
+            1,
+            0,
+            -259.5
+          ],
+          [
+            0,
+            0,
+            1,
+            -33.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 144,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            440.5
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            259.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -33.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 129,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -4826,7 +5614,7 @@
             ]
           },
           {
-            "occurrence": 111,
+            "occurrence": 129,
             "translate": [
               0,
               -180,
@@ -4842,7 +5630,7 @@
             ]
           },
           {
-            "occurrence": 124,
+            "occurrence": 142,
             "translate": [
               0,
               -220,
@@ -4882,11 +5670,27 @@
             ]
           },
           {
-            "occurrence": 125,
+            "occurrence": 143,
             "translate": [
               -230,
               145,
               -250
+            ]
+          },
+          {
+            "occurrence": 111,
+            "translate": [
+              0,
+              -180,
+              -100
+            ]
+          },
+          {
+            "occurrence": 144,
+            "translate": [
+              0,
+              180,
+              -100
             ]
           }
         ]
@@ -4972,6 +5776,18 @@
       "command": "appearance.list",
       "params": {
         "body": "CornerInsert (SimpleMFTAssembly:1/MFTRailCornerInsert:2)"
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "Body9"
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "Body9 (SimpleMFTAssembly:1/MFTRailSupportBracket:2)"
       }
     },
     {
