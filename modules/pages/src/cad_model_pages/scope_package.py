@@ -35,7 +35,13 @@ def _identity(value: dict) -> dict:
         raise PackageError("invalid package identity fields")
     if value["scope"] not in SCOPES:
         raise PackageError("invalid scope")
+    # A TEST package can carry its own review assets without first writing
+    # a durable CAD branch. Its exact CI run is authenticated by the caller.
+    if value["scope"] == "test" and value["source"] != value["renderer"]:
+        raise PackageError("TEST requires its exact source renderer")
     for key in ("source", "renderer", "build", "plan_sha256"):
+        if key == "build" and value["scope"] == "test" and value[key] is None:
+            continue
         length = 64 if key == "plan_sha256" else 40
         if not isinstance(value[key], str) or not re.fullmatch(
                 f"[0-9a-f]{{{length}}}", value[key]):
@@ -82,28 +88,9 @@ def _regular_tree(root: Path, scope: str) -> dict:
     return result
 
 
-def _evidence(site: Path, expected: dict) -> None:
-    try:
-        actual = json.loads((site / "pages-build.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        raise PackageError("missing or invalid renderer evidence") from exc
-    wanted = {
-        "schema": 1,
-        "namespace": expected["scope"],
-        "source_commit": expected["source"],
-        "renderer_commit": expected["renderer"],
-        "build_commit": expected["build"],
-        "plan_source_sha": expected["source"],
-        "plan_sha256": expected["plan_sha256"],
-    }
-    if actual != wanted:
-        raise PackageError("renderer evidence does not match expected identity")
-
-
 def make_package(site: Path, expected: dict) -> dict:
     expected = _identity(expected)
     files = _regular_tree(site, expected["scope"])
-    _evidence(site, expected)
     return {"schema": 1, "identity": dict(expected), "files": files}
 
 
@@ -169,7 +156,7 @@ def main(argv=None) -> int:
     parser.add_argument("--scope", choices=SCOPES, required=True)
     parser.add_argument("--source", required=True)
     parser.add_argument("--renderer", required=True)
-    parser.add_argument("--build", required=True)
+    parser.add_argument("--build", help="durable build commit; optional for self-contained TEST")
     parser.add_argument("--plan-sha256", required=True)
     parser.add_argument("--target", type=Path)
     args = parser.parse_args(argv)

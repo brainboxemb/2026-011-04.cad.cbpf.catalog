@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Read-only rendering passed; local Git publication under test |
+| Status | Read-only rendering and local Git publication passed; decoupled contract under test |
 | Author | ChatGPT, at maintainer request |
 | Decision | Each environment owns its renderer; the publisher copies static files |
 | Issue | [#514](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/514), related [#465](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/465) |
@@ -68,3 +68,22 @@ selected generated scope tree, compare the staged sibling blobs and modes,
 and retry a real competing non-force Git push. An unrelated build scope
 advance must not invalidate an unchanged package. GitHub run authorization
 and live activation remain separate gates.
+
+## Second checkpoint
+
+Source 2c2c7a8d passed regular EXP CI 49643292882 and the pilot
+49643292976, including the competing local Git push and freshness tests.
+The first contract still interpreted renderer-specific pages-build.json.
+Current DEV adds release metadata to that file; the stable publisher
+must not depend on it. Move renderer-evidence checking to the producer.
+The transfer manifest is the only publisher schema. The durable plan
+is hashed as opaque bytes, not reconstructed or parsed by the publisher.
+
+Allow an exact, self-contained TEST package with no durable build commit.
+Its CAD downloads must be included or have immutable verified locations.
+The trusted workflow must authenticate the exact run/artifact and order
+before it may publish such a package. This local test does not implement
+GitHub authorization or independent live review routing.
+
+Re-run the EXP pilot and verify the new contract against a different
+renderer evidence format and a TEST package without build/test.

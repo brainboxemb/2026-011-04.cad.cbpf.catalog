@@ -103,6 +103,19 @@ class ScopeGitTests(unittest.TestCase):
         self.assertNotIn("old.txt", self.tree())
         self.assertIn(".nojekyll", self.tree())
 
+    def test_self_contained_review_without_durable_test_scope(self):
+        args = self.package("test")
+        args["expected"]["build"] = None
+        (args["site"] / "pages-build.json").unlink()
+        (args["site"] / "part.stl").write_bytes(b"review export")
+        args["manifest"] = make_package(args["site"], args["expected"])
+        import shutil
+        shutil.rmtree(self.build / "test")
+        self.commit(self.build, "remove obsolete rolling CAD scope", "build")
+        publish_scope(**args)
+        self.assertEqual(self.show("test/part.stl"), "review export")
+        self.assertEqual(self.show("index.html"), "old main")
+
     def test_sibling_build_advance_is_allowed(self):
         args = self.package("exp")
         (self.build / "dev/new.txt").write_text("new unrelated CAD file")

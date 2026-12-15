@@ -53,6 +53,26 @@ class ScopePackageTests(unittest.TestCase):
                          {"index.html", "pages-build.json", "assets/model.png"})
         verify_package(self.site, json.loads(json.dumps(manifest)), expected)
 
+    def test_renderer_evidence_is_opaque(self):
+        expected = self.identity("dev")
+        (self.site / "pages-build.json").write_text("another renderer format")
+        manifest = make_package(self.site, expected)
+        verify_package(self.site, manifest, expected)
+        (self.site / "pages-build.json").unlink()
+        manifest = make_package(self.site, expected)
+        verify_package(self.site, manifest, expected)
+
+    def test_test_package_can_be_self_contained(self):
+        expected = self.identity("test")
+        expected.update(build=None, source=expected["renderer"])
+        manifest = make_package(self.site, expected)
+        replace_scope(self.site, manifest, expected, self.target)
+        verify_package(self.target / "test", manifest, expected)
+        with self.assertRaises(PackageError):
+            make_package(self.site, {**expected, "scope": "dev"})
+        with self.assertRaises(PackageError):
+            make_package(self.site, {**expected, "source": "f" * 40})
+
     def test_each_scope_replaces_only_its_own_files(self):
         for scope in ("exp", "dev", "test", "main"):
             with self.subTest(scope=scope):

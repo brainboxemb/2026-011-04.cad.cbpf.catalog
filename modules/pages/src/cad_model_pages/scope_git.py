@@ -7,7 +7,6 @@ It never imports or executes candidate renderer or CAD code.
 from __future__ import annotations
 
 import hashlib
-import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -67,6 +66,10 @@ def _fresh(repo: Path, expected: dict, source_ref: str) -> None:
     source = expected["source"]
     if not _ancestor(repo, source, renderer) or (scope == "test" and source != renderer):
         raise ScopePublishError("CAD source is not eligible for this renderer")
+    # Self-contained TEST output is bound to the exact authorized CI
+    # artifact by the caller. It need not already exist on the build branch.
+    if scope == "test" and expected["build"] is None:
+        return
     build = _fetch(repo, "build", "build")
     original = expected["build"]
     if not _ancestor(repo, original, build):
@@ -77,13 +80,7 @@ def _fresh(repo: Path, expected: dict, source_ref: str) -> None:
     plan_bytes = _git(repo, "show", f"{original}:{scope}/build-plan.json").stdout
     if hashlib.sha256(plan_bytes).hexdigest() != expected["plan_sha256"]:
         raise ScopePublishError("generated plan hash differs")
-    try:
-        plan = json.loads(plan_bytes)
-    except ValueError as exc:
-        raise ScopePublishError("invalid generated plan") from exc
-    if (not isinstance(plan, dict) or plan.get("namespace") != scope
-            or plan.get("source_sha") != source or plan.get("source_ref") != source_ref):
-        raise ScopePublishError("generated plan has different scope or source")
+
 
 
 def _entries(output: bytes, *, index=False) -> dict:

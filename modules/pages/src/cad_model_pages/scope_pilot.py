@@ -27,6 +27,16 @@ def main(argv=None):
     expected = {"scope": "exp", "source": plan["source_sha"],
                 "renderer": args.renderer, "build": build,
                 "plan_sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()}
+    # The producer checks its own renderer evidence. The generic publisher
+    # treats that file as opaque content; it is not part of the transfer schema.
+    evidence = json.loads((args.site / "pages-build.json").read_text(encoding="utf-8"))
+    for key, wanted in {
+            "namespace": "exp", "source_commit": expected["source"],
+            "renderer_commit": expected["renderer"], "build_commit": expected["build"],
+            "plan_source_sha": expected["source"],
+            "plan_sha256": expected["plan_sha256"]}.items():
+        if evidence.get(key) != wanted:
+            raise RuntimeError(f"renderer evidence differs: {key}")
     manifest = make_package(args.site, expected)
     args.manifest.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
                              encoding="utf-8")
