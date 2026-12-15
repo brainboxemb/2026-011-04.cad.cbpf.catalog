@@ -192,6 +192,40 @@ assembly:
       closed: true
       parent_definition: "SimpleMFTAssembly"
       no_children: true
+    - label: "Lower seam support"
+      definition: "MFTRailSupportBracket"
+      definition_key: "seam_support"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [365.5, -259.5, -33]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [365.5, -277.5, -33]
+      maximum: [440.5, -224.5, 0]
+      volume_mm3: 56659.98315766949
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Upper seam support"
+      definition: "MFTRailSupportBracket"
+      definition_key: "seam_support"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [440.5, 259.5, -33]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [365.5, 224.5, -33]
+      maximum: [440.5, 277.5, 0]
+      volume_mm3: 56659.98315766949
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
   contacts: []
 
 parameters:

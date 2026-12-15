@@ -189,3 +189,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Insert the acrylic clamp bridge vertically | [0174-acrylic-vertical-bridge.md](0174-acrylic-vertical-bridge.md) |
 
 | Print the MFT corner bracket flat without supports | [0175-mft-support-free-corner.md](0175-mft-support-free-corner.md) |
+
+| Add a straight MFT right support | [0176-mft-right-support.md](0176-mft-right-support.md) |

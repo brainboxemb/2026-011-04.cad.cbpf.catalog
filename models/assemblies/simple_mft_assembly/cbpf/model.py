@@ -9,6 +9,7 @@ from mounting_rail_m8 import (
 from simple_mft import SimpleMFT
 from mft_rail_corner_bracket import MFTRailCornerBracket
 from mft_rail_corner_insert import MFTRailCornerInsert
+from mft_rail_support_bracket import MFTRailSupportBracket
 from models.components.guide_rail.cbpf.component import GuideRail, GuideRailProfile
 from models.components.guide_rail.cbpf.materials import ALUMINIUM
 from models.components.guide_rail.cbpf.profiles import FESTOOL_WIDTH_MM
@@ -32,6 +33,9 @@ CROSS_LENGTH_MM = WORKTOP_DEPTH_MM - 2 * PROFILE_HEIGHT_MM
 # Retain the accepted corner placements. The bracket has a 6 mm support
 # foot below the rail; the insert has 0.2 mm bottom and top clearances.
 BRACKET_FOOT_MM = 6
+# Round holes 762.5 and 812.5 straddle the seam at rail station 787.
+SEAM_SUPPORT_START_MM = 750
+SEAM_SUPPORT_LENGTH_MM = 75
 INSERT_END_CLEARANCE_MM = 0.2
 BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
 INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
@@ -70,6 +74,7 @@ class SimpleMFTAssembly:
         self._guide()
         self._support_rails()
         self._left_corners()
+        self._seam_supports()
         self._bench_dog()
 
     def _work_surface(self):
@@ -138,6 +143,18 @@ class SimpleMFTAssembly:
             x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=INSERT_Z_MM, rotation=(0, 0, -90),
         )
 
+    def _seam_supports(self):
+        """Install two linked supports across the worktop transition."""
+        start_x = RAIL_START_X_MM + SEAM_SUPPORT_START_MM
+        support = MFTRailSupportBracket.with_material(PETG).instance(
+            name="Lower seam support", length_mm=SEAM_SUPPORT_LENGTH_MM,
+            foot_thickness_mm=BRACKET_FOOT_MM,
+        ).at(x=start_x, y=-RAIL_SIDE_Y_MM, z=BRACKET_Z_MM)
+        support.copy(name="Upper seam support").at(
+            x=start_x + SEAM_SUPPORT_LENGTH_MM, y=RAIL_SIDE_Y_MM,
+            z=BRACKET_Z_MM, rotation=(0, 0, 180),
+        )
+
     def _bench_dog(self):
         """Seat the installed dog at grid column +4, row -3."""
         # Nominal installed fit, not a simulation of elastic deformation.
@@ -165,5 +182,7 @@ model.with_exploded_view(
         (model.child("Upper left bracket"), (-310, 210, -405)),
         (model.child("Lower left insert"), (-230, -145, -30)),
         (model.child("Upper left insert"), (-230, 145, -250)),
+        (model.child("Lower seam support"), (0, -180, -100)),
+        (model.child("Upper seam support"), (0, 180, -100)),
     ],
 )
