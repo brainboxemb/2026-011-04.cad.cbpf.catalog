@@ -17,7 +17,9 @@
           "d22",
           "d3",
           "Feature:Dog hole section",
-          "Feature:Rear lip hook section"
+          "Feature:Rear lip hook section",
+          "Feature:Left hook end bevel",
+          "Feature:Right hook end bevel"
         ],
         "uses": [],
         "value": 18.0
@@ -54,7 +56,9 @@
           "d22",
           "d3",
           "Feature:Dog hole section",
-          "Feature:Rear lip hook section"
+          "Feature:Rear lip hook section",
+          "Feature:Left hook end bevel",
+          "Feature:Right hook end bevel"
         ],
         "uses": [],
         "value": 18.0
@@ -568,52 +572,52 @@
         "uses": [],
         "value": 100.0
       },
-      "d186": {
+      "d193": {
         "comment": "",
         "display_value": 0.5,
         "error": null,
         "expression": "0.5",
         "favorite": false,
-        "name": "d186",
+        "name": "d193",
         "source": "sketch",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 0.5
       },
-      "d187": {
+      "d194": {
         "comment": "",
         "display_value": 0.5,
         "error": null,
         "expression": "0.5",
         "favorite": false,
-        "name": "d187",
+        "name": "d194",
         "source": "sketch",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 0.5
       },
-      "d188": {
+      "d195": {
         "comment": "",
         "display_value": 0.5,
         "error": null,
         "expression": "0.5",
         "favorite": false,
-        "name": "d188",
+        "name": "d195",
         "source": "sketch",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 0.5
       },
-      "d189": {
+      "d196": {
         "comment": "",
         "display_value": 0.5,
         "error": null,
         "expression": "0.5",
         "favorite": false,
-        "name": "d189",
+        "name": "d196",
         "source": "sketch",
         "unit": "mm",
         "used_by": [],
@@ -2282,9 +2286,9 @@
       },
       "d149": {
         "comment": "",
-        "display_value": 12.0,
+        "display_value": 50.0,
         "error": null,
-        "expression": "12 mm",
+        "expression": "50 mm",
         "favorite": false,
         "feature": "Extrude26",
         "input": "Distance",
@@ -2293,13 +2297,13 @@
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 12.0
+        "value": 50.0
       },
       "d150": {
         "comment": "",
-        "display_value": 30.0,
+        "display_value": 14.5,
         "error": null,
-        "expression": "30",
+        "expression": "(12 mm + 2.5 mm)",
         "favorite": false,
         "feature": "Extrude27",
         "input": "Distance",
@@ -2308,13 +2312,13 @@
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 30.0
+        "value": 14.5
       },
       "d151": {
         "comment": "",
-        "display_value": 3.0,
+        "display_value": 30.0,
         "error": null,
-        "expression": "3",
+        "expression": "(((12 mm + 8 mm) + 1 mm) + (8.5 mm + 0.5 mm))",
         "favorite": false,
         "feature": "Extrude28",
         "input": "Distance",
@@ -2323,13 +2327,13 @@
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 3.0
+        "value": 30.0
       },
       "d152": {
         "comment": "",
-        "display_value": 6.0,
+        "display_value": 30.0,
         "error": null,
-        "expression": "6 mm",
+        "expression": "(((12 mm + 8 mm) + 1 mm) + (8.5 mm + 0.5 mm))",
         "favorite": false,
         "feature": "Extrude29",
         "input": "Distance",
@@ -2338,24 +2342,129 @@
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 6.0
+        "value": 30.0
       },
       "d153": {
         "comment": "",
-        "display_value": 24.0,
+        "display_value": 60.0,
         "error": null,
-        "expression": "24",
+        "expression": "60 mm",
         "favorite": false,
-        "feature": "Box3",
-        "input": "Length",
+        "feature": "Extrude30",
+        "input": "Distance",
         "name": "d153",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 24.0
+        "value": 60.0
       },
       "d154": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10 mm",
+        "favorite": false,
+        "feature": "Extrude31",
+        "input": "Distance",
+        "name": "d154",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 10.0
+      },
+      "d155": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10 mm",
+        "favorite": false,
+        "feature": "Extrude32",
+        "input": "Distance",
+        "name": "d155",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 10.0
+      },
+      "d156": {
+        "comment": "",
+        "display_value": 3.0,
+        "error": null,
+        "expression": "3",
+        "favorite": false,
+        "feature": "Extrude33",
+        "input": "Distance",
+        "name": "d156",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 3.0
+      },
+      "d157": {
+        "comment": "",
+        "display_value": 6.0,
+        "error": null,
+        "expression": "6 mm",
+        "favorite": false,
+        "feature": "Extrude34",
+        "input": "Distance",
+        "name": "d157",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 6.0
+      },
+      "d158": {
+        "comment": "",
+        "display_value": 39.0,
+        "error": null,
+        "expression": "39",
+        "favorite": false,
+        "feature": "Extrude35",
+        "input": "Distance",
+        "name": "d158",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 39.0
+      },
+      "d159": {
+        "comment": "",
+        "display_value": 39.0,
+        "error": null,
+        "expression": "39",
+        "favorite": false,
+        "feature": "Extrude36",
+        "input": "Distance",
+        "name": "d159",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 39.0
+      },
+      "d160": {
+        "comment": "",
+        "display_value": 36.0,
+        "error": null,
+        "expression": "36 mm",
+        "favorite": false,
+        "feature": "Box3",
+        "input": "Length",
+        "name": "d160",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 36.0
+      },
+      "d161": {
         "comment": "",
         "display_value": 13.0,
         "error": null,
@@ -2363,14 +2472,14 @@
         "favorite": false,
         "feature": "Box3",
         "input": "Width",
-        "name": "d154",
+        "name": "d161",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 13.0
       },
-      "d155": {
+      "d162": {
         "comment": "",
         "display_value": 4.0,
         "error": null,
@@ -2378,14 +2487,14 @@
         "favorite": false,
         "feature": "Box3",
         "input": "Height",
-        "name": "d155",
+        "name": "d162",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 4.0
       },
-      "d156": {
+      "d163": {
         "comment": "",
         "display_value": 0.0,
         "error": null,
@@ -2393,14 +2502,14 @@
         "favorite": false,
         "feature": "Move5",
         "input": "X distance",
-        "name": "d156",
+        "name": "d163",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 0.0
       },
-      "d157": {
+      "d164": {
         "comment": "",
         "display_value": 9.5,
         "error": null,
@@ -2408,14 +2517,14 @@
         "favorite": false,
         "feature": "Move5",
         "input": "Y distance",
-        "name": "d157",
+        "name": "d164",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 9.5
       },
-      "d158": {
+      "d165": {
         "comment": "",
         "display_value": 12.4,
         "error": null,
@@ -2423,29 +2532,29 @@
         "favorite": false,
         "feature": "Move5",
         "input": "Z distance",
-        "name": "d158",
+        "name": "d165",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 12.4
       },
-      "d159": {
+      "d166": {
         "comment": "",
-        "display_value": 16.0,
+        "display_value": 26.0,
         "error": null,
-        "expression": "16",
+        "expression": "26 mm",
         "favorite": false,
         "feature": "Box4",
         "input": "Length",
-        "name": "d159",
+        "name": "d166",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 16.0
+        "value": 26.0
       },
-      "d160": {
+      "d167": {
         "comment": "",
         "display_value": 8.0,
         "error": null,
@@ -2453,14 +2562,14 @@
         "favorite": false,
         "feature": "Box4",
         "input": "Width",
-        "name": "d160",
+        "name": "d167",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 8.0
       },
-      "d161": {
+      "d168": {
         "comment": "",
         "display_value": 3.1,
         "error": null,
@@ -2468,14 +2577,14 @@
         "favorite": false,
         "feature": "Box4",
         "input": "Height",
-        "name": "d161",
+        "name": "d168",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 3.1
       },
-      "d162": {
+      "d169": {
         "comment": "",
         "display_value": 0.0,
         "error": null,
@@ -2483,14 +2592,14 @@
         "favorite": false,
         "feature": "Move6",
         "input": "X distance",
-        "name": "d162",
+        "name": "d169",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 0.0
       },
-      "d163": {
+      "d170": {
         "comment": "",
         "display_value": 11.0,
         "error": null,
@@ -2498,14 +2607,14 @@
         "favorite": false,
         "feature": "Move6",
         "input": "Y distance",
-        "name": "d163",
+        "name": "d170",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 11.0
       },
-      "d164": {
+      "d171": {
         "comment": "",
         "display_value": 16.4,
         "error": null,
@@ -2513,29 +2622,29 @@
         "favorite": false,
         "feature": "Move6",
         "input": "Z distance",
-        "name": "d164",
+        "name": "d171",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 16.4
       },
-      "d165": {
+      "d172": {
         "comment": "",
         "display_value": 7.1,
         "error": null,
         "expression": "(4 mm + 3.1 mm)",
         "favorite": false,
-        "feature": "Extrude30",
+        "feature": "Extrude37",
         "input": "Distance",
-        "name": "d165",
+        "name": "d172",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 7.1
       },
-      "d166": {
+      "d173": {
         "comment": "",
         "display_value": 3.0,
         "error": null,
@@ -2543,14 +2652,14 @@
         "favorite": false,
         "feature": "Cylinder1",
         "input": "Radius",
-        "name": "d166",
+        "name": "d173",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 3.0
       },
-      "d167": {
+      "d174": {
         "comment": "",
         "display_value": 11.4,
         "error": null,
@@ -2558,141 +2667,36 @@
         "favorite": false,
         "feature": "Cylinder1",
         "input": "Height",
-        "name": "d167",
+        "name": "d174",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 11.4
       },
-      "d168": {
-        "comment": "",
-        "display_value": 0.0,
-        "error": null,
-        "expression": "0",
-        "favorite": false,
-        "feature": "Move7",
-        "input": "X distance",
-        "name": "d168",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.0
-      },
-      "d169": {
-        "comment": "",
-        "display_value": 11.0,
-        "error": null,
-        "expression": "11 mm",
-        "favorite": false,
-        "feature": "Move7",
-        "input": "Y distance",
-        "name": "d169",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 11.0
-      },
-      "d170": {
-        "comment": "",
-        "display_value": 12.6,
-        "error": null,
-        "expression": "12.6",
-        "favorite": false,
-        "feature": "Move7",
-        "input": "Z distance",
-        "name": "d170",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 12.6
-      },
-      "d171": {
-        "comment": "",
-        "display_value": 9.0,
-        "error": null,
-        "expression": "(18 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder2",
-        "input": "Radius",
-        "name": "d171",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 9.0
-      },
-      "d172": {
-        "comment": "",
-        "display_value": 8.0,
-        "error": null,
-        "expression": "8",
-        "favorite": false,
-        "feature": "Cylinder2",
-        "input": "Height",
-        "name": "d172",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 8.0
-      },
-      "d173": {
-        "comment": "",
-        "display_value": 0.0,
-        "error": null,
-        "expression": "0",
-        "favorite": false,
-        "feature": "Move8",
-        "input": "X distance",
-        "name": "d173",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.0
-      },
-      "d174": {
-        "comment": "",
-        "display_value": 11.0,
-        "error": null,
-        "expression": "11 mm",
-        "favorite": false,
-        "feature": "Move8",
-        "input": "Y distance",
-        "name": "d174",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 11.0
-      },
       "d175": {
         "comment": "",
-        "display_value": 24.0,
+        "display_value": 0.0,
         "error": null,
-        "expression": "(18 mm + 6 mm)",
+        "expression": "0",
         "favorite": false,
-        "feature": "Move8",
-        "input": "Z distance",
+        "feature": "Move7",
+        "input": "X distance",
         "name": "d175",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 24.0
+        "value": 0.0
       },
       "d176": {
         "comment": "",
         "display_value": 11.0,
         "error": null,
-        "expression": "(22 mm) / 2",
+        "expression": "11 mm",
         "favorite": false,
-        "feature": "Cylinder3",
-        "input": "Radius",
+        "feature": "Move7",
+        "input": "Y distance",
         "name": "d176",
         "source": "feature",
         "unit": "mm",
@@ -2702,123 +2706,123 @@
       },
       "d177": {
         "comment": "",
+        "display_value": 12.6,
+        "error": null,
+        "expression": "12.6",
+        "favorite": false,
+        "feature": "Move7",
+        "input": "Z distance",
+        "name": "d177",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 12.6
+      },
+      "d178": {
+        "comment": "",
+        "display_value": 12.0,
+        "error": null,
+        "expression": "(24 mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Radius",
+        "name": "d178",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 12.0
+      },
+      "d179": {
+        "comment": "",
+        "display_value": 8.0,
+        "error": null,
+        "expression": "8",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Height",
+        "name": "d179",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 8.0
+      },
+      "d180": {
+        "comment": "",
+        "display_value": 0.0,
+        "error": null,
+        "expression": "0",
+        "favorite": false,
+        "feature": "Move8",
+        "input": "X distance",
+        "name": "d180",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.0
+      },
+      "d181": {
+        "comment": "",
+        "display_value": 11.0,
+        "error": null,
+        "expression": "11 mm",
+        "favorite": false,
+        "feature": "Move8",
+        "input": "Y distance",
+        "name": "d181",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 11.0
+      },
+      "d182": {
+        "comment": "",
+        "display_value": 24.0,
+        "error": null,
+        "expression": "(18 mm + 6 mm)",
+        "favorite": false,
+        "feature": "Move8",
+        "input": "Z distance",
+        "name": "d182",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 24.0
+      },
+      "d183": {
+        "comment": "",
+        "display_value": 11.0,
+        "error": null,
+        "expression": "(22 mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder3",
+        "input": "Radius",
+        "name": "d183",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 11.0
+      },
+      "d184": {
+        "comment": "",
         "display_value": 1.5,
         "error": null,
         "expression": "1.5",
         "favorite": false,
         "feature": "Cylinder3",
         "input": "Height",
-        "name": "d177",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.5
-      },
-      "d178": {
-        "comment": "",
-        "display_value": 1.0,
-        "error": null,
-        "expression": "1",
-        "favorite": false,
-        "feature": "Chamfer12",
-        "input": "Distance",
-        "name": "d178",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 1.0
-      },
-      "d179": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "(20 mm) / 2",
-        "favorite": false,
-        "feature": "Cylinder4",
-        "input": "Radius",
-        "name": "d179",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
-      },
-      "d180": {
-        "comment": "",
-        "display_value": 18.5,
-        "error": null,
-        "expression": "18.5",
-        "favorite": false,
-        "feature": "Cylinder4",
-        "input": "Height",
-        "name": "d180",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 18.5
-      },
-      "d181": {
-        "comment": "",
-        "display_value": 0.6,
-        "error": null,
-        "expression": "0.6",
-        "favorite": false,
-        "feature": "Chamfer13",
-        "input": "Distance",
-        "name": "d181",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 0.6
-      },
-      "d182": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "(20 mm) / 2",
-        "favorite": false,
-        "feature": "Cone1",
-        "input": "Radius",
-        "name": "d182",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
-      },
-      "d183": {
-        "comment": "",
-        "display_value": 10.0,
-        "error": null,
-        "expression": "(20 mm) / 2",
-        "favorite": false,
-        "feature": "Cone1",
-        "input": "Top radius",
-        "name": "d183",
-        "source": "feature",
-        "unit": "mm",
-        "used_by": [],
-        "uses": [],
-        "value": 10.0
-      },
-      "d184": {
-        "comment": "",
-        "display_value": 20.0,
-        "error": null,
-        "expression": "20",
-        "favorite": false,
-        "feature": "Cone1",
-        "input": "Height",
         "name": "d184",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 20.0
+        "value": 1.5
       },
       "d185": {
         "comment": "",
@@ -2826,7 +2830,7 @@
         "error": null,
         "expression": "1",
         "favorite": false,
-        "feature": "Chamfer14",
+        "feature": "Chamfer12",
         "input": "Distance",
         "name": "d185",
         "source": "feature",
@@ -2835,30 +2839,135 @@
         "uses": [],
         "value": 1.0
       },
+      "d186": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "(20 mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder4",
+        "input": "Radius",
+        "name": "d186",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 10.0
+      },
+      "d187": {
+        "comment": "",
+        "display_value": 18.5,
+        "error": null,
+        "expression": "18.5",
+        "favorite": false,
+        "feature": "Cylinder4",
+        "input": "Height",
+        "name": "d187",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 18.5
+      },
+      "d188": {
+        "comment": "",
+        "display_value": 0.6,
+        "error": null,
+        "expression": "0.6",
+        "favorite": false,
+        "feature": "Chamfer13",
+        "input": "Distance",
+        "name": "d188",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 0.6
+      },
+      "d189": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "(20 mm) / 2",
+        "favorite": false,
+        "feature": "Cone1",
+        "input": "Radius",
+        "name": "d189",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 10.0
+      },
       "d190": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "(20 mm) / 2",
+        "favorite": false,
+        "feature": "Cone1",
+        "input": "Top radius",
+        "name": "d190",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 10.0
+      },
+      "d191": {
+        "comment": "",
+        "display_value": 20.0,
+        "error": null,
+        "expression": "20",
+        "favorite": false,
+        "feature": "Cone1",
+        "input": "Height",
+        "name": "d191",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 20.0
+      },
+      "d192": {
+        "comment": "",
+        "display_value": 1.0,
+        "error": null,
+        "expression": "1",
+        "favorite": false,
+        "feature": "Chamfer14",
+        "input": "Distance",
+        "name": "d192",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 1.0
+      },
+      "d197": {
         "comment": "",
         "display_value": 16.0,
         "error": null,
         "expression": "16",
         "favorite": false,
-        "feature": "Extrude31",
+        "feature": "Extrude38",
         "input": "Distance",
-        "name": "d190",
+        "name": "d197",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
         "uses": [],
         "value": 16.0
       },
-      "d191": {
+      "d198": {
         "comment": "",
         "display_value": 0.6,
         "error": null,
         "expression": "0.6",
         "favorite": false,
-        "feature": "Extrude32",
+        "feature": "Extrude39",
         "input": "Distance",
-        "name": "d191",
+        "name": "d198",
         "source": "feature",
         "unit": "mm",
         "used_by": [],
@@ -3021,7 +3130,7 @@
     {
       "name": "Body12",
       "closed": true,
-      "volume_mm3": 48267.29549416468,
+      "volume_mm3": 48951.86525270808,
       "minimum": [
         -315.0,
         269.0,
@@ -3034,31 +3143,31 @@
       ]
     },
     {
-      "name": "Body16",
+      "name": "Body19",
       "closed": true,
-      "volume_mm3": 16854.084168007223,
+      "volume_mm3": 35113.206834673896,
       "minimum": [
-        -115.0,
+        -130.0,
         230.5,
         18.0
       ],
       "maximum": [
-        -85.0,
+        -70.0,
         267.0,
         42.0
       ]
     },
     {
-      "name": "Body19",
+      "name": "Body26",
       "closed": true,
-      "volume_mm3": 1430.4459916529154,
+      "volume_mm3": 2302.445991652915,
       "minimum": [
-        -112.0,
+        -118.0,
         253.5,
         30.399999999999995
       ],
       "maximum": [
-        -88.0,
+        -82.0,
         266.5,
         37.5
       ]
@@ -3066,15 +3175,15 @@
     {
       "name": "Cylinder",
       "closed": true,
-      "volume_mm3": 2358.0794457844986,
+      "volume_mm3": 3941.4421431937535,
       "minimum": [
-        -109.0,
-        252.5,
+        -112.0,
+        249.5,
         30.6
       ],
       "maximum": [
-        -91.0,
-        270.5,
+        -88.0,
+        273.5,
         50.0
       ]
     },
@@ -3141,7 +3250,7 @@
     {
       "name": "Body12 (SimpleMFTAssembly:1/MFTFenceSaddle:2)",
       "closed": true,
-      "volume_mm3": 48267.29549416468,
+      "volume_mm3": 48951.86525270808,
       "minimum": [
         -65.0,
         269.0,
@@ -3156,7 +3265,7 @@
     {
       "name": "Body12 (SimpleMFTAssembly:1/MFTFenceSaddle:3)",
       "closed": true,
-      "volume_mm3": 48267.29549416468,
+      "volume_mm3": 48951.86525270808,
       "minimum": [
         185.0,
         269.0,
@@ -3205,10 +3314,10 @@
       ],
       [
         24,
-        194,
+        215,
         [
           2,
-          194
+          215
         ]
       ],
       [
@@ -3237,10 +3346,10 @@
       ],
       [
         68,
-        195,
+        216,
         [
           2,
-          195
+          216
         ]
       ],
       [
@@ -3261,10 +3370,10 @@
       ],
       [
         110,
-        196,
+        217,
         [
           2,
-          196
+          217
         ]
       ],
       [
@@ -3285,50 +3394,50 @@
       ],
       [
         140,
-        197,
+        218,
         [
           2,
-          197
+          218
         ]
       ],
       [
         140,
-        198,
+        219,
         [
           2,
-          198
+          219
         ]
       ],
       [
-        153,
-        154,
-        [
-          2,
-          154
-        ]
-      ],
-      [
+        162,
         163,
-        164,
         [
           2,
-          164
+          163
         ]
       ],
       [
-        173,
-        174,
+        184,
+        185,
         [
           2,
-          174
+          185
         ]
       ],
       [
-        180,
-        181,
+        194,
+        195,
         [
           2,
-          181
+          195
+        ]
+      ],
+      [
+        201,
+        202,
+        [
+          2,
+          202
         ]
       ]
     ],
@@ -3748,9 +3857,9 @@
               ]
             },
             {
-              "component": 153,
+              "component": 162,
               "grounded": false,
-              "id": 154,
+              "id": 163,
               "name": "MFTFenceStop:1",
               "parent": 1,
               "transform": [
@@ -3781,9 +3890,9 @@
               ]
             },
             {
-              "component": 163,
+              "component": 184,
               "grounded": false,
-              "id": 164,
+              "id": 185,
               "name": "MFTFenceStopShoe:1",
               "parent": 1,
               "transform": [
@@ -3814,9 +3923,9 @@
               ]
             },
             {
-              "component": 173,
+              "component": 194,
               "grounded": false,
-              "id": 174,
+              "id": 195,
               "name": "MFTFenceStopScrew:1",
               "parent": 1,
               "transform": [
@@ -3847,9 +3956,9 @@
               ]
             },
             {
-              "component": 180,
+              "component": 201,
               "grounded": false,
-              "id": 181,
+              "id": 202,
               "name": "FlexBenchDog:1",
               "parent": 1,
               "transform": [
@@ -3882,7 +3991,7 @@
             {
               "component": 24,
               "grounded": false,
-              "id": 194,
+              "id": 215,
               "name": "MountingRailM8:4",
               "parent": 1,
               "transform": [
@@ -3915,7 +4024,7 @@
             {
               "component": 68,
               "grounded": false,
-              "id": 195,
+              "id": 216,
               "name": "MFTRailCornerInsert:2",
               "parent": 1,
               "transform": [
@@ -3948,7 +4057,7 @@
             {
               "component": 110,
               "grounded": false,
-              "id": 196,
+              "id": 217,
               "name": "MFTRailSupportBracket:2",
               "parent": 1,
               "transform": [
@@ -3981,7 +4090,7 @@
             {
               "component": 140,
               "grounded": false,
-              "id": 197,
+              "id": 218,
               "name": "MFTFenceSaddle:2",
               "parent": 1,
               "transform": [
@@ -4014,7 +4123,7 @@
             {
               "component": 140,
               "grounded": false,
-              "id": 198,
+              "id": 219,
               "name": "MFTFenceSaddle:3",
               "parent": 1,
               "transform": [
@@ -4303,7 +4412,7 @@
             {
               "component": 24,
               "grounded": false,
-              "id": 194,
+              "id": 215,
               "name": "MountingRailM8:4",
               "parent": 1,
               "transform": [
@@ -4532,7 +4641,7 @@
             {
               "component": 68,
               "grounded": false,
-              "id": 195,
+              "id": 216,
               "name": "MFTRailCornerInsert:2",
               "parent": 1,
               "transform": [
@@ -4695,7 +4804,7 @@
             {
               "component": 110,
               "grounded": false,
-              "id": 196,
+              "id": 217,
               "name": "MFTRailSupportBracket:2",
               "parent": 1,
               "transform": [
@@ -4807,7 +4916,13 @@
             "Extrude25",
             "Combine9",
             "Extrude26",
-            "Combine10"
+            "Combine10",
+            "Extrude27",
+            "Combine11",
+            "Extrude28",
+            "Combine12",
+            "Extrude29",
+            "Combine13"
           ],
           "id": 140,
           "name": "MFTFenceSaddle",
@@ -4848,7 +4963,7 @@
             {
               "component": 140,
               "grounded": false,
-              "id": 197,
+              "id": 218,
               "name": "MFTFenceSaddle:2",
               "parent": 1,
               "transform": [
@@ -4881,7 +4996,7 @@
             {
               "component": 140,
               "grounded": false,
-              "id": 198,
+              "id": 219,
               "name": "MFTFenceSaddle:3",
               "parent": 1,
               "transform": [
@@ -4917,29 +5032,40 @@
             "Rear lip hook section",
             "Left reinforcing rib",
             "Right reinforcing rib",
-            "Support-free clamp adjustment"
+            "Lower rail locating ridge",
+            "Support-free clamp adjustment",
+            "Left hook end bevel",
+            "Right hook end bevel"
           ]
         },
         {
           "bodies": [
-            "Body16"
+            "Body19"
           ],
           "children": [],
           "construction": [],
           "features": [
-            "Extrude27",
-            "Extrude28",
-            "Combine11",
-            "Extrude29",
-            "Combine12"
+            "Extrude30",
+            "Extrude31",
+            "Combine14",
+            "Extrude32",
+            "Combine15",
+            "Extrude33",
+            "Combine16",
+            "Extrude34",
+            "Combine17",
+            "Extrude35",
+            "Combine18",
+            "Extrude36",
+            "Combine19"
           ],
-          "id": 153,
+          "id": 162,
           "name": "MFTFenceStop",
           "occurrences": [
             {
-              "component": 153,
+              "component": 162,
               "grounded": false,
-              "id": 154,
+              "id": 163,
               "name": "MFTFenceStop:1",
               "parent": 1,
               "transform": [
@@ -4973,13 +5099,17 @@
           "parent": 1,
           "sketches": [
             "Front lip stop section",
+            "Left deep guide",
+            "Right deep guide",
             "Shoe key pocket",
-            "M6 stop screw clearance"
+            "M6 stop screw clearance",
+            "Left stop cap bevel",
+            "Right stop cap bevel"
           ]
         },
         {
           "bodies": [
-            "Body19"
+            "Body26"
           ],
           "children": [],
           "construction": [],
@@ -4988,17 +5118,17 @@
             "Move5",
             "Box4",
             "Move6",
-            "Combine13",
-            "Extrude30",
-            "Combine14"
+            "Combine20",
+            "Extrude37",
+            "Combine21"
           ],
-          "id": 163,
+          "id": 184,
           "name": "MFTFenceStopShoe",
           "occurrences": [
             {
-              "component": 163,
+              "component": 184,
               "grounded": false,
-              "id": 164,
+              "id": 185,
               "name": "MFTFenceStopShoe:1",
               "parent": 1,
               "transform": [
@@ -5045,15 +5175,15 @@
             "Move7",
             "Cylinder2",
             "Move8",
-            "Combine15"
+            "Combine22"
           ],
-          "id": 173,
+          "id": 194,
           "name": "MFTFenceStopScrew",
           "occurrences": [
             {
-              "component": 173,
+              "component": 194,
               "grounded": false,
-              "id": 174,
+              "id": 195,
               "name": "MFTFenceStopScrew:1",
               "parent": 1,
               "transform": [
@@ -5098,20 +5228,20 @@
             "Chamfer12",
             "Cylinder4",
             "Chamfer13",
-            "Combine16",
+            "Combine23",
             "Cone1",
             "Chamfer14",
-            "Extrude31",
-            "Combine17",
-            "Extrude32"
+            "Extrude38",
+            "Combine24",
+            "Extrude39"
           ],
-          "id": 180,
+          "id": 201,
           "name": "FlexBenchDog",
           "occurrences": [
             {
-              "component": 180,
+              "component": 201,
               "grounded": false,
-              "id": 181,
+              "id": 202,
               "name": "FlexBenchDog:1",
               "parent": 1,
               "transform": [
@@ -5212,50 +5342,50 @@
           "group": 1,
           "mass": {
             "center_of_mass_local_mm": [
-              104.69263484541412,
-              17.514739663958242,
-              6.73614215409528
+              103.79570980739604,
+              18.56589604897007,
+              6.852925592528473
             ],
             "center_of_mass_mm": [
-              104.69263484541412,
-              17.514739663958242,
-              6.73614215409528
+              103.79570980739604,
+              18.56589604897007,
+              6.852925592528473
             ],
             "inertia_local_kg_mm2": [
               [
-                381320.5758677153,
-                29172.413219140744,
-                -6588.157401676105
+                383863.8742899657,
+                31298.866914174843,
+                -6343.702296200928
               ],
               [
-                29172.413219140744,
-                928415.1583650311,
-                -2655.497870989917
+                31298.866914174843,
+                930405.2707367804,
+                -2932.0279786771466
               ],
               [
-                -6588.157401676105,
-                -2655.497870989917,
-                1306154.6654938795
+                -6343.702296200928,
+                -2932.0279786771466,
+                1310607.4762844478
               ]
             ],
             "inertia_world_kg_mm2": [
               [
-                381320.5758677153,
-                29172.413219140744,
-                -6588.157401676105
+                383863.8742899657,
+                31298.866914174843,
+                -6343.702296200928
               ],
               [
-                29172.413219140744,
-                928415.1583650311,
-                -2655.497870989917
+                31298.866914174843,
+                930405.2707367804,
+                -2932.0279786771466
               ],
               [
-                -6588.157401676105,
-                -2655.497870989917,
-                1306154.6654938795
+                -6343.702296200928,
+                -2932.0279786771466,
+                1310607.4762844478
               ]
             ],
-            "mass_kg": 10.06795116616696
+            "mass_kg": 10.11302305990834
           },
           "occurrences": [
             2,
@@ -5270,15 +5400,15 @@
             111,
             129,
             141,
-            154,
-            164,
-            174,
-            181,
-            194,
+            163,
+            185,
             195,
-            196,
-            197,
-            198
+            202,
+            215,
+            216,
+            217,
+            218,
+            219
           ]
         }
       ],
@@ -6266,10 +6396,10 @@
             {
               "closed": true,
               "density_g_cm3": 1.27,
-              "mass_kg": 0.061299465277589144,
+              "mass_kg": 0.06216886887093925,
               "material": "PETG prototype",
               "name": "Body12",
-              "volume_mm3": 48267.29549416468
+              "volume_mm3": 48951.86525270808
             }
           ],
           "component": 140,
@@ -6299,50 +6429,50 @@
           "group": 1,
           "mass": {
             "center_of_mass_local_mm": [
-              -0.033656329498001014,
-              6.769407621035839,
-              10.419960983510723
+              -0.03978892240246523,
+              6.639238963700791,
+              10.029721378075937
             ],
             "center_of_mass_mm": [
-              -290.033656329498,
-              284.26940762103584,
-              10.419960983510723
+              -290.03978892240247,
+              284.1392389637008,
+              10.029721378075937
             ],
             "inertia_local_kg_mm2": [
               [
-                25.29206220655669,
-                -0.0015873764051765472,
-                -0.04934963033872375
+                25.827497781642972,
+                -0.004555127930976935,
+                -0.05820387879559977
               ],
               [
-                -0.0015873764051765472,
-                38.90906111217208,
-                1.2575873619930436
+                -0.004555127930976935,
+                39.603614773759595,
+                1.064361539203075
               ],
               [
-                -0.04934963033872375,
-                1.2575873619930436,
-                17.30200316963883
+                -0.05820387879559977,
+                1.064361539203075,
+                17.553549651234828
               ]
             ],
             "inertia_world_kg_mm2": [
               [
-                25.29206220655669,
-                -0.0015873764051765472,
-                -0.04934963033872375
+                25.827497781642972,
+                -0.004555127930976935,
+                -0.05820387879559977
               ],
               [
-                -0.0015873764051765472,
-                38.90906111217208,
-                1.2575873619930436
+                -0.004555127930976935,
+                39.603614773759595,
+                1.064361539203075
               ],
               [
-                -0.04934963033872375,
-                1.2575873619930436,
-                17.30200316963883
+                -0.05820387879559977,
+                1.064361539203075,
+                17.553549651234828
               ]
             ],
-            "mass_kg": 0.061299465277589144
+            "mass_kg": 0.06216886887093925
           },
           "name": "MFTFenceSaddle:1",
           "occurrence": 141,
@@ -6357,13 +6487,13 @@
             {
               "closed": true,
               "density_g_cm3": 1.27,
-              "mass_kg": 0.021404686893369173,
+              "mass_kg": 0.04459377268003585,
               "material": "PETG stop prototype",
-              "name": "Body16",
-              "volume_mm3": 16854.084168007223
+              "name": "Body19",
+              "volume_mm3": 35113.206834673896
             }
           ],
-          "component": 153,
+          "component": 162,
           "fixed": false,
           "frame": {
             "origin": [
@@ -6390,57 +6520,57 @@
           "group": 1,
           "mass": {
             "center_of_mass_local_mm": [
-              0.0,
-              -7.426839269589351,
-              13.338116241693267
+              -1.4210854715202004e-14,
+              -6.6861508811765304,
+              13.407608979249797
             ],
             "center_of_mass_mm": [
-              -100.0,
-              243.07316073041065,
-              31.338116241693267
+              -100.00000000000001,
+              243.81384911882347,
+              31.407608979249797
             ],
             "inertia_local_kg_mm2": [
               [
-                2.6292910068060884,
-                -1.6129396595776363e-17,
-                -8.066771014737706e-18
+                5.8431135254246,
+                -3.0714909357514766e-18,
+                7.123126270877895e-19
               ],
               [
-                -1.6129396595776363e-17,
-                2.7543250580559993,
-                -0.4344262531829341
+                -3.0714909357514766e-18,
+                16.356069645958037,
+                -0.9331440777095902
               ],
               [
-                -8.066771014737706e-18,
-                -0.4344262531829341,
-                3.159713231280486
+                7.123126270877895e-19,
+                -0.9331440777095902,
+                17.713819817289558
               ]
             ],
             "inertia_world_kg_mm2": [
               [
-                2.6292910068060884,
-                -1.6129396595776363e-17,
-                -8.066771014737706e-18
+                5.8431135254246,
+                -3.0714909357514766e-18,
+                7.123126270877895e-19
               ],
               [
-                -1.6129396595776363e-17,
-                2.7543250580559993,
-                -0.4344262531829341
+                -3.0714909357514766e-18,
+                16.356069645958037,
+                -0.9331440777095902
               ],
               [
-                -8.066771014737706e-18,
-                -0.4344262531829341,
-                3.159713231280486
+                7.123126270877895e-19,
+                -0.9331440777095902,
+                17.713819817289558
               ]
             ],
-            "mass_kg": 0.021404686893369173
+            "mass_kg": 0.04459377268003585
           },
           "name": "MFTFenceStop:1",
-          "occurrence": 154,
+          "occurrence": 163,
           "open_bodies_skipped": 0,
           "path": [
             2,
-            154
+            163
           ]
         },
         {
@@ -6448,13 +6578,13 @@
             {
               "closed": true,
               "density_g_cm3": 7.85,
-              "mass_kg": 0.011229001034475383,
+              "mass_kg": 0.01807420103447538,
               "material": "Galvanized steel",
-              "name": "Body19",
-              "volume_mm3": 1430.4459916529154
+              "name": "Body26",
+              "volume_mm3": 2302.445991652915
             }
           ],
-          "component": 163,
+          "component": 184,
           "fixed": false,
           "frame": {
             "origin": [
@@ -6482,56 +6612,56 @@
           "mass": {
             "center_of_mass_local_mm": [
               0.0,
-              9.691317245863388,
-              15.15248649256462
+              9.78042741928374,
+              15.249874999959175
             ],
             "center_of_mass_mm": [
               -100.0,
-              260.1913172458634,
-              33.15248649256462
+              260.28042741928374,
+              33.249874999959175
             ],
             "inertia_local_kg_mm2": [
               [
-                0.19069572339286484,
-                -4.97211328446607e-18,
-                5.034009556624406e-18
+                0.2993627203732559,
+                -1.8333566461288162e-18,
+                2.7977178770657352e-18
               ],
               [
-                -4.97211328446607e-18,
-                0.5699971582014531,
-                -0.011057939505535557
+                -1.8333566461288162e-18,
+                1.9314511948554687,
+                -0.018733624649100066
               ],
               [
-                5.034009556624406e-18,
-                -0.011057939505535557,
-                0.6860076394287326
+                2.7977178770657352e-18,
+                -0.018733624649100066,
+                2.1042720664217742
               ]
             ],
             "inertia_world_kg_mm2": [
               [
-                0.19069572339286484,
-                -4.97211328446607e-18,
-                5.034009556624406e-18
+                0.2993627203732559,
+                -1.8333566461288162e-18,
+                2.7977178770657352e-18
               ],
               [
-                -4.97211328446607e-18,
-                0.5699971582014531,
-                -0.011057939505535557
+                -1.8333566461288162e-18,
+                1.9314511948554687,
+                -0.018733624649100066
               ],
               [
-                5.034009556624406e-18,
-                -0.011057939505535557,
-                0.6860076394287326
+                2.7977178770657352e-18,
+                -0.018733624649100066,
+                2.1042720664217742
               ]
             ],
-            "mass_kg": 0.011229001034475383
+            "mass_kg": 0.01807420103447538
           },
           "name": "MFTFenceStopShoe:1",
-          "occurrence": 164,
+          "occurrence": 185,
           "open_bodies_skipped": 0,
           "path": [
             2,
-            164
+            185
           ]
         },
         {
@@ -6539,13 +6669,13 @@
             {
               "closed": true,
               "density_g_cm3": 7.85,
-              "mass_kg": 0.01851092364940831,
+              "mass_kg": 0.030940320824070965,
               "material": "Galvanized steel",
               "name": "Cylinder",
-              "volume_mm3": 2358.0794457844986
+              "volume_mm3": 3941.4421431937535
             }
           ],
-          "component": 173,
+          "component": 194,
           "fixed": false,
           "frame": {
             "origin": [
@@ -6572,57 +6702,57 @@
           "group": 1,
           "mass": {
             "center_of_mass_local_mm": [
-              0.0,
+              -1.4210854715202004e-14,
               11.000000000000057,
-              26.67410071942446
+              27.206743185078906
             ],
             "center_of_mass_mm": [
-              -100.0,
+              -100.00000000000001,
               261.50000000000006,
-              44.67410071942446
+              45.206743185078906
             ],
             "inertia_local_kg_mm2": [
               [
-                0.647465067884159,
-                1.2232164099919932e-17,
-                1.23971111406489e-16
+                1.4259817516828655,
+                1.3310124609975057e-16,
+                -2.2261399661891174e-16
               ],
               [
-                1.2232164099919932e-17,
-                0.647465067884159,
-                5.664130217536496e-17
+                1.3310124609975057e-16,
+                1.4259817516828663,
+                4.655851636701174e-17
               ],
               [
-                1.23971111406489e-16,
-                5.664130217536496e-17,
-                0.658602682792438
+                -2.2261399661891174e-16,
+                4.655851636701174e-17,
+                2.056909864941986
               ]
             ],
             "inertia_world_kg_mm2": [
               [
-                0.647465067884159,
-                1.2232164099919932e-17,
-                1.23971111406489e-16
+                1.4259817516828655,
+                1.3310124609975057e-16,
+                -2.2261399661891174e-16
               ],
               [
-                1.2232164099919932e-17,
-                0.647465067884159,
-                5.664130217536496e-17
+                1.3310124609975057e-16,
+                1.4259817516828663,
+                4.655851636701174e-17
               ],
               [
-                1.23971111406489e-16,
-                5.664130217536496e-17,
-                0.658602682792438
+                -2.2261399661891174e-16,
+                4.655851636701174e-17,
+                2.056909864941986
               ]
             ],
-            "mass_kg": 0.01851092364940831
+            "mass_kg": 0.030940320824070965
           },
           "name": "MFTFenceStopScrew:1",
-          "occurrence": 174,
+          "occurrence": 195,
           "open_bodies_skipped": 0,
           "path": [
             2,
-            174
+            195
           ]
         },
         {
@@ -6636,7 +6766,7 @@
               "volume_mm3": 11654.439532946022
             }
           ],
-          "component": 180,
+          "component": 201,
           "fixed": false,
           "frame": {
             "origin": [
@@ -6709,11 +6839,11 @@
             "mass_kg": 0.015034226997500368
           },
           "name": "FlexBenchDog:1",
-          "occurrence": 181,
+          "occurrence": 202,
           "open_bodies_skipped": 0,
           "path": [
             2,
-            181
+            202
           ]
         },
         {
@@ -6800,11 +6930,11 @@
             "mass_kg": 0.6149094102472901
           },
           "name": "MountingRailM8:4",
-          "occurrence": 194,
+          "occurrence": 215,
           "open_bodies_skipped": 0,
           "path": [
             2,
-            194
+            215
           ]
         },
         {
@@ -6891,11 +7021,11 @@
             "mass_kg": 0.008310919154179903
           },
           "name": "MFTRailCornerInsert:2",
-          "occurrence": 195,
+          "occurrence": 216,
           "open_bodies_skipped": 0,
           "path": [
             2,
-            195
+            216
           ]
         },
         {
@@ -6982,11 +7112,11 @@
             "mass_kg": 0.07195817861121931
           },
           "name": "MFTRailSupportBracket:2",
-          "occurrence": 196,
+          "occurrence": 217,
           "open_bodies_skipped": 0,
           "path": [
             2,
-            196
+            217
           ]
         },
         {
@@ -6994,10 +7124,10 @@
             {
               "closed": true,
               "density_g_cm3": 1.27,
-              "mass_kg": 0.061299465277589144,
+              "mass_kg": 0.06216886887093925,
               "material": "PETG prototype",
               "name": "Body12 (SimpleMFTAssembly:1/MFTFenceSaddle:2)",
-              "volume_mm3": 48267.29549416468
+              "volume_mm3": 48951.86525270808
             }
           ],
           "component": 140,
@@ -7027,57 +7157,57 @@
           "group": 1,
           "mass": {
             "center_of_mass_local_mm": [
-              -0.0336563294979797,
-              6.769407621035839,
-              10.419960983510723
+              -0.03978892240248655,
+              6.639238963700791,
+              10.029721378075937
             ],
             "center_of_mass_mm": [
-              -40.03365632949798,
-              284.26940762103584,
-              10.419960983510723
+              -40.03978892240249,
+              284.1392389637008,
+              10.029721378075937
             ],
             "inertia_local_kg_mm2": [
               [
-                25.29206220655669,
-                -0.0015873764051765472,
-                -0.04934963033872375
+                25.827497781642972,
+                -0.004555127930976935,
+                -0.05820387879559977
               ],
               [
-                -0.0015873764051765472,
-                38.90906111217208,
-                1.2575873619930436
+                -0.004555127930976935,
+                39.603614773759595,
+                1.064361539203075
               ],
               [
-                -0.04934963033872375,
-                1.2575873619930436,
-                17.30200316963883
+                -0.05820387879559977,
+                1.064361539203075,
+                17.553549651234828
               ]
             ],
             "inertia_world_kg_mm2": [
               [
-                25.29206220655669,
-                -0.0015873764051765472,
-                -0.04934963033872375
+                25.827497781642972,
+                -0.004555127930976935,
+                -0.05820387879559977
               ],
               [
-                -0.0015873764051765472,
-                38.90906111217208,
-                1.2575873619930436
+                -0.004555127930976935,
+                39.603614773759595,
+                1.064361539203075
               ],
               [
-                -0.04934963033872375,
-                1.2575873619930436,
-                17.30200316963883
+                -0.05820387879559977,
+                1.064361539203075,
+                17.553549651234828
               ]
             ],
-            "mass_kg": 0.061299465277589144
+            "mass_kg": 0.06216886887093925
           },
           "name": "MFTFenceSaddle:2",
-          "occurrence": 197,
+          "occurrence": 218,
           "open_bodies_skipped": 0,
           "path": [
             2,
-            197
+            218
           ]
         },
         {
@@ -7085,10 +7215,10 @@
             {
               "closed": true,
               "density_g_cm3": 1.27,
-              "mass_kg": 0.061299465277589144,
+              "mass_kg": 0.06216886887093925,
               "material": "PETG prototype",
               "name": "Body12 (SimpleMFTAssembly:1/MFTFenceSaddle:3)",
-              "volume_mm3": 48267.29549416468
+              "volume_mm3": 48951.86525270808
             }
           ],
           "component": 140,
@@ -7118,57 +7248,57 @@
           "group": 1,
           "mass": {
             "center_of_mass_local_mm": [
-              -0.03365632949794417,
-              6.769407621035839,
-              10.419960983510723
+              -0.039788922402493654,
+              6.639238963700791,
+              10.029721378075937
             ],
             "center_of_mass_mm": [
-              209.96634367050206,
-              284.26940762103584,
-              10.419960983510723
+              209.9602110775975,
+              284.1392389637008,
+              10.029721378075937
             ],
             "inertia_local_kg_mm2": [
               [
-                25.29206220655669,
-                -0.0015873764051765472,
-                -0.04934963033872375
+                25.827497781642972,
+                -0.004555127930976935,
+                -0.05820387879559977
               ],
               [
-                -0.0015873764051765472,
-                38.90906111217208,
-                1.2575873619930436
+                -0.004555127930976935,
+                39.603614773759595,
+                1.064361539203075
               ],
               [
-                -0.04934963033872375,
-                1.2575873619930436,
-                17.30200316963883
+                -0.05820387879559977,
+                1.064361539203075,
+                17.553549651234828
               ]
             ],
             "inertia_world_kg_mm2": [
               [
-                25.29206220655669,
-                -0.0015873764051765472,
-                -0.04934963033872375
+                25.827497781642972,
+                -0.004555127930976935,
+                -0.05820387879559977
               ],
               [
-                -0.0015873764051765472,
-                38.90906111217208,
-                1.2575873619930436
+                -0.004555127930976935,
+                39.603614773759595,
+                1.064361539203075
               ],
               [
-                -0.04934963033872375,
-                1.2575873619930436,
-                17.30200316963883
+                -0.05820387879559977,
+                1.064361539203075,
+                17.553549651234828
               ]
             ],
-            "mass_kg": 0.061299465277589144
+            "mass_kg": 0.06216886887093925
           },
           "name": "MFTFenceSaddle:3",
-          "occurrence": 198,
+          "occurrence": 219,
           "open_bodies_skipped": 0,
           "path": [
             2,
-            198
+            219
           ]
         }
       ]
@@ -7205,7 +7335,7 @@
       "Lower rail": {
         "path": [
           2,
-          194
+          215
         ],
         "component": 24
       },
@@ -7219,9 +7349,9 @@
       "Bench dog": {
         "path": [
           2,
-          181
+          202
         ],
-        "component": 180
+        "component": 201
       },
       "Lower left bracket": {
         "path": [
@@ -7247,7 +7377,7 @@
       "Upper left insert": {
         "path": [
           2,
-          195
+          216
         ],
         "component": 68
       },
@@ -7261,7 +7391,7 @@
       "Upper seam support": {
         "path": [
           2,
-          196
+          217
         ],
         "component": 110
       },
@@ -7282,47 +7412,47 @@
       "Fence saddle 2": {
         "path": [
           2,
-          197
+          218
         ],
         "component": 140
       },
       "Fence saddle 3": {
         "path": [
           2,
-          198
+          219
         ],
         "component": 140
       },
       "Fence stop": {
         "path": [
           2,
-          154
+          163
         ],
-        "component": 153
+        "component": 162
       },
       "Fence stop shoe": {
         "path": [
           2,
-          164
+          185
         ],
-        "component": 163
+        "component": 184
       },
       "Fence stop screw": {
         "path": [
           2,
-          174
+          195
         ],
-        "component": 173
+        "component": 194
       }
     },
     "interference": {
-      "boolean_ms": 4443.053,
+      "boolean_ms": 2872.482,
       "budget_exceeded": false,
       "budget_s": 120.0,
       "checked": 20,
       "count": 0,
       "interferences": [],
-      "ms": 1816.599,
+      "ms": 1173.559,
       "pairs_candidate": 47,
       "pairs_cleared": 8,
       "pairs_excluded": 0,
@@ -7333,57 +7463,57 @@
         {
           "a": "Box",
           "b": "FlexBenchDog",
-          "boolean_ms": 335.714,
-          "ms": 335.721,
+          "boolean_ms": 211.869,
+          "ms": 211.872,
+          "tessellate_ms": 0.0
+        },
+        {
+          "a": "Body4",
+          "b": "Body3 (SimpleMFTAssembly:1/MountingRailM8:4)",
+          "boolean_ms": 188.867,
+          "ms": 188.87,
           "tessellate_ms": 0.0
         },
         {
           "a": "Body3",
           "b": "Body4",
-          "boolean_ms": 294.604,
-          "ms": 294.612,
+          "boolean_ms": 182.869,
+          "ms": 182.873,
           "tessellate_ms": 0.0
         },
         {
           "a": "Box",
           "b": "Body11",
-          "boolean_ms": 287.451,
-          "ms": 287.456,
-          "tessellate_ms": 0.0
-        },
-        {
-          "a": "Body4",
-          "b": "Body3 (SimpleMFTAssembly:1/MountingRailM8:4)",
-          "boolean_ms": 286.623,
-          "ms": 286.629,
+          "boolean_ms": 180.138,
+          "ms": 180.144,
           "tessellate_ms": 0.0
         },
         {
           "a": "Body4",
           "b": "Body7",
-          "boolean_ms": 274.334,
-          "ms": 274.342,
-          "tessellate_ms": 0.0
-        },
-        {
-          "a": "Body4",
-          "b": "Body5",
-          "boolean_ms": 195.082,
-          "ms": 195.089,
+          "boolean_ms": 146.823,
+          "ms": 146.826,
           "tessellate_ms": 0.0
         },
         {
           "a": "Body3",
           "b": "Body7",
-          "boolean_ms": 187.834,
-          "ms": 187.84,
+          "boolean_ms": 123.372,
+          "ms": 123.375,
+          "tessellate_ms": 0.0
+        },
+        {
+          "a": "Body4",
+          "b": "Body5",
+          "boolean_ms": 117.608,
+          "ms": 117.611,
           "tessellate_ms": 0.0
         },
         {
           "a": "Body5",
           "b": "Body3 (SimpleMFTAssembly:1/MountingRailM8:4)",
-          "boolean_ms": 187.089,
-          "ms": 187.096,
+          "boolean_ms": 115.837,
+          "ms": 115.84,
           "tessellate_ms": 0.0
         }
       ],
@@ -7522,7 +7652,7 @@
         }
       },
       {
-        "body": "Body16",
+        "body": "Body19",
         "appearance": {
           "color": "#287cba",
           "name": "PETG stop prototype",
@@ -7530,7 +7660,7 @@
         }
       },
       {
-        "body": "Body19",
+        "body": "Body26",
         "appearance": {
           "color": "#9ea6aa",
           "name": "Galvanized steel",
@@ -7701,7 +7831,7 @@
       {
         "name": "Body12",
         "closed": true,
-        "volume_mm3": 48267.29549416468,
+        "volume_mm3": 48951.86525270808,
         "minimum": [
           -315.0,
           269.0,
@@ -7714,31 +7844,31 @@
         ]
       },
       {
-        "name": "Body16",
+        "name": "Body19",
         "closed": true,
-        "volume_mm3": 16854.084168007223,
+        "volume_mm3": 35113.206834673896,
         "minimum": [
-          -115.0,
+          -130.0,
           230.5,
           18.0
         ],
         "maximum": [
-          -85.0,
+          -70.0,
           267.0,
           42.0
         ]
       },
       {
-        "name": "Body19",
+        "name": "Body26",
         "closed": true,
-        "volume_mm3": 1430.4459916529154,
+        "volume_mm3": 2302.445991652915,
         "minimum": [
-          -112.0,
+          -118.0,
           253.5,
           30.399999999999995
         ],
         "maximum": [
-          -88.0,
+          -82.0,
           266.5,
           37.5
         ]
@@ -7746,15 +7876,15 @@
       {
         "name": "Cylinder",
         "closed": true,
-        "volume_mm3": 2358.0794457844986,
+        "volume_mm3": 3941.4421431937535,
         "minimum": [
-          -109.0,
-          252.5,
+          -112.0,
+          249.5,
           30.6
         ],
         "maximum": [
-          -91.0,
-          270.5,
+          -88.0,
+          273.5,
           50.0
         ]
       },
@@ -7821,7 +7951,7 @@
       {
         "name": "Body12 (SimpleMFTAssembly:1/MFTFenceSaddle:2)",
         "closed": true,
-        "volume_mm3": 48267.29549416468,
+        "volume_mm3": 48951.86525270808,
         "minimum": [
           -65.0,
           269.0,
@@ -7836,7 +7966,7 @@
       {
         "name": "Body12 (SimpleMFTAssembly:1/MFTFenceSaddle:3)",
         "closed": true,
-        "volume_mm3": 48267.29549416468,
+        "volume_mm3": 48951.86525270808,
         "minimum": [
           185.0,
           269.0,

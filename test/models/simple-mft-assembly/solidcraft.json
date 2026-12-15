@@ -5151,32 +5151,36 @@
             "(-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm))"
           ],
           [
-            "(12 mm + (-(12 mm + 8.5 mm)))",
+            "(12 mm + (-((12 mm + 8.5 mm) - 0.8 mm)))",
             "(-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm))"
           ],
           [
-            "(12 mm + (-(12 mm + 8.5 mm)))",
-            "((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-(5 mm + 4.5 mm)))"
+            "((12 mm + (-((12 mm + 8.5 mm) - 0.8 mm))) + (-0.8 mm))",
+            "((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-0.8 mm))"
           ],
           [
-            "((12 mm + (-(12 mm + 8.5 mm))) + (8.5 mm - 4 mm))",
-            "((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-(5 mm + 4.5 mm)))"
+            "((12 mm + (-((12 mm + 8.5 mm) - 0.8 mm))) + (-0.8 mm))",
+            "(((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-0.8 mm)) + (-((5 mm + 4.5 mm) - 0.8 mm)))"
           ],
           [
-            "((12 mm + (-(12 mm + 8.5 mm))) + (8.5 mm - 4 mm))",
-            "(((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-(5 mm + 4.5 mm))) + (4.5 mm - 1.6 mm))"
+            "(((12 mm + (-((12 mm + 8.5 mm) - 0.8 mm))) + (-0.8 mm)) + (8.5 mm - 4 mm))",
+            "(((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-0.8 mm)) + (-((5 mm + 4.5 mm) - 0.8 mm)))"
           ],
           [
-            "(((12 mm + (-(12 mm + 8.5 mm))) + (8.5 mm - 4 mm)) + (-(6.4 mm - 4 mm)))",
-            "(((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-(5 mm + 4.5 mm))) + (4.5 mm - 1.6 mm))"
+            "(((12 mm + (-((12 mm + 8.5 mm) - 0.8 mm))) + (-0.8 mm)) + (8.5 mm - 4 mm))",
+            "((((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-0.8 mm)) + (-((5 mm + 4.5 mm) - 0.8 mm))) + (4.5 mm - 1.6 mm))"
           ],
           [
-            "(((12 mm + (-(12 mm + 8.5 mm))) + (8.5 mm - 4 mm)) + (-(6.4 mm - 4 mm)))",
-            "((((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-(5 mm + 4.5 mm))) + (4.5 mm - 1.6 mm)) + (1.6 mm + 0.3 mm))"
+            "((((12 mm + (-((12 mm + 8.5 mm) - 0.8 mm))) + (-0.8 mm)) + (8.5 mm - 4 mm)) + (-(6.4 mm - 4 mm)))",
+            "((((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-0.8 mm)) + (-((5 mm + 4.5 mm) - 0.8 mm))) + (4.5 mm - 1.6 mm))"
           ],
           [
-            "((((12 mm + (-(12 mm + 8.5 mm))) + (8.5 mm - 4 mm)) + (-(6.4 mm - 4 mm))) + 6.4 mm)",
-            "((((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-(5 mm + 4.5 mm))) + (4.5 mm - 1.6 mm)) + (1.6 mm + 0.3 mm))"
+            "((((12 mm + (-((12 mm + 8.5 mm) - 0.8 mm))) + (-0.8 mm)) + (8.5 mm - 4 mm)) + (-(6.4 mm - 4 mm)))",
+            "(((((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-0.8 mm)) + (-((5 mm + 4.5 mm) - 0.8 mm))) + (4.5 mm - 1.6 mm)) + (1.6 mm + 0.3 mm))"
+          ],
+          [
+            "(((((12 mm + (-((12 mm + 8.5 mm) - 0.8 mm))) + (-0.8 mm)) + (8.5 mm - 4 mm)) + (-(6.4 mm - 4 mm))) + 6.4 mm)",
+            "(((((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-0.8 mm)) + (-((5 mm + 4.5 mm) - 0.8 mm))) + (4.5 mm - 1.6 mm)) + (1.6 mm + 0.3 mm))"
           ]
         ],
         "closed": true
@@ -5229,6 +5233,10 @@
           ],
           [
             "(-1 * (50 mm / 2))",
+            "((12 mm + 8 mm) - 0.8 mm)"
+          ],
+          [
+            "(-1 * ((50 mm / 2) - 0.8 mm))",
             "(12 mm + 8 mm)"
           ],
           [
@@ -5305,6 +5313,10 @@
           ],
           [
             "(1 * (50 mm / 2))",
+            "((12 mm + 8 mm) - 0.8 mm)"
+          ],
+          [
+            "(1 * ((50 mm / 2) - 0.8 mm))",
             "(12 mm + 8 mm)"
           ],
           [
@@ -5343,6 +5355,69 @@
         "target": "Body12",
         "tools": [
           "Body14"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Lower rail locating ridge",
+        "plane": "YZ"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "(-13.5 mm - (8 mm / 2))"
+          ],
+          [
+            "(-(2.5 mm - 0.6 mm))",
+            "(-13.5 mm - (8 mm / 2))"
+          ],
+          [
+            "(-2.5 mm)",
+            "((-13.5 mm - (8 mm / 2)) + 0.6 mm)"
+          ],
+          [
+            "(-2.5 mm)",
+            "(((-13.5 mm - (8 mm / 2)) + 0.6 mm) + (8 mm - (2 * 0.6 mm)))"
+          ],
+          [
+            "((-2.5 mm) + 0.6 mm)",
+            "(-13.5 mm + (8 mm / 2))"
+          ],
+          [
+            "(((-2.5 mm) + 0.6 mm) + (2.5 mm - 0.6 mm))",
+            "(-13.5 mm + (8 mm / 2))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 150,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "50 mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body12",
+        "tools": [
+          "Body15"
         ],
         "keep_tools": false
       }
@@ -5450,16 +5525,16 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 150
+        "sketch": 153
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 150,
+        "sketch": 153,
         "direction": "positive",
         "operation": "new",
-        "distance": "12 mm"
+        "distance": "(12 mm + 2.5 mm)"
       }
     },
     {
@@ -5468,7 +5543,143 @@
         "operation": "cut",
         "target": "Body12",
         "tools": [
-          "Body15"
+          "Body16"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Left hook end bevel",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-((12 mm + 8 mm) + 1 mm)))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-1 * ((50 mm / 2) - 0.8 mm))",
+            "((worktop_thickness_mm + 18 mm) + 5 mm)"
+          ],
+          [
+            "(-1 * (50 mm / 2))",
+            "(((worktop_thickness_mm + 18 mm) + 5 mm) - 0.8 mm)"
+          ],
+          [
+            "(-1 * (50 mm / 2))",
+            "((((worktop_thickness_mm + 18 mm) + 5 mm) - 0.8 mm) + 0.8 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 156,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(((12 mm + 8 mm) + 1 mm) + (8.5 mm + 0.5 mm))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body12",
+        "tools": [
+          "Body17"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Right hook end bevel",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-((12 mm + 8 mm) + 1 mm)))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(1 * ((50 mm / 2) - 0.8 mm))",
+            "((worktop_thickness_mm + 18 mm) + 5 mm)"
+          ],
+          [
+            "(1 * (50 mm / 2))",
+            "(((worktop_thickness_mm + 18 mm) + 5 mm) - 0.8 mm)"
+          ],
+          [
+            "(1 * (50 mm / 2))",
+            "((((worktop_thickness_mm + 18 mm) + 5 mm) - 0.8 mm) + 0.8 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 159,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(((12 mm + 8 mm) + 1 mm) + (8.5 mm + 0.5 mm))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body12",
+        "tools": [
+          "Body18"
         ],
         "keep_tools": false
       }
@@ -5544,11 +5755,19 @@
           ],
           [
             "16.5 mm",
-            "(18 mm + 6 mm)"
+            "(18 mm + (6 mm - 0.8 mm))"
           ],
           [
-            "(16.5 mm + (-(20 mm + 16.5 mm)))",
-            "(18 mm + 6 mm)"
+            "(16.5 mm + (-0.8 mm))",
+            "((18 mm + (6 mm - 0.8 mm)) + 0.8 mm)"
+          ],
+          [
+            "((16.5 mm + (-0.8 mm)) + (-((20 mm + 16.5 mm) - (2 * 0.8 mm))))",
+            "((18 mm + (6 mm - 0.8 mm)) + 0.8 mm)"
+          ],
+          [
+            "(((16.5 mm + (-0.8 mm)) + (-((20 mm + 16.5 mm) - (2 * 0.8 mm)))) + (-0.8 mm))",
+            "(((18 mm + (6 mm - 0.8 mm)) + 0.8 mm) + (-0.8 mm))"
           ]
         ],
         "closed": true
@@ -5561,10 +5780,170 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 155,
+        "sketch": 164,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 30.0
+        "distance": "60 mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Left deep guide",
+        "plane": {
+          "origin": [
+            "(-(60 mm / 2))",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "6.4 mm",
+            18.0
+          ],
+          [
+            "(6.4 mm + (14.5 mm - 6.4 mm))",
+            18.0
+          ],
+          [
+            "(6.4 mm + (14.5 mm - 6.4 mm))",
+            "(18 mm + (-(7.5 mm - 0.8 mm)))"
+          ],
+          [
+            "(14.5 mm - 0.8 mm)",
+            "(18 mm - 7.5 mm)"
+          ],
+          [
+            "((14.5 mm - 0.8 mm) + (-((14.5 mm - 6.4 mm) - (2 * 0.8 mm))))",
+            "(18 mm - 7.5 mm)"
+          ],
+          [
+            "6.4 mm",
+            "((18 mm - 7.5 mm) + 0.8 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 166,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "10 mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body19",
+        "tools": [
+          "Body20"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Right deep guide",
+        "plane": {
+          "origin": [
+            "((60 mm / 2) - 10 mm)",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "6.4 mm",
+            18.0
+          ],
+          [
+            "(6.4 mm + (14.5 mm - 6.4 mm))",
+            18.0
+          ],
+          [
+            "(6.4 mm + (14.5 mm - 6.4 mm))",
+            "(18 mm + (-(7.5 mm - 0.8 mm)))"
+          ],
+          [
+            "(14.5 mm - 0.8 mm)",
+            "(18 mm - 7.5 mm)"
+          ],
+          [
+            "((14.5 mm - 0.8 mm) + (-((14.5 mm - 6.4 mm) - (2 * 0.8 mm))))",
+            "(18 mm - 7.5 mm)"
+          ],
+          [
+            "6.4 mm",
+            "((18 mm - 7.5 mm) + 0.8 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 169,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "10 mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body19",
+        "tools": [
+          "Body21"
+        ],
+        "keep_tools": false
       }
     },
     {
@@ -5599,7 +5978,7 @@
           "11 mm"
         ],
         "corner": [
-          8.2,
+          "(0 mm + ((26 mm + 0.4 mm)) / 2)",
           "(11 mm + 4.2 mm)"
         ]
       }
@@ -5611,13 +5990,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 157
+        "sketch": 172
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 157,
+        "sketch": 172,
         "direction": "positive",
         "operation": "new",
         "distance": 3
@@ -5627,9 +6006,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body16",
+        "target": "Body19",
         "tools": [
-          "Body17"
+          "Body22"
         ],
         "keep_tools": false
       }
@@ -5675,7 +6054,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 160,
+        "sketch": 175,
         "direction": "positive",
         "operation": "new",
         "distance": "6 mm"
@@ -5685,9 +6064,145 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body16",
+        "target": "Body19",
         "tools": [
-          "Body18"
+          "Body23"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Left stop cap bevel",
+        "plane": {
+          "origin": [
+            0,
+            18.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-1 * ((60 mm / 2) - 0.8 mm))",
+            "(18 mm + 6 mm)"
+          ],
+          [
+            "(-1 * (60 mm / 2))",
+            "((18 mm + 6 mm) - 0.8 mm)"
+          ],
+          [
+            "(-1 * (60 mm / 2))",
+            "(((18 mm + 6 mm) - 0.8 mm) + 0.8 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 178,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 39
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body19",
+        "tools": [
+          "Body24"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Right stop cap bevel",
+        "plane": {
+          "origin": [
+            0,
+            18.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(1 * ((60 mm / 2) - 0.8 mm))",
+            "(18 mm + 6 mm)"
+          ],
+          [
+            "(1 * (60 mm / 2))",
+            "((18 mm + 6 mm) - 0.8 mm)"
+          ],
+          [
+            "(1 * (60 mm / 2))",
+            "(((18 mm + 6 mm) - 0.8 mm) + 0.8 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 181,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 39
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body19",
+        "tools": [
+          "Body25"
         ],
         "keep_tools": false
       }
@@ -5708,7 +6223,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body16"
+          "Body19"
         ],
         "material": "PETG stop prototype"
       }
@@ -5730,7 +6245,7 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 24.0,
+        "length": "36 mm",
         "width": 13.0,
         "height": "4 mm",
         "operation": "new",
@@ -5746,7 +6261,7 @@
       "command": "solid.move",
       "params": {
         "bodies": [
-          "Body19"
+          "Body26"
         ],
         "translate": [
           0.0,
@@ -5758,7 +6273,7 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 16.0,
+        "length": "26 mm",
         "width": 8.0,
         "height": "3.1 mm",
         "operation": "new",
@@ -5787,7 +6302,7 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body19",
+        "target": "Body26",
         "tools": [
           "Box3"
         ],
@@ -5844,7 +6359,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 170,
+        "sketch": 191,
         "direction": "positive",
         "operation": "new",
         "distance": "(4 mm + 3.1 mm)"
@@ -5854,9 +6369,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body19",
+        "target": "Body26",
         "tools": [
-          "Body20"
+          "Body27"
         ],
         "keep_tools": false
       }
@@ -5875,7 +6390,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body19"
+          "Body26"
         ],
         "material": "Galvanized steel"
       }
@@ -5925,7 +6440,7 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 18.0,
+        "diameter": 24.0,
         "height": 8.0,
         "base": [
           0.0,
@@ -6259,13 +6774,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 189
+        "sketch": 210
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 189,
+        "sketch": 210,
         "direction": "positive",
         "operation": "new",
         "distance": 16.0
@@ -6277,7 +6792,7 @@
         "operation": "cut",
         "target": "FlexBenchDog",
         "tools": [
-          "Body21"
+          "Body28"
         ],
         "keep_tools": false
       }
@@ -6396,13 +6911,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 192
+        "sketch": 213
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 192,
+        "sketch": 213,
         "direction": "negative",
         "operation": "cut",
         "distance": 0.6,
@@ -6605,7 +7120,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 194,
+        "occurrence": 215,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6775,7 +7290,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 195,
+        "occurrence": 216,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6843,7 +7358,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 196,
+        "occurrence": 217,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6946,7 +7461,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 197,
+        "occurrence": 218,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6980,7 +7495,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 198,
+        "occurrence": 219,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -7014,7 +7529,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 154,
+        "occurrence": 163,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -7049,7 +7564,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 164,
+        "occurrence": 185,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -7084,7 +7599,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 174,
+        "occurrence": 195,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -7119,7 +7634,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 181,
+        "occurrence": 202,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -7185,7 +7700,7 @@
             ]
           },
           {
-            "occurrence": 181,
+            "occurrence": 202,
             "translate": [
               0,
               -180,
@@ -7201,7 +7716,7 @@
             ]
           },
           {
-            "occurrence": 194,
+            "occurrence": 215,
             "translate": [
               0,
               -220,
@@ -7241,7 +7756,7 @@
             ]
           },
           {
-            "occurrence": 195,
+            "occurrence": 216,
             "translate": [
               -230,
               145,
@@ -7257,7 +7772,7 @@
             ]
           },
           {
-            "occurrence": 196,
+            "occurrence": 217,
             "translate": [
               0,
               180,
@@ -7281,7 +7796,7 @@
             ]
           },
           {
-            "occurrence": 197,
+            "occurrence": 218,
             "translate": [
               0,
               260,
@@ -7289,7 +7804,7 @@
             ]
           },
           {
-            "occurrence": 198,
+            "occurrence": 219,
             "translate": [
               0,
               260,
@@ -7297,7 +7812,7 @@
             ]
           },
           {
-            "occurrence": 154,
+            "occurrence": 163,
             "translate": [
               0,
               310,
@@ -7305,7 +7820,7 @@
             ]
           },
           {
-            "occurrence": 164,
+            "occurrence": 185,
             "translate": [
               0,
               310,
@@ -7313,7 +7828,7 @@
             ]
           },
           {
-            "occurrence": 174,
+            "occurrence": 195,
             "translate": [
               0,
               310,
