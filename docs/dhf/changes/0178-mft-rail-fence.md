@@ -178,3 +178,25 @@ the rail produces 24.8142 and 15.9576 mm³ interference respectively over
 120 mm. This establishes nominal contact in a local section, not actual
 assembly clearance or physical fit. The full assembly CI, actual export,
 slicer and prototype tests are separate. No DEV merge before review.
+
+### Supported joint verification correction
+
+The first full run 49574798338 generated both variants and passed their
+nominal geometry contracts. The installed model recorded four edits but
+failed the final model test. Inspection of the historical reference
+selection found that it still excluded the former 31066.046727 mm³
+internal joiner by volume, instead of selecting the six components that
+actually own historical references. Select those six checked occurrence
+paths explicitly. The retained seven-body reference, former left rail
+profile, current geometry contract, edit checks, interference and
+comparison tolerances remain unchanged. No geometry change is needed.
+
+Local hardware check on the independent perforated rail section and
+supported joint: all four candidate hardware stacks clear at washer
+thicknesses 1.4, 1.6 and 1.8 mm. With 1.8 mm washers, the heads are
+10.55 mm (M8) and 11.65 mm (M6) recessed relative to the channel's
+outer face, with nominal screw protrusion beyond the nut of 3.65 and
+1.15 mm. This excludes real wrench access, thread runout and tolerances.
+An analytical 165-layer screen at 0.2 mm, using a 0.201 mm previous-layer
+expansion, found no unsupported area in the foot-down orientation.
+The actual slicer and printed prototype are still required.

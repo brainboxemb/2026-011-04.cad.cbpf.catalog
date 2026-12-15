@@ -382,10 +382,18 @@ def _check_original_reference(model: NativeModelProbe) -> None:
     """Verify the immutable original assembly and documented design differences."""
     candidates = model.engine.measure()
     assert len(candidates) == 22 and all(body.closed for body in candidates)
-    original_candidates = [b for b in candidates if not any(
-        isclose(b.volume_mm3, v, abs_tol=0.05, rel_tol=0)
-        for v in (58804.35659717896, 6544.030830062914, 56659.98315766949, 54832.686263708376, 49251.00916045553, 37139.57856283387, 755.233878705511, 4423.362456254428, 20410.90615091673, 31066.04672741334)
-    )]
+    # Select the six retained physical occurrences by their checked paths,
+    # not by excluding volumes of new parts. The support design may change
+    # without changing which components have a historical reference.
+    labels = ("Worktop", "Right extension", "Guide rail",
+              "Upper rail", "Lower rail", "Bench dog")
+    mass = query(model.backend, "assembly.mass_properties", {"every_placement": True})
+    paths = {tuple(model.labels[label]["path"]) for label in labels}
+    selected = [row for row in mass["occurrences"] if tuple(row["path"]) in paths]
+    assert len(selected) == len(paths) == len(labels) == 6
+    assert all(len(row["bodies"]) == 1 for row in selected)
+    historical_names = {row["bodies"][0]["name"] for row in selected}
+    original_candidates = [b for b in candidates if b.name in historical_names]
     assert len(original_candidates) == 6
     source = Path(__file__).resolve().parents[1] / "cbpf" / "model.py"
     data = reference_bytes(source, REFERENCE)
