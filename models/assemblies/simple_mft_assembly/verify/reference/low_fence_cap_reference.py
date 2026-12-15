@@ -93,13 +93,63 @@ def reference_parts(previous):
     return retained+changed
 
 
+def check_installation(parts):
+    """Sample actual cap insertion, tape contact and stop travel."""
+    def part(volume):
+        found, = [p for p in parts if matches_volume(p, volume)]
+        return found
+
+    rail = part(70359.78739199738)
+    cap_part = part(39212.5)
+    guide = part(357418.96)
+    right = part(16601.889861556276)
+    fixed = [p for p in parts if p is not cap_part and p is not guide]
+    insertion = (0,.25,.5,1,2,5,10,20,30,40,50,100,150,200,250)
+    for distance in insertion:
+        moved = cap_part.translate((distance,0,0))
+        assert all(overlap(moved,p)<1e-5 for p in fixed)
+
+    # Keep adhesive clear of the holes and the 50 mm insertion tongue.
+    tapes = [box(301.1,501.1,a,b,19.25,19.55)
+             for a,b in ((253.3,256.3),(271.7,274.7))]
+    for tape in tapes:
+        assert overlap(tape,rail)<1e-5 and overlap(tape,cap_part)<1e-5
+        assert abs(overlap(tape.translate((0,0,-.01)),rail)-6)<1e-4
+        assert abs(overlap(tape.translate((0,0,.01)),cap_part)-6)<1e-4
+    for distance in insertion:
+        moved = cap_part.translate((distance,0,.15))
+        assert all(overlap(moved,p)<1e-5 for p in fixed+tapes)
+    for lift in (.15,.1,.05,0):
+        moved = cap_part.translate((0,0,lift))
+        assert all(overlap(moved,p)<1e-5 for p in fixed+tapes)
+
+    # One-axis nominal geometric limits, not combined print tolerances.
+    for lift in (-.1,.25):
+        moved = cap_part.translate((0,0,lift))
+        assert max(overlap(moved,p) for p in (rail,guide,right))<1e-5
+    assert overlap(cap_part.translate((0,0,-.11)),rail)>.01
+    assert overlap(cap_part.translate((0,0,.26)),right)>.01
+    for sign in (-1,1):
+        assert overlap(cap_part.translate((0,sign*.2,0)),rail)<1e-5
+        assert overlap(cap_part.translate((0,sign*.21,0)),rail)>.01
+
+    stop = [part(v) for v in (37139.57856283387,755.233878705511,4423.362456254428)]
+    fixed = [p for p in parts if all(p is not m for m in stop)]
+    for center in (-468.9,-450,-400,-350,-300,-250,-200,-150,-100,
+                   -50,0,50,100,150,200,250,271.1):
+        for moving in stop:
+            moved = moving.translate((center+100,0,0))
+            assert all(overlap(moved,p)<1e-5 for p in fixed)
+    print("Cap insertion, tape lanes, one-axis clearance and stop travel pass.")
+
+
 def compare_actual(expected, path):
     actual=cq.importers.importStep(path).solids().vals()
     assert len(actual)==25 and all(p.isValid() for p in actual)
     remaining=list(actual)
     for p in expected:
         b=p.BoundingBox()
-        q,=[q for q in remaining if matches_volume(q,p.Volume()) and
+        q,=[q for q in remaining if abs(q.Volume()-p.Volume())<.05 and
             all(abs(getattr(q.BoundingBox(),axis+end)-getattr(b,axis+end))<.001
                 for axis in "xyz" for end in ("min","max"))]
         remaining.remove(q)
@@ -110,6 +160,7 @@ def compare_actual(expected, path):
     for i,p in enumerate(actual):
         assert all(overlap(p,q)<1e-5 for q in actual[:i])
     print("All 25 exported bodies match the independent assembly and 300 pairs clear.")
+    check_installation(actual)
 
 
 if __name__=="__main__":

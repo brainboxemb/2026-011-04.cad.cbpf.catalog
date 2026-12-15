@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, adapted end keepers and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. Resolve SolidCraft post-fold trim across bend (#413); full assembly CI is blocked. Verify actual blade clearance, print fit, fence slip and fasteners; no DEV merge before visual review.
+- #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, adapted end keepers and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. The equivalent developed blank passes all seven affected full CI variants and exact independent geometry comparison; true post-fold trim remains open in CBPF #413. Verify actual blade clearance, print fit, fence slip and fasteners; no DEV merge before visual review.
 
 - #492 / Change 0183: provide an owner-only manual release preview, automatic exact MAIN source/build selection and deterministic ZIP. Change 0182 passed permanent DEV build 49580938010 and full qualification 49580967516. Production publication and licensing remain separate.
 

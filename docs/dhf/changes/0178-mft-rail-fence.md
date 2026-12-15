@@ -307,7 +307,7 @@ Repeat full assembly verification and actual export checks.
 
 | Item | Value |
 | --- | --- |
-| Status | Approved concept dimensions; implementation and full CI pending |
+| Status | Review candidate: full CI passed with equivalent developed blank; physical approval open |
 | Decision | Maintainer, 16:01 CET |
 | Issue | #488, PR #489 |
 | Baseline | 79266b38, full CI 49579486034 |
@@ -436,3 +436,42 @@ Refreshed the feature branch against DEV 3f23873a (Change 0183) only
 because the concurrent release work changed build.yml and blocked the
 review PR. Preserve the release implementation and plan, keep the MFT
 TEST build selection, and do not integrate this candidate into DEV.
+
+
+### Developed blank result and installation evidence
+
+The alternative developed blank built successfully in exact CI 49597875685
+at c6b4fb82. All seven affected variants passed full verification, including
+the standard rail's 28 edits, short rail, corner/support parts, stop,
+corner assembly and four Simple MFT root edits. CAD build and verification
+83.66 s; total pipeline 98.46 s. Actual export artifact 16909145105.
+The actual fence is a single closed 70359.787392 mm³ sheet. Every one of
+the 25 exported solids matched the independently constructed stock-cut
+assembly in both Boolean directions with zero measured difference.
+The 300 unordered pairs had zero positive-volume interference. No
+design dimensions or geometry acceptance limits changed. The actual
+post-form trim still fails on SolidCraft 0.61.0 (#413); the developed
+blank is a valid alternative CAD construction, not a new manufacturing
+instruction. This also keeps the standard stock finish unchanged.
+
+The actual exported STEP was used for 15 sampled cap insertion offsets,
+with the guide removed, and 17 stop centers over a nominal 740 mm travel
+range. No positive-volume interference was found. Two 3 mm × 200 mm tape
+lanes in the open lower web leave the 50 mm tongue free; nominal bonding
+area 1200 mm². The geometric study supports inserting with 0.15 mm lift,
+then seating the cap. The nominal one-axis vertical fit limits are
+0.20..0.55 mm tape thickness; 0.19 mm intersects the steel and 0.56 mm
+intersects the shoulder keeper. Nominal lateral fit is ±0.20 mm;
+±0.21 mm produces steel interference. These are rigid geometry limits
+with other dimensions fixed, not combined manufacturing tolerances or
+a qualified adhesive procedure. Keep the 0.3 mm nominal tape allowance.
+Actual tape, print fit, cutting clearance and physical strength remain
+open. Do not cut through the steel.
+
+The original cap detail camera obscured the cap behind the guide.
+Adjust the two detail cameras to show the assembled rear and exploded
+cap from behind. No physical occurrence or design geometry is changed.
+The independent reference script retains the actual export comparison
+and installation checks. Matching by the already specified 0.05 mm³
+volume limit accommodates STEP numerical differences for existing
+chamfered bodies; the Boolean comparison limit is unchanged.

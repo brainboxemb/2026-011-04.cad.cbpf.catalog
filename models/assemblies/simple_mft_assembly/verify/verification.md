@@ -91,7 +91,7 @@ fit test. No physical motion of the installed dog is simulated.
 
 ## Current fence mounting and stop
 
-The 1000 mm fence rests on the MDF with an 96.4 mm left overhang. Its final 200 mm is trimmed to 6 mm steel height; the first 800 mm retains the full C-profile. A one-piece 250 mm PETG cap has a 50 mm internal tongue and an 8 mm finished height. The cap base leaves 0.3 mm for double-sided tape above the bottom web. Actual tape and print fit remain open. Each 50 mm wide rear hook
+The 1000 mm fence rests on the MDF with an 96.4 mm left overhang. Its final 200 mm is trimmed to 6 mm steel height; the first 800 mm retains the full C-profile. A one-piece 250 mm PETG cap has a 50 mm internal tongue and an 8 mm finished height. The cap base leaves 0.3 mm for double-sided tape above the bottom web. Actual tape and print fit remain open. The independent exported-geometry study checks 15 insertion offsets with the guide removed, two nominal 3 mm × 200 mm tape lanes, and the 60 mm stop at 17 positions across its 740 mm center-travel interval. These are geometric samples, not a physical test. Each 50 mm wide rear hook
 has a 12 mm web, two 8 mm ribs, a 5 mm cap and a peaked adjustment slot.
 The 14.5 mm locating ridge is divided into two 2.5 mm deep tabs by an
 18 mm nut relief with 45-degree transitions. The 15 mm rail opening
