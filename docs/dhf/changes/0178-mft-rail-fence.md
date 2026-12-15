@@ -200,3 +200,23 @@ outer face, with nominal screw protrusion beyond the nut of 3.65 and
 An analytical 165-layer screen at 0.2 mm, using a 0.201 mm previous-layer
 expansion, found no unsupported area in the foot-down orientation.
 The actual slicer and printed prototype are still required.
+
+### Actual supported joint export and camera correction
+
+Independent inspection of actual STEP artifact 16897111559 from 113bbddeb:
+22 valid solids, 231 unordered pairs without positive-volume interference
+(52 kernel intersections after bounding-box rejection). The new bracket
+matches the independent reference in both Boolean directions with zero
+difference. Moving it 0.01 mm into the back webs gives 11.576898 mm³
+interference with each rail; 0.01 mm upwards gives 7.978778 mm³ with each
+rail. All eight installed hardware stack extremes (four positions at
+1.4 and 1.8 mm washers) clear the actual 22 solids. Conservative outer
+axial driver and inner ring-wrench envelopes also clear the actual
+geometry. Actual tool motion, fastener dimensions, friction and strength
+are not qualified. The four recorded edit checks and exploded restoration
+passed before the historical reference selection failure.
+
+The assembled front and inboard images show the common foot and four
+fixing stations. The exploded close-up is partly hidden by the worktop.
+Move its camera back to the outside of the assembly (yaw 1.2). Keep
+all physical geometry and stored exploded movements unchanged.
