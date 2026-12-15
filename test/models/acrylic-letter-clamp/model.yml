@@ -4,16 +4,116 @@ purpose: [example]
 section: components
 priority: 90
 title: Acrylic Letter Clamp
-tagline: "WIP — X-braced frame with two multi-key retaining jaws"
+tagline: "WIP — compare top keys, longitudinal guides and transverse side keys"
+source_files: [cbpf/acrylic_letter_clamp.py]
 description: >
   WIP (Work in progress): design preview only. Geometry, fit, retention and
   final edge rounding remain under review; not a finished production design.
   A 56 mm long frame surrounds a 60 x 10 mm wooden slat. Four short hooks
-  reach under the edges. A compact X joins four short retaining pads between the guide stations. Each jaw has three dovetail keys by default, drafted on their flank and neck faces. Change the count to two to retain the outer pair.
+  reach under the edges. A compact X joins four short retaining pads. The top-guide variant has two or three drafted keys per jaw. The longitudinal side-guide variant has one key per jaw. The transverse side variant has three exposed vertical dovetails in each outside rail.
   The flat acrylic character turns 90 degrees about Z.
-parameters: 60 x 100 x 10 mm wood; 56 mm frame; 6 mm X ribs; 8 mm retaining pads; 54 mm jaws; 3 mm acrylic; two or three keys per jaw; outer stations ±20 mm; 1:10 draft; open socket floor; 0.5 mm upper edge land; matching male neck and flat underside
+parameters: 60 x 100 x 10 mm wood; 56 mm frame; 54 mm jaws; 3 mm acrylic; top, longitudinal or transverse side guides
 stages:
   - Extrude and round the hooked frame
   - Cut four mirrored openings to form the compact X and isolate the retaining pads, then cut dovetail sockets
   - Construct the two linked retaining jaws
   - Add the wood and rotated acrylic character
+variants:
+  acrylic-letter-clamp:
+    title: Acrylic Letter Clamp — Top Dovetail
+    tagline: Three transverse keys per jaw, or two outer keys
+    parameters: 60 x 100 x 10 mm wood; 56 mm frame; 6 mm X ribs; 8 mm retaining pads; 54 mm jaws; 3 mm acrylic; two or three keys per jaw; outer stations ±20 mm; 1:10 draft; open socket floor; 0.5 mm upper edge land; matching male neck and flat underside
+    extra_views:
+      title: Guide geometry
+      note: Orthogonal and exploded views of the complete clamp.
+      items:
+        - kind: build
+          src: top.png
+          alt: Top view of the acrylic letter clamp
+          caption: Top view
+        - kind: build
+          src: side.png
+          alt: Longitudinal side view of the acrylic letter clamp
+          caption: Side view along the slat
+        - kind: build
+          src: end.png
+          alt: End view showing the transverse clamp section
+          caption: End view across the slat
+        - kind: build
+          src: exploded.png
+          alt: Exploded view showing the guide and its mating key
+          caption: Exploded view — guide and key
+  acrylic-letter-clamp-side:
+    title: Acrylic Letter Clamp — Side Dovetail
+    tagline: Longitudinal side guides outside the wooden slat
+    description: >-
+      WIP. One continuous dovetail per side runs along the wooden slat.
+      The raised side rails leave the X-braced top free of guide cuts.
+      The jaws slide along the length of the frame. The frame and jaws
+      have final R0.2 edge rounds. Printed fit and longitudinal locking remain open.
+    parameters: 60 x 100 x 10 mm wood; 56 mm frame; 54 mm jaws; 4 mm rail extension per side; 2 mm rail rise; 3 mm guide depth; 80.8 mm total width
+    stages:
+      - Extrude the hooked frame with raised side rails
+      - Cut the compact X openings and isolate four retaining pads
+      - Cut both longitudinal side guides
+      - Extrude the two linked constant-section jaws
+      - Round all edges of the frame and jaws
+      - Add the wood and rotated acrylic character
+    extra_views:
+      title: Guide geometry
+      note: Orthogonal and exploded views of the complete clamp.
+      items:
+        - kind: build
+          src: top.png
+          alt: Top view of the acrylic letter clamp
+          caption: Top view
+        - kind: build
+          src: side.png
+          alt: Longitudinal side view of the acrylic letter clamp
+          caption: Side view along the slat
+        - kind: build
+          src: end.png
+          alt: End view showing the transverse clamp section
+          caption: End view across the slat
+        - kind: build
+          src: exploded.png
+          alt: Exploded view showing the guide and its mating key
+          caption: Exploded view — guide and key
+  acrylic-letter-clamp-transverse:
+    title: Acrylic Letter Clamp — Vertical Side Dovetail
+    tagline: Separate X bridge connecting straight side rails
+    description: >-
+      WIP. Three integral downward dovetails interlock with top-open sockets
+      through the full thickness of each outside rail, with a reinforced lower web and no backing between the dovetails and wood. The continuous L-section jaw has a straight
+      outer face flush with the frame and lower hooks, an inner wall beside the acrylic
+      and an upper retaining lip. Two independent hooked rails are connected by a removable X-shaped bridge above the wood, with four compound dovetails that also resist direct upward movement. Lower the bridge while moving both rails inward along the inclined guide. The dovetail teeth extend down to mid-height of the wooden slat. It slides inward along X over the lowered
+      rail. The dovetails prevent direct upward removal. Physical fit,
+      outward jaw retention and longitudinal letter retention remain open.
+    parameters: 60 x 100 x 10 mm wood; 56 mm side rails; separate X bridge; 54 mm jaws; 5 mm continuous side wall; 5 mm through-thickness socket in X; tooth foot at half wood height; 3 mm lower web; 0.24 mm editable flank clearance; 70.4 mm total width
+    stages:
+      - Extrude and relieve two linked hooked side rails
+      - Loft four compound dovetail sockets and the separate X bridge
+      - Cut three full-thickness top-open dovetail profiles across each side rail
+      - Extrude the continuous L-section retaining jaw and join three tapered teeth
+      - Round all edges of rails, bridge and jaws
+      - Add the wood and rotated acrylic character
+    extra_views:
+      title: Guide geometry
+      note: Orthogonal and exploded views of the complete clamp.
+      items:
+        - kind: build
+          src: top.png
+          alt: Top view of the acrylic letter clamp
+          caption: Top view
+        - kind: build
+          src: side.png
+          alt: Longitudinal side view of the acrylic letter clamp
+          caption: Side view along the slat
+        - kind: build
+          src: end.png
+          alt: End view showing the transverse clamp section
+          caption: End view across the slat
+        - kind: build
+          src: exploded.png
+          alt: Exploded view showing the guide and its mating key
+          caption: Exploded view — guide and key
