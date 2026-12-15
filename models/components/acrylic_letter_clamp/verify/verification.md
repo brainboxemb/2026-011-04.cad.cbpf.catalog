@@ -25,3 +25,70 @@ CadQuery and fontTools offline. Count, outer station, draft ratio and upper land
 using its baseline; other glyphs may need longitudinal adjustment and rounded
 glyphs can overshoot the nominal capital height. Their actual fit is not tested.
 Independent reference: both nominal count states and the two additional edited states produce five valid solids, ten zero pairwise intersections and zero frame/jaw overlap at inward offsets 10, 8, 6, 4, 2, 1, 0.5 and 0 mm. This samples insertion and is not a continuous swept-volume proof. Snap fit, retention, parameter combinations beyond the stated cases and rounding of the new pad cut edges remain open.
+
+## Side Dovetail variant
+
+One continuous guide runs along each outside rail. The frame is 56 mm long
+and 74.4 mm wide; the two 54 mm jaws span 80.8 mm across the slat. Each
+rail extends 4 mm beyond the original frame and rises 2 mm above the Z13
+acrylic support. The groove has a 3 mm depth, 4.8 mm root height and 2.8 mm
+mouth height, centered at Z11. Its root is at X ±34.2. Nominal material
+above and below the groove root is 1.6 mm before edge rounds. The lip
+underside stays at Z16.2. The frame and each jaw receive one final
+all-edge R0.2 fillet.
+
+| Check | Method and expected result |
+|---|---|
+| SD-01 | Measure five closed single solids, the same wood and letter references, two linked jaws and all placement bounds in `variants/side_dovetail.expected.yml`. Frame Z−3.2 to 15, jaw Z8.944151844011227 to 18.2 at R0.2. |
+| SD-02 | Independent volume at rail extension 4 mm, R0.2: frame 9568.360122086493 mm³; each jaw 2891.225982716869 mm³. |
+| SD-03 | Edit extension to 5 mm and restore 4 mm. At 5 mm frame width 76.4 mm, total jaw width 82.8 mm; frame 10464.291449507655 mm³; each jaw 2999.191646422977 mm³. Save and reopen after both edits. |
+| SD-04 | With 4 mm extension, edit radius to 0.15 mm and restore 0.2 mm. At 0.15 mm frame 9572.717879222082 mm³, each jaw 2892.611621971813 mm³, jaw Z minimum 8.924780549675086. Save and reopen after both edits. |
+| SD-05 | Verify no positive-volume intersections between the five components at every specified state. Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. |
+| SD-06 | Independent insertion check: at offsets 56, 48, 40, 32, 24, 16, 8, 1 and 0 mm along Y, the moving jaw clears the frame, wood, letter and opposite jaw. Also bound the complete continuous sweep with an extrusion of the rounded longitudinal profile. The actual rounded jaw must be contained in that envelope; the swept envelope must have zero overlap with fixed components. |
+
+Reference: `reference/side_dovetail_reference.py` (CadQuery 2.8.0 and
+fontTools). The permitted checked configurations are 4 and 5 mm extension
+at R0.2, and 4 mm extension at R0.15. No unrestricted parameter range is
+claimed. Extension 2 mm opens the raised root through the lower stock;
+extension 3 mm places it at the rounded rail shoulder. Radius 0.25 mm
+introduces a positive frame/wood intersection. These are diagnostic
+states, not accepted dimensions. Actual snap fit, longitudinal locking,
+mechanical loads, wear and printed tolerances remain open.
+
+
+## Vertical Side Dovetail variant
+
+Three integral downward teeth mate with top-open sockets at Y -20, 0 and +20.
+The visible joint lies in YZ, with insertion along X. Each socket is 4.8 mm
+wide at the Z13.5 mouth and 11.76 mm wide at the Z4.8 floor. The corresponding
+tooth is 4.32 mm wide at Z13.5 and 11.12 mm wide at its Z5 foot.
+The nominal wood-to-tail and floor clearances are 0.2 mm. The editable
+`dovetail_side_clearance_mm` changes the male widths; default horizontal
+clearance per flank is 0.24 mm. The jaw is a continuous L-section:
+its underside is Z13.7, 0.2 mm above the rail, and its inner wall at X30.2
+overlaps the acrylic edge from Z13.7 to Z16. The lip is Z16.2–18.2
+with 2 mm letter overlap. The socket and tooth use the full 5 mm side-wall thickness, open to the wood-facing plane at X30.2. The inner grip ramp is omitted in this variant. The tooth ends at half the wood thickness. Between the lower hooks, the wall extends down to Z1.8, leaving a nominal 3.0 mm web below the socket. The outer face is X ±35.2 from the lower hooks to the jaw, with no
+step or cover over the exposed dovetails. Nominal assembled width is 70.4 mm. All printed parts receive one final R0.2 round on every edge.
+
+The former one-piece base is now two hooked side rails and a separate X-shaped bridge above the wood. Each end of the bridge has two compound dovetails. The XY tail widens toward the rail, and its upper section is wider than its lower section in YZ. The bridge lies at Z10–13; across that height each end shifts inward 1.2 mm in X and widens 0.45 mm per Y flank. Assembly uses simultaneous inward rail movement of 0.4 mm per 1 mm of bridge descent. The 0.2 mm base clearance defines the socket sections, not a constant surface-normal clearance. The letter and both jaws are installed after the bridge. The outside YZ dovetails remain integral to the jaws.
+
+| Check | Method and expected result |
+|---|---|
+| TD-01 | Seven closed solids, linked rails and jaws, separate bridge, same wood and letter; bounds in `variants/transverse_dovetail.expected.yml`. |
+| TD-02 | Independent nominal each rail 3616.527220 mm³, bridge 2045.680090 mm³ and each jaw 2446.095401 mm³. |
+| TD-03 | Edit side wall 5→6→5 mm; at 6 mm each rail 4135.583066 mm³, each jaw 2888.465065 mm³, width 72.4 mm; save and reopen both states. |
+| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 each rail 3618.832813 mm³, bridge 2048.031846 mm³ and each jaw 2447.629682 mm³; save and reopen both states. |
+| TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The unextended union of two section prisms and a lip box must contain the rounded jaw. Extending each prism and the box by 10 mm along X must have zero intersection with fixed components. |
+| TD-06 | At +1 mm jaw Z displacement the frame must intersect it by more than 0.01 mm³, demonstrating geometric capture. |
+| TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 2466.975401/2425.215401 mm³. Rails, bridge, wood, letter and jaw bounds remain unchanged. |
+| TD-08 | With the jaws fixed in place, independently translate the acrylic by ±1 mm along X and +1 mm along Z. It must intersect the corresponding jaw(s) by more than 0.01 mm³ at each checked state. |
+| TD-09 | At a hook station, the lower hook, rail and jaw exterior are all on X ±35.2 mm (±36.2 mm after the 6 mm wall edit), excluding the R0.2 or R0.15 edge rounds and the 0.2 mm joint seam. Inspect the generated end view for absence of the previous 4 mm shoulder. |
+| TD-10 | The male dovetail foot reaches Z5, female floor Z4.8, and the intervening lower relief ends at Z1.8. Preserve 3.0 mm nominal floor web and the 0.2 mm floor clearance. Inspect the side view. |
+| TD-11 | With the letter absent, lower the bridge and close the rails simultaneously along the inclined assembly path. At bridge Z offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm, use equal rail X offsets of 0.4 times the bridge offset, outward on both sides. All pair intersections must have zero positive volume. A direct 1 mm outward rail shift must intersect the bridge, and +1 mm bridge lift must intersect both rails without relying on the acrylic. Retain the acrylic lift witness and all 21 nominal pair checks. Sampled bridge positions do not establish a continuous path. |
+| TD-12 | Verify the three sockets are open to the wood-facing plane at X30.2 and the corresponding teeth span the entire side wall. Retain the nominal 0.2 mm gap to the wood. Inspect the part on its X-facing printing surface. |
+
+Independent reference: `reference/transverse_dovetail_reference.py` (CadQuery 2.8.0).
+Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The five specified
+configurations are checked. Geometric capture is not clamping force.
+Outward jaw removal along X and sliding of the letter along Y remain open.
+Physical fit, loads, wear and locking remain unverified.

@@ -1,7 +1,13 @@
 schema: 1
 id: acrylic-letter-clamp
 builder: forge
-source: cbpf/model.py
+variants:
+  - id: acrylic-letter-clamp
+    source: cbpf/model.py
+  - id: acrylic-letter-clamp-side
+    source: cbpf/variants/side_dovetail.py
+  - id: acrylic-letter-clamp-transverse
+    source: cbpf/variants/transverse_dovetail.py
 process: true
 snapshot:
   camera:
@@ -16,7 +22,7 @@ snapshots:
       target: [0, 0, 10]
       yaw: 0
       pitch: 1.57079632679
-      distance: 110
+      distance: 140
       fov: 0
   - name: side.png
     camera:
@@ -24,4 +30,19 @@ snapshots:
       yaw: 1.57079632679
       pitch: 0
       distance: 110
+      fov: 0
+  - name: end.png
+    camera:
+      target: [0, 0, 10]
+      yaw: 0
+      pitch: 0
+      distance: 110
+      fov: 0
+  - name: exploded.png
+    exploded_view: Exploded
+    camera:
+      target: [0, 0, 10]
+      yaw: -0.75
+      pitch: 0.65
+      distance: 240
       fov: 0
