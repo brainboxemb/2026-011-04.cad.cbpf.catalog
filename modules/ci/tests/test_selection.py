@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 from cad_model_build.config import ModelConfig
-from cad_model_ci.items import PythonModule, discover_models, discover_modules
+from cad_model_ci.items import PythonModule, discover_models, discover_modules, select
 from cad_model_ci.config import BuildSelection, ConfigError, load_project
 from cad_model_ci.selection import changed_selection, expand_model_dependents
 
@@ -234,6 +234,32 @@ class SelectionTests(unittest.TestCase):
         )
         self.assertEqual(result.modules, ())
         self.assertEqual(result.models, ())
+
+    def test_parked_owner_configuration_refreshes_active_inventory(self):
+        result = changed_selection(
+            branch="dev",
+            paths=("models/parked/ci.yml",),
+            modules=MODULES,
+            models=MODELS,
+        )
+        self.assertIsNone(result.models)
+        self.assertIsNone(result.modules)
+        self.assertIn("build", result.tasks)
+        self.assertEqual(
+            {model.id for model in select(MODELS, result.models)},
+            {"box", "plate", "screen", "case"},
+        )
+
+    def test_parked_geometry_and_verification_still_skip(self):
+        result = changed_selection(
+            branch="dev",
+            paths=("models/parked/cbpf/model.py",
+                   "models/parked/verify/model.expected.yml"),
+            modules=MODULES,
+            models=MODELS,
+        )
+        self.assertEqual(result.models, ())
+        self.assertEqual(result.modules, ())
 
     def test_model_impact_module_excludes_process_false_models(self):
         result = changed_selection(
