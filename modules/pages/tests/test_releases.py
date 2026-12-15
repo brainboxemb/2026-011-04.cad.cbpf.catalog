@@ -5,8 +5,9 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from cad_model_pages.releases import index_commit, read_release_index
+from cad_model_pages.releases import attach_zip_links, index_commit, read_release_index
 from cad_model_pages.verify import PagesVerificationError
 
 
@@ -92,6 +93,43 @@ class ReleaseIndexTests(unittest.TestCase):
         with self.assertRaises(PagesVerificationError):
             index_commit(self.repo, self.commit())
 
+    def test_zip_links_require_published_asset_and_original_tag(self):
+        self.package("box", "1.0.0", {"box": ["sc", "step"]})
+        first = self.commit()
+        self.package("box", "1.1.0", {"box": ["sc", "step"]})
+        tip = self.commit()
+        self.git("push", "origin", "release",
+                 f"{first}:refs/tags/cad-box-v1.0.0",
+                 f"{first}:refs/tags/cad-box-v1.1.0")
+        def record(version):
+            tag = f"cad-box-v{version}"
+            name = f"box-{version}.zip"
+            return {"tag_name": tag, "draft": False, "prerelease": False,
+                    "published_at": "2026-12-15T12:00:00Z",
+                    "assets": [{"name": name, "state": "uploaded", "size": 42,
+                                "browser_download_url":
+                                    f"https://github.com/owner/catalog/releases/download/{tag}/{name}"}]}
+        old, new = record("1.0.0"), record("1.1.0")
+        with patch("cad_model_pages.releases._published_assets", return_value=[old, new]) as api:
+            index = read_release_index(self.repo, "owner/catalog")
+        api.assert_called_once_with("owner/catalog")
+        self.assertEqual(index["commit"], tip)
+        newest, older = index["owners"]["box"]
+        self.assertNotIn("zip_url", newest)
+        self.assertEqual(older["zip_url"], old["assets"][0]["browser_download_url"])
+        for records in ([], [{**old, "draft": True}], [{**old, "prerelease": True}],
+                        [{**old, "assets": []}], [old, old],
+                        [{**old, "assets": [{**old["assets"][0], "browser_download_url": "https://example.test/x"}]}]):
+            with self.subTest(records=records), patch(
+                    "cad_model_pages.releases._published_assets", return_value=records):
+                index = read_release_index(self.repo, "owner/catalog")
+                self.assertNotIn("zip_url", index["owners"]["box"][1])
+        with patch("cad_model_pages.releases._published_assets",
+                   side_effect=PagesVerificationError("unavailable")):
+            index = read_release_index(self.repo, "owner/catalog")
+        self.assertNotIn("zip_url", index["owners"]["box"][1])
+        self.assertIn("step", index["owners"]["box"][1]["variants"]["box"])
+
     @unittest.skipUnless(shutil.which("hugo"), "Hugo not installed")
     def test_hugo_renders_real_index_and_immutable_variant_links(self):
         self.package("box", "1.2.0", {"box-small": ["sc", "step"]})
@@ -101,7 +139,9 @@ class ReleaseIndexTests(unittest.TestCase):
         (site / "layouts/partials/cad").mkdir(parents=True)
         (site / "data/cad").mkdir(parents=True)
         (site / "hugo.toml").write_text('[params]\ncadSourceRepository = "owner/catalog"\n')
-        (site / "data/cad/release_index.json").write_text(json.dumps(index_commit(self.repo, sha)))
+        index = index_commit(self.repo, sha)
+        index["owners"]["box"][0]["zip_url"] = "https://github.com/owner/catalog/releases/download/cad-box-v1.10.0/box-1.10.0.zip"
+        (site / "data/cad/release_index.json").write_text(json.dumps(index))
         shutil.copyfile(SITE / "layouts/partials/cad/model-releases.html",
                         site / "layouts/partials/cad/model-releases.html")
         (site / "layouts/home.html").write_text(
@@ -118,6 +158,10 @@ class ReleaseIndexTests(unittest.TestCase):
         self.assertNotIn("build/models/box-small/model.step", page)
         self.assertIn("This variant is not included", page)
         self.assertFalse(list((site / "public").rglob("*.stl")))
+        self.assertEqual(page.count("Download ZIP"), 2)
+        self.assertIn("cad-box-v1.10.0/box-1.10.0.zip", page)
+        self.assertNotIn("box-1.2.0.zip", page)
+        self.assertFalse(list((site / "public").rglob("*.zip")))
 
 
 if __name__ == "__main__":
