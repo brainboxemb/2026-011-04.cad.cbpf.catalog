@@ -5130,7 +5130,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Fence T-profile",
+        "name": "Rear lip hook section",
         "plane": "YZ"
       }
     },
@@ -5148,27 +5148,35 @@
           ],
           [
             "6 mm",
-            "(-25 mm + (((worktop_thickness_mm + 6 mm) + 18 mm) + 25 mm))"
+            "(-25 mm + (((worktop_thickness_mm + 18 mm) + 4 mm) + 25 mm))"
           ],
           [
-            "(6 mm + (-6 mm))",
-            "(-25 mm + (((worktop_thickness_mm + 6 mm) + 18 mm) + 25 mm))"
+            "(6 mm + (-(6 mm + 8.5 mm)))",
+            "(-25 mm + (((worktop_thickness_mm + 18 mm) + 4 mm) + 25 mm))"
           ],
           [
-            "(6 mm + (-6 mm))",
-            "((-25 mm + (((worktop_thickness_mm + 6 mm) + 18 mm) + 25 mm)) + -18 mm)"
+            "(6 mm + (-(6 mm + 8.5 mm)))",
+            "((-25 mm + (((worktop_thickness_mm + 18 mm) + 4 mm) + 25 mm)) + (-(4 mm + 4.5 mm)))"
           ],
           [
-            "((6 mm + (-6 mm)) + -27 mm)",
-            "((-25 mm + (((worktop_thickness_mm + 6 mm) + 18 mm) + 25 mm)) + -18 mm)"
+            "((6 mm + (-(6 mm + 8.5 mm))) + (8.5 mm - 4 mm))",
+            "((-25 mm + (((worktop_thickness_mm + 18 mm) + 4 mm) + 25 mm)) + (-(4 mm + 4.5 mm)))"
           ],
           [
-            "((6 mm + (-6 mm)) + -27 mm)",
-            "(((-25 mm + (((worktop_thickness_mm + 6 mm) + 18 mm) + 25 mm)) + -18 mm) + (-6 mm))"
+            "((6 mm + (-(6 mm + 8.5 mm))) + (8.5 mm - 4 mm))",
+            "(((-25 mm + (((worktop_thickness_mm + 18 mm) + 4 mm) + 25 mm)) + (-(4 mm + 4.5 mm))) + (4.5 mm - 1.6 mm))"
           ],
           [
-            "(((6 mm + (-6 mm)) + -27 mm) + 27 mm)",
-            "(((-25 mm + (((worktop_thickness_mm + 6 mm) + 18 mm) + 25 mm)) + -18 mm) + (-6 mm))"
+            "(((6 mm + (-(6 mm + 8.5 mm))) + (8.5 mm - 4 mm)) + (-(6.4 mm - 4 mm)))",
+            "(((-25 mm + (((worktop_thickness_mm + 18 mm) + 4 mm) + 25 mm)) + (-(4 mm + 4.5 mm))) + (4.5 mm - 1.6 mm))"
+          ],
+          [
+            "(((6 mm + (-(6 mm + 8.5 mm))) + (8.5 mm - 4 mm)) + (-(6.4 mm - 4 mm)))",
+            "((((-25 mm + (((worktop_thickness_mm + 18 mm) + 4 mm) + 25 mm)) + (-(4 mm + 4.5 mm))) + (4.5 mm - 1.6 mm)) + (1.6 mm + 0.3 mm))"
+          ],
+          [
+            "((((6 mm + (-(6 mm + 8.5 mm))) + (8.5 mm - 4 mm)) + (-(6.4 mm - 4 mm))) + 6.4 mm)",
+            "((((-25 mm + (((worktop_thickness_mm + 18 mm) + 4 mm) + 25 mm)) + (-(4 mm + 4.5 mm))) + (4.5 mm - 1.6 mm)) + (1.6 mm + 0.3 mm))"
           ]
         ],
         "closed": true
@@ -5190,7 +5198,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Vertical clamp adjustment",
+        "name": "Support-free clamp adjustment",
         "plane": {
           "origin": [
             0,
@@ -5212,26 +5220,75 @@
       }
     },
     {
-      "command": "sketch.draw.dimensioned",
+      "command": "sketch.arc.three_point",
       "params": {
-        "command": "sketch.slot.center_to_center",
-        "params": {
-          "p0": [
-            0,
-            -16.5
+        "start": [
+          "(-4.25 mm)",
+          "(-13.5 mm - (6 mm / 2))"
+        ],
+        "end": [
+          "(4.25 mm / 1.4142135623730951)",
+          "((-13.5 mm - (6 mm / 2)) - (4.25 mm / 1.4142135623730951))"
+        ],
+        "through": [
+          0,
+          "((-13.5 mm - (6 mm / 2)) - 4.25 mm)"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(4.25 mm / 1.4142135623730951)",
+            "((-13.5 mm - (6 mm / 2)) - (4.25 mm / 1.4142135623730951))"
           ],
-          "p1": [
-            0,
-            -10.5
+          [
+            "((6 mm / 2) + (2 * (4.25 mm / 1.4142135623730951)))",
+            "-13.5 mm"
           ],
-          "width": 8.5,
-          "connect": false
-        },
-        "dimensions": {
-          "width": 8.5,
-          "length": 6.0
-        },
-        "locate": true
+          [
+            "(4.25 mm / 1.4142135623730951)",
+            "((-13.5 mm + (6 mm / 2)) + (4.25 mm / 1.4142135623730951))"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(4.25 mm / 1.4142135623730951)",
+          "((-13.5 mm + (6 mm / 2)) + (4.25 mm / 1.4142135623730951))"
+        ],
+        "end": [
+          "(-4.25 mm)",
+          "(-13.5 mm + (6 mm / 2))"
+        ],
+        "through": [
+          0,
+          "((-13.5 mm + (6 mm / 2)) + 4.25 mm)"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-4.25 mm)",
+            "(-13.5 mm + (6 mm / 2))"
+          ],
+          [
+            "(-4.25 mm)",
+            "(-13.5 mm - (6 mm / 2))"
+          ]
+        ],
+        "closed": false
       }
     },
     {
@@ -5262,85 +5319,6 @@
           "Body13"
         ],
         "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Flush underside fixing",
-        "plane": {
-          "origin": [
-            0.0,
-            -13.5,
-            "worktop_thickness_mm"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            0,
-            0
-          ],
-          [
-            "(16.5 mm / 2)",
-            0
-          ],
-          [
-            "(8.5 mm / 2)",
-            "((16.5 mm / 2) - (8.5 mm / 2))"
-          ],
-          [
-            "(8.5 mm / 2)",
-            "(((16.5 mm / 2) - (8.5 mm / 2)) + (6 mm - ((16.5 mm / 2) - (8.5 mm / 2))))"
-          ],
-          [
-            "((8.5 mm / 2) + (-(8.5 mm / 2)))",
-            "(((16.5 mm / 2) - (8.5 mm / 2)) + (6 mm - ((16.5 mm / 2) - (8.5 mm / 2))))"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.revolve",
-      "params": {
-        "sketch": 147,
-        "axis": {
-          "origin": [
-            0.0,
-            -13.5,
-            "worktop_thickness_mm"
-          ],
-          "dir": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "angle": 360.0,
-        "operation": "cut",
-        "targets": [
-          "Body12"
-        ]
       }
     },
     {
@@ -5388,7 +5366,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Stop section",
+        "name": "Front lip stop section",
         "plane": "YZ"
       }
     },
@@ -5398,27 +5376,27 @@
         "points": [
           [
             -20,
-            "(-6 mm)"
+            0
           ],
           [
             0,
-            "(-6 mm)"
+            0
           ],
           [
             0,
-            "((-6 mm) + (18 mm + 6 mm))"
+            18.0
           ],
           [
-            21,
-            "((-6 mm) + (18 mm + 6 mm))"
+            "16.5 mm",
+            18.0
           ],
           [
-            21,
-            "(((-6 mm) + (18 mm + 6 mm)) + 6 mm)"
+            "16.5 mm",
+            "(18 mm + 6 mm)"
           ],
           [
-            -20,
-            "(((-6 mm) + (18 mm + 6 mm)) + 6 mm)"
+            "(16.5 mm + (-(20 mm + 16.5 mm)))",
+            "(18 mm + 6 mm)"
           ]
         ],
         "closed": true
@@ -5431,7 +5409,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 151,
+        "sketch": 149,
         "direction": "symmetric",
         "operation": "new",
         "distance": 30.0
@@ -5440,7 +5418,74 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Stop attachment",
+        "name": "Shoe key pocket",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            18.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          "11 mm"
+        ],
+        "corner": [
+          8.2,
+          "(11 mm + 4.2 mm)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 151
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 151,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body14",
+        "tools": [
+          "Body15"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "M6 stop screw clearance",
         "plane": {
           "origin": [
             0,
@@ -5466,9 +5511,9 @@
       "params": {
         "center": [
           0,
-          13.5
+          "11 mm"
         ],
-        "diameter": 8.5
+        "diameter": 6.6
       }
     },
     {
@@ -5478,10 +5523,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 153,
+        "sketch": 154,
         "direction": "positive",
         "operation": "new",
-        "distance": 6
+        "distance": "6 mm"
       }
     },
     {
@@ -5490,7 +5535,7 @@
         "operation": "cut",
         "target": "Body14",
         "tools": [
-          "Body15"
+          "Body16"
         ],
         "keep_tools": false
       }
@@ -5514,6 +5559,273 @@
           "Body14"
         ],
         "material": "PETG stop prototype"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTFenceStopShoe",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 24.0,
+        "width": 13.0,
+        "height": "4 mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-(4 mm * 0.5)))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body17"
+        ],
+        "translate": [
+          0.0,
+          9.5,
+          "(16.4 mm - 4 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 16.0,
+        "width": 8.0,
+        "height": "3.1 mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-(3.1 mm * 0.5)))"
+        ],
+        "body_name": "Box3"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box3"
+        ],
+        "translate": [
+          0.0,
+          "11 mm",
+          "16.4 mm"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body17",
+        "tools": [
+          "Box3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "M6 thread envelope",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(16.4 mm - 4 mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          "11 mm"
+        ],
+        "diameter": 6.2
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 164,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(4 mm + 3.1 mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body17",
+        "tools": [
+          "Body18"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Galvanized steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body17"
+        ],
+        "material": "Galvanized steel"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTFenceStopScrew",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6.0,
+        "height": "((18 mm + 6 mm) - 12.6 mm)",
+        "base": [
+          0.0,
+          0.0,
+          "((-(-(((18 mm + 6 mm) - 12.6 mm) * 0.5))) + (((18 mm + 6 mm) - 12.6 mm) * -0.5))"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder"
+        ],
+        "translate": [
+          0.0,
+          "11 mm",
+          12.6
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 18.0,
+        "height": 8.0,
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder3"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder3"
+        ],
+        "translate": [
+          0.0,
+          "11 mm",
+          "(18 mm + 6 mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Cylinder",
+        "tools": [
+          "Cylinder3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Galvanized steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Cylinder"
+        ],
+        "material": "Galvanized steel"
       }
     },
     {
@@ -5795,13 +6107,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 165
+        "sketch": 183
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 165,
+        "sketch": 183,
         "direction": "positive",
         "operation": "new",
         "distance": 16.0
@@ -5813,7 +6125,7 @@
         "operation": "cut",
         "target": "FlexBenchDog",
         "tools": [
-          "Body16"
+          "Body19"
         ],
         "keep_tools": false
       }
@@ -5932,13 +6244,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 168
+        "sketch": 186
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 168,
+        "sketch": 186,
         "direction": "negative",
         "operation": "cut",
         "distance": 0.6,
@@ -6141,7 +6453,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 170,
+        "occurrence": 188,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6311,7 +6623,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 171,
+        "occurrence": 189,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6379,7 +6691,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 172,
+        "occurrence": 190,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6433,7 +6745,7 @@
             0.0,
             0.0,
             1.0,
-            "(worktop_thickness_mm + 6 mm)"
+            "worktop_thickness_mm"
           ],
           [
             0,
@@ -6482,7 +6794,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 173,
+        "occurrence": 191,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6516,7 +6828,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 174,
+        "occurrence": 192,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6550,7 +6862,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 150,
+        "occurrence": 148,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -6570,7 +6882,7 @@
             0,
             0,
             1,
-            "(worktop_thickness_mm + 6 mm)"
+            "worktop_thickness_mm"
           ],
           [
             0,
@@ -6585,7 +6897,77 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 157,
+        "occurrence": 158,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "-100 mm"
+          ],
+          [
+            0,
+            1,
+            0,
+            "((555 mm / 2) - 27 mm)"
+          ],
+          [
+            0,
+            0,
+            1,
+            "worktop_thickness_mm"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 168,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "-100 mm"
+          ],
+          [
+            0,
+            1,
+            0,
+            "((555 mm / 2) - 27 mm)"
+          ],
+          [
+            0,
+            0,
+            1,
+            "worktop_thickness_mm"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 175,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -6651,7 +7033,7 @@
             ]
           },
           {
-            "occurrence": 157,
+            "occurrence": 175,
             "translate": [
               0,
               -180,
@@ -6667,7 +7049,7 @@
             ]
           },
           {
-            "occurrence": 170,
+            "occurrence": 188,
             "translate": [
               0,
               -220,
@@ -6707,7 +7089,7 @@
             ]
           },
           {
-            "occurrence": 171,
+            "occurrence": 189,
             "translate": [
               -230,
               145,
@@ -6723,7 +7105,7 @@
             ]
           },
           {
-            "occurrence": 172,
+            "occurrence": 190,
             "translate": [
               0,
               180,
@@ -6747,7 +7129,7 @@
             ]
           },
           {
-            "occurrence": 173,
+            "occurrence": 191,
             "translate": [
               0,
               260,
@@ -6755,7 +7137,7 @@
             ]
           },
           {
-            "occurrence": 174,
+            "occurrence": 192,
             "translate": [
               0,
               260,
@@ -6763,11 +7145,27 @@
             ]
           },
           {
-            "occurrence": 150,
+            "occurrence": 148,
             "translate": [
               0,
               310,
               250
+            ]
+          },
+          {
+            "occurrence": 158,
+            "translate": [
+              0,
+              310,
+              215
+            ]
+          },
+          {
+            "occurrence": 168,
+            "translate": [
+              0,
+              310,
+              295
             ]
           }
         ]
