@@ -1,7 +1,5 @@
 """Simple MFT work surface, guide and installed left support corners."""
 
-from enum import Enum
-
 from cbpf import *
 
 from flex_bench_dog import FlexBenchDog
@@ -84,23 +82,6 @@ FENCE_NUT_RELIEF_WIDTH_MM = 18
 FENCE_CHAMFER_MM = 0.8
 FENCE_ADJUST_TRAVEL_MM = 6
 FENCE_STOP_X_MM = -100
-
-# End keepers bear against the rear end face without blocking the stop.
-FENCE_KEEPER_LEFT_REACH_MM = 50 + FENCE_OVERHANG_MM
-FENCE_KEEPER_RIGHT_REACH_MM = 50
-FENCE_KEEPER_HALF_WIDTH_MM = 11
-FENCE_KEEPER_WALL_MM = 8
-FENCE_KEEPER_NUT_RELIEF_MM = 16
-FENCE_KEEPER_END_GAP_MM = 0.25
-FENCE_KEEPER_TAB_WIDTH_MM = 5
-FENCE_KEEPER_TAB_REACH_MM = 4
-FENCE_KEEPER_TOP_MM = 16
-FENCE_KEEPER_LEFT_TAB_BOTTOM_MM = 2
-FENCE_KEEPER_RIGHT_TAB_BOTTOM_MM = 8.25
-
-class FenceEnd(Enum):
-    LEFT = "left"
-    RIGHT = "right"
 
 # The guide section starts at its local X=0, not its center.
 # Raised review pose: the actual workpiece/support is not modeled.
@@ -254,91 +235,6 @@ class MFTFenceSaddle:
                 Close(),
             ])
         return body - side.extrude(wall + FENCE_GUIDE_DEPTH_MM)
-
-
-@component
-class MFTFenceEndKeeper:
-    """Rear end locator; print with the broad outside face on the bed."""
-
-    end = FenceEnd.RIGHT
-    reach_mm = FENCE_KEEPER_RIGHT_REACH_MM
-    tab_bottom_mm = FENCE_KEEPER_LEFT_TAB_BOTTOM_MM
-    worktop_thickness_mm = 18
-
-    def build(self):
-        body = self._mounting_plate()
-        body = body + self._end_tab()
-        body = self._rail_register(body)
-        # One ordinary M8 rail nut and bolt secure the lower plate.
-        with Sketch("End keeper M8 clearance", plane=Plane.XZ,
-                    offset=-FENCE_KEEPER_WALL_MM) as hole:
-            Circle2D(d=8.5).move(y=RAIL_CENTER_Z_MM)
-        body = body - hole.extrude(FENCE_KEEPER_WALL_MM)
-        return body.mirror(Plane.YZ) if self.end is FenceEnd.LEFT else body
-
-    def _mounting_plate(self):
-        """Keep the load path from the end tab to the lower rail continuous."""
-        w = FENCE_KEEPER_HALF_WIDTH_MM
-        c = FENCE_CHAMFER_MM
-        end = self.reach_mm + FENCE_KEEPER_END_GAP_MM + FENCE_KEEPER_TAB_WIDTH_MM
-        tab_bottom = self.worktop_thickness_mm + self.tab_bottom_mm
-        top = self.worktop_thickness_mm + FENCE_KEEPER_TOP_MM
-        # XZ view, right-hand version:
-        #      +-----------------------+ top
-        #      |                    ___| tab beyond rail end
-        #      |      ______________/
-        #      |     |
-        #      |  o  | lower rail fixing
-        #      +-----+
-        with Sketch("End keeper plate", plane=Plane.XZ,
-                    offset=-FENCE_KEEPER_WALL_MM) as outline:
-            Path2D([
-                Start(-w+c, -25),
-                Right(2*w-2*c),
-                LineBy(c, c),
-                Up(31-c),
-                LineTo(end, tab_bottom),
-                Up(top-tab_bottom-c),
-                LineBy(-c, c),
-                Left(end+w-2*c),
-                LineBy(-c, -c),
-                Down(top+25-2*c),
-                Close(),
-            ])
-        return outline.extrude(FENCE_KEEPER_WALL_MM)
-
-    def _rail_register(self, body):
-        """Locate the mount without obstructing the sliding nut."""
-        w = FENCE_KEEPER_HALF_WIDTH_MM
-        half_relief = half(FENCE_KEEPER_NUT_RELIEF_MM)
-        lower = RAIL_CENTER_Z_MM-half(FENCE_GUIDE_HEIGHT_MM)
-        upper = RAIL_CENTER_Z_MM+half(FENCE_GUIDE_HEIGHT_MM)
-        depth = FENCE_GUIDE_DEPTH_MM
-        lead = FENCE_GUIDE_LEAD_MM
-        for start, name in ((-w, "Left"), (half_relief, "Right")):
-            with Sketch(f"{name} keeper locating tab", plane=Plane.YZ,
-                        offset=start) as tab:
-                Path2D([
-                    Start(0, lower),
-                    Left(depth-lead),
-                    LineTo(-depth, lower+lead),
-                    Up(FENCE_GUIDE_HEIGHT_MM-2*lead),
-                    LineTo(-depth+lead, upper),
-                    Right(depth-lead),
-                    Close(),
-                ])
-            body = body + tab.extrude(w-half_relief)
-        return body
-
-    def _end_tab(self):
-        """Engage only the rear rail end; keep the front channel open."""
-        return Box(FENCE_KEEPER_TAB_WIDTH_MM,
-                   FENCE_KEEPER_TAB_REACH_MM+FENCE_CHAMFER_MM,
-                   FENCE_KEEPER_TOP_MM-self.tab_bottom_mm-FENCE_CHAMFER_MM, anchor=BOTTOM).at(
-            x=self.reach_mm+FENCE_KEEPER_END_GAP_MM+half(FENCE_KEEPER_TAB_WIDTH_MM),
-            y=half(FENCE_CHAMFER_MM-FENCE_KEEPER_TAB_REACH_MM),
-            z=self.worktop_thickness_mm+self.tab_bottom_mm,
-        )
 
 
 @component
@@ -571,20 +467,6 @@ class SimpleMFTAssembly:
             saddle.copy(name=f"Fence saddle {index}").at(
                 x=FENCE_START_X_MM + station, y=FENCE_EDGE_Y_MM,
             )
-        keeper = MFTFenceEndKeeper.with_material(PETG)
-        keeper.instance(
-            name="Fence end keeper left", end=FenceEnd.LEFT,
-            reach_mm=FENCE_KEEPER_LEFT_REACH_MM,
-            tab_bottom_mm=FENCE_KEEPER_LEFT_TAB_BOTTOM_MM,
-            worktop_thickness_mm=self.worktop_thickness_mm,
-        ).at(x=FENCE_START_X_MM+FENCE_KEEPER_LEFT_REACH_MM, y=FENCE_EDGE_Y_MM)
-        keeper.instance(
-            name="Fence end keeper right", end=FenceEnd.RIGHT,
-            reach_mm=FENCE_KEEPER_RIGHT_REACH_MM,
-            tab_bottom_mm=FENCE_KEEPER_RIGHT_TAB_BOTTOM_MM,
-            worktop_thickness_mm=self.worktop_thickness_mm,
-        ).at(x=FENCE_START_X_MM+FENCE_HIGH_LENGTH_MM-FENCE_KEEPER_RIGHT_REACH_MM,
-             y=FENCE_EDGE_Y_MM)
         stop_front = FENCE_EDGE_Y_MM - PROFILE_WIDTH_MM
         MFTFenceStopAssembly.instance(name="Fence stop assembly").at(
             x=FENCE_STOP_X_MM, y=stop_front, z=self.worktop_thickness_mm,
@@ -626,8 +508,6 @@ model.with_exploded_view(
         (model.child("Fence saddle 1"), (0, 260, -40)),
         (model.child("Fence saddle 2"), (0, 260, -40)),
         (model.child("Fence saddle 3"), (0, 260, -40)),
-        (model.child("Fence end keeper left"), (-110, 260, -40)),
-        (model.child("Fence end keeper right"), (110, 260, -40)),
         (model.child("Fence stop assembly").child("Fence stop"), (0, 310, 250)),
         (model.child("Fence stop assembly").child("Fence stop nut"), (0, 310, 215)),
         (model.child("Fence stop assembly").child("Fence stop screw"), (0, 310, 295)),
