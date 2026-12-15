@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Candidate preparation |
+| Status | Read-only assembly candidate verified; permanent DEV acceptance pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Extend the successful EXP release pilot to real assemblies before production activation |
 | Issue | [#492 — Model releases](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) |
@@ -72,3 +72,15 @@ Missing or ambiguous proof rejects the package. Existing MAIN output may use old
 - [ ] Decide whether to distribute ZIPs through the catalog site or GitHub releases.
 
 The initial diagnostic uses MAIN source `288b801ad4ec0bdd48eabb28bc004b646cd51992` and generated commit `12e09a4ee2e298f204c38711b484547545658783`. The current stable decision records baseline verification backed by the exact full promotion receipt for `6c92a0cd4047f73980dadda2e08f66db3a7409d5`. These inputs are observed, not yet package acceptance evidence.
+
+## Evidence
+
+The immutable MAIN fixture has 61 public variants and 64 completed cases. Its baseline build report and separate full qualification report identify the same runtime image. The exact promotion receipt identifies the second parent of the built MAIN commit and the identical Git tree. The candidate reuses the existing complete-scope and full-bundle checks; it does not change ordinary build or qualification selection.
+
+The Simple MFT closure contains seven owners, eight public variants and one internal rail qualification case. It includes the three declared STL exports and the generated rail used by the corner bracket checks. Independent Git-tree inventory: 185 source files, 103 public build files and 49 selected evidence files, 337 original files total, plus generated README and manifest. The package excludes unrelated owners and internal CAD exports. The original complete plans remain intact even though only selected proof reports are copied.
+
+Candidate `c6292381f23174f67ba2a0a7210ce8d8579eda29`: [CI 49579394492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49579394492) passed 332 build and 175 CI tests. [Diagnostic 49579394597](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49579394597) assembled the package twice and rebuilt all nine cases from a clean source-only checkout. Full verification passed with the same runtime image ID. Total build pipeline time: 86.22 s; CAD build and verification time: 76.71 s. Artifact 16897254843 retains the candidate and rebuild evidence.
+
+The follow-up candidate adds a byte-inventory check and independently hashes every copied file against its original Git blob and mode before staging. The new negative test modifies a file and rewrites its manifest hash; the original Git blob comparison still refuses it. [CI 49580190956](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49580190956) passed 337 build and 176 CI tests, including 16 release-specific tests. The final diagnostic assembles the checked package twice; its clean rebuild evidence is tracked in [49580191013](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49580191013). The one-off workflow is removed before normal DEV integration.
+
+The candidate is deliberately read-only. The production publisher still needs accepted remote-history checks, explicit authorization, generated-branch merge exclusions and protection. The immutable runtime digest is recorded and checked; the historical rebuild command still obtains the configured image tag and refuses a different observed image. A future release rebuild command should retrieve the recorded digest directly. No production release or rights declaration is implied.
