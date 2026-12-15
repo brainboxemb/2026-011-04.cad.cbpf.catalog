@@ -1,0 +1,66 @@
+# Change 0184 — Append explicitly selected model versions to the release branch
+
+| Field | Value |
+| --- | --- |
+| Status | Development candidate; no production workflow enabled |
+| Author | ChatGPT, at maintainer request |
+| Decision | Transfer the proven EXP publisher to stable model packages and test it with a private local Git remote |
+| Issue | [#492 — Model releases](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) |
+| Base revision | `3f23873a845a83d130fb90a878dfe6b93f8e7840` |
+| Dependencies | Changes 0181–0183; permanent DEV acceptance of 0183 required before integration |
+
+## Summary
+
+A maintainer will eventually publish a numeric model version from verified MAIN files. The publisher must add the new package to a dedicated Git branch and preserve every existing release. This change tests the Git writer using local remotes only. No live production branch is created.
+
+## Problem
+
+The current preview workflow produces an experimental ZIP. The release branch must persist independently of ordinary build output, retain old versions, and resist stale requests and concurrent publication.
+
+## Behaviour
+
+| Current | Intended |
+| --- | --- |
+| Preview ZIP only | Stable version package and append-only Git writer |
+| EXP-only publisher | Production destination restricted to `release` |
+| Manual license decision open | No live workflow or redistribution permission implied by code |
+
+## Requirements
+
+| ID | Requirement |
+| --- | --- |
+| R1 | Validate the requested numeric version and exact MAIN source/build pair before assembly. Stable candidate metadata must distinguish it from EXP. |
+| R2 | Accept only the canonical current MAIN publication; recheck source and output immediately before a write. No automatic release on ordinary builds. |
+| R3 | Create a parentless initial release commit or append to the current release tip using a separate Git index and a single non-forced explicit refspec. |
+| R4 | Retain all previous package trees. Refuse an existing different version, an unrelated release tree, a mirrored remote or concurrent ref movement. An identical request is a no-op. |
+| R5 | Leave the input checkout and all other remote refs unchanged. |
+
+## Out of scope
+
+Live production workflow, production branch creation on GitHub, approval of redistribution rights, ruleset administration, website integration, model and pin changes.
+
+## Verification
+
+| Check | Covers | Method | Expected result |
+| --- | --- | --- | --- |
+| Package | R1, R2 | Complete synthetic MAIN proof plus stale source/build witnesses | Valid stable version; stale or mismatched inputs reject |
+| Local remote | R3–R5 | Real Git bare remote, two versions, repeat and collision | Orphan first commit, append-only next commit, exact earlier tree, unchanged siblings, identical retry |
+| Negative destinations | R4 | Unrelated release branch, mirror configuration, concurrent change simulation | No publication |
+| PR and DEV | R1–R5 | Existing build and CI module suites; permanent DEV catalog gates | All required checks pass |
+
+## Rollout
+
+1. Transfer the reviewed EXP Git writer without its experimental request mechanism.
+2. Reuse the MAIN package and automatic identity validators. Test only with local remotes.
+3. Review exact PR and permanent DEV checks before acceptance.
+4. Decide authorization and branch rules before adding a workflow with write permission.
+
+## Risks and rollback
+
+Production writes are deliberately not wired to Actions. A normal push cannot overwrite a concurrent divergent release commit. Remote branch protection must separately block unauthorized manual writes and deletions. Revert the candidate through the normal source integration path if checks fail.
+
+## Open questions
+
+- [ ] Owner to confirm publication rights, release authorization and branch protection.
+- [ ] Decide whether approval selects a preview or resolves current MAIN again.
+- [ ] Production ZIP distribution and website index.
