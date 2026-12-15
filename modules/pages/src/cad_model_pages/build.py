@@ -69,7 +69,8 @@ def _build_inputs(build_scope: Path, plan: dict) -> list[str]:
 
 
 def _hugo_config(*, temporary: Path, site_root: Path, source_root: Path,
-                 build_scope: Path, paths: list[str], manifest: dict) -> Path:
+                 build_scope: Path, paths: list[str], manifest: dict,
+                 release_index: dict | None = None) -> Path:
     """Use Hugo's project mounts to read the selected inputs in place."""
     config = temporary / "config"
     shutil.copytree(site_root / "config", config)
@@ -79,13 +80,14 @@ def _hugo_config(*, temporary: Path, site_root: Path, source_root: Path,
     history = temporary / "history"
     history.mkdir()
     (history / "model_history.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (history / "release_index.json").write_text(json.dumps(release_index or {"commit": None, "owners": {}}), encoding="utf-8")
     mounts = module["mounts"]
     model_mounts = [mount for mount in mounts if mount["target"] == "assets/cad-source"]
     if len(model_mounts) != 1:
         raise PagesVerificationError("site requires exactly one model resource mount")
     model_mounts[0]["source"] = str(source_root / "models")
     mounts.insert(0, {"source": str(history), "target": "data/cad",
-                      "files": ["model_history.json"]})
+                      "files": ["model_history.json", "release_index.json"]})
     mounts.append({"source": str(build_scope), "target": "assets/build", "files": paths})
     module_file.with_suffix(".json").write_text(json.dumps(module), encoding="utf-8")
     return config
@@ -100,6 +102,7 @@ def build(
     source_ref: str,
     source_repository: str | None = None,
     renderer_root: Path | None = None,
+    release_index: dict | None = None,
 ) -> None:
     started = perf_counter()
     source_root = source_root.resolve()
@@ -156,7 +159,7 @@ def build(
     with tempfile.TemporaryDirectory(prefix="cad-pages-config-") as tmp:
         config = _hugo_config(temporary=Path(tmp), site_root=site_root,
                               source_root=source_root, build_scope=build_scope,
-                              paths=paths, manifest=manifest)
+                              paths=paths, manifest=manifest, release_index=release_index)
         graph = subprocess.run(
             ["hugo", "mod", "graph", "--configDir", str(config)],
             cwd=site_root, env=env, check=True, capture_output=True, text=True,
@@ -189,6 +192,7 @@ def build(
         "renderer_commit": renderer_commit,
         "build_commit": build_commit,
         "plan_source_sha": plan.get("source_sha"),
+        "release_commit": (release_index or {}).get("commit"),
         "plan_sha256": hashlib.sha256((build_scope / "build-plan.json").read_bytes()).hexdigest(),
     }
     (destination / "pages-build.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
