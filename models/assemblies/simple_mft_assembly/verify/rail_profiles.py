@@ -46,3 +46,14 @@ def verify_rail_pair(backend, candidate, reference):
         report["historical_missing_openings"] = 17
         report["volume_delta_mm3"] = delta
     return report
+
+def verify_historical_left(backend, reference):
+    """Preserve the original one-piece rail observation after the split."""
+    placement = PLACEMENTS["left"]
+    actual = asdict(reference)
+    previous = repeat_stations(1)
+    assert matches_profile_bounds(actual, expectation(519, placement, previous))
+    return {"kind": "historical_one_piece_left_rail",
+            "reference": observe_rail(backend, actual, length=519,
+                                      placement=placement, stations=previous),
+            "replacement": "Two linked standard-pattern 259.5 mm sections"}

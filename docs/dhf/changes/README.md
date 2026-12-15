@@ -196,6 +196,7 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Park the acrylic letter clamp owner | [0179-park-acrylic-letter-clamp.md](0179-park-acrylic-letter-clamp.md) |
 
+| Add a removable MFT rail fence | [0178-mft-rail-fence.md](0178-mft-rail-fence.md) |
 | Refresh DEV inventory when parking a model | [0180-parked-model-publication.md](0180-parked-model-publication.md) |
 
 | Prepare complete assembly release packages from MAIN | [0182-release-assemblies.md](0182-release-assemblies.md) |
