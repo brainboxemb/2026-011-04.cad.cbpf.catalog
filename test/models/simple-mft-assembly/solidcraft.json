@@ -5482,6 +5482,425 @@
     {
       "command": "component.create",
       "params": {
+        "name": "MFTFenceBackSupport",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Low fence back plate",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-12 mm))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((-(100 mm / 2)) + 0.8 mm)",
+            -25
+          ],
+          [
+            "(((-(100 mm / 2)) + 0.8 mm) + (2 * ((100 mm / 2) - 0.8 mm)))",
+            -25
+          ],
+          [
+            "((((-(100 mm / 2)) + 0.8 mm) + (2 * ((100 mm / 2) - 0.8 mm))) + 0.8 mm)",
+            "(-25 mm + 0.8 mm)"
+          ],
+          [
+            "((((-(100 mm / 2)) + 0.8 mm) + (2 * ((100 mm / 2) - 0.8 mm))) + 0.8 mm)",
+            "((-25 mm + 0.8 mm) + (((worktop_thickness_mm + 6 mm) + 25 mm) - (2 * 0.8 mm)))"
+          ],
+          [
+            "(((((-(100 mm / 2)) + 0.8 mm) + (2 * ((100 mm / 2) - 0.8 mm))) + 0.8 mm) + (-0.8 mm))",
+            "(((-25 mm + 0.8 mm) + (((worktop_thickness_mm + 6 mm) + 25 mm) - (2 * 0.8 mm))) + 0.8 mm)"
+          ],
+          [
+            "((((((-(100 mm / 2)) + 0.8 mm) + (2 * ((100 mm / 2) - 0.8 mm))) + 0.8 mm) + (-0.8 mm)) + (-(2 * ((100 mm / 2) - 0.8 mm))))",
+            "(((-25 mm + 0.8 mm) + (((worktop_thickness_mm + 6 mm) + 25 mm) - (2 * 0.8 mm))) + 0.8 mm)"
+          ],
+          [
+            "(((((((-(100 mm / 2)) + 0.8 mm) + (2 * ((100 mm / 2) - 0.8 mm))) + 0.8 mm) + (-0.8 mm)) + (-(2 * ((100 mm / 2) - 0.8 mm)))) + (-0.8 mm))",
+            "((((-25 mm + 0.8 mm) + (((worktop_thickness_mm + 6 mm) + 25 mm) - (2 * 0.8 mm))) + 0.8 mm) + (-0.8 mm))"
+          ],
+          [
+            "(((((((-(100 mm / 2)) + 0.8 mm) + (2 * ((100 mm / 2) - 0.8 mm))) + 0.8 mm) + (-0.8 mm)) + (-(2 * ((100 mm / 2) - 0.8 mm)))) + (-0.8 mm))",
+            "(((((-25 mm + 0.8 mm) + (((worktop_thickness_mm + 6 mm) + 25 mm) - (2 * 0.8 mm))) + 0.8 mm) + (-0.8 mm)) + (-(((worktop_thickness_mm + 6 mm) + 25 mm) - (2 * 0.8 mm))))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 160,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "12 mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Left back support register",
+        "plane": {
+          "origin": [
+            "(-(100 mm / 2))",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "(-13.5 mm - (14.5 mm / 2))"
+          ],
+          [
+            "(-(2.5 mm - 0.6 mm))",
+            "(-13.5 mm - (14.5 mm / 2))"
+          ],
+          [
+            "(-2.5 mm)",
+            "((-13.5 mm - (14.5 mm / 2)) + 0.6 mm)"
+          ],
+          [
+            "(-2.5 mm)",
+            "(((-13.5 mm - (14.5 mm / 2)) + 0.6 mm) + (14.5 mm - (2 * 0.6 mm)))"
+          ],
+          [
+            "((-2.5 mm) + 0.6 mm)",
+            "(-13.5 mm + (14.5 mm / 2))"
+          ],
+          [
+            "(((-2.5 mm) + 0.6 mm) + (2.5 mm - 0.6 mm))",
+            "(-13.5 mm + (14.5 mm / 2))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 162,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(((-(50 mm / 2)) - (24 mm / 2)) - (-(100 mm / 2)))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body21",
+        "tools": [
+          "Body22"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Middle back support register",
+        "plane": {
+          "origin": [
+            "((-(50 mm / 2)) + (24 mm / 2))",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "(-13.5 mm - (14.5 mm / 2))"
+          ],
+          [
+            "(-(2.5 mm - 0.6 mm))",
+            "(-13.5 mm - (14.5 mm / 2))"
+          ],
+          [
+            "(-2.5 mm)",
+            "((-13.5 mm - (14.5 mm / 2)) + 0.6 mm)"
+          ],
+          [
+            "(-2.5 mm)",
+            "(((-13.5 mm - (14.5 mm / 2)) + 0.6 mm) + (14.5 mm - (2 * 0.6 mm)))"
+          ],
+          [
+            "((-2.5 mm) + 0.6 mm)",
+            "(-13.5 mm + (14.5 mm / 2))"
+          ],
+          [
+            "(((-2.5 mm) + 0.6 mm) + (2.5 mm - 0.6 mm))",
+            "(-13.5 mm + (14.5 mm / 2))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 165,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(((50 mm / 2) - (24 mm / 2)) - ((-(50 mm / 2)) + (24 mm / 2)))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body21",
+        "tools": [
+          "Body23"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Right back support register",
+        "plane": {
+          "origin": [
+            "((50 mm / 2) + (24 mm / 2))",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "(-13.5 mm - (14.5 mm / 2))"
+          ],
+          [
+            "(-(2.5 mm - 0.6 mm))",
+            "(-13.5 mm - (14.5 mm / 2))"
+          ],
+          [
+            "(-2.5 mm)",
+            "((-13.5 mm - (14.5 mm / 2)) + 0.6 mm)"
+          ],
+          [
+            "(-2.5 mm)",
+            "(((-13.5 mm - (14.5 mm / 2)) + 0.6 mm) + (14.5 mm - (2 * 0.6 mm)))"
+          ],
+          [
+            "((-2.5 mm) + 0.6 mm)",
+            "(-13.5 mm + (14.5 mm / 2))"
+          ],
+          [
+            "(((-2.5 mm) + 0.6 mm) + (2.5 mm - 0.6 mm))",
+            "(-13.5 mm + (14.5 mm / 2))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 168,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "((100 mm / 2) - ((50 mm / 2) + (24 mm / 2)))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body21",
+        "tools": [
+          "Body24"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Back support M8 fixings",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-12 mm))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "(-(50 mm / 2))",
+          "-13.5 mm"
+        ],
+        "diameter": 8.5
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "(50 mm / 2)",
+          "-13.5 mm"
+        ],
+        "diameter": 8.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 171,
+        "direction": "positive",
+        "operation": "cut",
+        "distance": "12 mm",
+        "targets": [
+          "Body21"
+        ]
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body21"
+        ],
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
         "name": "MFTFenceStopAssembly",
         "parent": 1,
         "activate": true,
@@ -5492,7 +5911,7 @@
       "command": "component.create",
       "params": {
         "name": "MFTFenceStop",
-        "parent": 158,
+        "parent": 173,
         "activate": true
       }
     },
@@ -5559,7 +5978,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 162,
+        "sketch": 177,
         "direction": "symmetric",
         "operation": "new",
         "distance": 60.0
@@ -5628,7 +6047,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 164,
+        "sketch": 179,
         "direction": "positive",
         "operation": "new",
         "distance": 23.3
@@ -5638,9 +6057,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body21",
+        "target": "Body25",
         "tools": [
-          "Body22"
+          "Body26"
         ],
         "keep_tools": false
       }
@@ -5708,7 +6127,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 167,
+        "sketch": 182,
         "direction": "positive",
         "operation": "new",
         "distance": 23.3
@@ -5718,9 +6137,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body21",
+        "target": "Body25",
         "tools": [
-          "Body23"
+          "Body27"
         ],
         "keep_tools": false
       }
@@ -5766,7 +6185,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 170,
+        "sketch": 185,
         "direction": "positive",
         "operation": "new",
         "distance": 6
@@ -5776,9 +6195,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body21",
+        "target": "Body25",
         "tools": [
-          "Body24"
+          "Body28"
         ],
         "keep_tools": false
       }
@@ -5834,7 +6253,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 173,
+        "sketch": 188,
         "direction": "positive",
         "operation": "new",
         "distance": 39
@@ -5844,9 +6263,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body21",
+        "target": "Body25",
         "tools": [
-          "Body25"
+          "Body29"
         ],
         "keep_tools": false
       }
@@ -5902,7 +6321,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 176,
+        "sketch": 191,
         "direction": "positive",
         "operation": "new",
         "distance": 39
@@ -5912,9 +6331,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body21",
+        "target": "Body25",
         "tools": [
-          "Body26"
+          "Body30"
         ],
         "keep_tools": false
       }
@@ -5935,7 +6354,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body21"
+          "Body25"
         ],
         "material": "PETG stop prototype"
       }
@@ -5943,14 +6362,14 @@
     {
       "command": "component.activate",
       "params": {
-        "component": 158
+        "component": 173
       }
     },
     {
       "command": "component.create",
       "params": {
         "name": "MFTFenceStopNut",
-        "parent": 158,
+        "parent": 173,
         "activate": true
       }
     },
@@ -6019,7 +6438,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 182,
+        "sketch": 197,
         "direction": "positive",
         "operation": "new",
         "distance": 6.5
@@ -6029,9 +6448,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body27",
+        "target": "Body31",
         "tools": [
-          "Body28"
+          "Body32"
         ],
         "keep_tools": false
       }
@@ -6050,7 +6469,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body27"
+          "Body31"
         ],
         "material": "Galvanized steel"
       }
@@ -6058,14 +6477,14 @@
     {
       "command": "component.activate",
       "params": {
-        "component": 158
+        "component": 173
       }
     },
     {
       "command": "component.create",
       "params": {
         "name": "MFTFenceStopScrew",
-        "parent": 158,
+        "parent": 173,
         "activate": true
       }
     },
@@ -6123,7 +6542,7 @@
     {
       "command": "component.activate",
       "params": {
-        "component": 158
+        "component": 173
       }
     },
     {
@@ -6405,13 +6824,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 198
+        "sketch": 213
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 198,
+        "sketch": 213,
         "direction": "positive",
         "operation": "new",
         "distance": 16.0
@@ -6423,7 +6842,7 @@
         "operation": "cut",
         "target": "FlexBenchDog",
         "tools": [
-          "Body29"
+          "Body33"
         ],
         "keep_tools": false
       }
@@ -6542,13 +6961,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 201
+        "sketch": 216
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 201,
+        "sketch": 216,
         "direction": "negative",
         "operation": "cut",
         "distance": 0.6,
@@ -6599,18 +7018,6 @@
       "command": "occurrence.copy",
       "params": {
         "occurrence": 75
-      }
-    },
-    {
-      "command": "occurrence.copy",
-      "params": {
-        "occurrence": 97
-      }
-    },
-    {
-      "command": "occurrence.copy",
-      "params": {
-        "occurrence": 97
       }
     },
     {
@@ -6775,7 +7182,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 203,
+        "occurrence": 218,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6843,7 +7250,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 204,
+        "occurrence": 219,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6979,7 +7386,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 205,
+        "occurrence": 220,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -7013,7 +7420,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 206,
+        "occurrence": 221,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -7081,7 +7488,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 207,
+        "occurrence": 222,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -7090,74 +7497,6 @@
             0.0,
             0.0,
             440.5
-          ],
-          [
-            0.0,
-            -1.0,
-            0.0,
-            259.5
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            -33.0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 208,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1,
-            0,
-            0,
-            465.5
-          ],
-          [
-            0,
-            1,
-            0,
-            -259.5
-          ],
-          [
-            0,
-            0,
-            1,
-            -33.0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 209,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            -1.0,
-            0.0,
-            0.0,
-            540.5
           ],
           [
             0.0,
@@ -7287,7 +7626,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 210,
+        "occurrence": 223,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -7321,7 +7660,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 211,
+        "occurrence": 224,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -7355,109 +7694,143 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 161,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 180,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 186,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
         "occurrence": 159,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            446.1
+          ],
+          [
+            0,
+            1,
+            0,
+            277.5
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 176,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 195,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 201,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 174,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -7492,7 +7865,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 190,
+        "occurrence": 205,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -7558,7 +7931,7 @@
             ]
           },
           {
-            "occurrence": 190,
+            "occurrence": 205,
             "translate": [
               0,
               -180,
@@ -7574,7 +7947,7 @@
             ]
           },
           {
-            "occurrence": 203,
+            "occurrence": 218,
             "translate": [
               0,
               -220,
@@ -7590,7 +7963,7 @@
             ]
           },
           {
-            "occurrence": 204,
+            "occurrence": 219,
             "translate": [
               -170,
               60,
@@ -7614,7 +7987,7 @@
             ]
           },
           {
-            "occurrence": 205,
+            "occurrence": 220,
             "translate": [
               -310,
               210,
@@ -7630,7 +8003,7 @@
             ]
           },
           {
-            "occurrence": 206,
+            "occurrence": 221,
             "translate": [
               -230,
               145,
@@ -7646,25 +8019,9 @@
             ]
           },
           {
-            "occurrence": 207,
+            "occurrence": 222,
             "translate": [
               0,
-              180,
-              -100
-            ]
-          },
-          {
-            "occurrence": 208,
-            "translate": [
-              60,
-              -180,
-              -100
-            ]
-          },
-          {
-            "occurrence": 209,
-            "translate": [
-              60,
               180,
               -100
             ]
@@ -7694,7 +8051,7 @@
             ]
           },
           {
-            "occurrence": 210,
+            "occurrence": 223,
             "translate": [
               0,
               260,
@@ -7702,7 +8059,7 @@
             ]
           },
           {
-            "occurrence": 211,
+            "occurrence": 224,
             "translate": [
               0,
               260,
@@ -7710,7 +8067,15 @@
             ]
           },
           {
-            "occurrence": 161,
+            "occurrence": 159,
+            "translate": [
+              0,
+              260,
+              -40
+            ]
+          },
+          {
+            "occurrence": 176,
             "translate": [
               0,
               310,
@@ -7718,7 +8083,7 @@
             ]
           },
           {
-            "occurrence": 180,
+            "occurrence": 195,
             "translate": [
               0,
               310,
@@ -7726,7 +8091,7 @@
             ]
           },
           {
-            "occurrence": 186,
+            "occurrence": 201,
             "translate": [
               0,
               310,
