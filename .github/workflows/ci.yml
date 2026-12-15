@@ -256,6 +256,8 @@ jobs:
   # Permanent dev/main/exp build and publication only.
   build:
     name: build
+    outputs:
+      release_requested: ${{ steps.release-request.outputs.requested }}
     if: inputs.mode != 'qualification' && github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'main' || github.ref_name == 'exp') && inputs.mode != 'publish-test'
     concurrency:
       group: ci-${{ github.ref }}-build
@@ -353,6 +355,45 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
+
+      # EXP only: a newly committed explicit request, never an ordinary build trigger.
+      - name: Detect explicit EXP release request
+        id: release-request
+        if: success() && github.ref_name == 'exp' && github.event_name == 'workflow_dispatch' && inputs.source_sha == github.sha
+        env:
+          PYTHONPATH: modules/build/src
+          REQUESTED_SOURCE_SHA: ${{ inputs.source_sha }}
+        run: python -m cad_model_build.release_request --repo . --expected-sha "$REQUESTED_SOURCE_SHA" --detect >> "$GITHUB_OUTPUT"
+
+  # One isolated write job after accepted EXP CI. Ordinary source/model changes
+  # and read-only PR validation cannot start a release.
+  release-exp:
+    needs: build
+    if: needs.build.outputs.release_requested == 'true' && github.ref_name == 'exp' && github.event_name == 'workflow_dispatch' && inputs.source_sha == github.sha
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cad-exp-release
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Configure release Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Publish only the authorized EXP release
+        env:
+          PYTHONPATH: modules/build/src
+          REQUESTED_SOURCE_SHA: ${{ inputs.source_sha }}
+        run: python -m cad_model_build.release_request --repo . --expected-sha "$REQUESTED_SOURCE_SHA" --publish
 
   # Dispatch independently of publication; do not wait for the build job.
   schedule-qualification:
