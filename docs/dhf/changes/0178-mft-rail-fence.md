@@ -503,3 +503,16 @@ physical acceptance item; the fence must not move towards the blade.
 Do not infer safe retention from nominal interference or clearance.
 The 5 mm setback is relative to the modeled guide edge only, not a
 verified blade clearance. No DEV merge before visual review.
+
+
+### Public design story
+
+The maintainer requested a concise explanation rather than a technical
+information dump. The public page now follows the worktop, rail support,
+rear fence and stop, then the low capped end. Model metadata and the
+gallery follow the same narrative; nine selected views remain visible,
+while the other generated technical views are retained in the build.
+Move the detailed parts list, provisional hardware, assembly instructions
+and prototype checks to model-owned verify/prototype-notes.md. Preserve
+the full verification specification. The presentation revision does not
+change any CAD geometry, acceptance criteria or site infrastructure.
