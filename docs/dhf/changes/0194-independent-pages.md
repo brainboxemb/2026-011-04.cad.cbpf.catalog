@@ -1,0 +1,55 @@
+# Change 0194 — Render and publish each website scope independently
+
+| Field | Value |
+| --- | --- |
+| Status | EXP pilot planned |
+| Author | ChatGPT, at maintainer request |
+| Decision | Each environment owns its renderer; the publisher copies static files |
+| Issue | [#514](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/514), related [#465](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/465) |
+| Base revision | `82db2a9294fdf0551bb23110b0321e93ed6e7482` (EXP) |
+| Dependencies | Existing Pages renderer and durable CAD artifacts; no new CAD dependency |
+
+## Summary
+
+Render each environment with its own code. Transfer a complete static website to a trusted publisher using a small, versioned file contract. The publisher must update only the authorized environment. First prove this on EXP without writing to the live website.
+
+## Problem and behaviour
+
+| Current | Intended |
+| --- | --- |
+| MAIN renders all four environments and replaces the complete website. | Each renderer produces its own website; the publisher copies one scope. |
+| A build configuration change can require MAIN promotion before TEST is visible. | A stable static-file contract carries the output without reinterpreting model configuration. |
+| TEST is one rolling preview. | Later, preserve independent previews per active review (#465). |
+
+## Requirements and verification
+
+| ID | Requirement | Test and expected result |
+| --- | --- | --- |
+| R1 | Render EXP with the exact candidate renderer, not MAIN. | Render the committed EXP CAD scope in read-only PR CI; check renderer and CAD source SHA in Pages evidence. |
+| R2 | A package must list every regular file and its SHA-256, with source, renderer and generated build identity. | Package round-trip; reject missing, extra, modified, symlink and invalid-path files. |
+| R3 | Only the authorized scope may be changed. | Local publication fixture: replace each scope, remove stale files, preserve sibling byte hashes; reject MAIN packages containing reserved scope directories. |
+| R4 | The publisher must not execute a renderer or model code. | Scope-copy module uses the Python standard library only and consumes static files. |
+| R5 | No live branch or model change in this pilot. | PR workflow uses read-only permissions; existing publication workflows and CAD pins remain unchanged. |
+| R6 | Before live rollout, authenticate exact run/artifact, source and authorized scope; reject stale updates and handle concurrent Git pushes. | Later acceptance: real local Git race/refusal tests and EXP-only live publication with unchanged siblings. |
+
+## Out of scope
+
+No live Pages mutation, MAIN/DEV integration, model geometry change, new release, or change to accepted CAD verification in this pilot. The live TEST authorization and independent per-review retention require subsequent acceptance. Generated HTML on one origin is not a browser security boundary.
+
+## Rollout
+
+1. Reserve this change and select one EXP owner (Bolted Flange).
+2. Implement the static-file contract and scope replacement on a local staging tree.
+3. Exercise the exact candidate renderer and local scope replacement in read-only EXP PR CI.
+4. Add trusted artifact provenance and freshness checks before enabling an EXP-only Git publisher.
+5. Transfer proven code onto a fresh DEV-based change; migrate environment routing with permanent qualification and rollback evidence.
+
+## Risks and rollback
+
+Never execute candidate Python in a write-enabled publication job. Reject unsafe paths, incomplete packages and unexpected scope names. Preserve existing source and generated refs during the pilot. Keep the existing live publisher until the new publisher has qualified its authorization and concurrent Git update behaviour. A same-origin TEST page requires an explicit trusted review; filesystem path isolation does not isolate browser scripts.
+
+## Open questions
+
+- [ ] Exact candidate CI and actual EXP render.
+- [ ] Live publisher authorization, stale-source checks and concurrent Git publication.
+- [ ] Migration of TEST generation and independent review retention.
