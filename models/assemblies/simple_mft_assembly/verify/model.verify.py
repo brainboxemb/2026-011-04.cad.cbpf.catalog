@@ -230,22 +230,24 @@ def _check_support_rails(state):
 
 
     coupler = state.part("Left rail coupler")
-    # Integrate the chamfered section, four through-bores and annular
-    # washer pockets; the latter remove only material outside the bores.
-    bore_area = pi*(4.25**2+3.3**2)
-    washer_area = pi*(8.2**2-4.25**2+6.2**2-3.3**2)
-    near(coupler.volume, 120*(12*24-1.5**2-0.8**2)
-         -24*bore_area-4*washer_area, 0.05)
-    near(coupler.size[2], 24)
-    # Seat the printed coupler on the inside of both folded back webs.
-    near(left_lower.maximum[0] - coupler.maximum[0], 1.25)
-    near(left_upper.maximum[0] - coupler.maximum[0], 1.25)
-    near(coupler.minimum[0] - left_lower.minimum[0], 4.75)
+    # Integrate the L-section, four exposed bevels and peaked openings.
+    # Each opening consists of a 270-degree sector and tangent roof.
+    section = 23*6 + 5*27 - 4*0.8**2/2
+    holes = 2*(4.25**2+3.3**2)*(3*pi/4+1)
+    near(coupler.volume, 120*section - 5*holes, 0.05)
+    near(coupler.size[2], 33)
+    near(coupler.size[0], 23)
+    near(coupler.size[1], 120)
+    # The fixing wall starts at the outer back-web surface; the foot
+    # spans the whole rail depth and seats both rail bottoms at Z=-27.
+    for rail in (left_lower, left_upper):
+        near(coupler.origin[0], rail.maximum[0])
+        near(coupler.minimum[0], rail.minimum[0])
+        near(coupler.minimum[2]+6, rail.minimum[2])
+        near(coupler.maximum[2], rail.maximum[2])
     coupler.require_bores([
-        *({"axis": "x", "point_mm": [0,y,0], "radius_mm": 4.25} for y in (-47,47)),
-        *({"axis": "x", "point_mm": [0,y,0], "radius_mm": 3.3} for y in (-22,22)),
-        *({"axis": "x", "point_mm": [-5,y,0], "radius_mm": 8.2} for y in (-47,47)),
-        *({"axis": "x", "point_mm": [-5,y,0], "radius_mm": 6.2} for y in (-22,22)),
+        *({"axis": "x", "point_mm": [0,y,19.5], "radius_mm": 4.25} for y in (-47,47)),
+        *({"axis": "x", "point_mm": [0,y,19.5], "radius_mm": 3.3} for y in (-22,22)),
     ])
     near(left_lower.maximum[1], 0)
     near(left_upper.minimum[1], 0)

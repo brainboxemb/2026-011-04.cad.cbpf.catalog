@@ -13,7 +13,7 @@ The worktop is centered in XY and its underside defines world Z=0. Its 46 dog ho
 | Guide | 800 × 184.2 × 10.5 mm; center X=414 mm, bottom Z=18 mm |
 | Long rails | 1000 mm; start X=−384.5 mm, Y=±259.5 mm, center Z=−13.5 mm |
 | Left cross rails | Two 259.5 mm sections; starts at (−384.5, ±259.5, −13.5) mm, meeting at Y=0 |
-| Left coupler | PETG, 120 × 12 × 24 mm; center (−391.75, 0, −13.5) mm |
+| Left coupler | PETG, 120 × 23 × 33 mm; foot datum (−384.5, 0, −33) mm |
 | Brackets / inserts | Both left rail intersections; bottom Z=−33 / −26.8 mm |
 | Seam supports | X=365.5..440.5, Y=±259.5 rail web, Z=−33..0; rail stations 762.5 and 812.5 |
 | Bench dog | Grid column +4, row −3 at (304, −228, 18) mm |
@@ -32,7 +32,7 @@ about Z to follow the rail intersection.
 | MA-05 | Original seven-body STEP retained; worktop, extension, guide and two long rails match their independent profiles except the approved five restored central worktop stations and top lead-ins on all 54 openings. Retain the former one-piece left rail as a historical profile observation. Installed dog has current approved logo and installed volume 11654.439532946024 mm³. | Pinned STEP and exact independent profile observations on current and reference geometry, analytical worktop layout, bevel and rail opening deltas and eleven logo rays. Reference profile checks use their existing 0.05 mm / mm³ acceptance. |
 | MA-07 | Two linked seam supports span the transition at X=402.5. | Check both physical frames, two M8 bore axes, two optional wood screw axes, independent volume and zero unintended overlap at each edit. |
 | MA-08 | Fence at X −402.5..297.5, Y 250.5..277.5 and Z 18..36; three saddles at X −290, −40, 210 and a sliding stop at X −100. | Check linked saddle identity, nominal frames and volumes, all 28 fence perforations, both arc axes of each saddle adjustment slot, stop bore, 24.4 mm guide clearance, rear lip capture, peaked slot, 2 mm stop-body clearance, square M8 nut and M8 screw envelope, and thickness-dependent placement at all four edits. Rail rests on MDF. Threads and fixed fasteners are not modeled. |
-| MA-09 | Left coupler seats against both back webs, with four through-bores and four recessed washer seats. | Check bounds, analytical volume, 1.25 mm web datum, 4.75 mm outer recess, 8.5/6.6 mm bores and 16.4/12.4 mm pocket axes at each edit. |
+| MA-09 | Left coupler supports both rails from below and seats against both outer back webs, with four peaked clearance holes. | Check bounds, analytical volume, 6 mm foot, 5 mm wall, rail underside and back-web datums, and 8.5/6.6 mm arc axes at each edit. |
 | MA-06 | Stored Assembly review view separates all twenty-two occurrences without changing physical placements, volumes or BOM. | On the reopened document after restoring both nominal parameter values, select the stored view, compare each displayed body envelope with the assembled envelope plus its exact offset, and verify physical transforms and BOM remain unchanged. Restore assembled in a finally block; verify original envelopes and complete interference. |
 
 The full independent [nominal YAML](model.expected.yml) gives the exact
@@ -107,21 +107,21 @@ Both 259.5 mm left sections contain five round holes, three longitudinal
 slots and two transverse slots. Their independent volume is 20410.906151
 mm³ each. Both corner brackets use the standard hole pattern.
 
-The 120 × 12 × 24 mm PETG joiner sits against both 1.25 mm steel back
-webs. Its 24 mm width leaves 0.5 mm total nominal vertical play. The
-bearing-side corners have 1.5 mm bevels for the folded radii and the
-exposed long corners have 0.8 mm bevels. At ±47 mm from the seam there
-are Ø8.5 mm through-bores and Ø16.4 mm washer pockets; at ±22 mm, Ø6.6
-and Ø12.4 mm. Both pocket depths are 2 mm, leaving 10 mm of PETG.
-The independent volume is 31066.046727 mm³. Print with the broad
-back-web face on the bed.
+The 120 × 23 × 33 mm PETG support spans the seam. Its 5 mm fixing wall
+is inboard of the steel back web, at world X=-384.5..-379.5 mm. The
+6 mm foot extends under the 18 mm rail depth and seats both rails at
+Z=-27 mm. The foot underside is at Z=-33 mm, matching the corner brackets.
+The channel remains free of printed material.
 
-Pre-fit the outer M8 washers before sliding the joiner into both
-rails; their 16 mm diameter exceeds the 15 mm channel opening. Standard
-M8/M6 × 25 low-profile bolts and ISO 7089 washers and nuts are provisional
-hardware envelopes. Nominal M8 head recess is 0.75 mm, at least 0.55 mm
-for washers up to 1.8 mm thick. Real stock, washer seating, driver
-access, print tolerance, torque, PETG creep and joint strength are open.
+Four exposed longitudinal section edges have 0.8 mm bevels. At ±47 mm
+from the seam there are Ø8.5 mm clearance profiles; at ±22 mm, Ø6.6 mm.
+Each profile has a circular lower section and a 45-degree peaked roof.
+All four axes are at local Z=19.5 mm. Independent volume is
+31634.697790 mm³. Print with the broad foot on the bed.
+
+M8 × 20 and M6 × 16 button-head bolts, nuts and washers are provisional.
+Real hardware, driver access, print tolerance, torque, PETG creep,
+rail straightness and joint strength are open.
 
 Historical alternatives and their actual CAD and independent checks
 are recorded in [Change 0178](../../../../docs/dhf/changes/0178-mft-rail-fence.md).

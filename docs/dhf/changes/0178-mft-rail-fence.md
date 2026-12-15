@@ -142,3 +142,39 @@ The washer-seat candidate cf4ed89b passed both full CAD variants in CI 495665154
 The prior left-joint screenshot looked along the rail instead of facing the seam. Use the same perpendicular yaw as the existing side view and add a close-up of the coupler in its stored exploded position. These changes affect presentation only. Verify both snapshot names and their actual images; do not alter physical geometry, tolerances or the assembly's stored offsets.
 
 A DIN 557 M8 nut supplier (Böllhoff, https://eshop-hu.boellhoff.com/out/media/pdf/DIN_557_Stahl_5_gv___en.pdf) lists 12.57–13 mm across flats and 5.92–6.5 mm height, with minimum bearing-face diameter 11.5 mm. The 13.4 mm guide slot therefore has 0.4–0.83 mm nominal total side clearance, corresponding to about 1.8–3.9 degrees of ideal square rotation before guide contact. At the existing 10.5 mm screw datum and 6 mm front lip, an ideal 11.5 mm bearing circle has just 1.25 mm overlap and approximately 6.1 mm² cap area, versus 26 mm² for the full nominal square face. These are geometric bounds, not guaranteed actual bearing areas. Use the unchamfered bearing face against the lip and test real hardware before tightening to a specified load. No stop geometry changed in this revision.
+
+
+## Straight supported left rail joint — 2026-12-15
+
+The maintainer rejected the floating internal joiner and accepted a straight
+version of the corner support. Replace it with one 120 mm long PETG
+bracket. Its 5 mm wall seats against the outside of both steel back webs;
+its 6 mm foot extends beneath the complete 18 mm rail depth. The rail
+underside rests at Z=-27 mm and the bracket bottom matches the corner
+feet at Z=-33 mm. Retain the two 259.5 mm rails, their standard patterns,
+the four existing fixing axes and all other assembly members.
+
+The external wall leaves the C-channel free of printed material. Use
+four clearance profiles with round lower sections and 45 degree roofs,
+8.5 mm at ±47 mm and 6.6 mm at ±22 mm, with 0.8 mm bevels on the exposed
+long section corners. Print flat on the foot. The previous internal
+joiner and its independent reference remain historical evidence.
+Candidate M8 × 20 and M6 × 16 bolts, washers and nuts replace the former
+25 mm hardware; actual driver access and thread engagement remain open.
+
+| Requirement | Independent check |
+| --- | --- |
+| J1: both rails seat on the bracket foot and back-web datum | At nominal and four root edits: foot datum Z=-27, web datum X=-384.5, bracket bounds (-402.5,-60,-33)..(-379.5,60,0) mm; no overlap |
+| J2: four fastening axes stay aligned with the standard rail openings | Check arc axes at ±47 and ±22 mm, local Z=19.5 mm, radii 4.25 and 3.3 mm |
+| J3: one support replaces the internal joiner without changing inventory | 22 closed bodies, existing placement/ownership/volume/edit and exploded-view checks; expected bracket volume 31634.697790 mm³ |
+| J4: review the supported joint | Generate the assembled and exploded detail views and update the prototype instructions on TEST |
+
+Local independent CadQuery reconstruction of the straight section and
+four peaked cuts gives a valid single solid, area 271.72 mm² before holes,
+volume 31634.697790227 mm³ and the specified bounds. The independent
+unperforated folded rail section has zero positive-volume interference
+with the bracket. Moving the bracket 0.01 mm into the web or upward into
+the rail produces 24.8142 and 15.9576 mm³ interference respectively over
+120 mm. This establishes nominal contact in a local section, not actual
+assembly clearance or physical fit. The full assembly CI, actual export,
+slicer and prototype tests are separate. No DEV merge before review.
