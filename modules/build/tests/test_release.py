@@ -9,6 +9,7 @@ from cad_model_build.config import discover_models, load_project
 from cad_model_build.plan import plan_digest, resolve_plan
 from cad_model_build.release import assemble_release, ReleaseError
 from cad_model_build.release_publish import publish_experiment
+from cad_model_build.release_request import read_request, request_changed, publish_request
 from test_config import write_project, write_source
 
 
@@ -245,6 +246,48 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ReleaseError, "mirrored origin"):
             self.publish()
         self.assertEqual(self.remote_refs(), before)
+
+    def write_request(self):
+        path = self.repo / "release-request.yml"
+        path.write_text(f"schema: 1\nowner: assembly\nversion: 0.1.0-exp.1\n"
+                        f"source_sha: {self.source}\nbuild_sha: {self.build}\n")
+        return path
+
+    def test_request_must_be_new_and_committed(self):
+        self.git("switch", "exp")
+        self.assertFalse(request_changed(self.repo, self.source))
+        path = self.write_request()
+        self.assertFalse(request_changed(self.repo, self.source))
+        request = self.commit("explicit release request")
+        self.assertTrue(request_changed(self.repo, request))
+        path.write_text("uncommitted edit")
+        self.assertEqual(read_request(self.repo, request)["owner"], "assembly")
+        self.git("restore", "release-request.yml")
+        (self.repo / "README.md").write_text("ordinary change")
+        next_head = self.commit("ordinary change")
+        self.assertFalse(request_changed(self.repo, next_head))
+        with self.assertRaisesRegex(ReleaseError, "exact checked-out commit"):
+            request_changed(self.repo, request)
+        path.unlink()
+        removed = self.commit("retire request")
+        self.assertFalse(request_changed(self.repo, removed))
+
+    def test_only_accepted_exp_request_can_publish(self):
+        self.configure_remote()
+        before = self.remote_refs()
+        self.git("switch", "exp")
+        self.write_request()
+        request = self.commit("explicit release request")
+        with self.assertRaisesRegex(ReleaseError, "not been accepted"):
+            publish_request(self.repo, request)
+        self.assertEqual(self.remote_refs(), before)
+        self.git("push", "origin", "exp")
+        before = self.remote_refs()
+        first = publish_request(self.repo, request)
+        self.assertEqual(publish_request(self.repo, request), first)
+        after = self.remote_refs()
+        self.assertEqual(after.pop("refs/heads/release-exp"), first)
+        self.assertEqual(after, before)
 
 
 if __name__ == "__main__":
