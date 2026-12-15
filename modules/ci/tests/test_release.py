@@ -310,6 +310,20 @@ class MainAssemblyReleaseTests(unittest.TestCase):
             self.publish_selected()
         self.assertEqual(self.remote_refs(), before)
 
+    def test_stable_release_rejects_tampered_archived_file(self):
+        self.release_remote()
+        first = self.publish_selected()
+        self.git("switch", "--detach", first)
+        path = self.repo / "models/assembly/1.0.0/build/models/part/model.step"
+        path.write_text("manual edit")
+        tampered = self.commit("manual release edit")
+        self.git("push", "origin", f"{tampered}:refs/heads/release")
+        self.git("switch", "build")
+        before = self.remote_refs()
+        with self.assertRaisesRegex(ReleaseError, "existing release file differs"):
+            self.publish_selected(version="1.1.0")
+        self.assertEqual(self.remote_refs(), before)
+
     def test_stable_release_rejects_mirror_configuration(self):
         self.release_remote()
         self.git("config", "remote.origin.mirror", "true")
