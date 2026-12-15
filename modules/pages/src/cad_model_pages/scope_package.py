@@ -18,7 +18,8 @@ import tempfile
 
 SCOPES = ("main", "dev", "test", "exp")
 SIBLINGS = frozenset(SCOPES[1:])
-IDENTITY_KEYS = ("scope", "source", "renderer", "build", "plan_sha256")
+IDENTITY_KEYS = ("scope", "review", "source", "renderer", "build", "plan_sha256")
+RECEIPT = "publication-receipt.json"
 
 
 class PackageError(RuntimeError):
@@ -35,6 +36,12 @@ def _identity(value: dict) -> dict:
         raise PackageError("invalid package identity fields")
     if value["scope"] not in SCOPES:
         raise PackageError("invalid scope")
+    review = value["review"]
+    if value["scope"] == "test":
+        if type(review) is not int or review < 1:
+            raise PackageError("TEST requires a positive review number")
+    elif review is not None:
+        raise PackageError("only TEST packages may identify a review")
     # A TEST package can carry its own review assets without first writing
     # a durable CAD branch. Its exact CI run is authenticated by the caller.
     if value["scope"] == "test" and value["source"] != value["renderer"]:
@@ -47,6 +54,17 @@ def _identity(value: dict) -> dict:
                 f"[0-9a-f]{{{length}}}", value[key]):
             raise PackageError(f"invalid {key} digest")
     return value
+
+
+def destination_parts(expected: dict) -> tuple[str, ...]:
+    """Map the authenticated identity to its sole allowed output directory."""
+    expected = _identity(expected)
+    scope = expected["scope"]
+    if scope == "main":
+        return ()
+    if scope == "test":
+        return ("test", f"pr-{expected['review']}")
+    return (scope,)
 
 
 def _regular_tree(root: Path, scope: str) -> dict:
@@ -72,7 +90,7 @@ def _regular_tree(root: Path, scope: str) -> dict:
             seen.add(folded)
             if scope == "main" and parts[0].casefold() in SIBLINGS:
                 raise PackageError(f"reserved MAIN scope: {relative}")
-            if parts[0].casefold() in {".nojekyll", "cname"}:
+            if parts[0].casefold() in {".nojekyll", "cname", RECEIPT}:
                 raise PackageError(f"publisher-owned path: {relative}")
             mode = path.lstat().st_mode
             if stat.S_ISDIR(mode):
@@ -135,7 +153,14 @@ def replace_scope(site: Path, manifest: dict, expected: dict, target: Path) -> N
             for child in staged.iterdir():
                 child.rename(target / child.name)
         else:
-            destination = target / scope
+            destination = target.joinpath(*destination_parts(expected))
+            if scope == "test":
+                destination.parent.mkdir(exist_ok=True)
+                for child in destination.parent.iterdir():
+                    if child.name.casefold() == destination.name.casefold() and (
+                            child.name != destination.name or child.is_symlink()
+                            or not child.is_dir()):
+                        raise PackageError("invalid existing TEST review scope")
             if destination.exists():
                 _remove(destination)
             staged.rename(destination)
@@ -154,6 +179,7 @@ def main(argv=None) -> int:
     parser.add_argument("--site", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--scope", choices=SCOPES, required=True)
+    parser.add_argument("--review", type=int)
     parser.add_argument("--source", required=True)
     parser.add_argument("--renderer", required=True)
     parser.add_argument("--build", help="durable build commit; optional for self-contained TEST")

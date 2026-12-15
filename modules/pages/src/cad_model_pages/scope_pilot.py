@@ -24,7 +24,7 @@ def main(argv=None):
         ["git", "-C", str(args.build_root), "rev-parse", "HEAD"], text=True).strip()
     if plan["namespace"] != "exp" or plan["source_ref"] != "exp":
         raise RuntimeError("expected durable EXP CAD output")
-    expected = {"scope": "exp", "source": plan["source_sha"],
+    expected = {"scope": "exp", "review": None, "source": plan["source_sha"],
                 "renderer": args.renderer, "build": build,
                 "plan_sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()}
     # The producer checks its own renderer evidence. The generic publisher

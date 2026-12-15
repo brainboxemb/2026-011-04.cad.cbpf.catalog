@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Read-only rendering and local Git publication passed; decoupled contract under test |
+| Status | Read-only rendering, opaque package contract and local Git publication passed; review isolation under test |
 | Author | ChatGPT, at maintainer request |
 | Decision | Each environment owns its renderer; the publisher copies static files |
 | Issue | [#514](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/514), related [#465](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/465) |
@@ -87,3 +87,17 @@ GitHub authorization or independent live review routing.
 
 Re-run the EXP pilot and verify the new contract against a different
 renderer evidence format and a TEST package without build/test.
+
+## Third checkpoint
+
+Exact source c70a9b10 passed ordinary EXP CI 49643645742 and the independent
+render pilot 49643645750. The publisher no longer interprets renderer evidence
+and can accept a self-contained TEST package without a durable build commit.
+
+Make TEST review identity part of the transfer contract, so an authorized PR
+writes only test/pr-N. Preserve the existing TEST root and sibling PRs.
+Store a publisher-generated receipt with the exact authenticated run number,
+attempt, artifact and manifest hash. Reject older runs and different evidence
+for the same attempt, including after a competing push. The local caller
+supplies simulated authenticated identities; GitHub authentication and live
+routing are not enabled in this change.

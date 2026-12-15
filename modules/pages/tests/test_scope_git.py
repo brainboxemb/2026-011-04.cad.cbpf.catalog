@@ -65,13 +65,19 @@ class ScopeGitTests(unittest.TestCase):
             folder.mkdir()
             (folder / "index.html").write_text("old " + scope)
             (folder / "old.txt").write_text("stale " + scope)
+        for review in (501, 502):
+            folder = self.pages / f"test/pr-{review}"
+            folder.mkdir()
+            (folder / "index.html").write_text(f"old review {review}")
+            (folder / "old.txt").write_text("stale")
         self.commit(self.pages, "initial pages", "gh-pages")
 
     def package(self, scope):
         site = self.root / ("site-" + scope)
         site.mkdir()
         (site / "index.html").write_text("new " + scope)
-        expected = {"scope": scope, "source": self.sha, "renderer": self.sha,
+        expected = {"scope": scope, "review": 502 if scope == "test" else None,
+                    "source": self.sha, "renderer": self.sha,
                     "build": self.build_sha, "plan_sha256": self.plans[scope]}
         (site / "pages-build.json").write_text(json.dumps({
             "schema": 1, "namespace": scope, "source_commit": self.sha,
@@ -80,7 +86,8 @@ class ScopeGitTests(unittest.TestCase):
         }))
         return dict(origin=str(self.origin), site=site, expected=expected,
                     manifest=make_package(site, expected),
-                    source_ref="issue/review" if scope == "test" else scope)
+                    source_ref="issue/review" if scope == "test" else scope,
+                    run={"workflow": 1, "id": 20, "number": 20, "attempt": 1, "artifact": 30})
 
     def pages_sha(self):
         return self.git(self.origin, "rev-parse", "refs/heads/gh-pages")
@@ -98,9 +105,12 @@ class ScopeGitTests(unittest.TestCase):
             self.assertEqual(self.pages_sha(), commit)
             self.assertEqual(publish_scope(**args), commit)
         for scope in ("exp", "dev", "test", "main"):
-            path = "index.html" if scope == "main" else scope + "/index.html"
+            path = ("index.html" if scope == "main" else "test/pr-502/index.html"
+                    if scope == "test" else scope + "/index.html")
             self.assertEqual(self.show(path), "new " + scope)
-        self.assertNotIn("old.txt", self.tree())
+        self.assertEqual(self.show("test/pr-501/index.html"), "old review 501")
+        self.assertEqual(self.show("test/index.html"), "old test")
+        self.assertNotIn("test/pr-502/old.txt", self.tree())
         self.assertIn(".nojekyll", self.tree())
 
     def test_self_contained_review_without_durable_test_scope(self):
@@ -113,8 +123,22 @@ class ScopeGitTests(unittest.TestCase):
         shutil.rmtree(self.build / "test")
         self.commit(self.build, "remove obsolete rolling CAD scope", "build")
         publish_scope(**args)
-        self.assertEqual(self.show("test/part.stl"), "review export")
+        self.assertEqual(self.show("test/pr-502/part.stl"), "review export")
         self.assertEqual(self.show("index.html"), "old main")
+
+    def test_stale_review_run_is_rejected(self):
+        args = self.package("test")
+        commit = publish_scope(**args)
+        older = {**args["run"], "id": 19, "number": 19}
+        with self.assertRaisesRegex(ScopePublishError, "older"):
+            publish_scope(**{**args, "run": older})
+        self.assertEqual(self.pages_sha(), commit)
+        different = {**args["run"], "artifact": 31}
+        with self.assertRaisesRegex(ScopePublishError, "different package"):
+            publish_scope(**{**args, "run": different})
+        retry = {**different, "attempt": 2}
+        self.assertNotEqual(publish_scope(**{**args, "run": retry}), commit)
+        self.assertEqual(self.show("test/pr-501/index.html"), "old review 501")
 
     def test_sibling_build_advance_is_allowed(self):
         args = self.package("exp")

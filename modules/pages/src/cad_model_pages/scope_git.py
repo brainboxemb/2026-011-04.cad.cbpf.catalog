@@ -7,11 +7,12 @@ It never imports or executes candidate renderer or CAD code.
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 import subprocess
 import tempfile
 
-from .scope_package import PackageError, replace_scope, verify_package
+from .scope_package import RECEIPT, destination_parts, replace_scope, verify_package
 
 
 class ScopePublishError(RuntimeError):
@@ -100,9 +101,10 @@ def _entries(output: bytes, *, index=False) -> dict:
     return entries
 
 
-def _owns(scope: str, path: str) -> bool:
-    if scope != "main":
-        return path.startswith(scope + "/")
+def _owns(expected: dict, path: str) -> bool:
+    parts = destination_parts(expected)
+    if parts:
+        return path.startswith("/".join(parts) + "/")
     return path.split("/", 1)[0].casefold() not in {
         "dev", "test", "exp", ".nojekyll", "cname",
     }
@@ -118,15 +120,15 @@ def _blob(path: Path, algorithm: str) -> str:
 
 
 def _verify_index(repo: Path, base: str, manifest: dict, expected: dict) -> None:
-    scope = expected["scope"]
     before = _entries(_git(repo, "ls-tree", "-r", "-z", base).stdout)
     after = _entries(_git(repo, "ls-files", "--stage", "-z").stdout, index=True)
-    if ({p: row for p, row in before.items() if not _owns(scope, p)}
-            != {p: row for p, row in after.items() if not _owns(scope, p)}):
+    if ({p: row for p, row in before.items() if not _owns(expected, p)}
+            != {p: row for p, row in after.items() if not _owns(expected, p)}):
         raise ScopePublishError("staging changed another Pages scope")
-    prefix = "" if scope == "main" else scope + "/"
-    wanted = {prefix + p for p in manifest["files"]}
-    actual = {p for p in after if _owns(scope, p)}
+    parts = destination_parts(expected)
+    prefix = "/".join(parts) + "/" if parts else ""
+    wanted = {prefix + p for p in manifest["files"]} | {prefix + RECEIPT}
+    actual = {p for p in after if _owns(expected, p)}
     if actual != wanted:
         raise ScopePublishError("staged file inventory differs from manifest")
     algorithm = _value(repo, "rev-parse", "--show-object-format")
@@ -136,18 +138,58 @@ def _verify_index(repo: Path, base: str, manifest: dict, expected: dict) -> None
             raise ScopePublishError(f"Git staging changed package bytes: {path}")
 
 
+def _receipt(expected: dict, source_ref: str, manifest: dict, run: dict) -> dict:
+    keys = {"workflow", "id", "number", "attempt", "artifact"}
+    if (not isinstance(run, dict) or set(run) != keys
+            or any(type(value) is not int or value < 1 for value in run.values())):
+        raise ScopePublishError("invalid authenticated run identity")
+    digest = hashlib.sha256(json.dumps(
+        manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    return {"schema": 1, "identity": expected, "source_ref": source_ref,
+            "run": run, "manifest_sha256": digest}
+
+
+def _require_order(repo: Path, expected: dict, receipt: dict) -> Path:
+    path = repo.joinpath(*destination_parts(expected), RECEIPT)
+    if path.is_symlink():
+        raise ScopePublishError("invalid previous publication receipt")
+    if not path.exists():
+        return path
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+        old, new = previous["run"], receipt["run"]
+        if (previous["schema"] != 1
+                or previous["identity"]["scope"] != expected["scope"]
+                or previous["identity"]["review"] != expected["review"]
+                or set(old) != set(new)
+                or any(type(v) is not int or v < 1 for v in old.values())):
+            raise ValueError("invalid receipt")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise ScopePublishError("invalid previous publication receipt") from exc
+    if old["workflow"] != new["workflow"]:
+        raise ScopePublishError("publication workflow identity changed")
+    if (old["number"] == new["number"]) != (old["id"] == new["id"]):
+        raise ScopePublishError("inconsistent workflow run identity")
+    if (new["number"], new["attempt"]) < (old["number"], old["attempt"]):
+        raise ScopePublishError("publication run is older than the current scope")
+    if (new["number"], new["attempt"]) == (old["number"], old["attempt"]) and previous != receipt:
+        raise ScopePublishError("same run attempt has different package evidence")
+    return path
+
+
 def _push(repo: Path):
     return _git(repo, "push", "origin", "HEAD:refs/heads/gh-pages", check=False)
 
 
 def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
-                  source_ref: str, max_attempts: int = 3) -> str:
+                  source_ref: str, run: dict, max_attempts: int = 3) -> str:
     """Stage a complete scope, preserve sibling Git blobs and retry races.
 
     Origin, source_ref and expected identity come from the trusted caller,
     not the downloaded package. The existing gh-pages ref must be present.
     """
     verify_package(site, manifest, expected)
+    receipt = _receipt(expected, source_ref, manifest, run)
     if type(max_attempts) is not int or not 1 <= max_attempts <= 5:
         raise ScopePublishError("invalid attempt limit")
     with tempfile.TemporaryDirectory(prefix="pages-git-publish-") as tmp:
@@ -165,7 +207,10 @@ def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
             _fresh(repo, expected, source_ref)
             if not (repo / ".nojekyll").is_file() or (repo / ".nojekyll").is_symlink():
                 raise ScopePublishError("existing Pages tree lacks regular .nojekyll")
+            receipt_path = _require_order(repo, expected, receipt)
             replace_scope(site, manifest, expected, repo)
+            receipt_path.write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n",
+                                    encoding="utf-8")
             _git(repo, "add", "--all", "--force", "--", ".")
             _verify_index(repo, base, manifest, expected)
             unchanged = _git(repo, "diff", "--cached", "--quiet", check=False)

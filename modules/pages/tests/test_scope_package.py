@@ -29,11 +29,19 @@ class ScopePackageTests(unittest.TestCase):
             folder.mkdir()
             (folder / "index.html").write_text("old " + scope)
             (folder / "old.txt").write_text("stale " + scope)
+        review = self.target / "test/pr-502"
+        review.mkdir()
+        (review / "index.html").write_text("old review")
+        (review / "old.txt").write_text("stale review")
+        other = self.target / "test/pr-501"
+        other.mkdir()
+        (other / "index.html").write_text("other review")
         (self.target / ".nojekyll").touch()
         (self.target / "CNAME").write_text("example.invalid")
 
     def identity(self, scope):
-        expected = {"scope": scope, "source": ("b" if scope == "test" else "a") * 40,
+        expected = {"scope": scope, "review": 502 if scope == "test" else None,
+                    "source": ("b" if scope == "test" else "a") * 40,
                     "renderer": "b" * 40,
                     "build": "c" * 40, "plan_sha256": "d" * 64}
         (self.site / "pages-build.json").write_text(json.dumps({
@@ -68,7 +76,7 @@ class ScopePackageTests(unittest.TestCase):
         expected.update(build=None, source=expected["renderer"])
         manifest = make_package(self.site, expected)
         replace_scope(self.site, manifest, expected, self.target)
-        verify_package(self.target / "test", manifest, expected)
+        verify_package(self.target / "test/pr-502", manifest, expected)
         with self.assertRaises(PackageError):
             make_package(self.site, {**expected, "scope": "dev"})
         with self.assertRaises(PackageError):
@@ -82,7 +90,8 @@ class ScopePackageTests(unittest.TestCase):
                 replace_scope(self.site, make_package(self.site, expected),
                               expected, self.target)
                 after = self.snapshot()
-                prefix = "" if scope == "main" else scope + "/"
+                prefix = ("" if scope == "main" else "test/pr-502/" if scope == "test"
+                          else scope + "/")
                 self.assertEqual(after[prefix + "index.html"], b"new site")
                 self.assertNotIn(prefix + "old.txt", after)
                 def sibling(path):
@@ -92,6 +101,17 @@ class ScopePackageTests(unittest.TestCase):
                     return not path.startswith(prefix)
                 self.assertEqual({k: v for k, v in before.items() if sibling(k)},
                                  {k: v for k, v in after.items() if sibling(k)})
+
+    def test_independent_reviews_preserve_other_review(self):
+        expected = self.identity("test")
+        replace_scope(self.site, make_package(self.site, expected), expected, self.target)
+        other_before = (self.target / "test/pr-502/index.html").read_bytes()
+        expected = {**expected, "review": 501}
+        (self.site / "index.html").write_text("other new review")
+        replace_scope(self.site, make_package(self.site, expected), expected, self.target)
+        self.assertEqual((self.target / "test/pr-502/index.html").read_bytes(), other_before)
+        self.assertEqual((self.target / "test/pr-501/index.html").read_text(), "other new review")
+        self.assertEqual((self.target / "test/index.html").read_text(), "old test")
 
     def test_wrong_identity_or_changed_payload_refused(self):
         expected = self.identity("dev")
@@ -129,7 +149,8 @@ class ScopePackageTests(unittest.TestCase):
                 with self.assertRaises(PackageError):
                     make_package(self.site, expected)
                 path.rmdir()
-        for name in ("CNAME", ".nojekyll", ".gitattributes", ".gitignore", "bad\\path"):
+        for name in ("CNAME", ".nojekyll", ".gitattributes", ".gitignore",
+                     "publication-receipt.json", "bad\\path"):
             path = self.site / name
             path.write_text("invalid")
             with self.assertRaises(PackageError):
