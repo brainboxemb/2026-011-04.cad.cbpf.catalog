@@ -34,9 +34,14 @@ def profiles():
     return expected
 
 
-def verify_known_profile(backend, candidate, reference, expected_profiles, used):
+def verify_known_profile(backend, candidate, reference, expected_profiles, used,
+                         *, guide_lift_mm=0):
     actual, original = asdict(candidate), asdict(reference)
-    matches = [name for name, expected in expected_profiles.items()
+    actual_profiles = dict(expected_profiles)
+    if guide_lift_mm:
+        actual_profiles["festool-guide"] = guide_expectation(
+            "festool", 800, x=321.9, z=18+guide_lift_mm)
+    matches = [name for name, expected in actual_profiles.items()
                if matches_profile_bounds(actual, expected)]
     if not matches:
         return None
@@ -48,7 +53,7 @@ def verify_known_profile(backend, candidate, reference, expected_profiles, used)
         evidence = verify_worktop_pair(backend, candidate, reference, expected)
     else:
         evidence = {"kind": "independent_profile", "profile": name,
-                    "candidate": observe_profile(backend, actual, expected, volume_tolerance=0.05),
+                    "candidate": observe_profile(backend, actual, actual_profiles[name], volume_tolerance=0.05),
                     "reference": observe_profile(backend, original, expected, volume_tolerance=0.05)}
     used.add(name)
     return evidence

@@ -23,6 +23,20 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, three rear hooks and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. The equivalent developed blank passes all seven affected full CI variants and exact independent geometry comparison; true post-fold trim remains open in CBPF #413. Separate end keepers removed at maintainer request; verify longitudinal slip at the three hook connections, actual blade clearance, print fit and fasteners; no DEV merge before visual review.
+
+- #492 / Change 0183: provide an owner-only manual release preview, automatic exact MAIN source/build selection and deterministic ZIP. Change 0182 passed permanent DEV build 49580938010 and full qualification 49580967516. Production publication and licensing remain separate.
+
+- #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
+
+- #485 / Change 0176: design a standalone straight rail support under the right extension; preserve the undecided plank joint and existing left corners. Review geometry before assembly integration.
+
+- #483 / Change 0175: close the MFT corner bracket for flat PETG printing. Retain the rail interfaces and provide 45-degree fastener access roofs. Qualify the bracket and both consuming assemblies; review TEST and physical slicer fit.
+
+- #455 / Change 0174: verify straight vertical bridge insertion with stationary rails; check conditional retention by the acrylic and jaws. Keep the two other clamp variants unchanged. Review TEST before DEV integration.
+
+- #455 / Change 0170: retain top and longitudinal side guides; add a transverse YZ-profile side guide for comparison on TEST. Verify all three variants; no permanent integration requested.
+
 - #455 / Step0047 / Change 0168: publish the verified top-guide Acrylic Letter Clamp as WIP/Low. Pin latest accepted S159, run all catalog cases and module tests, then ordinary and independent DEV checks and normal MAIN promotion. The side-guide alternative, physical fit and final rounds remain separate open work.
 
 - #468 / Change 0169: restore the failed DEV title checks using readable Bus Print titles only. Verify DEV and #472 promotion before publishing the accepted classification and generation indicators.

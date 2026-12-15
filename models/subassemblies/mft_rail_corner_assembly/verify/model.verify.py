@@ -53,7 +53,7 @@ def test_rail_length_and_fit(model: NativeModelProbe) -> None:
         bracket, insert = state.part("Corner bracket"), state.part("Corner insert")
         near(bracket.maximum[2], 0)
         near(bracket.minimum[2], -33)
-        near(bracket.volume, 49683.07342572093, 0.05)
+        near(bracket.volume, 58804.35659717896, 0.05)
         near(insert.minimum[2], -26.8)
         near(insert.volume, 6544.030830062914, 0.05)
         bracket.require_bores([
@@ -201,15 +201,13 @@ def _check_original_assembly_reference(model: NativeModelProbe) -> None:
                 "tolerance": 0.05, "spacing": 0.25,
                 "measure_regions": False,
             })
-            if isclose(candidate.volume_mm3, 49683.07342572093, abs_tol=0.05, rel_tol=0):
-                # The present bracket has the approved Ø14 x 5 driver opening;
-                # no historical-identical assertion for that changed design.
-                near(reference.volume_mm3 - candidate.volume_mm3, pi * 7**2 * 5, 0.05)
+            if isclose(candidate.volume_mm3, 58804.35659717896, abs_tol=0.05, rel_tol=0):
+                # Change 0175 replaces the original open gussets with
+                # a closed corner and tapered fastener access.
+                near(reference.volume_mm3, 50452.76362585045, 0.05)
+                near(candidate.volume_mm3 - reference.volume_mm3, 8351.59297132851, 0.05)
                 assert comparison["identical"] is False
-                model.edits[-1]["checks"].append(
-                    _check_driver_access(model.backend, candidate, reference),
-                )
-                kind = "approved_bracket_driver_access_delta"
+                kind = "approved_closed_corner_delta"
             else:
                 verify_comparison(comparison, REFERENCE)
                 kind = "original_unchanged_assembly_body"
@@ -220,43 +218,3 @@ def _check_original_assembly_reference(model: NativeModelProbe) -> None:
         assert not remaining
 
 
-def _check_driver_access(backend, candidate, reference):
-    """Locate the additional cylindrical wall and its two cap-area losses."""
-    radius = 7
-    depth = 5
-    tolerance = 0.0001
-    current = query(backend, "model.faces", {"body": candidate.name})["faces"]
-    original = query(backend, "model.faces", {"body": reference.name})["faces"]
-
-    def driver_walls(faces):
-        return [
-            face for face in faces if (cylinder := face.get("cylinder"))
-            and isclose(cylinder["radius"], radius, rel_tol=0, abs_tol=tolerance)
-            and all(isclose(a, b, rel_tol=0, abs_tol=tolerance)
-                    for a, b in zip(cylinder["origin"][:2], (20, 20), strict=True))
-            and isclose(abs(cylinder["axis"][2]), 1, rel_tol=0, abs_tol=tolerance)
-        ]
-
-    walls = driver_walls(current)
-    assert walls and not driver_walls(original)
-    area = sum(face["area"] for face in walls)
-    near(area, 2 * pi * radius * depth, 0.05)
-    # The lower gusset extends from world Z=-27 to -22. The
-    # weighted axial centroid must be at its midpoint.
-    center_z = sum(face["area"] * face["centroid"][2] for face in walls) / area
-    near(center_z, -24.5, 0.01)
-
-    def planar_area(faces, z, sign):
-        return sum(
-            face["area"] for face in faces if face.get("plane_normal") is not None
-            and isclose(face["plane_normal"][2], sign, rel_tol=0, abs_tol=tolerance)
-            and isclose(face["centroid"][2], z, rel_tol=0, abs_tol=tolerance)
-        )
-
-    losses = []
-    for z, sign in ((-27, -1), (-22, 1)):
-        loss = planar_area(original, z, sign) - planar_area(current, z, sign)
-        near(loss, pi * radius**2, 0.05)
-        losses.append({"z_mm": z, "normal_z": sign, "removed_area_mm2": loss})
-    return {"kind": "localized_driver_access", "center_mm": [20, 20, center_z],
-            "radius_mm": radius, "wall_area_mm2": area, "cap_losses": losses}

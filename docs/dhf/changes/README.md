@@ -183,3 +183,22 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Flat acrylic letter clamp (WIP) | [0168-acrylic-letter-clamp.md](0168-acrylic-letter-clamp.md) |
 
 | Restore catalog publication after Bus Print title failures | [0169-restore-catalog-publication.md](0169-restore-catalog-publication.md) |
+
+| Compare side-mounted dovetail guides | [0170-acrylic-side-dovetail.md](0170-acrylic-side-dovetail.md) |
+
+| Insert the acrylic clamp bridge vertically | [0174-acrylic-vertical-bridge.md](0174-acrylic-vertical-bridge.md) |
+
+| Print the MFT corner bracket flat without supports | [0175-mft-support-free-corner.md](0175-mft-support-free-corner.md) |
+
+| Add a straight MFT right support | [0176-mft-right-support.md](0176-mft-right-support.md) |
+
+| Retain inward-inserted acrylic jaws | [0177-acrylic-inward-jaw-stop.md](0177-acrylic-inward-jaw-stop.md) |
+
+| Park the acrylic letter clamp owner | [0179-park-acrylic-letter-clamp.md](0179-park-acrylic-letter-clamp.md) |
+
+| Add a removable MFT rail fence | [0178-mft-rail-fence.md](0178-mft-rail-fence.md) |
+| Refresh DEV inventory when parking a model | [0180-parked-model-publication.md](0180-parked-model-publication.md) |
+
+| Prepare complete assembly release packages from MAIN | [0182-release-assemblies.md](0182-release-assemblies.md) |
+
+| Prepare a model release from an explicit owner request | [0183-manual-release-preview.md](0183-manual-release-preview.md) |

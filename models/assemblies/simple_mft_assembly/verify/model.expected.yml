@@ -48,12 +48,12 @@ assembly:
       parent_definition: "SimpleMFTAssembly"
       no_children: true
       frame:
-        origin: [321.9, 0, 18]
+        origin: [321.9, 0, 26.5]
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [321.9, -400, 18]
-      maximum: [506.09999999999997, 400, 28.5]
+      minimum: [321.9, -400, 26.5]
+      maximum: [506.09999999999997, 400, 37]
       volume_mm3: 357418.95999999996
       closed: true
       material: "Aluminium"
@@ -93,9 +93,9 @@ assembly:
       material: "Galvanized steel"
       density_g_cm3: 7.85
       color: "#9EA6AA"
-    - label: "Left rail"
+    - label: "Left rail lower"
       definition: "MountingRailM8"
-      definition_key: "left_rail"
+      definition_key: "left_section"
       parent_definition: "SimpleMFTAssembly"
       no_children: true
       frame:
@@ -104,12 +104,46 @@ assembly:
         "y": [0, 1, 0]
         z: [-1, 0, 0]
       minimum: [-402.5, -259.5, -27]
-      maximum: [-384.5, 259.5, 0]
-      volume_mm3: 40598.85449099919
+      maximum: [-384.5, 0, 0]
+      volume_mm3: 20410.90615091673
       closed: true
       material: "Galvanized steel"
       density_g_cm3: 7.85
       color: "#9EA6AA"
+    - label: "Left rail upper"
+      definition: "MountingRailM8"
+      definition_key: "left_section"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, 259.5, -13.5]
+        x: [0, 0, -1]
+        "y": [0, -1, 0]
+        z: [-1, 0, 0]
+      minimum: [-402.5, 0, -27]
+      maximum: [-384.5, 259.5, 0]
+      volume_mm3: 20410.90615091673
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Left rail coupler"
+      definition: "MFTRailStraightCoupler"
+      definition_key: "left_coupler"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, 0, -33]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5, -60, -33]
+      maximum: [-379.5, 60, 0]
+      volume_mm3: 31634.697790227063
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
     - label: "Bench dog"
       definition: "FlexBenchDog"
       definition_key: "dog"
@@ -126,7 +160,7 @@ assembly:
       closed: true
     - label: "Lower left bracket"
       definition: "MFTRailCornerBracket"
-      definition_key: "lower_bracket"
+      definition_key: "corner_bracket"
       frame:
         origin: [-384.5, -259.5, -33]
         x: [1, 0, 0]
@@ -134,7 +168,7 @@ assembly:
         z: [0, 0, 1]
       minimum: [-402.5, -277.5, -33]
       maximum: [-309.5, -184.5, 0]
-      volume_mm3: 49683.07342572093
+      volume_mm3: 58804.35659717896
       material: "PETG prototype"
       density_g_cm3: 1.27
       color: "#30343B"
@@ -160,7 +194,7 @@ assembly:
       no_children: true
     - label: "Upper left bracket"
       definition: "MFTRailCornerBracket"
-      definition_key: "upper_bracket"
+      definition_key: "corner_bracket"
       frame:
         origin: [-384.5, 259.5, -33]
         x: [0, -1, 0]
@@ -168,7 +202,7 @@ assembly:
         z: [0, 0, 1]
       minimum: [-402.5, 184.5, -33]
       maximum: [-309.5, 277.5, 0]
-      volume_mm3: 49683.07342572093
+      volume_mm3: 58804.35659717896
       material: "PETG prototype"
       density_g_cm3: 1.27
       color: "#30343B"
@@ -192,6 +226,176 @@ assembly:
       closed: true
       parent_definition: "SimpleMFTAssembly"
       no_children: true
+    - label: "Lower seam support"
+      definition: "MFTRailSupportBracket"
+      definition_key: "seam_support"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [365.5, -259.5, -33]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [365.5, -277.5, -33]
+      maximum: [440.5, -224.5, 0]
+      volume_mm3: 56659.98315766949
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Upper seam support"
+      definition: "MFTRailSupportBracket"
+      definition_key: "seam_support"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [440.5, 259.5, -33]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [365.5, 224.5, -33]
+      maximum: [440.5, 277.5, 0]
+      volume_mm3: 56659.98315766949
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Fence rail"
+      definition: "MountingRailM8"
+      definition_key: "fence_rail"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [-498.9, 264, 18]
+        x: [0, -1, 0]
+        "y": [1, 0, 0]
+        z: [0, 0, 1]
+      minimum: [-498.9, 250.5, 18]
+      maximum: [501.1, 277.5, 36]
+      volume_mm3: 70359.78739199738
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Fence cap"
+      definition: "MFTFenceCap"
+      definition_key: "fence_cap"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [251.1, 264, 18]
+        x: [0, -1, 0]
+        "y": [1, 0, 0]
+        z: [0, 0, 1]
+      minimum: [251.1, 250.5, 19.55]
+      maximum: [501.1, 277.5, 26]
+      volume_mm3: 39212.5
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Fence saddle 1"
+      definition: "MFTFenceSaddle"
+      definition_key: "fence_saddle"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [-290, 277.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-315, 269, -25]
+      maximum: [-265, 297.5, 41]
+      volume_mm3: 49251.00916045553
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Fence saddle 2"
+      definition: "MFTFenceSaddle"
+      definition_key: "fence_saddle"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [-40, 277.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-65, 269, -25]
+      maximum: [-15, 297.5, 41]
+      volume_mm3: 49251.00916045553
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Fence saddle 3"
+      definition: "MFTFenceSaddle"
+      definition_key: "fence_saddle"
+      parent_definition: "SimpleMFTAssembly"
+      no_children: true
+      frame:
+        origin: [210, 277.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [185, 269, -25]
+      maximum: [235, 297.5, 41]
+      volume_mm3: 49251.00916045553
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Fence stop"
+      definition: "MFTFenceStop"
+      definition_key: "fence_stop"
+      parent_definition: "MFTFenceStopAssembly"
+      no_children: true
+      frame:
+        origin: [-100, 250.5, 18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-130, 230.5, 18]
+      maximum: [-70, 267, 42]
+      volume_mm3: 37139.57856283387
+      closed: true
+      material: "PETG stop prototype"
+      density_g_cm3: 1.27
+      color: "#287CBA"
+    - label: "Fence stop nut"
+      definition: "MFTFenceStopNut"
+      definition_key: "stop_nut"
+      parent_definition: "MFTFenceStopAssembly"
+      no_children: true
+      frame:
+        origin: [-100, 250.5, 18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-106.5, 254.5, 27.9]
+      maximum: [-93.5, 267.5, 34.4]
+      volume_mm3: 755.233878705511
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Fence stop screw"
+      definition: "MFTFenceStopScrew"
+      definition_key: "stop_screw"
+      parent_definition: "MFTFenceStopAssembly"
+      no_children: true
+      frame:
+        origin: [-100, 250.5, 18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-112, 249, 26]
+      maximum: [-88, 273, 50]
+      volume_mm3: 4423.362456254428
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
   contacts: []
 
 parameters:

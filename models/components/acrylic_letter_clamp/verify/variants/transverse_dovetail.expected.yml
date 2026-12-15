@@ -1,0 +1,132 @@
+# Independent CadQuery reference: verify/reference/transverse_dovetail_reference.py.
+tolerance_mm: 0.0001
+tolerance_mm3: 0.05
+unordered_bodies: true
+assembly:
+  placements:
+    - label: Right Rail
+      definition: TransverseSideRail
+      definition_key: side_rail
+      closed: true
+      minimum: [24, -28, -3.2]
+      maximum: [35.2, 28, 13.5]
+      volume_mm3: 3268.7691881040464
+      frame: {origin: [0, 0, 0], x: [1, 0, 0], "y": [0, 1, 0], z: [0, 0, 1]}
+    - label: Left Rail
+      definition: TransverseSideRail
+      definition_key: side_rail
+      closed: true
+      minimum: [-35.2, -28, -3.2]
+      maximum: [-24, 28, 13.5]
+      volume_mm3: 3268.7691881040464
+      frame: {origin: [0, 0, 0], x: [-1, 0, 0], "y": [0, -1, 0], z: [0, 0, 1]}
+    - label: Center Bridge
+      definition: TransverseBridge
+      closed: true
+      minimum: [-28.8, -14.431193869821788, 10]
+      maximum: [28.8, 14.431193869821788, 13]
+      volume_mm3: 2231.2980102630822
+      frame: {origin: [0, 0, 0], x: [1, 0, 0], "y": [0, 1, 0], z: [0, 0, 1]}
+    - label: Right Jaw
+      definition: TransverseClampJaw
+      definition_key: jaw
+      closed: true
+      minimum: [28, -27, 5]
+      maximum: [35.2, 27, 18.2]
+      volume_mm3: 2392.8860397745066
+      frame: {origin: [0, 0, 0], x: [1, 0, 0], "y": [0, 1, 0], z: [0, 0, 1]}
+    - label: Left Jaw
+      definition: TransverseClampJaw
+      definition_key: jaw
+      closed: true
+      minimum: [-35.2, -27, 5]
+      maximum: [-28, 27, 18.2]
+      volume_mm3: 2392.8860397745066
+      frame: {origin: [0, 0, 0], x: [-1, 0, 0], "y": [0, -1, 0], z: [0, 0, 1]}
+    - label: Wooden Slat
+      definition: WoodenSlat
+      closed: true
+      minimum: [-30, -50, 0]
+      maximum: [30, 50, 10]
+      volume_mm3: 60000
+      frame: {origin: [0, 0, 0], x: [1, 0, 0], "y": [0, 1, 0], z: [0, 0, 1]}
+    - label: Acrylic Character
+      definition: AcrylicCharacter
+      closed: true
+      minimum: [-30, -26.885465505693237, 13]
+      maximum: [30, 26.885465505693237, 16]
+      volume_mm3: 6370.832763209781
+      frame: {origin: [0, 0, 0], x: [0, 1, 0], "y": [-1, 0, 0], z: [0, 0, 1]}
+  contacts: []
+parameters:
+  wood_width_mm: {unit: mm, value: 60}
+  wood_thickness_mm: {unit: mm, value: 10}
+  wood_length_mm: {unit: mm, value: 100}
+  clamp_length_mm: {unit: mm, value: 56}
+  side_wall_mm: {unit: mm, value: 5}
+  dovetail_side_clearance_mm: {unit: mm, value: 0.24}
+  brace_station_mm: {unit: mm, value: 10}
+  wall_mm: {unit: mm, value: 3}
+  underlap_mm: {unit: mm, value: 4}
+  opening_side_margin_mm: {unit: mm, value: 6}
+  brace_width_mm: {unit: mm, value: 6}
+  clip_pad_length_mm: {unit: mm, value: 8}
+  acrylic_thickness_mm: {unit: mm, value: 3}
+  character_offset_mm: {unit: mm, value: 0}
+  fillet_radius_mm: {unit: mm, value: 0.2}
+edits:
+  - name: side_wall_mm
+    value: 6
+    placement_changes:
+      Right Rail:
+        maximum: [36.2, 28, 13.5]
+        volume_mm3: 3787.8268519326125
+      Left Rail:
+        minimum: [-36.2, -28, -3.2]
+        volume_mm3: 3787.8268519326125
+      Right Jaw:
+        maximum: [36.2, 27, 18.2]
+        volume_mm3: 2835.2557034107463
+      Left Jaw:
+        minimum: [-36.2, -27, 5]
+        volume_mm3: 2835.2557034107463
+  - name: side_wall_mm
+    value: 5
+    placement_changes: {}
+  - name: fillet_radius_mm
+    value: 0.15
+    placement_changes:
+      Right Rail:
+        volume_mm3: 3271.180085171538
+      Left Rail:
+        volume_mm3: 3271.180085171538
+      Center Bridge:
+        minimum: [-28.8, -14.448395402366343, 10]
+        maximum: [28.8, 14.448395402366343, 13]
+        volume_mm3: 2233.503351241093
+      Right Jaw:
+        minimum: [28, -27, 5]
+        volume_mm3: 2394.4127818787306
+      Left Jaw:
+        minimum: [-35.2, -27, 5]
+        volume_mm3: 2394.4127818787306
+  - name: fillet_radius_mm
+    value: 0.2
+    placement_changes: {}
+  - name: dovetail_side_clearance_mm
+    value: 0.16
+    placement_changes:
+      Right Jaw:
+        volume_mm3: 2412.959639696621
+      Left Jaw:
+        volume_mm3: 2412.959639696621
+  - name: dovetail_side_clearance_mm
+    value: 0.32
+    placement_changes:
+      Right Jaw:
+        volume_mm3: 2372.8124398523905
+      Left Jaw:
+        volume_mm3: 2372.8124398523905
+  - name: dovetail_side_clearance_mm
+    value: 0.24
+    placement_changes: {}
