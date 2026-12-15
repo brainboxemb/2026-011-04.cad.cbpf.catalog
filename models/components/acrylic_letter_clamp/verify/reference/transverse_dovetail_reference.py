@@ -38,40 +38,34 @@ def male(x, y, clearance):
     ]).close()
 
 
-def loft(points0, points1, z0, z1):
-    return (cq.Workplane("XY", origin=(0, 0, z0)).polyline(points0).close()
-            .workplane(offset=z1-z0).polyline(points1).close().loft(ruled=True))
+def bridge_outline():
+    """Plan dimensions of the constant-section X bridge."""
+    t = 3 * math.sqrt(2)
+    quadrant = [(t, 0), (10, 7), (23.8, 7), (28.8, 5.5),
+                (28.8, 14.5), (23.8, 13), (10, 13), (0, t)]
+    upper = quadrant + [(-x, y) for x, y in reversed(quadrant[:-1])]
+    return upper + [(x, -y) for x, y in reversed(upper[1:-1])]
 
 
 def rail_and_bridge(side_wall, radius):
-    # Independent plan outline and through sockets, starting from the original stock.
-    mouth = 30.2 + side_wall
     rail = stock(side_wall).intersect(box(24, 40, -28, 28, -4, 14))
     for y in (-20, 0, 20):
-        rail = rail.cut(female(mouth + 1, y).extrude(-(side_wall + 1)))
+        rail = rail.cut(female(31.2 + side_wall, y).extrude(-(side_wall + 1)))
     for y in (-10, 10):
-        lower = [(23.6, y-2.72), (29.08, y-4.28),
-                 (29.08, y+4.28), (23.6, y+2.72)]
-        upper = [(22.52, y-3.23), (27.72, y-4.79),
-                 (27.72, y+4.79), (22.52, y+3.23)]
-        rail = rail.cut(loft(lower, upper, 9.8, 13.2))
-    t = 3 * math.sqrt(2)
-    # The crossing keeps its diagonal slopes. The two end sections
-    # retain the inclined double-dovetail profile.
-    def profile(z):
-        inner = 7 + .15*(13-z)
-        outer = 13 - .15*(13-z)
-        near = t + (10-t)*inner/7.45
-        far = 10*(outer-t)/(12.55-t)
-        root = 23.8 - .4*(z-10)
-        end = 28.8 - .4*(z-10)
-        quadrant = [(t,0),(near,inner),(root,inner),(end,inner-1.5),
-                    (end,outer+1.5),(root,outer),(far,outer),(0,t)]
-        upper = quadrant + [(-x,y) for x,y in reversed(quadrant[:-1])]
-        return upper + [(x,-y) for x,y in reversed(upper[1:-1])]
-
-    bridge = loft(profile(10), profile(13), 10, 13)
+        socket = [(23.6, y-3.2), (29.0, y-4.76),
+                  (29.0, y+4.76), (23.6, y+3.2)]
+        rail = rail.cut(cq.Workplane("XY", origin=(0, 0, 9.8))
+                        .polyline(socket).close().extrude(3.4))
+    bridge = (cq.Workplane("XY", origin=(0, 0, 10))
+              .polyline(bridge_outline()).close().extrude(3))
     return rail.edges().fillet(radius), bridge.edges().fillet(radius)
+
+
+def bridge_envelope(radius, travel):
+    """Bound the bridge through its entire vertical insertion."""
+    return (cq.Workplane("XY", origin=(0, 0, 10))
+            .polyline(bridge_outline()).close().extrude(3 + travel)
+            .edges("|Z").fillet(radius))
 
 
 def jaw(side_wall, radius, clearance=0.24):
@@ -133,18 +127,30 @@ def check(side_wall, radius, clearance=0.24):
         for nb, b in parts[i+1:]:
             assert abs(a.intersect(b).val().Volume()) <= 1e-7, (na, nb)
     fixed = (rail, left_rail, bridge, wood, acrylic, left)
-    # The rails close while the bridge is lowered, before fitting the letter.
+    # Insert vertically between stationary rails. The profile with only
+    # vertical rounds bounds the fully rounded bridge, including concave
+    # corners, and its extrusion bounds every intermediate Z position.
+    envelope = bridge_envelope(radius, 0)
+    sweep = bridge_envelope(radius, 10)
+    assert abs(bridge.cut(envelope).val().Volume()) <= 1e-7
+    assert abs(bridge.translate((0, 0, 10)).cut(sweep).val().Volume()) <= 1e-7
+    for part in (rail, left_rail, wood):
+        assert abs(sweep.intersect(part).val().Volume()) <= 1e-7
     for offset in (10, 6, 4, 3, 2, 1, .5, 0):
-        moving = (rail.translate((.4*offset, 0, 0)),
-                  left_rail.translate((-.4*offset, 0, 0)),
-                  bridge.translate((0, 0, offset)), wood)
-        for i, a in enumerate(moving):
-            for b in moving[i+1:]:
-                assert abs(a.intersect(b).val().Volume()) <= 1e-7
-    assert rail.translate((1, 0, 0)).intersect(bridge).val().Volume() > .01
-    assert bridge.translate((0, 0, 1)).intersect(rail).val().Volume() > .01
-    assert bridge.translate((0, 0, 1)).intersect(left_rail).val().Volume() > .01
+        for part in (rail, left_rail, wood):
+            assert abs(bridge.translate((0, 0, offset)).intersect(part).val().Volume()) <= 1e-7
+    for sign, part in ((1, rail), (-1, left_rail)):
+        assert part.translate((sign, 0, 0)).intersect(bridge).val().Volume() > .01
+        # The bare bridge is deliberately removable vertically.
+        assert abs(bridge.translate((0, 0, 1)).intersect(part).val().Volume()) <= 1e-7
     assert bridge.translate((0, 0, 1)).intersect(acrylic).val().Volume() > .01
+    # With the H and both jaws held in their nominal XY positions, the
+    # letter has 0.2 mm lift clearance; the jaws stop additional lift.
+    for jaw_part in (right, left):
+        assert abs(acrylic.translate((0, 0, .2)).intersect(jaw_part).val().Volume()) <= 1e-7
+        assert acrylic.translate((0, 0, .21)).intersect(jaw_part).val().Volume() > .01
+    for part in (rail, left_rail, right, left, wood):
+        assert abs(bridge.translate((0, 0, .2)).intersect(part).val().Volume()) <= 1e-7
     for offset in (10, 6, 4, 3, 2, 1, .5, 0):
         moved = right.translate((offset, 0, 0))
         for part in fixed:
