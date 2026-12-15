@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from cad_model_build.config import load_project
 from cad_model_build.plan import plan_digest, resolve_plan
@@ -289,6 +290,24 @@ class MainAssemblyReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ReleaseError, "invalid stable release version"):
             self.publish_selected(version="1.0.0-exp.1")
         self.assertEqual(self.remote_refs(), before)
+
+    def test_stable_release_rechecks_source_after_package_assembly(self):
+        self.release_remote()
+
+        def move_main_after_assembly(**kwargs):
+            package = assemble_main_release(**kwargs)
+            self.git("switch", "main")
+            (self.repo / "LICENSE").write_text("new source")
+            self.commit("main advanced")
+            self.git("push", "origin", "main")
+            self.git("switch", "build")
+            return package
+
+        with patch("cad_model_ci.release_publish.assemble_main_release",
+                   side_effect=move_main_after_assembly):
+            with self.assertRaisesRegex(ReleaseError, "MAIN changed during"):
+                self.publish_selected()
+        self.assertNotIn("refs/heads/release", self.remote_refs())
 
     def test_stable_release_rejects_version_collision(self):
         self.release_remote()
