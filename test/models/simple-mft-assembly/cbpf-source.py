@@ -47,9 +47,11 @@ FENCE_LENGTH_MM = 700
 FENCE_START_X_MM = -WORKTOP_WIDTH_MM / 2
 FENCE_EDGE_Y_MM = WORKTOP_DEPTH_MM / 2
 FENCE_STATIONS_MM = (112.5, 362.5, 612.5)
-FENCE_SADDLE_WIDTH_MM = 40
-FENCE_SADDLE_WALL_MM = 6
-FENCE_HOOK_TOP_MM = 4
+FENCE_SADDLE_WIDTH_MM = 50
+FENCE_SADDLE_WALL_MM = 12
+FENCE_RIB_PROJECTION_MM = 8
+FENCE_RIB_LAND_MM = 3
+FENCE_HOOK_TOP_MM = 5
 FENCE_HOOK_REACH_MM = 8.5
 FENCE_HOOK_RETURN_MM = 4
 FENCE_HOOK_DEPTH_MM = 4.5
@@ -113,7 +115,32 @@ class MFTFenceSaddle:
                 Close(),
             ])
         body = section.extrude(FENCE_SADDLE_WIDTH_MM, dir=Direction.BOTH)
+        body = self._stiffening_ribs(body, wall, top + FENCE_HOOK_TOP_MM + 25)
         return self._side_slot(body, wall)
+
+    def _stiffening_ribs(self, body, wall, height):
+        """Two outer ribs leave the central washer and tool corridor open."""
+        edge = half(FENCE_SADDLE_WIDTH_MM)
+        rib = FENCE_RIB_PROJECTION_MM
+        land = FENCE_RIB_LAND_MM
+        # XY cross-section, viewed down the upright:
+        #      ___                       ___
+        #     |   \\_____________________/   |  outside
+        #     |_____________________________|  rail-facing web
+        #     The diagonal is 45 degrees in the +X print direction.
+        # Overlap the web by 1 mm to make the joined construction explicit.
+        for sign, name in ((-1, "Left"), (1, "Right")):
+            with Sketch(f"{name} reinforcing rib", plane=Plane.XY, offset=-25) as rib_section:
+                Path2D([
+                    Start(sign * edge, wall - 1),
+                    LineTo(sign * edge, wall + rib),
+                    LineTo(sign * (edge - land), wall + rib),
+                    LineTo(sign * (edge - land - rib), wall),
+                    Down(1),
+                    Close(),
+                ])
+            body = body + rib_section.extrude(height)
+        return body
 
     def _side_slot(self, body, wall):
         # The round slot ends retain the M8 clearance. Two tangent
