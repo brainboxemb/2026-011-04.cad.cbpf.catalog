@@ -187,3 +187,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Compare side-mounted dovetail guides | [0170-acrylic-side-dovetail.md](0170-acrylic-side-dovetail.md) |
 
 | Insert the acrylic clamp bridge vertically | [0174-acrylic-vertical-bridge.md](0174-acrylic-vertical-bridge.md) |
+
+| Print the MFT corner bracket flat without supports | [0175-mft-support-free-corner.md](0175-mft-support-free-corner.md) |
