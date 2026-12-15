@@ -49,7 +49,7 @@ def publish_request(repo: Path, expected_sha: str) -> str:
         raise ReleaseError("EXP request has not been accepted at the current remote head")
     return publish_experiment(
         repo=repo, source_sha=request["source_sha"], build_sha=request["build_sha"],
-        owner_id=request["owner"], version=request["version"],
+        owner_id=request["owner"], version=request["version"], request_sha=expected_sha,
     )
 
 
