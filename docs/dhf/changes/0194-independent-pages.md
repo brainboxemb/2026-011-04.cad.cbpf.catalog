@@ -101,3 +101,15 @@ attempt, artifact and manifest hash. Reject older runs and different evidence
 for the same attempt, including after a competing push. The local caller
 supplies simulated authenticated identities; GitHub authentication and live
 routing are not enabled in this change.
+
+## Fourth checkpoint
+
+Source 524143ca passed regular EXP CI 49644172861 and pilot 49644172932,
+including independent PR scopes and publication-order checks.
+Add the trusted GitHub resolver for permanent renderer runs and owner-authorized
+same-repository DEV PR reviews. It derives the destination from exact workflow,
+run, attempt, current PR and artifact API metadata. It requires a successful
+renderer job and artifact-upload step independently of TEST verification status.
+Reject ambiguous, foreign or stale requests. Bind the manifest to the resolved
+scope, review number and renderer SHA. Test with independent API response
+fixtures; no write-enabled workflow is activated in EXP.

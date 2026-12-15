@@ -150,7 +150,12 @@ def _receipt(expected: dict, source_ref: str, manifest: dict, run: dict) -> dict
 
 
 def _require_order(repo: Path, expected: dict, receipt: dict) -> Path:
-    path = repo.joinpath(*destination_parts(expected), RECEIPT)
+    directory = repo
+    for part in destination_parts(expected):
+        directory = directory / part
+        if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
+            raise ScopePublishError("invalid previous publication directory")
+    path = directory / RECEIPT
     if path.is_symlink():
         raise ScopePublishError("invalid previous publication receipt")
     if not path.exists():
