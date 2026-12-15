@@ -1710,7 +1710,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Walls",
+        "name": "Closed corner stock",
         "plane": "XY"
       }
     },
@@ -1731,8 +1731,12 @@
             5
           ],
           [
-            5,
+            50,
             5
+          ],
+          [
+            5,
+            50
           ],
           [
             5,
@@ -1760,250 +1764,87 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "sketch.inspect",
       "params": {
-        "name": "Top gusset",
-        "plane": "XY"
+        "sketch": 50
       }
     },
     {
-      "command": "sketch.line",
+      "command": "model.edges",
       "params": {
-        "points": [
-          [
-            0,
-            0
-          ],
-          [
-            55,
-            0
-          ],
-          [
-            0,
-            55
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 52,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 5
+        "body": "Body5"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body6"
+        "body": "Body5"
       }
     },
     {
-      "command": "sketch.create",
+      "command": "model.edges",
       "params": {
-        "name": "HolePoint3",
-        "plane": {
-          "face": [
-            16.109127034739885,
-            16.109127034739885,
-            0.0
-          ],
-          "body": "Body6",
-          "index": 3
-        },
-        "project_edges": false
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          20.0,
-          -20.0
-        ]
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p1"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Body6"
-        ],
-        "sketch": 54,
-        "points": [
-          "p1"
-        ],
-        "single": true,
-        "diameter": 5.5,
-        "type": "countersink",
-        "cs_diameter": 10.5,
-        "cs_angle": 90.0
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body6"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          "((27 mm + 6 mm) - 5 mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body5",
-        "tools": [
-          "Body6"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Bottom gusset",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            0,
-            0
-          ],
-          [
-            55,
-            0
-          ],
-          [
-            0,
-            55
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 58,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 5
+        "body": "Body5"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body7"
+        "body": "Body5"
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.chamfer",
       "params": {
-        "name": "HolePoint7",
-        "plane": {
-          "face": [
-            16.109127034739885,
-            16.10912703473989,
-            5.0
-          ],
-          "body": "Body7",
-          "index": 1
-        },
-        "project_edges": false
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          20.0,
-          20.0
-        ]
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p1"
+        "body": "Body5",
+        "edges": [
+          {
+            "body": "Body5",
+            "index": 0
+          },
+          {
+            "body": "Body5",
+            "index": 1
+          },
+          {
+            "body": "Body5",
+            "index": 2
+          },
+          {
+            "body": "Body5",
+            "index": 3
+          },
+          {
+            "body": "Body5",
+            "index": 4
+          },
+          {
+            "body": "Body5",
+            "index": 5
+          },
+          {
+            "body": "Body5",
+            "index": 6
+          },
+          {
+            "body": "Body5",
+            "index": 13
+          },
+          {
+            "body": "Body5",
+            "index": 15
+          },
+          {
+            "body": "Body5",
+            "index": 7
+          },
+          {
+            "body": "Body5",
+            "index": 9
+          }
         ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Body7"
-        ],
-        "sketch": 60,
-        "points": [
-          "p1"
-        ],
-        "single": true,
-        "diameter": 14.0
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body7"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          "6 mm"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body5",
-        "tools": [
-          "Body7"
-        ],
-        "keep_tools": false
+        "tangent_chain": false,
+        "distance": 0.8
       }
     },
     {
@@ -2030,16 +1871,322 @@
             -18.0
           ],
           [
-            -18.0,
+            0,
             -18.0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          -18.0
+        ],
+        "end": [
+          -18.0,
+          0
+        ],
+        "through": [
+          -12.727922061357855,
+          -12.727922061357855
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -18.0,
+            0
           ],
           [
             -18.0,
-            75.0
+            75
           ],
           [
             0.0,
-            75.0
+            75
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 53
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 53,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "6 mm"
+      }
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 53
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body6"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body6"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body6"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body6"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body6",
+        "edges": [
+          {
+            "body": "Body6",
+            "index": 0
+          },
+          {
+            "body": "Body6",
+            "index": 6
+          },
+          {
+            "body": "Body6",
+            "index": 5
+          },
+          {
+            "body": "Body6",
+            "index": 4
+          },
+          {
+            "body": "Body6",
+            "index": 3
+          },
+          {
+            "body": "Body6",
+            "index": 9
+          },
+          {
+            "body": "Body6",
+            "index": 17
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.8
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body5",
+        "tools": [
+          "Body6"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body5"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body5"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body5",
+        "edges": [
+          {
+            "body": "Body5",
+            "index": 9
+          },
+          {
+            "body": "Body5",
+            "index": 10
+          },
+          {
+            "body": "Body5",
+            "index": 11
+          },
+          {
+            "body": "Body5",
+            "index": 12
+          },
+          {
+            "body": "Body5",
+            "index": 13
+          },
+          {
+            "body": "Body5",
+            "index": 14
+          },
+          {
+            "body": "Body5",
+            "index": 15
+          },
+          {
+            "body": "Body5",
+            "index": 16
+          },
+          {
+            "body": "Body5",
+            "index": 17
+          },
+          {
+            "body": "Body5",
+            "index": 18
+          },
+          {
+            "body": "Body5",
+            "index": 19
+          },
+          {
+            "body": "Body5",
+            "index": 20
+          },
+          {
+            "body": "Body5",
+            "index": 21
+          },
+          {
+            "body": "Body5",
+            "index": 22
+          },
+          {
+            "body": "Body5",
+            "index": 23
+          },
+          {
+            "body": "Body5",
+            "index": 24
+          },
+          {
+            "body": "Body5",
+            "index": 25
+          },
+          {
+            "body": "Body5",
+            "index": 26
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.8
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Bolt tool passages",
+        "plane": {
+          "origin": [
+            0,
+            5.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            5.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            19.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            19.5,
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            12.5,
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            5.5,
+            "((((6 mm + 13.5 mm) + 3 mm) + 5.5 mm) - 5.5 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            55.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            69.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            69.5,
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            62.5,
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            55.5,
+            "((((6 mm + 13.5 mm) + 3 mm) + 55.5 mm) - 55.5 mm)"
           ]
         ],
         "closed": true
@@ -2052,90 +2199,117 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 64,
-        "direction": "positive",
-        "operation": "new",
-        "distance": "6 mm"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "Body8"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body8"
-      }
-    },
-    {
-      "command": "solid.fillet",
-      "params": {
-        "body": "Body8",
-        "edges": [
-          {
-            "body": "Body8",
-            "index": 6
-          }
-        ],
-        "tangent_chain": false,
-        "radius": 18.0,
-        "fit": "exact"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body5",
-        "tools": [
-          "Body8"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
+        "sketch": 58,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": 75,
         "targets": [
           "Body5"
-        ],
-        "position": [
-          12.5,
-          5.0,
-          "(6 mm + 13.5 mm)"
-        ],
-        "direction": [
-          0.0,
-          -1.0,
-          0.0
-        ],
-        "diameter": 8.5,
-        "depth": 5.0
+        ]
       }
     },
     {
-      "command": "timeline.inspect",
+      "command": "document.inspect",
       "params": {
-        "feature": 68
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
       }
     },
     {
-      "command": "solid.pattern.rectangular",
+      "command": "sketch.create",
       "params": {
-        "alignment": "right",
-        "reversed": false,
-        "count1": 2,
-        "spacing1": 50.0,
-        "dir1": [
-          1.0,
-          0.0,
-          0.0
+        "name": "Bolt tool passages (2)",
+        "plane": {
+          "origin": [
+            5.0,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            5.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            19.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            19.5,
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            12.5,
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            5.5,
+            "((((6 mm + 13.5 mm) + 3 mm) + 5.5 mm) - 5.5 mm)"
+          ]
         ],
-        "features": [
-          "Hole3"
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            55.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            69.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            69.5,
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            62.5,
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            55.5,
+            "((((6 mm + 13.5 mm) + 3 mm) + 55.5 mm) - 55.5 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 60,
+        "direction": "positive",
+        "operation": "cut",
+        "distance": 75,
+        "targets": [
+          "Body5"
         ]
       }
     },
@@ -2146,23 +2320,72 @@
           "Body5"
         ],
         "position": [
-          5.0,
           12.5,
+          0.0,
           "(6 mm + 13.5 mm)"
         ],
         "direction": [
-          -1.0,
           0.0,
+          1.0,
           0.0
         ],
         "diameter": 8.5,
+        "type": "countersink",
+        "cs_diameter": 9.3,
+        "cs_angle": 90.0,
         "depth": 5.0
       }
     },
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 70
+        "feature": 62
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 50.0,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Hole1"
+        ]
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body5"
+        ],
+        "position": [
+          0.0,
+          12.5,
+          "(6 mm + 13.5 mm)"
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "diameter": 8.5,
+        "type": "countersink",
+        "cs_diameter": 9.3,
+        "cs_angle": 90.0,
+        "depth": 5.0
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 64
       }
     },
     {
@@ -2178,7 +2401,102 @@
           0.0
         ],
         "features": [
-          "Hole4"
+          "Hole2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Driver and screw seat",
+        "plane": {
+          "origin": [
+            20.0,
+            20.0,
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            7.4,
+            0
+          ],
+          [
+            7.0,
+            0.4
+          ],
+          [
+            7.0,
+            "(0.4 mm + ((((27 mm + 6 mm) - 5 mm) - 1.75 mm) - 0.4 mm))"
+          ],
+          [
+            2.75,
+            "((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm)"
+          ],
+          [
+            2.75,
+            "(((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm) + (((27 mm + 6 mm) - 0.4 mm) - ((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm)))"
+          ],
+          [
+            3.15,
+            "(27 mm + 6 mm)"
+          ],
+          [
+            3.15,
+            "((27 mm + 6 mm) + 1 mm)"
+          ],
+          [
+            0.0,
+            "((27 mm + 6 mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 66,
+        "axis": {
+          "origin": [
+            20.0,
+            20.0,
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Body5"
         ]
       }
     },
@@ -2324,13 +2642,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 74
+        "sketch": 70
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 74,
+        "sketch": 70,
         "direction": "positive",
         "operation": "new",
         "distance": 26.6,
@@ -2379,7 +2697,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 76,
+        "sketch": 72,
         "direction": "positive",
         "operation": "new",
         "distance": 17.5,
@@ -2498,7 +2816,7 @@
         "bodies": [
           "__forge_mirror_5_LipX"
         ],
-        "plane": 81,
+        "plane": 77,
         "combine": false,
         "body_name": "LipX"
       }
@@ -2588,7 +2906,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 85,
+        "sketch": 81,
         "direction": "positive",
         "operation": "new",
         "distance": 12,
@@ -2671,7 +2989,7 @@
         "bodies": [
           "__forge_mirror_13_LugX"
         ],
-        "plane": 81,
+        "plane": 77,
         "combine": false,
         "body_name": "LugX"
       }
@@ -2795,7 +3113,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Walls (2)",
+        "name": "Closed corner stock (2)",
         "plane": "XY"
       }
     },
@@ -2816,8 +3134,12 @@
             5
           ],
           [
-            5,
+            50,
             5
+          ],
+          [
+            5,
+            50
           ],
           [
             5,
@@ -2838,293 +3160,94 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 96,
+        "sketch": 92,
         "direction": "positive",
         "operation": "new",
         "distance": "(27 mm + 6 mm)"
       }
     },
     {
-      "command": "document.inspect",
+      "command": "sketch.inspect",
       "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
+        "sketch": 92
       }
     },
     {
-      "command": "sketch.create",
+      "command": "model.edges",
       "params": {
-        "name": "Top gusset (2)",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            0,
-            0
-          ],
-          [
-            55,
-            0
-          ],
-          [
-            0,
-            55
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 98,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 5
+        "body": "Body7"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body10"
+        "body": "Body7"
       }
     },
     {
-      "command": "document.inspect",
+      "command": "model.edges",
       "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "HolePoint3 (2)",
-        "plane": {
-          "face": [
-            16.109127034739885,
-            16.109127034739885,
-            0.0
-          ],
-          "body": "Body10",
-          "index": 3
-        },
-        "project_edges": false
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          20.0,
-          -20.0
-        ]
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p1"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Body10"
-        ],
-        "sketch": 100,
-        "points": [
-          "p1"
-        ],
-        "single": true,
-        "diameter": 5.5,
-        "type": "countersink",
-        "cs_diameter": 10.5,
-        "cs_angle": 90.0
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body10"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          "((27 mm + 6 mm) - 5 mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body9",
-        "tools": [
-          "Body10"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Bottom gusset (2)",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            0,
-            0
-          ],
-          [
-            55,
-            0
-          ],
-          [
-            0,
-            55
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 104,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 5
+        "body": "Body7"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body11"
+        "body": "Body7"
       }
     },
     {
-      "command": "document.inspect",
+      "command": "solid.chamfer",
       "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "HolePoint7 (2)",
-        "plane": {
-          "face": [
-            16.109127034739885,
-            16.10912703473989,
-            5.0
-          ],
-          "body": "Body11",
-          "index": 1
-        },
-        "project_edges": false
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          20.0,
-          20.0
-        ]
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p1"
+        "body": "Body7",
+        "edges": [
+          {
+            "body": "Body7",
+            "index": 0
+          },
+          {
+            "body": "Body7",
+            "index": 1
+          },
+          {
+            "body": "Body7",
+            "index": 2
+          },
+          {
+            "body": "Body7",
+            "index": 3
+          },
+          {
+            "body": "Body7",
+            "index": 4
+          },
+          {
+            "body": "Body7",
+            "index": 5
+          },
+          {
+            "body": "Body7",
+            "index": 6
+          },
+          {
+            "body": "Body7",
+            "index": 13
+          },
+          {
+            "body": "Body7",
+            "index": 15
+          },
+          {
+            "body": "Body7",
+            "index": 7
+          },
+          {
+            "body": "Body7",
+            "index": 9
+          }
         ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Body11"
-        ],
-        "sketch": 106,
-        "points": [
-          "p1"
-        ],
-        "single": true,
-        "diameter": 14.0
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body11"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          "6 mm"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body9",
-        "tools": [
-          "Body11"
-        ],
-        "keep_tools": false
+        "tangent_chain": false,
+        "distance": 0.8
       }
     },
     {
@@ -3160,16 +3283,331 @@
             -18.0
           ],
           [
-            -18.0,
+            0,
             -18.0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          0,
+          -18.0
+        ],
+        "end": [
+          -18.0,
+          0
+        ],
+        "through": [
+          -12.727922061357855,
+          -12.727922061357855
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -18.0,
+            0
           ],
           [
             -18.0,
-            75.0
+            75
           ],
           [
             0.0,
-            75.0
+            75
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 95
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 95,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "6 mm"
+      }
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 95
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body8"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body8",
+        "edges": [
+          {
+            "body": "Body8",
+            "index": 0
+          },
+          {
+            "body": "Body8",
+            "index": 6
+          },
+          {
+            "body": "Body8",
+            "index": 5
+          },
+          {
+            "body": "Body8",
+            "index": 4
+          },
+          {
+            "body": "Body8",
+            "index": 3
+          },
+          {
+            "body": "Body8",
+            "index": 9
+          },
+          {
+            "body": "Body8",
+            "index": 17
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.8
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body7",
+        "tools": [
+          "Body8"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body7"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body7"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body7",
+        "edges": [
+          {
+            "body": "Body7",
+            "index": 9
+          },
+          {
+            "body": "Body7",
+            "index": 10
+          },
+          {
+            "body": "Body7",
+            "index": 11
+          },
+          {
+            "body": "Body7",
+            "index": 12
+          },
+          {
+            "body": "Body7",
+            "index": 13
+          },
+          {
+            "body": "Body7",
+            "index": 14
+          },
+          {
+            "body": "Body7",
+            "index": 15
+          },
+          {
+            "body": "Body7",
+            "index": 16
+          },
+          {
+            "body": "Body7",
+            "index": 17
+          },
+          {
+            "body": "Body7",
+            "index": 18
+          },
+          {
+            "body": "Body7",
+            "index": 19
+          },
+          {
+            "body": "Body7",
+            "index": 20
+          },
+          {
+            "body": "Body7",
+            "index": 21
+          },
+          {
+            "body": "Body7",
+            "index": 22
+          },
+          {
+            "body": "Body7",
+            "index": 23
+          },
+          {
+            "body": "Body7",
+            "index": 24
+          },
+          {
+            "body": "Body7",
+            "index": 25
+          },
+          {
+            "body": "Body7",
+            "index": 26
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.8
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Bolt tool passages (3)",
+        "plane": {
+          "origin": [
+            0,
+            5.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "max((((555 mm - 36 mm) - 487.5 mm) - 7 mm), 5 mm)",
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            "(((555 mm - 36 mm) - 487.5 mm) + 7 mm)",
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            "(((555 mm - 36 mm) - 487.5 mm) + 7 mm)",
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            "((555 mm - 36 mm) - 487.5 mm)",
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            "max((((555 mm - 36 mm) - 487.5 mm) - 7 mm), 5 mm)",
+            "((((6 mm + 13.5 mm) + 3 mm) + max((((555 mm - 36 mm) - 487.5 mm) - 7 mm), 5 mm)) - (((555 mm - 36 mm) - 487.5 mm) - 7 mm))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "max((((555 mm - 36 mm) - 462.5 mm) - 7 mm), 5 mm)",
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            "(((555 mm - 36 mm) - 462.5 mm) + 7 mm)",
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            "(((555 mm - 36 mm) - 462.5 mm) + 7 mm)",
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            "((555 mm - 36 mm) - 462.5 mm)",
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            "max((((555 mm - 36 mm) - 462.5 mm) - 7 mm), 5 mm)",
+            "((((6 mm + 13.5 mm) + 3 mm) + max((((555 mm - 36 mm) - 462.5 mm) - 7 mm), 5 mm)) - (((555 mm - 36 mm) - 462.5 mm) - 7 mm))"
           ]
         ],
         "closed": true
@@ -3182,74 +3620,147 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 110,
+        "sketch": 100,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": 75,
+        "targets": [
+          "Body7"
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Bolt tool passages (4)",
+        "plane": {
+          "origin": [
+            5.0,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            5.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            19.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            19.5,
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            12.5,
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            5.5,
+            "((((6 mm + 13.5 mm) + 3 mm) + 5.5 mm) - 5.5 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            55.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            69.5,
+            "((6 mm + 13.5 mm) - 7 mm)"
+          ],
+          [
+            69.5,
+            "(((6 mm + 13.5 mm) - 7 mm) + 10 mm)"
+          ],
+          [
+            62.5,
+            "(((6 mm + 13.5 mm) + 3 mm) + 7 mm)"
+          ],
+          [
+            55.5,
+            "((((6 mm + 13.5 mm) + 3 mm) + 55.5 mm) - 55.5 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 102,
         "direction": "positive",
-        "operation": "new",
-        "distance": "6 mm"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "Body12"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body12"
-      }
-    },
-    {
-      "command": "solid.fillet",
-      "params": {
-        "body": "Body12",
-        "edges": [
-          {
-            "body": "Body12",
-            "index": 6
-          }
-        ],
-        "tangent_chain": false,
-        "radius": 18.0,
-        "fit": "exact"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body9",
-        "tools": [
-          "Body12"
-        ],
-        "keep_tools": false
+        "operation": "cut",
+        "distance": 75,
+        "targets": [
+          "Body7"
+        ]
       }
     },
     {
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body9"
+          "Body7"
         ],
         "position": [
           "((555 mm - 36 mm) - 487.5 mm)",
-          5.0,
+          0.0,
           "(6 mm + 13.5 mm)"
         ],
         "direction": [
           0.0,
-          -1.0,
+          1.0,
           0.0
         ],
         "diameter": 8.5,
+        "type": "countersink",
+        "cs_diameter": 9.3,
+        "cs_angle": 90.0,
         "depth": 5.0
       }
     },
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 114
+        "feature": 104
       }
     },
     {
@@ -3265,7 +3776,7 @@
           0.0
         ],
         "features": [
-          "Hole7"
+          "Hole3"
         ]
       }
     },
@@ -3273,26 +3784,29 @@
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body9"
+          "Body7"
         ],
         "position": [
-          5.0,
+          0.0,
           12.5,
           "(6 mm + 13.5 mm)"
         ],
         "direction": [
-          -1.0,
+          1.0,
           0.0,
           0.0
         ],
         "diameter": 8.5,
+        "type": "countersink",
+        "cs_diameter": 9.3,
+        "cs_angle": 90.0,
         "depth": 5.0
       }
     },
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 116
+        "feature": 106
       }
     },
     {
@@ -3308,7 +3822,111 @@
           0.0
         ],
         "features": [
-          "Hole8"
+          "Hole4"
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Driver and screw seat (2)",
+        "plane": {
+          "origin": [
+            20.0,
+            20.0,
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            7.4,
+            0
+          ],
+          [
+            7.0,
+            0.4
+          ],
+          [
+            7.0,
+            "(0.4 mm + ((((27 mm + 6 mm) - 5 mm) - 1.75 mm) - 0.4 mm))"
+          ],
+          [
+            2.75,
+            "((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm)"
+          ],
+          [
+            2.75,
+            "(((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm) + (((27 mm + 6 mm) - 0.4 mm) - ((((27 mm + 6 mm) - 5 mm) + 5.25 mm) - 2.75 mm)))"
+          ],
+          [
+            3.15,
+            "(27 mm + 6 mm)"
+          ],
+          [
+            3.15,
+            "((27 mm + 6 mm) + 1 mm)"
+          ],
+          [
+            0.0,
+            "((27 mm + 6 mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 108,
+        "axis": {
+          "origin": [
+            20.0,
+            20.0,
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Body7"
         ]
       }
     },
@@ -3326,7 +3944,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body9"
+          "Body7"
         ],
         "material": "PETG prototype"
       }
@@ -3610,13 +4228,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 127
+        "sketch": 119
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 127,
+        "sketch": 119,
         "direction": "positive",
         "operation": "new",
         "distance": 16.0
@@ -3628,7 +4246,7 @@
         "operation": "cut",
         "target": "FlexBenchDog",
         "tools": [
-          "Body13"
+          "Body9"
         ],
         "keep_tools": false
       }
@@ -3747,13 +4365,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 130
+        "sketch": 122
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 130,
+        "sketch": 122,
         "direction": "negative",
         "operation": "cut",
         "distance": 0.6,
@@ -3791,7 +4409,7 @@
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 73
+        "occurrence": 69
       }
     },
     {
@@ -3938,7 +4556,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 132,
+        "occurrence": 124,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4040,7 +4658,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 73,
+        "occurrence": 69,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4074,7 +4692,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 95,
+        "occurrence": 91,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4108,7 +4726,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 133,
+        "occurrence": 125,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -4142,7 +4760,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 119,
+        "occurrence": 111,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -4208,7 +4826,7 @@
             ]
           },
           {
-            "occurrence": 119,
+            "occurrence": 111,
             "translate": [
               0,
               -180,
@@ -4224,7 +4842,7 @@
             ]
           },
           {
-            "occurrence": 132,
+            "occurrence": 124,
             "translate": [
               0,
               -220,
@@ -4248,7 +4866,7 @@
             ]
           },
           {
-            "occurrence": 95,
+            "occurrence": 91,
             "translate": [
               -310,
               210,
@@ -4256,7 +4874,7 @@
             ]
           },
           {
-            "occurrence": 73,
+            "occurrence": 69,
             "translate": [
               -230,
               -145,
@@ -4264,7 +4882,7 @@
             ]
           },
           {
-            "occurrence": 133,
+            "occurrence": 125,
             "translate": [
               -230,
               145,
@@ -4347,7 +4965,7 @@
     {
       "command": "appearance.list",
       "params": {
-        "body": "Body9"
+        "body": "Body7"
       }
     },
     {

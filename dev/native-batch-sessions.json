@@ -5,48 +5,48 @@
     {
       "worker": 1,
       "variants": [
-        "acrylic-letter-clamp"
+        "simple-mft-assembly"
       ],
-      "estimated_seconds": 1.0,
+      "estimated_seconds": 28.43,
       "returncode": 0,
-      "python_pid": 10,
-      "elapsed_seconds": 12.018877999000004,
+      "python_pid": 9,
+      "elapsed_seconds": 17.458744343,
       "process_starts": [
         {
           "role": "build",
-          "pid": 24
+          "pid": 23
         }
       ]
     },
     {
       "worker": 2,
       "variants": [
-        "acrylic-letter-clamp-side"
+        "mft-rail-corner-assembly"
       ],
-      "estimated_seconds": 1.0,
+      "estimated_seconds": 4.98,
       "returncode": 0,
-      "python_pid": 11,
-      "elapsed_seconds": 20.011917843999996,
+      "python_pid": 10,
+      "elapsed_seconds": 4.669235168,
       "process_starts": [
         {
           "role": "build",
-          "pid": 14
+          "pid": 13
         }
       ]
     },
     {
       "worker": 3,
       "variants": [
-        "acrylic-letter-clamp-transverse"
+        "mft-rail-corner-bracket"
       ],
-      "estimated_seconds": 1.0,
+      "estimated_seconds": 1.755,
       "returncode": 0,
-      "python_pid": 13,
-      "elapsed_seconds": 22.972542221999994,
+      "python_pid": 12,
+      "elapsed_seconds": 3.7408168050000015,
       "process_starts": [
         {
           "role": "build",
-          "pid": 22
+          "pid": 25
         }
       ]
     }
@@ -54,8 +54,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 24,
-      "startup_seconds": 0.007531503999999245,
+      "pid": 23,
+      "startup_seconds": 0.008238904999998908,
       "initialization": [
         {
           "request": {
@@ -110,8 +110,8 @@
     },
     {
       "role": "build",
-      "pid": 14,
-      "startup_seconds": 0.006953975999998363,
+      "pid": 13,
+      "startup_seconds": 0.007143491999997309,
       "initialization": [
         {
           "request": {
@@ -166,8 +166,8 @@
     },
     {
       "role": "build",
-      "pid": 22,
-      "startup_seconds": 0.007357552000001988,
+      "pid": 25,
+      "startup_seconds": 0.006083694000004414,
       "initialization": [
         {
           "request": {
@@ -223,307 +223,211 @@
   ],
   "models": [
     {
-      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/model.py",
-      "document_id": "80c9465b8b53ccc3c9c366719c00faae-2",
-      "elapsed_seconds": 11.871467678999998,
-      "id": "acrylic-letter-clamp"
+      "source": "/workspace/models/components/mft_rail_corner_bracket/cbpf/model.py",
+      "document_id": "a0adaf70dda31234c4ef8e8ba05a5b45-2",
+      "elapsed_seconds": 3.584445068000001,
+      "id": "mft-rail-corner-bracket"
     },
     {
-      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/variants/side_dovetail.py",
-      "document_id": "12d3ac62b00ec521fce3e27b75c8a168-2",
-      "elapsed_seconds": 19.863607949,
-      "id": "acrylic-letter-clamp-side"
+      "source": "/workspace/models/subassemblies/mft_rail_corner_assembly/cbpf/model.py",
+      "document_id": "2980af3b2960a4ffd881c34a9a366262-2",
+      "elapsed_seconds": 4.559601587000003,
+      "id": "mft-rail-corner-assembly"
     },
     {
-      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/variants/transverse_dovetail.py",
-      "document_id": "c7343b6e64864fb39f04780e765c3d88-2",
-      "elapsed_seconds": 22.796223276999996,
-      "id": "acrylic-letter-clamp-transverse"
+      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/model.py",
+      "document_id": "d225c2a5e39eae04cd25088f7c438779-2",
+      "elapsed_seconds": 17.227728619000004,
+      "id": "simple-mft-assembly"
     }
   ],
   "snapshot_cli_invocations": [],
   "native_snapshots": [
     {
-      "path": "/output/models/acrylic-letter-clamp/model.png",
+      "path": "/output/models/simple-mft-assembly/model.png",
       "camera": {
-        "distance": 130,
+        "distance": 1250,
         "fov": 0,
         "pitch": 0.55,
         "target": [
+          90,
           0,
+          0
+        ],
+        "yaw": -0.65
+      },
+      "bytes": 226813,
+      "git_blob": "644ee558be1af62aa3acc464428cd73f5f60fb47",
+      "sha256": "26fd3dbde2be57bdde4eca91dafed12c8c3f5d7a00665318ea3108d7e2017be5",
+      "elapsed_seconds": 0.4788055220000018
+    },
+    {
+      "path": "/output/models/simple-mft-assembly/exploded.png",
+      "camera": {
+        "distance": 2050,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          40,
           0,
-          10
+          150
         ],
         "yaw": -0.75
       },
-      "bytes": 125734,
-      "git_blob": "06f9d7c415c9ccd0281e6ea9bb9d9f49431c3230",
-      "sha256": "5af07b2cae7c58751f990ed524b01fb1453c04edd8c4152f704ba64ca999e7f0",
-      "elapsed_seconds": 0.40966603500000076
-    },
-    {
-      "path": "/output/models/acrylic-letter-clamp/top.png",
-      "camera": {
-        "distance": 140,
-        "fov": 0,
-        "pitch": 1.57079632679,
-        "target": [
-          0,
-          0,
-          10
-        ],
-        "yaw": 0
-      },
-      "bytes": 37855,
-      "git_blob": "ea3ab93ac3df3dc6dbf61b6eb29cd1d3a7ce09d9",
-      "sha256": "29c7bfdee5674c9609dd585465db52745fdda8f8cae922dde09e2bf74716f8e1",
-      "elapsed_seconds": 0.37738354699999377
-    },
-    {
-      "path": "/output/models/acrylic-letter-clamp/side.png",
-      "camera": {
-        "distance": 110,
-        "fov": 0,
-        "pitch": 0,
-        "target": [
-          0,
-          0,
-          10
-        ],
-        "yaw": 1.57079632679
-      },
-      "bytes": 29900,
-      "git_blob": "eaa16fa711a060d126b8562120e064dc45a5ae87",
-      "sha256": "d66b1d7372a48e962ef77546a34ac68f9c0abb1019f87c4430ff6c281db01abd",
-      "elapsed_seconds": 0.24027919600000303
-    },
-    {
-      "path": "/output/models/acrylic-letter-clamp/end.png",
-      "camera": {
-        "distance": 110,
-        "fov": 0,
-        "pitch": 0,
-        "target": [
-          0,
-          0,
-          10
-        ],
-        "yaw": 0
-      },
-      "bytes": 26366,
-      "git_blob": "8a3d2f6e1e7c1f89fc96e334e704ab8050fd8088",
-      "sha256": "ac6099cfb124bee4278ccec273eb97b07f6fc4ebb1ea90b07ed6a5649392fa47",
-      "elapsed_seconds": 0.1959680159999948
-    },
-    {
-      "path": "/output/models/acrylic-letter-clamp/exploded.png",
-      "camera": {
-        "distance": 240,
-        "fov": 0,
-        "pitch": 0.65,
-        "target": [
-          0,
-          0,
-          10
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 107583,
-      "git_blob": "c98357885311cc51527d25c03681a62354e0a733",
-      "sha256": "e313d3852736cacd647c6db5bfd2ca31ff2b493effc5ab4d2ccdcd3dbc8fc1b9",
-      "elapsed_seconds": 0.2416268549999927,
-      "exploded_view": "Exploded",
-      "view_id": 44,
+      "bytes": 152147,
+      "git_blob": "4fe05aa2273f0a65c9fcbfcae380e7a682e42789",
+      "sha256": "2af60b0fd3bda796a579ce074326c9fc5ee9358d6191b9afe114a71baf7adf1d",
+      "elapsed_seconds": 0.21077804399999422,
+      "exploded_view": "Assembly review",
+      "view_id": 126,
       "assembled_restored": true
     },
     {
-      "path": "/output/models/acrylic-letter-clamp-side/model.png",
+      "path": "/output/models/simple-mft-assembly/support-rails-top.png",
       "camera": {
-        "distance": 130,
+        "distance": 1250,
         "fov": 0,
-        "pitch": 0.55,
+        "pitch": 1.5,
         "target": [
+          97.5,
           0,
-          0,
-          10
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 127550,
-      "git_blob": "6f1a996e379cb373e516197ec92a471a7320e798",
-      "sha256": "38675bc6c9dbda3c17d2c3082b580f25a4d36f90133637bb3fbfab013d67103c",
-      "elapsed_seconds": 0.9139455149999947
-    },
-    {
-      "path": "/output/models/acrylic-letter-clamp-side/top.png",
-      "camera": {
-        "distance": 140,
-        "fov": 0,
-        "pitch": 1.57079632679,
-        "target": [
-          0,
-          0,
-          10
+          0
         ],
         "yaw": 0
       },
-      "bytes": 41001,
-      "git_blob": "9c95846cc0ff96d1d93c3c00bc02bf4d26d33c71",
-      "sha256": "0257325366327fed05cf010cb00080a37d0e7e85098059690d6a899514980144",
-      "elapsed_seconds": 0.863035355000008
+      "bytes": 95635,
+      "git_blob": "9cce1ae9781d452c28cb76b9042fac205c3cfe20",
+      "sha256": "28d704d3c20b2f976e9f3d64491c4fd21049f46ec9c028771c213cfd4c741ef9",
+      "elapsed_seconds": 0.3640589460000001
     },
     {
-      "path": "/output/models/acrylic-letter-clamp-side/side.png",
+      "path": "/output/models/simple-mft-assembly/support-rails-right.png",
       "camera": {
-        "distance": 110,
+        "distance": 720,
         "fov": 0,
         "pitch": 0,
         "target": [
+          500,
           0,
-          0,
-          10
+          -5
         ],
-        "yaw": 1.57079632679
+        "yaw": 1.5708
       },
-      "bytes": 29863,
-      "git_blob": "5b5832f584a78d6d0160169109906ba017b7c7fb",
-      "sha256": "1981923bf2079b5d8b9ca21677e78b992a82a20f339b18375b192eeb2c7d1c13",
-      "elapsed_seconds": 0.40281541400000265
+      "bytes": 41029,
+      "git_blob": "0fff18322966b4c93b2c7235db3bbad58d72ed2f",
+      "sha256": "058fadc7c58dcad5d80110eae2050bb10bd4636e76fd562d53372343e8ce512b",
+      "elapsed_seconds": 0.1664878720000047
     },
     {
-      "path": "/output/models/acrylic-letter-clamp-side/end.png",
+      "path": "/output/models/simple-mft-assembly/support-corners-underneath.png",
       "camera": {
-        "distance": 110,
+        "distance": 750,
         "fov": 0,
-        "pitch": 0,
+        "pitch": -0.55,
         "target": [
+          -350,
           0,
-          0,
-          10
-        ],
-        "yaw": 0
-      },
-      "bytes": 33590,
-      "git_blob": "df5e7ea4b96893f2159e4213c986f879703b6e0c",
-      "sha256": "fb9f0ccb3f07a2dbf76f4977448dcedea23167b7c6f15b957375e21432aec20b",
-      "elapsed_seconds": 0.42134778300000164
-    },
-    {
-      "path": "/output/models/acrylic-letter-clamp-side/exploded.png",
-      "camera": {
-        "distance": 240,
-        "fov": 0,
-        "pitch": 0.65,
-        "target": [
-          0,
-          0,
-          10
+          -13.5
         ],
         "yaw": -0.75
       },
-      "bytes": 111322,
-      "git_blob": "eaf06308e5f6e3511840f7ee8f8364f2e7121ecb",
-      "sha256": "8fc4929cea9878574bdd19e041ec13368d5022ae74cd301f1ba5048ccfbcb594",
-      "elapsed_seconds": 0.485861744999994,
-      "exploded_view": "Exploded",
-      "view_id": 27,
-      "assembled_restored": true
+      "bytes": 196378,
+      "git_blob": "06c90138f361400df323ff70c928b09a05599162",
+      "sha256": "9316294d29d2862199f067a9860ed2f6db1c09d96703fd034d80c4c26994b088",
+      "elapsed_seconds": 0.5065560019999964
     },
     {
-      "path": "/output/models/acrylic-letter-clamp-transverse/model.png",
+      "path": "/output/models/mft-rail-corner-assembly/model.png",
       "camera": {
-        "distance": 130,
+        "distance": 245,
         "fov": 0,
-        "pitch": 0.55,
+        "pitch": 0.45,
         "target": [
-          0,
-          0,
-          10
+          45,
+          45,
+          -13.5
         ],
-        "yaw": -0.75
+        "yaw": -0.78
       },
-      "bytes": 137607,
-      "git_blob": "57dd4bcabb0659c6d0dd81fc499f7bfbeb021d80",
-      "sha256": "1b5c73baa90931a573bbf422f52b2faa750c34eb6065b4ad1c37255aab7e73d6",
-      "elapsed_seconds": 0.31552033399999857
+      "bytes": 150301,
+      "git_blob": "c556d6e0dd16a1385ff4d72949c5b840ef40ca4c",
+      "sha256": "b7697e485691af8472deae5f11b92c4f206114747e04615ae3ce7e7ee1e2d059",
+      "elapsed_seconds": 0.232671854000003
     },
     {
-      "path": "/output/models/acrylic-letter-clamp-transverse/top.png",
+      "path": "/output/models/mft-rail-corner-assembly/top.png",
       "camera": {
-        "distance": 140,
+        "distance": 245,
         "fov": 0,
-        "pitch": 1.57079632679,
+        "pitch": 1.48,
         "target": [
-          0,
-          0,
-          10
+          45,
+          45,
+          -5
         ],
         "yaw": 0
       },
-      "bytes": 44954,
-      "git_blob": "6870bcdfd1eb603e70f0fc2dccd66699a5ada981",
-      "sha256": "c621589f866f649a2a7530d7f26e13479dfa395385a6f143e584658c2d33e636",
-      "elapsed_seconds": 0.29383373400000323
+      "bytes": 39539,
+      "git_blob": "cc60f0e05a16a1f431b70eb7ad7475f0a8c8bb95",
+      "sha256": "2dd52dc03413c8b072ba0dcd256e47ad90b27200699d84e83df570f8e3792514",
+      "elapsed_seconds": 0.18248060699999513
     },
     {
-      "path": "/output/models/acrylic-letter-clamp-transverse/side.png",
+      "path": "/output/models/mft-rail-corner-assembly/outside.png",
       "camera": {
-        "distance": 110,
+        "distance": 230,
         "fov": 0,
-        "pitch": 0,
+        "pitch": 0.18,
         "target": [
-          0,
-          0,
-          10
+          20,
+          20,
+          -13.5
         ],
-        "yaw": 1.57079632679
+        "yaw": 2.35
       },
-      "bytes": 47636,
-      "git_blob": "ffb1579521321ab7db4b6fe1aed3708fd8119108",
-      "sha256": "644078b0286861c7778da714d14d1cd32c58a73259f8c24c5a841d5bde6b565c",
-      "elapsed_seconds": 0.20879858399999307
+      "bytes": 108278,
+      "git_blob": "9a4885e23cc7f027bc7b0fd25bf491d041871153",
+      "sha256": "dff1efa3b44818112b40ae6389197c393c40ce67abad4cc7fb0beeed9b062310",
+      "elapsed_seconds": 0.2008718490000021
     },
     {
-      "path": "/output/models/acrylic-letter-clamp-transverse/end.png",
+      "path": "/output/models/mft-rail-corner-bracket/model.png",
       "camera": {
-        "distance": 110,
+        "distance": 165,
         "fov": 0,
-        "pitch": 0,
+        "pitch": 0.42,
         "target": [
-          0,
-          0,
-          10
+          28,
+          28,
+          19.5
         ],
-        "yaw": 0
+        "yaw": -0.78
       },
-      "bytes": 29200,
-      "git_blob": "71763eada752e62ebcc90e052dccd336b55bcd3c",
-      "sha256": "04386fe7170e55800f50b19063ddbdef113b476d3248f5fab4361c853ccb38de",
-      "elapsed_seconds": 0.15566085700000087
+      "bytes": 56396,
+      "git_blob": "cd038cccc6c203417ae69461318ba70bd44ba2b1",
+      "sha256": "9ad49a6189bba7f578c38d91e80e33f79caf600e489a5bf46e0ee325f1bebfe5",
+      "elapsed_seconds": 0.18218683000000624
     },
     {
-      "path": "/output/models/acrylic-letter-clamp-transverse/exploded.png",
+      "path": "/output/models/mft-rail-corner-bracket/underside.png",
       "camera": {
-        "distance": 240,
+        "distance": 165,
         "fov": 0,
-        "pitch": 0.65,
+        "pitch": -0.55,
         "target": [
-          0,
-          0,
-          10
+          25,
+          25,
+          15
         ],
-        "yaw": -0.75
+        "yaw": -0.78
       },
-      "bytes": 114612,
-      "git_blob": "1757505f76f4ccb51717ef106bd9e25d3d1e1619",
-      "sha256": "deb0fe199ab5713027e5cafbd8c079058cd73c16e8b9f4b6afe25f03d81355a6",
-      "elapsed_seconds": 0.17725742999999738,
-      "exploded_view": "Exploded",
-      "view_id": 42,
-      "assembled_restored": true
+      "bytes": 54901,
+      "git_blob": "9d2b9691955179a5917035ae32cd1320cc969cb3",
+      "sha256": "0df053308085f5a1a7a058d4fdea165386b78217ee5a49b40189e3f9d3617143",
+      "elapsed_seconds": 0.27176122100000555
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 23.285123762000005,
+  "elapsed_seconds": 17.775428681999998,
   "worker_errors": []
 }
