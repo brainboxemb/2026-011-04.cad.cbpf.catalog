@@ -6,7 +6,7 @@ The aim is to turn the perforated MFT top into a one-metre work surface for posi
 
 A 195 mm extension sits alongside the original 805 mm worktop. Two standard steel rails run underneath, with their channels facing outward for mounting accessories.
 
-The left side uses two identical short rail sections so the standard hole pattern can be retained. A printed coupler supports both sections from below, just like the corner brackets, without obstructing the channel. Two further printed brackets support the joint between the worktop and its extension.
+The left side uses two identical short rail sections so the standard hole pattern can be retained. A printed coupler supports both sections from below, just like the corner brackets, without obstructing the channel. Two further printed brackets support the joint between the worktop and its extension. An identical pair reinforces the rails beneath the cutting side of the saw guide.
 
 ### Fence and sliding stop
 
@@ -29,6 +29,6 @@ The fence ends just inside the right edge of the saw guide, rather than extendin
 
 ### Prototype status
 
-The guide is shown raised for clearance review. The nominal 5 mm setback from its right edge is not a verified blade clearance. Before cutting, confirm the actual blade path, workpiece support and resistance of the three hook connections to longitudinal slip. Print fit and fastening strength also remain to be tested.
+The guide is shown raised for clearance review. The nominal 5 mm setback from its right edge is not a verified blade clearance. Before cutting, confirm the actual blade path and depth, keep all fasteners outside that envelope, and check workpiece support and resistance of the three hook connections to longitudinal slip. Print fit and fastening strength also remain to be tested.
 
 The detailed parts list, assembly sequence and hardware choices are retained with the model source in `verify/prototype-notes.md`; independent geometry requirements remain in `verify/verification.md`.
