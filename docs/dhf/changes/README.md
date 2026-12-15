@@ -212,3 +212,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Show published model versions on catalog pages | [0187-catalog-release-navigation.md](0187-catalog-release-navigation.md) |
 
 | Configure exports and views for individual family targets | [0189-variant-exports.md](0189-variant-exports.md) |
+
+| Distribute a published model version as a permanent ZIP | [0188-release-zip-distribution.md](0188-release-zip-distribution.md) |
