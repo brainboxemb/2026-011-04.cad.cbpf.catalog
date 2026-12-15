@@ -367,7 +367,7 @@ model.with_exploded_view(
         (model.child("Fence saddle 2"), (0, 260, -40)),
         (model.child("Fence saddle 3"), (0, 260, -40)),
         (model.child("Fence stop assembly").child("Fence stop"), (0, 310, 250)),
-        (model.child("Fence stop assembly").child("Fence stop shoe"), (0, 310, 215)),
+        (model.child("Fence stop assembly").child("Fence stop nut"), (0, 310, 215)),
         (model.child("Fence stop assembly").child("Fence stop screw"), (0, 310, 295)),
     ],
 )
