@@ -26,7 +26,7 @@ have 40 openings each. The two left corners use identical brackets with
 | Left corner bracket | 2 | PETG |
 | Left corner retaining insert | 2 | PETG |
 | Worktop seam support | 2 | PETG |
-| Left rail coupler | 1 | PETG, 120 × 24 × 12 mm |
+| Left rail coupler | 1 | PETG, 120 × 23 × 33 mm |
 | Rear fence hook | 3 | PETG, 50 mm wide |
 | Sliding stop block | 1 | PETG, 60 mm wide |
 | Installed bench dog | 1 | Reusable FlexBenchDog |
@@ -46,8 +46,8 @@ list. No tightening torque or load rating has been established.
 
 | Location | Candidate hardware |
 | --- | --- |
-| Left joint, outer stations ±47 mm | 2 × M8 × 25 low-profile button-head bolts, 2 nuts, 4 plain M8 washers |
-| Left joint, inner stations ±22 mm | 2 × M6 × 25 low-profile button-head bolts, 2 nuts, 4 plain M6 washers |
+| Left joint, outer stations ±47 mm | 2 × M8 × 20 low-profile button-head bolts, 2 nuts, 4 plain M8 washers |
+| Left joint, inner stations ±22 mm | 2 × M6 × 16 low-profile button-head bolts, 2 nuts, 4 plain M6 washers |
 | Rear hooks | 3 × M8 × 20 bolts, 3 plain M8 washers, 3 compatible 21 × 14 × 4 mm M8 rail nuts |
 | Sliding stop | 1 × M8 × 16 thumb screw and 1 × DIN 557 M8 square nut, flat bearing face towards the rail |
 
@@ -57,25 +57,26 @@ access before ordering or fitting all parts.
 
 ## Left rail joint
 
-The PETG coupler locates against the steel back webs. Its 24 mm width
-leaves 0.5 mm total nominal vertical play inside the 24.5 mm internal
-straight span. Four 2 mm deep pockets receive metal washers. The M8
-pockets are Ø16.4 mm and the M6 pockets are Ø12.4 mm.
+The PETG coupler uses the same support principle as the corner brackets.
+A continuous 6 mm foot supports both rails from below, and a 5 mm inboard
+wall bears against their steel back webs. The 120 mm bracket spans the
+joint, has the same 33 mm total height as the corner brackets and leaves
+the C-channel free of plastic.
 
-Place the coupler's broad back-web face on the print bed so the holes
-are vertical and the washer pockets face up.
+Print flat on the foot. The four horizontal clearance holes have
+45-degree roofs to reduce the need for support. Check the actual slicer
+preview before printing.
 
-1. Deburr both cut rail ends and check the printed coupler slides into each.
-2. With the channel opening facing up, place the outer M8 washers in their
-   pockets before inserting the coupler. The 16 mm washers cannot pass
-   through the 15 mm channel opening.
-3. Slide the two rail pieces onto the coupler until their ends meet at its
-   centre. Install the candidate hardware while the web-side nuts remain
+1. Deburr both cut rail ends and place them on the common support foot.
+   Keep the standard hole pattern origins at the outside corners.
+2. Fit the four candidate bolts through the original openings and the
+   bracket wall with metal washers and nuts. If using 16 mm washers on
+   the channel side, feed them in from an open rail end.
+3. Align both rail sections against a straightedge before tightening.
+   Verify the rail bottom sits on the foot, the back webs touch the wall,
+   and any bolt heads remain inside the channel opening.
+4. Fit the corner sets after the joint is aligned and the fasteners are
    accessible.
-4. Align both rail sections against a straightedge before tightening.
-   Verify that the bolt heads sit below the outer lips and the channel
-   remains available for sliding fittings. Assemble the corners only
-   after the joint is accessible and aligned.
 
 ## Removable fence and sliding stop
 
@@ -107,9 +108,9 @@ safe clamping force.
 
 ## Prototype checks before use
 
-- Measure both rail openings, the internal straight span and the actual
-  printed registers. The 0.5 mm nominal play is not a guaranteed print fit.
-- Confirm the coupler seats without forcing the rail apart; measure the
+- Measure the rail depth and height, the actual support foot and the rear
+  hook registers. Their 0.5 mm nominal play is not a guaranteed print fit.
+- Confirm both rails sit flat on the coupler foot and against its wall; measure the
   joint step and rail straightness before and after tightening.
 - Confirm the square nut is captive, runs freely when released and contacts
   the lip on a flat face. Check that the screw engages without bottoming.

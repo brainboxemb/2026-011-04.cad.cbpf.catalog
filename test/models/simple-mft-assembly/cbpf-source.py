@@ -5,7 +5,6 @@ from cbpf import *
 from flex_bench_dog import FlexBenchDog
 from mounting_rail_m8 import (
     MountingRailM8, PROFILE_HEIGHT_MM, PROFILE_WIDTH_MM,
-    THICKNESS_MM as RAIL_SHEET_THICKNESS_MM,
 )
 from simple_mft import SimpleMFT
 from mft_fence_stop_assembly import MFTFenceStopAssembly
@@ -72,12 +71,9 @@ FENCE_STOP_X_MM = -100
 GUIDE_CENTER_X_MM = 414
 
 LEFT_SECTION_LENGTH_MM = CROSS_LENGTH_MM / 2
-LEFT_COUPLER_DEPTH_MM = 12
 LEFT_COUPLER_LENGTH_MM = 120
-LEFT_COUPLER_WIDTH_MM = 24
-LEFT_COUPLER_WEB_BEVEL_MM = 1.5
-LEFT_COUPLER_OUTER_BEVEL_MM = 0.8
-LEFT_COUPLER_WASHER_DEPTH_MM = 2
+LEFT_COUPLER_WALL_MM = 5
+LEFT_COUPLER_BEVEL_MM = 0.8
 
 
 @component
@@ -226,52 +222,62 @@ class MFTFenceSaddle:
 
 @component
 class MFTRailStraightCoupler:
-    """Printed internal joiner locating two identical left rail pieces."""
+    """Straight support across the seam, with the print-bed datum at Z=0."""
 
     def build(self):
-        # X=+half_depth seats against the steel back web. Print this
-        # broad face down, with the four bolt holes along the build axis.
-        half_depth = half(LEFT_COUPLER_DEPTH_MM)
-        half_width = half(LEFT_COUPLER_WIDTH_MM)
-        back = LEFT_COUPLER_WEB_BEVEL_MM
-        front = LEFT_COUPLER_OUTER_BEVEL_MM
-        with Sketch("Rail coupler section", plane=Plane.XZ) as section:
+        body = self._support_section()
+        return self._rail_holes(body)
+
+    def _support_section(self):
+        """Seat both rails on a foot and against one continuous wall."""
+        depth = PROFILE_HEIGHT_MM
+        height = PROFILE_WIDTH_MM + BRACKET_FOOT_MM
+        wall = LEFT_COUPLER_WALL_MM
+        c = LEFT_COUPLER_BEVEL_MM
+        # XZ section: rail lies to the left of the fixing wall.
+        #               |##|  Z=33
+        #     rail      |##|  5 mm wall
+        #   ____________|##|  Z=6, rail seat
+        #   |##############|  6 mm foot
+        #   +--------------+  Z=0, print bed
+        # -18           0  5  local X
+        with Sketch("Straight rail support", plane=Plane.XZ) as section:
             Path2D([
-                Start(-half_depth, -half_width+front),
-                LineBy(front, -front),
-                Right(LEFT_COUPLER_DEPTH_MM-front-back),
-                LineBy(back, back),
-                Up(LEFT_COUPLER_WIDTH_MM-2*back),
-                LineBy(-back, back),
-                Left(LEFT_COUPLER_DEPTH_MM-front-back),
-                LineBy(-front, -front),
+                Start(-depth+c, 0),
+                Right(depth+wall-2*c),
+                LineBy(c, c),
+                Up(height-2*c),
+                LineBy(-c, c),
+                Left(wall-c),
+                Down(PROFILE_WIDTH_MM),
+                Left(depth-c),
+                LineBy(-c, -c),
+                Down(BRACKET_FOOT_MM-2*c),
                 Close(),
             ])
-        body = section.extrude(LEFT_COUPLER_LENGTH_MM, dir=Direction.BOTH)
-        # 47 mm from the seam meets a round M8 hole; 22 mm meets
-        # a longitudinal M6 slot. Threads are not yet modeled.
-        with Sketch("Joint fastener clearances", plane=Plane.YZ, offset=-half(LEFT_COUPLER_DEPTH_MM)) as holes:
-            for sign in (-1, 1):
-                Circle2D(d=8.5).move(x=sign*47)
-                Circle2D(d=6.6).move(x=sign*22)
-        body = body - holes.extrude(LEFT_COUPLER_DEPTH_MM)
-        return self._washer_seats(body)
+        return section.extrude(LEFT_COUPLER_LENGTH_MM, dir=Direction.BOTH)
 
-    def _washer_seats(self, body):
-        """Keep standard washers and low-profile heads inside the channel."""
-        # M8 washers are wider than the channel opening: prefit them
-        # before sliding the joiner into the rail. All seats print open.
-        with Sketch("Outer washer seats", plane=Plane.YZ,
-                    offset=-half(LEFT_COUPLER_DEPTH_MM)) as seats:
-            for sign in (-1, 1):
-                Circle2D(d=16.4).move(x=sign*47)
-                Circle2D(d=12.4).move(x=sign*22)
-        return body - seats.extrude(LEFT_COUPLER_WASHER_DEPTH_MM)
+    def _rail_holes(self, body):
+        """Keep the original four axes and use self-supporting hole roofs."""
+        center = BRACKET_FOOT_MM + half(PROFILE_WIDTH_MM)
+        # 47 mm from the seam meets a round opening; 22 mm meets
+        # a longitudinal slot. The flat wall carries the metal washers.
+        with Sketch("Joint fastener clearances", plane=Plane.YZ) as holes:
+            for station, radius in ((-47,4.25), (47,4.25), (-22,3.3), (22,3.3)):
+                tangent = radius / cadmath.sqrt(2)
+                Path2D([
+                    Start(station-tangent, center+tangent),
+                    ArcTo(through=(station, center-radius),
+                          end=(station+tangent, center+tangent)),
+                    LineTo(station, center+2*tangent),
+                    Close(),
+                ])
+        return body - holes.extrude(LEFT_COUPLER_WALL_MM)
 
 
 @assembly
 class SimpleMFTAssembly:
-    """Install a 1 m work surface, three outward-facing rails and guide."""
+    """Install a 1 m work surface, four outward-facing rails and guide."""
 
     worktop_thickness_mm = 18
     guide_rail_length_mm = 800
@@ -335,8 +341,7 @@ class SimpleMFTAssembly:
             rotation=(180, 90, 0),
         )
         MFTRailStraightCoupler.with_material(PETG).instance(name="Left rail coupler").at(
-            x=RAIL_START_X_MM - RAIL_SHEET_THICKNESS_MM - half(LEFT_COUPLER_DEPTH_MM),
-            z=RAIL_CENTER_Z_MM,
+            x=RAIL_START_X_MM, z=BRACKET_Z_MM,
         )
 
     def _left_corners(self):
