@@ -1,10 +1,17 @@
 {
-  "profile": "baseline",
-  "status": "passed",
-  "qualification": "deferred",
+  "profile": "full",
+  "status": "failed",
+  "qualification": "pending",
   "model_contract": true,
-  "model_checks": false,
-  "model_test_selection": "not_requested",
-  "selected_model_tests": [],
-  "model_checks_execution": "not_requested"
+  "model_checks": true,
+  "model_test_selection": "all",
+  "selected_model_tests": [
+    "test_native_assembly_edits"
+  ],
+  "model_checks_execution": "independent",
+  "failure_stage": "verification",
+  "error": {
+    "type": "RuntimeError",
+    "message": "Body 11: expected one geometric match, got 0; wanted={'closed': True, 'minimum': [365.5, -277.5, -33], 'maximum': [440.5, -224.5, 0], 'volume_mm3': 56659.442713226425}; closest=[{'name': 'Body9', 'closed': True, 'volume_mm3': 56659.9831584404, 'minimum': (365.5, -277.5, -33.00000000000013), 'maximum': (440.5, -224.5, 0.0)}, {'name': 'Body9 (SimpleMFTAssembly:1/MFTRailSupportBracket:2)', 'closed': True, 'volume_mm3': 56659.9831584404, 'minimum': (365.5, 224.5, -33.00000000000013), 'maximum': (440.5, 277.5, 0.0)}]"
+  }
 }
