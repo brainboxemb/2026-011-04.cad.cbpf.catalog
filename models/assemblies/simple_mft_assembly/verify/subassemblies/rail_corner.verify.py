@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from dataclasses import asdict
 
-from models.subassemblies.mft_rail_corner_assembly.verify.corner_rail_profiles import RAIL_PLACEMENTS, length_stations, verify_corner_rail
+from models.assemblies.simple_mft_assembly.verify.subassemblies.corner_rail_profiles import RAIL_PLACEMENTS, length_stations, verify_corner_rail
 from hashlib import sha256
 from math import isclose, pi
 from pathlib import Path
@@ -21,7 +21,7 @@ CROSS_SECTION_MM2 = 55 * 1.25 + pi * (2.5**2 - 1.25**2)
 REPEAT_AREA_MM2 = (2 * pi * 6.25**2 + 3.6 * 6.4 + pi * 3.2**2
                    + 6.6 * 8.4 + pi * 4.2**2)
 REFERENCE = {
-    "file": "reference/production-reference.step",
+    "file": "reference/subassemblies/rail_corner/production-reference.step",
     "git_blob": "c4fb39ba3440a55e04aa8b9548ef52bd835ca01e",
     "tolerance_mm": 0.05, "volume_tolerance_mm3": 0.05, "spacing_mm": 0.25,
 }
@@ -170,7 +170,7 @@ def _check_original_assembly_reference(model: NativeModelProbe) -> None:
     # The insert still strictly matches the immutable old world-space STEP.
     candidates = model.engine.measure()
     assert len(candidates) == 4 and all(body.closed for body in candidates)
-    source = Path(__file__).resolve().parents[1] / "cbpf" / "model.py"
+    source = Path(__file__).resolve().parents[2] / "cbpf" / "subassemblies" / "rail_corner.py"
     data = reference_bytes(source, REFERENCE)
     with TemporaryDirectory(prefix="mft-corner-reference-", dir=model.saved.parent) as tmp:
         target = Path(tmp) / "production-reference.step"
