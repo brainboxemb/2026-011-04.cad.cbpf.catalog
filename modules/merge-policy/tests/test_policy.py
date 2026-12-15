@@ -108,6 +108,14 @@ class MergePolicyTests(unittest.TestCase):
             with self.subTest(head=head, base=base), self.assertRaises(MergePolicyError):
                 merge_method(head=head, base=base)
 
+    def test_generated_branches_cannot_integrate(self):
+        for generated in ("build", "gh-pages", "release", "release-exp"):
+            for source in ("main", "dev", "exp", "issue/10-change", "docs/10-change"):
+                for head, base in ((generated, source), (source, generated)):
+                    with self.subTest(head=head, base=base), self.assertRaisesRegex(
+                            MergePolicyError, "generated branch"):
+                        merge_method(head=head, base=base)
+
     def test_feature_to_main_is_rejected(self):
         with self.assertRaises(MergePolicyError):
             merge_method(head="issue/10-change", base="main")

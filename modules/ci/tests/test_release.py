@@ -14,6 +14,8 @@ from cad_model_build.release import GitSnapshot, ReleaseError, verify_package_fi
 from cad_model_ci.items import discover_models, discover_modules
 from cad_model_ci.promotion import receipt
 from cad_model_ci.release import assemble_main_release
+from cad_model_ci.release_preview import prepare_preview
+from zipfile import ZipFile
 
 
 PROJECT = """schema: 1
@@ -204,6 +206,30 @@ class MainAssemblyReleaseTests(unittest.TestCase):
         self.write(package / "manifest.json", manifest)
         with self.assertRaisesRegex(ReleaseError, "differs from original Git blob"):
             verify_package_files(package, source, build, "main")
+
+    def test_automatic_preview_validates_complete_main_package(self):
+        remote = self.root / "remote.git"
+        subprocess.check_call(["git", "init", "--bare", str(remote)],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.git("remote", "add", "origin", str(remote))
+        self.git("push", "origin", "main", "build")
+        refs = self.git("show-ref")
+        args = dict(repo=self.repo, expected_main=self.source,
+                    owner_id="assembly", version="1.2.3", output=self.output)
+        archive = prepare_preview(**args)
+        original = archive.read_bytes()
+        self.assertEqual(archive.name, "assembly-1.2.3-exp.1.zip")
+        self.assertEqual(prepare_preview(**args), archive)
+        self.assertEqual(archive.read_bytes(), original)
+        self.assertEqual(self.git("show-ref"), refs)
+        with ZipFile(archive) as result:
+            manifest = json.loads(result.read("manifest.json"))
+            self.assertEqual(manifest["source_commit"], self.source)
+            self.assertEqual(manifest["build_commit"], self.build)
+            self.assertEqual(manifest["version"], "1.2.3-exp.1")
+            self.assertEqual(set(result.namelist()), {"manifest.json", *manifest["files"]})
+            for path, metadata in manifest["files"].items():
+                self.assertEqual(hashlib.sha256(result.read(path)).hexdigest(), metadata["sha256"])
 
     def test_collision_never_overwrites(self):
         package = self.assemble()

@@ -4,7 +4,8 @@ from enum import Enum
 from math import pi
 
 from cbpf import (
-    Axis, Circle2D, Plane, Rectangle2D, Sketch, SlotCenterToCenter2D,
+    Axis, Circle2D, Close, LineTo, Path2D, Plane, Rectangle2D, Sketch,
+    SlotCenterToCenter2D, Start,
     cadmath, component, half, num,
 )
 
@@ -77,24 +78,10 @@ class MountingRailM8:
     def build(self):
         """Cut the developed blank, then fold the profile."""
         flat_width_mm, inner_fold_mm, outer_fold_mm = self._developed_section()
-        rail = self._blank(flat_width_mm)
+        rail = self._blank(flat_width_mm, inner_fold_mm)
         rail = self._round_and_longitudinal_openings(rail)
         rail = self._transverse_openings(rail)
-        rail = self._fold_profile(rail, inner_fold_mm, outer_fold_mm)
-        if self.finish is RailFinish.LOW_END:
-            rail = self._trim_low_end(rail)
-        return rail
-
-    def _trim_low_end(self, rail):
-        """Trim the final 200 mm of formed stock, retaining its perforated web."""
-        # The saw-cut datum is 6 mm above the original web underside.
-        # Overrun the free end and both outside walls, not the shoulder.
-        with Sketch("Low fence end trim", plane=Plane.XY,
-                    offset=LOW_END_HEIGHT_MM) as cut:
-            Rectangle2D(PROFILE_WIDTH_MM+2, LOW_END_LENGTH_MM+1).move(
-                y=self.length_mm-half(LOW_END_LENGTH_MM)+0.5,
-            )
-        return rail - cut.extrude(PROFILE_HEIGHT_MM-LOW_END_HEIGHT_MM+1)
+        return self._fold_profile(rail, inner_fold_mm, outer_fold_mm)
 
     def _developed_section(self):
         """Return flat width and the two positive fold datums across the sheet."""
@@ -118,10 +105,36 @@ class MountingRailM8:
         outer_fold_mm = inner_fold_mm + side_span_mm
         return flat_width_mm, inner_fold_mm, outer_fold_mm
 
-    def _blank(self, flat_width_mm):
-        """Create the developed rectangular sheet with its start at Y=0."""
+    def _blank(self, flat_width_mm, inner_fold_mm):
+        """Create developed stock; the low end omits material above 6 mm."""
         with Sketch("Flat rail blank", plane=Plane.XY) as blank:
-            Rectangle2D(flat_width_mm, self.length_mm).move(y=half(self.length_mm))
+            if self.finish is RailFinish.LOW_END:
+                # The actual rail is trimmed after forming. This alternate
+                # CAD construction develops the remaining material instead,
+                # because the backend cannot trim across a formed bend.
+                # Preserve the full lower bend and 3.5 mm straight side.
+                allowance = pi/2*(BEND_RADIUS_MM+K_FACTOR*THICKNESS_MM)
+                low_half = inner_fold_mm + half(allowance) + (
+                    LOW_END_HEIGHT_MM-BEND_RADIUS_MM-THICKNESS_MM
+                )
+                full_half = half(flat_width_mm)
+                shoulder = self.length_mm-LOW_END_LENGTH_MM
+                # XY flat blank, narrow end towards +Y:
+                #       +-----+       Y=length
+                #       |     |
+                #  +----+     +----+  Y=shoulder
+                #  |               |
+                #  +---------------+  Y=0
+                Path2D([
+                    Start(-full_half, 0), LineTo(full_half, 0),
+                    LineTo(full_half, shoulder), LineTo(low_half, shoulder),
+                    LineTo(low_half, self.length_mm),
+                    LineTo(-low_half, self.length_mm),
+                    LineTo(-low_half, shoulder), LineTo(-full_half, shoulder),
+                    Close(),
+                ])
+            else:
+                Rectangle2D(flat_width_mm, self.length_mm).move(y=half(self.length_mm))
 
         return blank.sheet_metal(
             thickness=THICKNESS_MM,

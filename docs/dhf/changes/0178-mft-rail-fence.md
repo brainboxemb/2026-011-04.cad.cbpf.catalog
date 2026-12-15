@@ -407,3 +407,32 @@ The pinned CBPF sheet-metal contract permits the direct sketch cut; the
 specific formed-bend case is a backend limitation. Track it in CBPF #413.
 Do not present the revised source as a successful CAD build. The previous
 verified assembly remains the accepted reference; no DEV merge.
+
+
+### Developed blank alternative — review only
+
+The corrected right setback did not change the SolidCraft refusal. CI
+49591529821 failed on the same post-fold cut. Before stopping model
+development, test a physically equivalent developed sheet geometry.
+For the final 200 mm, omit the material beyond the neutral-axis allowance
+of the lower bend plus its 3.5 mm straight wall. The half-width is
+inner fold centre + half bend allowance + 3.5 mm = 17.248893572 mm.
+The first 800 mm uses the original full developed width. The existing
+hole patterns and four folds are unchanged. The outer folds cover only
+the full-width region; the two lower bends continue to the free end.
+
+This uses the documented S159 Sketch.sheet_metal, Path2D and Shape.fold
+contracts (including their executable examples), not a new Forge API.
+It changes the CAD construction order, not the real manufacturing
+instruction to trim a standard formed rail. Do not describe the new
+history as a qualified post-fold cut. The original backend limitation
+remains open in #413. Require the exact existing independent reference
+volume, all 40 openings, complete 25-body checks and comparison with
+the actual formed-stock-cut STEP. If the alternate geometry does not
+match or the partial-length outer folds are rejected, stop and retain
+the blocker; no relaxed acceptance. The standard rail remains unchanged.
+
+Refreshed the feature branch against DEV 3f23873a (Change 0183) only
+because the concurrent release work changed build.yml and blocked the
+review PR. Preserve the release implementation and plan, keep the MFT
+TEST build selection, and do not integrate this candidate into DEV.
