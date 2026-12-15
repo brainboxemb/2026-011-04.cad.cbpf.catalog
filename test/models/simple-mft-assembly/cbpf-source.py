@@ -5,6 +5,7 @@ from cbpf import *
 from flex_bench_dog import FlexBenchDog
 from mounting_rail_m8 import (
     MountingRailM8, PROFILE_HEIGHT_MM, PROFILE_WIDTH_MM,
+    THICKNESS_MM as RAIL_SHEET_THICKNESS_MM,
 )
 from simple_mft import SimpleMFT
 from mft_fence_stop_assembly import MFTFenceStopAssembly
@@ -62,6 +63,7 @@ FENCE_SLOT_RADIUS_MM = 4.25
 FENCE_GUIDE_HEIGHT_MM = 14.5
 FENCE_GUIDE_DEPTH_MM = 2.5
 FENCE_GUIDE_LEAD_MM = 0.6
+FENCE_NUT_RELIEF_WIDTH_MM = 18
 FENCE_CHAMFER_MM = 0.8
 FENCE_ADJUST_TRAVEL_MM = 6
 FENCE_STOP_X_MM = -100
@@ -70,6 +72,11 @@ FENCE_STOP_X_MM = -100
 GUIDE_CENTER_X_MM = 414
 
 LEFT_SECTION_LENGTH_MM = CROSS_LENGTH_MM / 2
+LEFT_COUPLER_DEPTH_MM = 12
+LEFT_COUPLER_LENGTH_MM = 120
+LEFT_COUPLER_WIDTH_MM = 24
+LEFT_COUPLER_WEB_BEVEL_MM = 1.5
+LEFT_COUPLER_OUTER_BEVEL_MM = 0.8
 
 
 @component
@@ -114,6 +121,7 @@ class MFTFenceSaddle:
         body = self._stiffening_ribs(body, wall, top + FENCE_HOOK_TOP_MM + 25)
         body = self._rail_register(body)
         body = self._side_slot(body, wall)
+        body = self._rail_nut_relief(body)
         return self._upper_end_bevels(body, top + FENCE_HOOK_TOP_MM)
 
     def _rail_register(self, body):
@@ -133,6 +141,24 @@ class MFTFenceSaddle:
                 Close(),
             ])
         return body + register.extrude(FENCE_SADDLE_WIDTH_MM, dir=Direction.BOTH)
+
+    def _rail_nut_relief(self, body):
+        """Clear the rail nut behind the lips; leave two locating tabs."""
+        half_width = half(FENCE_NUT_RELIEF_WIDTH_MM)
+        depth = FENCE_GUIDE_DEPTH_MM + .5
+        height = FENCE_GUIDE_HEIGHT_MM + 1.5
+        # The central gap lets the nut bear on steel, not the PETG ridge.
+        # Its tapered ends preserve the +X side-down print direction.
+        with Sketch("Sliding nut relief", plane=Plane.XY,
+                    offset=RAIL_CENTER_Z_MM-half(height)) as relief:
+            Path2D([
+                Start(-half_width, 0),
+                Right(FENCE_NUT_RELIEF_WIDTH_MM),
+                LineTo(half_width+depth, -depth),
+                Left(FENCE_NUT_RELIEF_WIDTH_MM+2*depth),
+                Close(),
+            ])
+        return body - relief.extrude(height)
 
     def _upper_end_bevels(self, body, top):
         """Finish the exposed upper ends while preserving the rail datums."""
@@ -199,17 +225,35 @@ class MFTFenceSaddle:
 
 @component
 class MFTRailStraightCoupler:
-    """Internal steel joining block for two identical left rail pieces."""
+    """Printed internal joiner locating two identical left rail pieces."""
 
     def build(self):
-        body = Box(12, 120, 20)
+        # X=+half_depth seats against the steel back web. Print this
+        # broad face down, with the four bolt holes along the build axis.
+        half_depth = half(LEFT_COUPLER_DEPTH_MM)
+        half_width = half(LEFT_COUPLER_WIDTH_MM)
+        back = LEFT_COUPLER_WEB_BEVEL_MM
+        front = LEFT_COUPLER_OUTER_BEVEL_MM
+        with Sketch("Rail coupler section", plane=Plane.XZ) as section:
+            Path2D([
+                Start(-half_depth, -half_width+front),
+                LineBy(front, -front),
+                Right(LEFT_COUPLER_DEPTH_MM-front-back),
+                LineBy(back, back),
+                Up(LEFT_COUPLER_WIDTH_MM-2*back),
+                LineBy(-back, back),
+                Left(LEFT_COUPLER_DEPTH_MM-front-back),
+                LineBy(-front, -front),
+                Close(),
+            ])
+        body = section.extrude(LEFT_COUPLER_LENGTH_MM, dir=Direction.BOTH)
         # 47 mm from the seam meets a round M8 hole; 22 mm meets
         # a longitudinal M6 slot. Threads are not yet modeled.
-        with Sketch("Joint fastener clearances", plane=Plane.YZ, offset=-6) as holes:
+        with Sketch("Joint fastener clearances", plane=Plane.YZ, offset=-half(LEFT_COUPLER_DEPTH_MM)) as holes:
             for sign in (-1, 1):
                 Circle2D(d=8.5).move(x=sign*47)
                 Circle2D(d=6.6).move(x=sign*22)
-        return body - holes.extrude(12)
+        return body - holes.extrude(LEFT_COUPLER_DEPTH_MM)
 
 
 @assembly
@@ -277,8 +321,9 @@ class SimpleMFTAssembly:
             x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=RAIL_CENTER_Z_MM,
             rotation=(180, 90, 0),
         )
-        MFTRailStraightCoupler.with_material(STEEL).instance(name="Left rail coupler").at(
-            x=RAIL_START_X_MM-8, z=RAIL_CENTER_Z_MM,
+        MFTRailStraightCoupler.with_material(PETG).instance(name="Left rail coupler").at(
+            x=RAIL_START_X_MM - RAIL_SHEET_THICKNESS_MM - half(LEFT_COUPLER_DEPTH_MM),
+            z=RAIL_CENTER_Z_MM,
         )
 
     def _left_corners(self):
