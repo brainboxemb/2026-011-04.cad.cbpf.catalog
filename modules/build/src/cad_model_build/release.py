@@ -9,7 +9,6 @@ import fnmatch
 import json
 from pathlib import Path, PurePosixPath
 import re
-import shutil
 import subprocess
 import tempfile
 
@@ -32,6 +31,7 @@ def _path(value: str) -> PurePosixPath:
         raise ReleaseError(f"unsafe package path: {value!r}")
     path = PurePosixPath(value)
     if (path.is_absolute() or path.as_posix() != value or not path.parts
+            or any(ord(char) < 32 for char in value)
             or any(part in (".", "..") or part.casefold() == ".git"
                    for part in path.parts)):
         raise ReleaseError(f"unsafe package path: {value!r}")
@@ -159,6 +159,34 @@ def file_inventory(root: Path, *, include_manifest=True) -> dict:
     }
 
 
+def verify_package_files(package: Path, source: GitSnapshot, build: GitSnapshot,
+                         namespace: str) -> dict:
+    """Compare every copied file with its original Git blob and manifest hash."""
+    manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
+    actual = file_inventory(package, include_manifest=False)
+    if (manifest.get("schema") != 1
+            or manifest.get("source_commit") != source.revision
+            or manifest.get("build_commit") != build.revision
+            or manifest.get("files") != actual):
+        raise ReleaseError("release manifest differs from package inventory")
+    counts = {"source": 0, "build": 0, "evidence": 0}
+    for path in actual:
+        if path == "README.md":
+            continue
+        section, separator, relative = path.partition("/")
+        if not separator or section not in counts:
+            raise ReleaseError(f"unrecognized release file: {path}")
+        snapshot = source if section == "source" else build
+        original = relative if section == "source" else f"{namespace}/{relative}"
+        file = package / path
+        oid = _git(snapshot.repo, "hash-object", "--no-filters", str(file)).decode().strip()
+        mode = "100755" if actual[path]["executable"] else "100644"
+        if snapshot.entries.get(original) != (mode, "blob", oid):
+            raise ReleaseError(f"release file differs from original Git blob: {path}")
+        counts[section] += 1
+    return counts
+
+
 def stage_package(*, repo: Path, output: Path, owner_id: str, version: str, writer) -> Path:
     """Atomically stage a complete experimental package; never write a Git ref."""
     if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", owner_id):
@@ -224,3 +252,4 @@ def write_package(*, package, source, build, source_repo, project, models, owner
     }
     (package / "manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return verify_package_files(package, source, build, namespace)
