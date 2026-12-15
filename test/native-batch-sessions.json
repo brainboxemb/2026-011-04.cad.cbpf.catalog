@@ -1,51 +1,36 @@
 {
-  "status": "failed",
+  "status": "passed",
   "python_pid": 1,
   "workers": [
     {
       "worker": 1,
       "variants": [
-        "nrk",
-        "nrk-fastener-rail",
-        "nrk-left-rear-handle-bracket",
-        "nrk-left-upper-handle-panel",
-        "nrk-rear-panel",
-        "nrk-right-rear-handle-bracket",
-        "nrk-right-upper-handle-panel",
-        "nrk-upper-cross-panel"
+        "acrylic-letter-clamp"
       ],
-      "estimated_seconds": 8.0,
-      "returncode": 1,
-      "python_pid": 13,
-      "elapsed_seconds": 19.306172378,
+      "estimated_seconds": 1.0,
+      "returncode": 0,
+      "python_pid": 10,
+      "elapsed_seconds": 71.420127834,
       "process_starts": [
         {
           "role": "build",
-          "pid": 35
+          "pid": 26
         },
         {
           "role": "verify",
-          "pid": 476
+          "pid": 130
         }
-      ],
-      "error": "native subprocess failed"
+      ]
     },
     {
       "worker": 2,
       "variants": [
-        "nrk-base-panel",
-        "nrk-inclined-sheet",
-        "nrk-left-side-panel",
-        "nrk-lower-cross-panel",
-        "nrk-right-cover-insert",
-        "nrk-right-recessed-cover",
-        "nrk-stepped-block",
-        "nrk-upper-panel"
+        "acrylic-letter-clamp-side"
       ],
-      "estimated_seconds": 8.0,
-      "returncode": 1,
-      "python_pid": 10,
-      "elapsed_seconds": 6.806951677000001,
+      "estimated_seconds": 1.0,
+      "returncode": 0,
+      "python_pid": 12,
+      "elapsed_seconds": 99.941938646,
       "process_starts": [
         {
           "role": "build",
@@ -53,34 +38,27 @@
         },
         {
           "role": "verify",
-          "pid": 50
+          "pid": 294
         }
-      ],
-      "error": "native subprocess failed"
+      ]
     },
     {
       "worker": 3,
       "variants": [
-        "nrk-detached-panel",
-        "nrk-left-front-handle-bracket",
-        "nrk-left-stepped-cover",
-        "nrk-perforated-panel",
-        "nrk-right-front-handle-bracket",
-        "nrk-right-side-panel",
-        "nrk-support-panel"
+        "acrylic-letter-clamp-transverse"
       ],
-      "estimated_seconds": 7.0,
+      "estimated_seconds": 1.0,
       "returncode": 0,
-      "python_pid": 12,
-      "elapsed_seconds": 11.668512129999996,
+      "python_pid": 13,
+      "elapsed_seconds": 165.971171367,
       "process_starts": [
         {
           "role": "build",
-          "pid": 30
+          "pid": 20
         },
         {
           "role": "verify",
-          "pid": 90
+          "pid": 422
         }
       ]
     }
@@ -88,8 +66,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 35,
-      "startup_seconds": 0.006747813000004044,
+      "pid": 26,
+      "startup_seconds": 0.014828676999997015,
       "initialization": [
         {
           "request": {
@@ -144,8 +122,8 @@
     },
     {
       "role": "verify",
-      "pid": 476,
-      "startup_seconds": 0.0051158489999920675,
+      "pid": 130,
+      "startup_seconds": 0.007945266999996647,
       "initialization": [
         {
           "request": {
@@ -201,7 +179,7 @@
     {
       "role": "build",
       "pid": 14,
-      "startup_seconds": 0.0058460400000086565,
+      "startup_seconds": 0.00679272200000014,
       "initialization": [
         {
           "request": {
@@ -256,8 +234,8 @@
     },
     {
       "role": "verify",
-      "pid": 50,
-      "startup_seconds": 0.006099388999999178,
+      "pid": 294,
+      "startup_seconds": 0.020870715000000928,
       "initialization": [
         {
           "request": {
@@ -312,8 +290,8 @@
     },
     {
       "role": "build",
-      "pid": 30,
-      "startup_seconds": 0.006518184000000815,
+      "pid": 20,
+      "startup_seconds": 0.008237692000001573,
       "initialization": [
         {
           "request": {
@@ -368,8 +346,8 @@
     },
     {
       "role": "verify",
-      "pid": 90,
-      "startup_seconds": 0.005396024000006605,
+      "pid": 422,
+      "startup_seconds": 0.007127023000009558,
       "initialization": [
         {
           "request": {
@@ -425,333 +403,307 @@
   ],
   "models": [
     {
-      "source": "/workspace/models/assemblies/nrk/cbpf/model.py",
-      "document_id": "2f93b06ac5514a3e2afec3ddc940c7b5-2",
-      "id": "nrk"
+      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/model.py",
+      "document_id": "a7f57b47ea092fbe3fcf2ca3cf554ce8-2",
+      "elapsed_seconds": 71.20823840399999,
+      "id": "acrylic-letter-clamp"
     },
     {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/base_panel.py",
-      "document_id": "fc53a2c13590eaefbd2d3330bbd9f75e-2",
-      "elapsed_seconds": 0.9764247569999895,
-      "id": "nrk-base-panel"
+      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/variants/side_dovetail.py",
+      "document_id": "79868f048dd3e1de0e21ca17e90e2da5-2",
+      "elapsed_seconds": 99.73769577700001,
+      "id": "acrylic-letter-clamp-side"
     },
     {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/detached_panel.py",
-      "document_id": "f3e70674eb47e2cc6ee89152848d8cea-2",
-      "elapsed_seconds": 1.1748863060000048,
-      "id": "nrk-detached-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/fastener_rail.py",
-      "document_id": "2f93b06ac5514a3e2afec3ddc940c7b5-3",
-      "elapsed_seconds": 0.6720383210000023,
-      "id": "nrk-fastener-rail"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/inclined_sheet.py",
-      "document_id": "fc53a2c13590eaefbd2d3330bbd9f75e-3",
-      "elapsed_seconds": 0.28216302699999574,
-      "id": "nrk-inclined-sheet"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/left_front_handle_bracket.py",
-      "document_id": "f3e70674eb47e2cc6ee89152848d8cea-3",
-      "elapsed_seconds": 0.565013319000002,
-      "id": "nrk-left-front-handle-bracket"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/left_rear_handle_bracket.py",
-      "document_id": "2f93b06ac5514a3e2afec3ddc940c7b5-4",
-      "elapsed_seconds": 0.3481685349999992,
-      "id": "nrk-left-rear-handle-bracket"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/left_side_panel.py",
-      "document_id": "fc53a2c13590eaefbd2d3330bbd9f75e-4",
-      "elapsed_seconds": 1.8890818269999983,
-      "id": "nrk-left-side-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/left_stepped_cover.py",
-      "document_id": "f3e70674eb47e2cc6ee89152848d8cea-4",
-      "elapsed_seconds": 0.6413386899999978,
-      "id": "nrk-left-stepped-cover"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/left_upper_handle_panel.py",
-      "document_id": "2f93b06ac5514a3e2afec3ddc940c7b5-5",
-      "elapsed_seconds": 0.5676189989999898,
-      "id": "nrk-left-upper-handle-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/lower_cross_panel.py",
-      "document_id": "fc53a2c13590eaefbd2d3330bbd9f75e-5",
-      "id": "nrk-lower-cross-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/perforated_panel.py",
-      "document_id": "f3e70674eb47e2cc6ee89152848d8cea-5",
-      "elapsed_seconds": 6.031674461999998,
-      "id": "nrk-perforated-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/rear_panel.py",
-      "document_id": "2f93b06ac5514a3e2afec3ddc940c7b5-6",
-      "elapsed_seconds": 0.35136193300000684,
-      "id": "nrk-rear-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/right_cover_insert.py",
-      "document_id": "fc53a2c13590eaefbd2d3330bbd9f75e-6",
-      "elapsed_seconds": 0.519242509999998,
-      "id": "nrk-right-cover-insert"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/right_front_handle_bracket.py",
-      "document_id": "f3e70674eb47e2cc6ee89152848d8cea-6",
-      "elapsed_seconds": 0.5340418419999935,
-      "id": "nrk-right-front-handle-bracket"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/right_rear_handle_bracket.py",
-      "document_id": "2f93b06ac5514a3e2afec3ddc940c7b5-7",
-      "elapsed_seconds": 0.34360541400000955,
-      "id": "nrk-right-rear-handle-bracket"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/right_recessed_cover.py",
-      "document_id": "fc53a2c13590eaefbd2d3330bbd9f75e-7",
-      "elapsed_seconds": 1.1210825219999947,
-      "id": "nrk-right-recessed-cover"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/right_side_panel.py",
-      "document_id": "f3e70674eb47e2cc6ee89152848d8cea-7",
-      "elapsed_seconds": 2.086884316999999,
-      "id": "nrk-right-side-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/right_upper_handle_panel.py",
-      "document_id": "2f93b06ac5514a3e2afec3ddc940c7b5-8",
-      "elapsed_seconds": 0.8900990650000011,
-      "id": "nrk-right-upper-handle-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/stepped_block.py",
-      "document_id": "fc53a2c13590eaefbd2d3330bbd9f75e-8",
-      "elapsed_seconds": 0.5981747229999996,
-      "id": "nrk-stepped-block"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/support_panel.py",
-      "document_id": "f3e70674eb47e2cc6ee89152848d8cea-8",
-      "elapsed_seconds": 0.5142288890000088,
-      "id": "nrk-support-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/upper_cross_panel.py",
-      "document_id": "2f93b06ac5514a3e2afec3ddc940c7b5-9",
-      "elapsed_seconds": 0.3550953149999998,
-      "id": "nrk-upper-cross-panel"
-    },
-    {
-      "source": "/workspace/models/assemblies/nrk/cbpf/parts/upper_panel.py",
-      "document_id": "fc53a2c13590eaefbd2d3330bbd9f75e-9",
-      "elapsed_seconds": 0.4458722669999986,
-      "id": "nrk-upper-panel"
+      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/variants/transverse_dovetail.py",
+      "document_id": "2eb8ca84e7dc6f8d013b0229c100584f-2",
+      "elapsed_seconds": 165.680663509,
+      "id": "acrylic-letter-clamp-transverse"
     }
   ],
   "snapshot_cli_invocations": [],
   "native_snapshots": [
     {
-      "path": "/output/models/nrk/model.png",
-      "camera": null,
-      "bytes": 105031,
-      "git_blob": "67baafa13a577a6a8844b569cf4e12de4351cae9",
-      "sha256": "cfa4d5f296573b0285620b5477ffd79d192fdc129070636d13478f14bc383976",
-      "elapsed_seconds": 0.19303304099999252
+      "path": "/output/models/acrylic-letter-clamp/model.png",
+      "camera": {
+        "distance": 130,
+        "fov": 0,
+        "pitch": 0.55,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 125734,
+      "git_blob": "06f9d7c415c9ccd0281e6ea9bb9d9f49431c3230",
+      "sha256": "5af07b2cae7c58751f990ed524b01fb1453c04edd8c4152f704ba64ca999e7f0",
+      "elapsed_seconds": 0.2679330019999995
     },
     {
-      "path": "/output/models/nrk-fastener-rail/model.png",
-      "camera": null,
-      "bytes": 47051,
-      "git_blob": "eec844f2e0ccd9ce889d7f875b033c3de279faa7",
-      "sha256": "9b7b6328cd40c32ae3598f25289d4c746ad288a36a7bc02778d20804ff994e3b",
-      "elapsed_seconds": 0.09910413599999401
+      "path": "/output/models/acrylic-letter-clamp/top.png",
+      "camera": {
+        "distance": 140,
+        "fov": 0,
+        "pitch": 1.57079632679,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 37855,
+      "git_blob": "ea3ab93ac3df3dc6dbf61b6eb29cd1d3a7ce09d9",
+      "sha256": "29c7bfdee5674c9609dd585465db52745fdda8f8cae922dde09e2bf74716f8e1",
+      "elapsed_seconds": 0.2561535190000015
     },
     {
-      "path": "/output/models/nrk-left-rear-handle-bracket/model.png",
-      "camera": null,
-      "bytes": 60753,
-      "git_blob": "bb7b1a775fbe48423971740e84eb8eb8693d72aa",
-      "sha256": "f2be6837ad88aa18bfb8b7506b116c5f3d2cdbec4a929d7bbaf5357d0b5598b2",
-      "elapsed_seconds": 0.10372482799999716
+      "path": "/output/models/acrylic-letter-clamp/side.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 1.57079632679
+      },
+      "bytes": 29900,
+      "git_blob": "eaa16fa711a060d126b8562120e064dc45a5ae87",
+      "sha256": "d66b1d7372a48e962ef77546a34ac68f9c0abb1019f87c4430ff6c281db01abd",
+      "elapsed_seconds": 0.1563047750000024
     },
     {
-      "path": "/output/models/nrk-left-upper-handle-panel/model.png",
-      "camera": null,
-      "bytes": 75131,
-      "git_blob": "f2cf597cca54b7402f2495edd57097e51b06276a",
-      "sha256": "2522a26e42c28ca1a017b2aef799c88e98fb297e3284b3ee2b9decb91a0d095b",
-      "elapsed_seconds": 0.15545097199999702
+      "path": "/output/models/acrylic-letter-clamp/end.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 26366,
+      "git_blob": "8a3d2f6e1e7c1f89fc96e334e704ab8050fd8088",
+      "sha256": "ac6099cfb124bee4278ccec273eb97b07f6fc4ebb1ea90b07ed6a5649392fa47",
+      "elapsed_seconds": 0.1291744739999956
     },
     {
-      "path": "/output/models/nrk-rear-panel/model.png",
-      "camera": null,
-      "bytes": 71477,
-      "git_blob": "fc98fa70d8547d41772397114679715285150941",
-      "sha256": "8eb2b6b76c66bbae646f80c8afb3838d05774d27b428aff5b2d2f3ea651468a8",
-      "elapsed_seconds": 0.14867325000000164
+      "path": "/output/models/acrylic-letter-clamp/exploded.png",
+      "camera": {
+        "distance": 240,
+        "fov": 0,
+        "pitch": 0.65,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 107583,
+      "git_blob": "c98357885311cc51527d25c03681a62354e0a733",
+      "sha256": "e313d3852736cacd647c6db5bfd2ca31ff2b493effc5ab4d2ccdcd3dbc8fc1b9",
+      "elapsed_seconds": 0.14508432899999946,
+      "exploded_view": "Exploded",
+      "view_id": 44,
+      "assembled_restored": true
     },
     {
-      "path": "/output/models/nrk-right-rear-handle-bracket/model.png",
-      "camera": null,
-      "bytes": 64321,
-      "git_blob": "79d3ad31e96ca4abe1ced4b9d3cc04fc3307169b",
-      "sha256": "754f3b2f8376fa008e31e2b9e71ab86854441d81ac4dabd2c075b189435d4c51",
-      "elapsed_seconds": 0.113015254000004
+      "path": "/output/models/acrylic-letter-clamp-side/model.png",
+      "camera": {
+        "distance": 130,
+        "fov": 0,
+        "pitch": 0.55,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 127550,
+      "git_blob": "6f1a996e379cb373e516197ec92a471a7320e798",
+      "sha256": "38675bc6c9dbda3c17d2c3082b580f25a4d36f90133637bb3fbfab013d67103c",
+      "elapsed_seconds": 0.9289750020000014
     },
     {
-      "path": "/output/models/nrk-right-upper-handle-panel/model.png",
-      "camera": null,
-      "bytes": 68359,
-      "git_blob": "7066d20fbd9a9543a6ab420f741d09a2c12e75a7",
-      "sha256": "61ca94e28fad2f5d77a963e534dcacd2686151fbd487b49eec143502b87ef090",
-      "elapsed_seconds": 0.13845587600000897
+      "path": "/output/models/acrylic-letter-clamp-side/top.png",
+      "camera": {
+        "distance": 140,
+        "fov": 0,
+        "pitch": 1.57079632679,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 41001,
+      "git_blob": "9c95846cc0ff96d1d93c3c00bc02bf4d26d33c71",
+      "sha256": "0257325366327fed05cf010cb00080a37d0e7e85098059690d6a899514980144",
+      "elapsed_seconds": 0.7459358739999971
     },
     {
-      "path": "/output/models/nrk-upper-cross-panel/model.png",
-      "camera": null,
-      "bytes": 47030,
-      "git_blob": "9064dc0897bafebe6a85d4d31d6ad73af9bd8dfc",
-      "sha256": "d33ba23ff7e27e286d3946c19ebbc0807a0024f8de94ea0c160431769d58f3f1",
-      "elapsed_seconds": 0.09498516600000073
+      "path": "/output/models/acrylic-letter-clamp-side/side.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 1.57079632679
+      },
+      "bytes": 29863,
+      "git_blob": "5b5832f584a78d6d0160169109906ba017b7c7fb",
+      "sha256": "1981923bf2079b5d8b9ca21677e78b992a82a20f339b18375b192eeb2c7d1c13",
+      "elapsed_seconds": 0.282589533999996
     },
     {
-      "path": "/output/models/nrk-base-panel/model.png",
-      "camera": null,
-      "bytes": 53718,
-      "git_blob": "fa5146fd2616fb109a6dc4b812bb3fed737691b5",
-      "sha256": "1160ee412dcf7d6da83ef77304887ba3fffb95f6def5d4a9666926ce4932f12f",
-      "elapsed_seconds": 0.15059902000000136
+      "path": "/output/models/acrylic-letter-clamp-side/end.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 33590,
+      "git_blob": "df5e7ea4b96893f2159e4213c986f879703b6e0c",
+      "sha256": "fb9f0ccb3f07a2dbf76f4977448dcedea23167b7c6f15b957375e21432aec20b",
+      "elapsed_seconds": 0.2210674339999983
     },
     {
-      "path": "/output/models/nrk-inclined-sheet/model.png",
-      "camera": null,
-      "bytes": 53168,
-      "git_blob": "775b83e9f7a499f65c52882e436ac454fedfc25a",
-      "sha256": "a74d2c6270f035adb7b7a3dac122616f456762ad5df0e071f09be199f37d8179",
-      "elapsed_seconds": 0.13527272000000323
+      "path": "/output/models/acrylic-letter-clamp-side/exploded.png",
+      "camera": {
+        "distance": 240,
+        "fov": 0,
+        "pitch": 0.65,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 111322,
+      "git_blob": "eaf06308e5f6e3511840f7ee8f8364f2e7121ecb",
+      "sha256": "8fc4929cea9878574bdd19e041ec13368d5022ae74cd301f1ba5048ccfbcb594",
+      "elapsed_seconds": 0.28171467100000314,
+      "exploded_view": "Exploded",
+      "view_id": 27,
+      "assembled_restored": true
     },
     {
-      "path": "/output/models/nrk-left-side-panel/model.png",
-      "camera": null,
-      "bytes": 108025,
-      "git_blob": "1a0a598d6d76eb046e3a31115348156cdc7d752e",
-      "sha256": "44b799627a6f21ec96f179687bfeafc6b4bd00d0fdc17021a70cf009be02e134",
-      "elapsed_seconds": 0.15942219100000443
+      "path": "/output/models/acrylic-letter-clamp-transverse/model.png",
+      "camera": {
+        "distance": 130,
+        "fov": 0,
+        "pitch": 0.55,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 138327,
+      "git_blob": "381890dc3570001707f467a049b5afa25515021a",
+      "sha256": "80eb3fb545e2753a8597c53851b6befb3c14499621c7d72b8fee430d6dba1ae4",
+      "elapsed_seconds": 0.6564003299999968
     },
     {
-      "path": "/output/models/nrk-lower-cross-panel/model.png",
-      "camera": null,
-      "bytes": 63279,
-      "git_blob": "203ffd3a17fd1bd8358a2e023c7e76bfbc111d3d",
-      "sha256": "bd7de363622327b148293c629e71980a4054c7ab3976dde5abc193ee9987a53a",
-      "elapsed_seconds": 0.1510641870000029
+      "path": "/output/models/acrylic-letter-clamp-transverse/top.png",
+      "camera": {
+        "distance": 140,
+        "fov": 0,
+        "pitch": 1.57079632679,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 44810,
+      "git_blob": "a5fd1a7aeb3172b906fa3f9b38bea4a4f5ae687b",
+      "sha256": "8a788920962c55510758edc518e2295182c51a2e633afdd19d2ff6f3ee971e55",
+      "elapsed_seconds": 0.4379096199999992
     },
     {
-      "path": "/output/models/nrk-right-cover-insert/model.png",
-      "camera": null,
-      "bytes": 52956,
-      "git_blob": "5c3ec3c820b8ed52db453995a35cccd8c6534948",
-      "sha256": "5fb72cd86eaf854563f19ea0bc86f3877812f063c8cbb27bbb6e0aa5fd1674ae",
-      "elapsed_seconds": 0.19653054100000134
+      "path": "/output/models/acrylic-letter-clamp-transverse/side.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 1.57079632679
+      },
+      "bytes": 47635,
+      "git_blob": "f5d9a74e9c3c5c5e7f6d57ad1eb7beb6702dbbea",
+      "sha256": "cbb0c7e86cb22a41e9179a62da61a626e66603d0d4418b7b9ffa485bd498b16b",
+      "elapsed_seconds": 0.36764038300000834
     },
     {
-      "path": "/output/models/nrk-right-recessed-cover/model.png",
-      "camera": null,
-      "bytes": 73786,
-      "git_blob": "b1a81e62b3947035cb15f1a9e18935fe4b474c13",
-      "sha256": "f844eb06a6aae880ee651b5daa5ae19ee5a0c96f99694792516f160a1e24e8c2",
-      "elapsed_seconds": 0.22764458800000398
+      "path": "/output/models/acrylic-letter-clamp-transverse/end.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 30078,
+      "git_blob": "66a223c970183b06823bce098789813c286ad667",
+      "sha256": "d21c7339ebdd44862e4baf84b4f4e5b9d903bf2b0dc1ffa7f2378714ad17a414",
+      "elapsed_seconds": 0.24082813900000133
     },
     {
-      "path": "/output/models/nrk-stepped-block/model.png",
-      "camera": null,
-      "bytes": 75792,
-      "git_blob": "f81f3cde60ac64328501f4a29b2660768d55d918",
-      "sha256": "b94a0a37309deba04a223b1942488f01d8594db4e9089c078ed7133c5c724abb",
-      "elapsed_seconds": 0.22877197100000046
-    },
-    {
-      "path": "/output/models/nrk-upper-panel/model.png",
-      "camera": null,
-      "bytes": 49820,
-      "git_blob": "44c288e12d6734c63869a1ecf24235bc36dd2307",
-      "sha256": "6534a199dfa9ac46e3168b4c5c563f84edde5930f23e26a0f495c32b9248cea7",
-      "elapsed_seconds": 0.16674269000000663
-    },
-    {
-      "path": "/output/models/nrk-detached-panel/model.png",
-      "camera": null,
-      "bytes": 53099,
-      "git_blob": "6780029143fdb4c939ae005313295ce28c086f49",
-      "sha256": "7e2c00406f2c279390c646fe2153832ad4aaf6ce5bff9cc3d77969296dd293dd",
-      "elapsed_seconds": 0.15678510399999368
-    },
-    {
-      "path": "/output/models/nrk-left-front-handle-bracket/model.png",
-      "camera": null,
-      "bytes": 46589,
-      "git_blob": "ce7ccf1aad29f2f0f3ace6b1b52c258e18a38eb5",
-      "sha256": "920225a7befa065ce01f189c184a7ac73aa9dedadf7f82db6719cba94af8a475",
-      "elapsed_seconds": 0.14262132099999292
-    },
-    {
-      "path": "/output/models/nrk-left-stepped-cover/model.png",
-      "camera": null,
-      "bytes": 53169,
-      "git_blob": "51258b70d766e48becb867dd3814d4fe0090f57e",
-      "sha256": "d2ecae65c45d53d3c415dc74387ab5c9c7eb8597a49429e55b2571351cd8eef3",
-      "elapsed_seconds": 0.20760287999999605
-    },
-    {
-      "path": "/output/models/nrk-perforated-panel/model.png",
-      "camera": null,
-      "bytes": 82952,
-      "git_blob": "62f12ae3f03366ac0c70e894bb5cd2d86f00d427",
-      "sha256": "4e881d5c114a473d3f789c45f32565f3c9e5ba45f159ef81bfc617b90498bfb9",
-      "elapsed_seconds": 0.19941358500000206
-    },
-    {
-      "path": "/output/models/nrk-right-front-handle-bracket/model.png",
-      "camera": null,
-      "bytes": 48049,
-      "git_blob": "3fdc835f8dce1df6489362ac71e1a58fa93b5fb1",
-      "sha256": "4dcff768b7ea7e8497be7c588296aec5fe56579f0424eca015320d0c301b33ae",
-      "elapsed_seconds": 0.12300378300000148
-    },
-    {
-      "path": "/output/models/nrk-right-side-panel/model.png",
-      "camera": null,
-      "bytes": 51022,
-      "git_blob": "19f29a71a4bfe4472d1599c057cfe42a082393e3",
-      "sha256": "0ae31ef15898e469780eae2c8965f6a3edfa2f60a99e2a479ed88e979327dd37",
-      "elapsed_seconds": 0.1325165779999935
-    },
-    {
-      "path": "/output/models/nrk-support-panel/model.png",
-      "camera": null,
-      "bytes": 73261,
-      "git_blob": "025c76d26956993b4bf1ec15a5e89ba34a6474d7",
-      "sha256": "96c57d2aa35f693781138d5ff52fad6defabec37d14005ecfcade7e77390b1f1",
-      "elapsed_seconds": 0.19571024699999384
+      "path": "/output/models/acrylic-letter-clamp-transverse/exploded.png",
+      "camera": {
+        "distance": 240,
+        "fov": 0,
+        "pitch": 0.65,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 117677,
+      "git_blob": "0a018578fbc145a43f53eac9e436cab99f4cbbc8",
+      "sha256": "a706fc8bbea072cc789f7ecebbef8225e4f9a0635ba477c6b0e032e9dd72028d",
+      "elapsed_seconds": 0.3586215629999998,
+      "exploded_view": "Exploded",
+      "view_id": 47,
+      "assembled_restored": true
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 19.59597843399999,
-  "worker_errors": [
-    "worker 1: native subprocess failed",
-    "worker 2: native subprocess failed"
-  ]
+  "elapsed_seconds": 166.201609309,
+  "worker_errors": []
 }
