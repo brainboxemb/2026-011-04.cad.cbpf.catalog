@@ -7,7 +7,7 @@ bodies:
   - closed: true
     minimum: [-18, -18, 0]
     maximum: [75, 75, 33]
-    volume_mm3: 49683.07342572093
+    volume_mm3: 59125.98970713413
 
 parameters:
   arm_length_mm:
@@ -16,16 +16,10 @@ parameters:
   wall_thickness_mm:
     unit: "mm"
     value: 5
-  top_gusset_leg_mm:
+  corner_leg_mm:
     unit: "mm"
     value: 55
-  top_gusset_thickness_mm:
-    unit: "mm"
-    value: 5
-  bottom_gusset_leg_mm:
-    unit: "mm"
-    value: 55
-  bottom_gusset_thickness_mm:
+  screw_seat_thickness_mm:
     unit: "mm"
     value: 5
   foot_thickness_mm:
@@ -57,9 +51,9 @@ parameters:
     value: 14
 
 native_commands:
-  "solid.extrude": 4
+  "solid.extrude": 5
   "solid.fillet": 1
-  "solid.hole": 4
+  "solid.hole": 2
   "solid.pattern.rectangular": 2
   "material.create": 1
   "material.assign": 1
@@ -97,17 +91,12 @@ cylindrical_walls:
     axial_interval_mm: [30.5, 33]
     axial_centroid_tolerance_mm: 0.01
     through: true
-  - axis: "z"
-    center_mm: [20, 20]
-    radius_mm: 7
-    axial_interval_mm: [6, 11]
-    axial_centroid_tolerance_mm: 0.01
 
 conical_faces:
   - apex_mm: [20, 20, 33.25]
     axis: [0, 0, -1]
     half_angle_deg: 45
-    area_mm2: 88.85765876316732
+    area_mm2: 153.0804081470221
 
 presentation:
   material: "PETG prototype"
