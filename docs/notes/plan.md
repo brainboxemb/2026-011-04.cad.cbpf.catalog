@@ -27,7 +27,7 @@ Current development priorities:
 
 - #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, three rear hooks and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. The equivalent developed blank passes all seven affected full CI variants and exact independent geometry comparison; true post-fold trim remains open in CBPF #413. Separate end keepers removed at maintainer request; verify longitudinal slip at the three hook connections, actual blade clearance, print fit and fasteners; no DEV merge before visual review.
 
-- #492 / Change 0188: stable publication workflow and release navigation passed permanent DEV gates. Integrate permanent ZIP distribution from the immutable release branch, with a separate retry workflow. No real model version is selected. Automatic distribution and Pages refresh, ZIP navigation and model license display remain next.
+- #492 / Change 0190: ZIP distribution integrated via #510 after exact refreshed CI passed. Complete automatic distribution and Pages refresh, with links only for visible published ZIP assets. No real model version is selected. Model license presentation and first production acceptance remain next.
 
 - #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
 
