@@ -5,6 +5,7 @@ authorization and validate source and build evidence before calling it.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -98,7 +99,8 @@ def _release_entries(repo: Path, tip: str | None) -> dict:
         packages.add("/".join(parts[:3]))
     if not packages:
         raise ReleaseError("existing release ref has no packages")
-    for prefix in packages:
+    digests = {}
+    for prefix in sorted(packages):
         path = f"{prefix}/manifest.json"
         if path not in entries:
             raise ReleaseError("existing release tree has an incomplete package")
@@ -109,6 +111,17 @@ def _release_entries(repo: Path, tip: str | None) -> dict:
         if (prefix != f"models/{owner}/{version}" or not isinstance(files, dict)
                 or observed != {"manifest.json", *files}):
             raise ReleaseError("existing release manifest differs from its tree")
+        # A manual edit to an archived file must not be accepted as part of
+        # the next release. Reuse blob digests across identical components.
+        for relative, metadata in files.items():
+            mode, _, oid = entries[f"{prefix}/{relative}"]
+            if oid not in digests:
+                data = _git(repo, "cat-file", "blob", oid)
+                digests[oid] = (hashlib.sha256(data).hexdigest(), len(data))
+            digest, size = digests[oid]
+            if metadata != {"sha256": digest, "bytes": size,
+                            "executable": mode == "100755"}:
+                raise ReleaseError("existing release file differs from its manifest")
     return entries
 
 
