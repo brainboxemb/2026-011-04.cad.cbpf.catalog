@@ -434,3 +434,7 @@ and an STL for the part without applying the assembly's exploded view to it.
 ## Distribute a published model release
 
 After this workflow reaches MAIN, the repository owner can open **Actions → Distribute CAD model release → Run workflow** on `main`. Enter an already published model ID and numeric version and confirm distribution. The command reads the package from its introducing commit on `release`, verifies the manifest, and attaches `<owner>-<version>.zip` to GitHub Release `cad-<owner>-v<version>`. It does not rebuild CAD or create a model package. A repeated request verifies the existing download; it never replaces it. If upload fails before publication, retry the same request. An incompatible existing tag or asset must be investigated, not overwritten.
+
+## Automatic release delivery
+
+A confirmed **Release CAD model** request on MAIN publishes the verified package, distributes the ZIP of that exact package, and dispatches the MAIN Pages workflow. The release summary records the package commit and ZIP download. This does not rebuild CAD. If distribution fails, the package remains published: use **Distribute CAD model release** with the same model and version to resume. Successful recovery also dispatches Pages. The Pages renderer checks published asset metadata and the original release tag before adding a ZIP link; if that metadata is unavailable it retains the source and CAD links without a ZIP link. The distribution workflow verifies the downloaded ZIP bytes; Pages does not download and hash every asset again.
