@@ -1,7 +1,7 @@
 """Verify the closed corner against independently constructed CadQuery geometry."""
 from __future__ import annotations
 
-from math import isclose, sqrt
+from math import isclose, pi, sqrt
 from typing import TYPE_CHECKING
 
 from cad_model_build.snapshot_batch import query
@@ -10,18 +10,18 @@ if TYPE_CHECKING:
     from cad_model_build.model_probe import Body, NativeModelProbe
 
 # Each cumulative state has an independent reference volume, cone area and
-# trimmed driver-cylinder area from reference/support_free_reference.py.
+# trimmed driver-cylinder area from reference/finished_corner_reference.py.
 STATES = (
-    (None, None, 59125.98970713413, 153.0804081470221, 729.417724809736),
-    ("arm_length_mm", 80, 61855.9897072169, 153.0804081470221, 729.417724809736),
-    ("foot_thickness_mm", 7, 66624.0206721365, 153.08040814702164, 773.4000219599945),
-    ("wall_thickness_mm", 6, 69151.45726994913, 153.08040814702164, 773.4000219599936),
-    ("rail_bolt_diameter_mm", 9, 68986.52365563884, 153.08040814702164, 773.4000219599936),
-    ("rail_hole_second_mm", 65, 68986.52365565505, 153.08040814702164, 773.4000219599936),
-    ("screw_seat_thickness_mm", 4.5, 68931.0467981064, 160.70565895659053, 783.787498828986),
-    ("screwdriver_clearance_diameter_mm", 15, 68528.4705711095, 175.63098617551094, 826.5187488119757),
-    ("mft_screw_x_mm", 19, 68659.57155431378, 166.75537397229436, 812.5800411523379),
-    ("mft_screw_y_mm", 19, 68776.01525499199, 158.46587736140543, 798.6413340789525),
+    (None, None, 58804.100597178855, 153.0804081470221, 711.8248059496331),
+    ("arm_length_mm", 80, 61518.10059739466, 153.0804081470221, 711.8248059496331),
+    ("foot_thickness_mm", 7, 66284.21156232136, 153.08040814702164, 755.8071030998918),
+    ("wall_thickness_mm", 6, 68810.898353406, 153.08040814702164, 755.8071030998909),
+    ("rail_bolt_diameter_mm", 9, 68645.46208427043, 153.08040814702164, 755.8071030998909),
+    ("rail_hole_second_mm", 65, 68645.46208428303, 153.08040814702164, 755.8071030998909),
+    ("screw_seat_thickness_mm", 4.5, 68589.98522717513, 160.70565895659053, 766.1945799688832),
+    ("screwdriver_clearance_diameter_mm", 15, 68187.15767203657, 175.63098617551094, 807.6691928904369),
+    ("mft_screw_x_mm", 19, 68318.25865452968, 166.75537397229436, 793.7304852307992),
+    ("mft_screw_y_mm", 19, 68434.70235559854, 158.46587736140543, 779.7917781574137),
 )
 
 
@@ -56,23 +56,49 @@ def _check_design(body: Body, p: dict[str, float], contract: dict,
     walls = [
         {"axis": axis, "center_mm": [position, foot + 13.5],
          "radius_mm": p["rail_bolt_diameter_mm"] / 2,
-         "axial_interval_mm": [0, wall], "through": True}
+         "axial_interval_mm": [0.4, wall], "through": True}
         for axis in ("x", "y")
         for position in (p["rail_hole_first_mm"], p["rail_hole_second_mm"])
     ]
     walls.extend([
         {"axis": "z", "center_mm": [0, 0], "radius_mm": 18,
-         "axial_interval_mm": [0, foot], "sweep_deg": 90,
+         "axial_interval_mm": [0.8, foot - 0.8], "sweep_deg": 90,
          "radial_direction": [diagonal, diagonal]},
         {"axis": "z", "center_mm": screw, "radius_mm": bore,
-         "axial_interval_mm": [underside + head - bore, top],
+         "axial_interval_mm": [underside + head - bore, top - 0.4],
          "axial_centroid_tolerance_mm": 0.01, "through": True},
     ])
     cones = [{"apex_mm": [*screw, underside + head], "axis": [0, 0, -1],
               "half_angle_deg": 45, "area_mm2": cone_area}]
+    cones.extend(_entry_cones(p, screw, top, foot))
     body.require_cylindrical_walls(walls, cones=cones)
     _check_driver_surface(body, screw, p["screwdriver_clearance_diameter_mm"] / 2, driver_area)
     body.require_presentation(contract["presentation"])
+
+
+def _entry_cones(p, screw, top, foot):
+    """Check all six small entry bevels independently of the model history."""
+    entry = 0.4
+    radius = p["rail_bolt_diameter_mm"] / 2
+    z = foot + 13.5
+    driver = p["screwdriver_clearance_diameter_mm"] / 2
+    bore = p["mft_screw_diameter_mm"] / 2
+
+    def cone(apex, axis, r):
+        return {"apex_mm": apex, "axis": axis, "half_angle_deg": 45,
+                "area_mm2": pi * (2 * r + entry) * entry * sqrt(2)}
+
+    result = []
+    for pos in (p["rail_hole_first_mm"], p["rail_hole_second_mm"]):
+        result.extend([
+            cone([pos, radius + entry, z], [0, -1, 0], radius),
+            cone([radius + entry, pos, z], [-1, 0, 0], radius),
+        ])
+    result.extend([
+        cone([*screw, driver + entry], [0, 0, -1], driver),
+        cone([*screw, top - bore - entry], [0, 0, 1], bore),
+    ])
+    return result
 
 
 def _check_driver_surface(body, center, radius, expected_area):

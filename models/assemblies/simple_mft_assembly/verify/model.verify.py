@@ -221,7 +221,7 @@ def _check_left_corners(state):
     for side, positions in (("Lower", (12.5, 62.5)), ("Upper", (31.5, 56.5))):
         bracket = state.part(f"{side} left bracket")
         insert = state.part(f"{side} left insert")
-        near(bracket.volume, 59125.98970713413 if side == "Lower" else 62274.73842055827, 0.05)
+        near(bracket.volume, 58804.100597178855 if side == "Lower" else 61952.849310062426, 0.05)
         near(bracket.maximum[2], 0)
         near(insert.volume, 6544.030830062914, 0.05)
         near(insert.maximum[2], -0.2)
@@ -261,7 +261,7 @@ def _check_original_reference(model: NativeModelProbe) -> None:
     assert len(candidates) == 11 and all(body.closed for body in candidates)
     original_candidates = [b for b in candidates if not any(
         isclose(b.volume_mm3, v, abs_tol=0.05, rel_tol=0)
-        for v in (59125.98970713413, 62274.73842055827, 6544.030830062914)
+        for v in (58804.100597178855, 61952.849310062426, 6544.030830062914)
     )]
     assert len(original_candidates) == 7
     source = Path(__file__).resolve().parents[1] / "cbpf" / "model.py"
