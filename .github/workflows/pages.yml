@@ -70,6 +70,7 @@ jobs:
         if: steps.candidate.outputs.rolling != 'true'
         env:
           PYTHONPATH: modules/pages/src
+          GH_TOKEN: ${{ github.token }}
         run: >-
           python -m cad_model_pages.assemble
           --repo .
@@ -117,6 +118,7 @@ jobs:
       - name: Assemble verified site
         env:
           PYTHONPATH: source-main/modules/pages/src
+          GH_TOKEN: ${{ github.token }}
         run: >-
           python -m cad_model_pages.assemble
           --repo source-main
