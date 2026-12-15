@@ -28,9 +28,9 @@ def _remote_tips(repo: Path) -> dict[str, str]:
 
 
 def _check_remote(repo: Path) -> None:
-    fetch_url = _git(repo, "remote", "get-url", "origin").strip()
+    fetch_urls = _git(repo, "remote", "get-url", "--all", "origin").splitlines()
     push_urls = _git(repo, "remote", "get-url", "--push", "--all", "origin").splitlines()
-    if push_urls != [fetch_url]:
+    if len(fetch_urls) != 1 or push_urls != fetch_urls:
         raise ReleaseError("origin must use one matching fetch and push URL")
     mirror = subprocess.run(
         ["git", "-C", str(repo), "config", "--bool", "--get", "remote.origin.mirror"],
@@ -121,7 +121,7 @@ def _new_commit(repo: Path, index: Path, parent: str | None, entries: dict,
 
 
 def publish_experiment(*, repo: Path, source_sha: str, build_sha: str,
-                       owner_id: str, version: str) -> str:
+                       owner_id: str, version: str, request_sha: str | None = None) -> str:
     """Publish only to origin/release-exp, using a non-forced explicit refspec.
 
     The caller must be an authorized maintainer on a trusted checkout. The
@@ -135,6 +135,8 @@ def publish_experiment(*, repo: Path, source_sha: str, build_sha: str,
     _check_remote(repo)
     tips = _remote_tips(repo)
     _require_provenance(repo, tips, source_sha, build_sha)
+    if request_sha is not None and tips.get(SOURCE_BRANCH) != request_sha:
+        raise ReleaseError("accepted EXP release request moved")
     parent = tips.get(RELEASE_BRANCH)
     with tempfile.TemporaryDirectory(prefix="cad-release-publish-") as tmp:
         work = Path(tmp).resolve()
@@ -157,6 +159,8 @@ def publish_experiment(*, repo: Path, source_sha: str, build_sha: str,
         if latest.get(RELEASE_BRANCH) != parent:
             raise ReleaseError("release-exp changed during assembly; retry from its new tip")
         _require_provenance(repo, latest, source_sha, build_sha)
+        if request_sha is not None and latest.get(SOURCE_BRANCH) != request_sha:
+            raise ReleaseError("accepted EXP release request moved during assembly")
         _git(repo, "push", "--porcelain", "--no-follow-tags", "origin",
              f"{commit}:refs/heads/{RELEASE_BRANCH}")
         after = _remote_tips(repo)
