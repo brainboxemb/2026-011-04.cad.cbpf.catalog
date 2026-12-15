@@ -30,7 +30,8 @@ have 40 openings each. The two left corners use identical brackets with
 | Guide rail | 1 | Aluminium, 800 mm |
 | Left corner bracket | 2 | PETG |
 | Left corner retaining insert | 2 | PETG |
-| Straight rail support | 4 | PETG; two at worktop seam and two at cutting side |
+| Straight rail support | 2 | PETG; worktop seam |
+| Low fence back support | 1 | PETG; 100 mm wide, 49 mm high, 12 mm web |
 | Left rail coupler | 1 | PETG, 120 × 23 × 33 mm |
 | Rear fence hook | 3 | PETG, 50 mm wide |
 | Sliding stop block | 1 | PETG, 60 mm wide |
@@ -38,7 +39,7 @@ have 40 openings each. The two left corners use identical brackets with
 | Square nut | 1 | DIN 557 M8, provisional envelope |
 | Thumb screw | 1 | M8 × 16, provisional envelope |
 
-The 25 solid parts in the CAD assembly include the two stop fastener
+The 24 solid parts in the CAD assembly include the two stop fastener
 envelopes, but not the other installation fasteners. The cut rail lengths
 total 3519 mm, excluding saw kerf and stock needed to align the hole patterns.
 Do not cut stock solely by overall length; retain the required standard
@@ -154,6 +155,6 @@ checked with the intended saw and guide.
 - Do not use the prototype as a safety-critical machine restraint until
   its physical performance and attachment method have been established.
 
-## Cutting-side rail supports
+## Low fence back support
 
-Two identical 75 mm straight brackets are fitted 100 mm to the right of the seam supports, at X=465.5..540.5 mm. Use the existing round rail holes at X=478 and 528 mm. Optional wood screw axes are X=490.5 and 515.5 mm; do not install any fastener that intersects the actual blade envelope. Verify depth and hardware before cutting. The guide edge at X=506.1 mm is a modeled datum, not a measured cutting path.
+The external plate fits on the rear support rail, in the same orientation as the three tall hooks. Its 100 mm width backs the low steel fence; its top finishes at the 6 mm steel cut height rather than covering the cap. The 12 mm web has two M8 clearance holes spaced 50 mm apart. Three locating ridge segments leave two 18 mm sliding-nut corridors. Print on the broad outside face. Check actual bolts, washers, sliding nuts, driver access, print fit and the rear contact before use. This is not a longitudinal stop. No metal hardware is modeled at the new bracket; actual blade envelope and retention remain open.

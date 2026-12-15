@@ -6,7 +6,7 @@ The aim is to turn the perforated MFT top into a one-metre work surface for posi
 
 A 195 mm extension sits alongside the original 805 mm worktop. Two standard steel rails run underneath, with their channels facing outward for mounting accessories.
 
-The left side uses two identical short rail sections so the standard hole pattern can be retained. A printed coupler supports both sections from below, just like the corner brackets, without obstructing the channel. Two further printed brackets support the joint between the worktop and its extension. An identical pair reinforces the rails beneath the cutting side of the saw guide.
+The left side uses two identical short rail sections so the standard hole pattern can be retained. A printed coupler supports both sections from below, just like the corner brackets, without obstructing the channel. Two further printed brackets support the joint between the worktop and its extension.
 
 ### Fence and sliding stop
 
@@ -14,7 +14,7 @@ The rear fence is made from a standard one-metre M8 rail, resting directly on th
 
 ### Low end beneath the saw guide
 
-The last 200 mm of the fence is lowered from 18 mm to 6 mm. A printed PETG cap covers the cut steel edges and continues the reference face at a height of 8 mm. The cap extends 50 mm into the full-height profile and is held with double-sided tape.
+The last 200 mm of the fence is lowered from 18 mm to 6 mm. A printed PETG cap covers the cut steel edges and continues the reference face at a height of 8 mm. The cap extends 50 mm into the full-height profile and is held with double-sided tape. A wide, short bracket on the outside of the rear rail supports the lowered steel face without covering the cap.
 
 The fence ends just inside the right edge of the saw guide, rather than extending into the intended cutting area. In this concept, that requires a left overhang of approximately 96 mm.
 

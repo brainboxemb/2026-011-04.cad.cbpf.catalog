@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Approved concept direction; exact CAD verification pending |
+| Status | Superseded first candidate; corrected external support pending full CAD verification |
 | Decision | Maintainer, 2026-12-15 |
 | Issue | #501 |
 | Base | DEV 3e43c057 |
@@ -49,3 +49,21 @@ The independent local CadQuery study translated both accepted seam supports +100
 
 - [ ] Full CAD verification and exact exported geometry comparison.
 - [ ] Actual saw blade path, safe depth, hardware and physical support strength.
+
+
+## Maintainer correction — outside support, 19:15 UTC
+
+The first candidate 62d22467 passed full CI 49612371463 (73.14 s CAD build and verification, 86.04 s pipeline) and TEST publication. It supported the lower rails from inside, not the rear face of the lowered fence. The maintainer rejected that placement. Replace both extra inner brackets with one external back support; retain both original seam supports.
+
+### Corrected requirements (replace R1–R4 above)
+
+| ID | Requirement | Independent test |
+| --- | --- | --- |
+| C1 | Support the lowered steel fence from outside, using the same rail-opening interface as the tall hooks. | One 100 mm wide, 12 mm thick plate; X=396.1..496.1, Y=275..289.5, Z=-25..24 at 18 mm thickness. Top follows the worktop+6 mm datum. Three 14.5 mm tall ridge segments, 2.5 mm engagement, 0.6 mm leads; two 18 mm nut reliefs and two 8.5 mm bores 50 mm apart. |
+| C2 | Leave the cap and guide clear. | End of bracket 5 mm before steel end, 10 mm before modeled guide right edge and top 2.5 mm below guide bottom. Positive steel contact witness when moved inward 0.01 mm, no nominal overlap. |
+| C3 | Preserve all other geometry and poses. | 24 closed solids, 276 unordered pairs clear, exact comparison of all 23 original bodies to accepted 930a867c STEP. New bracket independently matches 59719.719585 mm³ at 18 mm and 62119.719585 at 20 mm. Retain all four root edits and exploded restoration. |
+| C4 | Describe the actual reinforcement without adding detailed data to the public story. | One short sentence and one external view; update prototype notes and parts list. |
+
+The bracket's width, 5 mm end gap, two fixed bolt positions and simple 12 mm web are provisional design choices. The existing tall hooks are unchanged. The back support has no upper return or axial end stop and does not obstruct the cap. Use the same public Path2D, sketch extrusion, circle cut, component placement and parameter-binding contracts as the already qualified tall hook. No new CBPF capability or dependency change.
+
+Independent local CadQuery 2.8.0 study: actual 930a867c exported assembly plus reconstructed plate gives 24 valid solids and 276 clear pairs. An inward 0.01 mm displacement intersects the steel by 3.642582 mm³, confirming contact. The 20 mm worktop state adds 2400 mm³. Neither support strength, fastening preload nor actual blade path is established. Review the corrected candidate before DEV integration. MAIN #500 was merged and its ordinary build succeeded; this separate candidate is not included.
