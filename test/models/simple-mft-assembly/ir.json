@@ -10648,12 +10648,21 @@
               }
             },
             {
-              "type": "parameter",
-              "name": "worktop_thickness_mm",
-              "unit": "mm",
-              "expression": {
-                "type": "literal",
-                "value": 18.0
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "parameter",
+                "name": "worktop_thickness_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 18.0
+                }
+              },
+              "right": {
+                "type": "dimensioned_literal",
+                "value": 6.0,
+                "unit": "mm"
               }
             }
           ],
@@ -10673,11 +10682,656 @@
                 "operation": "cut",
                 "left": {
                   "geometry": {
-                    "type": "extrude",
+                    "type": "boolean",
+                    "operation": "cut",
+                    "left": {
+                      "geometry": {
+                        "type": "extrude",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Fence T-profile",
+                          "plane": "YZ",
+                          "entities": [
+                            {
+                              "type": "contour",
+                              "vertices": [
+                                {
+                                  "point": [
+                                    0,
+                                    -25
+                                  ],
+                                  "name": "vertex1"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    },
+                                    -25
+                                  ],
+                                  "name": "vertex2"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": -25.0
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "worktop_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 18.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "dimensioned_literal",
+                                              "value": 6.0,
+                                              "unit": "mm"
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 18.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 25.0
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex3"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "dimensioned_literal",
+                                        "value": 6.0,
+                                        "unit": "mm"
+                                      },
+                                      "right": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "dimensioned_literal",
+                                          "value": 6.0,
+                                          "unit": "mm"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": -25.0
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "worktop_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 18.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "dimensioned_literal",
+                                              "value": 6.0,
+                                              "unit": "mm"
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 18.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 25.0
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex4"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "dimensioned_literal",
+                                        "value": 6.0,
+                                        "unit": "mm"
+                                      },
+                                      "right": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "dimensioned_literal",
+                                          "value": 6.0,
+                                          "unit": "mm"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": -25.0
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "worktop_thickness_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 18.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": 6.0,
+                                                "unit": "mm"
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 18.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 25.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": -18.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex5"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "dimensioned_literal",
+                                          "value": 6.0,
+                                          "unit": "mm"
+                                        },
+                                        "right": {
+                                          "type": "negate",
+                                          "operand": {
+                                            "type": "dimensioned_literal",
+                                            "value": 6.0,
+                                            "unit": "mm"
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": -27.0
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": -25.0
+                                        },
+                                        "right": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "worktop_thickness_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 18.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "dimensioned_literal",
+                                                "value": 6.0,
+                                                "unit": "mm"
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 18.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 25.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": -18.0
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex6"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "dimensioned_literal",
+                                          "value": 6.0,
+                                          "unit": "mm"
+                                        },
+                                        "right": {
+                                          "type": "negate",
+                                          "operand": {
+                                            "type": "dimensioned_literal",
+                                            "value": 6.0,
+                                            "unit": "mm"
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": -27.0
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "literal",
+                                            "value": -25.0
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "parameter",
+                                                  "name": "worktop_thickness_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 18.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 6.0,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 18.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 25.0
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": -18.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "dimensioned_literal",
+                                          "value": 6.0,
+                                          "unit": "mm"
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex7"
+                                },
+                                {
+                                  "point": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "dimensioned_literal",
+                                            "value": 6.0,
+                                            "unit": "mm"
+                                          },
+                                          "right": {
+                                            "type": "negate",
+                                            "operand": {
+                                              "type": "dimensioned_literal",
+                                              "value": 6.0,
+                                              "unit": "mm"
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": -27.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 27.0
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "literal",
+                                            "value": -25.0
+                                          },
+                                          "right": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "+",
+                                                "left": {
+                                                  "type": "parameter",
+                                                  "name": "worktop_thickness_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 18.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 6.0,
+                                                  "unit": "mm"
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 18.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 25.0
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": -18.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "negate",
+                                        "operand": {
+                                          "type": "dimensioned_literal",
+                                          "value": 6.0,
+                                          "unit": "mm"
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "name": "vertex8"
+                                }
+                              ],
+                              "segments": [
+                                {
+                                  "type": "line",
+                                  "name": "line1"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line2"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line3"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line4"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line5"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line6"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line7"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line8"
+                                }
+                              ],
+                              "position": [
+                                0,
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        "distance": {
+                          "type": "dimensioned_literal",
+                          "value": 40.0,
+                          "unit": "mm"
+                        },
+                        "direction": "both"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "extrude",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Vertical clamp adjustment",
+                          "plane": "XZ",
+                          "entities": [
+                            {
+                              "type": "straight_slot2d",
+                              "construction": "center_to_center",
+                              "p0": [
+                                0,
+                                {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": -13.5,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "p1": [
+                                0,
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": -13.5,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "width": 8.5,
+                              "position": [
+                                0,
+                                0
+                              ]
+                            }
+                          ],
+                          "offset": {
+                            "type": "negate",
+                            "operand": {
+                              "type": "dimensioned_literal",
+                              "value": 6.0,
+                              "unit": "mm"
+                            }
+                          }
+                        },
+                        "distance": {
+                          "type": "dimensioned_literal",
+                          "value": 6.0,
+                          "unit": "mm"
+                        },
+                        "direction": null
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "revolve",
                     "source": {
                       "type": "sketch",
-                      "name": "Fence clamp section",
-                      "plane": "YZ",
+                      "name": "Flush underside fixing",
+                      "plane": "XZ",
                       "entities": [
                         {
                           "type": "contour",
@@ -10685,67 +11339,71 @@
                             {
                               "point": [
                                 0,
-                                -25
+                                0
                               ],
                               "name": "vertex1"
                             },
                             {
                               "point": [
                                 {
-                                  "type": "dimensioned_literal",
-                                  "value": 6.0,
-                                  "unit": "mm"
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 16.5,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
                                 },
-                                -25
+                                0
                               ],
                               "name": "vertex2"
                             },
                             {
                               "point": [
                                 {
-                                  "type": "dimensioned_literal",
-                                  "value": 6.0,
-                                  "unit": "mm"
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 8.5,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
                                 },
                                 {
                                   "type": "binary",
-                                  "operator": "+",
+                                  "operator": "-",
                                   "left": {
-                                    "type": "literal",
-                                    "value": -25.0
-                                  },
-                                  "right": {
                                     "type": "binary",
-                                    "operator": "+",
+                                    "operator": "/",
                                     "left": {
-                                      "type": "binary",
-                                      "operator": "+",
-                                      "left": {
-                                        "type": "binary",
-                                        "operator": "+",
-                                        "left": {
-                                          "type": "parameter",
-                                          "name": "worktop_thickness_mm",
-                                          "unit": "mm",
-                                          "expression": {
-                                            "type": "literal",
-                                            "value": 18.0
-                                          }
-                                        },
-                                        "right": {
-                                          "type": "literal",
-                                          "value": 18.0
-                                        }
-                                      },
-                                      "right": {
-                                        "type": "dimensioned_literal",
-                                        "value": 5.0,
-                                        "unit": "mm"
-                                      }
+                                      "type": "dimensioned_literal",
+                                      "value": 16.5,
+                                      "unit": "mm"
                                     },
                                     "right": {
                                       "type": "literal",
-                                      "value": 25.0
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 8.5,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
                                     }
                                   }
                                 }
@@ -10756,69 +11414,87 @@
                               "point": [
                                 {
                                   "type": "binary",
-                                  "operator": "+",
+                                  "operator": "/",
                                   "left": {
                                     "type": "dimensioned_literal",
-                                    "value": 6.0,
+                                    "value": 8.5,
                                     "unit": "mm"
                                   },
                                   "right": {
-                                    "type": "negate",
-                                    "operand": {
-                                      "type": "binary",
-                                      "operator": "+",
-                                      "left": {
-                                        "type": "dimensioned_literal",
-                                        "value": 6.0,
-                                        "unit": "mm"
-                                      },
-                                      "right": {
-                                        "type": "dimensioned_literal",
-                                        "value": 5.0,
-                                        "unit": "mm"
-                                      }
-                                    }
+                                    "type": "literal",
+                                    "value": 2.0
                                   }
                                 },
                                 {
                                   "type": "binary",
                                   "operator": "+",
                                   "left": {
-                                    "type": "literal",
-                                    "value": -25.0
-                                  },
-                                  "right": {
                                     "type": "binary",
-                                    "operator": "+",
+                                    "operator": "-",
                                     "left": {
                                       "type": "binary",
-                                      "operator": "+",
+                                      "operator": "/",
                                       "left": {
-                                        "type": "binary",
-                                        "operator": "+",
-                                        "left": {
-                                          "type": "parameter",
-                                          "name": "worktop_thickness_mm",
-                                          "unit": "mm",
-                                          "expression": {
-                                            "type": "literal",
-                                            "value": 18.0
-                                          }
-                                        },
-                                        "right": {
-                                          "type": "literal",
-                                          "value": 18.0
-                                        }
+                                        "type": "dimensioned_literal",
+                                        "value": 16.5,
+                                        "unit": "mm"
                                       },
                                       "right": {
-                                        "type": "dimensioned_literal",
-                                        "value": 5.0,
-                                        "unit": "mm"
+                                        "type": "literal",
+                                        "value": 2.0
                                       }
                                     },
                                     "right": {
-                                      "type": "literal",
-                                      "value": 25.0
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "dimensioned_literal",
+                                        "value": 8.5,
+                                        "unit": "mm"
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "dimensioned_literal",
+                                          "value": 16.5,
+                                          "unit": "mm"
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "dimensioned_literal",
+                                          "value": 8.5,
+                                          "unit": "mm"
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
                                     }
                                   }
                                 }
@@ -10831,24 +11507,31 @@
                                   "type": "binary",
                                   "operator": "+",
                                   "left": {
-                                    "type": "dimensioned_literal",
-                                    "value": 6.0,
-                                    "unit": "mm"
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "dimensioned_literal",
+                                      "value": 8.5,
+                                      "unit": "mm"
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
                                   },
                                   "right": {
                                     "type": "negate",
                                     "operand": {
                                       "type": "binary",
-                                      "operator": "+",
+                                      "operator": "/",
                                       "left": {
                                         "type": "dimensioned_literal",
-                                        "value": 6.0,
+                                        "value": 8.5,
                                         "unit": "mm"
                                       },
                                       "right": {
-                                        "type": "dimensioned_literal",
-                                        "value": 5.0,
-                                        "unit": "mm"
+                                        "type": "literal",
+                                        "value": 2.0
                                       }
                                     }
                                   }
@@ -10858,151 +11541,76 @@
                                   "operator": "+",
                                   "left": {
                                     "type": "binary",
-                                    "operator": "+",
+                                    "operator": "-",
                                     "left": {
-                                      "type": "literal",
-                                      "value": -25.0
-                                    },
-                                    "right": {
                                       "type": "binary",
-                                      "operator": "+",
+                                      "operator": "/",
                                       "left": {
-                                        "type": "binary",
-                                        "operator": "+",
-                                        "left": {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "parameter",
-                                            "name": "worktop_thickness_mm",
-                                            "unit": "mm",
-                                            "expression": {
-                                              "type": "literal",
-                                              "value": 18.0
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "literal",
-                                            "value": 18.0
-                                          }
-                                        },
-                                        "right": {
-                                          "type": "dimensioned_literal",
-                                          "value": 5.0,
-                                          "unit": "mm"
-                                        }
+                                        "type": "dimensioned_literal",
+                                        "value": 16.5,
+                                        "unit": "mm"
                                       },
                                       "right": {
                                         "type": "literal",
-                                        "value": 25.0
+                                        "value": 2.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "dimensioned_literal",
+                                        "value": 8.5,
+                                        "unit": "mm"
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
                                       }
                                     }
                                   },
                                   "right": {
-                                    "type": "negate",
-                                    "operand": {
-                                      "type": "dimensioned_literal",
-                                      "value": 5.0,
-                                      "unit": "mm"
-                                    }
-                                  }
-                                }
-                              ],
-                              "name": "vertex5"
-                            },
-                            {
-                              "point": [
-                                {
-                                  "type": "binary",
-                                  "operator": "+",
-                                  "left": {
                                     "type": "binary",
-                                    "operator": "+",
+                                    "operator": "-",
                                     "left": {
                                       "type": "dimensioned_literal",
                                       "value": 6.0,
                                       "unit": "mm"
                                     },
                                     "right": {
-                                      "type": "negate",
-                                      "operand": {
-                                        "type": "binary",
-                                        "operator": "+",
-                                        "left": {
-                                          "type": "dimensioned_literal",
-                                          "value": 6.0,
-                                          "unit": "mm"
-                                        },
-                                        "right": {
-                                          "type": "dimensioned_literal",
-                                          "value": 5.0,
-                                          "unit": "mm"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "right": {
-                                    "type": "dimensioned_literal",
-                                    "value": 5.0,
-                                    "unit": "mm"
-                                  }
-                                },
-                                {
-                                  "type": "binary",
-                                  "operator": "+",
-                                  "left": {
-                                    "type": "binary",
-                                    "operator": "+",
-                                    "left": {
-                                      "type": "literal",
-                                      "value": -25.0
-                                    },
-                                    "right": {
                                       "type": "binary",
-                                      "operator": "+",
+                                      "operator": "-",
                                       "left": {
                                         "type": "binary",
-                                        "operator": "+",
+                                        "operator": "/",
                                         "left": {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "parameter",
-                                            "name": "worktop_thickness_mm",
-                                            "unit": "mm",
-                                            "expression": {
-                                              "type": "literal",
-                                              "value": 18.0
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "literal",
-                                            "value": 18.0
-                                          }
+                                          "type": "dimensioned_literal",
+                                          "value": 16.5,
+                                          "unit": "mm"
                                         },
                                         "right": {
-                                          "type": "dimensioned_literal",
-                                          "value": 5.0,
-                                          "unit": "mm"
+                                          "type": "literal",
+                                          "value": 2.0
                                         }
                                       },
                                       "right": {
-                                        "type": "literal",
-                                        "value": 25.0
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "dimensioned_literal",
+                                          "value": 8.5,
+                                          "unit": "mm"
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
                                       }
-                                    }
-                                  },
-                                  "right": {
-                                    "type": "negate",
-                                    "operand": {
-                                      "type": "dimensioned_literal",
-                                      "value": 5.0,
-                                      "unit": "mm"
                                     }
                                   }
                                 }
                               ],
-                              "name": "vertex6"
+                              "name": "vertex5"
                             }
                           ],
                           "segments": [
@@ -11025,115 +11633,50 @@
                             {
                               "type": "line",
                               "name": "line5"
-                            },
-                            {
-                              "type": "line",
-                              "name": "line6"
                             }
                           ],
-                          "position": [
-                            0,
-                            0
-                          ]
-                        }
-                      ]
-                    },
-                    "distance": {
-                      "type": "dimensioned_literal",
-                      "value": 40.0,
-                      "unit": "mm"
-                    },
-                    "direction": "both"
-                  },
-                  "position": [
-                    0.0,
-                    0.0,
-                    0.0
-                  ]
-                },
-                "right": {
-                  "geometry": {
-                    "type": "extrude",
-                    "source": {
-                      "type": "sketch",
-                      "name": "Vertical clamp adjustment",
-                      "plane": "XZ",
-                      "entities": [
-                        {
-                          "type": "straight_slot2d",
-                          "construction": "center_to_center",
-                          "p0": [
-                            0,
-                            {
-                              "type": "binary",
-                              "operator": "-",
-                              "left": {
-                                "type": "dimensioned_literal",
-                                "value": -13.5,
-                                "unit": "mm"
-                              },
-                              "right": {
-                                "type": "binary",
-                                "operator": "/",
-                                "left": {
-                                  "type": "dimensioned_literal",
-                                  "value": 6.0,
-                                  "unit": "mm"
-                                },
-                                "right": {
-                                  "type": "literal",
-                                  "value": 2.0
-                                }
-                              }
-                            }
-                          ],
-                          "p1": [
-                            0,
-                            {
-                              "type": "binary",
-                              "operator": "+",
-                              "left": {
-                                "type": "dimensioned_literal",
-                                "value": -13.5,
-                                "unit": "mm"
-                              },
-                              "right": {
-                                "type": "binary",
-                                "operator": "/",
-                                "left": {
-                                  "type": "dimensioned_literal",
-                                  "value": 6.0,
-                                  "unit": "mm"
-                                },
-                                "right": {
-                                  "type": "literal",
-                                  "value": 2.0
-                                }
-                              }
-                            }
-                          ],
-                          "width": 8.5,
                           "position": [
                             0,
                             0
                           ]
                         }
                       ],
-                      "offset": {
-                        "type": "negate",
-                        "operand": {
-                          "type": "dimensioned_literal",
-                          "value": 6.0,
-                          "unit": "mm"
+                      "origin": [
+                        0.0,
+                        -13.5,
+                        {
+                          "type": "parameter",
+                          "name": "worktop_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 18.0
+                          }
                         }
-                      }
+                      ]
                     },
-                    "distance": {
-                      "type": "dimensioned_literal",
-                      "value": 6.0,
-                      "unit": "mm"
+                    "axis": {
+                      "origin": [
+                        0.0,
+                        -13.5,
+                        {
+                          "type": "parameter",
+                          "name": "worktop_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 18.0
+                          }
+                        }
+                      ],
+                      "direction": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ]
                     },
-                    "direction": null
+                    "angle": 360.0,
+                    "sym": false
                   },
                   "position": [
                     0.0,
@@ -11323,42 +11866,168 @@
                             {
                               "point": [
                                 -20,
-                                0
+                                {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "dimensioned_literal",
+                                    "value": 6.0,
+                                    "unit": "mm"
+                                  }
+                                }
                               ],
                               "name": "vertex1"
                             },
                             {
                               "point": [
                                 0,
-                                0
+                                {
+                                  "type": "negate",
+                                  "operand": {
+                                    "type": "dimensioned_literal",
+                                    "value": 6.0,
+                                    "unit": "mm"
+                                  }
+                                }
                               ],
                               "name": "vertex2"
                             },
                             {
                               "point": [
                                 0,
-                                18.0
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "literal",
+                                      "value": 18.0
+                                    },
+                                    "right": {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    }
+                                  }
+                                }
                               ],
                               "name": "vertex3"
                             },
                             {
                               "point": [
                                 21,
-                                18.0
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "literal",
+                                      "value": 18.0
+                                    },
+                                    "right": {
+                                      "type": "dimensioned_literal",
+                                      "value": 6.0,
+                                      "unit": "mm"
+                                    }
+                                  }
+                                }
                               ],
                               "name": "vertex4"
                             },
                             {
                               "point": [
                                 21,
-                                24.0
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "dimensioned_literal",
+                                        "value": 6.0,
+                                        "unit": "mm"
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 18.0
+                                      },
+                                      "right": {
+                                        "type": "dimensioned_literal",
+                                        "value": 6.0,
+                                        "unit": "mm"
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 6.0
+                                  }
+                                }
                               ],
                               "name": "vertex5"
                             },
                             {
                               "point": [
                                 -20,
-                                24.0
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "dimensioned_literal",
+                                        "value": 6.0,
+                                        "unit": "mm"
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 18.0
+                                      },
+                                      "right": {
+                                        "type": "dimensioned_literal",
+                                        "value": 6.0,
+                                        "unit": "mm"
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 6.0
+                                  }
+                                }
                               ],
                               "name": "vertex6"
                             }
@@ -11480,12 +12149,21 @@
               }
             },
             {
-              "type": "parameter",
-              "name": "worktop_thickness_mm",
-              "unit": "mm",
-              "expression": {
-                "type": "literal",
-                "value": 18.0
+              "type": "binary",
+              "operator": "+",
+              "left": {
+                "type": "parameter",
+                "name": "worktop_thickness_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 18.0
+                }
+              },
+              "right": {
+                "type": "dimensioned_literal",
+                "value": 6.0,
+                "unit": "mm"
               }
             }
           ]
