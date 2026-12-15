@@ -139,6 +139,10 @@ class PagesBuildTests(unittest.TestCase):
                               'files = ["**/model.yml"]\n')
             (config / "hugo.toml").write_text('title = "Catalog"')
             (source / "models").mkdir(parents=True)
+            subprocess.run(["git", "init"], cwd=source, check=True, capture_output=True)
+            subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                            "commit", "--allow-empty", "-m", "historical source"],
+                           cwd=source, check=True, capture_output=True)
             model = scope / "models/box"
             model.mkdir(parents=True)
             (scope / "build-plan.json").write_text("{}")
@@ -161,6 +165,7 @@ class PagesBuildTests(unittest.TestCase):
             self.assertFalse(list(temporary.rglob("model.sc")))
             self.assertTrue((model / "model.sc").is_file())
             self.assertEqual(json.loads((temporary / "history/model_history.json").read_text()), {"roots": {}})
+            self.assertEqual(json.loads((temporary / "history/license_policy.json").read_text()), {})
 
     def test_separate_renderer_revision_is_recorded(self):
         with tempfile.TemporaryDirectory() as tmp:
