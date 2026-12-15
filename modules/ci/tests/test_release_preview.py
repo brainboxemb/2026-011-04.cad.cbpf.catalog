@@ -140,7 +140,7 @@ class PreviewWorkflowTests(unittest.TestCase):
         self.assertFalse(inputs["confirm"]["default"])
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         self.assertFalse(workflow["concurrency"]["cancel-in-progress"])
-        self.assertEqual(set(workflow["jobs"]), {"preflight", "publish"})
+        self.assertEqual(set(workflow["jobs"]), {"preflight", "publish", "distribute", "refresh-pages"})
         preflight, publish = (workflow["jobs"][key] for key in ("preflight", "publish"))
         self.assertNotIn("permissions", preflight)
         self.assertEqual(publish["permissions"], {"contents": "write"})
@@ -159,6 +159,25 @@ class PreviewWorkflowTests(unittest.TestCase):
         self.assertIn("--publish", str(publish["steps"]))
         self.assertIn("needs.preflight.outputs.source", str(publish["steps"]))
         self.assertIn("needs.preflight.outputs.build", str(publish["steps"]))
+        distribution = workflow["jobs"]["distribute"]
+        self.assertEqual(distribution["needs"], "publish")
+        self.assertIn("needs.publish.result == 'success'", distribution["if"])
+        self.assertEqual(distribution["permissions"], {"contents": "write"})
+        self.assertIn("needs.publish.outputs.commit", str(distribution["steps"]))
+        self.assertIn("--expected-release", str(distribution["steps"]))
+        self.assertIn("steps.publish.outputs.commit", publish["outputs"]["commit"])
+        refresh = workflow["jobs"]["refresh-pages"]
+        self.assertEqual(refresh["needs"], "distribute")
+        self.assertIn("needs.distribute.result == 'success'", refresh["if"])
+        self.assertEqual(refresh["permissions"], {"contents": "read", "actions": "write"})
+        self.assertIn("gh workflow run pages.yml", str(refresh["steps"]))
+        for job in (distribution, refresh):
+            for guard in ("github.event_name == 'workflow_dispatch'",
+                          "github.ref == 'refs/heads/main'",
+                          "github.actor == github.repository_owner",
+                          "github.triggering_actor == github.repository_owner",
+                          "inputs.confirm == true"):
+                self.assertIn(guard, job["if"])
 
 
 if __name__ == "__main__":
