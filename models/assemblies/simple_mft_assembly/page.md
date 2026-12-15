@@ -83,7 +83,7 @@ preview before printing.
 
 ## Removable fence and sliding stop
 
-The 1000 mm steel fence rests on the MDF, with an 84 mm left overhang and its outer face flush with the rear table edge. Three PETG hooks retain the rear lip; the front lip
+The 1000 mm steel fence rests on the MDF, with an 96.4 mm left overhang and its outer face flush with the rear table edge. Three PETG hooks retain the rear lip; the front lip
 remains available to the sliding stop. The hooks' locating tabs are 14.5 mm
 high in a nominal 15 mm opening, leaving 0.5 mm total vertical play.
 The central relief lets the lower rail nut bear on steel instead of PETG.
@@ -94,7 +94,7 @@ Check the actual slicer preview and printed fit before installation.
 1. Feed the three hooks and the loosely assembled stop into the full-height fence from its open left end. Orient the square nut's flat bearing face towards the front
    lip.
 2. Insert the five sliding nuts in the rear support rail before restricting
-   access to its ends. Locate the hooks at 196.5, 446.5 and 696.5 mm from
+   access to its ends. Locate the hooks at 208.9, 458.9 and 708.9 mm from
    the left end of the fence.
 3. Bring the fence and hooks towards the table from behind. Seat the fence
    on the MDF and locate the tabs in the lower rail opening.
@@ -124,8 +124,10 @@ tongue is for double-sided tape; the actual compressed tape thickness
 and application sequence must be confirmed. Use thin tape on the flat
 web alongside the perforations; do not obstruct the insertion tongue.
 
-The 184.2 mm guide overlaps the 200 mm low section, leaving 8.4 mm
-at the shoulder and 7.4 mm at the free end. The guide is shown raised
+The 184.2 mm guide overlaps the low section. The shoulder starts 20.8 mm
+before the left guide edge. Steel and cap finish 5 mm before the modeled
+right guide edge, rather than extending beyond it. This setback is a
+provisional design value, not a measured blade clearance. The guide is shown raised
 8.5 mm above the worktop, with 0.5 mm nominal vertical clearance.
 The supporting workpiece is not modeled. A guide at table height
 cannot pass over the cap. **Do not cut across the cap or remaining

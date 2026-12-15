@@ -30,7 +30,7 @@ def cap():
              (-12.05,2.7),(-10.8,2.7)]
     def segment(points, x, length):
         return cq.Workplane("YZ", origin=(x,264,18)).polyline(points).close().extrude(length).val()
-    return segment(tongue,263.5,50).fuse(segment(cover,313.5,200)).clean()
+    return segment(tongue,251.1,50).fuse(segment(cover,301.1,200)).clean()
 
 
 def keeper(sign, reach, low, thickness=18):
@@ -63,19 +63,19 @@ def reference_parts(previous):
             and p.BoundingBox().ymin>0]
     guide,=[p for p in parts if matches_volume(p,357418.96)]
     # Rotate the actual formed stock into the fence pose and trim its end.
-    rail=(stock.rotate((0,0,0),(1,0,0),90).translate((-102,250.5,-241.5))
-          .cut(box(313.5,514,249,279,24,38)))
-    left=keeper(-1,134,2).translate((-352.5,277.5,0))
-    right=keeper(1,50,8.25).translate((263.5,277.5,0))
+    rail=(stock.rotate((0,0,0),(1,0,0),90).translate((-114.4,250.5,-241.5))
+          .cut(box(301.1,502,249,279,24,38)))
+    left=keeper(-1,146.4,2).translate((-352.5,277.5,0))
+    right=keeper(1,50,8.25).translate((251.1,277.5,0))
     changed=[rail,cap(),left,right,guide.translate((0,0,8.5))]
     retained=[p for p in parts if not any(matches_volume(p,v)
               for v in (357418.96,54832.686263708376,17833.139861556276))]
     assert len(retained)==20
-    for p,v in zip(changed,(70359.78739199738,39212.5,31945.139861556272,
+    for p,v in zip(changed,(70359.78739199738,39212.5,34028.339861556255,
                            16601.889861556276,357418.96),strict=True):
         assert p.isValid() and len(p.Solids())==1
         assert abs(p.Volume()-v)<.001
-    assert abs(keeper(-1,134,2,20).Volume()-33323.13986155626)<.001
+    assert abs(keeper(-1,146.4,2,20).Volume()-35505.539861556266)<.001
     assert abs(keeper(1,50,8.25,20).Volume()-17307.889861556272)<.001
     for i,p in enumerate(changed):
         assert all(overlap(p,q)<1e-5 for q in retained+changed[:i])
@@ -87,6 +87,8 @@ def reference_parts(previous):
             assert max(v)<1e-5
         else:
             assert v[0 if d<0 else 1]>.01
+    assert abs(guide.BoundingBox().xmax-rail.BoundingBox().xmax-5)<1e-6
+    assert abs(guide.BoundingBox().xmax-changed[1].BoundingBox().xmax-5)<1e-6
     print("Independent low-fence section, cap, retainers and guide: nominal clear.")
     return retained+changed
 

@@ -365,3 +365,45 @@ contract and retain original profile comparisons at the original and
 raised guide poses. Publish the exact review candidate on TEST.
 Rollback: return to 79266b38 through a normal reviewed revert; no DEV
 merge before review. No physical cutting or purchasing approval.
+
+
+### Keep steel inside the guide's right edge
+
+Maintainer correction: the fence must not extend past the guide on the
+right, where the saw cuts. Preserve the 1000/800/200 mm steel dimensions
+and 250/50 mm taped cap. Set a provisional 5 mm setback relative to the
+modeled right guide edge, not the actual saw blade. This supersedes F3's
+previous 8.4 and 7.4 mm margins and 84 mm overhang.
+
+| Datum | Revised value |
+| --- | ---: |
+| Steel and cap right end X | 501.1 mm |
+| Guide right edge X | 506.1 mm |
+| Steel shoulder X | 301.1 mm |
+| Guide left edge X | 321.9 mm |
+| Left overhang | 96.4 mm |
+| Left keeper reach | 146.4 mm |
+| Right keeper axis X | 251.1 mm |
+
+Independent CadQuery reconstruction using the actual 79266b38 assembly STEP
+confirmed all five changed solids valid and clear of each other and the
+20 retained solids. Steel and cap volumes remain 70359.787392 and
+39212.5 mm³. Left keeper volume is 34028.339862 mm³ at 18 mm and
+35505.539862 mm³ at 20 mm. Right keeper volumes are unchanged.
+Both end gaps remain 0.25 mm: ±0.26 mm fence displacement gives positive
+interference at the corresponding contact tab. Confirmed 5 mm setback
+for steel and cap relative to the modeled guide edge. The real saw blade,
+splinterguard, rail position and tolerance stack remain unqualified.
+
+### Build blocker
+
+Refreshed the feature branch against DEV 36534a11, retaining Change 0182
+and its release-package code without modification. CI 49590586656 on
+6dc6d88f built standard rail stock, its short qualification, the stop and
+the completed support models, but the Simple MFT model failed to execute.
+SolidCraft 0.61.0 rejects the direct post-fold trim with
+"not supported yet at a slant, on a roll or across a bend".
+The pinned CBPF sheet-metal contract permits the direct sketch cut; the
+specific formed-bend case is a backend limitation. Track it in CBPF #413.
+Do not present the revised source as a successful CAD build. The previous
+verified assembly remains the accepted reference; no DEV merge.

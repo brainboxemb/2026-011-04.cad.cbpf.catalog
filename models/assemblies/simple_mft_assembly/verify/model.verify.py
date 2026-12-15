@@ -317,13 +317,14 @@ def _check_fence(state, thickness):
     near(fence.maximum[1], 277.5)
     near(fence.minimum[1] - 228, 22.5)
     near(fence.minimum[2], thickness)
-    near(fence.minimum[0], -486.5)
-    near(fence.maximum[0], 513.5)
+    near(fence.minimum[0], -498.9)
+    near(fence.maximum[0], 501.1)
     guide = state.part("Guide rail")
     cap = state.part("Fence cap")
-    shoulder = -486.5+800
-    near(guide.minimum[0]-shoulder, 8.4)
-    near(fence.maximum[0]-guide.maximum[0], 7.4)
+    shoulder = -498.9+800
+    near(guide.minimum[0]-shoulder, 20.8)
+    # The steel and cap must finish before the modeled right edge.
+    near(guide.maximum[0]-fence.maximum[0], 5)
     near(guide.minimum[2]-cap.maximum[2], .5)
     near(cap.minimum[0], shoulder-50)
     near(cap.maximum[0], fence.maximum[0])
@@ -347,8 +348,8 @@ def _check_fence(state, thickness):
     # Check actual steel heights on opposite sides of the shoulder,
     # excluding the cap from these ray queries.
     picks = query(fence.backend, "view.pick", {
-        "rays": [{"origin": [x,251,thickness+30], "dir": [0,0,-1]}
-                 for x in (303.5,323.5,503.5)],
+        "rays": [{"origin": [x,y,thickness+30], "dir": [0,0,-1]}
+                 for x,y in ((291.1,253.5),(311.1,251),(491.1,251))],
         "bodies": [fence.body["name"]], "clouds": False,
     })
     assert len(picks["hits"]) == 3 and all(picks["hits"])
@@ -379,8 +380,8 @@ def _check_fence(state, thickness):
     keepers = [state.part(f"Fence end keeper {side}") for side in ("left", "right")]
     assert keepers[0].component != keepers[1].component
     for keeper, origin_x, width, volume, slope in zip(
-            keepers, (-352.5,263.5), (150.25,66.25),
-            (31945.139861556272,16601.889861556276), (689,353), strict=True):
+            keepers, (-352.5,251.1), (162.65,66.25),
+            (34028.339861556255,16601.889861556276), (738.6,353), strict=True):
         near(keeper.origin[0], origin_x)
         near(keeper.volume, volume+(thickness-18)*slope, 0.05)
         near(keeper.size[0], width)

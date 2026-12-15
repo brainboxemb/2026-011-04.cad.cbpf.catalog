@@ -25,7 +25,7 @@ Current development priorities:
 
 - #492 / Change 0182: transfer the accepted EXP model release pilot to a fresh DEV-based candidate. Validate immutable MAIN output and retained full verification; include all component sources and generated public variants, preserve internal test evidence, and reproduce an assembly package. No production publication yet.
 
-- #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, adapted end keepers and square-nut stop on TEST. Verify physical print fit, fence slip and actual fasteners before use; no DEV merge before visual review.
+- #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, adapted end keepers and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. Resolve SolidCraft post-fold trim across bend (#413); full assembly CI is blocked. Verify actual blade clearance, print fit, fence slip and fasteners; no DEV merge before visual review.
 
 - #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
 
