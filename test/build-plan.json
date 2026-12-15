@@ -3327,6 +3327,97 @@
     {
       "artifact_options": {},
       "artifacts": [],
+      "built_source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
+      "built_toolchain": {
+        "forge": {
+          "repository": "brainboxemb/lib.py.cad.cbpf",
+          "snapshot": "step0159",
+          "version": "4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f"
+        },
+        "solidcraft": {
+          "allowed_paths": [
+            "/usr/share/fonts"
+          ],
+          "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
+          "version": "0.61.0"
+        }
+      },
+      "commands": "models/mft-fence-stop-assembly/solidcraft.json",
+      "dependencies": [
+        "mounting-rail-m8"
+      ],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "mft-fence-stop-assembly",
+      "native": {
+        "png": "models/mft-fence-stop-assembly/model.png",
+        "sc": "models/mft-fence-stop-assembly/model.sc",
+        "step": "models/mft-fence-stop-assembly/model.step",
+        "stl": null
+      },
+      "owner": "mft-fence-stop-assembly",
+      "priority": 30,
+      "review": {
+        "build_status": "passed",
+        "failure_stage": "verification",
+        "message": "Model contract requires its model-owned Python tests",
+        "preview": "current",
+        "source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
+        "verification_status": "failed"
+      },
+      "root": "models/subassemblies/mft_fence_stop_assembly",
+      "snapshot": {
+        "camera": {
+          "distance": 100,
+          "fov": 0,
+          "pitch": 0.55,
+          "target": [
+            0,
+            -1,
+            16
+          ],
+          "yaw": -0.75
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 135,
+            "fov": 0,
+            "pitch": 0.45,
+            "target": [
+              0,
+              -1,
+              22
+            ],
+            "yaw": -0.75
+          },
+          "exploded_view": "Stop assembly",
+          "name": "exploded.png",
+          "path": "models/mft-fence-stop-assembly/exploded.png"
+        },
+        {
+          "camera": {
+            "distance": 100,
+            "fov": 0,
+            "pitch": -0.55,
+            "target": [
+              0,
+              0,
+              14
+            ],
+            "yaw": 2.25
+          },
+          "name": "underside.png",
+          "path": "models/mft-fence-stop-assembly/underside.png"
+        }
+      ],
+      "source": "models/subassemblies/mft_fence_stop_assembly/cbpf/model.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
       "built_source_sha": "112b9d725ca2e1ce76f32972611d4a018d4d1202",
       "built_toolchain": {
         "forge": {
@@ -4138,7 +4229,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "44eec0354daf523a64f842944888d5bf46d0431e",
+      "built_source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
       "built_toolchain": {
         "forge": {
           "repository": "brainboxemb/lib.py.cad.cbpf",
@@ -4161,7 +4252,8 @@
         "flex-bench-dog",
         "mft-rail-corner-bracket",
         "mft-rail-corner-insert",
-        "mft-rail-support-bracket"
+        "mft-rail-support-bracket",
+        "mft-fence-stop-assembly"
       ],
       "drawings": [],
       "execution_dependencies": [],
@@ -4176,11 +4268,11 @@
       "priority": 40,
       "review": {
         "build_status": "passed",
-        "failure_stage": null,
-        "message": "",
+        "failure_stage": "verification",
+        "message": "Body 5: expected one geometric match, got 0; wanted={'closed': True, 'minimum': [-402.5, -259.5, -27], 'maximum': [-384.5, 0, 0], 'volume_mm3': 20379.21412265147}; closest=[{'name': 'Body4', 'closed': True, 'volume_mm3': 20410.90615105806, 'minimum': (-402.5, -259.5, -27.0), 'maximum': (-384.5, 0.0, 1.7763568394002505e-15)}, {'name': 'Body5', 'closed': True, 'volume_mm3': 26617.032928726592, 'minimum': (-398.5, -60.0, -23.5), 'maximum': (-386.5, 60.0, -3.5)}]",
         "preview": "current",
-        "source_sha": "44eec0354daf523a64f842944888d5bf46d0431e",
-        "verification_status": "passed"
+        "source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
+        "verification_status": "failed"
       },
       "root": "models/assemblies/simple_mft_assembly",
       "snapshot": {
@@ -4363,6 +4455,21 @@
           "exploded_view": "Assembly review",
           "name": "fence-guide-detail.png",
           "path": "models/simple-mft-assembly/fence-guide-detail.png"
+        },
+        {
+          "camera": {
+            "distance": 260,
+            "fov": 0,
+            "pitch": -0.18,
+            "target": [
+              -393,
+              0,
+              -13.5
+            ],
+            "yaw": 3.14159
+          },
+          "name": "left-rail-joint.png",
+          "path": "models/simple-mft-assembly/left-rail-joint.png"
         }
       ],
       "source": "models/assemblies/simple_mft_assembly/cbpf/model.py",
@@ -5042,9 +5149,9 @@
   "namespace": "test",
   "review_run": {
     "attempt": 1,
-    "candidate_plan_sha256": "d686269db0f026380dc6304277b88603e43f353791582b7671e8e8267747ac9d",
-    "id": 49548558209,
-    "number": 1485
+    "candidate_plan_sha256": "d9ccdaf9a63c5d3fdda3bfa367e62ec3e41d06785e0e904cc3dcf628d0224961",
+    "id": 49551877054,
+    "number": 1488
   },
   "schema": 1,
   "solidcraft": {
@@ -5055,6 +5162,6 @@
     "version": "0.61.0"
   },
   "source_ref": "feature/mft-fence",
-  "source_sha": "44eec0354daf523a64f842944888d5bf46d0431e",
+  "source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
   "verification": "full"
 }

@@ -14,7 +14,76 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "44eec0354daf523a64f842944888d5bf46d0431e",
+      "built_source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
+      "commands": "models/mft-fence-stop-assembly/solidcraft.json",
+      "dependencies": [
+        "mounting-rail-m8"
+      ],
+      "drawings": [],
+      "execution_dependencies": [],
+      "id": "mft-fence-stop-assembly",
+      "native": {
+        "png": "models/mft-fence-stop-assembly/model.png",
+        "sc": "models/mft-fence-stop-assembly/model.sc",
+        "step": "models/mft-fence-stop-assembly/model.step",
+        "stl": null
+      },
+      "owner": "mft-fence-stop-assembly",
+      "priority": 30,
+      "root": "models/subassemblies/mft_fence_stop_assembly",
+      "snapshot": {
+        "camera": {
+          "distance": 100,
+          "fov": 0,
+          "pitch": 0.55,
+          "target": [
+            0,
+            -1,
+            16
+          ],
+          "yaw": -0.75
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 135,
+            "fov": 0,
+            "pitch": 0.45,
+            "target": [
+              0,
+              -1,
+              22
+            ],
+            "yaw": -0.75
+          },
+          "exploded_view": "Stop assembly",
+          "name": "exploded.png",
+          "path": "models/mft-fence-stop-assembly/exploded.png"
+        },
+        {
+          "camera": {
+            "distance": 100,
+            "fov": 0,
+            "pitch": -0.55,
+            "target": [
+              0,
+              0,
+              14
+            ],
+            "yaw": 2.25
+          },
+          "name": "underside.png",
+          "path": "models/mft-fence-stop-assembly/underside.png"
+        }
+      ],
+      "source": "models/subassemblies/mft_fence_stop_assembly/cbpf/model.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
       "commands": "models/simple-mft-assembly/solidcraft.json",
       "dependencies": [
         "simple-mft",
@@ -23,7 +92,8 @@
         "flex-bench-dog",
         "mft-rail-corner-bracket",
         "mft-rail-corner-insert",
-        "mft-rail-support-bracket"
+        "mft-rail-support-bracket",
+        "mft-fence-stop-assembly"
       ],
       "drawings": [],
       "execution_dependencies": [],
@@ -217,6 +287,21 @@
           "exploded_view": "Assembly review",
           "name": "fence-guide-detail.png",
           "path": "models/simple-mft-assembly/fence-guide-detail.png"
+        },
+        {
+          "camera": {
+            "distance": 260,
+            "fov": 0,
+            "pitch": -0.18,
+            "target": [
+              -393,
+              0,
+              -13.5
+            ],
+            "yaw": 3.14159
+          },
+          "name": "left-rail-joint.png",
+          "path": "models/simple-mft-assembly/left-rail-joint.png"
         }
       ],
       "source": "models/assemblies/simple_mft_assembly/cbpf/model.py",
@@ -233,6 +318,6 @@
     "version": "0.61.0"
   },
   "source_ref": "feature/mft-fence",
-  "source_sha": "44eec0354daf523a64f842944888d5bf46d0431e",
+  "source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
   "verification": "full"
 }

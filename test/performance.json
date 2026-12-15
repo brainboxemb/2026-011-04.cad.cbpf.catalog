@@ -1,8 +1,7 @@
 {
   "schema": 1,
-  "status": "passed",
-  "source_sha": "44eec0354daf523a64f842944888d5bf46d0431e",
-  "verification": "full",
+  "status": "failed",
+  "source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
     "snapshot": "step0159",
@@ -15,163 +14,214 @@
     "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
     "version": "0.61.0"
   },
-  "elapsed_seconds": 74.44169464,
+  "elapsed_seconds": 27.494618560999996,
+  "workers": [
+    {
+      "worker": 1,
+      "variants": [
+        "simple-mft-assembly"
+      ],
+      "estimated_seconds": 68.145,
+      "returncode": 1,
+      "python_pid": 12,
+      "elapsed_seconds": 27.254364267,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 18
+        }
+      ],
+      "error": "native subprocess failed"
+    },
+    {
+      "worker": 2,
+      "variants": [
+        "mft-fence-stop-assembly"
+      ],
+      "estimated_seconds": 1.0,
+      "returncode": 1,
+      "python_pid": 11,
+      "elapsed_seconds": 1.846024803000006,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 13
+        }
+      ],
+      "error": "native subprocess failed"
+    }
+  ],
+  "verification": "full",
   "requested_workers": 3,
-  "actual_workers": 1,
+  "actual_workers": 2,
+  "scheduling_weights": {
+    "missing_variants": [
+      "mft-fence-stop-assembly"
+    ],
+    "covered_variants": 1
+  },
   "environment": {
     "logical_cpu_count": 4,
     "cpu_affinity": 4,
-    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_max": "max"
   },
   "models": [
     {
-      "id": "simple-mft-assembly",
-      "status": "passed",
-      "elapsed_seconds": 74.16365354599999,
+      "id": "mft-fence-stop-assembly",
+      "status": "failed",
+      "elapsed_seconds": 1.836378750999998,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.003976342999997939,
+          "elapsed_seconds": 0.005043579999991721,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.14272377599999686,
+          "elapsed_seconds": 0.10068148000000576,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 16.429451479,
+          "elapsed_seconds": 0.2589799510000006,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 1.399288839999997,
+          "elapsed_seconds": 0.20083040599999435,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.02718569500000001,
+          "elapsed_seconds": 0.002163060999990307,
           "failures": 0
         },
         "snapshot": {
-          "count": 12,
-          "elapsed_seconds": 7.4984492740000235,
-          "failures": 0
-        },
-        "parameter_verification": {
-          "count": 1,
-          "elapsed_seconds": 1.9049555680000054,
-          "failures": 0
-        },
-        "verify_document_reset_open": {
-          "count": 2,
-          "elapsed_seconds": 0.4184119800000019,
-          "failures": 0
-        },
-        "focused_model_checks": {
-          "count": 1,
-          "elapsed_seconds": 44.95798825700001,
-          "failures": 0
-        },
-        "parameter_edit": {
-          "count": 4,
-          "elapsed_seconds": 25.75189510499999,
+          "count": 3,
+          "elapsed_seconds": 0.6545259580000078,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
-          "count": 6,
-          "elapsed_seconds": 0.004268583999994746,
+          "count": 2,
+          "elapsed_seconds": 0.0018242009999909214,
           "failures": 0
         },
         "file.new": {
-          "count": 3,
-          "elapsed_seconds": 0.026045119999999145,
+          "count": 1,
+          "elapsed_seconds": 0.000829023000008533,
           "failures": 0
         },
         "parameters.list": {
-          "count": 15,
-          "elapsed_seconds": 0.026874238000026196,
+          "count": 1,
+          "elapsed_seconds": 0.0005873270000051889,
           "failures": 0
         },
         "document.inspect": {
-          "count": 3,
-          "elapsed_seconds": 0.001440084000002173,
+          "count": 1,
+          "elapsed_seconds": 0.0005717629999963947,
           "failures": 0
         },
         "component.list": {
-          "count": 8,
-          "elapsed_seconds": 0.009265475999988837,
+          "count": 1,
+          "elapsed_seconds": 0.0005355800000046429,
           "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.027070753000003833,
+          "elapsed_seconds": 0.002022424000003298,
           "failures": 0
         },
         "explode.list": {
-          "count": 3,
-          "elapsed_seconds": 0.004456133999994449,
+          "count": 1,
+          "elapsed_seconds": 0.0007584689999902139,
           "failures": 0
         },
         "explode.show": {
-          "count": 6,
-          "elapsed_seconds": 0.006536832999969988,
-          "failures": 0
-        },
-        "assembly.mass_properties": {
-          "count": 7,
-          "elapsed_seconds": 0.02055639499999984,
-          "failures": 0
-        },
-        "inspect.interference": {
-          "count": 7,
-          "elapsed_seconds": 6.461472805,
-          "failures": 0
-        },
-        "appearance.list": {
-          "count": 38,
-          "elapsed_seconds": 0.03421883600003639,
-          "failures": 0
-        },
-        "doc.open": {
           "count": 2,
-          "elapsed_seconds": 0.38561038699999983,
+          "elapsed_seconds": 0.0013475739999933012,
           "failures": 0
-        },
-        "parameters.change": {
-          "count": 4,
-          "elapsed_seconds": 25.75183188199999,
-          "failures": 0
-        },
-        "model.faces": {
-          "count": 72,
-          "elapsed_seconds": 2.3942223239999976,
-          "failures": 0
-        },
-        "view.pick": {
-          "count": 5,
-          "elapsed_seconds": 0.448779923999993,
-          "failures": 0,
-          "items": 379
-        },
-        "assembly.bom": {
-          "count": 3,
-          "elapsed_seconds": 0.003009129000005828,
-          "failures": 0
-        },
-        "file.insert_step": {
+        }
+      }
+    },
+    {
+      "id": "simple-mft-assembly",
+      "status": "failed",
+      "elapsed_seconds": 27.140091655000006,
+      "phases": {
+        "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 7.806898799999999,
+          "elapsed_seconds": 0.004765881000011518,
           "failures": 0
         },
-        "model.edges": {
-          "count": 12,
-          "elapsed_seconds": 0.36013170599991895,
+        "load_model": {
+          "count": 1,
+          "elapsed_seconds": 0.16576378399999214,
+          "failures": 0
+        },
+        "execute_model": {
+          "count": 1,
+          "elapsed_seconds": 15.683683819999999,
+          "failures": 0
+        },
+        "measure_save": {
+          "count": 1,
+          "elapsed_seconds": 1.6660002739999982,
+          "failures": 0
+        },
+        "export_step": {
+          "count": 1,
+          "elapsed_seconds": 0.027710102999989772,
+          "failures": 0
+        },
+        "snapshot": {
+          "count": 13,
+          "elapsed_seconds": 8.892568843999967,
+          "failures": 0
+        }
+      },
+      "direct_rpc": {
+        "document.revision": {
+          "count": 2,
+          "elapsed_seconds": 0.0016867369999999937,
+          "failures": 0
+        },
+        "file.new": {
+          "count": 1,
+          "elapsed_seconds": 0.0007887040000014167,
+          "failures": 0
+        },
+        "parameters.list": {
+          "count": 1,
+          "elapsed_seconds": 0.0005617080000064334,
+          "failures": 0
+        },
+        "document.inspect": {
+          "count": 1,
+          "elapsed_seconds": 0.0005280889999994542,
+          "failures": 0
+        },
+        "component.list": {
+          "count": 1,
+          "elapsed_seconds": 0.0005226810000067417,
+          "failures": 0
+        },
+        "file.export": {
+          "count": 1,
+          "elapsed_seconds": 0.02755984099999864,
+          "failures": 0
+        },
+        "explode.list": {
+          "count": 2,
+          "elapsed_seconds": 0.0030890660000011394,
+          "failures": 0
+        },
+        "explode.show": {
+          "count": 4,
+          "elapsed_seconds": 0.004924969999990481,
           "failures": 0
         }
       }

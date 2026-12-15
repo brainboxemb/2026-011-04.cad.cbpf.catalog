@@ -1,13 +1,19 @@
 {
   "schema": 1,
-  "source_sha": "44eec0354daf523a64f842944888d5bf46d0431e",
-  "plan_sha256": "d686269db0f026380dc6304277b88603e43f353791582b7671e8e8267747ac9d",
+  "source_sha": "d87ef4967ca9739dfce0e1aa8b2436eb96c3a1fa",
+  "plan_sha256": "d9ccdaf9a63c5d3fdda3bfa367e62ec3e41d06785e0e904cc3dcf628d0224961",
   "models": {
+    "mft-fence-stop-assembly": {
+      "build_status": "passed",
+      "verification_status": "failed",
+      "failure_stage": "verification",
+      "message": "Model contract requires its model-owned Python tests"
+    },
     "simple-mft-assembly": {
       "build_status": "passed",
-      "verification_status": "passed",
-      "failure_stage": null,
-      "message": ""
+      "verification_status": "failed",
+      "failure_stage": "verification",
+      "message": "Body 5: expected one geometric match, got 0; wanted={'closed': True, 'minimum': [-402.5, -259.5, -27], 'maximum': [-384.5, 0, 0], 'volume_mm3': 20379.21412265147}; closest=[{'name': 'Body4', 'closed': True, 'volume_mm3': 20410.90615105806, 'minimum': (-402.5, -259.5, -27.0), 'maximum': (-384.5, 0.0, 1.7763568394002505e-15)}, {'name': 'Body5', 'closed': True, 'volume_mm3': 26617.032928726592, 'minimum': (-398.5, -60.0, -23.5), 'maximum': (-386.5, 60.0, -3.5)}]"
     }
   }
 }
