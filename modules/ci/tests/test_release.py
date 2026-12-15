@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import io
+from contextlib import redirect_stdout
 from unittest.mock import patch
 
 from cad_model_build.config import load_project
@@ -16,7 +18,7 @@ from cad_model_ci.items import discover_models, discover_modules
 from cad_model_ci.promotion import receipt
 from cad_model_ci.release import assemble_main_release
 from cad_model_ci.release_preview import prepare_preview
-from cad_model_ci.release_publish import publish_selected_release
+from cad_model_ci.release_publish import main as release_main, prepare_selected_release, publish_selected_release
 from cad_model_build.release_publish import append_release
 from zipfile import ZipFile
 
@@ -253,6 +255,45 @@ class MainAssemblyReleaseTests(unittest.TestCase):
         args = dict(repo=self.repo, expected_main=self.source,
                     expected_build=self.build, owner_id="assembly", version="1.0.0")
         return publish_selected_release(**{**args, **overrides})
+
+    def test_release_preflight_and_cli_select_exact_pair(self):
+        self.release_remote()
+        before = self.remote_refs()
+        args = dict(repo=self.repo, expected_main=self.source,
+                    owner_id="assembly", version="1.0.0")
+        selection = prepare_selected_release(**args)
+        self.assertEqual(selection, {"source_sha": self.source,
+                                     "build_sha": self.build,
+                                     "owner": "assembly", "version": "1.0.0"})
+        self.assertEqual(self.remote_refs(), before)
+        cli = ["--repo", str(self.repo), "--expected-main", self.source,
+               "--owner", "assembly", "--version", "1.0.0"]
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(release_main([*cli, "--prepare"]), 0)
+        self.assertEqual(json.loads(output.getvalue()), selection)
+        self.assertEqual(self.remote_refs(), before)
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(release_main([*cli, "--publish", "--expected-build",
+                                           selection["build_sha"]]), 0)
+        commit = output.getvalue().strip()
+        after = self.remote_refs()
+        self.assertEqual(after.pop("refs/heads/release"), commit)
+        self.assertEqual(after, before)
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(release_main([*cli, "--publish", "--expected-build",
+                                           selection["build_sha"]]), 0)
+        self.assertEqual(output.getvalue().strip(), commit)
+
+    def test_release_preflight_rejects_bad_evidence_without_writes(self):
+        self.release_remote()
+        (self.scope / "models/part/model.step").unlink()
+        self.commit("incomplete build")
+        self.git("push", "origin", "build")
+        before = self.remote_refs()
+        with self.assertRaises(PublishError):
+            prepare_selected_release(repo=self.repo, expected_main=self.source,
+                                     owner_id="assembly", version="1.0.0")
+        self.assertEqual(self.remote_refs(), before)
 
     def test_stable_release_appends_and_preserves_every_other_ref(self):
         remote = self.release_remote()
