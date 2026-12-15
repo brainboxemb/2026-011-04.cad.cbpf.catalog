@@ -18,7 +18,7 @@ work with that pin.
 
 ## Model release experiment
 
-[#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) / [Change 0181](../dhf/changes/0181-model-release-exp.md): prepare explicit, versioned packages containing matching model sources and generated CAD files. Use the existing Bolted Flange full build as a fixture. No new active owner, pin change or production release. The design is proposed; implementation and isolated publication are not yet qualified.
+[#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) / [Change 0181](../dhf/changes/0181-model-release-exp.md): prepare explicit, versioned packages containing matching model sources and generated CAD files. Use the existing Bolted Flange full build as a fixture. No new active owner, pin change or production release. Read-only assembly, clean full CAD regeneration and the separate publisher are accepted on EXP (#493/#494). Ordinary EXP CI 49575307863 passed and skipped publication without a request. The first explicit Bolted Flange release request is now prepared; live publication, blob comparison and retry evidence remain to be recorded in #492. Production transfer remains separate.
 
 ## Remaining work
 
