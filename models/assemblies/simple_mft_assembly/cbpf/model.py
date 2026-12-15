@@ -38,6 +38,8 @@ BRACKET_FOOT_MM = 6
 # Round holes 762.5 and 812.5 straddle the seam at rail station 787.
 SEAM_SUPPORT_START_MM = 750
 SEAM_SUPPORT_LENGTH_MM = 75
+# Round holes 862.5 and 912.5 straddle the nominal cutting-side datum.
+CUT_SUPPORT_START_MM = 850
 INSERT_END_CLEARANCE_MM = 0.2
 BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
 INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
@@ -360,7 +362,7 @@ class SimpleMFTAssembly:
         self._guide()
         self._support_rails()
         self._left_corners()
-        self._seam_supports()
+        self._rail_supports()
         self._fence()
         self._bench_dog()
 
@@ -436,8 +438,8 @@ class SimpleMFTAssembly:
             x=RAIL_START_X_MM, y=RAIL_SIDE_Y_MM, z=INSERT_Z_MM, rotation=(0, 0, -90),
         )
 
-    def _seam_supports(self):
-        """Install two linked supports across the worktop transition."""
+    def _rail_supports(self):
+        """Support the worktop seam and the cutting side on both rails."""
         start_x = RAIL_START_X_MM + SEAM_SUPPORT_START_MM
         support = MFTRailSupportBracket.with_material(PETG).instance(
             name="Lower seam support", length_mm=SEAM_SUPPORT_LENGTH_MM,
@@ -445,6 +447,15 @@ class SimpleMFTAssembly:
         ).at(x=start_x, y=-RAIL_SIDE_Y_MM, z=BRACKET_Z_MM)
         support.copy(name="Upper seam support").at(
             x=start_x + SEAM_SUPPORT_LENGTH_MM, y=RAIL_SIDE_Y_MM,
+            z=BRACKET_Z_MM, rotation=(0, 0, 180),
+        )
+
+        cut_start_x = RAIL_START_X_MM + CUT_SUPPORT_START_MM
+        support.copy(name="Lower cutting-side support").at(
+            x=cut_start_x, y=-RAIL_SIDE_Y_MM, z=BRACKET_Z_MM,
+        )
+        support.copy(name="Upper cutting-side support").at(
+            x=cut_start_x + SEAM_SUPPORT_LENGTH_MM, y=RAIL_SIDE_Y_MM,
             z=BRACKET_Z_MM, rotation=(0, 0, 180),
         )
 
@@ -503,6 +514,8 @@ model.with_exploded_view(
         (model.child("Upper left insert"), (-230, 145, -250)),
         (model.child("Lower seam support"), (0, -180, -100)),
         (model.child("Upper seam support"), (0, 180, -100)),
+        (model.child("Lower cutting-side support"), (60, -180, -100)),
+        (model.child("Upper cutting-side support"), (60, 180, -100)),
         (model.child("Fence rail"), (0, 310, 170)),
         (model.child("Fence cap"), (0, 310, 225)),
         (model.child("Fence saddle 1"), (0, 260, -40)),

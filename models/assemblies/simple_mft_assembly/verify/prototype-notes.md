@@ -30,7 +30,7 @@ have 40 openings each. The two left corners use identical brackets with
 | Guide rail | 1 | Aluminium, 800 mm |
 | Left corner bracket | 2 | PETG |
 | Left corner retaining insert | 2 | PETG |
-| Worktop seam support | 2 | PETG |
+| Straight rail support | 4 | PETG; two at worktop seam and two at cutting side |
 | Left rail coupler | 1 | PETG, 120 × 23 × 33 mm |
 | Rear fence hook | 3 | PETG, 50 mm wide |
 | Sliding stop block | 1 | PETG, 60 mm wide |
@@ -38,7 +38,7 @@ have 40 openings each. The two left corners use identical brackets with
 | Square nut | 1 | DIN 557 M8, provisional envelope |
 | Thumb screw | 1 | M8 × 16, provisional envelope |
 
-The 23 solid parts in the CAD assembly include the two stop fastener
+The 25 solid parts in the CAD assembly include the two stop fastener
 envelopes, but not the other installation fasteners. The cut rail lengths
 total 3519 mm, excluding saw kerf and stock needed to align the hole patterns.
 Do not cut stock solely by overall length; retain the required standard
@@ -153,3 +153,7 @@ checked with the intended saw and guide.
   intended loads. Recheck the PETG joint and hooks after sustained preload.
 - Do not use the prototype as a safety-critical machine restraint until
   its physical performance and attachment method have been established.
+
+## Cutting-side rail supports
+
+Two identical 75 mm straight brackets are fitted 100 mm to the right of the seam supports, at X=465.5..540.5 mm. Use the existing round rail holes at X=478 and 528 mm. Optional wood screw axes are X=490.5 and 515.5 mm; do not install any fastener that intersects the actual blade envelope. Verify depth and hardware before cutting. The guide edge at X=506.1 mm is a modeled datum, not a measured cutting path.
