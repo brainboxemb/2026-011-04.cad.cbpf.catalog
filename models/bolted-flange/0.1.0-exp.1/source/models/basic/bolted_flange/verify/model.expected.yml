@@ -1,0 +1,89 @@
+# Independent model expectations. See docs/verification.md for fields and units.
+tolerance_mm: 0.0001
+
+tolerance_mm3: 0.01
+
+bodies:
+  - closed: true
+    minimum: [-50, -50, 0]
+    maximum: [50, 50, 26]
+    volume_mm3: 87289.15187999241
+
+parameters:
+  flange_diameter_mm:
+    unit: "mm"
+    value: 100
+  flange_thickness_mm:
+    unit: "mm"
+    value: 10
+  hub_diameter_mm:
+    unit: "mm"
+    value: 44
+  hub_height_mm:
+    unit: "mm"
+    value: 16
+  bore_diameter_mm:
+    unit: "mm"
+    value: 24
+  bolt_diameter_mm:
+    unit: "mm"
+    value: 9
+  bolt_circle_mm:
+    unit: "mm"
+    value: 70
+  bolt_count:
+    unit: ""
+    value: 6
+
+holes:
+  radius_mm: 4.5
+  centers:
+    - [35, 0]
+    - [17.500000000000004, 30.31088913245535]
+    - [-17.499999999999993, 30.310889132455355]
+    - [-35, 0]
+    - [-17.500000000000014, -30.310889132455344]
+    - [17.500000000000004, -30.31088913245535]
+
+native_commands:
+  "solid.cylinder": 2
+  "solid.hole": 2
+  "solid.pattern.circular": 1
+
+cylindrical_walls:
+  - center_mm: [0, 0]
+    radius_mm: 12
+    z_interval_mm: [0, 26]
+    through: true
+  - center_mm: [0, 0]
+    radius_mm: 22
+    z_interval_mm: [10, 26]
+  - center_mm: [0, 0]
+    radius_mm: 50
+    z_interval_mm: [0, 10]
+  - center_mm: [35, 0]
+    radius_mm: 4.5
+    z_interval_mm: [0, 10]
+    through: true
+  - center_mm: [17.500000000000004, 30.31088913245535]
+    radius_mm: 4.5
+    z_interval_mm: [0, 10]
+    through: true
+  - center_mm: [-17.499999999999993, 30.310889132455355]
+    radius_mm: 4.5
+    z_interval_mm: [0, 10]
+    through: true
+  - center_mm: [-35, 0]
+    radius_mm: 4.5
+    z_interval_mm: [0, 10]
+    through: true
+  - center_mm: [-17.500000000000014, -30.310889132455344]
+    radius_mm: 4.5
+    z_interval_mm: [0, 10]
+    through: true
+  - center_mm: [17.500000000000004, -30.31088913245535]
+    radius_mm: 4.5
+    z_interval_mm: [0, 10]
+    through: true
+
+model_checks: true

@@ -1,0 +1,597 @@
+"""Publish permanent-lane or rolling test model output to the generated build branch."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+from .config import active_variant_ids, BuildConfigError, discover_models, load_project
+from .plan import plan_digest, require_completed_build, source_sha as checked_out_sha
+
+
+class PublishError(RuntimeError):
+    """Build publication failed."""
+
+
+def _run(command: list[str], *, cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        command,
+        cwd=cwd,
+        check=check,
+        capture_output=True,
+        text=True,
+    )
+
+
+def _remote_sha(repo: Path, ref: str) -> str | None:
+    result = _run(
+        ["git", "ls-remote", "--heads", "origin", f"refs/heads/{ref}"],
+        cwd=repo,
+    )
+    line = result.stdout.strip()
+    if not line:
+        return None
+    return line.split()[0]
+
+
+def _require_fresh_source(repo: Path, source_ref: str, source_sha: str) -> None:
+    actual = _remote_sha(repo, source_ref)
+    if actual != source_sha:
+        raise PublishError(
+            f"source ref moved: {source_ref} expected {source_sha}, found {actual}"
+        )
+
+
+def require_regular_tree(root: Path) -> None:
+    """Reject links, nested repositories and special files before copying artifacts."""
+    if root.resolve() != root or not root.is_dir():
+        raise PublishError(f"unsafe publication directory: {root}")
+    pending = [root]
+    while pending:
+        for path in pending.pop().iterdir():
+            if path.is_symlink() or path.name.casefold() == ".git":
+                raise PublishError(f"unsafe publication entry: {path}")
+            if path.is_dir():
+                pending.append(path)
+            elif not path.is_file():
+                raise PublishError(f"unsafe publication entry: {path}")
+
+
+def _trusted_test_publisher(repo: Path, project, publisher_repo: Path | None):
+    """Use a separate exact stable checkout for all rolling TEST Git writes."""
+    if publisher_repo is None:
+        raise PublishError("test publication requires a separate stable publisher checkout")
+    publisher = publisher_repo.resolve()
+    if publisher == repo or publisher.is_relative_to(repo) or repo.is_relative_to(publisher):
+        raise PublishError("test publication requires a separate stable publisher checkout")
+    trusted = load_project(publisher)
+    routing = ("stable_branch", "development_branch", "experimental_branch",
+               "build_branch", "models_root", "output_root")
+    if any(getattr(project, key) != getattr(trusted, key) for key in routing):
+        raise PublishError("candidate publication routing differs from stable configuration")
+    def origin(path):
+        return _run(["git", "remote", "get-url", "origin"], cwd=path).stdout.strip()
+    if origin(repo) != origin(publisher):
+        raise PublishError("candidate and publisher must use the same origin")
+    for path, inputs in ((publisher, ("ci.yml", "modules/build")),
+                         (repo, ("ci.yml", str(project.models_root)))):
+        status = _run(["git", "status", "--porcelain", "--untracked-files=all",
+                       "--", *inputs], cwd=path).stdout.strip()
+        if status:
+            raise PublishError(f"publication input checkout is dirty: {path}")
+    require_regular_tree(repo / project.models_root)
+    stable_sha = checked_out_sha(publisher)
+    _require_fresh_source(publisher, trusted.stable_branch, stable_sha)
+    return publisher, stable_sha
+
+
+def _read_plan(path: Path) -> dict:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise PublishError(f"missing build plan: {path}") from exc
+    except json.JSONDecodeError as exc:
+        raise PublishError(f"invalid build plan: {path}: {exc}") from exc
+    if not isinstance(value, dict) or value.get("schema") != 1:
+        raise PublishError(f"unsupported build plan: {path}")
+    if not isinstance(value.get("models"), list):
+        raise PublishError(f"build plan models must be a list: {path}")
+    return value
+
+
+def _write_plan(path: Path, plan: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(plan, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _with_built_toolchain(row: dict, plan: dict) -> dict:
+    """Retain the model's actual pins when a later build reuses its output."""
+    if "built_toolchain" in row:
+        return row
+    pins = None
+    if row.get("built_source_sha") and row["built_source_sha"] == plan.get("source_sha"):
+        pins = {"forge": plan["forge"], "solidcraft": plan["solidcraft"]}
+    return {**row, "built_toolchain": pins}
+
+
+def _merge_plan(
+    existing: dict | None,
+    candidate: dict,
+    *,
+    active_ids: set[str],
+    full: bool,
+) -> dict:
+    if full or existing is None:
+        result = dict(candidate)
+        result["models"] = sorted(candidate["models"], key=lambda row: row["id"])
+        return result
+
+    if existing.get("schema") != 1 or existing.get("namespace") != candidate.get("namespace"):
+        raise PublishError("existing build plan is incompatible with candidate scope")
+
+    rows = {
+        row["id"]: _with_built_toolchain(row, existing)
+        for row in existing.get("models", [])
+        if isinstance(row, dict)
+        and isinstance(row.get("id"), str)
+        and row["id"] in active_ids
+    }
+    for row in candidate["models"]:
+        rows[row["id"]] = row
+
+    result = dict(candidate)
+    result["models"] = [rows[key] for key in sorted(rows)]
+    return result
+
+
+def _prepare_worktree(repo: Path, branch: str, target: Path) -> bool:
+    fetch = _run(
+        [
+            "git",
+            "fetch",
+            "--no-tags",
+            "origin",
+            f"refs/heads/{branch}:refs/remotes/origin/{branch}",
+        ],
+        cwd=repo,
+        check=False,
+    )
+    exists = fetch.returncode == 0
+    if exists:
+        _run(
+            ["git", "worktree", "add", "--detach", str(target), f"refs/remotes/origin/{branch}"],
+            cwd=repo,
+        )
+    else:
+        _run(["git", "worktree", "add", "--detach", str(target), "HEAD"], cwd=repo)
+        _run(["git", "switch", "--orphan", branch], cwd=target)
+        _run(["git", "rm", "-rf", "."], cwd=target, check=False)
+        for child in target.iterdir():
+            if child.name != ".git":
+                if child.is_dir():
+                    shutil.rmtree(child)
+                else:
+                    child.unlink()
+    _run(["git", "config", "user.name", "github-actions[bot]"], cwd=target)
+    _run(
+        [
+            "git",
+            "config",
+            "user.email",
+            "41898282+github-actions[bot]@users.noreply.github.com",
+        ],
+        cwd=target,
+    )
+    return exists
+
+
+def _copy_model(candidate_scope: Path, published_scope: Path, model_id: str) -> None:
+    source = candidate_scope / "models" / model_id
+    if not source.is_dir():
+        raise PublishError(f"missing candidate model output: {source}")
+    target = published_scope / "models" / model_id
+    if target.exists():
+        shutil.rmtree(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(source, target)
+
+
+def _publication_plan(candidate: dict, candidate_scope: Path,
+                      active_ids: set[str], namespace: str) -> tuple[dict, list[str]]:
+    """Exclude non-public qualification cases while retaining the CI plan intact."""
+    if candidate.get("namespace") != namespace or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", namespace):
+        raise PublishError("candidate plan namespace does not match publication scope")
+    public = []
+    private = []
+    seen = set()
+    for row in candidate["models"]:
+        if not isinstance(row, dict):
+            raise PublishError("invalid candidate model row")
+        model_id = row.get("id")
+        if (not isinstance(model_id, str)
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", model_id)
+                or model_id in seen):
+            raise PublishError("invalid or duplicate candidate model id")
+        seen.add(model_id)
+        qualification = row.get("qualification_only", False)
+        if type(qualification) is not bool:
+            raise PublishError("invalid qualification-only marker")
+        if qualification:
+            private.append(model_id)
+        else:
+            if model_id not in active_ids:
+                raise PublishError(f"candidate model is not active: {model_id}")
+            public.append(_with_built_toolchain(row, candidate))
+    model_root = candidate_scope / "models"
+    entries = list(model_root.iterdir()) if model_root.is_dir() else []
+    if (model_root.is_symlink() or any(not child.is_dir() or child.is_symlink() for child in entries)
+            or seen != {child.name for child in entries}):
+        raise PublishError("candidate model directories do not match build plan")
+    return {**candidate, "models": public}, private
+
+
+def _update_scope(
+    *,
+    worktree: Path,
+    candidate_scope: Path,
+    candidate_plan: dict,
+    active_ids: set[str],
+    namespace: str,
+    full: bool,
+) -> None:
+    candidate_plan, private = _publication_plan(candidate_plan, candidate_scope, active_ids, namespace)
+    published_scope = worktree / namespace
+    existing_plan_path = published_scope / "build-plan.json"
+    existing_plan = _read_plan(existing_plan_path) if existing_plan_path.is_file() else None
+
+    if full:
+        if {row["id"] for row in candidate_plan["models"]} != active_ids:
+            raise PublishError("full publication must contain every active public model")
+        if published_scope.exists():
+            shutil.rmtree(published_scope)
+        shutil.copytree(candidate_scope, published_scope)
+        for case in private:
+            case_path = published_scope / "models" / case
+            if case_path.is_dir():
+                shutil.rmtree(case_path)
+        _write_plan(
+            published_scope / "build-plan.json",
+            _merge_plan(None, candidate_plan, active_ids=active_ids, full=True),
+        )
+        return
+
+    merged = _merge_plan(existing_plan, candidate_plan, active_ids=active_ids, full=False)
+    published_models = published_scope / "models"
+    if published_models.is_dir():
+        for child in tuple(published_models.iterdir()):
+            if child.is_dir() and child.name not in active_ids:
+                shutil.rmtree(child)
+    for row in candidate_plan["models"]:
+        _copy_model(candidate_scope, published_scope, row["id"])
+    _copy_run_reports(candidate_scope, published_scope)
+    _write_plan(existing_plan_path, merged)
+
+
+def _copy_run_reports(candidate_scope: Path, published_scope: Path) -> None:
+    """Retain the current candidate run, never stale run-level reports from the baseline."""
+    published_scope.mkdir(parents=True, exist_ok=True)
+    for name in ("host-performance.json", "performance.json", "native-batch-sessions.json"):
+        target = published_scope / name
+        target.unlink(missing_ok=True)
+        source = candidate_scope / name
+        if source.is_file():
+            shutil.copy2(source, target)
+
+
+def _update_test_scope(
+    *,
+    worktree: Path,
+    candidate_scope: Path,
+    candidate_plan: dict,
+    active_ids: set[str],
+    baseline_namespace: str,
+) -> None:
+    """Materialize one complete rolling review scope from dev plus candidate."""
+
+    candidate_plan, _ = _publication_plan(candidate_plan, candidate_scope, active_ids, "test")
+    if baseline_namespace == "test" or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", baseline_namespace):
+        raise PublishError("invalid rolling test baseline namespace")
+    baseline_scope = worktree / baseline_namespace
+    baseline_plan_path = baseline_scope / "build-plan.json"
+    if not baseline_plan_path.is_file():
+        raise PublishError(
+            f"rolling test output requires durable {baseline_namespace!r} baseline"
+        )
+
+    require_regular_tree(baseline_scope)
+    baseline_plan = _read_plan(baseline_plan_path)
+    if baseline_plan.get("namespace") != baseline_namespace:
+        raise PublishError("rolling test baseline namespace is invalid")
+
+    baseline_ids = {row["id"] for row in baseline_plan["models"]
+                    if isinstance(row, dict) and isinstance(row.get("id"), str)}
+    if not baseline_ids <= active_ids:
+        raise PublishError("rolling TEST cannot remove existing DEV public models")
+    rows = {
+        row["id"]: _with_built_toolchain(row, baseline_plan)
+        for row in baseline_plan["models"]
+        if isinstance(row, dict) and isinstance(row.get("id"), str) and row["id"] in active_ids
+    }
+    candidate_ids = {row["id"] for row in candidate_plan["models"]}
+    rows.update((row["id"], row) for row in candidate_plan["models"])
+    if set(rows) != active_ids:
+        raise PublishError("rolling test output must contain every active public model")
+    for model_id in active_ids - candidate_ids:
+        if not (baseline_scope / "models" / model_id).is_dir():
+            raise PublishError(f"missing rolling baseline model: {model_id}")
+
+    published_scope = worktree / "test"
+    if published_scope.exists():
+        shutil.rmtree(published_scope)
+    published_scope.mkdir(parents=True)
+    for model_id in sorted(active_ids):
+        origin = candidate_scope if model_id in candidate_ids else baseline_scope
+        _copy_model(origin, published_scope, model_id)
+    _copy_run_reports(candidate_scope, published_scope)
+    _write_plan(published_scope / "build-plan.json",
+                {**candidate_plan, "models": [rows[key] for key in sorted(rows)]})
+
+
+def _require_completed_build(candidate_scope: Path, plan: dict) -> None:
+    """Apply the shared completion contract before any publication write."""
+    try:
+        require_completed_build(candidate_scope, plan)
+    except ValueError as exc:
+        raise PublishError(str(exc)) from exc
+
+
+def _review_identity(value: dict) -> tuple[int, int, int]:
+    if (not isinstance(value, dict) or set(value) != {"id", "number", "attempt"}
+            or any(type(v) is not int or v < 1 for v in value.values())):
+        raise PublishError("rolling test publication needs a valid workflow run identity")
+    return value["number"], value["attempt"], value["id"]
+
+
+def _review_replaces(worktree: Path, candidate: dict, review: dict) -> bool:
+    """Compare review runs after each fetch, including a rejected push retry."""
+    path = worktree / "test/build-plan.json"
+    if not path.exists():
+        return True
+    previous = _read_plan(path)
+    if "review_run" not in previous:
+        return True  # First ordered publication replaces legacy review output.
+    old = previous["review_run"]
+    if (not isinstance(old, dict)
+            or not isinstance(old.get("candidate_plan_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", old["candidate_plan_sha256"])):
+        raise PublishError("invalid published review run identity")
+    number, attempt, run_id = _review_identity(
+        {key: value for key, value in review.items() if key != "candidate_plan_sha256"})
+    old_number, old_attempt, old_id = _review_identity(
+        {key: value for key, value in old.items() if key != "candidate_plan_sha256"})
+    if (number == old_number) != (run_id == old_id):
+        raise PublishError("inconsistent workflow run identity")
+    if (number, attempt) < (old_number, old_attempt):
+        raise PublishError("rolling test candidate is older than the published review")
+    if number == old_number:
+        if any(previous.get(key) != candidate.get(key) for key in ("source_ref", "source_sha")):
+            raise PublishError("review retry has a different source")
+        if attempt == old_attempt:
+            if old != review:
+                raise PublishError("review attempt has a different build plan")
+            return False
+    return True
+
+
+def publish(
+    *,
+    repo: Path,
+    namespace: str,
+    source_ref: str,
+    source_sha: str,
+    full: bool = False,
+    attempts: int = 3,
+    review_run: dict | None = None,
+    publisher_repo: Path | None = None,
+) -> str | None:
+    repo = repo.resolve()
+    if namespace == "test" and (repo / "ci.yml").is_symlink():
+        raise PublishError("unsafe candidate configuration")
+    project = load_project(repo)
+    permanent = {
+        project.stable_branch,
+        project.development_branch,
+    }
+    experimental = project.experimental_branch
+    if experimental in (source_ref, namespace):
+        if source_ref != experimental or namespace != experimental or not full:
+            raise PublishError("EXP publication requires matching EXP source and full scope replacement")
+        if publisher_repo is not None or review_run is not None:
+            raise PublishError("EXP publication cannot use rolling review authorization")
+    publication_repo, stable_sha = repo, None
+    if namespace == "test":
+        if source_ref in permanent:
+            raise PublishError("test output must come from a temporary source branch")
+        if not full:
+            raise PublishError("test output must replace the complete test scope")
+        _review_identity(review_run)
+        publication_repo, stable_sha = _trusted_test_publisher(repo, project, publisher_repo)
+    else:
+        if publisher_repo is not None:
+            raise PublishError("separate publisher checkout is only valid for test publication")
+        if review_run is not None:
+            raise PublishError("workflow review identity is only valid for test publication")
+        if namespace not in permanent | {experimental}:
+            raise BuildConfigError(f"cannot publish namespace {namespace!r}")
+        if source_ref != namespace:
+            raise PublishError(
+                f"source ref {source_ref!r} must match build namespace {namespace!r}"
+            )
+
+    candidate_scope = repo / project.output_root / namespace
+    require_regular_tree(candidate_scope)
+    candidate_plan = _read_plan(candidate_scope / "build-plan.json")
+    if candidate_plan.get("publication_previews", True) is not True:
+        raise PublishError("Independent qualification output cannot be published")
+    if candidate_plan.get("namespace") != namespace:
+        raise PublishError("candidate plan namespace does not match publication scope")
+    if candidate_plan.get("source_sha") != source_sha:
+        raise PublishError("candidate plan source SHA does not match publication source")
+    if candidate_plan.get("source_ref") != source_ref:
+        raise PublishError("candidate plan source ref does not match publication source")
+    if not candidate_plan["models"]:
+        return None
+
+    def require_fresh_inputs():
+        if stable_sha is not None:
+            _require_fresh_source(publication_repo, project.stable_branch, stable_sha)
+        _require_fresh_source(publication_repo, source_ref, source_sha)
+
+    require_fresh_inputs()
+    if checked_out_sha(repo) != source_sha:
+        raise PublishError("candidate source does not match the checked-out source")
+    _require_completed_build(candidate_scope, candidate_plan)
+    if namespace == "test":
+        if "review_run" in candidate_plan:
+            raise PublishError("candidate plan must not contain published review metadata")
+        review_run = {**review_run, "candidate_plan_sha256": plan_digest(candidate_plan)}
+    owners = discover_models(repo, project)
+    if namespace == experimental:
+        if sum(owner.process for owner in owners) != 1:
+            raise PublishError("EXP publication requires exactly one active owner")
+        if candidate_plan.get("verification") not in {"full", "regression"}:
+            raise PublishError("EXP publication requires full or regression verification")
+    active_ids = active_variant_ids(owners)
+
+    for attempt in range(1, attempts + 1):
+        with tempfile.TemporaryDirectory(prefix="cad-build-publish-") as tmp:
+            worktree = Path(tmp) / "build-branch"
+            try:
+                _prepare_worktree(publication_repo, project.build_branch, worktree)
+                if namespace == "test":
+                    if not _review_replaces(worktree, candidate_plan, review_run):
+                        require_fresh_inputs()
+                        return _run(["git", "rev-parse", "HEAD"], cwd=worktree).stdout.strip()
+                    _update_test_scope(
+                        worktree=worktree,
+                        candidate_scope=candidate_scope,
+                        candidate_plan={**candidate_plan, "review_run": review_run},
+                        active_ids=active_ids,
+                        baseline_namespace=project.development_branch,
+                    )
+                else:
+                    _update_scope(
+                        worktree=worktree,
+                        candidate_scope=candidate_scope,
+                        candidate_plan=candidate_plan,
+                        active_ids=active_ids,
+                        namespace=namespace,
+                        full=full,
+                    )
+                _run(["git", "add", namespace], cwd=worktree)
+                diff = _run(
+                    ["git", "diff", "--cached", "--quiet"],
+                    cwd=worktree,
+                    check=False,
+                )
+                if diff.returncode == 0:
+                    return _run(["git", "rev-parse", "HEAD"], cwd=worktree).stdout.strip()
+
+                _run(
+                    ["git", "commit", "-m", f"build: {namespace} {source_sha}"],
+                    cwd=worktree,
+                )
+                commit = _run(["git", "rev-parse", "HEAD"], cwd=worktree).stdout.strip()
+                require_fresh_inputs()
+                pushed = _run(
+                    [
+                        "git",
+                        "push",
+                        "origin",
+                        f"HEAD:refs/heads/{project.build_branch}",
+                    ],
+                    cwd=worktree,
+                    check=False,
+                )
+                if pushed.returncode == 0:
+                    return commit
+            finally:
+                _run(
+                    ["git", "worktree", "remove", "--force", str(worktree)],
+                    cwd=publication_repo,
+                    check=False,
+                )
+                _run(["git", "worktree", "prune"], cwd=publication_repo, check=False)
+
+        if attempt == attempts:
+            raise PublishError(
+                f"could not update {project.build_branch!r} after {attempts} attempts"
+            )
+
+    raise AssertionError("unreachable")
+
+
+def publish_permanent(*, repo: Path, namespace: str, source_ref: str,
+                      source_sha: str) -> str | None:
+    """Publish a permanent build if this CI run actually produced a plan."""
+    project = load_project(repo)
+    if namespace not in (project.stable_branch, project.development_branch,
+                         project.experimental_branch) or source_ref != namespace:
+        raise PublishError("permanent publication needs a matching permanent source")
+    output = repo / project.output_root
+    scope = output / namespace
+    plan = scope / "build-plan.json"
+    if not plan.is_file() or not plan.stat().st_size:
+        return None
+    stable = namespace == project.stable_branch
+    decision = output / "stable-publication-verification.json"
+    if stable and decision.is_file():
+        shutil.copy2(decision, scope / decision.name)
+    return publish(repo=repo, namespace=namespace, source_ref=source_ref,
+                   source_sha=source_sha, full=stable or namespace == project.experimental_branch)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--namespace", required=True)
+    parser.add_argument("--source-ref", required=True)
+    parser.add_argument("--source-sha", required=True)
+    parser.add_argument("--publisher-repo", type=Path,
+                        help="separate exact stable checkout for rolling TEST writes")
+    parser.add_argument("--review-run-id", type=int)
+    parser.add_argument("--review-run-number", type=int)
+    parser.add_argument("--review-run-attempt", type=int)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--full", action="store_true")
+    mode.add_argument("--permanent", action="store_true")
+    args = parser.parse_args(argv)
+
+    kwargs = dict(repo=args.repo, namespace=args.namespace,
+                  source_ref=args.source_ref, source_sha=args.source_sha)
+    review_run = {"id": args.review_run_id, "number": args.review_run_number,
+                  "attempt": args.review_run_attempt}
+    if all(value is None for value in review_run.values()):
+        review_run = None
+    if args.permanent and (review_run is not None or args.publisher_repo is not None):
+        parser.error("review identity and publisher checkout are only valid for test publication")
+    commit = (publish_permanent(**kwargs) if args.permanent
+              else publish(**kwargs, full=args.full, review_run=review_run,
+                           publisher_repo=args.publisher_repo))
+    if commit is None:
+        print("No materialized model output; build branch unchanged")
+    else:
+        print(f"Build commit: {commit}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

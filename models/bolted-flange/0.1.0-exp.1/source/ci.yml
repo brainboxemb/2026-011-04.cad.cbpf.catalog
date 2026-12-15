@@ -1,0 +1,38 @@
+schema: 1
+
+branches:
+  stable: main
+  development: dev
+  experimental: exp
+  temporary_prefixes:
+    - issue/
+    - fix/
+    - feature/
+    - docs/
+    - chore/
+
+generated:
+  build_branch: build
+  pages_branch: gh-pages
+
+dependencies:
+  forge:
+    repository: brainboxemb/lib.py.cad.cbpf
+    version: 84e953381052c73319491a52aea43ddcc3c7234a
+    snapshot: step0121
+  solidcraft:
+    image: ghcr.io/brainboxemb/cad-solidcraft:v0.3.13
+    version: 0.57.0
+    # Managed container only: native installed-font lookup requires this scope.
+    allowed_paths: [/usr/share/fonts]
+
+# CBPF native qualification: three isolated persistent executors.
+execution:
+  native_workers: 3
+  import_paths:
+    - models/**/cbpf
+
+roots:
+  modules: modules
+  models: models
+  output: build
