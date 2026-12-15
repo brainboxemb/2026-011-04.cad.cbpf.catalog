@@ -169,6 +169,8 @@ def verify_package_files(package: Path, source: GitSnapshot, build: GitSnapshot,
             or manifest.get("build_commit") != build.revision
             or manifest.get("files") != actual):
         raise ReleaseError("release manifest differs from package inventory")
+    if manifest.get("licensing") != package_license_policy(package):
+        raise ReleaseError("release license metadata differs from source policy")
     counts = {"source": 0, "build": 0, "evidence": 0}
     for path in actual:
         if path == "README.md":
@@ -243,7 +245,19 @@ def package_license_policy(package: Path) -> dict | None:
             or not (package / "source/LICENSE.md").is_file()
             or not isinstance(data.get("designs"), dict)
             or not isinstance(data.get("software"), dict)
-            or not isinstance(data.get("exceptions"), str)):
+            or not isinstance(data.get("exceptions"), str)
+            or not data["exceptions"]):
+        raise ReleaseError("invalid or incomplete source license policy")
+    for key, spdx, url in (
+        ("designs", "CC-BY-NC-SA-4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/"),
+        ("software", "MIT", "https://opensource.org/license/mit"),
+    ):
+        item = data[key]
+        if (item.get("spdx") != spdx or item.get("url") != url
+                or not isinstance(item.get("scope"), str) or not item["scope"]):
+            raise ReleaseError("invalid scoped license terms")
+    if (not isinstance(data["designs"].get("attribution"), str)
+            or not data["designs"]["attribution"]):
         raise ReleaseError("invalid or incomplete source license policy")
     return data
 
