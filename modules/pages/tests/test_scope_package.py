@@ -108,7 +108,7 @@ class ScopePackageTests(unittest.TestCase):
                 with self.assertRaises(PackageError):
                     make_package(self.site, expected)
                 path.rmdir()
-        for name in ("CNAME", ".nojekyll", "bad\\path"):
+        for name in ("CNAME", ".nojekyll", ".gitattributes", ".gitignore", "bad\\path"):
             path = self.site / name
             path.write_text("invalid")
             with self.assertRaises(PackageError):

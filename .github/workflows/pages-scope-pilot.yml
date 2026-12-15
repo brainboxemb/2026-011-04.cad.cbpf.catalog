@@ -45,7 +45,7 @@ jobs:
       - name: Test static publication contract
         env:
           PYTHONPATH: modules/pages/src
-        run: python -m unittest discover -s modules/pages/tests -p test_scope_package.py
+        run: python -m unittest discover -s modules/pages/tests -p 'test_scope_*.py'
 
       - name: Render EXP with its own candidate renderer
         env:

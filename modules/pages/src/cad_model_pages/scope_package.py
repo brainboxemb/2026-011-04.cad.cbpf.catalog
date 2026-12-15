@@ -56,7 +56,8 @@ def _regular_tree(root: Path, scope: str) -> dict:
             relative = "/".join(parts)
             folded = relative.casefold()
             if (folded in seen or any(
-                    part.casefold() in {".git", ".github"}
+                    part.casefold() in {".git", ".github", ".gitignore", ".gitattributes",
+                                        ".gitmodules", ".gitconfig"}
                     or "\\" in part or ":" in part
                     or any(ord(char) < 32 or ord(char) == 127 for char in part)
                     or part.endswith((" ", "."))

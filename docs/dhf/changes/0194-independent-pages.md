@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | EXP pilot planned |
+| Status | Read-only rendering passed; local Git publication under test |
 | Author | ChatGPT, at maintainer request |
 | Decision | Each environment owns its renderer; the publisher copies static files |
 | Issue | [#514](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/514), related [#465](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/465) |
@@ -53,3 +53,18 @@ Never execute candidate Python in a write-enabled publication job. Reject unsafe
 - [ ] Exact candidate CI and actual EXP render.
 - [ ] Live publisher authorization, stale-source checks and concurrent Git publication.
 - [ ] Migration of TEST generation and independent review retention.
+
+## First checkpoint
+
+EXP PR #515, source 284c7206: all six package tests passed, including all
+four scope replacements. Regular EXP CI 49642748387 succeeded for Bolted
+Flange and all selected module suites; CAD build and verification took 5.22 s,
+total build pipeline 20.88 s. Pilot 49642748722 rendered 38 static files using
+its own candidate renderer in 3.33 s, with CAD source 82db2a92. Uploaded
+artifact 16927103628 is 1,844,601 bytes. No live write occurred.
+
+Add a local Git publication fixture: check the exact renderer ref and the
+selected generated scope tree, compare the staged sibling blobs and modes,
+and retry a real competing non-force Git push. An unrelated build scope
+advance must not invalidate an unchanged package. GitHub run authorization
+and live activation remain separate gates.
