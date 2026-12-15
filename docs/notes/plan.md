@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #492 / Change 0183: provide an owner-only manual release preview, automatic exact MAIN source/build selection and deterministic ZIP. Change 0182 passed permanent DEV build 49580938010 and full qualification 49580967516. Production publication and licensing remain separate.
+- #492 / Change 0184: prepare the stable append-only Git publisher using the accepted MAIN package validator and automatic identity resolution. Change 0183 preview passed PR tests and real fixture diagnostics; permanent DEV gates are pending. No live production workflow or branch creation.
 
 - #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
 
