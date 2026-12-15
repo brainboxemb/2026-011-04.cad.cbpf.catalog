@@ -187,12 +187,20 @@ def verify_package_files(package: Path, source: GitSnapshot, build: GitSnapshot,
     return counts
 
 
-def stage_package(*, repo: Path, output: Path, owner_id: str, version: str, writer) -> Path:
-    """Atomically stage a complete experimental package; never write a Git ref."""
+def require_version(version: str, channel: str) -> None:
+    numeric = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+    pattern = {"experimental": numeric + r"-exp\.[1-9][0-9]*",
+               "stable": numeric}.get(channel)
+    if pattern is None or not re.fullmatch(pattern, version):
+        raise ReleaseError(f"invalid {channel} release version")
+
+
+def stage_package(*, repo: Path, output: Path, owner_id: str, version: str,
+                  writer, channel: str = "experimental") -> Path:
+    """Atomically stage a complete release package; never write a Git ref."""
     if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", owner_id):
         raise ReleaseError("invalid owner ID")
-    if not re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-exp\.[1-9][0-9]*", version):
-        raise ReleaseError("candidate requires an explicit experimental version")
+    require_version(version, channel)
     repo = repo.resolve()
     output = output.absolute()
     if output.resolve() != output or output == repo or output.is_relative_to(repo):
@@ -225,24 +233,29 @@ def stage_package(*, repo: Path, output: Path, owner_id: str, version: str, writ
 
 
 def write_package(*, package, source, build, source_repo, project, models, owner_id,
-                  version, public_rows, evidence_paths, metadata):
+                  version, public_rows, evidence_paths, metadata, channel="experimental"):
     """Write a package from already-validated immutable release evidence."""
+    require_version(version, channel)
     namespace = project.stable_branch
     _copy_sources(source, project, models, source_repo, package / "source")
     _copy_artifacts(build, namespace, public_rows, package / "build")
     for path in sorted(evidence_paths):
         build.copy(f"{namespace}/{path}", package / "evidence" / path)
+    label = ("Experimental release candidate, not a production approval."
+             if channel == "experimental" else "Stable model release package.")
+    rights = ("Licensing is not yet approved." if channel == "experimental"
+              else "The package generator does not grant redistribution rights.")
     (package / "README.md").write_text(
-        f"# {owner_id} — {version}\n\nExperimental release candidate, not a production approval.\n\n"
+        f"# {owner_id} — {version}\n\n{label}\n\n"
         "The source tree contains the requested owner and all declared component owners. "
         "Build files are the original public CAD outputs, including component exports. "
         "Internal qualification cases are evidence only. "
         "See manifest.json for toolchain, source and verification identities. "
-        "External pinned tools must be retrieved separately. Licensing is not yet approved.\n",
+        f"External pinned tools must be retrieved separately. {rights}\n",
         encoding="utf-8",
     )
     manifest = {
-        "schema": 1, "channel": "experimental", "owner": owner_id, "version": version,
+        "schema": 1, "channel": channel, "owner": owner_id, "version": version,
         "source_commit": source.revision, "build_commit": build.revision,
         "source_owners": sorted(model.id for model in models),
         "public_variants": sorted(row["id"] for row in public_rows if row["owner"] == owner_id),

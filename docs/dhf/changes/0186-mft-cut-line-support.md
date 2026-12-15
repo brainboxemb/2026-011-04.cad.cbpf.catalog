@@ -1,4 +1,4 @@
-# Change 0184 — Support the MFT rails below the guide cutting side
+# Change 0186 — Support the MFT rails below the guide cutting side
 
 | Field | Value |
 | --- | --- |
@@ -105,3 +105,6 @@ beyond the nut is 0.95–1.35 mm. No thread, tightening torque, combined
 manufacturing tolerance or strength qualification is claimed. The
 independent reference script now retains these additional checks.
 The public geometry and design story are unchanged.
+
+
+Renumbered from the unmerged Change 0184 because DEV assigned that number to the independent release workstream. Historical commit messages retain the old number.
