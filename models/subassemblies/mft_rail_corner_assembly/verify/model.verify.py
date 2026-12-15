@@ -53,7 +53,7 @@ def test_rail_length_and_fit(model: NativeModelProbe) -> None:
         bracket, insert = state.part("Corner bracket"), state.part("Corner insert")
         near(bracket.maximum[2], 0)
         near(bracket.minimum[2], -33)
-        near(bracket.volume, 58804.100597178855, 0.05)
+        near(bracket.volume, 58804.35659717896, 0.05)
         near(insert.minimum[2], -26.8)
         near(insert.volume, 6544.030830062914, 0.05)
         bracket.require_bores([
@@ -201,11 +201,11 @@ def _check_original_assembly_reference(model: NativeModelProbe) -> None:
                 "tolerance": 0.05, "spacing": 0.25,
                 "measure_regions": False,
             })
-            if isclose(candidate.volume_mm3, 58804.100597178855, abs_tol=0.05, rel_tol=0):
+            if isclose(candidate.volume_mm3, 58804.35659717896, abs_tol=0.05, rel_tol=0):
                 # Change 0175 replaces the original open gussets with
                 # a closed corner and tapered fastener access.
                 near(reference.volume_mm3, 50452.76362585045, 0.05)
-                near(candidate.volume_mm3 - reference.volume_mm3, 8351.336971328405, 0.05)
+                near(candidate.volume_mm3 - reference.volume_mm3, 8351.59297132851, 0.05)
                 assert comparison["identical"] is False
                 kind = "approved_closed_corner_delta"
             else:

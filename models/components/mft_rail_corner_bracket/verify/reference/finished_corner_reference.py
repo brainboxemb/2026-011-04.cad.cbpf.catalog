@@ -72,7 +72,42 @@ def finish(p):
         if top_bottom or rail_side:
             edges.append(edge)
     assert len(edges) == 6
-    return bevel(body, edges, 0.4)
+    return miter_convex_corners(bevel(body, edges, 0.4), p)
+
+
+def miter_convex_corners(body, p):
+    """Use three intersecting 45-degree planes at each three-way corner.
+
+    For inward local coordinates u,v,w and setback c, the intended
+    chamfers satisfy u+v >= c, u+w >= c and v+w >= c. CadQuery's
+    simultaneous bevel also cuts the triangle u+v+w >= 2*c. Restore
+    the analytically defined tetrahedron between that extra plane
+    and the common point (c/2,c/2,c/2). Each volume is c**3/12.
+    """
+    c = 0.8
+    arm, foot, wall = p.get("arm", 75), p.get("foot", 6), p.get("wall", 5)
+    height = 27 + foot
+    corners = (
+        ((arm, 0, height), (-1, 1, -1)),
+        ((arm, wall, height), (-1, -1, -1)),
+        ((0, arm, height), (1, -1, -1)),
+        ((wall, arm, height), (-1, -1, -1)),
+        ((arm, -18, foot), (-1, 1, -1)),
+        ((-18, arm, foot), (1, -1, -1)),
+    )
+    for vertex, signs in corners:
+        local = ((0,c,c), (c,0,c), (c,c,0), (c/2,c/2,c/2))
+        points = [cq.Vector(*(a+s*v for a,s,v in zip(vertex, signs, uv, strict=True)))
+                  for uv in local]
+        faces = [cq.Face.makeFromWires(cq.Wire.makePolygon(
+            [points[i] for i in indices], close=True))
+            for indices in ((0,2,1), (0,1,3), (1,2,3), (2,0,3))]
+        solid = cq.Solid.makeSolid(cq.Shell.makeShell(faces))
+        if solid.Volume() < 0:
+            solid = solid.reverse()
+        assert solid.isValid() and abs(solid.Volume()-c**3/12) < 1e-8
+        body = body.union(cq.Workplane(obj=solid))
+    return body
 
 
 def corner_stock_with_passages(p):
