@@ -77,6 +77,7 @@ LEFT_COUPLER_LENGTH_MM = 120
 LEFT_COUPLER_WIDTH_MM = 24
 LEFT_COUPLER_WEB_BEVEL_MM = 1.5
 LEFT_COUPLER_OUTER_BEVEL_MM = 0.8
+LEFT_COUPLER_WASHER_DEPTH_MM = 2
 
 
 @component
@@ -253,7 +254,19 @@ class MFTRailStraightCoupler:
             for sign in (-1, 1):
                 Circle2D(d=8.5).move(x=sign*47)
                 Circle2D(d=6.6).move(x=sign*22)
-        return body - holes.extrude(LEFT_COUPLER_DEPTH_MM)
+        body = body - holes.extrude(LEFT_COUPLER_DEPTH_MM)
+        return self._washer_seats(body)
+
+    def _washer_seats(self, body):
+        """Keep standard washers and low-profile heads inside the channel."""
+        # M8 washers are wider than the channel opening: prefit them
+        # before sliding the joiner into the rail. All seats print open.
+        with Sketch("Outer washer seats", plane=Plane.YZ,
+                    offset=-half(LEFT_COUPLER_DEPTH_MM)) as seats:
+            for sign in (-1, 1):
+                Circle2D(d=16.4).move(x=sign*47)
+                Circle2D(d=12.4).move(x=sign*22)
+        return body - seats.extrude(LEFT_COUPLER_WASHER_DEPTH_MM)
 
 
 @assembly

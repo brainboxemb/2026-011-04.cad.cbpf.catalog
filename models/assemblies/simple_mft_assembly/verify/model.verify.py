@@ -230,7 +230,12 @@ def _check_support_rails(state):
 
 
     coupler = state.part("Left rail coupler")
-    near(coupler.volume, 120*(12*24-1.5**2-0.8**2)-24*pi*(4.25**2+3.3**2), 0.05)
+    # Integrate the chamfered section, four through-bores and annular
+    # washer pockets; the latter remove only material outside the bores.
+    bore_area = pi*(4.25**2+3.3**2)
+    washer_area = pi*(8.2**2-4.25**2+6.2**2-3.3**2)
+    near(coupler.volume, 120*(12*24-1.5**2-0.8**2)
+         -24*bore_area-4*washer_area, 0.05)
     near(coupler.size[2], 24)
     # Seat the printed coupler on the inside of both folded back webs.
     near(left_lower.maximum[0] - coupler.maximum[0], 1.25)
@@ -239,6 +244,8 @@ def _check_support_rails(state):
     coupler.require_bores([
         *({"axis": "x", "point_mm": [0,y,0], "radius_mm": 4.25} for y in (-47,47)),
         *({"axis": "x", "point_mm": [0,y,0], "radius_mm": 3.3} for y in (-22,22)),
+        *({"axis": "x", "point_mm": [-5,y,0], "radius_mm": 8.2} for y in (-47,47)),
+        *({"axis": "x", "point_mm": [-5,y,0], "radius_mm": 6.2} for y in (-22,22)),
     ])
     near(left_lower.maximum[1], 0)
     near(left_upper.minimum[1], 0)
@@ -247,7 +254,7 @@ def _check_support_rails(state):
 
 
 def _check_left_corners(state):
-    """Check both physical corner interfaces and their distinct bolt stations."""
+    """Check the identical corner interfaces and their standard bolt stations."""
     lower_insert = state.part("Lower left insert")
     upper_insert = state.part("Upper left insert")
     assert lower_insert.component == upper_insert.component
@@ -375,7 +382,7 @@ def _check_original_reference(model: NativeModelProbe) -> None:
     assert len(candidates) == 22 and all(body.closed for body in candidates)
     original_candidates = [b for b in candidates if not any(
         isclose(b.volume_mm3, v, abs_tol=0.05, rel_tol=0)
-        for v in (58804.35659717896, 6544.030830062914, 56659.98315766949, 54832.686263708376, 49251.00916045553, 37139.57856283387, 755.233878705511, 4423.362456254428, 20410.90615091673, 32030.2329287266)
+        for v in (58804.35659717896, 6544.030830062914, 56659.98315766949, 54832.686263708376, 49251.00916045553, 37139.57856283387, 755.233878705511, 4423.362456254428, 20410.90615091673, 31066.04672741334)
     )]
     assert len(original_candidates) == 6
     source = Path(__file__).resolve().parents[1] / "cbpf" / "model.py"
