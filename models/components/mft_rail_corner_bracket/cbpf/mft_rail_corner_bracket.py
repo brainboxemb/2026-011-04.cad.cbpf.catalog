@@ -1,7 +1,7 @@
 """Printable MFT rail corner bracket; support-foot underside at local Z=0."""
 
 from cbpf import (
-    FRONT, LEFT, Axis, Close, CountersinkHole, Down, Hole, Left, LineTo,
+    FRONT, LEFT, Axis, Close, Down, Hole, Left, LineTo,
     Path2D, Plane, Right, Sketch, Start, Up, Vector, component, half,
 )
 
@@ -13,6 +13,11 @@ from mounting_rail_m8 import (
 )
 
 
+# A 14 mm wide tool passage with a 45-degree roof clears a 13 mm socket head.
+BOLT_ACCESS_HALF_MM = 7
+BOLT_ACCESS_SHOULDER_MM = 3
+
+
 @component
 class MFTRailCornerBracket:
     """Support and fasten two perpendicular M8 rails beneath a worktop."""
@@ -20,10 +25,8 @@ class MFTRailCornerBracket:
     arm_length_mm = 75
     wall_thickness_mm = 5
 
-    top_gusset_leg_mm = 55
-    top_gusset_thickness_mm = 5
-    bottom_gusset_leg_mm = 55
-    bottom_gusset_thickness_mm = 5
+    corner_leg_mm = 55
+    screw_seat_thickness_mm = 5
 
     foot_thickness_mm = 6
 
@@ -43,21 +46,86 @@ class MFTRailCornerBracket:
     mft_screw_y_mm = 20
 
     def build(self):
-        """Join the machined plates, then drill the two rail fixing patterns."""
+        """Close the corner, retain the rail seats and provide fastener access."""
         arm_height_mm = RAIL_HEIGHT_MM + self.foot_thickness_mm
-        walls = self._walls(arm_height_mm)
-        top_gusset = self._top_gusset()
-        bottom_gusset = self._bottom_gusset()
-        foot = self._support_foot()
+        core = self._corner_block(arm_height_mm)
+        core = self._bolt_access(core)
+        body = self._walls(arm_height_mm) + core + self._support_foot()
+        body = self._rail_holes(body)
+        return self._worktop_screw_access(body, arm_height_mm)
 
-        # The local origin is the underside of the foot. The upper gusset
-        # reaches the worktop; the lower gusset starts at the rail underside.
-        body = walls + top_gusset.move(
-            z=arm_height_mm - self.top_gusset_thickness_mm,
+    def _corner_block(self, arm_height_mm):
+        """Extrude a continuous triangular block from the print-bed datum."""
+        with Sketch("Closed corner", plane=Plane.XY) as sketch:
+            Path2D([
+                Start(0, 0),
+                Right(self.corner_leg_mm),
+                LineTo(0, self.corner_leg_mm),
+                Close(),
+            ])
+        return sketch.extrude(arm_height_mm)
+
+    def _x_stations(self):
+        """Use the installed X-arm bolt stations when they differ."""
+        return (
+            self.rail_hole_first_mm if self.rail_hole_first_x_mm is None
+            else self.rail_hole_first_x_mm,
+            self.rail_hole_second_mm if self.rail_hole_second_x_mm is None
+            else self.rail_hole_second_x_mm,
         )
-        body = body + bottom_gusset.move(z=self.foot_thickness_mm)
-        body = body + foot
-        return self._rail_holes(body)
+
+    def _bolt_access(self, core):
+        # Cut the core before joining the fixing walls so the bolt seats
+        # stay intact. The passage roofs rise at 45 degrees from each side.
+        core = self._access_passages(
+            core, Plane.XZ, -self.wall_thickness_mm,
+            -self.arm_length_mm, self._x_stations(),
+        )
+        return self._access_passages(
+            core, Plane.YZ, self.wall_thickness_mm, self.arm_length_mm,
+            (self.rail_hole_first_mm, self.rail_hole_second_mm),
+        )
+
+    def _access_passages(self, core, plane, offset, distance, stations):
+        center_z = self.foot_thickness_mm + half(RAIL_HEIGHT_MM)
+        half_width = BOLT_ACCESS_HALF_MM
+        shoulder = BOLT_ACCESS_SHOULDER_MM
+        #          /\
+        #         /  \   45 degree roof
+        #        |    |
+        #        |____|  14 mm wide
+        with Sketch("Bolt tool passages", plane=plane, offset=offset) as sketch:
+            for station in stations:
+                Path2D([
+                    Start(station - half_width, center_z - half_width),
+                    Right(2 * half_width),
+                    Up(half_width + shoulder),
+                    LineTo(station, center_z + shoulder + half_width),
+                    LineTo(station - half_width, center_z + shoulder),
+                    Close(),
+                ])
+        return core - sketch.extrude(distance)
+
+    def _worktop_screw_access(self, body, arm_height_mm):
+        """Open the driver passage from below with a continuous 45-degree seat."""
+        radius = half(self.screwdriver_clearance_diameter_mm)
+        head = half(self.mft_screw_head_diameter_mm)
+        bore = half(self.mft_screw_diameter_mm)
+        seat_z = arm_height_mm - self.screw_seat_thickness_mm
+        lower = seat_z - (radius - head)
+        upper = seat_z + head - bore
+        with Sketch("Driver and screw seat", plane=Plane.XZ,
+                    origin=(self.mft_screw_x_mm, self.mft_screw_y_mm, 0)) as section:
+            Path2D([
+                Start(0, 0),
+                Right(radius),
+                Up(lower),
+                LineTo(bore, upper),
+                Up(arm_height_mm + 1 - upper),
+                Left(bore),
+                Close(),
+            ])
+        return body - section.revolve(axis=Axis.Z)
 
     def _walls(self, arm_height_mm):
         """Extrude the continuous L-shaped rail fixing walls from Z=0."""
@@ -84,38 +152,6 @@ class MFTRailCornerBracket:
             ])
 
         return sketch.extrude(arm_height_mm)
-
-    def _top_gusset(self):
-        """Make the upper gusset with its underside countersunk screw seat."""
-        gusset = self._triangular_gusset(
-            "Top gusset", self.top_gusset_leg_mm, self.top_gusset_thickness_mm,
-        )
-        # The bottom face reverses its local Y axis; the screw enters +Z.
-        return gusset + CountersinkHole(
-            d=self.mft_screw_diameter_mm,
-            countersink_d=self.mft_screw_head_diameter_mm,
-            countersink_angle=90,
-            through_all=True,
-        ).on(
-            gusset.bottom,
-            x=self.mft_screw_x_mm,
-            y=-self.mft_screw_y_mm,
-        )
-
-    def _bottom_gusset(self):
-        """Make the lower gusset with coaxial screwdriver access."""
-        gusset = self._triangular_gusset(
-            "Bottom gusset", self.bottom_gusset_leg_mm,
-            self.bottom_gusset_thickness_mm,
-        )
-        return gusset + Hole(
-            d=self.screwdriver_clearance_diameter_mm,
-            through_all=True,
-        ).on(
-            gusset.top,
-            x=self.mft_screw_x_mm,
-            y=self.mft_screw_y_mm,
-        )
 
     def _support_foot(self):
         """Make the continuous rail seat with an R18 outside corner."""
@@ -153,16 +189,7 @@ class MFTRailCornerBracket:
         # X-arm station overrides are used at the opposite end of a cut rail.
         hole_z_mm = self.foot_thickness_mm + half(RAIL_HEIGHT_MM)
         hole_spacing_mm = self.rail_hole_second_mm - self.rail_hole_first_mm
-        first_x_mm = (
-            self.rail_hole_first_mm
-            if self.rail_hole_first_x_mm is None
-            else self.rail_hole_first_x_mm
-        )
-        second_x_mm = (
-            self.rail_hole_second_mm
-            if self.rail_hole_second_x_mm is None
-            else self.rail_hole_second_x_mm
-        )
+        first_x_mm, second_x_mm = self._x_stations()
 
         hole = Hole(
             d=self.rail_bolt_diameter_mm,
@@ -186,14 +213,3 @@ class MFTRailCornerBracket:
 
         return body
 
-    def _triangular_gusset(self, name, leg_mm, thickness_mm):
-        """Extrude a right isosceles triangular plate from its local XY plane."""
-        with Sketch(name, plane=Plane.XY) as sketch:
-            Path2D([
-                Start(0, 0),
-                Right(leg_mm),
-                LineTo(0, leg_mm),
-                Close(),
-            ])
-
-        return sketch.extrude(thickness_mm)
