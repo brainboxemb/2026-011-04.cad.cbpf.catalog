@@ -10,6 +10,7 @@ from time import perf_counter
 
 from .build import build, build_checkout_commit
 from .history import git_head
+from .releases import read_release_index
 from .verify import PUBLIC_SCOPES, PagesVerificationError, read_durable_scopes
 
 
@@ -23,7 +24,7 @@ def _git(repo: Path, *args: str, check: bool = True):
 
 def assemble(*, repo: Path, build_root: Path, destination: Path, base_url: str,
              source_repository: str | None = None, scope: str | None = None,
-             expected_source_sha: str | None = None) -> None:
+             expected_source_sha: str | None = None, include_releases: bool = False) -> None:
     """Render all existing scopes, or one read-only preview, without CAD.
 
     The current source checkout supplies the renderer. Each durable plan
@@ -65,6 +66,7 @@ def assemble(*, repo: Path, build_root: Path, destination: Path, base_url: str,
             _git(repo, "fetch", "--no-tags", "origin", sha)
         _git(repo, "cat-file", "-e", sha + "^{commit}")
 
+    release_index = read_release_index(repo) if include_releases else None
     base_url = base_url.rstrip("/") + "/"
     with tempfile.TemporaryDirectory(prefix="cad-pages-source-") as tmp:
         source = Path(tmp) / "source"
@@ -77,7 +79,8 @@ def assemble(*, repo: Path, build_root: Path, destination: Path, base_url: str,
                       build_scope=build_root / scope,
                       destination=destination if single_scope or scope == "main" else destination / scope,
                       base_url=base_url if scope == "main" else base_url + scope + "/",
-                      source_ref=sha, source_repository=source_repository)
+                      source_ref=sha, source_repository=source_repository,
+                      release_index=release_index)
             finally:
                 _git(repo, "worktree", "remove", "--force", str(source))
 
@@ -93,13 +96,15 @@ def main(argv=None) -> int:
     parser.add_argument("--destination", type=Path, required=True)
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--source-repository")
+    parser.add_argument("--include-releases", action="store_true")
     parser.add_argument("--scope", choices=PUBLIC_SCOPES,
                         help="render one durable scope as a read-only preview")
     parser.add_argument("--expected-source-sha", help="exact source SHA for a single preview")
     args = parser.parse_args(argv)
     assemble(repo=args.repo, build_root=args.build_root, destination=args.destination,
              base_url=args.base_url, source_repository=args.source_repository,
-             scope=args.scope, expected_source_sha=args.expected_source_sha)
+             scope=args.scope, expected_source_sha=args.expected_source_sha,
+             include_releases=args.include_releases)
     return 0
 
 
