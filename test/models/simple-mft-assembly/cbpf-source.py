@@ -41,17 +41,28 @@ INSERT_END_CLEARANCE_MM = 0.2
 BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
 INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
 
-# Fence rests on three seats supported by the MDF. Its outer edge
-# meets the straight upright; no hook covers the top channel.
+# Fence rests directly on the MDF. Fixed hooks grip the rear lip;
+# the front lip remains available to the sliding stop.
 FENCE_LENGTH_MM = 700
 FENCE_START_X_MM = -WORKTOP_WIDTH_MM / 2
 FENCE_EDGE_Y_MM = WORKTOP_DEPTH_MM / 2
 FENCE_STATIONS_MM = (112.5, 362.5, 612.5)
 FENCE_SADDLE_WIDTH_MM = 40
 FENCE_SADDLE_WALL_MM = 6
-FENCE_SEAT_MM = 6
-FENCE_HEAD_DIAMETER_MM = 16.5
-FENCE_BOLT_DIAMETER_MM = 8.5
+FENCE_HOOK_TOP_MM = 4
+FENCE_HOOK_REACH_MM = 8.5
+FENCE_HOOK_RETURN_MM = 4
+FENCE_HOOK_DEPTH_MM = 4.5
+FENCE_HOOK_UPPER_GAP_MM = 0.3
+FENCE_HOOK_UNDER_MM = 1.6
+FENCE_HOOK_INNER_MM = 6.4
+FENCE_SLOT_RADIUS_MM = 4.25
+STOP_SCREW_Y_MM = 11
+STOP_CAP_REACH_MM = 16.5
+STOP_CAP_THICKNESS_MM = 6
+STOP_SHOE_TOP_MM = 16.4
+STOP_SHOE_THICKNESS_MM = 4
+STOP_KEY_HEIGHT_MM = 3.1
 FENCE_ADJUST_TRAVEL_MM = 6
 FENCE_STOP_X_MM = -100
 
@@ -78,85 +89,113 @@ class SimpleMFTRightExtension:
 
 @component
 class MFTFenceSaddle:
-    """Side-mounted T-profile with a supported seat and a rear datum."""
+    """Rear-lip hook; print on its side with the slot roof pointing up."""
 
     worktop_thickness_mm = 18
 
     def build(self):
         wall = FENCE_SADDLE_WALL_MM
-        top = self.worktop_thickness_mm
-        seat_top = top + FENCE_SEAT_MM
-        rail_top = seat_top + PROFILE_HEIGHT_MM
-        # The flange rests on the MDF; the fence sits against the upright.
-        # YZ section, outside is +Y:
-        #           C rail | |
-        #           _______| |
-        #           seat___| |
-        # MDF =============| |
-        # support rail    o| |
-        with Sketch("Fence T-profile", plane=Plane.YZ) as section:
+        top = self.worktop_thickness_mm + PROFILE_HEIGHT_MM
+        # The return enters the opening and reaches beneath the rear lip.
+        # Slide the hook onto the rail from an end before installing it.
+        with Sketch("Rear lip hook section", plane=Plane.YZ) as section:
             Path2D([
                 Start(0, -25),
                 Right(wall),
-                Up(rail_top + 25),
-                Left(wall),
-                Down(PROFILE_HEIGHT_MM),
-                Left(PROFILE_WIDTH_MM),
-                Down(FENCE_SEAT_MM),
-                Right(PROFILE_WIDTH_MM),
+                Up(top + FENCE_HOOK_TOP_MM + 25),
+                Left(wall + FENCE_HOOK_REACH_MM),
+                Down(FENCE_HOOK_TOP_MM + FENCE_HOOK_DEPTH_MM),
+                Right(FENCE_HOOK_REACH_MM - FENCE_HOOK_RETURN_MM),
+                Up(FENCE_HOOK_DEPTH_MM - FENCE_HOOK_UNDER_MM),
+                Left(FENCE_HOOK_INNER_MM - FENCE_HOOK_RETURN_MM),
+                Up(FENCE_HOOK_UNDER_MM + FENCE_HOOK_UPPER_GAP_MM),
+                Right(FENCE_HOOK_INNER_MM),
                 Close(),
             ])
         body = section.extrude(FENCE_SADDLE_WIDTH_MM, dir=Direction.BOTH)
-        body = self._side_slot(body, wall)
-        return self._flush_seat_bore(body, top)
+        return self._side_slot(body, wall)
 
     def _side_slot(self, body, wall):
-        with Sketch("Vertical clamp adjustment", plane=Plane.XZ, offset=-wall) as side:
-            SlotCenterToCenter2D(
-                (0, RAIL_CENTER_Z_MM - half(FENCE_ADJUST_TRAVEL_MM)),
-                (0, RAIL_CENTER_Z_MM + half(FENCE_ADJUST_TRAVEL_MM)), 8.5,
-            )
-        return body - side.extrude(wall)
-
-    def _flush_seat_bore(self, body, top):
-        # Preassemble the fence and saddles off the table. The short
-        # countersunk bolt head must not protrude below the seat.
-        head = half(FENCE_HEAD_DIAMETER_MM)
-        bore = half(FENCE_BOLT_DIAMETER_MM)
-        with Sketch("Flush underside fixing", plane=Plane.XZ,
-                    origin=(0, -half(PROFILE_WIDTH_MM), top)) as section:
+        # The round slot ends retain the M8 clearance. Two tangent
+        # 45-degree lines form a peaked roof for printing along +X.
+        radius = FENCE_SLOT_RADIUS_MM
+        travel = half(FENCE_ADJUST_TRAVEL_MM)
+        tangent = radius / cadmath.sqrt(2)
+        center = RAIL_CENTER_Z_MM
+        with Sketch("Support-free clamp adjustment", plane=Plane.XZ, offset=-wall) as side:
             Path2D([
-                Start(0, 0),
-                Right(head),
-                LineTo(bore, head-bore),
-                Up(FENCE_SEAT_MM - (head-bore)),
-                Left(bore),
+                Start(-radius, center-travel),
+                ArcTo(through=(0, center-travel-radius),
+                      end=(tangent, center-travel-tangent)),
+                LineTo(travel+2*tangent, center),
+                LineTo(tangent, center+travel+tangent),
+                ArcTo(through=(0, center+travel+radius),
+                      end=(-radius, center+travel)),
                 Close(),
             ])
-        return body - section.revolve(axis=Axis.Z)
+        return body - side.extrude(wall)
 
 
 @component
 class MFTFenceStop:
-    """Sliding stop concept; a channel fastener clamps it from above."""
+    """Front-lip sliding stop with a captive keyed shoe pocket."""
 
     def build(self):
-        # The inner leg extends 20 mm over the usable table surface.
-        with Sketch("Stop section", plane=Plane.YZ) as section:
+        with Sketch("Front lip stop section", plane=Plane.YZ) as section:
             Path2D([
-                Start(-20, -FENCE_SEAT_MM),
+                Start(-20, 0),
                 Right(20),
-                Up(PROFILE_HEIGHT_MM + FENCE_SEAT_MM),
-                Right(21),
-                Up(6),
-                Left(41),
+                Up(PROFILE_HEIGHT_MM),
+                Right(STOP_CAP_REACH_MM),
+                Up(STOP_CAP_THICKNESS_MM),
+                Left(20 + STOP_CAP_REACH_MM),
                 Close(),
             ])
         body = section.extrude(30, dir=Direction.BOTH)
-        with Sketch("Stop attachment", plane=Plane.XY,
+        # The rectangular key slides vertically in this pocket; it cannot
+        # spin freely when the thumb screw is turned.
+        with Sketch("Shoe key pocket", plane=Plane.XY, offset=PROFILE_HEIGHT_MM) as pocket:
+            Rectangle2D(16.4, 8.4).move(y=STOP_SCREW_Y_MM)
+        body = body - pocket.extrude(3)
+        with Sketch("M6 stop screw clearance", plane=Plane.XY,
                     offset=PROFILE_HEIGHT_MM) as hole:
-            Circle2D(d=8.5).move(y=half(PROFILE_WIDTH_MM))
-        return body - hole.extrude(6)
+            Circle2D(d=6.6).move(y=STOP_SCREW_Y_MM)
+        return body - hole.extrude(STOP_CAP_THICKNESS_MM)
+
+
+@component
+class MFTFenceStopShoe:
+    """Metal shoe with a raised anti-rotation key, below the front lip."""
+
+    def build(self):
+        shoe_bottom = STOP_SHOE_TOP_MM - STOP_SHOE_THICKNESS_MM
+        shoe = Box(24, 13, STOP_SHOE_THICKNESS_MM, anchor=BOTTOM).at(
+            y=9.5, z=shoe_bottom,
+        )
+        key = Box(16, 8, STOP_KEY_HEIGHT_MM, anchor=BOTTOM).at(
+            y=STOP_SCREW_Y_MM, z=STOP_SHOE_TOP_MM,
+        )
+        body = shoe + key
+        # Simplified clearance cylinder for the intended tapped M6
+        # interface. The actual thread and metal fabrication are open.
+        with Sketch("M6 thread envelope", plane=Plane.XY, offset=shoe_bottom) as hole:
+            Circle2D(d=6.2).move(y=STOP_SCREW_Y_MM)
+        return body - hole.extrude(STOP_SHOE_THICKNESS_MM + STOP_KEY_HEIGHT_MM)
+
+
+@component
+class MFTFenceStopScrew:
+    """M6 thumb screw envelope; threads and grip texture are not modeled."""
+
+    def build(self):
+        cap_top = PROFILE_HEIGHT_MM + STOP_CAP_THICKNESS_MM
+        shaft = Cylinder(d=6, h=cap_top-12.6, anchor=BOTTOM).at(
+            y=STOP_SCREW_Y_MM, z=12.6,
+        )
+        head = Cylinder(d=18, h=8, anchor=BOTTOM).at(
+            y=STOP_SCREW_Y_MM, z=cap_top,
+        )
+        return shaft + head
 
 
 @assembly
@@ -255,12 +294,12 @@ class SimpleMFTAssembly:
         )
 
     def _fence(self):
-        """Seat the fence on the T-profile brackets above the rear edge."""
+        """Seat the fence on MDF and keep the two channel lips independent."""
         MountingRailM8.with_material(STEEL).instance(
             name="Fence rail", length_mm=FENCE_LENGTH_MM,
         ).at(x=FENCE_START_X_MM,
              y=FENCE_EDGE_Y_MM - half(PROFILE_WIDTH_MM),
-             z=self.worktop_thickness_mm + FENCE_SEAT_MM, rotation=(0, 0, -90))
+             z=self.worktop_thickness_mm, rotation=(0, 0, -90))
         saddle = MFTFenceSaddle.with_material(PETG).instance(
             name="Fence saddle 1", worktop_thickness_mm=self.worktop_thickness_mm,
         ).at(x=FENCE_START_X_MM + FENCE_STATIONS_MM[0], y=FENCE_EDGE_Y_MM)
@@ -268,9 +307,15 @@ class SimpleMFTAssembly:
             saddle.copy(name=f"Fence saddle {index}").at(
                 x=FENCE_START_X_MM + station, y=FENCE_EDGE_Y_MM,
             )
+        stop_front = FENCE_EDGE_Y_MM - PROFILE_WIDTH_MM
         MFTFenceStop.with_material(STOP_PETG).instance(name="Fence stop").at(
-            x=FENCE_STOP_X_MM, y=FENCE_EDGE_Y_MM - PROFILE_WIDTH_MM,
-            z=self.worktop_thickness_mm + FENCE_SEAT_MM,
+            x=FENCE_STOP_X_MM, y=stop_front, z=self.worktop_thickness_mm,
+        )
+        MFTFenceStopShoe.with_material(STEEL).instance(name="Fence stop shoe").at(
+            x=FENCE_STOP_X_MM, y=stop_front, z=self.worktop_thickness_mm,
+        )
+        MFTFenceStopScrew.with_material(STEEL).instance(name="Fence stop screw").at(
+            x=FENCE_STOP_X_MM, y=stop_front, z=self.worktop_thickness_mm,
         )
 
     def _bench_dog(self):
@@ -307,5 +352,7 @@ model.with_exploded_view(
         (model.child("Fence saddle 2"), (0, 260, -40)),
         (model.child("Fence saddle 3"), (0, 260, -40)),
         (model.child("Fence stop"), (0, 310, 250)),
+        (model.child("Fence stop shoe"), (0, 310, 215)),
+        (model.child("Fence stop screw"), (0, 310, 295)),
     ],
 )
