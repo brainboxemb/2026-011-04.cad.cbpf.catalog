@@ -16,8 +16,8 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "43b8297af2535822c4d3c670173b7bea93b36996",
-      "commands": "models/mft-rail-corner-bracket/solidcraft.json",
+      "built_source_sha": "602539e5f7b3672bcb883cf1e54afb58bb1ae15e",
+      "commands": "models/mft-rail-support-bracket/solidcraft.json",
       "dependencies": [
         "mounting-rail-m8"
       ],
@@ -25,221 +25,47 @@
       "execution_dependencies": [
         "mounting-rail-m8"
       ],
-      "id": "mft-rail-corner-bracket",
+      "id": "mft-rail-support-bracket",
       "native": {
-        "png": "models/mft-rail-corner-bracket/model.png",
-        "sc": "models/mft-rail-corner-bracket/model.sc",
-        "step": "models/mft-rail-corner-bracket/model.step",
-        "stl": "models/mft-rail-corner-bracket/model.stl"
+        "png": "models/mft-rail-support-bracket/model.png",
+        "sc": "models/mft-rail-support-bracket/model.sc",
+        "step": "models/mft-rail-support-bracket/model.step",
+        "stl": "models/mft-rail-support-bracket/model.stl"
       },
-      "owner": "mft-rail-corner-bracket",
+      "owner": "mft-rail-support-bracket",
       "priority": 20,
-      "root": "models/components/mft_rail_corner_bracket",
+      "root": "models/components/mft_rail_support_bracket",
       "snapshot": {
         "camera": {
-          "distance": 165,
+          "distance": 155,
           "fov": 0,
           "pitch": 0.42,
           "target": [
-            28,
-            28,
-            19.5
+            37.5,
+            8,
+            16.5
           ],
-          "yaw": -0.78
+          "yaw": 2.2
         }
       },
       "snapshots": [
         {
           "camera": {
-            "distance": 165,
+            "distance": 155,
             "fov": 0,
             "pitch": -0.55,
             "target": [
-              25,
-              25,
+              37.5,
+              8,
               15
             ],
-            "yaw": -0.78
+            "yaw": 2.2
           },
           "name": "underside.png",
-          "path": "models/mft-rail-corner-bracket/underside.png"
+          "path": "models/mft-rail-support-bracket/underside.png"
         }
       ],
-      "source": "models/components/mft_rail_corner_bracket/cbpf/model.py",
-      "verification": "full"
-    },
-    {
-      "artifact_options": {},
-      "artifacts": [],
-      "built_source_sha": "43b8297af2535822c4d3c670173b7bea93b36996",
-      "commands": "models/mft-rail-corner-assembly/solidcraft.json",
-      "dependencies": [
-        "mounting-rail-m8",
-        "mft-rail-corner-bracket",
-        "mft-rail-corner-insert"
-      ],
-      "drawings": [],
-      "execution_dependencies": [],
-      "id": "mft-rail-corner-assembly",
-      "native": {
-        "png": "models/mft-rail-corner-assembly/model.png",
-        "sc": "models/mft-rail-corner-assembly/model.sc",
-        "step": "models/mft-rail-corner-assembly/model.step",
-        "stl": null
-      },
-      "owner": "mft-rail-corner-assembly",
-      "priority": 30,
-      "root": "models/subassemblies/mft_rail_corner_assembly",
-      "snapshot": {
-        "camera": {
-          "distance": 245,
-          "fov": 0,
-          "pitch": 0.45,
-          "target": [
-            45,
-            45,
-            -13.5
-          ],
-          "yaw": -0.78
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 245,
-            "fov": 0,
-            "pitch": 1.48,
-            "target": [
-              45,
-              45,
-              -5
-            ],
-            "yaw": 0
-          },
-          "name": "top.png",
-          "path": "models/mft-rail-corner-assembly/top.png"
-        },
-        {
-          "camera": {
-            "distance": 230,
-            "fov": 0,
-            "pitch": 0.18,
-            "target": [
-              20,
-              20,
-              -13.5
-            ],
-            "yaw": 2.35
-          },
-          "name": "outside.png",
-          "path": "models/mft-rail-corner-assembly/outside.png"
-        }
-      ],
-      "source": "models/subassemblies/mft_rail_corner_assembly/cbpf/model.py",
-      "verification": "full"
-    },
-    {
-      "artifact_options": {},
-      "artifacts": [],
-      "built_source_sha": "43b8297af2535822c4d3c670173b7bea93b36996",
-      "commands": "models/simple-mft-assembly/solidcraft.json",
-      "dependencies": [
-        "simple-mft",
-        "guide-rail",
-        "mounting-rail-m8",
-        "flex-bench-dog",
-        "mft-rail-corner-bracket",
-        "mft-rail-corner-insert"
-      ],
-      "drawings": [],
-      "execution_dependencies": [],
-      "id": "simple-mft-assembly",
-      "native": {
-        "png": "models/simple-mft-assembly/model.png",
-        "sc": "models/simple-mft-assembly/model.sc",
-        "step": "models/simple-mft-assembly/model.step",
-        "stl": null
-      },
-      "owner": "simple-mft-assembly",
-      "priority": 40,
-      "root": "models/assemblies/simple_mft_assembly",
-      "snapshot": {
-        "camera": {
-          "distance": 1250,
-          "fov": 0,
-          "pitch": 0.55,
-          "target": [
-            90,
-            0,
-            0
-          ],
-          "yaw": -0.65
-        }
-      },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 2050,
-            "fov": 0,
-            "pitch": 0.35,
-            "target": [
-              40,
-              0,
-              150
-            ],
-            "yaw": -0.75
-          },
-          "exploded_view": "Assembly review",
-          "name": "exploded.png",
-          "path": "models/simple-mft-assembly/exploded.png"
-        },
-        {
-          "camera": {
-            "distance": 1250,
-            "fov": 0,
-            "pitch": 1.5,
-            "target": [
-              97.5,
-              0,
-              0
-            ],
-            "yaw": 0
-          },
-          "name": "support-rails-top.png",
-          "path": "models/simple-mft-assembly/support-rails-top.png"
-        },
-        {
-          "camera": {
-            "distance": 720,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              500,
-              0,
-              -5
-            ],
-            "yaw": 1.5708
-          },
-          "name": "support-rails-right.png",
-          "path": "models/simple-mft-assembly/support-rails-right.png"
-        },
-        {
-          "camera": {
-            "distance": 750,
-            "fov": 0,
-            "pitch": -0.55,
-            "target": [
-              -350,
-              0,
-              -13.5
-            ],
-            "yaw": -0.75
-          },
-          "name": "support-corners-underneath.png",
-          "path": "models/simple-mft-assembly/support-corners-underneath.png"
-        }
-      ],
-      "source": "models/assemblies/simple_mft_assembly/cbpf/model.py",
+      "source": "models/components/mft_rail_support_bracket/cbpf/model.py",
       "verification": "full"
     }
   ],
@@ -252,7 +78,7 @@
     "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
     "version": "0.61.0"
   },
-  "source_ref": "feature/mft-support-free-corner",
-  "source_sha": "43b8297af2535822c4d3c670173b7bea93b36996",
+  "source_ref": "feature/mft-right-support",
+  "source_sha": "602539e5f7b3672bcb883cf1e54afb58bb1ae15e",
   "verification": "full"
 }

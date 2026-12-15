@@ -1,0 +1,2262 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "MFTRailSupportBracket",
+      "objects": [
+        {
+          "geometry": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
+              "geometry": {
+                "type": "body_pattern",
+                "source": {
+                  "geometry": {
+                    "type": "hole",
+                    "source": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "cut",
+                        "left": {
+                          "geometry": {
+                            "type": "edge_modifier",
+                            "kind": "chamfer",
+                            "source": {
+                              "geometry": {
+                                "type": "boolean",
+                                "operation": "join",
+                                "left": {
+                                  "geometry": {
+                                    "type": "edge_modifier",
+                                    "kind": "chamfer",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Tapered support",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "contour",
+                                              "vertices": [
+                                                {
+                                                  "point": [
+                                                    0,
+                                                    0
+                                                  ],
+                                                  "name": "vertex1"
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "length_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 75.0
+                                                      }
+                                                    },
+                                                    0
+                                                  ],
+                                                  "name": "vertex2"
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "length_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 75.0
+                                                      }
+                                                    },
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "wall_thickness_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 5.0
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex3"
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "-",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "length_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 75.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "binary",
+                                                        "operator": "*",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 75.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "literal",
+                                                          "value": 0.3
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "support_depth_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 35.0
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex4"
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 75.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "binary",
+                                                          "operator": "*",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "length_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 75.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "literal",
+                                                            "value": 0.3
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "negate",
+                                                        "operand": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "length_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 75.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "*",
+                                                            "left": {
+                                                              "type": "literal",
+                                                              "value": 2.0
+                                                            },
+                                                            "right": {
+                                                              "type": "binary",
+                                                              "operator": "*",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "length_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 75.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "literal",
+                                                                "value": 0.3
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "support_depth_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 35.0
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex5"
+                                                },
+                                                {
+                                                  "point": [
+                                                    0,
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "wall_thickness_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 5.0
+                                                      }
+                                                    }
+                                                  ],
+                                                  "name": "vertex6"
+                                                }
+                                              ],
+                                              "segments": [
+                                                {
+                                                  "type": "line",
+                                                  "name": "line1"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line2"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line3"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line4"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line5"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line6"
+                                                }
+                                              ],
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "distance": {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "literal",
+                                            "value": 27.0
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "foot_thickness_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 6.0
+                                            }
+                                          }
+                                        },
+                                        "direction": null
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "size": 0.8,
+                                    "edges": {
+                                      "kind": "union",
+                                      "faces": [],
+                                      "points": [],
+                                      "members": [
+                                        {
+                                          "kind": "vertical",
+                                          "faces": [],
+                                          "points": []
+                                        },
+                                        {
+                                          "kind": "faces",
+                                          "faces": [
+                                            "top"
+                                          ],
+                                          "points": []
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "edge_modifier",
+                                    "kind": "chamfer",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Rail seat",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "contour",
+                                              "vertices": [
+                                                {
+                                                  "point": [
+                                                    0,
+                                                    0
+                                                  ],
+                                                  "name": "vertex1"
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "length_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 75.0
+                                                      }
+                                                    },
+                                                    0
+                                                  ],
+                                                  "name": "vertex2"
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "parameter",
+                                                      "name": "length_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 75.0
+                                                      }
+                                                    },
+                                                    -18.0
+                                                  ],
+                                                  "name": "vertex3"
+                                                },
+                                                {
+                                                  "point": [
+                                                    {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "length_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 75.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "negate",
+                                                        "operand": {
+                                                          "type": "parameter",
+                                                          "name": "length_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 75.0
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    -18.0
+                                                  ],
+                                                  "name": "vertex4"
+                                                }
+                                              ],
+                                              "segments": [
+                                                {
+                                                  "type": "line",
+                                                  "name": "rail_joint"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "end_right"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "outer"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "end_left"
+                                                }
+                                              ],
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "distance": {
+                                          "type": "parameter",
+                                          "name": "foot_thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 6.0
+                                          }
+                                        },
+                                        "direction": null
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "size": 0.8,
+                                    "edges": {
+                                      "kind": "union",
+                                      "faces": [],
+                                      "points": [],
+                                      "members": [
+                                        {
+                                          "kind": "profile",
+                                          "faces": [],
+                                          "points": [],
+                                          "names": [
+                                            "end_right"
+                                          ],
+                                          "sides": "top"
+                                        },
+                                        {
+                                          "kind": "profile",
+                                          "faces": [],
+                                          "points": [],
+                                          "names": [
+                                            "outer"
+                                          ],
+                                          "sides": "top"
+                                        },
+                                        {
+                                          "kind": "profile",
+                                          "faces": [],
+                                          "points": [],
+                                          "names": [
+                                            "end_left"
+                                          ],
+                                          "sides": "top"
+                                        },
+                                        {
+                                          "kind": "at_end",
+                                          "faces": [],
+                                          "points": [],
+                                          "names": [
+                                            "end_right"
+                                          ]
+                                        },
+                                        {
+                                          "kind": "at_start",
+                                          "faces": [],
+                                          "points": [],
+                                          "names": [
+                                            "end_left"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "size": 0.8,
+                            "edges": {
+                              "kind": "faces",
+                              "faces": [
+                                "bottom"
+                              ],
+                              "points": []
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "extrude",
+                            "source": {
+                              "type": "sketch",
+                              "name": "Bolt access",
+                              "plane": "XZ",
+                              "entities": [
+                                {
+                                  "type": "contour",
+                                  "vertices": [
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "rail_bolt_end_offset_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.5
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "foot_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 6.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 13.5
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex1"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "rail_bolt_end_offset_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 12.5
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 7.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 14.0
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "foot_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 6.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 13.5
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex2"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "rail_bolt_end_offset_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 12.5
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 7.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 14.0
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "foot_thickness_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 6.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 13.5
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 7.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 10.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex3"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "parameter",
+                                          "name": "rail_bolt_end_offset_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 12.5
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "foot_thickness_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 6.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 13.5
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 3.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex4"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "rail_bolt_end_offset_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.5
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "foot_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 6.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 13.5
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 3.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex5"
+                                    }
+                                  ],
+                                  "segments": [
+                                    {
+                                      "type": "line",
+                                      "name": "line1"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line2"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line3"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line4"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line5"
+                                    }
+                                  ],
+                                  "position": [
+                                    0,
+                                    0
+                                  ]
+                                },
+                                {
+                                  "type": "contour",
+                                  "vertices": [
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "length_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 75.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_bolt_end_offset_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 12.5
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "foot_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 6.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 13.5
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex1"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "length_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 75.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "rail_bolt_end_offset_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 12.5
+                                                }
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 7.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 14.0
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "foot_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 6.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 13.5
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex2"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "length_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 75.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "parameter",
+                                                "name": "rail_bolt_end_offset_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 12.5
+                                                }
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 7.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 14.0
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "foot_thickness_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 6.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 13.5
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 7.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 10.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex3"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "length_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 75.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "rail_bolt_end_offset_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 12.5
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "binary",
+                                              "operator": "+",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "foot_thickness_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 6.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "literal",
+                                                "value": 13.5
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 3.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex4"
+                                    },
+                                    {
+                                      "point": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "length_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 75.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "rail_bolt_end_offset_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 12.5
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 7.0
+                                          }
+                                        },
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "+",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "foot_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 6.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 13.5
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 3.0
+                                          }
+                                        }
+                                      ],
+                                      "name": "vertex5"
+                                    }
+                                  ],
+                                  "segments": [
+                                    {
+                                      "type": "line",
+                                      "name": "line1"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line2"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line3"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line4"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line5"
+                                    }
+                                  ],
+                                  "position": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              ],
+                              "offset": {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "parameter",
+                                  "name": "wall_thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 5.0
+                                  }
+                                }
+                              }
+                            },
+                            "distance": {
+                              "type": "negate",
+                              "operand": {
+                                "type": "parameter",
+                                "name": "support_depth_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 35.0
+                                }
+                              }
+                            },
+                            "direction": null
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "diameter": {
+                      "type": "parameter",
+                      "name": "rail_bolt_diameter_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 8.5
+                      }
+                    },
+                    "depth": {
+                      "type": "parameter",
+                      "name": "wall_thickness_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 5.0
+                      }
+                    },
+                    "entry": [
+                      {
+                        "type": "parameter",
+                        "name": "rail_bolt_end_offset_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 12.5
+                        }
+                      },
+                      0.0,
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "parameter",
+                          "name": "foot_thickness_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 6.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 13.5
+                        }
+                      }
+                    ],
+                    "direction": [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    "options": {
+                      "type": "countersink",
+                      "diameter": {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "parameter",
+                          "name": "rail_bolt_diameter_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 8.5
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 0.8
+                        }
+                      },
+                      "angle": 90.0
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "kind": "linear",
+                "counts": [
+                  2
+                ],
+                "spacing": [
+                  {
+                    "type": "binary",
+                    "operator": "-",
+                    "left": {
+                      "type": "parameter",
+                      "name": "length_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 75.0
+                      }
+                    },
+                    "right": {
+                      "type": "binary",
+                      "operator": "*",
+                      "left": {
+                        "type": "literal",
+                        "value": 2.0
+                      },
+                      "right": {
+                        "type": "parameter",
+                        "name": "rail_bolt_end_offset_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 12.5
+                        }
+                      }
+                    }
+                  }
+                ],
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "direction2": null,
+                "angle": 360,
+                "alignment": [
+                  "start"
+                ],
+                "reversed": [
+                  false
+                ],
+                "feature": null,
+                "source_step": 0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "right": {
+              "geometry": {
+                "type": "revolve",
+                "source": {
+                  "type": "sketch",
+                  "name": "Wood screw and driver",
+                  "plane": "XZ",
+                  "entities": [
+                    {
+                      "type": "contour",
+                      "vertices": [
+                        {
+                          "point": [
+                            0,
+                            0
+                          ],
+                          "name": "vertex1"
+                        },
+                        {
+                          "point": [
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "/",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "screwdriver_clearance_diameter_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 14.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 0.4
+                              }
+                            },
+                            0
+                          ],
+                          "name": "vertex2"
+                        },
+                        {
+                          "point": [
+                            {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "parameter",
+                                "name": "screwdriver_clearance_diameter_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 14.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            },
+                            0.4
+                          ],
+                          "name": "vertex3"
+                        },
+                        {
+                          "point": [
+                            {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "parameter",
+                                "name": "screwdriver_clearance_diameter_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 14.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            },
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "literal",
+                                "value": 0.4
+                              },
+                              "right": {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 27.0
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "foot_thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 6.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "screw_seat_thickness_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 5.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "screwdriver_clearance_diameter_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 14.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "mft_screw_head_diameter_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 10.5
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 0.4
+                                }
+                              }
+                            }
+                          ],
+                          "name": "vertex4"
+                        },
+                        {
+                          "point": [
+                            {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "parameter",
+                                "name": "mft_screw_diameter_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 5.5
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            },
+                            {
+                              "type": "binary",
+                              "operator": "-",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "literal",
+                                      "value": 27.0
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "foot_thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "screw_seat_thickness_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 5.0
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "mft_screw_head_diameter_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 10.5
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "binary",
+                                "operator": "/",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "mft_screw_diameter_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 5.5
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              }
+                            }
+                          ],
+                          "name": "vertex5"
+                        },
+                        {
+                          "point": [
+                            {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "parameter",
+                                "name": "mft_screw_diameter_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 5.5
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            },
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "literal",
+                                        "value": 27.0
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "foot_thickness_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 6.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "screw_seat_thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 5.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "mft_screw_head_diameter_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 10.5
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                },
+                                "right": {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "mft_screw_diameter_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 5.5
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "literal",
+                                      "value": 27.0
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "foot_thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 6.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 0.4
+                                  }
+                                },
+                                "right": {
+                                  "type": "binary",
+                                  "operator": "-",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 27.0
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "foot_thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 6.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "screw_seat_thickness_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 5.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "mft_screw_head_diameter_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 10.5
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "mft_screw_diameter_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 5.5
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "name": "vertex6"
+                        },
+                        {
+                          "point": [
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "/",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "mft_screw_diameter_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 5.5
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 0.4
+                              }
+                            },
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "literal",
+                                "value": 27.0
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "foot_thickness_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 6.0
+                                }
+                              }
+                            }
+                          ],
+                          "name": "vertex7"
+                        },
+                        {
+                          "point": [
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "/",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "mft_screw_diameter_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 5.5
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 0.4
+                              }
+                            },
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "literal",
+                                  "value": 27.0
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "foot_thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 6.0
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 1.0
+                              }
+                            }
+                          ],
+                          "name": "vertex8"
+                        },
+                        {
+                          "point": [
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "mft_screw_diameter_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 5.5
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "literal",
+                                  "value": 0.4
+                                }
+                              },
+                              "right": {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "parameter",
+                                      "name": "mft_screw_diameter_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 5.5
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 0.4
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "literal",
+                                  "value": 27.0
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "foot_thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 6.0
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 1.0
+                              }
+                            }
+                          ],
+                          "name": "vertex9"
+                        }
+                      ],
+                      "segments": [
+                        {
+                          "type": "line",
+                          "name": "line1"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line2"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line3"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line4"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line5"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line6"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line7"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line8"
+                        },
+                        {
+                          "type": "line",
+                          "name": "line9"
+                        }
+                      ],
+                      "position": [
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "origin": [
+                    {
+                      "type": "binary",
+                      "operator": "/",
+                      "left": {
+                        "type": "parameter",
+                        "name": "length_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 75.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    {
+                      "type": "parameter",
+                      "name": "mft_screw_y_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 22.0
+                      }
+                    },
+                    0.0
+                  ]
+                },
+                "axis": {
+                  "origin": [
+                    {
+                      "type": "binary",
+                      "operator": "/",
+                      "left": {
+                        "type": "parameter",
+                        "name": "length_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 75.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    {
+                      "type": "parameter",
+                      "name": "mft_screw_y_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 22.0
+                      }
+                    },
+                    0.0
+                  ],
+                  "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "angle": 360.0,
+                "sym": false
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "name": "PETG prototype",
+        "density_g_cm3": 1.27,
+        "color": "#30343B"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 75.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "wall_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 5.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "support_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 35.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "foot_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 6.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rail_bolt_end_offset_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 12.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rail_bolt_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "screwdriver_clearance_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 14.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "screw_seat_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 5.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mft_screw_head_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mft_screw_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 5.5
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mft_screw_y_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 22.0
+      }
+    }
+  ]
+}
