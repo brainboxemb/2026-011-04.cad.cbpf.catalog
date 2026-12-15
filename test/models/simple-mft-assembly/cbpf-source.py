@@ -41,16 +41,17 @@ INSERT_END_CLEARANCE_MM = 0.2
 BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
 INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
 
-# Fence rests on the MDF behind the last dog-hole row. Its outer
-# edge is flush with the support rail; clamps grip only the rear lip.
+# Fence rests on three seats supported by the MDF. Its outer edge
+# meets the straight upright; no hook covers the top channel.
 FENCE_LENGTH_MM = 700
 FENCE_START_X_MM = -WORKTOP_WIDTH_MM / 2
 FENCE_EDGE_Y_MM = WORKTOP_DEPTH_MM / 2
 FENCE_STATIONS_MM = (112.5, 362.5, 612.5)
 FENCE_SADDLE_WIDTH_MM = 40
 FENCE_SADDLE_WALL_MM = 6
-FENCE_HOOK_OVERLAP_MM = 5
-FENCE_HOOK_THICKNESS_MM = 5
+FENCE_SEAT_MM = 6
+FENCE_HEAD_DIAMETER_MM = 16.5
+FENCE_BOLT_DIAMETER_MM = 8.5
 FENCE_ADJUST_TRAVEL_MM = 6
 FENCE_STOP_X_MM = -100
 
@@ -77,37 +78,62 @@ class SimpleMFTRightExtension:
 
 @component
 class MFTFenceSaddle:
-    """Side clamp that locates the fence and grips its outside upper lip."""
+    """Side-mounted T-profile with a supported seat and a rear datum."""
 
     worktop_thickness_mm = 18
 
     def build(self):
         wall = FENCE_SADDLE_WALL_MM
-        rail_top = self.worktop_thickness_mm + PROFILE_HEIGHT_MM
-        # The steel fence rests directly on the MDF. Only its outer lip
-        # is clamped; the channel and sliding stop remain unobstructed.
+        top = self.worktop_thickness_mm
+        seat_top = top + FENCE_SEAT_MM
+        rail_top = seat_top + PROFILE_HEIGHT_MM
+        # The flange rests on the MDF; the fence sits against the upright.
         # YZ section, outside is +Y:
-        #                   ____ hook
-        #        C rail  __|    |
-        # MDF __________|       |
-        # support rail      o   |  vertical adjustment slot
-        with Sketch("Fence clamp section", plane=Plane.YZ) as section:
+        #           C rail | |
+        #           _______| |
+        #           seat___| |
+        # MDF =============| |
+        # support rail    o| |
+        with Sketch("Fence T-profile", plane=Plane.YZ) as section:
             Path2D([
                 Start(0, -25),
                 Right(wall),
-                Up(rail_top + FENCE_HOOK_THICKNESS_MM + 25),
-                Left(wall + FENCE_HOOK_OVERLAP_MM),
-                Down(FENCE_HOOK_THICKNESS_MM),
-                Right(FENCE_HOOK_OVERLAP_MM),
+                Up(rail_top + 25),
+                Left(wall),
+                Down(PROFILE_HEIGHT_MM),
+                Left(PROFILE_WIDTH_MM),
+                Down(FENCE_SEAT_MM),
+                Right(PROFILE_WIDTH_MM),
                 Close(),
             ])
         body = section.extrude(FENCE_SADDLE_WIDTH_MM, dir=Direction.BOTH)
+        body = self._side_slot(body, wall)
+        return self._flush_seat_bore(body, top)
+
+    def _side_slot(self, body, wall):
         with Sketch("Vertical clamp adjustment", plane=Plane.XZ, offset=-wall) as side:
             SlotCenterToCenter2D(
                 (0, RAIL_CENTER_Z_MM - half(FENCE_ADJUST_TRAVEL_MM)),
                 (0, RAIL_CENTER_Z_MM + half(FENCE_ADJUST_TRAVEL_MM)), 8.5,
             )
         return body - side.extrude(wall)
+
+    def _flush_seat_bore(self, body, top):
+        # Preassemble the fence and saddles off the table. The short
+        # countersunk bolt head must not protrude below the seat.
+        head = half(FENCE_HEAD_DIAMETER_MM)
+        bore = half(FENCE_BOLT_DIAMETER_MM)
+        with Sketch("Flush underside fixing", plane=Plane.XZ,
+                    origin=(0, -half(PROFILE_WIDTH_MM), top)) as section:
+            Path2D([
+                Start(0, 0),
+                Right(head),
+                LineTo(bore, head-bore),
+                Up(FENCE_SEAT_MM - (head-bore)),
+                Left(bore),
+                Close(),
+            ])
+        return body - section.revolve(axis=Axis.Z)
 
 
 @component
@@ -118,9 +144,9 @@ class MFTFenceStop:
         # The inner leg extends 20 mm over the usable table surface.
         with Sketch("Stop section", plane=Plane.YZ) as section:
             Path2D([
-                Start(-20, 0),
+                Start(-20, -FENCE_SEAT_MM),
                 Right(20),
-                Up(PROFILE_HEIGHT_MM),
+                Up(PROFILE_HEIGHT_MM + FENCE_SEAT_MM),
                 Right(21),
                 Up(6),
                 Left(41),
@@ -229,12 +255,12 @@ class SimpleMFTAssembly:
         )
 
     def _fence(self):
-        """Seat the removable fence on the MDF, flush to its rear edge."""
+        """Seat the fence on the T-profile brackets above the rear edge."""
         MountingRailM8.with_material(STEEL).instance(
             name="Fence rail", length_mm=FENCE_LENGTH_MM,
         ).at(x=FENCE_START_X_MM,
              y=FENCE_EDGE_Y_MM - half(PROFILE_WIDTH_MM),
-             z=self.worktop_thickness_mm, rotation=(0, 0, -90))
+             z=self.worktop_thickness_mm + FENCE_SEAT_MM, rotation=(0, 0, -90))
         saddle = MFTFenceSaddle.with_material(PETG).instance(
             name="Fence saddle 1", worktop_thickness_mm=self.worktop_thickness_mm,
         ).at(x=FENCE_START_X_MM + FENCE_STATIONS_MM[0], y=FENCE_EDGE_Y_MM)
@@ -244,7 +270,7 @@ class SimpleMFTAssembly:
             )
         MFTFenceStop.with_material(STOP_PETG).instance(name="Fence stop").at(
             x=FENCE_STOP_X_MM, y=FENCE_EDGE_Y_MM - PROFILE_WIDTH_MM,
-            z=self.worktop_thickness_mm,
+            z=self.worktop_thickness_mm + FENCE_SEAT_MM,
         )
 
     def _bench_dog(self):
