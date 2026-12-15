@@ -67,3 +67,19 @@ The first candidate 62d22467 passed full CI 49612371463 (73.14 s CAD build and v
 The bracket's width, 5 mm end gap, two fixed bolt positions and simple 12 mm web are provisional design choices. The existing tall hooks are unchanged. The back support has no upper return or axial end stop and does not obstruct the cap. Use the same public Path2D, sketch extrusion, circle cut, component placement and parameter-binding contracts as the already qualified tall hook. No new CBPF capability or dependency change.
 
 Independent local CadQuery 2.8.0 study: actual 930a867c exported assembly plus reconstructed plate gives 24 valid solids and 276 clear pairs. An inward 0.01 mm displacement intersects the steel by 3.642582 mm³, confirming contact. The 20 mm worktop state adds 2400 mm³. Neither support strength, fastening preload nor actual blade path is established. Review the corrected candidate before DEV integration. MAIN #500 was merged and its ordinary build succeeded; this separate candidate is not included.
+
+
+### Sliding nut clearance review
+
+The initial straight 18 mm corridor did not reproduce the tapered relief of
+the original tall hook. A nominal 21 × 14 × 4 mm rail nut would overlap the
+straight ridge. Increase the two back-support corridors to 24 mm; this is
+a local mounting-interface correction, not a change to the original hook.
+The 3 mm total length clearance permits ±1.5 mm nut displacement along X
+at the nominal vertical and depth positions. The three ridge segments are
+13, 26 and 13 mm wide. Revised independent plate volumes are
+59289.039585 mm³ at 18 mm and 61689.039585 mm³ at 20 mm. These supersede the
+first C1/C3 dimensions and volumes. Actual baseline STEP plus the corrected
+plate: 24 valid solids, 276 pairs clear, both nominal rail nut envelopes
+clear steel and plate. Contact witness remains 3.642582 mm³. Physical
+hardware and load verification are still open.

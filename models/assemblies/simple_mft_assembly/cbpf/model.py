@@ -87,6 +87,7 @@ FENCE_STOP_X_MM = -100
 FENCE_BACK_SUPPORT_WIDTH_MM = 100
 FENCE_BACK_SUPPORT_END_GAP_MM = 5
 FENCE_BACK_SUPPORT_BOLT_SPACING_MM = 50
+FENCE_BACK_SUPPORT_NUT_RELIEF_MM = 24
 
 # The guide section starts at its local X=0, not its center.
 # Raised review pose: the actual workpiece/support is not modeled.
@@ -279,7 +280,7 @@ class MFTFenceBackSupport:
         """Three locating segments leave both sliding nuts unobstructed."""
         edge = half(FENCE_BACK_SUPPORT_WIDTH_MM)
         station = half(FENCE_BACK_SUPPORT_BOLT_SPACING_MM)
-        relief = half(FENCE_NUT_RELIEF_WIDTH_MM)
+        relief = half(FENCE_BACK_SUPPORT_NUT_RELIEF_MM)
         lower = RAIL_CENTER_Z_MM-half(FENCE_GUIDE_HEIGHT_MM)
         upper = RAIL_CENTER_Z_MM+half(FENCE_GUIDE_HEIGHT_MM)
         depth = FENCE_GUIDE_DEPTH_MM

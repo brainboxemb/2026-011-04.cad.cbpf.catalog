@@ -319,7 +319,7 @@ def _check_low_fence_back_support(state, thickness):
     near(fence.maximum[0]-part.maximum[0], 5)
     near(guide.maximum[0]-part.maximum[0], 10)
     near(guide.minimum[2]-part.maximum[2], 2.5)
-    near(part.volume, 59719.719584668834+1200*(thickness-18), 0.05)
+    near(part.volume, 59289.03958466885+1200*(thickness-18), 0.05)
     part.require_bores([
         {"axis": "y", "point_mm": [x, 0, -13.5], "radius_mm": 4.25}
         for x in (-25,25)
