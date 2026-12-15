@@ -1,14 +1,14 @@
 # CAD build verification report
 
-Recorded: 2026-12-15T15:18:59+00:00
-Source: `exp` / `d21174a5d21fba3d250c3ee54fb1666a2f0a1c75`
+Recorded: 2026-12-15T15:24:59+00:00
+Source: `exp` / `d65a0c30620063d54a2868491cd5da60495d6c89`
 CBPF: `84e953381052c73319491a52aea43ddcc3c7234a` (step0121)
 SolidCraft: 0.57.0
 Build result: **passed**
-Total build pipeline: 19.68 s
-CAD build and verification: 6.55 s
+Total build pipeline: 17.96 s
+CAD build and verification: 3.93 s
 
-GitHub Actions run 49573950092, attempt 1.
+GitHub Actions run 49575307863, attempt 1.
 
 This report covers only the selected variants in this attempt. A previous run or an unselected model is not current qualification. Phase and RPC durations are inclusive and can overlap.
 
@@ -16,15 +16,15 @@ This report covers only the selected variants in this attempt. A previous run or
 
 | Variant | Profile | Build | Verification | Coverage | Recorded parameter-change calls | Seconds |
 |---|---|---|---|---|---:|---:|
-| bolted-flange | full | passed | passed | performed | 16 | 6.54 |
+| bolted-flange | full | passed | passed | performed | 16 | 3.91 |
 
 ### bolted-flange
 
 Build: **passed**. Verification: **passed**. Profile: **full**. Coverage: **performed**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/d21174a5d21fba3d250c3ee54fb1666a2f0a1c75/models/basic/bolted_flange/verify/verification.md): `models/basic/bolted_flange/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/d65a0c30620063d54a2868491cd5da60495d6c89/models/basic/bolted_flange/verify/verification.md): `models/basic/bolted_flange/verify/verification.md`.
 
-Independent expectations: [`models/basic/bolted_flange/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/d21174a5d21fba3d250c3ee54fb1666a2f0a1c75/models/basic/bolted_flange/verify/model.expected.yml).
+Independent expectations: [`models/basic/bolted_flange/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/d65a0c30620063d54a2868491cd5da60495d6c89/models/basic/bolted_flange/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -71,43 +71,43 @@ Feature counts are reported by SolidCraft; zero does not prove that geometry was
 
 | Sequence or test | Requested values | Seconds | Recomputed | Restored |
 |---|---|---:|---:|---:|
-| test_bolt_circle | bolt_circle_mm=76 | 0.20 | 7 | 1 |
-| test_bolt_count | bolt_count=8 | 0.22 | 5 | 1 |
-| test_bolt_diameter | bolt_diameter_mm=10 | 0.20 | 6 | 1 |
-| test_bore_diameter | bore_diameter_mm=26 | 0.05 | 1 | 0 |
-| test_flange_diameter | flange_diameter_mm=110 | 0.21 | 8 | 1 |
-| test_hub_diameter | hub_diameter_mm=48 | 0.07 | 5 | 0 |
-| test_hub_height | hub_height_mm=20 | 0.07 | 5 | 0 |
-| test_parameter_sequence | flange_thickness_mm=12 | 0.20 | 8 | 1 |
-| test_parameter_sequence | hub_height_mm=20 | 0.06 | 5 | 0 |
-| test_parameter_sequence | bolt_circle_mm=76 | 0.18 | 7 | 1 |
-| test_parameter_sequence | bolt_count=8 | 0.21 | 5 | 1 |
-| test_parameter_sequence | bolt_diameter_mm=10 | 0.24 | 6 | 1 |
-| test_parameter_sequence | bore_diameter_mm=26 | 0.04 | 1 | 0 |
-| test_parameter_sequence | hub_diameter_mm=48 | 0.07 | 5 | 0 |
-| test_parameter_sequence | flange_diameter_mm=110 | 0.33 | 8 | 1 |
-| test_combined_parameters | flange_thickness_mm=12, hub_height_mm=20, bolt_circle_mm=76, bolt_count=8, bolt_diameter_mm=10, bore_diameter_mm=26, hub_diameter_mm=48, flange_diameter_mm=110 | 0.23 | 9 | 0 |
+| test_bolt_circle | bolt_circle_mm=76 | 0.12 | 7 | 1 |
+| test_bolt_count | bolt_count=8 | 0.14 | 5 | 1 |
+| test_bolt_diameter | bolt_diameter_mm=10 | 0.12 | 6 | 1 |
+| test_bore_diameter | bore_diameter_mm=26 | 0.03 | 1 | 0 |
+| test_flange_diameter | flange_diameter_mm=110 | 0.13 | 8 | 1 |
+| test_hub_diameter | hub_diameter_mm=48 | 0.05 | 5 | 0 |
+| test_hub_height | hub_height_mm=20 | 0.05 | 5 | 0 |
+| test_parameter_sequence | flange_thickness_mm=12 | 0.12 | 8 | 1 |
+| test_parameter_sequence | hub_height_mm=20 | 0.04 | 5 | 0 |
+| test_parameter_sequence | bolt_circle_mm=76 | 0.11 | 7 | 1 |
+| test_parameter_sequence | bolt_count=8 | 0.12 | 5 | 1 |
+| test_parameter_sequence | bolt_diameter_mm=10 | 0.15 | 6 | 1 |
+| test_parameter_sequence | bore_diameter_mm=26 | 0.03 | 1 | 0 |
+| test_parameter_sequence | hub_diameter_mm=48 | 0.05 | 5 | 0 |
+| test_parameter_sequence | flange_diameter_mm=110 | 0.20 | 8 | 1 |
+| test_combined_parameters | flange_thickness_mm=12, hub_height_mm=20, bolt_circle_mm=76, bolt_count=8, bolt_diameter_mm=10, bore_diameter_mm=26, hub_diameter_mm=48, flange_diameter_mm=110 | 0.13 | 9 | 0 |
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| focused_model_checks | 1 | 0 | 4.81 |
-| parameter_edit | 16 | 0 | 2.59 |
-| execute_model | 1 | 0 | 0.36 |
-| measure_save | 1 | 0 | 0.26 |
-| snapshot | 1 | 0 | 0.17 |
-| parameter_verification | 1 | 0 | 0.15 |
-| load_model | 1 | 0 | 0.11 |
-| verify_document_reset_open | 10 | 0 | 0.10 |
-| build_document_reset | 1 | 0 | 0.01 |
+| focused_model_checks | 1 | 0 | 2.85 |
+| parameter_edit | 16 | 0 | 1.57 |
+| execute_model | 1 | 0 | 0.22 |
+| measure_save | 1 | 0 | 0.17 |
+| snapshot | 1 | 0 | 0.11 |
+| parameter_verification | 1 | 0 | 0.09 |
+| load_model | 1 | 0 | 0.07 |
+| verify_document_reset_open | 10 | 0 | 0.07 |
+| build_document_reset | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
 
 Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| parameters.change | 16 | 2.59 | 0.16 |
-| model.faces | 17 | 0.71 | 0.04 |
-| view.pick | 17 | 0.35 | 0.02 |
-| parameters.list | 63 | 0.06 | 0.00 |
-| doc.open | 10 | 0.05 | 0.00 |
+| parameters.change | 16 | 1.57 | 0.10 |
+| model.faces | 17 | 0.41 | 0.02 |
+| view.pick | 17 | 0.20 | 0.01 |
+| parameters.list | 63 | 0.04 | 0.00 |
+| doc.open | 10 | 0.03 | 0.00 |
 
