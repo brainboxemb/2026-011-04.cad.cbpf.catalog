@@ -208,3 +208,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Append explicitly selected model versions to the release branch | [0184-production-release-publisher.md](0184-production-release-publisher.md) |
 
 | Let the owner publish an individual CAD model version | [0186-manual-model-publication.md](0186-manual-model-publication.md) |
+
+| Show published model versions on catalog pages | [0187-catalog-release-navigation.md](0187-catalog-release-navigation.md) |
