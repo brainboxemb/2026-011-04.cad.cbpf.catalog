@@ -437,12 +437,12 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Lower bridge socket",
+        "name": "Vertical bridge sockets",
         "plane": {
           "origin": [
             0,
             0,
-            "(wood_thickness_mm + -0.2 mm)"
+            "(wood_thickness_mm - 0.2 mm)"
           ],
           "x_dir": [
             1,
@@ -464,50 +464,22 @@
         "points": [
           [
             "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0.2 mm)",
-            "((-brace_station_mm) - (((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))))"
+            "((-brace_station_mm) - ((brace_width_mm / 2) + 0.2 mm))"
           ],
           [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm) - -0.08000000000000002 mm)",
-            "((-brace_station_mm) - ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))) + 1.56 mm))"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm)",
+            "((-brace_station_mm) - (((brace_width_mm / 2) + 0.2 mm) + 1.56 mm))"
           ],
           [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm) - -0.08000000000000002 mm)",
-            "(((-brace_station_mm) - ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))) + 1.56 mm)) + (2 * ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))) + 1.56 mm)))"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm)",
+            "(((-brace_station_mm) - (((brace_width_mm / 2) + 0.2 mm) + 1.56 mm)) + (2 * (((brace_width_mm / 2) + 0.2 mm) + 1.56 mm)))"
           ],
           [
             "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0.2 mm)",
-            "((-brace_station_mm) + (((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))))"
+            "((-brace_station_mm) + ((brace_width_mm / 2) + 0.2 mm))"
           ]
         ],
         "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Upper bridge socket",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "(wood_thickness_mm + (wall_mm + 0.2 mm))"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
       }
     },
     {
@@ -515,20 +487,20 @@
       "params": {
         "points": [
           [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (0.4 * (wall_mm + 0.2 mm)))",
-            "((-brace_station_mm) - (((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))))"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0.2 mm)",
+            "(brace_station_mm - ((brace_width_mm / 2) + 0.2 mm))"
           ],
           [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm) - (0.4 * (wall_mm + 0.2 mm)))",
-            "((-brace_station_mm) - ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))) + 1.56 mm))"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm)",
+            "(brace_station_mm - (((brace_width_mm / 2) + 0.2 mm) + 1.56 mm))"
           ],
           [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm) - (0.4 * (wall_mm + 0.2 mm)))",
-            "(((-brace_station_mm) - ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))) + 1.56 mm)) + (2 * ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))) + 1.56 mm)))"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm)",
+            "((brace_station_mm - (((brace_width_mm / 2) + 0.2 mm) + 1.56 mm)) + (2 * (((brace_width_mm / 2) + 0.2 mm) + 1.56 mm)))"
           ],
           [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (0.4 * (wall_mm + 0.2 mm)))",
-            "((-brace_station_mm) + (((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))))"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0.2 mm)",
+            "(brace_station_mm + ((brace_width_mm / 2) + 0.2 mm))"
           ]
         ],
         "closed": true
@@ -539,156 +511,12 @@
       "params": {}
     },
     {
-      "command": "solid.loft",
+      "command": "solid.extrude",
       "params": {
-        "sections": [
-          {
-            "sketch": 11
-          },
-          {
-            "sketch": 12
-          }
-        ],
+        "sketch": 11,
+        "direction": "positive",
         "operation": "cut",
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Lower bridge socket (2)",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "(wood_thickness_mm + -0.2 mm)"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0.2 mm)",
-            "(brace_station_mm - (((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))))"
-          ],
-          [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm) - -0.08000000000000002 mm)",
-            "(brace_station_mm - ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))) + 1.56 mm))"
-          ],
-          [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm) - -0.08000000000000002 mm)",
-            "((brace_station_mm - ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))) + 1.56 mm)) + (2 * ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))) + 1.56 mm)))"
-          ],
-          [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0.2 mm)",
-            "(brace_station_mm + (((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - -0.2 mm))))"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Upper bridge socket (2)",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "(wood_thickness_mm + (wall_mm + 0.2 mm))"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (0.4 * (wall_mm + 0.2 mm)))",
-            "(brace_station_mm - (((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))))"
-          ],
-          [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm) - (0.4 * (wall_mm + 0.2 mm)))",
-            "(brace_station_mm - ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))) + 1.56 mm))"
-          ],
-          [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5.2 mm) - (0.4 * (wall_mm + 0.2 mm)))",
-            "((brace_station_mm - ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))) + 1.56 mm)) + (2 * ((((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))) + 1.56 mm)))"
-          ],
-          [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (0.4 * (wall_mm + 0.2 mm)))",
-            "(brace_station_mm + (((brace_width_mm / 2) + 0.2 mm) - (0.15 * (wall_mm - (wall_mm + 0.2 mm)))))"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.loft",
-      "params": {
-        "sections": [
-          {
-            "sketch": 14
-          },
-          {
-            "sketch": 15
-          }
-        ],
-        "operation": "cut",
+        "distance": "(wall_mm + 0.4 mm)",
         "targets": [
           "Body1"
         ]
@@ -1352,12 +1180,12 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Lower bridge profile",
+        "name": "X bridge with four dovetails",
         "plane": {
           "origin": [
             0,
             0,
-            "(wood_thickness_mm + 0 mm)"
+            "wood_thickness_mm"
           ],
           "x_dir": [
             1,
@@ -1382,112 +1210,112 @@
             0
           ],
           [
-            "(((brace_width_mm / 2) * 1.4142135623730951) + ((brace_station_mm - ((brace_width_mm / 2) * 1.4142135623730951)) * ((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) / (brace_station_mm - ((brace_width_mm / 2) - (wall_mm * 0.15))))))",
-            "(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15)))"
+            "brace_station_mm",
+            "(brace_station_mm - (brace_width_mm / 2))"
           ],
           [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm)",
-            "(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15)))"
+            "(((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm)",
+            "(brace_station_mm - (brace_width_mm / 2))"
           ],
           [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm) + 5 mm)",
-            "((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) - 1.5 mm)"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5 mm)",
+            "((brace_station_mm - (brace_width_mm / 2)) - 1.5 mm)"
           ],
           [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm) + 5 mm)",
-            "((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) + 1.5 mm)"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5 mm)",
+            "((brace_station_mm + (brace_width_mm / 2)) + 1.5 mm)"
           ],
           [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm)",
-            "(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15)))"
+            "(((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm)",
+            "(brace_station_mm + (brace_width_mm / 2))"
           ],
           [
-            "(brace_station_mm * (((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)) / ((brace_station_mm + ((brace_width_mm / 2) - (wall_mm * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951))))",
-            "(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15)))"
+            "brace_station_mm",
+            "(brace_station_mm + (brace_width_mm / 2))"
           ],
           [
             0,
             "((brace_width_mm / 2) * 1.4142135623730951)"
           ],
           [
-            "(-(brace_station_mm * (((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)) / ((brace_station_mm + ((brace_width_mm / 2) - (wall_mm * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)))))",
-            "(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15)))"
+            "(-brace_station_mm)",
+            "(brace_station_mm + (brace_width_mm / 2))"
           ],
           [
-            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm))",
-            "(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15)))"
+            "(-(((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm))",
+            "(brace_station_mm + (brace_width_mm / 2))"
           ],
           [
-            "(-(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm) + 5 mm))",
-            "((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) + 1.5 mm)"
+            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5 mm))",
+            "((brace_station_mm + (brace_width_mm / 2)) + 1.5 mm)"
           ],
           [
-            "(-(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm) + 5 mm))",
-            "((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) - 1.5 mm)"
+            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5 mm))",
+            "((brace_station_mm - (brace_width_mm / 2)) - 1.5 mm)"
           ],
           [
-            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm))",
-            "(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15)))"
+            "(-(((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm))",
+            "(brace_station_mm - (brace_width_mm / 2))"
           ],
           [
-            "(-(((brace_width_mm / 2) * 1.4142135623730951) + ((brace_station_mm - ((brace_width_mm / 2) * 1.4142135623730951)) * ((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) / (brace_station_mm - ((brace_width_mm / 2) - (wall_mm * 0.15)))))))",
-            "(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15)))"
+            "(-brace_station_mm)",
+            "(brace_station_mm - (brace_width_mm / 2))"
           ],
           [
             "(-((brace_width_mm / 2) * 1.4142135623730951))",
             0
           ],
           [
-            "(-(((brace_width_mm / 2) * 1.4142135623730951) + ((brace_station_mm - ((brace_width_mm / 2) * 1.4142135623730951)) * ((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) / (brace_station_mm - ((brace_width_mm / 2) - (wall_mm * 0.15)))))))",
-            "(-(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))))"
+            "(-brace_station_mm)",
+            "(-(brace_station_mm - (brace_width_mm / 2)))"
           ],
           [
-            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm))",
-            "(-(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))))"
+            "(-(((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm))",
+            "(-(brace_station_mm - (brace_width_mm / 2)))"
           ],
           [
-            "(-(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm) + 5 mm))",
-            "(-((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) - 1.5 mm))"
+            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5 mm))",
+            "(-((brace_station_mm - (brace_width_mm / 2)) - 1.5 mm))"
           ],
           [
-            "(-(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm) + 5 mm))",
-            "(-((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) + 1.5 mm))"
+            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5 mm))",
+            "(-((brace_station_mm + (brace_width_mm / 2)) + 1.5 mm))"
           ],
           [
-            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm))",
-            "(-(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))))"
+            "(-(((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm))",
+            "(-(brace_station_mm + (brace_width_mm / 2)))"
           ],
           [
-            "(-(brace_station_mm * (((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)) / ((brace_station_mm + ((brace_width_mm / 2) - (wall_mm * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)))))",
-            "(-(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))))"
+            "(-brace_station_mm)",
+            "(-(brace_station_mm + (brace_width_mm / 2)))"
           ],
           [
             0,
             "(-((brace_width_mm / 2) * 1.4142135623730951))"
           ],
           [
-            "(brace_station_mm * (((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)) / ((brace_station_mm + ((brace_width_mm / 2) - (wall_mm * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951))))",
-            "(-(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))))"
+            "brace_station_mm",
+            "(-(brace_station_mm + (brace_width_mm / 2)))"
           ],
           [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm)",
-            "(-(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))))"
+            "(((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm)",
+            "(-(brace_station_mm + (brace_width_mm / 2)))"
           ],
           [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm) + 5 mm)",
-            "(-((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) + 1.5 mm))"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5 mm)",
+            "(-((brace_station_mm + (brace_width_mm / 2)) + 1.5 mm))"
           ],
           [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm) + 5 mm)",
-            "(-((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) - 1.5 mm))"
+            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) + 5 mm)",
+            "(-((brace_station_mm - (brace_width_mm / 2)) - 1.5 mm))"
           ],
           [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - 0 mm)",
-            "(-(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))))"
+            "(((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm)",
+            "(-(brace_station_mm - (brace_width_mm / 2)))"
           ],
           [
-            "(((brace_width_mm / 2) * 1.4142135623730951) + ((brace_station_mm - ((brace_width_mm / 2) * 1.4142135623730951)) * ((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))) / (brace_station_mm - ((brace_width_mm / 2) - (wall_mm * 0.15))))))",
-            "(-(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - 0 mm) * 0.15))))"
+            "brace_station_mm",
+            "(-(brace_station_mm - (brace_width_mm / 2)))"
           ]
         ],
         "closed": true
@@ -1498,165 +1326,12 @@
       "params": {}
     },
     {
-      "command": "sketch.create",
+      "command": "solid.extrude",
       "params": {
-        "name": "Upper bridge profile",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "(wood_thickness_mm + wall_mm)"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "((brace_width_mm / 2) * 1.4142135623730951)",
-            0
-          ],
-          [
-            "(((brace_width_mm / 2) * 1.4142135623730951) + ((brace_station_mm - ((brace_width_mm / 2) * 1.4142135623730951)) * ((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) / (brace_station_mm - ((brace_width_mm / 2) - (wall_mm * 0.15))))))",
-            "(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15)))"
-          ],
-          [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4))",
-            "(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15)))"
-          ],
-          [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)) + 5 mm)",
-            "((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) - 1.5 mm)"
-          ],
-          [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)) + 5 mm)",
-            "((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) + 1.5 mm)"
-          ],
-          [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4))",
-            "(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15)))"
-          ],
-          [
-            "(brace_station_mm * (((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)) / ((brace_station_mm + ((brace_width_mm / 2) - (wall_mm * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951))))",
-            "(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15)))"
-          ],
-          [
-            0,
-            "((brace_width_mm / 2) * 1.4142135623730951)"
-          ],
-          [
-            "(-(brace_station_mm * (((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)) / ((brace_station_mm + ((brace_width_mm / 2) - (wall_mm * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)))))",
-            "(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15)))"
-          ],
-          [
-            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)))",
-            "(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15)))"
-          ],
-          [
-            "(-(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)) + 5 mm))",
-            "((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) + 1.5 mm)"
-          ],
-          [
-            "(-(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)) + 5 mm))",
-            "((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) - 1.5 mm)"
-          ],
-          [
-            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)))",
-            "(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15)))"
-          ],
-          [
-            "(-(((brace_width_mm / 2) * 1.4142135623730951) + ((brace_station_mm - ((brace_width_mm / 2) * 1.4142135623730951)) * ((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) / (brace_station_mm - ((brace_width_mm / 2) - (wall_mm * 0.15)))))))",
-            "(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15)))"
-          ],
-          [
-            "(-((brace_width_mm / 2) * 1.4142135623730951))",
-            0
-          ],
-          [
-            "(-(((brace_width_mm / 2) * 1.4142135623730951) + ((brace_station_mm - ((brace_width_mm / 2) * 1.4142135623730951)) * ((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) / (brace_station_mm - ((brace_width_mm / 2) - (wall_mm * 0.15)))))))",
-            "(-(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))))"
-          ],
-          [
-            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)))",
-            "(-(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))))"
-          ],
-          [
-            "(-(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)) + 5 mm))",
-            "(-((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) - 1.5 mm))"
-          ],
-          [
-            "(-(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)) + 5 mm))",
-            "(-((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) + 1.5 mm))"
-          ],
-          [
-            "(-((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)))",
-            "(-(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))))"
-          ],
-          [
-            "(-(brace_station_mm * (((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)) / ((brace_station_mm + ((brace_width_mm / 2) - (wall_mm * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)))))",
-            "(-(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))))"
-          ],
-          [
-            0,
-            "(-((brace_width_mm / 2) * 1.4142135623730951))"
-          ],
-          [
-            "(brace_station_mm * (((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951)) / ((brace_station_mm + ((brace_width_mm / 2) - (wall_mm * 0.15))) - ((brace_width_mm / 2) * 1.4142135623730951))))",
-            "(-(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))))"
-          ],
-          [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4))",
-            "(-(brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))))"
-          ],
-          [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)) + 5 mm)",
-            "(-((brace_station_mm + ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) + 1.5 mm))"
-          ],
-          [
-            "(((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4)) + 5 mm)",
-            "(-((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) - 1.5 mm))"
-          ],
-          [
-            "((((wood_width_mm / 2) - opening_side_margin_mm) - 0.2 mm) - (wall_mm * 0.4))",
-            "(-(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))))"
-          ],
-          [
-            "(((brace_width_mm / 2) * 1.4142135623730951) + ((brace_station_mm - ((brace_width_mm / 2) * 1.4142135623730951)) * ((brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))) / (brace_station_mm - ((brace_width_mm / 2) - (wall_mm * 0.15))))))",
-            "(-(brace_station_mm - ((brace_width_mm / 2) - ((wall_mm - wall_mm) * 0.15))))"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.loft",
-      "params": {
-        "sections": [
-          {
-            "sketch": 20
-          },
-          {
-            "sketch": 21
-          }
-        ],
-        "operation": "new"
+        "sketch": 16,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "wall_mm"
       }
     },
     {
@@ -2113,7 +1788,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 26,
+        "sketch": 21,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(clamp_length_mm - 2 mm)"
@@ -2174,7 +1849,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 28,
+        "sketch": 23,
         "direction": "negative",
         "operation": "new",
         "distance": "side_wall_mm"
@@ -2255,7 +1930,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 31,
+        "sketch": 26,
         "direction": "negative",
         "operation": "new",
         "distance": "side_wall_mm"
@@ -2336,7 +2011,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 34,
+        "sketch": 29,
         "direction": "negative",
         "operation": "new",
         "distance": "side_wall_mm"
@@ -2705,13 +2380,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 43
+        "sketch": 38
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 43,
+        "sketch": 38,
         "direction": "positive",
         "operation": "new",
         "distance": "acrylic_thickness_mm",
@@ -2760,7 +2435,7 @@
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 25
+        "occurrence": 20
       }
     },
     {
@@ -2770,7 +2445,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 45,
+        "occurrence": 40,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2804,7 +2479,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 46,
+        "occurrence": 41,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2838,7 +2513,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 42,
+        "occurrence": 37,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2879,7 +2554,7 @@
         "name": "Exploded",
         "moves": [
           {
-            "occurrence": 25,
+            "occurrence": 20,
             "translate": [
               35,
               0,
@@ -2887,7 +2562,7 @@
             ]
           },
           {
-            "occurrence": 46,
+            "occurrence": 41,
             "translate": [
               -35,
               0,
@@ -2903,7 +2578,7 @@
             ]
           },
           {
-            "occurrence": 45,
+            "occurrence": 40,
             "translate": [
               -15,
               0,
@@ -2911,7 +2586,7 @@
             ]
           },
           {
-            "occurrence": 19,
+            "occurrence": 15,
             "translate": [
               0,
               0,
@@ -2919,7 +2594,7 @@
             ]
           },
           {
-            "occurrence": 42,
+            "occurrence": 37,
             "translate": [
               0,
               0,
@@ -2927,7 +2602,7 @@
             ]
           },
           {
-            "occurrence": 39,
+            "occurrence": 34,
             "translate": [
               0,
               0,
