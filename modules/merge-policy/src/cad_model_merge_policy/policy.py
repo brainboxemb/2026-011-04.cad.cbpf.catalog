@@ -12,6 +12,9 @@ def is_main_governance(*, head: str, base: str) -> bool:
 
 def merge_method(*, head: str, base: str) -> str:
     permanent = {"main", "dev", "exp"}
+    generated = {"build", "gh-pages", "release", "release-exp"}
+    if head in generated or base in generated:
+        raise MergePolicyError(f"generated branch cannot integrate: {head} -> {base}")
     # Accept experimental work only into EXP. Deliver proven changes to DEV
     # through a fresh DEV-based change with independent qualification.
     if base in {"dev", "exp"} and head not in permanent:

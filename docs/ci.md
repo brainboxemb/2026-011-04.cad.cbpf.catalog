@@ -21,6 +21,7 @@ uses the separate trusted MAIN workflow after completed PR CI
 | ci.yml / schedule-qualification | Permanent DEV build event | Dispatch independent impacted qualification, without waiting for publication | Actions dispatch only |
 | ci.yml / catalog-qualification | Explicit qualification dispatch on DEV | Full or impacted regression verification at exact immutable source SHA | Artifacts only |
 | pages.yml | Site PR or explicit dispatch | Build and verify website from prepared CAD output | gh-pages on dispatch only |
+| release-preview.yml | Explicit owner dispatch on MAIN | Prepare verified CAD model release candidate ZIP | Artifacts only |
 | merge-policy.yml | Maintainer merge command | Apply repository merge policy | Source branches as authorized |
 | branch-cleanup.yml | Merge or explicit cleanup | Remove merged temporary branches | Temporary branches only |
 
@@ -67,6 +68,29 @@ qualification scope. Their behavior is covered by ordinary unit tests.
 `cad_model_build.publish --permanent` encapsulates the existing permanent
 publication rule, including the stable receipt and no-plan case.
 The workflow uses straightforward module commands, not inline programs.
+
+## Prepare a model release
+
+After this workflow reaches MAIN, the repository owner can open **Actions →
+Prepare CAD model release → Run workflow**, select branch `main`, and enter
+the model owner ID and intended numeric version (for example
+`simple-mft-assembly` and `1.0.0`). Download the ZIP from the completed
+run's artifacts. This is a preview, not a production release: the ZIP
+uses version `1.0.0-exp.1` and includes the source, public CAD files,
+component files, verification evidence and manifest.
+
+The workflow automatically selects the exact current MAIN source and its
+matching generated MAIN scope. If MAIN changes or the generated scope
+changes during preparation, start a new preview. If the ordinary MAIN
+build is incomplete or its retained proof cannot be validated, the
+preview fails. A DEV, EXP or TEST-only generated update does not change
+the identity of an otherwise identical MAIN scope. A matching retained
+full promotion proof may support a baseline MAIN build; a reused older
+MAIN source is not yet supported.
+
+The workflow has read-only repository permissions. It never writes
+`release` or `release-exp`. Production release approval, licensing
+and publication are separate work. Normal builds do not create releases.
 
 ## Local verification
 

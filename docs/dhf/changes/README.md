@@ -199,3 +199,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Refresh DEV inventory when parking a model | [0180-parked-model-publication.md](0180-parked-model-publication.md) |
 
 | Prepare complete assembly release packages from MAIN | [0182-release-assemblies.md](0182-release-assemblies.md) |
+
+| Prepare a model release from an explicit owner request | [0183-manual-release-preview.md](0183-manual-release-preview.md) |
