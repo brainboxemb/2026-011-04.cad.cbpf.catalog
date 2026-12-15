@@ -108,7 +108,9 @@ Check the actual slicer preview and printed fit before installation.
    50 mm inward from the fence end. Set approximately 0.25 mm clearance
    at each end before tightening the lower rail fixings. Their tabs engage
    only the rear end face, leaving the sliding stop channel free.
-   Remove a keeper to take the stop or hooks off that end.
+   Two lower tabs locate each keeper in the support rail opening.
+   Remove a keeper to slide the rear hooks off that end. The front
+   stop still has a clear entry and exit path.
 
 This sequence describes the nominal assembly concept. The CAD geometry is
 not proof of physical driver access, squareness, resistance to slip or

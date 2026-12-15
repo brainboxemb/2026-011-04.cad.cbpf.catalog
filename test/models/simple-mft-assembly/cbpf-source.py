@@ -73,6 +73,7 @@ FENCE_STOP_X_MM = -100
 FENCE_KEEPER_OFFSET_MM = 50
 FENCE_KEEPER_HALF_WIDTH_MM = 11
 FENCE_KEEPER_WALL_MM = 8
+FENCE_KEEPER_NUT_RELIEF_MM = 16
 FENCE_KEEPER_END_GAP_MM = 0.25
 FENCE_KEEPER_TAB_WIDTH_MM = 5
 FENCE_KEEPER_TAB_REACH_MM = 4
@@ -245,6 +246,7 @@ class MFTFenceEndKeeper:
     def build(self):
         body = self._mounting_plate()
         body = body + self._end_tab()
+        body = self._rail_register(body)
         # One ordinary M8 rail nut and bolt secure the lower plate.
         with Sketch("End keeper M8 clearance", plane=Plane.XZ,
                     offset=-FENCE_KEEPER_WALL_MM) as hole:
@@ -282,6 +284,29 @@ class MFTFenceEndKeeper:
                 Close(),
             ])
         return outline.extrude(FENCE_KEEPER_WALL_MM)
+
+    def _rail_register(self, body):
+        """Locate the mount without obstructing the sliding nut."""
+        w = FENCE_KEEPER_HALF_WIDTH_MM
+        half_relief = half(FENCE_KEEPER_NUT_RELIEF_MM)
+        lower = RAIL_CENTER_Z_MM-half(FENCE_GUIDE_HEIGHT_MM)
+        upper = RAIL_CENTER_Z_MM+half(FENCE_GUIDE_HEIGHT_MM)
+        depth = FENCE_GUIDE_DEPTH_MM
+        lead = FENCE_GUIDE_LEAD_MM
+        for start, name in ((-w, "Left"), (half_relief, "Right")):
+            with Sketch(f"{name} keeper locating tab", plane=Plane.YZ,
+                        offset=start) as tab:
+                Path2D([
+                    Start(0, lower),
+                    Left(depth-lead),
+                    LineTo(-depth, lower+lead),
+                    Up(FENCE_GUIDE_HEIGHT_MM-2*lead),
+                    LineTo(-depth+lead, upper),
+                    Right(depth-lead),
+                    Close(),
+                ])
+            body = body + tab.extrude(w-half_relief)
+        return body
 
     def _end_tab(self):
         """Engage only the rear rail end; keep the front channel open."""
