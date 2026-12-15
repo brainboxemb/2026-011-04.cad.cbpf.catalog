@@ -1,6 +1,6 @@
 # Change 0181 — Independent CAD model releases (EXP)
 
-Status: proposed; design preparation only. Controlling issue: [#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492).
+Status: implementation candidate; qualification pending. Controlling issue: [#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492).
 
 ## Objective
 
@@ -46,4 +46,25 @@ The EXP plan and host report published under build/exp identify source 6cf99228a
 5. Extract and inspect the package, regenerate using pinned dependencies in a clean checkout, compare geometry using independent verification. Record exact commits, test counts and timing.
 6. Transfer accepted code separately on DEV with independent qualification. Production activation and website release links require a separate decision.
 
-Version format, final production approval policy, licensing review and release ZIP convenience are open design decisions. No claim of implementation or qualification is made by this record.
+Version format, final production approval policy, licensing review and release ZIP convenience are open design decisions. No production release or qualification is claimed before the recorded gates pass.
+
+## First implementation candidate
+
+The existing build module now owns the read-only `cad_model_build.release` command. It accepts exact Git commit SHAs, one EXP owner and an explicit experimental version. It reads tracked Git blobs, not files from a moving or dirty checkout. It writes one package atomically outside the checkout; a byte-identical retry is a no-op, and changed content at an existing version is rejected. It preserves the root configuration, owner and transitive source dependencies, ancestor group configurations, original pinned build module, applicable tracked licensing files, generated variant files and original reports. The manifest contains hashes, byte sizes and executable bits for all files other than itself.
+
+The published EXP plan is not byte-identical to the completed run plan: publication adds per-row `built_toolchain`. The current single-owner/no-internal-case pilot reverses only this known change and requires the original completion-report digest. A local calculation on the actual published Bolted Flange plan reproduced the recorded SHA-256 `8254f907cbe43bcc18f4b3e13c6eae54170f02eec33d372ad0522a71b5466bea`. This is a digest check only, not a package or regeneration test. Multiple active owners, internal qualification cases, generated-input dependencies and external watched inputs are deliberately rejected in this first implementation. General release support must retain and validate the unmodified completed plan and the required dependency build evidence instead of weakening these gates.
+
+### Read-only fixture command
+
+Run from a checkout containing both immutable commits (fetch them if needed):
+
+```sh
+PYTHONPATH=modules/build/src python -m cad_model_build.release \\
+  --repo . \\
+  --source-sha 6cf99228adae1311e871c209b8901f0963211efc \\
+  --build-sha cd1a42acda67eb6d59b82f6a38efc4738bb30535 \\
+  --owner bolted-flange --version 0.1.0-exp.1 \\
+  --output /tmp/exp-release
+```
+
+A temporary read-only PR workflow qualifies the actual fixture, retries assembly and attempts an independent full CAD rebuild from a clean copy of the package, checking the recorded runtime image identity. Normal EXP CI also runs the real-Git synthetic tests. The historical fixture has no tracked root license and no project descriptor; neither is invented. Public redistribution rights and a current Remote project descriptor remain separate decisions. The diagnostic workflow will not be transferred to DEV. No release ref or production output is written by this implementation.
