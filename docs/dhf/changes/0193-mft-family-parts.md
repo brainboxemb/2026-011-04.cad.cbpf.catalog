@@ -1,4 +1,4 @@
-# Change 0190 — Own the individual MFT parts in the assembly family
+# Change 0193 — Own the individual MFT parts in the assembly family
 
 | Field | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | Decision | 2026-12-15 |
 | Issue | #501 / PR #502 |
 | Base | DEV e2918d33; qualified external support 0eec3549 |
-| Dependencies | Changes 0178, 0188; CBPF S159 |
+| Dependencies | Changes 0178, 0192; CBPF S159 |
 
 ## Summary
 
@@ -99,3 +99,5 @@ TEST publication can reconstruct this family's exact plan. Refresh this
 branch to DEV b34cbeba, preserving the concurrent release navigation code.
 No CAD geometry changes in this evidence update. Do not merge before the
 prerequisite and maintainer acceptance.
+
+DEV subsequently assigned 0190 to automatic release delivery. Reserve 0193 for this unmerged MFT migration. Exact-head full CI 49632152852 succeeded at 1db62a42. Refresh from DEV 4fa8af3c, retaining the release workflows, module changes and documentation. No CAD source, verification input or reference changes are included in this refresh. Repeat the required exact-source checks; trusted TEST publication still depends on MAIN promotion #513.

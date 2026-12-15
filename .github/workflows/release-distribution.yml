@@ -1,0 +1,81 @@
+name: Distribute CAD model release
+run-name: Distribute ${{ inputs.model }} ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Published model owner ID
+        required: true
+        type: string
+      version:
+        description: Published stable version (major.minor.patch)
+        required: true
+        type: string
+      confirm:
+        description: Confirm distribution of this existing release
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cad-stable-release
+  cancel-in-progress: false
+
+jobs:
+  distribute:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      inputs.confirm == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Distribute exact published package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/ci/src:modules/build/src
+          MODEL_OWNER: ${{ inputs.model }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          MAIN_SHA: ${{ github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$MAIN_SHA"
+          test "$(git ls-remote --heads origin refs/heads/main | cut -f1)" = "$MAIN_SHA"
+          result=$(python -m cad_model_ci.release_distribution --repo . --repository "$GITHUB_REPOSITORY" --owner "$MODEL_OWNER" --version "$RELEASE_VERSION")
+          tag=$(jq -er '.tag' <<< "$result")
+          asset=$(jq -er '.asset' <<< "$result")
+          commit=$(jq -er '.commit' <<< "$result")
+          printf 'Download [%s](https://github.com/%s/releases/download/%s/%s)\n\nRelease commit: `%s`\n' "$asset" "$GITHUB_REPOSITORY" "$tag" "$asset" "$commit" >> "$GITHUB_STEP_SUMMARY"
+
+  refresh-pages:
+    needs: distribute
+    if: >-
+      needs.distribute.result == 'success' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      inputs.confirm == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Refresh catalog from current MAIN
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

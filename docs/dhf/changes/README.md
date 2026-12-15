@@ -211,6 +211,12 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Show published model versions on catalog pages | [0187-catalog-release-navigation.md](0187-catalog-release-navigation.md) |
 
-| Support the lowered MFT fence from the outside | [0188-mft-cut-line-support.md](0188-mft-cut-line-support.md) |
+| Configure exports and views for individual family targets | [0189-variant-exports.md](0189-variant-exports.md) |
 
-| Own and export individual MFT family parts | [0190-mft-family-parts.md](0190-mft-family-parts.md) |
+| Distribute a published model version as a permanent ZIP | [0188-release-zip-distribution.md](0188-release-zip-distribution.md) |
+
+| Deliver the ZIP and refresh Pages after a confirmed model release | [0190-automatic-release-delivery.md](0190-automatic-release-delivery.md) |
+
+| Support the lowered MFT fence from the outside | [0192-mft-cut-line-support.md](0192-mft-cut-line-support.md) |
+
+| Own and export individual MFT family parts | [0193-mft-family-parts.md](0193-mft-family-parts.md) |

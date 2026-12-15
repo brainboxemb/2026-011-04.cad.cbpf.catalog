@@ -17,6 +17,7 @@
           <div class="cad-links">
             <a href="{{ $tree }}">Release package</a>
             <a href="{{ $tree }}/source">Source</a>
+            {{ with .zip_url }}<a href="{{ . }}">Download ZIP</a>{{ end }}
             {{ if $variant }}
               {{ with $downloads := index .variants $variant }}
                 {{ range $ext := slice "sc" "step" "stl" }}

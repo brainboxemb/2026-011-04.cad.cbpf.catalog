@@ -78,7 +78,7 @@ class AssemblyTests(unittest.TestCase):
               patch("cad_model_pages.assemble.build") as render):
             assemble(repo=self.repo, build_root=self.generated, destination=self.destination,
                      base_url="https://example.test/", include_releases=True)
-        load.assert_called_once_with(self.repo)
+        load.assert_called_once_with(self.repo, None)
         self.assertEqual(len(render.call_args_list), 3)
         for call in render.call_args_list:
             self.assertIs(call.kwargs["release_index"], index)
