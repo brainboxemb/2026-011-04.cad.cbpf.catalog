@@ -28,6 +28,8 @@ TRANSVERSE_KEY_PITCH_MM = 20
 VERTICAL_TAIL_MOUTH_HALF_MM = 2.4
 VERTICAL_TAIL_SLOPE = 0.4
 VERTICAL_SOCKET_FLOOR_WEB_MM = 3.0
+VERTICAL_STOP_THICKNESS_MM = 1.0
+VERTICAL_STOP_HEIGHT_MM = 1.4
 SIDE_RAIL_RISE_MM = 2
 VERTICAL_RAIL_RISE_MM = 0.5
 BRIDGE_CLEARANCE_MM = 0.2
@@ -648,11 +650,21 @@ class TransverseSideRail:
         mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm
         rail_top = self.wood_thickness_mm + self.wall_mm + VERTICAL_RAIL_RISE_MM
         bottom = self.wood_thickness_mm / 2 - ACRYLIC_CLEARANCE_MM
-        # Open to the wood-facing plane, not a blind pocket.
-        depth = self.side_wall_mm + GUIDE_CUT_EXTENSION_MM
+        # Cut from the inner deck to the back of the lower outer stop.
+        # The second, shallower slot exposes the blue tooth above the lip.
+        # X: inside deck ---- socket ---- |stop| outside
+        deck_edge = self.wood_width_mm / 2 - self.opening_side_margin_mm
+        stop_inner = mouth - VERTICAL_STOP_THICKNESS_MM
+        entry = deck_edge - GUIDE_CUT_EXTENSION_MM
+        rail = rail - _vertical_socket_row(
+            "Inner jaw entries", stop_inner, bottom, rail_top,
+            stop_inner - entry, Direction.NEGATIVE,
+        )
         return rail - _vertical_socket_row(
-            "Right vertical dovetails", mouth + GUIDE_CUT_EXTENSION_MM,
-            bottom, rail_top, depth, Direction.NEGATIVE,
+            "Outer visible dovetails", mouth + GUIDE_CUT_EXTENSION_MM,
+            bottom + VERTICAL_STOP_HEIGHT_MM, rail_top,
+            VERTICAL_STOP_THICKNESS_MM + GUIDE_CUT_EXTENSION_MM,
+            Direction.NEGATIVE,
         )
 
     def _cut_bridge_sockets(self, rail):
@@ -731,7 +743,29 @@ class TransverseClampJaw:
     def build(self):
         jaw = self._build_retaining_jaw()
         jaw = self._add_vertical_teeth(jaw)
+        jaw = self._notch_outer_stop(jaw)
         return jaw.fillet(self.fillet_radius_mm, edges=Edges.ALL)
+
+    def _notch_outer_stop(self, jaw):
+        """Clear the retaining lip with 0.2 mm axial and vertical gaps."""
+        mouth = self.wood_width_mm / 2 + WOOD_SIDE_CLEARANCE_MM + self.side_wall_mm
+        bottom = self.wood_thickness_mm / 2
+        # The tooth foot ends just inside the outer stop. The visible
+        # upper part of the tooth still reaches the outside rail face.
+        with Sketch("Outer stop clearance", plane=Plane.XZ) as notch:
+            Path2D([
+                Start(mouth - VERTICAL_STOP_THICKNESS_MM - ACRYLIC_CLEARANCE_MM,
+                      bottom - GUIDE_CUT_EXTENSION_MM),
+                Right(VERTICAL_STOP_THICKNESS_MM + ACRYLIC_CLEARANCE_MM
+                      + GUIDE_CUT_EXTENSION_MM),
+                Up(VERTICAL_STOP_HEIGHT_MM + GUIDE_CUT_EXTENSION_MM),
+                Left(VERTICAL_STOP_THICKNESS_MM + ACRYLIC_CLEARANCE_MM
+                     + GUIDE_CUT_EXTENSION_MM),
+                Close(),
+            ])
+        return jaw - notch.extrude(
+            self.clamp_length_mm + 2 * GUIDE_CUT_EXTENSION_MM, dir=Direction.BOTH,
+        )
 
     def _build_retaining_jaw(self):
         # XZ: continuous side face and inner wall capture the acrylic.
