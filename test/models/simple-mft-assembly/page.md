@@ -21,22 +21,23 @@ have 40 openings each. The two left corners use identical brackets with
 | Right extension | 1 | MDF, 195 × 555 × 18 mm |
 | Long support rail | 2 | Steel, 1000 mm |
 | Left cross rail | 2 | Steel, 259.5 mm, identical punch origins |
-| Rear fence | 1 | Steel, 700 mm |
+| Rear fence | 1 | Steel, 1000 mm; 800 mm full height, final 200 mm trimmed to 6 mm |
+| Low fence cap | 1 | PETG, 250 mm including 50 mm insertion; double-sided tape |
 | Guide rail | 1 | Aluminium, 800 mm |
 | Left corner bracket | 2 | PETG |
 | Left corner retaining insert | 2 | PETG |
 | Worktop seam support | 2 | PETG |
 | Left rail coupler | 1 | PETG, 120 × 23 × 33 mm |
 | Rear fence hook | 3 | PETG, 50 mm wide |
-| Rear fence end keeper | 2 | Mirrored PETG parts, 8 mm plate |
+| Rear fence end keeper | 2 | PETG, extended left and elevated shoulder versions |
 | Sliding stop block | 1 | PETG, 60 mm wide |
 | Installed bench dog | 1 | Reusable FlexBenchDog |
 | Square nut | 1 | DIN 557 M8, provisional envelope |
 | Thumb screw | 1 | M8 × 16, provisional envelope |
 
-The 24 solid parts in the CAD assembly include the two stop fastener
+The 25 solid parts in the CAD assembly include the two stop fastener
 envelopes, but not the other installation fasteners. The cut rail lengths
-total 3219 mm, excluding saw kerf and stock needed to align the hole patterns.
+total 3519 mm, excluding saw kerf and stock needed to align the hole patterns.
 Do not cut stock solely by overall length; retain the required standard
 opening origins at the outside corners.
 
@@ -82,8 +83,7 @@ preview before printing.
 
 ## Removable fence and sliding stop
 
-The 700 mm steel fence rests directly on the MDF, with its outer face flush
-with the rear table edge. Three PETG hooks retain the rear lip; the front lip
+The 1000 mm steel fence rests on the MDF, with an 84 mm left overhang and its outer face flush with the rear table edge. Three PETG hooks retain the rear lip; the front lip
 remains available to the sliding stop. The hooks' locating tabs are 14.5 mm
 high in a nominal 15 mm opening, leaving 0.5 mm total vertical play.
 The central relief lets the lower rail nut bear on steel instead of PETG.
@@ -91,11 +91,10 @@ The central relief lets the lower rail nut bear on steel instead of PETG.
 Print each hook on its local X = −25 mm side, and the sliding stop on its cap.
 Check the actual slicer preview and printed fit before installation.
 
-1. Feed the three hooks and the loosely assembled stop into the fence from
-   an open end. Orient the square nut's flat bearing face towards the front
+1. Feed the three hooks and the loosely assembled stop into the full-height fence from its open left end. Orient the square nut's flat bearing face towards the front
    lip.
 2. Insert the five sliding nuts in the rear support rail before restricting
-   access to its ends. Locate the hooks at 112.5, 362.5 and 612.5 mm from
+   access to its ends. Locate the hooks at 196.5, 446.5 and 696.5 mm from
    the left end of the fence.
 3. Bring the fence and hooks towards the table from behind. Seat the fence
    on the MDF and locate the tabs in the lower rail opening.
@@ -104,17 +103,34 @@ Check the actual slicer preview and printed fit before installation.
    clamping force. A chamfered nut may have substantially less bearing
    area than the nominal CAD envelope.
 
-5. Fit the two mirrored end keepers from behind. Each mounting axis is
-   50 mm inward from the fence end. Set approximately 0.25 mm clearance
-   at each end before tightening the lower rail fixings. Their tabs engage
-   only the rear end face, leaving the sliding stop channel free.
+5. Fit the two adapted end keepers from behind. The left reaches the
+   overhanging end; the right engages the high-to-low shoulder above
+   the cap. Set approximately 0.25 mm at each contact face. The stop
+   remains on the 800 mm full-height section and is removed from the left.
    Two lower tabs locate each keeper in the support rail opening.
-   Remove a keeper to slide the rear hooks off that end. The front
-   stop still has a clear entry and exit path.
 
 This sequence describes the nominal assembly concept. The CAD geometry is
 not proof of physical driver access, squareness, resistance to slip or
 safe clamping force.
+
+## Low end cap and guide clearance
+
+The last 200 mm of the standard 1000 mm steel rail has a 6 mm height.
+The first 800 mm remains 18 mm high. The 250 mm PETG cap extends 50 mm
+inside the high profile and covers the low section at a total height of
+8 mm. Its 27 mm width matches the front reference face of the steel.
+Print top-down on its flat top surface. The 0.3 mm allowance below the
+tongue is for double-sided tape; the actual compressed tape thickness
+and application sequence must be confirmed. Use thin tape on the flat
+web alongside the perforations; do not obstruct the insertion tongue.
+
+The 184.2 mm guide overlaps the 200 mm low section, leaving 8.4 mm
+at the shoulder and 7.4 mm at the free end. The guide is shown raised
+8.5 mm above the worktop, with 0.5 mm nominal vertical clearance.
+The supporting workpiece is not modeled. A guide at table height
+cannot pass over the cap. **Do not cut across the cap or remaining
+steel rail.** Actual blade clearance and workpiece support must be
+checked with the intended saw and guide.
 
 ## Prototype checks before use
 
