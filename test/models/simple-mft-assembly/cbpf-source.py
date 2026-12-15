@@ -1,6 +1,6 @@
 """Simple MFT work surface, guide and installed left support corners."""
 
-from cbpf import BOTTOM, Box, Material, assembly, component
+from cbpf import *
 
 from flex_bench_dog import FlexBenchDog
 from mounting_rail_m8 import (
@@ -17,6 +17,7 @@ from models.components.guide_rail.cbpf.profiles import FESTOOL_WIDTH_MM
 MDF = Material("MDF", density_g_cm3=0.70, color="#C8A46A")
 STEEL = Material("Galvanized steel", density_g_cm3=7.85, color="#9EA6AA")
 PETG = Material("PETG prototype", density_g_cm3=1.27, color="#30343B")
+STOP_PETG = Material("PETG stop prototype", density_g_cm3=1.27, color="#287CBA")
 
 # Assembly layout: XY centered on the perforated worktop; underside Z=0.
 WORKTOP_WIDTH_MM = 805
@@ -40,6 +41,18 @@ INSERT_END_CLEARANCE_MM = 0.2
 BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
 INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
 
+# Fence stays clear of the crossing guide, and the seat holes match
+# the round fence perforations at 112.5, 362.5 and 612.5 mm.
+FENCE_LENGTH_MM = 700
+FENCE_START_X_MM = -WORKTOP_WIDTH_MM / 2
+FENCE_EDGE_Y_MM = WORKTOP_DEPTH_MM / 2
+FENCE_STATIONS_MM = (112.5, 362.5, 612.5)
+FENCE_SADDLE_WIDTH_MM = 40
+FENCE_SADDLE_WALL_MM = 6
+FENCE_LOCATING_LIP_MM = 5
+FENCE_LOCATING_HEIGHT_MM = 12
+FENCE_STOP_X_MM = -100
+
 # The guide section starts at its local X=0, not its center.
 GUIDE_CENTER_X_MM = 414
 
@@ -61,6 +74,69 @@ class SimpleMFTRightExtension:
         return Box(self.width_mm, self.depth_mm, self.thickness_mm, anchor=BOTTOM)
 
 
+@component
+class MFTFenceSaddle:
+    """Side-mounted saddle with a bottom fixing and an outside datum lip."""
+
+    worktop_thickness_mm = 18
+
+    def build(self):
+        top = self.worktop_thickness_mm
+        wall = FENCE_SADDLE_WALL_MM
+        depth = PROFILE_WIDTH_MM
+        outside = depth + FENCE_LOCATING_LIP_MM
+        # YZ section, looking along the fence:
+        #       worktop       C rail (opens up) | locating lip
+        # ------------------+===================|
+        #                   |___________________|
+        # lower steel rail >| o  side mounting
+        #                   |
+        with Sketch("Fence saddle section", plane=Plane.YZ) as section:
+            Path2D([
+                Start(0, -25),
+                Right(wall),
+                LineTo(wall, top - wall),
+                Right(outside - wall),
+                Up(wall + FENCE_LOCATING_HEIGHT_MM),
+                Left(FENCE_LOCATING_LIP_MM),
+                Down(FENCE_LOCATING_HEIGHT_MM),
+                Left(depth),
+                Close(),
+            ])
+        body = section.extrude(FENCE_SADDLE_WIDTH_MM, dir=Direction.BOTH)
+        # Through the side plate into the existing outward C channel.
+        with Sketch("Side attachment", plane=Plane.XZ, offset=-wall) as side:
+            Circle2D(d=8.5).move(y=RAIL_CENTER_Z_MM)
+        body = body - side.extrude(wall)
+        # Short screw from below through the seat and fence back web.
+        with Sketch("Fence attachment", plane=Plane.XY, offset=top-wall) as seat:
+            Circle2D(d=8.5).move(y=half(depth))
+        return body - seat.extrude(wall)
+
+
+@component
+class MFTFenceStop:
+    """Sliding stop concept; a channel fastener clamps it from above."""
+
+    def build(self):
+        # The inner leg extends 20 mm over the usable table surface.
+        with Sketch("Stop section", plane=Plane.YZ) as section:
+            Path2D([
+                Start(-20, 0),
+                Right(20),
+                Up(PROFILE_HEIGHT_MM),
+                Right(21),
+                Up(6),
+                Left(41),
+                Close(),
+            ])
+        body = section.extrude(30, dir=Direction.BOTH)
+        with Sketch("Stop attachment", plane=Plane.XY,
+                    offset=PROFILE_HEIGHT_MM) as hole:
+            Circle2D(d=8.5).move(y=half(PROFILE_WIDTH_MM))
+        return body - hole.extrude(6)
+
+
 @assembly
 class SimpleMFTAssembly:
     """Install a 1 m work surface, three outward-facing rails and guide."""
@@ -75,6 +151,7 @@ class SimpleMFTAssembly:
         self._support_rails()
         self._left_corners()
         self._seam_supports()
+        self._fence()
         self._bench_dog()
 
     def _work_surface(self):
@@ -155,6 +232,24 @@ class SimpleMFTAssembly:
             z=BRACKET_Z_MM, rotation=(0, 0, 180),
         )
 
+    def _fence(self):
+        """Install the removable fence outside the rear dog-hole row."""
+        MountingRailM8.with_material(STEEL).instance(
+            name="Fence rail", length_mm=FENCE_LENGTH_MM,
+        ).at(x=FENCE_START_X_MM,
+             y=FENCE_EDGE_Y_MM + half(PROFILE_WIDTH_MM),
+             z=self.worktop_thickness_mm, rotation=(0, 0, -90))
+        saddle = MFTFenceSaddle.with_material(PETG).instance(
+            name="Fence saddle 1", worktop_thickness_mm=self.worktop_thickness_mm,
+        ).at(x=FENCE_START_X_MM + FENCE_STATIONS_MM[0], y=FENCE_EDGE_Y_MM)
+        for index, station in enumerate(FENCE_STATIONS_MM[1:], 2):
+            saddle.copy(name=f"Fence saddle {index}").at(
+                x=FENCE_START_X_MM + station, y=FENCE_EDGE_Y_MM,
+            )
+        MFTFenceStop.with_material(STOP_PETG).instance(name="Fence stop").at(
+            x=FENCE_STOP_X_MM, y=FENCE_EDGE_Y_MM, z=self.worktop_thickness_mm,
+        )
+
     def _bench_dog(self):
         """Seat the installed dog at grid column +4, row -3."""
         # Nominal installed fit, not a simulation of elastic deformation.
@@ -184,5 +279,10 @@ model.with_exploded_view(
         (model.child("Upper left insert"), (-230, 145, -250)),
         (model.child("Lower seam support"), (0, -180, -100)),
         (model.child("Upper seam support"), (0, 180, -100)),
+        (model.child("Fence rail"), (0, 310, 170)),
+        (model.child("Fence saddle 1"), (0, 260, -40)),
+        (model.child("Fence saddle 2"), (0, 260, -40)),
+        (model.child("Fence saddle 3"), (0, 260, -40)),
+        (model.child("Fence stop"), (0, 310, 250)),
     ],
 )
