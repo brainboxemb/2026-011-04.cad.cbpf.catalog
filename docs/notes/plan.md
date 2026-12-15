@@ -16,6 +16,10 @@ accepted DEV 018bb0f7224597e29bf2b345eb3cc852f2531575 inventory, not qualified a
 S121. Do not activate a second owner or assume its newer library features
 work with that pin.
 
+## Model release experiment
+
+[#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) / [Change 0181](../dhf/changes/0181-model-release-exp.md): prepare explicit, versioned packages containing matching model sources and generated CAD files. Use the existing Bolted Flange full build as a fixture. No new active owner, pin change or production release. The design is proposed; implementation and isolated publication are not yet qualified.
+
 ## Remaining work
 
 - First candidate selected the correct single owner and all software suites passed, but the shared build-plan guard rejected the actual temporary EXP PR source. Change 0117 / #388 fixes this on DEV; identical candidate files are transferred here. Require DEV acceptance and exact EXP candidate success.
