@@ -202,3 +202,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Prepare complete assembly release packages from MAIN | [0182-release-assemblies.md](0182-release-assemblies.md) |
 
 | Prepare a model release from an explicit owner request | [0183-manual-release-preview.md](0183-manual-release-preview.md) |
+
+| License catalog designs separately from repository software | [0185-model-and-software-licenses.md](0185-model-and-software-licenses.md) |
