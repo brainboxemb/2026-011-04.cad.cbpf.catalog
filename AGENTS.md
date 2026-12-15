@@ -216,6 +216,8 @@ The generated `build` branch is not a source branch. It stores generated
 technical output for the permanent source scopes and is never a cleanup
 candidate.
 
+The generated `release-exp` branch stores immutable experimental model packages. It is not a source branch or cleanup candidate. Never merge it into source. Only an explicit newly committed `release-request.yml` at the exact accepted EXP dispatch may trigger the separate release job; normal builds and unchanged requests do not release. Preserve previous versions and never force-push. Production `release` publication is not activated.
+
 The generated `gh-pages` branch is also not a source branch. Pages are built
 from `main + build/main` and `dev + build/dev`, assembled as one tree, and
 published there after successful build publication.

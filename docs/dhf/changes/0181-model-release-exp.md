@@ -1,6 +1,6 @@
 # Change 0181 — Independent CAD model releases (EXP)
 
-Status: read-only assembly and publisher code accepted on EXP; live experimental release requested. Controlling issue: [#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492).
+Status: EXP release pilot accepted; general production transfer remains open. Controlling issue: [#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492).
 
 ## Objective
 
@@ -98,3 +98,9 @@ PR [#494](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/494) 
 The first release request selects the previously independently reproduced Bolted Flange source/build pair, not the current rolling EXP build. Its version is `0.1.0-exp.1`. No actual production release is requested. Verify the resulting remote Git tree against the original source/build blob identities, and verify a release-job retry leaves the branch tip unchanged. Record live evidence in issue #492 after publication.
 
 For the later fresh DEV-based transfer, Changes 0155/0156 already retain and validate the original `completed-build-plan.json`; reuse that instead of the legacy EXP reconstruction. Current MAIN has 61 public variants, 64 completed cases including three private cases, a successful baseline host report and retained full promotion proof in `main/qualification/`. General production release must validate the exact source equivalence and full proof alongside actual artifact provenance, and support dependency-generated inputs. Add explicit generated-branch merge exclusions and agree release rights/protection before production activation.
+
+## Live pilot acceptance
+
+The accepted EXP release request [#495](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/495), merge `b7c9fa3833f356a72f493abb5d8a5397c9d90fc6`, passed ordinary EXP CI and its separate release write job in [49576017690](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49576017690). The first [experimental package](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/release-exp/models/bolted-flange/0.1.0-exp.1) is present at release commit `6f4cf2b7114c8167ef63954def99c6449f4501ac`, a parentless generated commit. It contains 95 files, 1,622,798 bytes; all 93 copied Git blob IDs and modes independently match the exact original source/build commits, with only README and manifest newly generated. The manifest covers 94 files excluding itself. The job-only retry (attempt 2, job 152656198086) passed and preserved the identical release ref. The normal EXP build replaced only build/exp, preserving the main/dev/test build subtrees; MAIN and DEV source refs were unchanged. The separate release job did not modify source or build refs. Ordinary Pages publication remains independent.
+
+This completes the scoped pilot. The temporary fixture-specific workflow can be removed: its exact source and evidence remain in #493 and run 49573378656. Leave the accepted release request unchanged as historical authorization; it must not retrigger on a later unrelated commit. The release-exp branch remains generated and append-only. General production release, generated assembly dependencies, internal verification cases, exact retained full promotion proof, licensing and release download integration remain separate work. See #492 for live evidence and transfer conditions.
