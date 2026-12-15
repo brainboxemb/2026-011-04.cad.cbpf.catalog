@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
+
 - #485 / Change 0176: design a standalone straight rail support under the right extension; preserve the undecided plank joint and existing left corners. Review geometry before assembly integration.
 
 - #483 / Change 0175: close the MFT corner bracket for flat PETG printing. Retain the rail interfaces and provide 45-degree fastener access roofs. Qualify the bracket and both consuming assemblies; review TEST and physical slicer fit.

@@ -56,39 +56,37 @@ states, not accepted dimensions. Actual snap fit, longitudinal locking,
 mechanical loads, wear and printed tolerances remain open.
 
 
-## Vertical Side Dovetail variant
+## Vertical Side Dovetail variant — inward insertion
 
-Three integral downward teeth mate with top-open sockets at Y -20, 0 and +20.
-The visible joint lies in YZ, with insertion along X. Each socket is 4.8 mm
-wide at the Z13.5 mouth and 11.76 mm wide at the Z4.8 floor. The corresponding
-tooth is 4.32 mm wide at Z13.5 and 11.12 mm wide at its Z5 foot.
-The nominal wood-to-tail and floor clearances are 0.2 mm. The editable
-`dovetail_side_clearance_mm` changes the male widths; default horizontal
-clearance per flank is 0.24 mm. The jaw is a continuous L-section:
-its underside is Z13.7, 0.2 mm above the rail, and its inner wall at X30.2
-overlaps the acrylic edge from Z13.7 to Z16. The lip is Z16.2–18.2
-with 2 mm letter overlap. The socket and tooth use the full 5 mm side-wall thickness, open to the wood-facing plane at X30.2. The inner grip ramp is omitted in this variant. The tooth ends at half the wood thickness. Between the lower hooks, the wall extends down to Z1.8, leaving a nominal 3.0 mm web below the socket. The outer face is X ±35.2 from the lower hooks to the jaw, with no
-step or cover over the exposed dovetails. Nominal assembled width is 70.4 mm. All printed parts receive one final R0.2 round on every edge.
-
-The base consists of two hooked side rails and a separate X-shaped bridge above the wood. Each end of the bridge has two XY dovetails with vertical walls. The bridge lies at Z10–13 and has a constant outline through its thickness. The rails stay fixed around the wood while the bridge is lowered vertically into the four sockets. The letter and both jaws are installed afterwards. The bare bridge can be lifted out. With the letter H and both jaws fixed in their nominal XY positions, the letter limits upward bridge motion and the jaws allow 0.2 mm nominal letter lift. This is directional geometric retention, not an independent vertical rail lock. The outside YZ dovetails remain integral to the jaws.
+The 70.4 mm wide clamp has two hooked side rails, a separate 3 mm X
+bridge and two jaws with three YZ dovetails each at Y −20, 0 and +20.
+The jaw foot reaches Z5, socket floor Z4.8 and nominal floor web is 3 mm.
+The inner opening extends through the deck to X23. The 1 mm outer lower
+stop extends to Z6.2; the matching notch ends at Z6.4 and X34.0. The
+tooth remains visible above the stop. A nominal 0.2 mm clearance separates
+the wood and the tooth, and the notch and stop. All printed pieces retain
+R0.2 edge rounds. Assembly: lower the bridge, insert the jaws from inside
+without wood or letter, then slide the clamp over a free end of the slat.
+Slide the acrylic along the slat.
 
 | Check | Method and expected result |
 |---|---|
-| TD-01 | Seven closed solids, linked rails and jaws, separate bridge, same wood and letter; bounds in `variants/transverse_dovetail.expected.yml`. |
-| TD-02 | Independent nominal each rail 3579.168831 mm³, bridge 2231.298010 mm³ and each jaw 2446.095401 mm³. |
-| TD-03 | Edit side wall 5→6→5 mm; at 6 mm each rail 4098.228974 mm³, each jaw 2888.465065 mm³, width 72.4 mm; save and reopen both states. |
-| TD-04 | Edit radius 0.2→0.15→0.2 mm; at 0.15 each rail 3581.434936 mm³, bridge 2233.503351 mm³ and each jaw 2447.629682 mm³; save and reopen both states. |
-| TD-05 | At all specified states zero positive-volume intersections. Eight insertion positions at X offsets 10, 6, 4, 3, 2, 1, 0.5 and 0 mm. The unextended union of two section prisms and a lip box must contain the rounded jaw. Extending each prism and the box by 10 mm along X must have zero intersection with fixed components. |
-| TD-06 | At +1 mm jaw Z displacement the frame must intersect it by more than 0.01 mm³, demonstrating geometric capture. |
-| TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm and save/reopen each state. Each jaw volume at 0.16/0.32 mm is 2466.975401/2425.215401 mm³. Rails, bridge, wood, letter and jaw bounds remain unchanged. |
-| TD-08 | With the jaws fixed in place, independently translate the acrylic by ±1 mm along X and +1 mm along Z. It must intersect the corresponding jaw(s) by more than 0.01 mm³ at each checked state. |
-| TD-09 | At a hook station, the lower hook, rail and jaw exterior are all on X ±35.2 mm (±36.2 mm after the 6 mm wall edit), excluding the R0.2 or R0.15 edge rounds and the 0.2 mm joint seam. Inspect the generated end view for absence of the previous 4 mm shoulder. |
-| TD-10 | The male dovetail foot reaches Z5, female floor Z4.8, and the intervening lower relief ends at Z1.8. Preserve 3.0 mm nominal floor web and the 0.2 mm floor clearance. Inspect the side view. |
-| TD-11 | With the letter absent and both rails fixed around the wood, bound the fully rounded bridge by its constant section with vertical edge rounds. Extend this envelope 10 mm along Z; it must contain the initial and raised bridge and have zero positive-volume intersection with both rails and wood (1e-7 mm³). Check eight Z positions as well. A direct 1 mm outward displacement of either rail must intersect the bridge by more than 0.01 mm³. The bare bridge must clear both rails at +1 mm Z. At +1 mm Z the bridge must intersect the installed H by more than 0.01 mm³. At +0.2 mm Z the H must clear the jaws; at +0.21 mm Z it must intersect each jaw by more than 0.01 mm³. The bridge must clear the remaining parts at +0.2 mm Z. These checks hold the letter and jaws in their nominal XY positions. |
-| TD-12 | Verify the three sockets are open to the wood-facing plane at X30.2 and the corresponding teeth span the entire side wall. Retain the nominal 0.2 mm gap to the wood. Inspect the part on its X-facing printing surface. |
+| TD-01 | Seven closed solids, linked rails and jaws, separate bridge; bounds in the independent YAML. Zero unintended interference. |
+| TD-02 | Independent nominal volumes: rail 3268.769188, bridge 2231.298010, jaw 2392.886040 mm³. |
+| TD-03 | Edit wall 5→6→5 mm. At 6 mm rail 3787.826852 and jaw 2835.255703 mm³; width 72.4 mm. Save and reopen. |
+| TD-04 | Edit radius 0.2→0.15→0.2. At 0.15 rail 3271.180085, bridge 2233.503351 and jaw 2394.412782 mm³. Save and reopen. |
+| TD-05 | At all five reference configurations, nine inward jaw offsets from −10.1 to 0 mm and six bridge offsets from +10 to 0 mm must have zero overlap (1e-7 mm³). Complete rounded swept-volume proof and actual export comparison remain required. |
+| TD-06 | At +1 mm jaw Z displacement the rail must overlap by more than 0.01 mm³. At +0.5 mm X it must hit the lower stop; at −0.5 mm X it must hit the wood. |
+| TD-07 | Edit flank clearance 0.24→0.16→0.32→0.24 mm. Jaw volumes 2412.959640/2372.812440 mm³. Save and reopen. |
+| TD-08 | Preserve letter width, lip height and the 0.2 mm nominal letter lift gap. Check directional letter retention in actual exported geometry. |
+| TD-09 | At a hook station, the lower hook, rail and jaw exterior remain on X ±35.2 (±36.2 after wall edit), except edge rounds and seam. |
+| TD-10 | Preserve the floor and stop dimensions stated above. |
+| TD-11 | Bridge retains its straight four XY dovetails and vertical insertion path; complete rounded bridge sweep and letter lift checks remain required. |
+| TD-12 | Verify both rectangular longitudinal envelopes (wood and acrylic) have zero intersection with the five printed pieces. |
 
-Independent reference: `reference/transverse_dovetail_reference.py` (CadQuery 2.8.0).
-Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The five specified
-configurations are checked. Geometric capture is not clamping force.
-Outward jaw removal along X and sliding of the letter along Y remain open.
-Physical fit, loads, wear and locking remain unverified.
+Independent reference: `reference/inward_jaw_reference.py` (CadQuery 2.8).
+Existing outside-entry reference is retained for historical comparison.
+Bounds tolerance 0.0001 mm; volume tolerance 0.05 mm³. The directional
+checks do not prove combined-motion locking or clamping force. A free
+wood end must be accessible. Actual print fit, strength and longitudinal
+letter retention remain open.
