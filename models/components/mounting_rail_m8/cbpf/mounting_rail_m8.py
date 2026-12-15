@@ -1,5 +1,6 @@
 """Native M8 sheet rail; length includes only complete physical openings."""
 
+from enum import Enum
 from math import pi
 
 from cbpf import (
@@ -25,6 +26,13 @@ THICKNESS_MM = 1.25
 OPENING_MM = 15.0
 BEND_RADIUS_MM = 1.25
 K_FACTOR = 0.40
+LOW_END_LENGTH_MM = 200
+LOW_END_HEIGHT_MM = 6
+
+
+class RailFinish(Enum):
+    STANDARD = "standard"
+    LOW_END = "low_end"
 
 # Complete 100 mm product repeat in the unfolded back web:
 #
@@ -64,6 +72,7 @@ class MountingRailM8:
     # Author at a length that fits all three pattern seeds. Shorter stock
     # is produced by a later length edit, not by an initial zero count.
     length_mm = 250
+    finish = RailFinish.STANDARD
 
     def build(self):
         """Cut the developed blank, then fold the profile."""
@@ -71,7 +80,21 @@ class MountingRailM8:
         rail = self._blank(flat_width_mm)
         rail = self._round_and_longitudinal_openings(rail)
         rail = self._transverse_openings(rail)
-        return self._fold_profile(rail, inner_fold_mm, outer_fold_mm)
+        rail = self._fold_profile(rail, inner_fold_mm, outer_fold_mm)
+        if self.finish is RailFinish.LOW_END:
+            rail = self._trim_low_end(rail)
+        return rail
+
+    def _trim_low_end(self, rail):
+        """Trim the final 200 mm of formed stock, retaining its perforated web."""
+        # The saw-cut datum is 6 mm above the original web underside.
+        # Overrun the free end and both outside walls, not the shoulder.
+        with Sketch("Low fence end trim", plane=Plane.XY,
+                    offset=LOW_END_HEIGHT_MM) as cut:
+            Rectangle2D(PROFILE_WIDTH_MM+2, LOW_END_LENGTH_MM+1).move(
+                y=self.length_mm-half(LOW_END_LENGTH_MM)+0.5,
+            )
+        return rail - cut.extrude(PROFILE_HEIGHT_MM-LOW_END_HEIGHT_MM+1)
 
     def _developed_section(self):
         """Return flat width and the two positive fold datums across the sheet."""

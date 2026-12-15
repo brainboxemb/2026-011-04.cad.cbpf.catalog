@@ -301,3 +301,67 @@ lower rail. This is a geometric rotation bound, not a loaded-slip test.
 The 14 mm wide nut envelope remains clear. Print on the outside plate
 face: the tabs and end lug lie within the earlier plate footprint.
 Repeat full assembly verification and actual export checks.
+
+
+## One-metre fence with a low capped end — 2026-12-15
+
+| Item | Value |
+| --- | --- |
+| Status | Approved concept dimensions; implementation and full CI pending |
+| Decision | Maintainer, 16:01 CET |
+| Issue | #488, PR #489 |
+| Baseline | 79266b38, full CI 49579486034 |
+| Dependency | CBPF S159, SolidCraft 0.61.0 |
+
+The 700 mm fence stops before the saw guide. The maintainer wants to use a
+standard 1000 mm rail and continue its reference face beneath the guide.
+Cut the last 200 mm to 6 mm steel height and fit one taped PETG cap.
+The first 800 mm stays at the original 18 mm height.
+
+| ID | Requirement | Independent verification |
+| --- | --- | --- |
+| F1 | Use one standard 1000 mm rail, 40 original web openings. Leave 800 mm high and trim the final 200 mm to 6 mm. | Verify bounds, all 40 opening axes, two heights and independent volume 70359.787392 mm³. |
+| F2 | One 250 mm PETG cap, 50 mm internal insertion and 200 mm visible length, 8 mm finished height. The front face is flush with the steel. Allow 0.3 mm for double-sided tape above the bottom web. | Check all bounds, independent volume 39212.5 mm³, zero positive-volume interference and 50 mm insertion. |
+| F3 | Keep guide width 184.2 mm and horizontal position unchanged. Shift the fence left 84 mm so the 200 mm low section spans the guide. | High-to-low shoulder X=313.5, guide X=321.9..506.1, fence end X=513.5. Margins 8.4 and 7.4 mm. |
+| F4 | Keep the three original hooks and sliding stop. Adapt the two existing end keepers to the left overhang and the high-to-low shoulder. | Check all 25 parts, independent keeper geometry, 0.25 mm end gaps, complete interference and all four existing root edits. |
+| F5 | Review the guide in a raised pose representing an 8.5 mm support/workpiece height, with 0.5 mm clearance above the cap. | Check guide placement and original independent guide profile at their distinct heights. Actual workpiece, saw blade path and support are not qualified. |
+
+The cap is one solid. Its 21.6 mm wide base sits 0.3 mm above the
+1.25 mm steel web. The 24.1 mm wide upper tongue leaves 0.4 mm total
+nominal clearance inside the 24.5 mm internal straight span. The wide
+200 mm cover reaches the original 27 mm external width. The cover
+underside is at 6.1 mm, leaving 0.1 mm above the cut edge; the exposed
+top edges have 0.4 mm bevels. Print top-down. Use thin double-sided
+tape on the flat web beside the perforations; actual compressed tape
+thickness, preparation and application sequence are [TO CONFIRM].
+Do not use the cap as a sacrificial saw strip: steel remains below it.
+The guide review pose does not establish a safe cutting path.
+
+Keep the four support rails, the left rail joint, corner sets, seam
+supports, bench dog, three rear hooks and stop geometry unchanged.
+The left keeper retains its mounting axis at X=-352.5 and reaches
+134 mm leftward to the new rail end. The right keeper mounts at
+X=263.5 and has an elevated contact tab starting 8.25 mm above the
+table, to clear the cap. Their clamping strength remains unqualified.
+
+Independent local CadQuery study against the exact 24-body baseline
+STEP (artifact 16897954205): rotate and translate the existing 1000 mm
+support rail to the fence datum, trim it with a rectangular cut, and
+reconstruct the cap and both keepers independently. The trimmed rail,
+cap, left/right keepers and lifted guide are valid single solids and
+clear the 20 retained solids and each other at nominal placement.
+Keeper volumes at 18 mm worktop thickness: 31945.139862 and
+16601.889862 mm³; at 20 mm: 33323.139862 and 17307.889862 mm³.
+This is a local design study, not a CBPF build or physical test.
+
+Source plan: reuse the existing folded sheet stock with an explicit
+create-time finish enum. The S159 component decorator, Rectangle2D,
+fold and sheet-history contracts were read. Change 0261 documents
+direct post-fold sketch cuts; the pinned is_direct_sheet_cut accepts
+this unpatterned rectangular extrusion. Preserve standard stock as
+the default and verify its ordinary and short-length cases. Build the
+cap from its two connected sections. Update the independent assembly
+contract and retain original profile comparisons at the original and
+raised guide poses. Publish the exact review candidate on TEST.
+Rollback: return to 79266b38 through a normal reviewed revert; no DEV
+merge before review. No physical cutting or purchasing approval.

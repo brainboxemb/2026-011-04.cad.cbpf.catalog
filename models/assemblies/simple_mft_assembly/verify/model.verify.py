@@ -67,6 +67,7 @@ def _check_exploded_view(model):
         "Lower seam support": (0, -180, -100),
         "Upper seam support": (0, 180, -100),
         "Fence rail": (0, 310, 170),
+        "Fence cap": (0, 310, 225),
         "Fence saddle 1": (0, 260, -40),
         "Fence saddle 2": (0, 260, -40),
         "Fence saddle 3": (0, 260, -40),
@@ -87,13 +88,13 @@ def _check_exploded_view(model):
     assert view["name"] == "Assembly review"
     wanted_moves = {model.labels[label]["path"][-1]: delta
                     for label, delta in offsets.items()}
-    assert len(view["moves"]) == len(wanted_moves) == 24
+    assert len(view["moves"]) == len(wanted_moves) == 25
     assert {identity: tuple(delta) for identity, delta in view["moves"]} == wanted_moves
 
     physical = physical_transforms()
     bom = query(model.backend, "assembly.bom", {})
     before = {body.name: body for body in model.engine.measure()}
-    assert len(before) == 24
+    assert len(before) == 25
     mass = query(model.backend, "assembly.mass_properties", {"every_placement": True})
     names_by_path = {tuple(row["path"]): row["bodies"][0]["name"]
                      for row in mass["occurrences"] if row["bodies"]}
@@ -140,7 +141,7 @@ def _check_exploded_view(model):
 
 
 def _check_edited_placements(state, contract, length, thickness):
-    """Check all twenty-four physical frames and envelopes in the actual edited state."""
+    """Check all twenty-five physical frames and envelopes in the actual edited state."""
     # The nominal YAML is an independent world-space design contract. Only
     # guide length and the worktop upper datum change in this edit sequence.
     thickness_delta = thickness - contract["parameters"]["worktop_thickness_mm"]["value"]
@@ -155,7 +156,7 @@ def _check_edited_placements(state, contract, length, thickness):
         origin = list(expected["frame"]["origin"])
         if label in ("Worktop", "Right extension"):
             maximum[2] += thickness_delta
-        elif label in ("Guide rail", "Bench dog", "Fence rail", "Fence stop", "Fence stop nut", "Fence stop screw"):
+        elif label in ("Guide rail", "Bench dog", "Fence rail", "Fence cap", "Fence stop", "Fence stop nut", "Fence stop screw"):
             minimum[2] += thickness_delta
             maximum[2] += thickness_delta
             origin[2] += thickness_delta
@@ -185,12 +186,12 @@ def _check_work_surface(state, length, thickness):
     guide, board = state.part("Guide rail"), state.part("Worktop")
     extension, dog = state.part("Right extension"), state.part("Bench dog")
     near(guide.size[1], length)
-    near(guide.minimum[2], thickness)
+    near(guide.minimum[2], thickness+8.5)
     near(guide.volume, 268064.22 * length / 600, 0.05)
     near(board.maximum[2], thickness)
     # Worktop geometry is independently checked here. The full assembly
     # material inventory is already checked at nominal and baseline reopen;
-    # a standalone material assertion cannot inspect one of twenty-four bodies.
+    # a standalone material assertion cannot inspect one of twenty-five bodies.
     check_board(board, {**NOMINAL, "thickness_mm": thickness})
     near(extension.maximum[2], thickness)
     near(extension.volume, 195 * 555 * thickness, 0.05)
@@ -316,14 +317,43 @@ def _check_fence(state, thickness):
     near(fence.maximum[1], 277.5)
     near(fence.minimum[1] - 228, 22.5)
     near(fence.minimum[2], thickness)
-    near(fence.maximum[0], 297.5)
-    near(state.part("Guide rail").minimum[0] - fence.maximum[0], 24.4)
-    rounds = [12.5+50*i for i in range(14)]
-    longitudinal = [37.5+100*i for i in range(7)]
-    transverse = [87.5+100*i for i in range(7)]
-    area = (14*pi*6.25**2 + 7*(3.6*6.4+pi*3.2**2)
-            + 7*(6.6*8.4+pi*4.2**2))
-    near(fence.volume, (55*1.25+pi*(2.5**2-1.25**2))*700-1.25*area, 0.05)
+    near(fence.minimum[0], -486.5)
+    near(fence.maximum[0], 513.5)
+    guide = state.part("Guide rail")
+    cap = state.part("Fence cap")
+    shoulder = -486.5+800
+    near(guide.minimum[0]-shoulder, 8.4)
+    near(fence.maximum[0]-guide.maximum[0], 7.4)
+    near(guide.minimum[2]-cap.maximum[2], .5)
+    near(cap.minimum[0], shoulder-50)
+    near(cap.maximum[0], fence.maximum[0])
+    near(cap.size[0], 250)
+    near(cap.size[1], 27)
+    near(cap.minimum[2]-thickness, 1.55)
+    near(cap.maximum[2]-thickness, 8)
+    # Independent section integrals: web-side locator and upper tongue,
+    # then the two beveled cover wings along the 200 mm low section.
+    tongue = 21.6*1.15+24.1*5.3
+    wings = 2*(1.45*1.9-.4**2/2)
+    near(cap.volume, 250*tongue+200*wings, .05)
+    rounds = [12.5+50*i for i in range(20)]
+    longitudinal = [37.5+100*i for i in range(10)]
+    transverse = [87.5+100*i for i in range(10)]
+    area = (20*pi*6.25**2 + 10*(3.6*6.4+pi*3.2**2)
+            + 10*(6.6*8.4+pi*4.2**2))
+    stock_area = 55*1.25+pi*(2.5**2-1.25**2)
+    removed_section = 2*1.25*(9.5+3.5)+pi*(2.5**2-1.25**2)/2
+    near(fence.volume, 1000*stock_area-1.25*area-200*removed_section, .05)
+    # Check actual steel heights on opposite sides of the shoulder,
+    # excluding the cap from these ray queries.
+    picks = query(fence.backend, "view.pick", {
+        "rays": [{"origin": [x,251,thickness+30], "dir": [0,0,-1]}
+                 for x in (303.5,323.5,503.5)],
+        "bodies": [fence.body["name"]], "clouds": False,
+    })
+    assert len(picks["hits"]) == 3 and all(picks["hits"])
+    for hit, height in zip(picks["hits"], (18,6,6), strict=True):
+        near(hit["point"][2], thickness+height, .0001)
     fence.require_bores([
         *({"axis": "z", "point_mm": [0,y,0], "radius_mm": 6.25} for y in rounds),
         *({"axis": "z", "point_mm": [0,y+dy,0], "radius_mm": 3.2}
@@ -333,8 +363,8 @@ def _check_fence(state, thickness):
     ])
     # Independent CadQuery guide and chamfer reference, including the
     # slot and central nut relief in the 14.5 mm locating ridge.
-    for part, station in zip(saddles, (112.5,362.5,612.5), strict=True):
-        near(part.origin[0], -402.5+station)
+    for part, origin_x in zip(saddles, (-290,-40,210), strict=True):
+        near(part.origin[0], origin_x)
         near(part.volume, 49251.00916045553 + (thickness-18)*711.36, 0.05)
         near(part.size[0], 50)
         near(part.maximum[1], 297.5)
@@ -344,15 +374,16 @@ def _check_fence(state, thickness):
             *({"axis": "y", "point_mm": [0,0,z], "radius_mm": 4.25}
               for z in (-16.5, -10.5)),
         ])
-    # The mirrored end keepers add a longitudinal datum without entering
-    # the stop's front channel. The upper portion follows worktop thickness.
+    # The extended left keeper captures the overhang; the right keeper
+    # captures the high-to-low shoulder above the cap.
     keepers = [state.part(f"Fence end keeper {side}") for side in ("left", "right")]
     assert keepers[0].component != keepers[1].component
-    for keeper, origin_x in zip(keepers, (-352.5,247.5), strict=True):
+    for keeper, origin_x, width, volume, slope in zip(
+            keepers, (-352.5,263.5), (150.25,66.25),
+            (31945.139861556272,16601.889861556276), (689,353), strict=True):
         near(keeper.origin[0], origin_x)
-        # The 2 mm worktop edit adds 706 mm³, i.e. 353 per mm.
-        near(keeper.volume, 17833.139861556276+(thickness-18)*353, 0.05)
-        near(keeper.size[0], 66.25)
+        near(keeper.volume, volume+(thickness-18)*slope, 0.05)
+        near(keeper.size[0], width)
         near(keeper.minimum[1], 273.5)
         near(keeper.maximum[1], 285.5)
         near(keeper.maximum[2], thickness+16)
@@ -362,7 +393,7 @@ def _check_fence(state, thickness):
     # The end faces are 5 mm from the outer bounds; the two contact gaps
     # sum to 0.5 mm. Only the rear rail end wall is captured.
     near(fence.minimum[0]-(keepers[0].minimum[0]+5), 0.25)
-    near(keepers[1].maximum[0]-5-fence.maximum[0], 0.25)
+    near(keepers[1].maximum[0]-5-shoulder, 0.25)
     # The stop, square nut and screw occupy the front side only.
     nut = state.part("Fence stop nut")
     screw = state.part("Fence stop screw")
@@ -402,7 +433,7 @@ def near(a, b, tol=0.01):
 def _check_original_reference(model: NativeModelProbe) -> None:
     """Verify the immutable original assembly and documented design differences."""
     candidates = model.engine.measure()
-    assert len(candidates) == 24 and all(body.closed for body in candidates)
+    assert len(candidates) == 25 and all(body.closed for body in candidates)
     # Select the six retained physical occurrences by their checked paths,
     # not by excluding volumes of new parts. The support design may change
     # without changing which components have a historical reference.
@@ -414,6 +445,9 @@ def _check_original_reference(model: NativeModelProbe) -> None:
     assert len(selected) == len(paths) == len(labels) == 6
     assert all(len(row["bodies"]) == 1 for row in selected)
     historical_names = {row["bodies"][0]["name"] for row in selected}
+    guide_path = tuple(model.labels["Guide rail"]["path"])
+    guide_name, = [row["bodies"][0]["name"] for row in selected
+                   if tuple(row["path"]) == guide_path]
     original_candidates = [b for b in candidates if b.name in historical_names]
     assert len(original_candidates) == 6
     source = Path(__file__).resolve().parents[1] / "cbpf" / "model.py"
@@ -426,21 +460,27 @@ def _check_original_reference(model: NativeModelProbe) -> None:
         })
         assert imported["content_sha256"] == sha256(data).hexdigest()
         bodies = model.engine.measure()
-        assert len(bodies) == 31
+        assert len(bodies) == 32
         names = {b.name for b in candidates}
         remaining = [b for b in bodies if b.name not in names]
         expected_profiles, used_profiles = profiles(), set()
         used_rails = set()
         for candidate in original_candidates:
+            # The guide is shown raised for the low fence review pose.
+            # Compare the historical pose explicitly, not by weakening bounds.
+            guide_lift = 8.5 if candidate.name == guide_name else 0
             (reference,) = [b for b in remaining if all(
-                isclose(a, e, abs_tol=0.0001, rel_tol=0)
+                isclose(a-(guide_lift if axis == 2 else 0), e,
+                        abs_tol=0.0001, rel_tol=0)
                 for key in ("minimum", "maximum")
-                for a, e in zip(getattr(candidate, key), getattr(b, key), strict=True)
+                for axis, (a, e) in enumerate(zip(
+                    getattr(candidate, key), getattr(b, key), strict=True))
             )]
             remaining.remove(reference)
             assert reference.closed
             profile = verify_known_profile(model.backend, candidate, reference,
-                                           expected_profiles, used_profiles)
+                                           expected_profiles, used_profiles,
+                                           guide_lift_mm=guide_lift)
             if profile is not None:
                 model.edits[-1]["checks"].append(profile)
                 print(f"Simple MFT independent profile: {profile['profile']}", flush=True)

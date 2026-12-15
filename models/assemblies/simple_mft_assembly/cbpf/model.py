@@ -6,7 +6,8 @@ from cbpf import *
 
 from flex_bench_dog import FlexBenchDog
 from mounting_rail_m8 import (
-    MountingRailM8, PROFILE_HEIGHT_MM, PROFILE_WIDTH_MM,
+    MountingRailM8, RailFinish, PROFILE_HEIGHT_MM, PROFILE_WIDTH_MM,
+    THICKNESS_MM, LOW_END_LENGTH_MM, LOW_END_HEIGHT_MM,
 )
 from simple_mft import SimpleMFT
 from mft_fence_stop_assembly import MFTFenceStopAssembly
@@ -45,10 +46,21 @@ INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
 
 # Fence rests directly on the MDF. Fixed hooks grip the rear lip;
 # the front lip remains available to the sliding stop.
-FENCE_LENGTH_MM = 700
-FENCE_START_X_MM = -WORKTOP_WIDTH_MM / 2
+FENCE_LENGTH_MM = 1000
+FENCE_OVERHANG_MM = 84
+FENCE_START_X_MM = -WORKTOP_WIDTH_MM / 2 - FENCE_OVERHANG_MM
+FENCE_HIGH_LENGTH_MM = FENCE_LENGTH_MM - LOW_END_LENGTH_MM
 FENCE_EDGE_Y_MM = WORKTOP_DEPTH_MM / 2
-FENCE_STATIONS_MM = (112.5, 362.5, 612.5)
+# Preserve the three existing lower-rail attachment axes.
+FENCE_STATIONS_MM = tuple(station+FENCE_OVERHANG_MM for station in (112.5, 362.5, 612.5))
+FENCE_CAP_INSERT_MM = 50
+FENCE_CAP_HEIGHT_MM = 8
+FENCE_CAP_BASE_WIDTH_MM = 21.6
+FENCE_CAP_TONGUE_WIDTH_MM = 24.1
+FENCE_CAP_TAPE_MM = 0.3
+FENCE_CAP_BEND_CLEARANCE_Z_MM = 2.7
+FENCE_CAP_CUT_CLEARANCE_MM = 0.1
+FENCE_CAP_EDGE_BEVEL_MM = 0.4
 FENCE_SADDLE_WIDTH_MM = 50
 FENCE_SADDLE_WALL_MM = 12
 FENCE_RIB_PROJECTION_MM = 8
@@ -70,14 +82,17 @@ FENCE_ADJUST_TRAVEL_MM = 6
 FENCE_STOP_X_MM = -100
 
 # End keepers bear against the rear end face without blocking the stop.
-FENCE_KEEPER_OFFSET_MM = 50
+FENCE_KEEPER_LEFT_REACH_MM = 134
+FENCE_KEEPER_RIGHT_REACH_MM = 50
 FENCE_KEEPER_HALF_WIDTH_MM = 11
 FENCE_KEEPER_WALL_MM = 8
 FENCE_KEEPER_NUT_RELIEF_MM = 16
 FENCE_KEEPER_END_GAP_MM = 0.25
 FENCE_KEEPER_TAB_WIDTH_MM = 5
 FENCE_KEEPER_TAB_REACH_MM = 4
-FENCE_KEEPER_TAB_HEIGHT_MM = 13.2
+FENCE_KEEPER_TOP_MM = 16
+FENCE_KEEPER_LEFT_TAB_BOTTOM_MM = 2
+FENCE_KEEPER_RIGHT_TAB_BOTTOM_MM = 8.25
 
 class FenceEnd(Enum):
     LEFT = "left"
@@ -85,6 +100,8 @@ class FenceEnd(Enum):
 
 # The guide section starts at its local X=0, not its center.
 GUIDE_CENTER_X_MM = 414
+# Raised review pose: the actual workpiece/support is not modeled.
+GUIDE_FENCE_LIFT_MM = 8.5
 
 LEFT_SECTION_LENGTH_MM = CROSS_LENGTH_MM / 2
 LEFT_COUPLER_LENGTH_MM = 120
@@ -241,6 +258,8 @@ class MFTFenceEndKeeper:
     """Rear end locator; print with the broad outside face on the bed."""
 
     end = FenceEnd.RIGHT
+    reach_mm = FENCE_KEEPER_RIGHT_REACH_MM
+    tab_bottom_mm = FENCE_KEEPER_LEFT_TAB_BOTTOM_MM
     worktop_thickness_mm = 18
 
     def build(self):
@@ -258,9 +277,9 @@ class MFTFenceEndKeeper:
         """Keep the load path from the end tab to the lower rail continuous."""
         w = FENCE_KEEPER_HALF_WIDTH_MM
         c = FENCE_CHAMFER_MM
-        end = FENCE_KEEPER_OFFSET_MM + FENCE_KEEPER_END_GAP_MM + FENCE_KEEPER_TAB_WIDTH_MM
-        tab_bottom = self.worktop_thickness_mm + 2
-        top = self.worktop_thickness_mm + 16
+        end = self.reach_mm + FENCE_KEEPER_END_GAP_MM + FENCE_KEEPER_TAB_WIDTH_MM
+        tab_bottom = self.worktop_thickness_mm + self.tab_bottom_mm
+        top = self.worktop_thickness_mm + FENCE_KEEPER_TOP_MM
         # XZ view, right-hand version:
         #      +-----------------------+ top
         #      |                    ___| tab beyond rail end
@@ -312,11 +331,66 @@ class MFTFenceEndKeeper:
         """Engage only the rear rail end; keep the front channel open."""
         return Box(FENCE_KEEPER_TAB_WIDTH_MM,
                    FENCE_KEEPER_TAB_REACH_MM+FENCE_CHAMFER_MM,
-                   FENCE_KEEPER_TAB_HEIGHT_MM, anchor=BOTTOM).at(
-            x=FENCE_KEEPER_OFFSET_MM+FENCE_KEEPER_END_GAP_MM+half(FENCE_KEEPER_TAB_WIDTH_MM),
+                   FENCE_KEEPER_TOP_MM-self.tab_bottom_mm-FENCE_CHAMFER_MM, anchor=BOTTOM).at(
+            x=self.reach_mm+FENCE_KEEPER_END_GAP_MM+half(FENCE_KEEPER_TAB_WIDTH_MM),
             y=half(FENCE_CHAMFER_MM-FENCE_KEEPER_TAB_REACH_MM),
-            z=self.worktop_thickness_mm+2,
+            z=self.worktop_thickness_mm+self.tab_bottom_mm,
         )
+
+
+@component
+class MFTFenceCap:
+    """One taped cap for the low fence end, with an internal insertion tongue."""
+
+    def build(self):
+        # Local Y follows the fence from the tongue tip to the free end.
+        #       50 mm insertion           200 mm exposed cover
+        #  |----------------------|------------------------------|
+        #  y=0                    y=50                        y=250
+        return self._insertion() + self._cover()
+
+    def _insertion(self):
+        """Leave clearance to the formed radii and the underside tape gap."""
+        b = half(FENCE_CAP_BASE_WIDTH_MM)
+        w = half(FENCE_CAP_TONGUE_WIDTH_MM)
+        bottom = THICKNESS_MM+FENCE_CAP_TAPE_MM
+        bend = FENCE_CAP_BEND_CLEARANCE_Z_MM
+        top = FENCE_CAP_HEIGHT_MM
+        with Sketch("Internal cap tongue", plane=Plane.XZ,
+                    offset=-FENCE_CAP_INSERT_MM) as section:
+            Path2D([
+                Start(-b, bottom), Right(2*b), Up(bend-bottom),
+                Right(w-b), Up(top-bend), Left(2*w),
+                Down(top-bend), Right(w-b), Close(),
+            ])
+        return section.extrude(FENCE_CAP_INSERT_MM)
+
+    def _cover(self):
+        """Cover both trimmed steel edges and retain the original fence width."""
+        b = half(FENCE_CAP_BASE_WIDTH_MM)
+        w = half(FENCE_CAP_TONGUE_WIDTH_MM)
+        outer = half(PROFILE_WIDTH_MM)
+        bottom = THICKNESS_MM+FENCE_CAP_TAPE_MM
+        bend = FENCE_CAP_BEND_CLEARANCE_Z_MM
+        ledge = LOW_END_HEIGHT_MM+FENCE_CAP_CUT_CLEARANCE_MM
+        top = FENCE_CAP_HEIGHT_MM
+        c = FENCE_CAP_EDGE_BEVEL_MM
+        #            27 mm outside width
+        #           /------------------\   Z=8
+        #          |__              __|   Z=6.1
+        #             |            |      24.1 mm tongue
+        #             |__        __|      Z=2.7
+        #                |______|         Z=1.55, tape gap below
+        with Sketch("Low end cover section", plane=Plane.XZ,
+                    offset=-(FENCE_CAP_INSERT_MM+LOW_END_LENGTH_MM)) as section:
+            Path2D([
+                Start(-b, bottom), Right(2*b), Up(bend-bottom),
+                Right(w-b), Up(ledge-bend), Right(outer-w),
+                Up(top-ledge-c), LineBy(-c,c), Left(2*(outer-c)),
+                LineBy(-c,-c), Down(top-ledge-c), Right(outer-w),
+                Down(ledge-bend), Right(w-b), Close(),
+            ])
+        return section.extrude(LOW_END_LENGTH_MM)
 
 
 @component
@@ -415,7 +489,8 @@ class SimpleMFTAssembly:
             name="Guide rail",
             profile=GuideRailProfile.FESTOOL,
             length_mm=self.guide_rail_length_mm,
-        ).at(x=GUIDE_CENTER_X_MM - FESTOOL_WIDTH_MM / 2, z=self.worktop_thickness_mm)
+        ).at(x=GUIDE_CENTER_X_MM - FESTOOL_WIDTH_MM / 2,
+             z=self.worktop_thickness_mm+GUIDE_FENCE_LIFT_MM)
 
     def _support_rails(self):
         """Install linked long rails and the separate left cross rail."""
@@ -477,10 +552,15 @@ class SimpleMFTAssembly:
     def _fence(self):
         """Seat the fence on MDF and keep the two channel lips independent."""
         MountingRailM8.with_material(STEEL).instance(
-            name="Fence rail", length_mm=FENCE_LENGTH_MM,
+            name="Fence rail", length_mm=FENCE_LENGTH_MM, finish=RailFinish.LOW_END,
         ).at(x=FENCE_START_X_MM,
              y=FENCE_EDGE_Y_MM - half(PROFILE_WIDTH_MM),
              z=self.worktop_thickness_mm, rotation=(0, 0, -90))
+        MFTFenceCap.with_material(PETG).instance(name="Fence cap").at(
+            x=FENCE_START_X_MM+FENCE_HIGH_LENGTH_MM-FENCE_CAP_INSERT_MM,
+            y=FENCE_EDGE_Y_MM-half(PROFILE_WIDTH_MM),
+            z=self.worktop_thickness_mm, rotation=(0, 0, -90),
+        )
         saddle = MFTFenceSaddle.with_material(PETG).instance(
             name="Fence saddle 1", worktop_thickness_mm=self.worktop_thickness_mm,
         ).at(x=FENCE_START_X_MM + FENCE_STATIONS_MM[0], y=FENCE_EDGE_Y_MM)
@@ -491,12 +571,17 @@ class SimpleMFTAssembly:
         keeper = MFTFenceEndKeeper.with_material(PETG)
         keeper.instance(
             name="Fence end keeper left", end=FenceEnd.LEFT,
+            reach_mm=FENCE_KEEPER_LEFT_REACH_MM,
+            tab_bottom_mm=FENCE_KEEPER_LEFT_TAB_BOTTOM_MM,
             worktop_thickness_mm=self.worktop_thickness_mm,
-        ).at(x=FENCE_START_X_MM+FENCE_KEEPER_OFFSET_MM, y=FENCE_EDGE_Y_MM)
+        ).at(x=FENCE_START_X_MM+FENCE_KEEPER_LEFT_REACH_MM, y=FENCE_EDGE_Y_MM)
         keeper.instance(
             name="Fence end keeper right", end=FenceEnd.RIGHT,
+            reach_mm=FENCE_KEEPER_RIGHT_REACH_MM,
+            tab_bottom_mm=FENCE_KEEPER_RIGHT_TAB_BOTTOM_MM,
             worktop_thickness_mm=self.worktop_thickness_mm,
-        ).at(x=FENCE_START_X_MM+FENCE_LENGTH_MM-FENCE_KEEPER_OFFSET_MM, y=FENCE_EDGE_Y_MM)
+        ).at(x=FENCE_START_X_MM+FENCE_HIGH_LENGTH_MM-FENCE_KEEPER_RIGHT_REACH_MM,
+             y=FENCE_EDGE_Y_MM)
         stop_front = FENCE_EDGE_Y_MM - PROFILE_WIDTH_MM
         MFTFenceStopAssembly.instance(name="Fence stop assembly").at(
             x=FENCE_STOP_X_MM, y=stop_front, z=self.worktop_thickness_mm,
@@ -534,6 +619,7 @@ model.with_exploded_view(
         (model.child("Lower seam support"), (0, -180, -100)),
         (model.child("Upper seam support"), (0, 180, -100)),
         (model.child("Fence rail"), (0, 310, 170)),
+        (model.child("Fence cap"), (0, 310, 225)),
         (model.child("Fence saddle 1"), (0, 260, -40)),
         (model.child("Fence saddle 2"), (0, 260, -40)),
         (model.child("Fence saddle 3"), (0, 260, -40)),
