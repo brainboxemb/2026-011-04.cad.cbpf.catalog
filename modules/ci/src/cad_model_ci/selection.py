@@ -42,6 +42,15 @@ def changed_selection(
     if "ci.yml" in paths:
         return full_selection(branch)
 
+    # A parked owner's configuration can remove public variants. Merely
+    # skipping its CAD work leaves the durable DEV inventory unchanged,
+    # including the obsolete variants. Rebuild the remaining active catalog
+    # through the ordinary publication gate. Parked source edits still skip.
+    for model in models:
+        if (not model.process and model.watch
+                and model.watch[0].removesuffix("**") + "ci.yml" in paths):
+            return full_selection(branch)
+
     selected_modules: set[str] = set()
     selected_models: set[str] = set()
     propagate_models: set[str] = set()

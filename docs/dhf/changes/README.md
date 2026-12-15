@@ -195,3 +195,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Retain inward-inserted acrylic jaws | [0177-acrylic-inward-jaw-stop.md](0177-acrylic-inward-jaw-stop.md) |
 
 | Park the acrylic letter clamp owner | [0179-park-acrylic-letter-clamp.md](0179-park-acrylic-letter-clamp.md) |
+
+| Refresh DEV inventory when parking a model | [0180-parked-model-publication.md](0180-parked-model-publication.md) |
