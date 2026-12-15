@@ -5,32 +5,48 @@
     {
       "worker": 1,
       "variants": [
-        "simple-mft-assembly"
+        "acrylic-letter-clamp"
       ],
-      "estimated_seconds": 28.43,
+      "estimated_seconds": 1.0,
       "returncode": 0,
       "python_pid": 10,
-      "elapsed_seconds": 23.25861541399999,
+      "elapsed_seconds": 14.071388510000006,
       "process_starts": [
         {
           "role": "build",
-          "pid": 12
+          "pid": 20
         }
       ]
     },
     {
       "worker": 2,
       "variants": [
-        "mft-rail-support-bracket"
+        "acrylic-letter-clamp-side"
       ],
       "estimated_seconds": 1.0,
       "returncode": 0,
       "python_pid": 11,
-      "elapsed_seconds": 3.0867424409999984,
+      "elapsed_seconds": 25.819302394000005,
       "process_starts": [
         {
           "role": "build",
           "pid": 14
+        }
+      ]
+    },
+    {
+      "worker": 3,
+      "variants": [
+        "acrylic-letter-clamp-transverse"
+      ],
+      "estimated_seconds": 1.0,
+      "returncode": 0,
+      "python_pid": 13,
+      "elapsed_seconds": 31.99485524100001,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 27
         }
       ]
     }
@@ -38,8 +54,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 12,
-      "startup_seconds": 0.00809831600000166,
+      "pid": 20,
+      "startup_seconds": 0.008848983000007138,
       "initialization": [
         {
           "request": {
@@ -95,7 +111,63 @@
     {
       "role": "build",
       "pid": 14,
-      "startup_seconds": 0.007336746999996535,
+      "startup_seconds": 0.0075910589999921285,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "pid": 27,
+      "startup_seconds": 0.008714459000003671,
       "initialization": [
         {
           "request": {
@@ -151,169 +223,307 @@
   ],
   "models": [
     {
-      "source": "/workspace/models/components/mft_rail_support_bracket/cbpf/model.py",
-      "document_id": "313ee9af2776079cd440c0b4c2991db5-2",
-      "elapsed_seconds": 2.9727019389999896,
-      "id": "mft-rail-support-bracket"
+      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/model.py",
+      "document_id": "f7a6e9c82294ceafbf23d57ba2a19215-2",
+      "elapsed_seconds": 13.890073893000007,
+      "id": "acrylic-letter-clamp"
     },
     {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/model.py",
-      "document_id": "813feb01901166edd8bb0cd9cbcbf1d7-2",
-      "elapsed_seconds": 23.046128723999985,
-      "id": "simple-mft-assembly"
+      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/variants/side_dovetail.py",
+      "document_id": "715917bb94254f46bb95c3fa6831fabd-2",
+      "elapsed_seconds": 25.661207251999997,
+      "id": "acrylic-letter-clamp-side"
+    },
+    {
+      "source": "/workspace/models/components/acrylic_letter_clamp/cbpf/variants/transverse_dovetail.py",
+      "document_id": "9df6cd40aa532d530eb8d5380d970595-2",
+      "elapsed_seconds": 31.785361029,
+      "id": "acrylic-letter-clamp-transverse"
     }
   ],
   "snapshot_cli_invocations": [],
   "native_snapshots": [
     {
-      "path": "/output/models/simple-mft-assembly/model.png",
+      "path": "/output/models/acrylic-letter-clamp/model.png",
       "camera": {
-        "distance": 1250,
+        "distance": 130,
         "fov": 0,
         "pitch": 0.55,
         "target": [
-          90,
           0,
-          0
-        ],
-        "yaw": -0.65
-      },
-      "bytes": 226813,
-      "git_blob": "644ee558be1af62aa3acc464428cd73f5f60fb47",
-      "sha256": "26fd3dbde2be57bdde4eca91dafed12c8c3f5d7a00665318ea3108d7e2017be5",
-      "elapsed_seconds": 0.6262892660000148
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/exploded.png",
-      "camera": {
-        "distance": 2050,
-        "fov": 0,
-        "pitch": 0.35,
-        "target": [
-          40,
           0,
-          150
+          10
         ],
         "yaw": -0.75
       },
-      "bytes": 154769,
-      "git_blob": "b74f449dc5459ad1e11417ca77818de7beff67b3",
-      "sha256": "751693881f33a42cc541ecf68c8df6878baa94c4d518ae5629fc240bedeeea4f",
-      "elapsed_seconds": 0.26747601499999973,
-      "exploded_view": "Assembly review",
-      "view_id": 145,
-      "assembled_restored": true
+      "bytes": 125734,
+      "git_blob": "06f9d7c415c9ccd0281e6ea9bb9d9f49431c3230",
+      "sha256": "5af07b2cae7c58751f990ed524b01fb1453c04edd8c4152f704ba64ca999e7f0",
+      "elapsed_seconds": 0.4980027000000007
     },
     {
-      "path": "/output/models/simple-mft-assembly/support-rails-top.png",
+      "path": "/output/models/acrylic-letter-clamp/top.png",
       "camera": {
-        "distance": 1250,
+        "distance": 140,
         "fov": 0,
-        "pitch": 1.5,
+        "pitch": 1.57079632679,
         "target": [
-          97.5,
           0,
-          0
+          0,
+          10
         ],
         "yaw": 0
       },
-      "bytes": 95635,
-      "git_blob": "9cce1ae9781d452c28cb76b9042fac205c3cfe20",
-      "sha256": "28d704d3c20b2f976e9f3d64491c4fd21049f46ec9c028771c213cfd4c741ef9",
-      "elapsed_seconds": 0.4481651489999763
+      "bytes": 37855,
+      "git_blob": "ea3ab93ac3df3dc6dbf61b6eb29cd1d3a7ce09d9",
+      "sha256": "29c7bfdee5674c9609dd585465db52745fdda8f8cae922dde09e2bf74716f8e1",
+      "elapsed_seconds": 0.4683022870000002
     },
     {
-      "path": "/output/models/simple-mft-assembly/support-rails-right.png",
+      "path": "/output/models/acrylic-letter-clamp/side.png",
       "camera": {
-        "distance": 720,
+        "distance": 110,
         "fov": 0,
         "pitch": 0,
         "target": [
-          500,
           0,
-          -5
+          0,
+          10
         ],
-        "yaw": 1.5708
+        "yaw": 1.57079632679
       },
-      "bytes": 40811,
-      "git_blob": "47dd1ed53b85d913273cd12aa3db4be79dcabab3",
-      "sha256": "867d37f2fc9ae7105442eb3d0ea7062d5852ba1cdde524bec674a834c172f1bf",
-      "elapsed_seconds": 0.21599746500001515
+      "bytes": 29900,
+      "git_blob": "eaa16fa711a060d126b8562120e064dc45a5ae87",
+      "sha256": "d66b1d7372a48e962ef77546a34ac68f9c0abb1019f87c4430ff6c281db01abd",
+      "elapsed_seconds": 0.29130343599999264
     },
     {
-      "path": "/output/models/simple-mft-assembly/support-corners-underneath.png",
+      "path": "/output/models/acrylic-letter-clamp/end.png",
       "camera": {
-        "distance": 750,
+        "distance": 110,
         "fov": 0,
-        "pitch": -0.55,
+        "pitch": 0,
         "target": [
-          -350,
           0,
-          -13.5
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 26366,
+      "git_blob": "8a3d2f6e1e7c1f89fc96e334e704ab8050fd8088",
+      "sha256": "ac6099cfb124bee4278ccec273eb97b07f6fc4ebb1ea90b07ed6a5649392fa47",
+      "elapsed_seconds": 0.2420732459999897
+    },
+    {
+      "path": "/output/models/acrylic-letter-clamp/exploded.png",
+      "camera": {
+        "distance": 240,
+        "fov": 0,
+        "pitch": 0.65,
+        "target": [
+          0,
+          0,
+          10
         ],
         "yaw": -0.75
       },
-      "bytes": 196378,
-      "git_blob": "06c90138f361400df323ff70c928b09a05599162",
-      "sha256": "9316294d29d2862199f067a9860ed2f6db1c09d96703fd034d80c4c26994b088",
-      "elapsed_seconds": 0.6400276650000194
+      "bytes": 107583,
+      "git_blob": "c98357885311cc51527d25c03681a62354e0a733",
+      "sha256": "e313d3852736cacd647c6db5bfd2ca31ff2b493effc5ab4d2ccdcd3dbc8fc1b9",
+      "elapsed_seconds": 0.2799870910000095,
+      "exploded_view": "Exploded",
+      "view_id": 44,
+      "assembled_restored": true
     },
     {
-      "path": "/output/models/simple-mft-assembly/seam-supports-underneath.png",
+      "path": "/output/models/acrylic-letter-clamp-side/model.png",
       "camera": {
-        "distance": 750,
+        "distance": 130,
         "fov": 0,
-        "pitch": -0.65,
+        "pitch": 0.55,
         "target": [
-          402.5,
           0,
-          -15
+          0,
+          10
         ],
         "yaw": -0.75
       },
-      "bytes": 243887,
-      "git_blob": "6bafb89cc7fe7e332cfd029f9408c22a117f8b1f",
-      "sha256": "8d919e5294cc708e1c229a1e354d479df5ab4f60ee78fc1d0fe7060cea81d199",
-      "elapsed_seconds": 1.2161905179999906
+      "bytes": 127550,
+      "git_blob": "6f1a996e379cb373e516197ec92a471a7320e798",
+      "sha256": "38675bc6c9dbda3c17d2c3082b580f25a4d36f90133637bb3fbfab013d67103c",
+      "elapsed_seconds": 0.5619402979999961
     },
     {
-      "path": "/output/models/mft-rail-support-bracket/model.png",
+      "path": "/output/models/acrylic-letter-clamp-side/top.png",
       "camera": {
-        "distance": 155,
+        "distance": 140,
         "fov": 0,
-        "pitch": 0.42,
+        "pitch": 1.57079632679,
         "target": [
-          37.5,
-          8,
-          16.5
+          0,
+          0,
+          10
         ],
-        "yaw": 2.2
+        "yaw": 0
       },
-      "bytes": 40736,
-      "git_blob": "e99de6a11565f41693e6aef760661fe2596d322b",
-      "sha256": "b70c0fa0f7bc497d7c52250bcbffa4f484437d1f0869b6ed2d27bd6dd0799d9e",
-      "elapsed_seconds": 0.1890637670000075
+      "bytes": 41001,
+      "git_blob": "9c95846cc0ff96d1d93c3c00bc02bf4d26d33c71",
+      "sha256": "0257325366327fed05cf010cb00080a37d0e7e85098059690d6a899514980144",
+      "elapsed_seconds": 0.5640642160000056
     },
     {
-      "path": "/output/models/mft-rail-support-bracket/underside.png",
+      "path": "/output/models/acrylic-letter-clamp-side/side.png",
       "camera": {
-        "distance": 155,
+        "distance": 110,
         "fov": 0,
-        "pitch": -0.55,
+        "pitch": 0,
         "target": [
-          37.5,
-          8,
-          15
+          0,
+          0,
+          10
         ],
-        "yaw": 2.2
+        "yaw": 1.57079632679
       },
-      "bytes": 46176,
-      "git_blob": "710bf4868c74bf89900dbe300a3fe33734f84979",
-      "sha256": "669a75c5906943a9c6d70b7a8c5ce5822e3fcf4017e8f193ebcda530eaa24fc8",
-      "elapsed_seconds": 0.20600546000000008
+      "bytes": 29863,
+      "git_blob": "5b5832f584a78d6d0160169109906ba017b7c7fb",
+      "sha256": "1981923bf2079b5d8b9ca21677e78b992a82a20f339b18375b192eeb2c7d1c13",
+      "elapsed_seconds": 0.21943982500000914
+    },
+    {
+      "path": "/output/models/acrylic-letter-clamp-side/end.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 33590,
+      "git_blob": "df5e7ea4b96893f2159e4213c986f879703b6e0c",
+      "sha256": "fb9f0ccb3f07a2dbf76f4977448dcedea23167b7c6f15b957375e21432aec20b",
+      "elapsed_seconds": 0.21620930699999974
+    },
+    {
+      "path": "/output/models/acrylic-letter-clamp-side/exploded.png",
+      "camera": {
+        "distance": 240,
+        "fov": 0,
+        "pitch": 0.65,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 111322,
+      "git_blob": "eaf06308e5f6e3511840f7ee8f8364f2e7121ecb",
+      "sha256": "8fc4929cea9878574bdd19e041ec13368d5022ae74cd301f1ba5048ccfbcb594",
+      "elapsed_seconds": 0.32788442600001133,
+      "exploded_view": "Exploded",
+      "view_id": 27,
+      "assembled_restored": true
+    },
+    {
+      "path": "/output/models/acrylic-letter-clamp-transverse/model.png",
+      "camera": {
+        "distance": 130,
+        "fov": 0,
+        "pitch": 0.55,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 137171,
+      "git_blob": "d4dbef5047386403e2e925a88176aa94d2c6c533",
+      "sha256": "70ef6e1b90bf64d7d1377037eae098ec78b6b0724ebc81af6acf0577034c6a87",
+      "elapsed_seconds": 0.37660260100000187
+    },
+    {
+      "path": "/output/models/acrylic-letter-clamp-transverse/top.png",
+      "camera": {
+        "distance": 140,
+        "fov": 0,
+        "pitch": 1.57079632679,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 45058,
+      "git_blob": "b1d054535682cd574698d3b3203359d56a1a47ba",
+      "sha256": "3a0844caf87a3867ffe6f06e5396a12a3c14b68ecddd62436e98a8cb0e41927b",
+      "elapsed_seconds": 0.34947159200000044
+    },
+    {
+      "path": "/output/models/acrylic-letter-clamp-transverse/side.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 1.57079632679
+      },
+      "bytes": 45639,
+      "git_blob": "2a6c3694b759d71b56b75ff7c98826e5c326dd00",
+      "sha256": "1250bcfb411e6a6b7f3b0e48911abf12d71686e9dc9e2f5577ae689be42a0e80",
+      "elapsed_seconds": 0.2546235829999972
+    },
+    {
+      "path": "/output/models/acrylic-letter-clamp-transverse/end.png",
+      "camera": {
+        "distance": 110,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": 0
+      },
+      "bytes": 29201,
+      "git_blob": "c74bd3abdb8c9b5d38e8d8d3a728ad7282d5c5f0",
+      "sha256": "22d9591d88f08ee70ebd122f5e2691b91ffa899d925a6f42d9373ba9104592f3",
+      "elapsed_seconds": 0.18935538299999166
+    },
+    {
+      "path": "/output/models/acrylic-letter-clamp-transverse/exploded.png",
+      "camera": {
+        "distance": 240,
+        "fov": 0,
+        "pitch": 0.65,
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 115595,
+      "git_blob": "a0a558395fc57506d647a8bbc2820e02c799e921",
+      "sha256": "2359bcd7222a4f9df464e03e241590e15a3ebe5dfa1ad225eb33abf665406bcf",
+      "elapsed_seconds": 0.21532247500000778,
+      "exploded_view": "Exploded",
+      "view_id": 47,
+      "assembled_restored": true
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 23.54426226400001,
+  "elapsed_seconds": 32.388150557,
   "worker_errors": []
 }
