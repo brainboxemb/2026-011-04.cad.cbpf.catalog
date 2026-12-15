@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "status": "passed",
-  "source_sha": "79266b380caf5dce558d91429d134441fc1d1e0b",
-  "plan_sha256": "9f7ddcf0f5864ab55f3d1177adefbaab4f35ea1225ae06b3a7da4e9c22b955f4",
+  "status": "failed",
+  "source_sha": "6dc6d88f07b52342eed7129ceafd60ddfc6f8dd9",
+  "plan_sha256": "f46a670609e42c9c41f00a0016464cd158b824204e9e6248b6de6772b5d45df0",
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
     "version": "4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f",
@@ -22,45 +22,44 @@
     ]
   },
   "verification": "full",
-  "variant_count": 2,
-  "elapsed_seconds": 84.47740027999998,
+  "variant_count": 7,
+  "elapsed_seconds": 75.153337173,
   "environment": {
     "logical_cpu_count": 4,
     "cpu_affinity": 4,
-    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null
   },
   "phases": {
     "prepare_runtime": {
       "count": 1,
-      "elapsed_seconds": 7.913151859999971,
+      "elapsed_seconds": 9.682302697000004,
       "failures": 0
     },
     "docker_pull": {
       "count": 1,
-      "elapsed_seconds": 6.967314296999973,
+      "elapsed_seconds": 9.228339604999999,
       "failures": 0
     },
     "forge_wheel": {
       "count": 1,
-      "elapsed_seconds": 7.912454549000017,
+      "elapsed_seconds": 9.681822623000002,
       "failures": 0
     },
     "docker_inspect": {
       "count": 1,
-      "elapsed_seconds": 0.028848533000029875,
+      "elapsed_seconds": 0.0423947650000045,
       "failures": 0
     },
     "docker_run": {
       "count": 1,
-      "elapsed_seconds": 76.56290365900003,
-      "failures": 0
-    },
-    "finalize_plan": {
-      "count": 1,
-      "elapsed_seconds": 0.0005644120000170005,
-      "failures": 0
+      "elapsed_seconds": 65.468398779,
+      "failures": 1
     }
+  },
+  "failure": {
+    "stage": "docker_run",
+    "type": "CalledProcessError"
   }
 }
