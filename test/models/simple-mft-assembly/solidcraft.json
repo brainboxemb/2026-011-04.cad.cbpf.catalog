@@ -5130,7 +5130,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Fence saddle section",
+        "name": "Fence clamp section",
         "plane": "YZ"
       }
     },
@@ -5148,27 +5148,19 @@
           ],
           [
             "6 mm",
-            "(worktop_thickness_mm - 6 mm)"
+            "(-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm))"
           ],
           [
-            "(6 mm + ((27 mm + 5 mm) - 6 mm))",
-            "(worktop_thickness_mm - 6 mm)"
+            "(6 mm + (-(6 mm + 5 mm)))",
+            "(-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm))"
           ],
           [
-            "(6 mm + ((27 mm + 5 mm) - 6 mm))",
-            "((worktop_thickness_mm - 6 mm) + (6 mm + 12 mm))"
+            "(6 mm + (-(6 mm + 5 mm)))",
+            "((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-5 mm))"
           ],
           [
-            "((6 mm + ((27 mm + 5 mm) - 6 mm)) + (-5 mm))",
-            "((worktop_thickness_mm - 6 mm) + (6 mm + 12 mm))"
-          ],
-          [
-            "((6 mm + ((27 mm + 5 mm) - 6 mm)) + (-5 mm))",
-            "(((worktop_thickness_mm - 6 mm) + (6 mm + 12 mm)) + (-12 mm))"
-          ],
-          [
-            "(((6 mm + ((27 mm + 5 mm) - 6 mm)) + (-5 mm)) + -27 mm)",
-            "(((worktop_thickness_mm - 6 mm) + (6 mm + 12 mm)) + (-12 mm))"
+            "((6 mm + (-(6 mm + 5 mm))) + 5 mm)",
+            "((-25 mm + (((worktop_thickness_mm + 18 mm) + 5 mm) + 25 mm)) + (-5 mm))"
           ]
         ],
         "closed": true
@@ -5190,7 +5182,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Side attachment",
+        "name": "Vertical clamp adjustment",
         "plane": {
           "origin": [
             0,
@@ -5212,18 +5204,37 @@
       }
     },
     {
-      "command": "sketch.circle.center",
+      "command": "sketch.draw.dimensioned",
       "params": {
-        "center": [
-          0,
-          "-13.5 mm"
-        ],
-        "diameter": 8.5
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            0,
+            -16.5
+          ],
+          "p1": [
+            0,
+            -10.5
+          ],
+          "width": 8.5,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 8.5,
+          "length": 6.0
+        },
+        "locate": true
       }
     },
     {
       "command": "sketch.finish",
       "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 144
+      }
     },
     {
       "command": "solid.extrude",
@@ -5241,64 +5252,6 @@
         "target": "Body12",
         "tools": [
           "Body13"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Fence attachment",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "(worktop_thickness_mm - 6 mm)"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          0,
-          13.5
-        ],
-        "diameter": 8.5
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 147,
-        "direction": "positive",
-        "operation": "new",
-        "distance": "6 mm"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body12",
-        "tools": [
-          "Body14"
         ],
         "keep_tools": false
       }
@@ -5391,7 +5344,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 152,
+        "sketch": 149,
         "direction": "symmetric",
         "operation": "new",
         "distance": 30.0
@@ -5438,7 +5391,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 154,
+        "sketch": 151,
         "direction": "positive",
         "operation": "new",
         "distance": 6
@@ -5448,9 +5401,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body15",
+        "target": "Body14",
         "tools": [
-          "Body16"
+          "Body15"
         ],
         "keep_tools": false
       }
@@ -5471,7 +5424,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body15"
+          "Body14"
         ],
         "material": "PETG stop prototype"
       }
@@ -5755,13 +5708,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 166
+        "sketch": 163
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 166,
+        "sketch": 163,
         "direction": "positive",
         "operation": "new",
         "distance": 16.0
@@ -5773,7 +5726,7 @@
         "operation": "cut",
         "target": "FlexBenchDog",
         "tools": [
-          "Body17"
+          "Body16"
         ],
         "keep_tools": false
       }
@@ -5892,13 +5845,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 169
+        "sketch": 166
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 169,
+        "sketch": 166,
         "direction": "negative",
         "operation": "cut",
         "distance": 0.6,
@@ -6101,7 +6054,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 171,
+        "occurrence": 168,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6271,7 +6224,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 172,
+        "occurrence": 169,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6339,7 +6292,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 173,
+        "occurrence": 170,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6387,7 +6340,7 @@
             -1.0,
             0.0,
             0.0,
-            "((555 mm / 2) + 13.5 mm)"
+            "((555 mm / 2) - 13.5 mm)"
           ],
           [
             0.0,
@@ -6442,7 +6395,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 174,
+        "occurrence": 171,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6476,7 +6429,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 175,
+        "occurrence": 172,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -6510,7 +6463,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 151,
+        "occurrence": 148,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -6524,7 +6477,7 @@
             0,
             1,
             0,
-            "(555 mm / 2)"
+            "((555 mm / 2) - 27 mm)"
           ],
           [
             0,
@@ -6545,7 +6498,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 158,
+        "occurrence": 155,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -6611,7 +6564,7 @@
             ]
           },
           {
-            "occurrence": 158,
+            "occurrence": 155,
             "translate": [
               0,
               -180,
@@ -6627,7 +6580,7 @@
             ]
           },
           {
-            "occurrence": 171,
+            "occurrence": 168,
             "translate": [
               0,
               -220,
@@ -6667,7 +6620,7 @@
             ]
           },
           {
-            "occurrence": 172,
+            "occurrence": 169,
             "translate": [
               -230,
               145,
@@ -6683,7 +6636,7 @@
             ]
           },
           {
-            "occurrence": 173,
+            "occurrence": 170,
             "translate": [
               0,
               180,
@@ -6707,7 +6660,7 @@
             ]
           },
           {
-            "occurrence": 174,
+            "occurrence": 171,
             "translate": [
               0,
               260,
@@ -6715,7 +6668,7 @@
             ]
           },
           {
-            "occurrence": 175,
+            "occurrence": 172,
             "translate": [
               0,
               260,
@@ -6723,7 +6676,7 @@
             ]
           },
           {
-            "occurrence": 151,
+            "occurrence": 148,
             "translate": [
               0,
               310,
