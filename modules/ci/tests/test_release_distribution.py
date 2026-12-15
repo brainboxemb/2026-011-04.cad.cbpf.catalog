@@ -113,6 +113,17 @@ class DistributionTests(unittest.TestCase):
                          f"{self.first}\trefs/tags/cad-box-v1.0.0")
         self.assertEqual(self.git("status", "--porcelain"), "")
 
+    def test_automatic_distribution_requires_published_package_history(self):
+        main = self.git("rev-parse", "main")
+        with self.assertRaisesRegex(ReleaseError, "not in published package history"):
+            distribute(repo=self.repo, owner="box", version="1.0.0",
+                       service=self.service, expected_release=main)
+        self.assertEqual(self.service.calls, [])
+        self.assertEqual(self.git("ls-remote", "--tags", "origin"), "")
+        result = distribute(repo=self.repo, owner="box", version="1.0.0",
+                            service=self.service, expected_release=self.second)
+        self.assertEqual(result["commit"], self.first)
+
     def test_interrupted_upload_can_resume_without_new_tag_or_release(self):
         self.service.fail_upload = True
         with self.assertRaisesRegex(RuntimeError, "interrupted"):
@@ -169,7 +180,7 @@ class DistributionWorkflowTests(unittest.TestCase):
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         self.assertEqual(workflow["concurrency"]["group"], "cad-stable-release")
         self.assertFalse(workflow["concurrency"]["cancel-in-progress"])
-        self.assertEqual(set(workflow["jobs"]), {"distribute"})
+        self.assertEqual(set(workflow["jobs"]), {"distribute", "refresh-pages"})
         job = workflow["jobs"]["distribute"]
         self.assertEqual(job["permissions"], {"contents": "write"})
         for guard in ("github.event_name == 'workflow_dispatch'", "github.ref == 'refs/heads/main'",
@@ -178,3 +189,8 @@ class DistributionWorkflowTests(unittest.TestCase):
             self.assertIn(guard, job["if"])
         self.assertIn("cad_model_ci.release_distribution", str(job["steps"]))
         self.assertNotIn("cad_model_ci.release_publish", str(job["steps"]))
+        refresh = workflow["jobs"]["refresh-pages"]
+        self.assertEqual(refresh["needs"], "distribute")
+        self.assertIn("needs.distribute.result == 'success'", refresh["if"])
+        self.assertEqual(refresh["permissions"], {"contents": "read", "actions": "write"})
+        self.assertIn("gh workflow run pages.yml", str(refresh["steps"]))
