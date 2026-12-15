@@ -1,0 +1,58 @@
+name: Release model diagnostic
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - '.github/workflows/release-model-diagnostic.yml'
+      - 'modules/ci/src/cad_model_ci/release_publish.py'
+permissions:
+  contents: read
+jobs:
+  local-release:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'issue/492-release-workflow'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Validate and publish only to a disposable local Git repository
+        env:
+          PYTHONPATH: modules/ci/src:modules/build/src
+        run: |
+          set -euo pipefail
+          main=$(git ls-remote --heads origin refs/heads/main | cut -f1)
+          build=$(git ls-remote --heads origin refs/heads/build | cut -f1)
+          git fetch --no-tags origin "$main" "$build"
+          local_remote="$RUNNER_TEMP/release-local.git"
+          git init --bare "$local_remote"
+          git remote remove origin
+          git remote add origin "$local_remote"
+          test "$(git remote get-url --push origin)" = "$local_remote"
+          git push origin "$main:refs/heads/main" "$build:refs/heads/build"
+          git config user.name "Release diagnostic"
+          git config user.email "release-diagnostic@example.invalid"
+          git ls-remote --heads origin > "$RUNNER_TEMP/refs-before"
+          args=(--repo . --expected-main "$main" --owner simple-mft-assembly --version 1.0.0)
+          selection=$(python -m cad_model_ci.release_publish "${args[@]}" --prepare)
+          echo "$selection"
+          test "$(jq -er '.source_sha' <<< "$selection")" = "$main"
+          selected_build=$(jq -er '.build_sha' <<< "$selection")
+          git ls-remote --heads origin > "$RUNNER_TEMP/refs-after-preflight"
+          cmp "$RUNNER_TEMP/refs-before" "$RUNNER_TEMP/refs-after-preflight"
+          first=$(python -m cad_model_ci.release_publish "${args[@]}" --expected-build "$selected_build" --publish)
+          retry=$(python -m cad_model_ci.release_publish "${args[@]}" --expected-build "$selected_build" --publish)
+          test "$first" = "$retry"
+          test "$(git rev-list --parents -n 1 "$first")" = "$first"
+          git ls-remote --heads origin | grep -v 'refs/heads/release$' > "$RUNNER_TEMP/refs-after"
+          cmp "$RUNNER_TEMP/refs-before" "$RUNNER_TEMP/refs-after"
+          prefix="models/simple-mft-assembly/1.0.0"
+          git show "$first:$prefix/manifest.json" | jq '{owner,version,channel,source_commit,build_commit,source_owners,files: (.files | length),qualification_verification}'
+          git ls-tree -r --name-only "$first" | wc -l
+          echo "Local-only release commit: $first"
+          test "$(git status --porcelain)" = ""
