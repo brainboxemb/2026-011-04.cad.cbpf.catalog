@@ -1,6 +1,6 @@
 # Change 0181 — Independent CAD model releases (EXP)
 
-Status: implementation candidate; qualification pending. Controlling issue: [#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492).
+Status: read-only assembly accepted on EXP; publication candidate pending qualification. Controlling issue: [#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492).
 
 ## Objective
 
@@ -68,3 +68,25 @@ PYTHONPATH=modules/build/src python -m cad_model_build.release \\
 ```
 
 A temporary read-only PR workflow qualifies the actual fixture, retries assembly and attempts an independent full CAD rebuild from a clean copy of the package, checking the recorded runtime image identity. Normal EXP CI also runs the real-Git synthetic tests. The historical fixture has no tracked root license and no project descriptor; neither is invented. Public redistribution rights and a current Remote project descriptor remain separate decisions. The diagnostic workflow will not be transferred to DEV. No release ref or production output is written by this implementation.
+
+## Accepted assembly checkpoint
+
+PR [#493](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/493) merged to EXP at `d21174a5d21fba3d250c3ee54fb1666a2f0a1c75`. Exact PR CI [49573378380](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49573378380) passed all five module suites (543 tests discovered, one skipped, including nine release tests) and one full CAD variant. The read-only fixture run [49573378656](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49573378656) successfully assembled the exact accepted package twice, then rebuilt it in a separate clean checkout with full verification and the same runtime image ID. Total build pipeline: 18.39 s; container phase including CAD build and verification: 10.62 s. Artifact 16896093676 contains the package and rebuild evidence. Ordinary accepted EXP CI 49573950092 passed. No release ref was created at that checkpoint.
+
+## Explicit experimental publication
+
+The second checkpoint adds a manual `cad_model_build.release_publish` command, restricted to origin/release-exp. It requires the exact source and build commits to be ancestors of the advertised origin/exp and origin/build refs. The publisher builds a separate Git index, creates a clean parentless initial release commit (or appends to the previous release commit), and uses one non-forced explicit refspec. It never writes the normal checkout's index or any other source/build/Pages ref. An identical version is a no-op; differing content at the same version, an unrelated existing release ref, mirrored remote or lost provenance fails closed.
+
+The EXP CI pilot adds a separate write job only for a newly committed explicit `release-request.yml` at the exact accepted EXP dispatch SHA. The normal PR gate is read-only. The ordinary accepted EXP build must pass first; no normal source-only commit, PR, push, DEV or MAIN build can request a release. The file is the explicit authorization, not the build itself. An unchanged request on a later commit is ignored. Retrying the same exact accepted request is idempotent. This is an experimental request mechanism, not the final production release approval interface.
+
+Example request (not yet committed at this checkpoint):
+
+```yaml
+schema: 1
+owner: bolted-flange
+version: 0.1.0-exp.1
+source_sha: 6cf99228adae1311e871c209b8901f0963211efc
+build_sha: cd1a42acda67eb6d59b82f6a38efc4738bb30535
+```
+
+Real-Git bare-remote tests must prove a parentless initial release, append-only updates, identical retry, unchanged other refs and input checkout, version collision rejection, unaccepted build rejection, request freshness, and rejection of unrelated existing release branches. Only after these tests and ordinary EXP acceptance may the separate request be committed and the actual isolated release branch published. No production release branch or website change is authorized.
