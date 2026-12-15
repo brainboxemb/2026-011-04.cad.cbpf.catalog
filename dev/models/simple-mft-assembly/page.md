@@ -1,25 +1,34 @@
-## MFT support layout
+## A compact MFT with a full-width fence
 
-The 805 × 555 mm worktop and 195 mm right extension form a 1000 mm wide surface.
-Two linked 1000 mm rails and a separate 519 mm left rail support the underside
-at Z=0. The long rails start 18 mm to the right of the original worktop left edge
-to accommodate the cross rail, so their right ends extend 18 mm past the extension.
-All three C-openings face outward and both long punch sequences run along +X.
+The aim is to turn the perforated MFT top into a one-metre work surface for positioning and cutting sheet material. The rear fence provides a straight reference edge, and an adjustable stop makes repeated positioning possible.
 
-Each rail uses the length-driven component: a profile is included only when
-its complete outline fits the stock. The two 1000 mm rails each have 40
-openings; the 519 mm left rail has 21 (11 round, 5 longitudinal slots and
-5 transverse slots). The historical STEP contains only four openings on
-the left rail; the current model includes the other seventeen. The bench
-dog uses its current Installed geometry and approved logo; no mechanical
-motion is claimed.
+### Worktop and support rails
 
-## Installed left corners
+A 195 mm extension sits alongside the original 805 mm worktop. Two standard steel rails run underneath, with their channels facing outward for mounting accessories.
 
-The existing two-rail corner design is reused at both left intersections:
-one bracket and one retaining insert per corner. The upper set is rotated
-−90° about Z. At the upper end of the 519 mm cross rail the pattern is not
-end-symmetric, so its bracket X arm uses 31.5/56.5 mm bolt centres (transverse
-slot and round hole respectively); the long-rail arm remains 12.5/62.5 mm.
-This is a candidate mechanical fit, not a physical load or assembly test.
-There is no right cross rail in the current layout, hence no right corners.
+The left side uses two identical short rail sections so the standard hole pattern can be retained. A printed coupler supports both sections from below, just like the corner brackets, without obstructing the channel. Two further printed brackets support the joint between the worktop and its extension.
+
+### Fence and sliding stop
+
+The rear fence is made from a standard one-metre M8 rail, resting directly on the MDF. Three printed hooks attach it to the rear support rail. The front lip remains free for a sliding stop, which clamps using an ordinary M8 square nut and thumb screw.
+
+### Low end beneath the saw guide
+
+The last 200 mm of the fence is lowered from 18 mm to 6 mm. A printed PETG cap covers the cut steel edges and continues the reference face at a height of 8 mm. The cap extends 50 mm into the full-height profile and is held with double-sided tape.
+
+The fence ends just inside the right edge of the saw guide, rather than extending into the intended cutting area. In this concept, that requires a left overhang of approximately 96 mm.
+
+| Key dimension | Value |
+| --- | ---: |
+| Work surface | 1000 × 555 × 18 mm |
+| Steel rail section | 27 × 18 mm |
+| Rear fence | 1000 mm |
+| Full-height / low section | 800 / 200 mm |
+| Finished low section height | 8 mm |
+| Printed cap | 250 mm, including 50 mm insertion |
+
+### Prototype status
+
+The guide is shown raised for clearance review. The nominal 5 mm setback from its right edge is not a verified blade clearance. Before cutting, confirm the actual blade path, workpiece support and resistance of the three hook connections to longitudinal slip. Print fit and fastening strength also remain to be tested.
+
+The detailed parts list, assembly sequence and hardware choices are retained with the model source in `verify/prototype-notes.md`; independent geometry requirements remain in `verify/verification.md`.
