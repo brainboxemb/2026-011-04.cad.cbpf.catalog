@@ -1,0 +1,36 @@
+{{ $owner := .owner }}
+{{ $variant := .variant }}
+{{ $index := hugo.Data.cad.release_index }}
+{{ with $index }}
+  {{ $commit := .commit }}
+  {{ $releases := index .owners $owner }}
+  {{ with $releases }}
+    <section class="cad-panel cad-model-releases" data-cad-release-owner="{{ $owner }}">
+      <h2 class="cad-section-title">Releases</h2>
+      <p>Published model versions are independent of the current development files.</p>
+      {{ range . }}
+        {{ $release := . }}
+        {{ $base := printf "https://github.com/%s" site.Params.cadSourceRepository }}
+        {{ $tree := printf "%s/tree/%s/%s" $base $commit .path }}
+        <div class="cad-section">
+          <h3 class="cad-section-subtitle">Version {{ .version }}</h3>
+          <div class="cad-links">
+            <a href="{{ $tree }}">Release package</a>
+            <a href="{{ $tree }}/source">Source</a>
+            {{ if $variant }}
+              {{ with $downloads := index .variants $variant }}
+                {{ range $ext := slice "sc" "step" "stl" }}
+                  {{ with index $downloads $ext }}
+                    <a href="{{ printf "https://raw.githubusercontent.com/%s/%s/%s/%s" site.Params.cadSourceRepository $commit $release.path . }}" download>Download {{ upper $ext }}</a>
+                  {{ end }}
+                {{ end }}
+              {{ else }}
+                <span class="cad-muted">This variant is not included in this release.</span>
+              {{ end }}
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
+    </section>
+  {{ end }}
+{{ end }}
