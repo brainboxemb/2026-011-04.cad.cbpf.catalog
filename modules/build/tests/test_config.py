@@ -316,6 +316,43 @@ qualifications:
                 with self.assertRaises(BuildConfigError):
                     discover_models(repo, load_project(repo))
 
+    def test_variant_artifact_and_snapshot_overrides(self):
+        import yaml
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            write_project(repo)
+            root = repo / "models/box"
+            for name in ("model", "part", "inherited"):
+                write_source(root, f"cbpf/{name}.py")
+            data = {
+                "schema": 1, "id": "box", "builder": "forge",
+                "artifacts": {"stl": {"quality": "fine"}},
+                "snapshots": [{"name": "exploded.png", "exploded_view": "Review"}],
+                "variants": [
+                    {"id": "box", "source": "cbpf/model.py", "artifacts": []},
+                    {"id": "box-part", "source": "cbpf/part.py",
+                     "artifacts": {"stl": {"chord_mm": .1}}, "snapshots": []},
+                    {"id": "box-inherited", "source": "cbpf/inherited.py"},
+                ],
+            }
+            path = root / "ci.yml"
+            path.write_text(yaml.safe_dump(data))
+            a, b, c = discover_models(repo, load_project(repo))[0].variants
+            self.assertEqual(a.artifacts, ())
+            self.assertIsNone(a.snapshots)
+            self.assertEqual(b.artifacts, ("stl",))
+            self.assertEqual(b.stl_chord_mm, .1)
+            self.assertEqual(b.snapshots, ())
+            self.assertIsNone(c.artifacts)
+            self.assertIsNone(c.snapshots)
+            for key, value in (("artifacts", ["unknown"]),
+                               ("snapshots", [{"name": "model.png"}])):
+                data["variants"][1][key] = value
+                path.write_text(yaml.safe_dump(data))
+                with self.assertRaises(BuildConfigError):
+                    discover_models(repo, load_project(repo))
+                data["variants"][1].pop(key)
+
     def test_variant_snapshot_camera_is_optional(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

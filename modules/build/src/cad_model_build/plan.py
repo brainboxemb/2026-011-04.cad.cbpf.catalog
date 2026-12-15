@@ -117,6 +117,10 @@ def resolve_plan(
         relative_root = model.root.relative_to(repo).as_posix()
         for variant in sorted(model.variants, key=lambda item: item.id):
             target = f"models/{variant.id}"
+            artifacts = model.artifacts if variant.artifacts is None else variant.artifacts
+            quality = model.stl_quality if variant.artifacts is None else variant.stl_quality
+            chord = model.stl_chord_mm if variant.artifacts is None else variant.stl_chord_mm
+            snapshots = model.snapshots if variant.snapshots is None else variant.snapshots
             rows.append(
                 {
                     "id": variant.id,
@@ -140,7 +144,7 @@ def resolve_plan(
                         "step": f"{target}/model.step",
                         "png": f"{target}/model.png" if previews else None,
                         "stl": f"{target}/model.stl"
-                        if "stl" in model.artifacts
+                        if "stl" in artifacts
                         else None,
                     },
                     "drawings": [],
@@ -155,19 +159,19 @@ def resolve_plan(
                                 else {}
                             ),
                         }
-                        for item in model.snapshots
+                        for item in snapshots
                         if previews or item.exploded_view is not None
                     ],
-                    "artifacts": list(model.artifacts),
+                    "artifacts": list(artifacts),
                     "artifact_options": (
                         {
                             "stl": {
-                                "quality": model.stl_quality,
+                                "quality": quality,
                             },
                         }
-                        if model.stl_quality is not None
-                        else {"stl": {"chord_mm": model.stl_chord_mm}}
-                        if model.stl_chord_mm is not None
+                        if quality is not None
+                        else {"stl": {"chord_mm": chord}}
+                        if chord is not None
                         else {}
                     ),
                 }

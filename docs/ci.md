@@ -399,3 +399,28 @@ recomputed/restored feature counts. These are command latencies, not total
 verification times or proof of the physical recomputation scope. Shared
 edit observations are not counted twice. Historical evidence without a
 per-command duration remains unknown; configuration transitions are separate.
+
+### Family variants and individual part exports
+
+A model owner may use `variants` for an assembly and its individual parts.
+Each variant may override the owner's `artifacts` and `snapshots` using the
+same syntax as the owner. Omission inherits the owner setting; `[]` clears
+it. A variant artifact override also replaces its STL quality/chord settings.
+The existing `snapshot.camera` selects its primary view. For example:
+
+```yaml
+variants:
+  - id: example-assembly
+    source: cbpf/model.py
+    artifacts: []
+    snapshots:
+      - name: exploded.png
+        exploded_view: Assembly review
+  - id: example-part
+    source: cbpf/parts/part.py
+    artifacts: [stl]
+    snapshots: []
+```
+
+This produces separate editable SC, STEP and PNG files for both targets,
+and an STL for the part without applying the assembly's exploded view to it.
