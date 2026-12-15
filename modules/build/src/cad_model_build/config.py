@@ -51,6 +51,10 @@ class ModelVariant:
     source: Path
     snapshot_camera: dict[str, object] | None = None
     qualification_only: bool = False
+    artifacts: tuple[str, ...] | None = None
+    stl_quality: str | None = None
+    stl_chord_mm: float | None = None
+    snapshots: tuple[SnapshotSpec, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -342,9 +346,9 @@ def _variant_list(
     local_ids: set[str] = set()
     for index, item in enumerate(raw):
         if (not isinstance(item, dict) or not {"id", "source"} <= set(item)
-                or set(item) - {"id", "source", "snapshot"}):
+                or set(item) - {"id", "source", "snapshot", "snapshots", "artifacts"}):
             raise BuildConfigError(
-                f"{field}[{index}] must contain id and source, optionally snapshot: {path}"
+                f"{field}[{index}] must contain id and source, optionally snapshot, snapshots and artifacts: {path}"
             )
         variant_id = item.get("id")
         if not isinstance(variant_id, str) or not _ID.fullmatch(variant_id):
@@ -358,8 +362,13 @@ def _variant_list(
             raise BuildConfigError(
                 f"variant source does not exist: {model_root / source}"
             )
-        result.append(ModelVariant(variant_id, source, _primary_snapshot_camera(item, path),
-                                   qualification_only=field == "qualifications"))
+        artifacts, quality, chord = _artifacts(item, path) if "artifacts" in item else (None, None, None)
+        result.append(ModelVariant(
+            variant_id, source, _primary_snapshot_camera(item, path),
+            qualification_only=field == "qualifications",
+            artifacts=artifacts, stl_quality=quality, stl_chord_mm=chord,
+            snapshots=_snapshots(item, path) if "snapshots" in item else None,
+        ))
 
     return tuple(result)
 
