@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implementation candidate |
+| Status | Workflow candidate verified; permanent integration pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Provide an explicit manual workflow for production model releases |
 | Issue | [#492 — Model releases](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) |
@@ -66,3 +66,9 @@ A newer MAIN source or changed MAIN output must reject an in-flight request. Exi
 - [ ] Owner to select the first production model/version when the workflow is live.
 - [ ] Add release navigation to the catalog site and durable ZIP downloads.
 - [ ] Confirm administrative protection against force-push and deletion of the release ref.
+
+## Evidence
+
+Change 0185 merged as #503 and passed permanent DEV build 49627844771 and qualification 49627865693. Change 0184 merged as #504 after exact refreshed CI 49628083360 passed. The original #499 was closed because shared planning changes conflicted; its code was preserved. The permanent 0184 gates remain independent.
+
+[PR #505](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/505): CI 49628695323 passed 194 CI tests, including the three new workflow and preflight checks. Follow-up CI 49628806230 passed. [Diagnostic 49628806414](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49628806414) used current MAIN `9a1258bdf05388808cf444eee2e3012fa6c37ab4` and selected canonical build `551ab0dc748f4f8d3f2bb6698cd7046b688fd890`. It published Simple MFT 1.0.0 only to a disposable local bare Git repository. The package contained nine model owners and 414 files, including its manifest. Full qualification evidence passed validation. The first commit had no parents; identical retry returned the same commit, preflight did not write, and all sibling refs and the checkout remained unchanged. The diagnostic used a read-only GitHub token and removed the GitHub origin before any push. The actual production release branch was not created. Remove the diagnostic workflow before integration.
