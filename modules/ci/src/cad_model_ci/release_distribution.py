@@ -142,11 +142,25 @@ def _verify_asset(service, tag, archive, release):
             raise ReleaseError("downloaded release ZIP differs from expected bytes")
 
 
-def distribute(*, repo, owner, version, service):
+def distribute(*, repo, owner, version, service, expected_release=None):
     """Publish only a ZIP of an existing package; retry incomplete drafts safely."""
     _check_remote(repo)
     with tempfile.TemporaryDirectory(prefix="cad-release-distribution-") as tmp:
         commit, archive = archive_package(repo, owner, version, Path(tmp))
+        if expected_release is not None:
+            if not re.fullmatch(r"[0-9a-f]{40}", expected_release):
+                raise ReleaseError("expected release requires an exact commit SHA")
+            _ensure_commit(repo, expected_release)
+            tip = _remote_tip(repo)
+            if tip is None or any(subprocess.run(
+                    ["git", "-C", str(repo), "merge-base", "--is-ancestor", a, z],
+                    capture_output=True).returncode for a, z in
+                    ((commit, expected_release), (expected_release, tip))):
+                raise ReleaseError("expected release is not in published package history")
+            prefix = _prefix(owner, version)
+            if (_git(repo, "rev-parse", "--verify", f"{expected_release}:{prefix}")
+                    != _git(repo, "rev-parse", "--verify", f"{commit}:{prefix}")):
+                raise ReleaseError("expected release package tree differs")
         tag = f"cad-{owner}-v{version}"
         ensure_tag(repo, tag, commit)
         release = service.find(tag)
@@ -177,13 +191,15 @@ def main(argv=None):
     parser.add_argument("--repository", required=True)
     parser.add_argument("--owner", required=True)
     parser.add_argument("--version", required=True)
+    parser.add_argument("--expected-release")
     args = parser.parse_args(argv)
     service = GitHubReleaseService(args.repository)
     origin = _git(args.repo, "remote", "get-url", "origin").decode().strip()
     if origin.removesuffix(".git").casefold() != f"https://github.com/{args.repository}".casefold():
         raise ReleaseError("GitHub release repository does not match origin")
     print(json.dumps(distribute(repo=args.repo, owner=args.owner,
-                                version=args.version, service=service), sort_keys=True))
+                                version=args.version, service=service,
+                                expected_release=args.expected_release), sort_keys=True))
     return 0
 
 
