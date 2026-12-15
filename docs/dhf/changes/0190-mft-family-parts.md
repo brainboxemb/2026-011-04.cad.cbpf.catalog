@@ -1,8 +1,8 @@
-# Change 0187 — Own the individual MFT parts in the assembly family
+# Change 0190 — Own the individual MFT parts in the assembly family
 
 | Field | Value |
 | --- | --- |
-| Status | Maintainer-approved implementation |
+| Status | Full MFT CAD verification passed; publication prerequisite open |
 | Author | ChatGPT |
 | Decision | 2026-12-15 |
 | Issue | #501 / PR #502 |
@@ -61,3 +61,41 @@ available; no production model is released by this change.
 Source 3bd3deda, CI 49630094073: 19 of 20 variants passed, including the complete 24-body assembly, all 17 individual parts and their exports, and the fence-stop subassembly. Existing corner/insert/support edit sequences (9/8/14) and all four main assembly edits passed. The corner subassembly failed because the relocated independent helper still used the old directory depth to find the shared folded-rail profile. Correct the helper path from parents[3] to parents[4]; no test limit or CAD geometry changes. Preserve the independent historical comparison. CAD build and verification 124.44 s, total pipeline 136.85 s. The exact artifact 16921338857 is retained for comparison, not a fully qualified family.
 
 The trusted MAIN TEST publisher reconstructs the plan using its own schema parser. It cannot yet parse variant-level artifacts/snapshots. Do not bypass this gate or claim TEST publication. A normal compatible schema integration and MAIN promotion is required before publishing this family candidate. The existing stable site remains unaffected.
+
+## Qualified family result
+
+The corrected candidate c1affda8 passed all 20 full variants in CI 49631130502
+(100.15 s CAD build and verification, 116.37 s pipeline). The corner assembly
+retains its three edits and historical comparison. The complete MFT retains
+all four edits and exploded restoration. The existing corner, insert and
+straight support checks remain intact. The preceding failed run is recorded
+above; the only failure was the moved reference-helper path.
+
+Actual first-run artifact 16921338857 was compared with the accepted
+0eec3549 STEP (artifact 16918839459). All 24 assembly bodies match within
+0.001 mm bounds and 0.01 mm³ Boolean difference in both directions; all
+276 unordered pairs have zero positive-volume overlap. For each of the 17
+standalone parts, transform its exported STEP from its standalone frame to
+the installed frame. Sixteen have zero measured Boolean difference; the
+worktop has a maximum 0.005478 mm³ numerical difference, below the 0.01 mm³
+limit. All 17 STL meshes are single connected, watertight, consistently
+oriented and positive-volume. Mesh bounds differ from STEP by less than
+0.15 mm and mesh volume by less than 2%. The eight MFT-specific printed
+parts have their intended print face at Z=0. The final successful artifact
+16923515921 has byte-identical STEP DATA records and STL bytes for all 17
+parts and identical assembly STEP DATA records to the checked first export.
+
+The user-facing archive includes 17 folders with SC, STEP, STL and PNG and
+three assembly folders with SC, STEP and PNG. Purchased steel, MDF and the
+installed dog meshes are reference geometry. Use the existing free-state
+generic dog model for printing. No physical or production approval.
+
+Change 0187 was independently assigned to release navigation on DEV.
+Rename this unmerged migration to 0190 and retain all history. Change 0189
+is the separate generic schema prerequisite in PR #508; its test-only
+request initially included an invalid CAD verification mode. Corrected
+8651c96b passed module CI 49631702122. It must reach MAIN before trusted
+TEST publication can reconstruct this family's exact plan. Refresh this
+branch to DEV b34cbeba, preserving the concurrent release navigation code.
+No CAD geometry changes in this evidence update. Do not merge before the
+prerequisite and maintainer acceptance.

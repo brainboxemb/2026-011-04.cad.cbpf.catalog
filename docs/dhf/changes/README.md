@@ -209,6 +209,8 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Let the owner publish an individual CAD model version | [0186-manual-model-publication.md](0186-manual-model-publication.md) |
 
+| Show published model versions on catalog pages | [0187-catalog-release-navigation.md](0187-catalog-release-navigation.md) |
+
 | Support the lowered MFT fence from the outside | [0188-mft-cut-line-support.md](0188-mft-cut-line-support.md) |
 
-| Own and export individual MFT family parts | [0187-mft-family-parts.md](0187-mft-family-parts.md) |
+| Own and export individual MFT family parts | [0190-mft-family-parts.md](0190-mft-family-parts.md) |

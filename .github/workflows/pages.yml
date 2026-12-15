@@ -50,6 +50,11 @@ jobs:
           hugo-version: "0.169.0"
           extended: true
 
+      - name: Test release navigation with Hugo
+        env:
+          PYTHONPATH: modules/pages/src
+        run: python -m unittest discover -s modules/pages/tests -p test_releases.py
+
       - name: Resolve Pages verification route
         id: candidate
         env:
@@ -73,6 +78,7 @@ jobs:
           --scope "${{ steps.candidate.outputs.scope }}"
           --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           --source-repository "${{ github.repository }}"
+          --include-releases
 
   assemble:
     name: pages-build
@@ -118,6 +124,7 @@ jobs:
           --destination build/pages/site
           --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           --source-repository "${{ github.repository }}"
+          --include-releases
 
       - name: Publish Pages branch
         env:
