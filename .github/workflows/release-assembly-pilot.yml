@@ -38,7 +38,7 @@ jobs:
       - name: Reproduce all packaged models with full verification
         run: |
           package="$RUNNER_TEMP/assembly-release/models/simple-mft-assembly/0.1.0-exp.1"
-          jq '{source_owners,public_variants,component_variants,internal_qualification_cases,build_verification,qualification_verification}' "$package/manifest.json"
+          jq '{source_owners,public_variants,component_variants,internal_qualification_cases,build_verification,qualification_verification,files: (.files | length),bytes: ([.files[].bytes] | add),copied_files: ([.files | keys[] | select(startswith("source/") or startswith("build/") or startswith("evidence/"))] | length)}' "$package/manifest.json"
           cp -a "$package/source" "$RUNNER_TEMP/release-reproduction"
           cd "$RUNNER_TEMP/release-reproduction"
           git init -b main
