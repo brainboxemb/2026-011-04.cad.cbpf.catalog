@@ -112,7 +112,7 @@ def _pins(project):
     return {"forge": forge, "solidcraft": solidcraft}
 
 
-def _load_evidence(build, project, owner, scratch, source_sha):
+def _load_evidence(build, project, owner, inventory, scratch, source_sha):
     scope = project.experimental_branch
     for name in ("build-plan.json", "host-performance.json"):
         build.copy(f"{scope}/{name}", scratch / name)
@@ -138,8 +138,13 @@ def _load_evidence(build, project, owner, scratch, source_sha):
                 or row.get("built_source_sha") != source_sha
                 or row.get("built_toolchain") != _pins(project)
                 or row.get("source") != (owner.root / variant.source).relative_to(
-                    scratch.parent / "inventory").as_posix()
-                or row.get("dependencies") != list(owner.dependencies)):
+                    inventory).as_posix()
+                or row.get("root") != owner.root.relative_to(inventory).as_posix()
+                or row.get("dependencies") != list(owner.dependencies)
+                or row.get("execution_dependencies") != list(
+                    owner.dependencies if owner.execution_dependencies is None
+                    else owner.execution_dependencies)
+                or row.get("artifacts") != list(owner.artifacts)):
             raise ReleaseError(f"variant provenance mismatch: {row['id']}")
     # EXP publication adds built_toolchain and sorts rows. A single owner's
     # original full plan has the same ID order. Undo only that known change,
@@ -152,8 +157,9 @@ def _load_evidence(build, project, owner, scratch, source_sha):
         require_completed_build(scratch, original)
     except ValueError as exc:
         raise ReleaseError("published EXP plan cannot be bound to completed build") from exc
-    digest = report.get("runtime_image", {}).get("id", "")
-    if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+    runtime = report.get("runtime_image")
+    digest = runtime.get("id", "") if isinstance(runtime, dict) else ""
+    if not isinstance(digest, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
         raise ReleaseError("missing observed runtime image digest")
     return plan, report
 
@@ -170,6 +176,14 @@ def _copy_sources(snapshot, project, models, inventory, target):
     paths.update(snapshot.below((project.modules_root / "build").as_posix()))
     paths.update(path for path in snapshot.entries
                  if "/" not in path and re.match(r"(?i)^(license|copying|notice)([._-]|$)", path))
+    if not snapshot.below((project.modules_root / "build").as_posix()):
+        raise ReleaseError("missing pinned build module")
+    # The first pilot has no external watched inputs. Do not silently drop one.
+    for model in models:
+        root = model.root.relative_to(inventory).as_posix()
+        for pattern in model.watch:
+            if pattern != f"{root}/**" and pattern not in paths:
+                raise ReleaseError(f"unsupported external model input: {pattern}")
     for path in sorted(paths):
         snapshot.copy(path, target / path)
 
@@ -191,6 +205,8 @@ def _copy_artifacts(build, scope, rows, target):
             raise ReleaseError(f"missing build artifacts: {sorted(required - paths)}")
         for path in sorted(paths):
             build.copy(f"{scope}/{path}", target / path)
+            if path in required and (target / path).stat().st_size == 0:
+                raise ReleaseError(f"empty build artifact: {path}")
 
 
 def _inventory(root: Path, *, include_manifest=True) -> dict:
@@ -217,7 +233,7 @@ def _write_package(source, build, owner_id, version, package, scratch):
             else model.execution_dependencies) for model in closure):
         raise ReleaseError("pilot does not support dependencies requiring generated build inputs")
     evidence = scratch / "evidence"
-    plan, report = _load_evidence(build, project, owner, evidence, source.revision)
+    plan, report = _load_evidence(build, project, owner, inventory, evidence, source.revision)
     _copy_sources(source, project, closure, inventory, package / "source")
     _copy_artifacts(build, project.experimental_branch, plan["models"], package / "build")
     shutil.copytree(evidence, package / "evidence")
@@ -258,7 +274,7 @@ def assemble_release(*, repo: Path, source_sha: str, build_sha: str,
         raise ReleaseError("output must be a real directory outside the input checkout")
     source, build = GitSnapshot(repo, source_sha), GitSnapshot(repo, build_sha)
     parent = output / "models" / owner_id
-    if parent.resolve() != parent:
+    if parent.resolve() != parent or repo.is_relative_to(parent):
         raise ReleaseError("unsafe destination path")
     parent.mkdir(parents=True, exist_ok=True)
     target = parent / version
