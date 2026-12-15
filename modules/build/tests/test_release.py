@@ -1,0 +1,169 @@
+"""Real Git witnesses for EXP package assembly and negative release gates."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+from cad_model_build.config import discover_models, load_project
+from cad_model_build.plan import plan_digest, resolve_plan
+from cad_model_build.release import assemble_release, ReleaseError
+from test_config import write_project, write_source
+
+
+class ReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+        self.repo = self.root / "repo"
+        self.repo.mkdir()
+        self.git("init", "-b", "exp")
+        self.git("config", "user.name", "Release Test")
+        self.git("config", "user.email", "release@example.invalid")
+        write_project(self.repo)
+        group = self.repo / "models/basic"
+        group.mkdir(parents=True)
+        (group / "ci.yml").write_text("schema: 1\nkind: group\npriority: 10\n")
+        for name, dependency, active in (
+            ("leaf", None, False), ("part", "leaf", False),
+            ("assembly", "part", True), ("unrelated", None, False),
+        ):
+            owner = group / name
+            write_source(owner, "cbpf/model.py")
+            config = (f"schema: 1\nid: {name}\nbuilder: forge\nsource: cbpf/model.py\n"
+                      f"process: {str(active).lower()}\n")
+            if dependency:
+                config += f"dependencies: [{dependency}]\nexecution_dependencies: []\n"
+            (owner / "ci.yml").write_text(config)
+            (owner / "model.yml").write_text(f"title: {name}\n")
+        (self.repo / "LICENSE").write_text("Test license\n")
+        module = self.repo / "modules/build"
+        module.mkdir(parents=True)
+        (module / "pyproject.toml").write_text("# Test build module\n")
+        self.source = self.commit("source")
+        project = load_project(self.repo)
+        models = discover_models(self.repo, project, include_disabled=True)
+        original = resolve_plan(repo=self.repo, project=project, models=models,
+                                selected_ids=("assembly",), namespace="exp",
+                                source_ref="exp", verification="full")
+        self.plan = json.loads(json.dumps(original))
+        self.plan["models"][0]["built_toolchain"] = {
+            key: original[key] for key in ("forge", "solidcraft")
+        }
+        self.report = {
+            "schema": 1, "status": "passed", "source_sha": self.source,
+            "verification": "full", "variant_count": 1,
+            "forge": original["forge"], "solidcraft": original["solidcraft"],
+            "plan_sha256": plan_digest(original),
+            "runtime_image": {"id": "sha256:" + "a" * 64, "repo_digests": []},
+        }
+        self.git("switch", "--orphan", "build")
+        self.scope = self.repo / "exp"
+        self.model = self.scope / "models/assembly"
+        self.model.mkdir(parents=True)
+        for name in ("model.sc", "model.step", "model.png", "solidcraft.json"):
+            (self.model / name).write_bytes(b"fixture:" + name.encode())
+        self.build = self.commit_evidence()
+        self.output = self.root / "release"
+
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-C", str(self.repo), *args], stderr=subprocess.STDOUT,
+        ).decode().strip()
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def commit_evidence(self):
+        (self.scope / "build-plan.json").write_text(json.dumps(self.plan))
+        (self.scope / "host-performance.json").write_text(json.dumps(self.report))
+        return self.commit("build evidence")
+
+    def assemble(self, **overrides):
+        args = dict(repo=self.repo, source_sha=self.source, build_sha=self.build,
+                    owner_id="assembly", version="0.1.0-exp.1", output=self.output)
+        return assemble_release(**{**args, **overrides})
+
+    def test_exact_blobs_transitive_dependencies_and_idempotence(self):
+        package = self.assemble()
+        manifest = json.loads((package / "manifest.json").read_text())
+        self.assertEqual(manifest["source_commit"], self.source)
+        self.assertEqual(manifest["build_commit"], self.build)
+        self.assertEqual(manifest["source_owners"], ["assembly", "leaf", "part"])
+        self.assertEqual(manifest["public_variants"], ["assembly"])
+        for name in ("assembly", "leaf", "part"):
+            path = f"models/basic/{name}/cbpf/model.py"
+            self.assertEqual((package / "source" / path).read_bytes(),
+                             subprocess.check_output(["git", "-C", str(self.repo),
+                                                      "show", f"{self.source}:{path}"]))
+        self.assertFalse((package / "source/models/basic/unrelated").exists())
+        self.assertEqual((package / "build/models/assembly/model.step").read_bytes(),
+                         b"fixture:model.step")
+        self.assertEqual((package / "source/LICENSE").read_text(), "Test license\n")
+        self.assertEqual(self.assemble(), package)
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.build)
+
+    def test_existing_version_is_not_overwritten(self):
+        package = self.assemble()
+        path = package / "build/models/assembly/model.step"
+        path.write_text("changed")
+        with self.assertRaisesRegex(ReleaseError, "already exists"):
+            self.assemble()
+        self.assertEqual(path.read_text(), "changed")
+
+    def test_missing_artifact_rejected_without_package(self):
+        (self.model / "model.step").unlink()
+        bad = self.commit("missing artifact")
+        with self.assertRaisesRegex(ReleaseError, "missing build artifacts"):
+            self.assemble(build_sha=bad)
+        self.assertFalse((self.output / "models/assembly/0.1.0-exp.1").exists())
+
+    def test_failed_or_wrong_completion_rejected(self):
+        for field, value in (("status", "failed"), ("plan_sha256", "0" * 64)):
+            with self.subTest(field=field):
+                old = self.report[field]
+                self.report[field] = value
+                bad = self.commit_evidence()
+                with self.assertRaisesRegex(ReleaseError, "completed build"):
+                    self.assemble(build_sha=bad)
+                self.report[field] = old
+
+    def test_mixed_variant_provenance_rejected(self):
+        self.plan["models"][0]["built_source_sha"] = "0" * 40
+        bad = self.commit_evidence()
+        with self.assertRaisesRegex(ReleaseError, "variant provenance"):
+            self.assemble(build_sha=bad)
+
+    def test_non_experimental_and_path_traversal_rejected(self):
+        for changes in ({"version": "1.0.0"}, {"owner_id": "../assembly"},
+                        {"version": "../1.0.0"}, {"source_sha": "exp"}):
+            with self.subTest(changes=changes), self.assertRaises(ReleaseError):
+                self.assemble(**changes)
+
+    def test_symlink_artifact_rejected(self):
+        path = self.model / "model.step"
+        path.unlink()
+        path.symlink_to("model.sc")
+        bad = self.commit("symlink artifact")
+        with self.assertRaisesRegex(ReleaseError, "not a regular Git file"):
+            self.assemble(build_sha=bad)
+
+    def test_worktree_edits_are_not_packaged(self):
+        (self.model / "model.step").write_text("uncommitted")
+        package = self.assemble()
+        self.assertEqual((package / "build/models/assembly/model.step").read_bytes(),
+                         b"fixture:model.step")
+
+    def test_next_version_preserves_previous_package(self):
+        first = self.assemble()
+        first_manifest = (first / "manifest.json").read_bytes()
+        second = self.assemble(version="0.1.0-exp.2")
+        self.assertNotEqual(first, second)
+        self.assertEqual((first / "manifest.json").read_bytes(), first_manifest)
+
+
+if __name__ == "__main__":
+    unittest.main()
