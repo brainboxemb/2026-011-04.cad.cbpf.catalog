@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Superseded first candidate; corrected external support pending full CAD verification |
+| Status | Corrected external support passed full CAD verification; visual and physical review open |
 | Decision | Maintainer, 2026-12-15 |
 | Issue | #501 |
 | Base | DEV 3e43c057 |
@@ -83,3 +83,25 @@ first C1/C3 dimensions and volumes. Actual baseline STEP plus the corrected
 plate: 24 valid solids, 276 pairs clear, both nominal rail nut envelopes
 clear steel and plate. Contact witness remains 3.642582 mm³. Physical
 hardware and load verification are still open.
+
+
+## Corrected candidate verification
+
+Source 0eec3549 passed full CI 49625681101, artifact 16918839459.
+CAD build and verification: 97.15 s; total pipeline: 114.00 s.
+All four model-specific parameter edits and exploded restoration passed.
+Independent comparison of the actual exported STEP against the preceding
+23 bodies and reconstructed support produced zero measured Boolean delta
+in both directions for every body. All 24 solids are valid; all 276 pairs
+have zero positive-volume overlap. Rear steel contact witness: 3.642582 mm³.
+The locator clears at ±0.25 mm and intersects at ±0.26 mm (0.65 mm³).
+Both nuts clear at nominal and ±1.5 mm longitudinal positions.
+
+Reuse the existing hook hardware as a provisional choice: M8 × 20 bolts,
+16 mm outside-diameter washers of 1.4–1.8 mm thickness and nominal
+21 × 14 × 4 mm rail nuts. All four sampled mounting stacks and simplified
+outward driver envelopes clear the actual STEP. Nominal bolt extension
+beyond the nut is 0.95–1.35 mm. No thread, tightening torque, combined
+manufacturing tolerance or strength qualification is claimed. The
+independent reference script now retains these additional checks.
+The public geometry and design story are unchanged.

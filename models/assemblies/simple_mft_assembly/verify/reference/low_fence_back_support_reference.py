@@ -40,12 +40,39 @@ def check_parts(parts):
     rear, = [p for p in parts if abs(p.Volume()-78332.40894815483)<.05
              and p.BoundingBox().ymin>0]
     assert abs(overlap(support.translate((0,-.01,0)),steel)-3.6425817238535205)<.001
+    for dz in (-.25, .25):
+        assert overlap(support.translate((0,0,dz)),rear)<1e-5
+    for dz in (-.26, .26):
+        assert overlap(support.translate((0,0,dz)),rear)>.01
     for x in (421.1,471.1):
         for dx in (-1.5,0,1.5):
             nut = cq.Solid.makeBox(21,4,14,cq.Vector(x+dx-10.5,272.25,-20.5))
             assert overlap(support,nut)<1e-5
             assert overlap(rear,nut)<1e-5
-    print("24 valid solids, 276 pairs clear; steel contact and nut corridors verified.")
+    check_hardware(parts)
+    print("24 valid solids, 276 pairs clear; steel contact, locator, nut and hardware envelopes verified.")
+
+
+def check_hardware(parts):
+    """Check simplified envelopes, not actual threads or fastener strength."""
+    for x in (421.1,471.1):
+        for thickness in (1.4,1.8):
+            def cylinder(radius, length, y):
+                return cq.Solid.makeCylinder(radius,length,
+                    cq.Vector(x,y,-13.5),cq.Vector(0,1,0))
+            washer = cylinder(8,thickness,289.5).cut(
+                cylinder(4.2,thickness,289.5))
+            shank = cylinder(4,20,289.5+thickness-20)
+            head = cylinder(7,5,289.5+thickness)
+            nut = cq.Solid.makeBox(21,4,14,
+                cq.Vector(x-10.5,272.25,-20.5)).cut(cylinder(4,4,272.25))
+            hardware = [washer,shank,head,nut]
+            assert all(overlap(p,q)<1e-5 for p in hardware for q in parts)
+            assert all(overlap(p,q)<1e-5 for p,q in combinations(hardware,2))
+            tool = cylinder(8,30,289.5+thickness+5)
+            assert all(overlap(tool,q)<1e-5 for q in parts)
+            protrusion = 272.25-(289.5+thickness-20)
+            assert .94 < protrusion < 1.36
 
 
 def compare(expected, actual):

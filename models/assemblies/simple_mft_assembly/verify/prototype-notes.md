@@ -55,6 +55,7 @@ list. No tightening torque or load rating has been established.
 | Left joint, outer stations ±47 mm | 2 × M8 × 20 low-profile button-head bolts, 2 nuts, 4 plain M8 washers |
 | Left joint, inner stations ±22 mm | 2 × M6 × 16 low-profile button-head bolts, 2 nuts, 4 plain M6 washers |
 | Rear hooks | 3 × M8 × 20 bolts, 3 plain M8 washers, 3 compatible 21 × 14 × 4 mm M8 rail nuts |
+| Low fence back support | 2 × M8 × 20 bolts, 2 plain M8 washers, 2 compatible 21 × 14 × 4 mm M8 rail nuts |
 | Sliding stop | 1 × M8 × 16 thumb screw and 1 × DIN 557 M8 square nut, flat bearing face towards the rail |
 
 Corner, seam-support and wood-fastening hardware is not finalised.
@@ -157,4 +158,4 @@ checked with the intended saw and guide.
 
 ## Low fence back support
 
-The external plate fits on the rear support rail, in the same orientation as the three tall hooks. Its 100 mm width backs the low steel fence; its top finishes at the 6 mm steel cut height rather than covering the cap. The 12 mm web has two M8 clearance holes spaced 50 mm apart. Three locating ridge segments leave two 24 mm sliding-nut corridors. Print on the broad outside face. Check actual bolts, washers, sliding nuts, driver access, print fit and the rear contact before use. This is not a longitudinal stop. No metal hardware is modeled at the new bracket; actual blade envelope and retention remain open.
+The external plate fits on the rear support rail, in the same orientation as the three tall hooks. Its 100 mm width backs the low steel fence; its top finishes at the 6 mm steel cut height rather than covering the cap. The 12 mm web has two M8 clearance holes spaced 50 mm apart. Three locating ridge segments leave two 24 mm sliding-nut corridors. Print on the broad outside face. The proposed M8 × 20 bolts use 16 mm outside-diameter washers, 1.4–1.8 mm thick. Simplified CAD envelopes leave 0.95–1.35 mm beyond each nominal nut and clear an outward driver envelope; actual thread engagement and tool use remain untested. Check actual bolts, washers, sliding nuts, driver access, print fit and the rear contact before use. This is not a longitudinal stop. No metal hardware is modeled at the new bracket; actual blade envelope and retention remain open.
