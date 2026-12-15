@@ -1,6 +1,6 @@
 {{ $owner := .owner }}
 {{ $variant := .variant }}
-{{ $index := site.Data.cad.release_index }}
+{{ $index := hugo.Data.cad.release_index }}
 {{ with $index }}
   {{ $commit := .commit }}
   {{ $releases := index .owners $owner }}
