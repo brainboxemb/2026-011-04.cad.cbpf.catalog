@@ -237,6 +237,29 @@ class WorkflowBoundaryTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             self.assertNotRegex(text, r"uses: [^\s]+@[0-9a-f]{40}")
 
+    def test_exp_release_requires_explicit_accepted_request_and_separate_write_job(self):
+        import yaml
+        jobs = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())["jobs"]
+        detect = next(step for step in jobs["build"]["steps"]
+                      if step.get("name") == "Detect explicit EXP release request")
+        self.assertIn("github.ref_name == 'exp'", detect["if"])
+        self.assertIn("github.event_name == 'workflow_dispatch'", detect["if"])
+        self.assertIn("inputs.source_sha == github.sha", detect["if"])
+        self.assertIn("--detect", detect["run"])
+        job = jobs["release-exp"]
+        self.assertEqual(job["needs"], "build")
+        for guard in ("needs.build.outputs.release_requested == 'true'",
+                      "github.ref_name == 'exp'", "github.event_name == 'workflow_dispatch'",
+                      "inputs.source_sha == github.sha"):
+            self.assertIn(guard, job["if"])
+        self.assertEqual(job["permissions"], {"contents": "write"})
+        self.assertFalse(job["concurrency"]["cancel-in-progress"])
+        self.assertEqual(job["concurrency"]["group"], "cad-exp-release")
+        self.assertIn("cad_model_build.release_request", str(job["steps"]))
+        self.assertIn("--publish", str(job["steps"]))
+        for name in ("verify", "qualification", "publish-test"):
+            self.assertNotIn("cad_model_build.release_request", str(jobs[name]["steps"]))
+
     def test_merge_workflow_runs_merge_policy_from_source(self):
         text = Path(".github/workflows/merge-policy.yml").read_text(
             encoding="utf-8"
