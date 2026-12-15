@@ -48,3 +48,7 @@ Bolt heads and tools have not been measured. The small circular rail bores retai
 - [ ] Actual fastener and tool dimensions.
 - [ ] Slicer preview with supports disabled and a physical PETG test.
 - [ ] Load, creep and strength in the installed orientation.
+
+## Independent reference evidence
+
+Local CadQuery 2.8.0 checks passed for the nominal state, nine cumulative edited states and the asymmetric Simple MFT upper corner: one valid solid each, all four tool sweeps clear, screw-head insertion clear and a complete 0.1 mm radial witness shell around the screw seat. Nominal volume 59125.989707 mm³; asymmetric 62274.738421 mm³; prior accepted open bracket 49683.073426 mm³. The volume increase is about 19%, not a prediction of printed mass at partial infill. The 6 mm wall edit admits a Ø13 rather than Ø14 bolt tool envelope. A diagnostic 6 mm screw-seat thickness with the cumulative shifted screw center cut away part of the seat; the checked replacement edit is 4.5 mm and retains the complete seat. No tolerance change. The new geometry is authored with public sketch, extrusion, hole pattern, fillet and positioned revolve contracts at the existing pin. Both consumers retain their original reference blobs and all unrelated checks. Slicer executable not available locally; SolidCraft and actual publication are separate pending gates.
