@@ -72,6 +72,17 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(git_head(self.generated), self.build_sha)
         self.assertEqual(self.git(self.repo, "worktree", "list", "--porcelain").count("worktree "), 1)
 
+    def test_one_release_index_is_shared_across_scopes(self):
+        index = {"commit": "a" * 40, "owners": {"box": []}}
+        with (patch("cad_model_pages.assemble.read_release_index", return_value=index) as load,
+              patch("cad_model_pages.assemble.build") as render):
+            assemble(repo=self.repo, build_root=self.generated, destination=self.destination,
+                     base_url="https://example.test/", include_releases=True)
+        load.assert_called_once_with(self.repo)
+        self.assertEqual(len(render.call_args_list), 3)
+        for call in render.call_args_list:
+            self.assertIs(call.kwargs["release_index"], index)
+
     def test_optional_scopes_are_only_rendered_when_present(self):
         self.git(self.generated, "rm", "-r", "test")
         self.git(self.generated, "commit", "-m", "remove review")
