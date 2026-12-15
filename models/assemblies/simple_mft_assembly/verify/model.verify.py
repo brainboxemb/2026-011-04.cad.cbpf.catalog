@@ -252,7 +252,7 @@ def _check_seam_supports(state):
         near(part.minimum[0], 365.5)
         near(part.maximum[0], 440.5)
         near(part.maximum[2], 0)
-        near(part.volume, 56659.442713226425, 0.05)
+        near(part.volume, 56659.98315766949, 0.05)
         part.require_bores([
             *({"axis": "y", "point_mm": [x, 0, 19.5], "radius_mm": 4.25}
               for x in (12.5, 62.5)),
@@ -289,7 +289,7 @@ def _check_original_reference(model: NativeModelProbe) -> None:
     assert len(candidates) == 13 and all(body.closed for body in candidates)
     original_candidates = [b for b in candidates if not any(
         isclose(b.volume_mm3, v, abs_tol=0.05, rel_tol=0)
-        for v in (58804.35659717896, 61953.10531006265, 6544.030830062914, 56659.442713226425)
+        for v in (58804.35659717896, 61953.10531006265, 6544.030830062914, 56659.98315766949)
     )]
     assert len(original_candidates) == 7
     source = Path(__file__).resolve().parents[1] / "cbpf" / "model.py"

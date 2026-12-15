@@ -1,4 +1,6 @@
 """Independent CadQuery 2.8 concept for the MFT right-extension support."""
+from math import hypot
+
 import cadquery as cq
 
 
@@ -11,6 +13,40 @@ def bevel(body, predicate, size):
                           if predicate(e,e.Center(),e.BoundingBox())]).chamfer(size)
 
 
+def plane_bevel(body, outline, height, c, vertical, top):
+    """Intersect the intended equal-setback bevel planes at each corner.
+
+    The outline is counterclockwise. Vertical edges use equal distances
+    along adjoining sides; top edges use a 45-degree plane. Independent
+    prism cuts retain the common plane intersection, without the extra
+    corner clipping introduced by the simultaneous CadQuery chamfer.
+    """
+    for i in vertical:
+        x, y = outline[i]
+        p, q = outline[i-1], outline[(i+1) % len(outline)]
+
+        def setback(a):
+            d = hypot(a[0]-x, a[1]-y)
+            return x+c*(a[0]-x)/d, y+c*(a[1]-y)/d
+
+        tool = cq.Workplane("XY").polyline([
+            (x,y), setback(p), setback(q),
+        ]).close().extrude(height)
+        body = body.cut(tool)
+    for i in top:
+        x, y = outline[i]
+        u, v = outline[(i+1) % len(outline)]
+        d = hypot(u-x, v-y)
+        dx, dy = (u-x)/d, (v-y)/d
+        plane = cq.Plane(origin=(x-100*dx,y-100*dy,0),
+                         xDir=(-dy,dx,0), normal=(dx,dy,0))
+        tool = cq.Workplane(plane).polyline([
+            (-100,height-c-100), (c+100,height+100), (-100,height+100),
+        ]).close().extrude(d+200)
+        body = body.cut(tool)
+    return body
+
+
 def support(length=75, depth=35, wall=5, foot=6, bore=8.5, first=12.5,
             second=None, screw_y=22, driver=14, seat=5, finish=True):
     height, z, shoulder = 27+foot, foot+13.5, 0.3*length
@@ -20,10 +56,11 @@ def support(length=75, depth=35, wall=5, foot=6, bore=8.5, first=12.5,
         (shoulder,depth),(0,wall)]).close().extrude(height)
     feet = box(0,length,-18,0,0,foot)
     if finish:
-        stock = bevel(stock, lambda e,c,b: abs(c.z-height)<1e-7 or (
-            b.zlen>1e-7 and b.xlen<1e-7 and b.ylen<1e-7), 0.8)
-        feet = bevel(feet, lambda e,c,b: c.y<-1e-7 and (
-            abs(c.z-foot)<1e-7 or (b.zlen>1e-7 and b.xlen<1e-7 and b.ylen<1e-7)), 0.8)
+        outline = [(0,0),(length,0),(length,wall),
+                   (length-shoulder,depth),(shoulder,depth),(0,wall)]
+        stock = plane_bevel(stock, outline, height, 0.8, range(6), range(6))
+        feet = plane_bevel(feet, [(0,-18),(length,-18),(length,0),(0,0)],
+                           foot, 0.8, (0,1), (0,1,3))
     body = stock.union(feet)
     if finish:
         body = bevel(body, lambda e,c,b: abs(c.z)<1e-7 and b.zlen<1e-7, 0.8)

@@ -17,7 +17,7 @@ between the two planks has been selected.
 
 | ID | Independent expected result and check |
 |---|---|
-| MS-01 | A single valid closed body, initial reference volume 56659.442713 mm³; bounds (0,−18,0)..(75,35,33). Volume tolerance 0.01 mm³ and dimensional tolerance 0.0001 mm. |
+| MS-01 | A single valid closed body, initial reference volume 56659.983158 mm³; bounds (0,−18,0)..(75,35,33). Volume tolerance 0.01 mm³ and dimensional tolerance 0.0001 mm. |
 | MS-02 | Two clear Ø14 tool envelopes and two unobstructed Ø10.5 screw-head insertions. A continuous 0.1 mm radial witness shell at each actual 90-degree screw seat must remain supported. Check on the independent solid. |
 | MS-03 | Seven independent dimension edits and restorations; compare the saved-model measurements with independent CAD volumes and physical bounds. |
 | MS-04 | Two support occurrences span the worktop seam at rail stations 750..825; round rail holes are at 762.5 and 812.5; independent Boolean intersection with every existing assembly body must have zero positive volume. |

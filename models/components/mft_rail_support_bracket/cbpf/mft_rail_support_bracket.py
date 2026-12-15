@@ -119,7 +119,7 @@ class MFTRailSupportBracket:
         )
 
     def _wood_screw_access(self, body, height):
-        """Keep a continuous 45-degree seats and accessible driver entries."""
+        """Keep continuous 45-degree seats and accessible driver entries."""
         radius = half(self.screwdriver_clearance_diameter_mm)
         head = half(self.mft_screw_head_diameter_mm)
         bore = half(self.mft_screw_diameter_mm)
