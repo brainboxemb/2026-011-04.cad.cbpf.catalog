@@ -202,3 +202,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Prepare complete assembly release packages from MAIN | [0182-release-assemblies.md](0182-release-assemblies.md) |
 
 | Prepare a model release from an explicit owner request | [0183-manual-release-preview.md](0183-manual-release-preview.md) |
+
+| Support the MFT rails below the saw-guide cutting side | [0184-mft-cut-line-support.md](0184-mft-cut-line-support.md) |
