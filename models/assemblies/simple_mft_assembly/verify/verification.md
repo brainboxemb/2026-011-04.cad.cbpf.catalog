@@ -5,6 +5,16 @@ The assembly combines the 805 × 555 mm perforated MDF worktop with a
 two left corner brackets and inserts, two linked seam supports, one low fence back support, one installed FlexBenchDog, a capped rear fence, three saddles and a three-part sliding stop assembly.
 The worktop is centered in XY and its underside defines world Z=0. Its 46 dog holes and eight slots share a 1 mm × 45 degree top lead-in; the installed dog station and existing assembly root parameters are unchanged.
 
+## Assembly hierarchy
+
+The complete MFT has five direct children: Work surface, Support frame,
+Fence, Guide rail and Bench dog. Work surface contains two boards; Support
+frame contains eleven rail and bracket parts. Fence contains the rail, cap,
+three linked saddles, low back support and the three-part Stop assembly.
+Check the parent definitions of all leaves and the occurrence paths through
+the fence and stop. All world positions, linked parts and dimensions below
+remain unchanged.
+
 ## Layout and acceptance
 
 | Component | Nominal position or dimensions |
@@ -150,4 +160,4 @@ They are not current design requirements.
 
 ## Standalone targets
 
-The family contains 17 distinct physical part targets and the complete MFT plus two subassemblies. Each new part has an independent nominal envelope and volume contract in `verify/parts/`. The retained corner, insert, support and corner assembly checks and their immutable references move with their targets. For the saddle, back support, cap and stop, the standalone frame follows the intended print face. Compare exports to the installed occurrence after undoing the standalone pose; do not treat print orientation as a geometry change. Purchased fastener meshes and the installed dog represent reference geometry only. All previous assembly and edit requirements remain in force.
+The family contains 17 distinct physical part targets, the complete MFT and five subassemblies. The work surface, support frame and fence use the same named definitions as the complete MFT. Their standalone contracts use the independent world-space design dimensions translated to their own local datums. Each new part has an independent nominal envelope and volume contract in `verify/parts/`. The retained corner, insert, support and corner assembly checks and their immutable references move with their targets. For the saddle, back support, cap and stop, the standalone frame follows the intended print face. Compare exports to the installed occurrence after undoing the standalone pose; do not treat print orientation as a geometry change. Purchased fastener meshes and the installed dog represent reference geometry only. All previous assembly and edit requirements remain in force.
