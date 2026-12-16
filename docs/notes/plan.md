@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #501 / Change 0189: qualify and promote the backward-compatible variant export/view configuration before the MFT family uses it in TEST publication.
+- #501 / Change 0189: variant export/view configuration accepted on MAIN in #513. MFT #502 is now published on TEST with 20 targets and remains draft until visual acceptance.
 
 - #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, three rear hooks and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. The equivalent developed blank passes all seven affected full CI variants and exact independent geometry comparison; true post-fold trim remains open in CBPF #413. Separate end keepers removed at maintainer request; verify longitudinal slip at the three hook connections, actual blade clearance, print fit and fasteners; no DEV merge before visual review.
 
@@ -94,7 +94,7 @@ owners' `reference/` directories without changing their bytes.
 See [manual.md](../manual.md) for import paths and reference ownership;
 do not duplicate those contracts here.
 
-MAIN has merged S138 via #410; stable publication verification is pending at this checkpoint. DEV S138 permanent ordinary and regression qualification and Pages passed. S139 / SolidCraft 0.61.0 is under qualification (#411 / Change 0133) with the same inventory. EXP separately retains S121 and one active case. TEST is retained historical output.
+MAIN has merged S138 via #410; stable publication verification is pending at this checkpoint. DEV S138 permanent ordinary and regression qualification and Pages passed. S139 / SolidCraft 0.61.0 is under qualification (#411 / Change 0133) with the same inventory. EXP separately retains S121 and one active case. TEST now contains independent active PR reviews; navigate via the title-based index.
 Three real internal geometry variants remain (short M8 stock and two patterned HUB75 representations).
 Latch diagnostic roots and obsolete MFT diagnostic roots have been retired.
 See [migration-history.md](../migration-history.md) for exact acceptance evidence. Issue #72 remains open for
@@ -151,7 +151,7 @@ Unmerged historical PRs and issues are linked in #1.
 
 ## Independent Pages publication
 
-- #514 / Change 0195: transfer the qualified EXP pilot #515 (0194) onto DEV. Render branch-local packages and independent PR reviews. Keep the live publisher unchanged until the integration and cutover gates pass. MFT #502 remains a separate model review. TEST must have a title-based index, remove closed reviews, and reconcile missed cleanup events. Source-branch cleanup remains a separate operation with exact-head protection.
+- #517 / Change 0196: safe automatic source-branch cleanup is accepted. Decide separately whether to retire the two no-PR strict DEV ancestors and how to retain or dispose of the divergent historical branches. Do not delete these under the current policy.
 
 ## CI follow-up (#10)
 
@@ -208,4 +208,3 @@ Direct merge API calls, auto-merge and UI/manual merge fallback are forbidden.
 - Basic / Components / Sub Assemblies / Assemblies taxonomy;
 - metadata-driven Display / MFT grouping.
 
-- #514 / Change 0197: repair missed permanent delivery notifications and blocked review closure after successful live MFT publication. Preserve existing independent renderers and authorization.
