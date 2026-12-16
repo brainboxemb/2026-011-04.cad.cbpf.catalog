@@ -90,3 +90,9 @@ profile-boundary oracle; a matching envelope and volume alone do not
 establish the positions of both channel lips and web. Keep the existing
 CAD limits. This confirms the assumed geometry, not IKEA manufacturing
 dimensions. No fence or mating geometry has been added.
+
+## Owner direction — 16 December 2026
+
+The owner rejected the wooden fence and requested the aluminium rail as the
+workpiece reference directly. Change 0203 explores provisional bottom-mounted
+brackets; physical fit and straightness remain unverified. No permanent integration.

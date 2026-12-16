@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #535 / Change 0202: prototype a separate VIDGA rail reference for a new MFT fence concept. Measure the real extrusion before mating design; keep the current MFT unchanged.
+- #535 / Changes 0202–0203: prototype the VIDGA rail as the direct MFT fence, with bottom-mounted PETG brackets. Provisional fit only; measure real extrusion before acceptance. Keep the existing MFT unchanged.
 
 - #488 / #501: the MFT concept is published on DEV and MAIN (Changes 0178, 0192–0193). Remaining physical work is fit, fastening, longitudinal fence retention and actual blade clearance. CBPF #413 retains the separate true post-fold trim capability request. No manufacturing approval.
 

@@ -236,3 +236,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Remove obsolete MFT owner directories | [0201-retire-mft-owner-stubs.md](0201-retire-mft-owner-stubs.md) |
 
 | Model a provisional VIDGA single-track rail | [0202-vidga-rail-reference.md](0202-vidga-rail-reference.md) |
+
+| Support the VIDGA fence from its lower channel | [0203-vidga-bottom-bracket.md](0203-vidga-bottom-bracket.md) |
