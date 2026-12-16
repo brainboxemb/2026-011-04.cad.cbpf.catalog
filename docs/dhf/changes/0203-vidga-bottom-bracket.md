@@ -173,3 +173,46 @@ The new fence height is provisional. The full-height rail may conflict
 with the saw guide. Stiffness, clamp force, real rail dimensions, hardware
 availability, tightening access and saw clearance still require physical
 verification. Do not use for cutting before those checks.
+
+## Owner rejection of screw fixings — 16 December 2026
+
+The owner rejected the M4 and M8 screw fixings. Remove both screws,
+both nuts and the 8 mm raised seat. No threaded fixing is permitted
+in the fence attachment. Preserve the existing MFT and the VIDGA model.
+
+### Screwless edge-seat candidate
+
+The lower channel must remain accessible without raising the rail or
+cutting the MDF. The rear lip therefore needs a flush bracket support
+outside the board. Place the front 8 mm of the 15 mm section over the
+board; the remaining 7 mm is outside the edge. The entire front bearing
+lip rests directly on the MDF and the rear bearing lip rests on the
+bracket at the same Z datum. This is a new provisional design decision,
+not an assertion that the entire rail width is above the board.
+Full-width direct seating and three bottom-channel attachments would
+require local recesses or another change to the worktop or extrusion.
+
+Use a 60 mm wide bracket, a 12 mm solid spine and two 8 mm reinforcing
+ribs. An integral T-head enters the lower VIDGA slot from an end.
+Its 2.6 mm neck is outside the board and its 12.2 mm head captures
+both aluminium lips. A separate tapered shim between the head and
+the inner web is the proposed longitudinal lock. Fit it while the
+fence is off the table.
+
+Use a separate quarter-turn steel T-key in the lower M8 channel.
+The head is 20 x 10 mm: insert its narrow orientation through the
+15 mm mouth and rotate it 90 degrees inside the nominal 24.5 mm
+cavity. A forked wedge between the outer shoulder and the bracket
+pulls the head against the inner lips. This avoids end access to
+the lower rail. Neither fixing contains a thread or screw.
+The wedge seats are nominal contact geometry; preload, retention,
+rotation path in actual stock, removal and wear require tests.
+
+Verification: rail base at board height, no spacers, all parts closed,
+independent bounds and volumes, all assembly interference checks and
+the 18 to 22 to 18 mm height edit. Check the T-head, lip overlap,
+key insertion envelope and wedge dimensions separately. Confirm
+the installed render and keep the original MFT tree unchanged.
+The rail's unmeasured section and physical strength remain blockers
+to approval. Do not use for cutting before physical retention and
+saw-guide clearance are established.
