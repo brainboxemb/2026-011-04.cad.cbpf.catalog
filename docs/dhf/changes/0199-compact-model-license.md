@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Development candidate |
+| Status | Published on DEV; merged to MAIN; permanent MAIN publication pending |
 | Author | ChatGPT, at maintainer request, 2026-12-16 |
 | Decision | Keep the website focused on the physical model; keep software licensing in the repository |
 | Issue | #492 (license presentation); maintainer feedback on MFT and Mounting Rail M8 |
@@ -57,4 +57,23 @@ Reviewed all 35 owner metadata files and 11 model background files. Updated 35 m
 
 The label is an SPDX identifier in model.yml, with an explicit null available for reference-only models or purchased-part variants. Inherited labels apply only to original catalog-owned design material under the existing repository notice. Do not display a design license on the reference-only guide, panel, tube or simple panel-layout models, nor on the five purchased MFT hardware/stock reference variants. No legal rights, repository notices, release metadata, model source, geometry, verification expectations or toolchain have changed.
 
-The exact Pages candidate must still pass unit tests and full matching-scope site verification. No permanent publication is claimed yet.
+The Pages candidate passed its tests and matching-scope site verification. The results below distinguish the published DEV scope from the pending MAIN publication.
+
+## Delivery checkpoint — 16 December 2026
+
+PR #529 merged as `a74f4ea52245e09e739daa6dbf0bb572ec314a72`.
+The candidate passed 127 Pages tests and the matching renderer. Ordinary DEV
+CI 49779143894 passed 79 baseline cases. Independent DEV run 49779164920
+passed all 79 full cases in 389.08 s of CAD build and verification
+(404.24 s total build pipeline). Pages run 49779909362, publisher
+49780097687 and deployment 49780245734 passed. Inspection of the actual
+DEV pages confirmed the concise text, one compact license label where
+declared, no repeating software license and no label on purchased
+reference hardware.
+
+Promotion #532 reused the complete independent DEV proof. Its 79 baseline
+cases passed in 122.27 s (135.16 s total build pipeline). The MAIN merge
+`b2efe3ecfbdc70eb1af316d9755af13ce4f862e8` was accepted through /merge.
+Permanent MAIN run 49781654885 remains in progress at this checkpoint.
+No geometry source, independent verification, or repository license scope
+changed.

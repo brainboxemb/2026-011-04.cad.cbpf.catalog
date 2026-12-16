@@ -45,8 +45,31 @@ def test_native_assembly_edits(model: NativeModelProbe) -> None:
         _check_low_fence_back_support(state, thickness)
         _check_fence(state, thickness)
         _check_clearance(model)
+    _check_hierarchy(model)
     _check_exploded_view(model)
     _check_original_reference(model)
+
+
+def _check_hierarchy(model):
+    """The native occurrence paths must preserve the mechanical groups."""
+    def path(label):
+        return tuple(model.labels[label]["path"])
+
+    work = path("Worktop")[:-1]
+    frame = path("Upper rail")[:-1]
+    fence = path("Fence rail")[:-1]
+    stop = path("Fence stop")[:-1]
+    root = path("Guide rail")[:-1]
+    assert len({work, frame, fence}) == 3
+    assert work[:-1] == frame[:-1] == fence[:-1] == root
+    assert path("Right extension")[:-1] == work
+    for label in ["Upper rail","Lower rail","Left rail lower","Left rail upper","Left rail coupler","Lower left bracket","Upper left bracket","Lower left insert","Upper left insert","Lower seam support","Upper seam support"]:
+        assert path(label)[:-1] == frame
+    for label in ["Fence rail","Fence cap","Fence saddle 1","Fence saddle 2","Fence saddle 3","Low fence back support"]:
+        assert path(label)[:-1] == fence
+    assert stop[:-1] == fence
+    assert path("Fence stop nut")[:-1] == path("Fence stop screw")[:-1] == stop
+    assert path("Bench dog")[:-1] == root
 
 
 def _check_exploded_view(model):

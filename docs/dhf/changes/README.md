@@ -230,3 +230,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Restore independent Pages delivery and review retirement | [0197-pages-delivery-repair.md](0197-pages-delivery-repair.md) |
 
 | Concise model descriptions and license labels | [0199-compact-model-license.md](0199-compact-model-license.md) |
+
+| Organize the MFT into physical subassemblies | [0200-mft-assembly-hierarchy.md](0200-mft-assembly-hierarchy.md) |
