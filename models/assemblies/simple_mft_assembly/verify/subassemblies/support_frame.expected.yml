@@ -1,0 +1,196 @@
+# Independent dimensions from the accepted complete MFT contract, expressed
+# in this assembly's local datum. No candidate CAD measurements are used.
+tolerance_mm: 0.01
+tolerance_mm3: 0.05
+unordered_bodies: true
+assembly:
+  placements:
+    - label: "Upper rail"
+      definition: "MountingRailM8"
+      definition_key: "long_rail"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, 259.5, -13.5]
+        x: [0, 0, 1]
+        "y": [1, 0, 0]
+        z: [0, 1, 0]
+      minimum: [-384.5, 259.5, -27]
+      maximum: [615.5, 277.5, 0]
+      volume_mm3: 78332.40894815483
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Lower rail"
+      definition: "MountingRailM8"
+      definition_key: "long_rail"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, -259.5, -13.5]
+        x: [0, 0, -1]
+        "y": [1, 0, 0]
+        z: [0, -1, 0]
+      minimum: [-384.5, -277.5, -27]
+      maximum: [615.5, -259.5, 0]
+      volume_mm3: 78332.40894815483
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Left rail lower"
+      definition: "MountingRailM8"
+      definition_key: "left_section"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, -259.5, -13.5]
+        x: [0, 0, 1]
+        "y": [0, 1, 0]
+        z: [-1, 0, 0]
+      minimum: [-402.5, -259.5, -27]
+      maximum: [-384.5, 0, 0]
+      volume_mm3: 20410.90615091673
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Left rail upper"
+      definition: "MountingRailM8"
+      definition_key: "left_section"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, 259.5, -13.5]
+        x: [0, 0, -1]
+        "y": [0, -1, 0]
+        z: [-1, 0, 0]
+      minimum: [-402.5, 0, -27]
+      maximum: [-384.5, 259.5, 0]
+      volume_mm3: 20410.90615091673
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Left rail coupler"
+      definition: "MFTRailStraightCoupler"
+      definition_key: "left_coupler"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, 0, -33]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5, -60, -33]
+      maximum: [-379.5, 60, 0]
+      volume_mm3: 31634.697790227063
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Lower left bracket"
+      definition: "MFTRailCornerBracket"
+      definition_key: "corner_bracket"
+      frame:
+        origin: [-384.5, -259.5, -33]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5, -277.5, -33]
+      maximum: [-309.5, -184.5, 0]
+      volume_mm3: 58804.35659717896
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+      closed: true
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+    - label: "Upper left bracket"
+      definition: "MFTRailCornerBracket"
+      definition_key: "corner_bracket"
+      frame:
+        origin: [-384.5, 259.5, -33]
+        x: [0, -1, 0]
+        "y": [1, 0, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5, 184.5, -33]
+      maximum: [-309.5, 277.5, 0]
+      volume_mm3: 58804.35659717896
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+      closed: true
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+    - label: "Lower left insert"
+      definition: "MFTRailCornerInsert"
+      definition_key: "corner_insert"
+      frame:
+        origin: [-384.5, -259.5, -26.8]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.75, -277.75, -26.8]
+      maximum: [-379, -254, -0.2]
+      volume_mm3: 6544.030830062914
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+      closed: true
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+    - label: "Upper left insert"
+      definition: "MFTRailCornerInsert"
+      definition_key: "corner_insert"
+      frame:
+        origin: [-384.5, 259.5, -26.8]
+        x: [0, -1, 0]
+        "y": [1, 0, 0]
+        z: [0, 0, 1]
+      minimum: [-402.75, 254, -26.8]
+      maximum: [-379, 277.75, -0.2]
+      volume_mm3: 6544.030830062914
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+      closed: true
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+    - label: "Lower seam support"
+      definition: "MFTRailSupportBracket"
+      definition_key: "seam_support"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [365.5, -259.5, -33]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [365.5, -277.5, -33]
+      maximum: [440.5, -224.5, 0]
+      volume_mm3: 56659.98315766949
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Upper seam support"
+      definition: "MFTRailSupportBracket"
+      definition_key: "seam_support"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [440.5, 259.5, -33]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [365.5, 224.5, -33]
+      maximum: [440.5, 277.5, 0]
+      volume_mm3: 56659.98315766949
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+  contacts: []
+parameters: {}

@@ -1,0 +1,46 @@
+# Independent dimensions from the accepted complete MFT contract, expressed
+# in this assembly's local datum. No candidate CAD measurements are used.
+tolerance_mm: 0.01
+tolerance_mm3: 0.05
+unordered_bodies: true
+assembly:
+  placements:
+    - label: "Worktop"
+      definition: "SimpleMFT"
+      definition_key: "worktop"
+      parent_definition: "MFTWorkSurfaceAssembly"
+      no_children: true
+      frame:
+        origin: [0, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5, -277.5, 0]
+      maximum: [402.5, 277.5, 18]
+      volume_mm3: 7423358.788834766
+      closed: true
+      material: "MDF"
+      density_g_cm3: 0.7
+      color: "#C8A46A"
+    - label: "Right extension"
+      definition: "SimpleMFTRightExtension"
+      definition_key: "extension"
+      parent_definition: "MFTWorkSurfaceAssembly"
+      no_children: true
+      frame:
+        origin: [500, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [402.5, -277.5, 0]
+      maximum: [597.5, 277.5, 18]
+      volume_mm3: 1948050
+      closed: true
+      material: "MDF"
+      density_g_cm3: 0.7
+      color: "#C8A46A"
+  contacts: []
+parameters:
+  worktop_thickness_mm:
+    unit: "mm"
+    value: 18
