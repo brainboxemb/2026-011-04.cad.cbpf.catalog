@@ -72,6 +72,17 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(git_head(self.generated), self.build_sha)
         self.assertEqual(self.git(self.repo, "worktree", "list", "--porcelain").count("worktree "), 1)
 
+    def test_one_release_index_is_shared_across_scopes(self):
+        index = {"commit": "a" * 40, "owners": {"box": []}}
+        with (patch("cad_model_pages.assemble.read_release_index", return_value=index) as load,
+              patch("cad_model_pages.assemble.build") as render):
+            assemble(repo=self.repo, build_root=self.generated, destination=self.destination,
+                     base_url="https://example.test/", include_releases=True)
+        load.assert_called_once_with(self.repo, None)
+        self.assertEqual(len(render.call_args_list), 3)
+        for call in render.call_args_list:
+            self.assertIs(call.kwargs["release_index"], index)
+
     def test_optional_scopes_are_only_rendered_when_present(self):
         self.git(self.generated, "rm", "-r", "test")
         self.git(self.generated, "commit", "-m", "remove review")
@@ -106,6 +117,19 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(render.call_args.kwargs["destination"], self.destination)
         self.assertEqual(render.call_args.kwargs["source_ref"], self.current)
         self.assertEqual(render.call_args.kwargs["base_url"], "https://example.test/catalog/dev/")
+
+    def test_single_scope_works_with_sparse_checkout(self):
+        self.git(self.generated, "sparse-checkout", "set", "dev")
+        self.assertFalse((self.generated / "main").exists())
+        self.assertFalse((self.generated / "test").exists())
+        with patch("cad_model_pages.assemble.build") as render:
+            assemble(repo=self.repo, build_root=self.generated, destination=self.destination,
+                     base_url="https://example.test/", scope="dev")
+            render.assert_called_once()
+            self.assertEqual(render.call_args.kwargs["build_scope"], self.generated / "dev")
+            with self.assertRaisesRegex(PagesVerificationError, "not materialized: main"):
+                assemble(repo=self.repo, build_root=self.generated, destination=self.destination,
+                         base_url="https://example.test/", scope="main")
 
     def test_rolling_preview_rejects_missing_or_stale_source(self):
         with patch("cad_model_pages.assemble.build") as render:

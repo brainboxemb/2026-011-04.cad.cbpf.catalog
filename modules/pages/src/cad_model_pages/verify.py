@@ -310,20 +310,20 @@ def read_build_plan(build_scope: Path) -> dict:
     return plan
 
 
-def read_durable_scopes(build_root: Path) -> dict[str, dict]:
-    """Read the required MAIN/DEV plans and any optional EXP/TEST plans."""
+def _read_durable_scopes(build_root: Path, requested: tuple[str, ...]) -> dict[str, dict]:
+    """Check only requested paths against the committed inventory."""
     # The committed tree, not the visible worktree, defines the complete
     # inventory. A deleted or sparse-omitted optional scope is not absent.
     result = subprocess.run(
         ["git", "-C", str(build_root), "ls-tree", "-z", "--name-only",
-         "HEAD", "--", *PUBLIC_SCOPES],
+         "HEAD", "--", *requested],
         capture_output=True, text=True, check=False,
     )
     if result.returncode:
         raise PagesVerificationError(f"cannot read generated Git tree: {result.stderr.strip()}")
     committed = set(result.stdout.split("\0")) - {""}
     scopes = {}
-    for scope in PUBLIC_SCOPES:
+    for scope in requested:
         path = build_root / scope
         if scope not in committed:
             if scope in ("main", "dev"):
@@ -348,6 +348,21 @@ def read_durable_scopes(build_root: Path) -> dict[str, dict]:
             raise PagesVerificationError(f"generated scope source ref does not match: {scope}")
         scopes[scope] = plan
     return scopes
+
+
+def read_durable_scopes(build_root: Path) -> dict[str, dict]:
+    """Read the complete legacy assembly inventory."""
+    return _read_durable_scopes(build_root, PUBLIC_SCOPES)
+
+
+def read_durable_scope(build_root: Path, scope: str) -> dict:
+    """Read one committed scope, independent of sibling checkout state."""
+    if scope not in PUBLIC_SCOPES:
+        raise PagesVerificationError(f"unknown generated scope: {scope}")
+    scopes = _read_durable_scopes(build_root, (scope,))
+    if scope not in scopes:
+        raise PagesVerificationError(f"preview scope is not available: {scope}")
+    return scopes[scope]
 
 
 def _model_runtime_version(row: dict, plan: dict) -> str | None:
@@ -375,6 +390,7 @@ def verify(
     build_ref: str = "build",
     source_commit: str | None = None,
     renderer_root: Path | None = None,
+    review_assets: str | None = None,
 ) -> None:
     repo = repo.resolve()
     renderer_root = renderer_root.resolve() if renderer_root is not None else repo
@@ -385,12 +401,18 @@ def verify(
     rows = plan["models"]
     namespace = plan["namespace"]
     repository = source_repository or _repository_name(renderer_root)
-    if build_ref != "build" and not re.fullmatch(r"[0-9a-f]{40}", build_ref):
+    if review_assets is not None:
+        if (namespace != "test" or build_ref != "review-package"
+                or not re.fullmatch(r"https://[^\s]+/test/pr-[1-9][0-9]*/cad/", review_assets)):
+            raise PagesVerificationError("invalid review package asset location")
+    elif build_ref != "build" and not re.fullmatch(r"[0-9a-f]{40}", build_ref):
         raise PagesVerificationError("invalid build revision")
     if source_commit is not None and not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise PagesVerificationError("invalid source revision")
     blob_base = f"https://github.com/{repository}/blob/{build_ref}/{namespace}/"
     raw_base = f"https://raw.githubusercontent.com/{repository}/{build_ref}/{namespace}/"
+    if review_assets is not None:
+        blob_base = raw_base = review_assets
 
     solidcraft = plan.get("solidcraft")
     if not isinstance(solidcraft, dict) or not isinstance(

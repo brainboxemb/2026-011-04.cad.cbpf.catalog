@@ -1,0 +1,210 @@
+"""Exercise scoped publication against a real local bare Git remote."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from cad_model_pages.scope_git import ScopePublishError, publish_scope, _push
+from cad_model_pages.scope_package import make_package
+
+
+class ScopeGitTests(unittest.TestCase):
+    def git(self, repo, *args):
+        return subprocess.check_output(["git", "-C", str(repo), *args],
+                                       stderr=subprocess.DEVNULL, text=True).strip()
+
+    def init(self, repo, branch):
+        repo.mkdir()
+        self.git(repo, "init", "-b", branch)
+        self.git(repo, "config", "user.name", "Test")
+        self.git(repo, "config", "user.email", "test@example.invalid")
+        self.git(repo, "remote", "add", "origin", str(self.origin))
+
+    def commit(self, repo, message, branch):
+        self.git(repo, "add", "-A")
+        self.git(repo, "commit", "-m", message)
+        sha = self.git(repo, "rev-parse", "HEAD")
+        self.git(repo, "push", "origin", branch)
+        return sha
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.origin = self.root / "origin.git"
+        self.git(self.root, "init", "--bare", str(self.origin))
+        self.source = self.root / "source"
+        self.init(self.source, "main")
+        (self.source / "README.md").write_text("source")
+        self.sha = self.commit(self.source, "source", "main")
+        for branch in ("dev", "exp", "issue/review"):
+            self.git(self.source, "push", "origin", f"HEAD:refs/heads/{branch}")
+        self.build = self.root / "build"
+        self.init(self.build, "build")
+        self.plans = {}
+        for scope in ("main", "dev", "test", "exp"):
+            folder = self.build / scope
+            folder.mkdir()
+            plan = folder / "build-plan.json"
+            plan.write_text(json.dumps({
+                "namespace": scope, "source_sha": self.sha,
+                "source_ref": "issue/review" if scope == "test" else scope,
+            }))
+            self.plans[scope] = hashlib.sha256(plan.read_bytes()).hexdigest()
+        self.build_sha = self.commit(self.build, "initial build", "build")
+        self.pages = self.root / "pages"
+        self.init(self.pages, "gh-pages")
+        (self.pages / ".nojekyll").touch()
+        (self.pages / "index.html").write_text("old main")
+        (self.pages / "old.txt").write_text("stale main")
+        for scope in ("dev", "test", "exp"):
+            folder = self.pages / scope
+            folder.mkdir()
+            (folder / "index.html").write_text("old " + scope)
+            (folder / "old.txt").write_text("stale " + scope)
+        for review in (501, 502):
+            folder = self.pages / f"test/pr-{review}"
+            folder.mkdir()
+            (folder / "index.html").write_text(f"old review {review}")
+            (folder / "old.txt").write_text("stale")
+        self.commit(self.pages, "initial pages", "gh-pages")
+
+    def package(self, scope):
+        site = self.root / ("site-" + scope)
+        site.mkdir()
+        (site / "index.html").write_text("new " + scope)
+        expected = {"scope": scope, "review": 502 if scope == "test" else None,
+                    "source": self.sha, "renderer": self.sha,
+                    "build": self.build_sha, "plan_sha256": self.plans[scope]}
+        (site / "pages-build.json").write_text(json.dumps({
+            "schema": 1, "namespace": scope, "source_commit": self.sha,
+            "renderer_commit": self.sha, "build_commit": self.build_sha,
+            "plan_source_sha": self.sha, "plan_sha256": self.plans[scope],
+        }))
+        return dict(origin=str(self.origin), site=site, expected=expected,
+                    manifest=make_package(site, expected),
+                    source_ref="issue/review" if scope == "test" else scope,
+                    run={"workflow": 1, "id": 20, "number": 20, "attempt": 1, "artifact": 30})
+
+    def pages_sha(self):
+        return self.git(self.origin, "rev-parse", "refs/heads/gh-pages")
+
+    def tree(self):
+        return self.git(self.origin, "ls-tree", "-r", "refs/heads/gh-pages")
+
+    def show(self, path):
+        return self.git(self.origin, "show", "gh-pages:" + path)
+
+    def test_independent_updates_and_idempotence(self):
+        for scope in ("exp", "dev", "test", "main"):
+            args = self.package(scope)
+            commit = publish_scope(**args)
+            self.assertEqual(self.pages_sha(), commit)
+            self.assertEqual(publish_scope(**args), commit)
+        for scope in ("exp", "dev", "test", "main"):
+            path = ("index.html" if scope == "main" else "test/pr-502/index.html"
+                    if scope == "test" else scope + "/index.html")
+            self.assertEqual(self.show(path), "new " + scope)
+        self.assertEqual(self.show("test/pr-501/index.html"), "old review 501")
+        self.assertEqual(self.show("test/index.html"), "old test")
+        self.assertNotIn("test/pr-502/old.txt", self.tree())
+        self.assertIn(".nojekyll", self.tree())
+
+    def test_self_contained_review_without_durable_test_scope(self):
+        args = self.package("test")
+        args["expected"]["build"] = None
+        (args["site"] / "pages-build.json").unlink()
+        (args["site"] / "part.stl").write_bytes(b"review export")
+        args["manifest"] = make_package(args["site"], args["expected"])
+        import shutil
+        shutil.rmtree(self.build / "test")
+        self.commit(self.build, "remove obsolete rolling CAD scope", "build")
+        publish_scope(**args)
+        self.assertEqual(self.show("test/pr-502/part.stl"), "review export")
+        self.assertEqual(self.show("index.html"), "old main")
+
+    def test_stale_review_run_is_rejected(self):
+        args = self.package("test")
+        commit = publish_scope(**args)
+        older = {**args["run"], "id": 19, "number": 19}
+        with self.assertRaisesRegex(ScopePublishError, "older"):
+            publish_scope(**{**args, "run": older})
+        self.assertEqual(self.pages_sha(), commit)
+        different = {**args["run"], "artifact": 31}
+        with self.assertRaisesRegex(ScopePublishError, "different package"):
+            publish_scope(**{**args, "run": different})
+        retry = {**different, "attempt": 2}
+        self.assertNotEqual(publish_scope(**{**args, "run": retry}), commit)
+        self.assertEqual(self.show("test/pr-501/index.html"), "old review 501")
+
+    def test_sibling_build_advance_is_allowed(self):
+        args = self.package("exp")
+        (self.build / "dev/new.txt").write_text("new unrelated CAD file")
+        self.commit(self.build, "new dev build", "build")
+        publish_scope(**args)
+        self.assertEqual(self.show("exp/index.html"), "new exp")
+        self.assertEqual(self.show("dev/index.html"), "old dev")
+
+    def test_same_scope_build_advance_is_refused(self):
+        args = self.package("exp")
+        before = self.pages_sha()
+        (self.build / "exp/new.txt").write_text("new EXP CAD file")
+        self.commit(self.build, "new exp build", "build")
+        with self.assertRaisesRegex(ScopePublishError, "generated scope moved"):
+            publish_scope(**args)
+        self.assertEqual(self.pages_sha(), before)
+
+    def test_moved_renderer_or_wrong_scope_is_refused(self):
+        args = self.package("exp")
+        before = self.pages_sha()
+        self.git(self.source, "switch", "-c", "exp")
+        (self.source / "README.md").write_text("new exp renderer")
+        self.commit(self.source, "new renderer", "exp")
+        with self.assertRaisesRegex(ScopePublishError, "renderer ref moved"):
+            publish_scope(**args)
+        with self.assertRaisesRegex(ScopePublishError, "does not own"):
+            publish_scope(**{**args, "source_ref": "dev"})
+        self.assertEqual(self.pages_sha(), before)
+
+    def test_competing_git_push_preserves_both_updates(self):
+        exp = self.package("exp")
+        dev = self.package("dev")
+        calls = 0
+
+        def race(repo):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                # A real independent DEV publication lands after EXP's
+                # final ref read but before EXP pushes.
+                publish_scope(**dev)
+            return _push(repo)
+
+        with patch("cad_model_pages.scope_git._push", side_effect=race):
+            publish_scope(**exp)
+        self.assertGreaterEqual(calls, 3)
+        self.assertEqual(self.show("exp/index.html"), "new exp")
+        self.assertEqual(self.show("dev/index.html"), "new dev")
+        self.assertEqual(self.show("test/index.html"), "old test")
+        self.assertEqual(self.show("index.html"), "old main")
+
+    def test_source_change_after_staging_refuses_push(self):
+        args = self.package("exp")
+        before = self.pages_sha()
+        from cad_model_pages.scope_git import replace_scope
+        def change_source(*a):
+            replace_scope(*a)
+            self.git(self.source, "switch", "-c", "exp")
+            (self.source / "README.md").write_text("new exp renderer")
+            self.commit(self.source, "advance during staging", "exp")
+        with patch("cad_model_pages.scope_git.replace_scope", side_effect=change_source):
+            with self.assertRaisesRegex(ScopePublishError, "renderer ref moved"):
+                publish_scope(**args)
+        self.assertEqual(self.pages_sha(), before)
+
+
+if __name__ == "__main__":
+    unittest.main()

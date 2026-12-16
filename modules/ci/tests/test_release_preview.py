@@ -131,6 +131,54 @@ class PreviewWorkflowTests(unittest.TestCase):
         self.assertIn("cad_model_ci.release_preview", str(job["steps"]))
         self.assertIn("actions/upload-artifact", str(job["steps"]))
 
+    def test_stable_release_workflow_is_manual_confirmed_and_owner_only(self):
+        workflow = yaml.safe_load(Path(".github/workflows/release-model.yml").read_text())
+        self.assertEqual(set(workflow[True]), {"workflow_dispatch"})
+        inputs = workflow[True]["workflow_dispatch"]["inputs"]
+        self.assertEqual(set(inputs), {"model", "version", "confirm"})
+        self.assertEqual(inputs["confirm"]["type"], "boolean")
+        self.assertFalse(inputs["confirm"]["default"])
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        self.assertFalse(workflow["concurrency"]["cancel-in-progress"])
+        self.assertEqual(set(workflow["jobs"]), {"preflight", "publish", "distribute", "refresh-pages"})
+        preflight, publish = (workflow["jobs"][key] for key in ("preflight", "publish"))
+        self.assertNotIn("permissions", preflight)
+        self.assertEqual(publish["permissions"], {"contents": "write"})
+        self.assertEqual(publish["needs"], "preflight")
+        self.assertIn("needs.preflight.result == 'success'", publish["if"])
+        for job in (preflight, publish):
+            for guard in ("github.event_name == 'workflow_dispatch'",
+                          "github.ref == 'refs/heads/main'",
+                          "github.actor == github.repository_owner",
+                          "github.triggering_actor == github.repository_owner",
+                          "inputs.confirm == true"):
+                self.assertIn(guard, job["if"])
+            self.assertEqual(job["steps"][0]["with"]["ref"], "${{ github.sha }}")
+        self.assertIn("--prepare", str(preflight["steps"]))
+        self.assertNotIn("--publish", str(preflight["steps"]))
+        self.assertIn("--publish", str(publish["steps"]))
+        self.assertIn("needs.preflight.outputs.source", str(publish["steps"]))
+        self.assertIn("needs.preflight.outputs.build", str(publish["steps"]))
+        distribution = workflow["jobs"]["distribute"]
+        self.assertEqual(distribution["needs"], "publish")
+        self.assertIn("needs.publish.result == 'success'", distribution["if"])
+        self.assertEqual(distribution["permissions"], {"contents": "write"})
+        self.assertIn("needs.publish.outputs.commit", str(distribution["steps"]))
+        self.assertIn("--expected-release", str(distribution["steps"]))
+        self.assertIn("steps.publish.outputs.commit", publish["outputs"]["commit"])
+        refresh = workflow["jobs"]["refresh-pages"]
+        self.assertEqual(refresh["needs"], "distribute")
+        self.assertIn("needs.distribute.result == 'success'", refresh["if"])
+        self.assertEqual(refresh["permissions"], {"contents": "read", "actions": "write"})
+        self.assertIn("gh workflow run pages.yml", str(refresh["steps"]))
+        for job in (distribution, refresh):
+            for guard in ("github.event_name == 'workflow_dispatch'",
+                          "github.ref == 'refs/heads/main'",
+                          "github.actor == github.repository_owner",
+                          "github.triggering_actor == github.repository_owner",
+                          "inputs.confirm == true"):
+                self.assertIn(guard, job["if"])
+
 
 if __name__ == "__main__":
     unittest.main()

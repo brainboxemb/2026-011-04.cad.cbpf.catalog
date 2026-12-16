@@ -47,6 +47,8 @@
     <p>{{ index $m "description" }}</p>
   </section>
 
+  {{ partial "cad/model-releases.html" (dict "owner" (index .Params.build "owner") "variant" "") }}
+
   {{ range $variantGroup := $groups }}
     <section class="cad-section cad-owner-group">
       <div class="cad-section-heading">
@@ -102,6 +104,7 @@
 {{ $drawings := default (slice) (index $build "drawings") }}
 {{ $blobBase := printf "https://github.com/%s/blob/%s/%s/" $repo $buildRef $scope }}
 {{ $rawBase := printf "https://raw.githubusercontent.com/%s/%s/%s/" $repo $buildRef $scope }}
+{{ with site.Params.reviewAssets }}{{ $blobBase = . }}{{ $rawBase = . }}{{ end }}
 {{ $toolchain := .Params.toolchain }}
 {{ $sourceEvidence := index $toolchain "source" }}
 {{ $forge := index $toolchain "forge" }}
@@ -179,7 +182,7 @@
         {{ with $commandsPath }}<a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">Command JSON ↗</a>{{ end }}
         {{ with index $native "sc" }}<a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">SolidCraft .sc ↗</a>{{ end }}
         {{ with index $native "stl" }}
-          <a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">View STL on GitHub ↗</a>
+          <a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">{{ if site.Params.reviewAssets }}Open STL ↗{{ else }}View STL on GitHub ↗{{ end }}</a>
           <a href="{{ printf "%s%s" $rawBase . }}" download>Download STL</a>
         {{ end }}
         {{ with index $native "step" }}<a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">STEP ↗</a>{{ end }}
@@ -196,6 +199,8 @@
       <ul class="cad-stages">{{ range index $m "stages" }}<li>{{ . }}</li>{{ end }}</ul>
     </aside>
   </div>
+
+  {{ partial "cad/model-releases.html" (dict "owner" (index $build "owner") "variant" .Params.cadSlug) }}
 
   {{ if gt (len $drawings) 0 }}
     <section class="cad-panel cad-drawings-panel">

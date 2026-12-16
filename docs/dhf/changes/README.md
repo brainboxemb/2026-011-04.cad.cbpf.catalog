@@ -202,3 +202,21 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Prepare complete assembly release packages from MAIN | [0182-release-assemblies.md](0182-release-assemblies.md) |
 
 | Prepare a model release from an explicit owner request | [0183-manual-release-preview.md](0183-manual-release-preview.md) |
+
+| License catalog designs separately from repository software | [0185-model-and-software-licenses.md](0185-model-and-software-licenses.md) |
+
+| Append explicitly selected model versions to the release branch | [0184-production-release-publisher.md](0184-production-release-publisher.md) |
+
+| Let the owner publish an individual CAD model version | [0186-manual-model-publication.md](0186-manual-model-publication.md) |
+
+| Show published model versions on catalog pages | [0187-catalog-release-navigation.md](0187-catalog-release-navigation.md) |
+
+| Configure exports and views for individual family targets | [0189-variant-exports.md](0189-variant-exports.md) |
+
+| Distribute a published model version as a permanent ZIP | [0188-release-zip-distribution.md](0188-release-zip-distribution.md) |
+
+| Deliver the ZIP and refresh Pages after a confirmed model release | [0190-automatic-release-delivery.md](0190-automatic-release-delivery.md) |
+
+| Integrate independent Pages renderers and static publication | [0195-independent-pages-integration.md](0195-independent-pages-integration.md) |
+
+| Reconcile temporary branches safely | [0196-branch-cleanup-reconciliation.md](0196-branch-cleanup-reconciliation.md) |

@@ -1,0 +1,165 @@
+name: Release CAD model
+run-name: Release ${{ inputs.model }} ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model owner ID
+        required: true
+        type: string
+      version:
+        description: Stable version (major.minor.patch)
+        required: true
+        type: string
+      confirm:
+        description: Confirm publication of this immutable release
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cad-stable-release
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      inputs.confirm == true
+    runs-on: ubuntu-latest
+    outputs:
+      source: ${{ steps.select.outputs.source }}
+      build: ${{ steps.select.outputs.build }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Validate exact release package without writing
+        id: select
+        env:
+          PYTHONPATH: modules/ci/src:modules/build/src
+          MODEL_OWNER: ${{ inputs.model }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          MAIN_SHA: ${{ github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$MAIN_SHA"
+          selection=$(python -m cad_model_ci.release_publish --repo . --expected-main "$MAIN_SHA" --owner "$MODEL_OWNER" --version "$RELEASE_VERSION" --prepare)
+          source=$(jq -er '.source_sha' <<< "$selection")
+          build=$(jq -er '.build_sha' <<< "$selection")
+          test "$source" = "$MAIN_SHA"
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: preflight
+    if: >-
+      needs.preflight.result == 'success' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      inputs.confirm == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Configure release Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Publish the verified stable model version
+        id: publish
+        env:
+          PYTHONPATH: modules/ci/src:modules/build/src
+          MODEL_OWNER: ${{ inputs.model }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          MAIN_SHA: ${{ github.sha }}
+          SELECTED_SOURCE: ${{ needs.preflight.outputs.source }}
+          SELECTED_BUILD: ${{ needs.preflight.outputs.build }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$MAIN_SHA"
+          test "$SELECTED_SOURCE" = "$MAIN_SHA"
+          commit=$(python -m cad_model_ci.release_publish --repo . --expected-main "$SELECTED_SOURCE" --expected-build "$SELECTED_BUILD" --owner "$MODEL_OWNER" --version "$RELEASE_VERSION" --publish)
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          echo "Release commit: $commit"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          printf 'Published [%s %s](https://github.com/%s/tree/%s/models/%s/%s)\n\nCommit: `%s`\n' "$MODEL_OWNER" "$RELEASE_VERSION" "$GITHUB_REPOSITORY" "$commit" "$MODEL_OWNER" "$RELEASE_VERSION" "$commit" >> "$GITHUB_STEP_SUMMARY"
+
+  distribute:
+    needs: publish
+    if: >-
+      needs.publish.result == 'success' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      inputs.confirm == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Distribute exact published package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/ci/src:modules/build/src
+          MODEL_OWNER: ${{ inputs.model }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          MAIN_SHA: ${{ github.sha }}
+          EXPECTED_RELEASE: ${{ needs.publish.outputs.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$MAIN_SHA"
+          [[ "$EXPECTED_RELEASE" =~ ^[0-9a-f]{40}$ ]]
+          result=$(python -m cad_model_ci.release_distribution --repo . --repository "$GITHUB_REPOSITORY" --owner "$MODEL_OWNER" --version "$RELEASE_VERSION" --expected-release "$EXPECTED_RELEASE")
+          tag=$(jq -er '.tag' <<< "$result")
+          asset=$(jq -er '.asset' <<< "$result")
+          commit=$(jq -er '.commit' <<< "$result")
+          printf 'Download [%s](https://github.com/%s/releases/download/%s/%s)\n\nRelease commit: `%s`\n' "$asset" "$GITHUB_REPOSITORY" "$tag" "$asset" "$commit" >> "$GITHUB_STEP_SUMMARY"
+
+  refresh-pages:
+    needs: distribute
+    if: >-
+      needs.distribute.result == 'success' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      inputs.confirm == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Refresh catalog from current MAIN
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

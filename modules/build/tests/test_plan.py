@@ -105,6 +105,31 @@ class BuildPlanTests(unittest.TestCase):
                          {"model": ["test_one", "test_two"], "regression": ["test_two"]})
 
     @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
+    def test_variant_exports_and_views_override_owner_defaults(self, _source_sha):
+        model = ModelConfig(
+            id="box", root=Path("models/box"),
+            variants=(
+                ModelVariant("box", Path("cbpf/model.py"), artifacts=()),
+                ModelVariant("box-part", Path("cbpf/part.py"),
+                             artifacts=("stl",), stl_chord_mm=.1, snapshots=()),
+                ModelVariant("box-inherited", Path("cbpf/inherited.py")),
+            ),
+            artifacts=("stl",), stl_quality="fine",
+            snapshots=(SnapshotSpec("exploded.png", {}, "Review"),),
+        )
+        plan = resolve_plan(repo=Path("."), project=self.project(),
+                            models=(model,), selected_ids=("box",), namespace="dev")
+        rows = {r["id"]: r for r in plan["models"]}
+        self.assertIsNone(rows["box"]["native"]["stl"])
+        self.assertEqual(rows["box"]["artifact_options"], {})
+        self.assertEqual(rows["box"]["snapshots"][0]["exploded_view"], "Review")
+        self.assertEqual(rows["box-part"]["native"]["stl"], "models/box-part/model.stl")
+        self.assertEqual(rows["box-part"]["artifact_options"], {"stl": {"chord_mm": .1}})
+        self.assertEqual(rows["box-part"]["snapshots"], [])
+        self.assertEqual(rows["box-inherited"]["artifact_options"], {"stl": {"quality": "fine"}})
+        self.assertEqual(len(rows["box-inherited"]["snapshots"]), 1)
+
+    @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
     def test_single_source_owner_keeps_existing_output_shape(self, _source_sha):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

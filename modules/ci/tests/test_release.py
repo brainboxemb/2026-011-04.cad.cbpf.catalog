@@ -6,6 +6,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import io
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 from cad_model_build.config import load_project
 from cad_model_build.plan import plan_digest, resolve_plan
@@ -15,6 +18,9 @@ from cad_model_ci.items import discover_models, discover_modules
 from cad_model_ci.promotion import receipt
 from cad_model_ci.release import assemble_main_release
 from cad_model_ci.release_preview import prepare_preview
+from cad_model_ci.release_distribution import archive_package
+from cad_model_ci.release_publish import main as release_main, prepare_selected_release, publish_selected_release
+from cad_model_build.release_publish import append_release
 from zipfile import ZipFile
 
 
@@ -230,6 +236,202 @@ class MainAssemblyReleaseTests(unittest.TestCase):
             self.assertEqual(set(result.namelist()), {"manifest.json", *manifest["files"]})
             for path, metadata in manifest["files"].items():
                 self.assertEqual(hashlib.sha256(result.read(path)).hexdigest(), metadata["sha256"])
+
+    def release_remote(self):
+        remote = self.root / "remote.git"
+        subprocess.check_call(["git", "init", "--bare", str(remote)],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.git("remote", "add", "origin", str(remote))
+        self.git("branch", "exp", self.promoted)
+        self.git("branch", "gh-pages", self.build)
+        self.git("branch", "release-exp", self.build)
+        self.git("push", "origin", "main", "dev", "build", "exp", "gh-pages", "release-exp")
+        return remote
+
+    def remote_refs(self):
+        return {ref: sha for sha, ref in
+                (line.split("\t") for line in self.git("ls-remote", "--heads", "origin").splitlines())}
+
+    def publish_selected(self, **overrides):
+        args = dict(repo=self.repo, expected_main=self.source,
+                    expected_build=self.build, owner_id="assembly", version="1.0.0")
+        return publish_selected_release(**{**args, **overrides})
+
+    def test_release_preflight_and_cli_select_exact_pair(self):
+        self.release_remote()
+        before = self.remote_refs()
+        args = dict(repo=self.repo, expected_main=self.source,
+                    owner_id="assembly", version="1.0.0")
+        selection = prepare_selected_release(**args)
+        self.assertEqual(selection, {"source_sha": self.source,
+                                     "build_sha": self.build,
+                                     "owner": "assembly", "version": "1.0.0"})
+        self.assertEqual(self.remote_refs(), before)
+        cli = ["--repo", str(self.repo), "--expected-main", self.source,
+               "--owner", "assembly", "--version", "1.0.0"]
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(release_main([*cli, "--prepare"]), 0)
+        self.assertEqual(json.loads(output.getvalue()), selection)
+        self.assertEqual(self.remote_refs(), before)
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(release_main([*cli, "--publish", "--expected-build",
+                                           selection["build_sha"]]), 0)
+        commit = output.getvalue().strip()
+        after = self.remote_refs()
+        self.assertEqual(after.pop("refs/heads/release"), commit)
+        self.assertEqual(after, before)
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(release_main([*cli, "--publish", "--expected-build",
+                                           selection["build_sha"]]), 0)
+        self.assertEqual(output.getvalue().strip(), commit)
+
+    def test_release_preflight_rejects_bad_evidence_without_writes(self):
+        self.release_remote()
+        (self.scope / "models/part/model.step").unlink()
+        self.commit("incomplete build")
+        self.git("push", "origin", "build")
+        before = self.remote_refs()
+        with self.assertRaises(PublishError):
+            prepare_selected_release(repo=self.repo, expected_main=self.source,
+                                     owner_id="assembly", version="1.0.0")
+        self.assertEqual(self.remote_refs(), before)
+
+    def test_stable_release_appends_and_preserves_every_other_ref(self):
+        remote = self.release_remote()
+        before = self.remote_refs()
+        first = self.publish_selected()
+        after = self.remote_refs()
+        self.assertEqual(after.pop("refs/heads/release"), first)
+        self.assertEqual(after, before)
+        self.assertEqual(self.git("rev-list", "--parents", "-n", "1", first), first)
+        manifest = json.loads(self.git("show", f"{first}:models/assembly/1.0.0/manifest.json"))
+        self.assertEqual(manifest["channel"], "stable")
+        self.assertEqual(manifest["version"], "1.0.0")
+        self.assertEqual(manifest["source_commit"], self.source)
+        self.assertEqual(manifest["build_commit"], self.build)
+        self.assertEqual(self.publish_selected(), first)
+        previous = self.git("rev-parse", f"{first}:models/assembly/1.0.0")
+        second = self.publish_selected(version="1.1.0")
+        self.assertEqual(self.git("rev-parse", f"{second}^"), first)
+        self.assertEqual(self.git("rev-parse", f"{second}:models/assembly/1.0.0"), previous)
+        after = self.remote_refs()
+        self.assertEqual(after.pop("refs/heads/release"), second)
+        self.assertEqual(after, before)
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.build)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        artifact = subprocess.check_output(
+            ["git", "-C", str(remote), "show",
+             "release:models/assembly/1.1.0/build/models/part/model.stl"])
+        self.assertEqual(artifact, b"fixture:models/part/model.stl")
+
+    def test_archive_uses_exact_fully_verified_published_package(self):
+        self.release_remote()
+        first = self.publish_selected()
+        self.publish_selected(version="1.1.0")
+        before = self.remote_refs()
+        commit, archive = archive_package(self.repo, "assembly", "1.0.0", self.output)
+        self.assertEqual(commit, first)
+        prefix = "models/assembly/1.0.0/"
+        snapshot = GitSnapshot(self.repo, first)
+        expected = snapshot.below(prefix.rstrip("/"))
+        with ZipFile(archive) as result:
+            manifest = json.loads(result.read("manifest.json"))
+            self.assertEqual(manifest["qualification_verification"], "full")
+            self.assertEqual(manifest["version"], "1.0.0")
+            self.assertEqual(set(result.namelist()),
+                             {name.removeprefix(prefix) for name in expected})
+            for name in expected:
+                mode, _, oid = snapshot.entries[name]
+                relative = name.removeprefix(prefix)
+                data = subprocess.check_output(
+                    ["git", "-C", str(self.repo), "cat-file", "blob", oid])
+                self.assertEqual(result.read(relative), data)
+                self.assertEqual(result.getinfo(relative).external_attr >> 16, int(mode, 8))
+        self.assertEqual(self.remote_refs(), before)
+
+    def test_stable_release_rejects_stale_build_and_version(self):
+        self.release_remote()
+        before = self.remote_refs()
+        with self.assertRaisesRegex(ReleaseError, "selected build differs"):
+            self.publish_selected(expected_build="0" * 40)
+        with self.assertRaisesRegex(ReleaseError, "invalid stable release version"):
+            self.publish_selected(version="1.0.0-exp.1")
+        self.assertEqual(self.remote_refs(), before)
+
+    def test_stable_release_rechecks_source_after_package_assembly(self):
+        self.release_remote()
+
+        def move_main_after_assembly(**kwargs):
+            package = assemble_main_release(**kwargs)
+            self.git("switch", "main")
+            (self.repo / "LICENSE").write_text("new source")
+            self.commit("main advanced")
+            self.git("push", "origin", "main")
+            self.git("switch", "build")
+            return package
+
+        with patch("cad_model_ci.release_publish.assemble_main_release",
+                   side_effect=move_main_after_assembly):
+            with self.assertRaisesRegex(ReleaseError, "MAIN changed during"):
+                self.publish_selected()
+        self.assertNotIn("refs/heads/release", self.remote_refs())
+
+    def test_stable_release_rejects_version_collision(self):
+        self.release_remote()
+        first = self.publish_selected()
+        (self.scope / "models/part/model.step").write_bytes(b"new accepted CAD output")
+        newer = self.commit("updated main output")
+        self.git("push", "origin", "build")
+        before = self.remote_refs()
+        with self.assertRaisesRegex(ReleaseError, "already exists"):
+            self.publish_selected(expected_build=newer)
+        self.assertEqual(self.remote_refs(), before)
+        self.assertEqual(before["refs/heads/release"], first)
+
+    def test_stable_release_rejects_unrelated_destination(self):
+        self.release_remote()
+        self.git("push", "origin", f"{self.source}:refs/heads/release")
+        before = self.remote_refs()
+        with self.assertRaisesRegex(ReleaseError, "dedicated release tree"):
+            self.publish_selected()
+        self.assertEqual(self.remote_refs(), before)
+
+    def test_stable_release_rejects_tampered_archived_file(self):
+        self.release_remote()
+        first = self.publish_selected()
+        self.git("switch", "--detach", first)
+        path = self.repo / "models/assembly/1.0.0/build/models/part/model.step"
+        path.write_text("manual edit")
+        tampered = self.commit("manual release edit")
+        self.git("push", "origin", f"{tampered}:refs/heads/release")
+        self.git("switch", "build")
+        before = self.remote_refs()
+        with self.assertRaisesRegex(ReleaseError, "existing release file differs"):
+            self.publish_selected(version="1.1.0")
+        self.assertEqual(self.remote_refs(), before)
+
+    def test_stable_release_rejects_mirror_configuration(self):
+        self.release_remote()
+        self.git("config", "remote.origin.mirror", "true")
+        before = self.remote_refs()
+        with self.assertRaisesRegex(ReleaseError, "mirrored origin"):
+            self.publish_selected()
+        self.assertEqual(self.remote_refs(), before)
+
+    def test_stable_release_rejects_concurrent_release_ref(self):
+        self.release_remote()
+        package = self.assemble(channel="stable", version="1.0.0")
+        calls = 0
+
+        def concurrent_writer():
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                self.git("push", "origin", f"{self.source}:refs/heads/release")
+
+        with self.assertRaisesRegex(ReleaseError, "release branch changed"):
+            append_release(repo=self.repo, package=package, require_fresh=concurrent_writer)
+        self.assertEqual(self.remote_refs()["refs/heads/release"], self.source)
 
     def test_collision_never_overwrites(self):
         package = self.assemble()

@@ -62,7 +62,9 @@ Generic model page adapter.
     {{ $process = index $ci "process" }}
   {{ end }}
   {{ if not $process }}
+    {{ if not site.Params.reviewAssets }}
     {{ continue }}
+    {{ end }}
   {{ end }}
 
   {{ $section := index $rootMeta "section" }}
@@ -122,6 +124,24 @@ Generic model page adapter.
       "source" (index $ci "source")
       "model" $rootMeta
     ) }}
+  {{ end }}
+
+  {{/* An independent TEST review lists only the selected physical owners.
+       All variants of a selected owner are required, including unavailable
+       previews. Other owners remain on DEV rather than being duplicated. */}}
+  {{ if site.Params.reviewAssets }}
+    {{ $selectedCount := 0 }}
+    {{ range $entry := $entries }}
+      {{ if where $rows "id" (index $entry "slug") }}
+        {{ $selectedCount = add $selectedCount 1 }}
+      {{ end }}
+    {{ end }}
+    {{ if eq $selectedCount 0 }}
+      {{ continue }}
+    {{ end }}
+    {{ if ne $selectedCount (len $entries) }}
+      {{ errorf "%s: independent TEST requires all public variants of its selected owner" $modelRoot }}
+    {{ end }}
   {{ end }}
 
   {{ $variantIds := slice }}
