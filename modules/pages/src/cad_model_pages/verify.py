@@ -51,7 +51,7 @@ MODEL_MATURITIES = ("low", "medium", "high")
 
 def _validate_model_classification(model: dict, path: Path) -> None:
     """Older source snapshots may omit both presentation fields."""
-    if "license" in model and model["license"] != "CC-BY-NC-SA-4.0":
+    if model.get("license") not in (None, "CC-BY-NC-SA-4.0"):
         raise PagesVerificationError(f"{path}: invalid model license {model['license']!r}")
     if "status" not in model and "maturity" not in model:
         return
