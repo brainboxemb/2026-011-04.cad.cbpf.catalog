@@ -1,0 +1,770 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "worktop_thickness_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTVidgaFenceExperiment",
+        "parent": 0,
+        "activate": true,
+        "grounded": false
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "VidgaRail",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Opposed track section",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -7.5,
+            0
+          ],
+          [
+            -3.25,
+            0
+          ],
+          [
+            -3.25,
+            1.2
+          ],
+          [
+            -6.3,
+            1.2
+          ],
+          [
+            -6.3,
+            8.3
+          ],
+          [
+            6.3,
+            8.3
+          ],
+          [
+            6.3,
+            1.2
+          ],
+          [
+            3.25,
+            1.2
+          ],
+          [
+            3.25,
+            0
+          ],
+          [
+            7.5,
+            0
+          ],
+          [
+            7.5,
+            22
+          ],
+          [
+            4.0,
+            22
+          ],
+          [
+            4.0,
+            20.8
+          ],
+          [
+            6.3,
+            20.8
+          ],
+          [
+            6.3,
+            9.8
+          ],
+          [
+            -6.3,
+            9.8
+          ],
+          [
+            -6.3,
+            20.8
+          ],
+          [
+            -4.0,
+            20.8
+          ],
+          [
+            -4.0,
+            22
+          ],
+          [
+            -7.5,
+            22
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "negative",
+        "operation": "new",
+        "distance": "1000 mm"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "Aluminium",
+        "density_g_cm3": 2.7,
+        "color": "#C4C8CB"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "material": "Aluminium"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTVidgaBottomBracket",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Bottom support section",
+        "plane": "YZ"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            -25
+          ],
+          [
+            10,
+            -25
+          ],
+          [
+            10,
+            -8
+          ],
+          [
+            25,
+            -8
+          ],
+          [
+            25,
+            "(worktop_thickness_mm + 12 mm)"
+          ],
+          [
+            15,
+            "(worktop_thickness_mm + 12 mm)"
+          ],
+          [
+            15,
+            "((worktop_thickness_mm + 12 mm) + -12 mm)"
+          ],
+          [
+            0,
+            "((worktop_thickness_mm + 12 mm) + -12 mm)"
+          ],
+          [
+            0,
+            "(((worktop_thickness_mm + 12 mm) + -12 mm) + -8 mm)"
+          ],
+          [
+            15,
+            "(((worktop_thickness_mm + 12 mm) + -12 mm) + -8 mm)"
+          ],
+          [
+            15,
+            -2
+          ],
+          [
+            0,
+            -2
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 9,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 50.0
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Left gusset",
+        "plane": {
+          "origin": [
+            -25.0,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            5,
+            "(worktop_thickness_mm - 8 mm)"
+          ],
+          [
+            5,
+            "((worktop_thickness_mm - 8 mm) + 1 mm)"
+          ],
+          [
+            16,
+            "((worktop_thickness_mm - 8 mm) + 1 mm)"
+          ],
+          [
+            16,
+            -2
+          ],
+          [
+            15,
+            -2
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 11,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 5
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body2",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Right gusset",
+        "plane": {
+          "origin": [
+            20.0,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            5,
+            "(worktop_thickness_mm - 8 mm)"
+          ],
+          [
+            5,
+            "((worktop_thickness_mm - 8 mm) + 1 mm)"
+          ],
+          [
+            16,
+            "((worktop_thickness_mm - 8 mm) + 1 mm)"
+          ],
+          [
+            16,
+            -2
+          ],
+          [
+            15,
+            -2
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 14,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 5
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body2",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Lower channel fixing",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "worktop_thickness_mm"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          7.5
+        ],
+        "diameter": 4.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 17,
+        "direction": "negative",
+        "operation": "new",
+        "distance": 8
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body2",
+        "tools": [
+          "Body5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "M8 side rail adjustment",
+        "plane": {
+          "origin": [
+            0,
+            10.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            0,
+            -15.5
+          ],
+          "p1": [
+            0,
+            -11.5
+          ],
+          "width": 8.5,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 8.5,
+          "length": 4.0
+        },
+        "locate": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 20
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 20,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 10
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body2",
+        "tools": [
+          "Body6"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "PETG prototype",
+        "density_g_cm3": 1.27,
+        "color": "#30343B"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body2"
+        ],
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 8
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 8
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 4,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            7.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            "worktop_thickness_mm"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 8,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            208.9
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 23,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            458.9
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 24,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            708.9
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    }
+  ]
+}
