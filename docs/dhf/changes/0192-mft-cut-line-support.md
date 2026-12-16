@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Corrected external support passed full CAD verification; catalog integration requested; physical review open |
+| Status | Corrected external support accepted on DEV and MAIN; physical review open |
 | Decision | Maintainer, 2026-12-15 |
 | Issue | #501 |
 | Base | DEV 3e43c057 |
@@ -116,3 +116,12 @@ DEV subsequently assigned 0188 to release ZIP distribution. Reserve 0192 for thi
 ## Catalog integration decision — 2026-12-16
 
 The maintainer requested DEV and MAIN publication of the existing MFT concept at 10:06 UTC. The prior visual review hold is released for catalog integration only. The physical risks above remain open; no manufacturing or safe cutting claim. Exact TEST source `c48ed995fd0e88d2110a0954ab4f30e4db688381` passed full CI 49738910781. Refresh on accepted DEV `44b3dadaae56d10586d401e8df6d4536ed41e239` with the entire qualified model tree unchanged. Repeat full MFT checks, ordinary and independent DEV gates, then normal MAIN promotion.
+
+## Delivery result
+
+The corrected external support, not the rejected two inner supports, reached
+DEV and MAIN in #502 and #528. The final model contains 24 bodies and keeps
+both original seam supports. Full MFT verification passed 20 of 20 targets
+on DEV in run 49772341663. MAIN promotion passed 79 of 79 catalog cases.
+The detailed delivery record is in [Change 0193](0193-mft-family-parts.md).
+The physical acceptance items remain open.

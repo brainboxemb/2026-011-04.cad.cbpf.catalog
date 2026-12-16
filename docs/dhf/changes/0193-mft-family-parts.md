@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Full MFT CAD verification and TEST publication passed; catalog integration requested |
+| Status | Accepted and published on DEV and MAIN; physical prototype open |
 | Author | ChatGPT |
 | Decision | 2026-12-15 |
 | Issue | #501 / PR #502 |
@@ -51,10 +51,10 @@ available; no production model is released by this change.
 
 ## Open checks
 
-- [ ] Exact-source CI and complete exported geometry comparison.
-- [ ] Standalone STL orientation and mesh validation.
-- [ ] Rendered TEST variant groups and download links.
-- [ ] Physical prototype remains Concept / Low.
+- [x] Exact-source CI and complete exported geometry comparison.
+- [x] Standalone STL orientation and mesh validation.
+- [x] Rendered TEST variant groups and download links.
+- [ ] Physical prototype review; Concept / Low remains.
 
 ## First complete family build
 
@@ -105,3 +105,68 @@ DEV subsequently assigned 0190 to automatic release delivery. Reserve 0193 for t
 ## TEST publication and integration decision — 2026-12-16
 
 Exact source `c48ed995fd0e88d2110a0954ab4f30e4db688381` passed full CI 49738910781 (20 targets; 77.81 s CAD build and verification, 91.06 s total pipeline). The independent TEST site deployed 20 SC files, 20 STEP files, 17 STL files and 45 PNG files. All 31 HTML files were checked for static local links; none were missing. The live review tree remained unchanged throughout other publications. Change 0189 and the independent publisher are accepted on MAIN. The maintainer requested DEV and MAIN integration on 2026-12-16 at 10:06 UTC. Refresh the existing review onto accepted DEV `44b3dadaae56d10586d401e8df6d4536ed41e239` with the exact same models tree `a4c0ae0f88060ffbdac3b9cf60093cb1cb534113`. Repeat exact full candidate and permanent gates. No physical approval, production release, toolchain or model geometry change.
+
+## Final catalog delivery — 2026-12-16
+
+The owner accepted catalog integration, not manufacturing approval.
+PR #502 merged to DEV at 10:12 UTC; PR #528 promoted DEV to MAIN at
+10:26 UTC. Both source branches contain the same accepted MFT model tree
+at that delivery: `fe27632dbfedcabd7ad31c71213974df2a5ab2d0`.
+
+### CAD evidence
+
+| Gate | Exact run | Cases passed | CAD build and verification (s) | Total build pipeline (s) |
+| --- | --- | ---: | ---: | ---: |
+| Final candidate | 49771484695 | 20/20 full | 101.46 | 116.97 |
+| Ordinary DEV | 49772320780 | 20/20 | 50.86 | 62.43 |
+| Independent DEV | 49772341663 | 20/20 full | 76.23 | 90.02 |
+| MAIN promotion | 49772433877 | 79/79 full | 532.77 | 544.52 |
+| Permanent MAIN | 49774787173 | 79/79 baseline | 122.76 | 135.44 |
+
+The stable build used the exact successful promotion receipt. The baseline
+checks did not replace the preceding independent full verification.
+
+| Scope | Source | Build | Deployment run |
+| --- | --- | --- | --- |
+| DEV | bb6571651fb7cc9cbbe794d127caa7491194d828 | f6d5f7dbb91a0f2011e67de3046cc8243ec3d7d6 | 49773079657 |
+| MAIN | dcb45dfad94c3088d15b089be88ee956d01ea494 | 543a207b535bb17fa3578b652bedc467f7c56015 | 49775793531 |
+
+### What the user can download
+
+Both scopes contain a family page with all 20 model targets: the complete
+assembly, two subassemblies and 17 individual parts. Inspection of every
+variant page confirmed 20 Python entry links, 20 SC links, 20 STEP links
+and 17 STL links. The referenced paths exist in the exact source and build
+commits. All 17 STL files, 20 STEP files and 45 PNG images have identical
+Git blob IDs between DEV and MAIN. The 20 regenerated SC files differ at
+byte level. No additional geometry discrepancy is claimed.
+
+### Publication and cleanup
+
+The old TEST review remained indexed after the workflow merged #502.
+Updating the closed PR description triggered the existing lifecycle notifier
+and trusted reconciler. Run 49775081487 removed all 260 review files and
+changed only the two TEST index files outside the review directory.
+Deployment 49775128618 passed. The MAIN publication then changed 184
+MAIN paths without changing DEV, EXP or TEST. Deployment 49775793531
+completed successfully at 10:32:01 UTC. The merged temporary branch was
+removed by normal branch cleanup.
+
+Immediate cleanup after a workflow merge was not demonstrated; periodic
+reconciliation remains configured. This was recovery through the existing
+publisher, not a manual edit to the generated branch.
+
+### Review
+
+The initial inside-support placement was rejected because it did not
+support the lowered fence from outside. The corrected support was accepted.
+The first family build failed on one relocated reference-helper path;
+the corrected candidate retained the same geometry and independent limits.
+Several change numbers collided with concurrent release development.
+The final records use 0192 and 0193 and preserve those historical results.
+
+Physical fit, fastening, load capacity, longitudinal fence retention and
+actual blade clearance remain open. No production release or safety rating
+is implied. Measured CI durations are automated elapsed times. Complete
+active labor duration was not measured, and the requested 30-minute work
+blocks were not consistently completed.
