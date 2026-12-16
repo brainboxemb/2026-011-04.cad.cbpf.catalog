@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Planned after live cutover |
+| Status | Accepted on MAIN; live delivery and review retirement demonstrated |
 | Author | ChatGPT, at maintainer request |
 | Decision | Keep renderers independent; restore reliable trusted delivery |
 | Issue | [#514](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/514) |
@@ -51,6 +51,24 @@ Duplicate notifications must be harmless: existing receipt ordering and Git fres
 
 ## Open checks
 
-- [ ] Exact DEV and EXP candidate tests.
-- [ ] Live MAIN, DEV and EXP publication.
-- [ ] Live retirement of diagnostic #519 and preservation of MFT #502.
+- [x] Exact DEV and EXP candidate tests.
+- [x] Live MAIN, DEV and EXP publication.
+- [x] Live retirement of diagnostic #519 and preservation of MFT #502.
+
+## Acceptance evidence — 2026-12-16
+
+| Gate | Exact revision or run |
+| --- | --- |
+| DEV candidate #520 | `2719c134ffbb1aee51825007a33f3441d038278f`; CI 49746826134, Pages 49746826125, candidate 49746826235 |
+| Permanent DEV | `2cc3cd1f81292ae898d0343a82ce82adecae65c6`; ordinary 49747066781, independent 49747083545 |
+| EXP compatibility #521 (Change 0198) | `ec38880d8774a1907f61a01ea5aa688cc37ccf17`; CI 49746964933, pilot 49746964883; merged `dc9c21a91863bb3752b3060b9729449b4935406d`, ordinary 49747185863 |
+| MAIN promotion #522 | CI 49747199156, Pages 49747199076; merged `9067da469fe27716cb9c50bebe300e11ef5867a2` |
+| Permanent MAIN | 49748469509, 65 CAD cases; CAD build and verification 118.29 s, total build pipeline 133.58 s (reported in #514) |
+| Review closure #519 | Lifecycle 49748546528 and trusted reconciliation 49748567921 |
+| Permanent renderers | MAIN 49749055367, DEV 49749059959, EXP 49749064601 |
+| Trusted publication | 49749224936, 49749215936, 49749256316 |
+| Final deployment | 49749423201, `e6d96cb9bd6590d416de5f78fc221d29535e6a6c` |
+
+All listed runs completed successfully. The exact Git-tree comparison in #514 recorded 88 changed files for DEV, 18 for EXP and 88 for MAIN, with no sibling changes. Closing #519 removed its 44 files and changed only the two TEST index files outside its directory. MFT #502 retained subtree `768ddc39c13952f0708cd9391fcd63af83618fff` throughout.
+
+A subsequent read-only Git-tree inspection confirmed 260 files under test/pr-502 (including the receipt), one current indexed review, and 315 legacy files outside the review and the two index files. The legacy files total 14,601,507 bytes and remain untouched. Their retirement needs a separate explicit decision; it is not part of the successful closure proof. No CAD model or toolchain change was made. Active labor and elapsed work-block times for this follow-up are not inferred from run duration.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Integration candidate; production cutover not enabled |
+| Status | Accepted on MAIN; live delivery repaired by Change 0197 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Each branch owns its renderer and each review owns its website |
 | Issue | [#514](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/514), [#465](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/465) |
@@ -59,8 +59,10 @@ Keep the legacy writer active until the new producer and trusted publisher pass 
 - [x] DEV producer and module tests on exact source.
 - [x] TEST producer with current, failed and stale output and local download links.
 - [x] Live API and archive authorization in read-only mode; EXP producer accepted.
-- [ ] Controlled live cutover and publication.
-- [ ] TEST review index, cleanup and MFT visual review.
+- [x] Controlled live cutover and publication (Change 0197).
+- [x] Live TEST index and independent review cleanup (Change 0197).
+- [ ] MFT visual review, tracked separately in #502.
+- [ ] Explicit retirement of legacy rolling TEST files; no automatic deletion.
 
 ## Maintainer clarification — 2026-12-16
 
@@ -137,3 +139,7 @@ ordinary CI run and uses the real GitHub API and archive download to exercise
 the new receiver in dry-run mode. It never writes to the website.
 
 Normal PR CI 49737379987 produced exact TEST artifact 16970639579 (43 site files; 1,962,636 bytes). Receiver 49737379937 authenticated its actual GitHub run, attempt and archive without writing; all jobs passed. EXP #515 is merged at 2cfdc55d. Branch cleanup #518 is independently merged at 0fbd74db. Refresh from that DEV revision, make PR presentation verification consume only its requested scope, restrict the TEST-specific receiver pilot to this integration PR, and dispatch all three permanent renderers once on the first successful MAIN build after activation. Subsequent ordinary builds dispatch their own branch only. Existing gates and old route before activation remain.
+
+## Live acceptance — 2026-12-16
+
+DEV #516 merged at `c81644240c3c788fe502f53caae4b1282850fba8` and MAIN #513 at `0b23f39cfaa6167be7518147bd9864a76258e93e`. The first live TEST deployment succeeded. The permanent delivery and review closure defects were corrected in Changes 0197 (DEV and MAIN) and 0198 (EXP). See [0197](0197-pages-delivery-repair.md) for the exact acceptance evidence. The MFT geometry and its acceptance remain independent of this infrastructure change.
