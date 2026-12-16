@@ -54,7 +54,7 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 1000.0,
+        "length": 591.9,
         "width": 18.0,
         "height": "((27 mm + worktop_thickness_mm) + 12 mm)",
         "operation": "new",
@@ -67,130 +67,13 @@
       }
     },
     {
-      "command": "solid.box",
-      "params": {
-        "length": 309.5,
-        "width": 20.0,
-        "height": 13.0,
-        "operation": "new",
-        "corner": [
-          -154.75,
-          -10.0,
-          0.0
-        ],
-        "body_name": "Box2"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Box2"
-        ],
-        "translate": [
-          346.25,
-          0.0,
-          "worktop_thickness_mm"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Box",
-        "tools": [
-          "Box2"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 32.9,
-        "width": 18.0,
-        "height": 35.0,
-        "operation": "new",
-        "corner": [
-          -16.45,
-          -9.0,
-          0.0
-        ],
-        "body_name": "Box5"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Box5"
-        ],
-        "translate": [
-          207.95,
-          0.0,
-          "(worktop_thickness_mm - 1 mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Box",
-        "tools": [
-          "Box5"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 10.0,
-        "width": 1.5,
-        "height": 14.0,
-        "operation": "cut",
-        "corner": [
-          -485.0,
-          -10.0,
-          -20.5
-        ],
-        "targets": [
-          "Box"
-        ]
-      }
-    },
-    {
       "command": "solid.hole",
       "params": {
         "targets": [
           "Box"
         ],
         "position": [
-          -375.0,
-          9.0,
-          -13.5
-        ],
-        "direction": [
-          0.0,
-          -1.0,
-          0.0
-        ],
-        "diameter": 8.5,
-        "type": "countersink",
-        "cs_diameter": 16.0,
-        "cs_angle": 90.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Box"
-        ],
-        "position": [
-          -225.0,
+          -255.95,
           9.0,
           -13.5
         ],
@@ -234,29 +117,7 @@
           "Box"
         ],
         "position": [
-          225.0,
-          9.0,
-          -13.5
-        ],
-        "direction": [
-          0.0,
-          -1.0,
-          0.0
-        ],
-        "diameter": 8.5,
-        "type": "countersink",
-        "cs_diameter": 16.0,
-        "cs_angle": 90.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Box"
-        ],
-        "position": [
-          450.0,
+          255.95,
           9.0,
           -13.5
         ],
@@ -288,137 +149,6 @@
       "params": {
         "bodies": [
           "Box"
-        ],
-        "material": "Wood (reference)"
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 1
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "MFTWoodFenceStrip",
-        "parent": 1,
-        "activate": true
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 250.0,
-        "width": 18.0,
-        "height": "(27 mm + worktop_thickness_mm)",
-        "operation": "new",
-        "center": [
-          0.0,
-          0.0,
-          "(-27 mm + (-(-((27 mm + worktop_thickness_mm) * 0.5))))"
-        ],
-        "body_name": "Box"
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 32.9,
-        "width": 18.0,
-        "height": 35.0,
-        "operation": "new",
-        "corner": [
-          -16.45,
-          -9.0,
-          0.0
-        ],
-        "body_name": "Box2"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Box2"
-        ],
-        "translate": [
-          108.55,
-          0.0,
-          "(worktop_thickness_mm - 1 mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body1",
-        "tools": [
-          "Box2"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Body1"
-        ],
-        "position": [
-          -85.0,
-          9.0,
-          -13.5
-        ],
-        "direction": [
-          0.0,
-          -1.0,
-          0.0
-        ],
-        "diameter": 8.5,
-        "type": "countersink",
-        "cs_diameter": 16.0,
-        "cs_angle": 90.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Body1"
-        ],
-        "position": [
-          85.0,
-          9.0,
-          -13.5
-        ],
-        "direction": [
-          0.0,
-          -1.0,
-          0.0
-        ],
-        "diameter": 8.5,
-        "type": "countersink",
-        "cs_diameter": 16.0,
-        "cs_angle": 90.0
-      }
-    },
-    {
-      "command": "material.list",
-      "params": {}
-    },
-    {
-      "command": "material.inspect",
-      "params": {
-        "material": "Wood (reference)"
-      }
-    },
-    {
-      "command": "material.assign",
-      "params": {
-        "bodies": [
-          "Body1"
         ],
         "material": "Wood (reference)"
       }
@@ -554,7 +284,7 @@
         "axis": "Y",
         "operation": "cut",
         "targets": [
-          "Body2"
+          "Body1"
         ]
       }
     },
@@ -572,9 +302,193 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body2"
+          "Body1"
         ],
         "material": "Steel hardware (reference)"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTWoodFenceStrip",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 100.0,
+        "width": 18.0,
+        "height": "((27 mm + worktop_thickness_mm) + 34 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-27 mm + (-(-(((27 mm + worktop_thickness_mm) + 34 mm) * 0.5))))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body2"
+        ],
+        "position": [
+          -30.0,
+          9.0,
+          -13.5
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "diameter": 8.5,
+        "type": "countersink",
+        "cs_diameter": 16.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body2"
+        ],
+        "position": [
+          30.0,
+          9.0,
+          -13.5
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "diameter": 8.5,
+        "type": "countersink",
+        "cs_diameter": 16.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Wood (reference)"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body2"
+        ],
+        "material": "Wood (reference)"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTWoodFenceStrip",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 217.1,
+        "width": 18.0,
+        "height": "((27 mm + worktop_thickness_mm) + 0 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-27 mm + (-(-(((27 mm + worktop_thickness_mm) + 0 mm) * 0.5))))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body3"
+        ],
+        "position": [
+          -88.55,
+          9.0,
+          -13.5
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "diameter": 8.5,
+        "type": "countersink",
+        "cs_diameter": 16.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body3"
+        ],
+        "position": [
+          88.55,
+          9.0,
+          -13.5
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "diameter": 8.5,
+        "type": "countersink",
+        "cs_diameter": 16.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Wood (reference)"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body3"
+        ],
+        "material": "Wood (reference)"
       }
     },
     {
@@ -622,7 +536,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body3"
+          "Body4"
         ],
         "material": "Wood spacer (reference)"
       }
@@ -646,7 +560,7 @@
       "command": "component.create",
       "params": {
         "name": "MFTWoodFenceStop",
-        "parent": 38,
+        "parent": 31,
         "activate": true
       }
     },
@@ -678,7 +592,7 @@
           -1.0
         ],
         "targets": [
-          "Body4"
+          "Body5"
         ]
       }
     },
@@ -695,7 +609,7 @@
         "axis": "Y",
         "operation": "cut",
         "targets": [
-          "Body4"
+          "Body5"
         ]
       }
     },
@@ -715,7 +629,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body4"
+          "Body5"
         ],
         "material": "PETG stop prototype"
       }
@@ -723,14 +637,14 @@
     {
       "command": "component.activate",
       "params": {
-        "component": 38
+        "component": 31
       }
     },
     {
       "command": "component.create",
       "params": {
         "name": "MFTWoodStopScrew",
-        "parent": 38,
+        "parent": 31,
         "activate": true
       }
     },
@@ -788,7 +702,7 @@
     {
       "command": "component.activate",
       "params": {
-        "component": 38
+        "component": 31
       }
     },
     {
@@ -806,79 +720,139 @@
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 27
+        "occurrence": 10
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 32
+        "occurrence": 15
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 27
+        "occurrence": 10
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 32
+        "occurrence": 15
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 27
+        "occurrence": 10
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 32
+        "occurrence": 15
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 27
+        "occurrence": 10
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 32
+        "occurrence": 15
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 27
+        "occurrence": 10
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 32
+        "occurrence": 15
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 27
+        "occurrence": 10
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 32
+        "occurrence": 15
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 36
+        "occurrence": 19
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 10
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 15
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 10
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 15
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 24
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 10
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 15
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 10
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 15
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 29
       }
     },
     {
@@ -893,21 +867,225 @@
         "move_grounded": true,
         "to_matrix": [
           [
-            1,
-            0,
-            0,
-            97.5
+            1.0,
+            0.0,
+            0.0,
+            -74.05000000000001
           ],
           [
-            0,
-            1,
-            0,
+            0.0,
+            1.0,
+            0.0,
             286.5
           ],
           [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
             0,
             0,
-            1,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 10,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -330.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 15,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -330.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 42,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -74.05000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 43,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -74.05000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 44,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            181.89999999999998
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 45,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            181.89999999999998
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
             0
           ],
           [
@@ -927,44 +1105,10 @@
         "move_grounded": true,
         "to_matrix": [
           [
-            -1.0,
-            0.0,
-            0.0,
-            414
-          ],
-          [
-            0.0,
-            -1.0,
-            0.0,
-            -286.5
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 27,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
             1.0,
             0.0,
             0.0,
-            -277.5
+            271.9
           ],
           [
             0.0,
@@ -990,7 +1134,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 32,
+        "occurrence": 46,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -998,7 +1142,75 @@
             1.0,
             0.0,
             0.0,
-            -277.5
+            241.89999999999998
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 47,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            241.89999999999998
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 48,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            301.9
           ],
           [
             0.0,
@@ -1032,7 +1244,41 @@
             1.0,
             0.0,
             0.0,
-            -127.5
+            301.9
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 24,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            430.45
           ],
           [
             0.0,
@@ -1066,7 +1312,7 @@
             1.0,
             0.0,
             0.0,
-            -127.5
+            341.9
           ],
           [
             0.0,
@@ -1100,7 +1346,7 @@
             1.0,
             0.0,
             0.0,
-            97.5
+            341.9
           ],
           [
             0.0,
@@ -1134,7 +1380,7 @@
             1.0,
             0.0,
             0.0,
-            97.5
+            519.0
           ],
           [
             0.0,
@@ -1168,7 +1414,7 @@
             1.0,
             0.0,
             0.0,
-            322.5
+            519.0
           ],
           [
             0.0,
@@ -1194,21 +1440,56 @@
     {
       "command": "occurrence.move",
       "params": {
+        "occurrence": 29,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            430.45
+          ],
+          [
+            0,
+            1,
+            0,
+            286.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "worktop_thickness_mm"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
         "occurrence": 54,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
           [
-            1.0,
+            -1.0,
             0.0,
             0.0,
-            322.5
+            271.9
           ],
           [
             0.0,
-            1.0,
+            -1.0,
             0.0,
-            286.5
+            -286.5
           ],
           [
             0.0,
@@ -1233,16 +1514,16 @@
         "move_grounded": true,
         "to_matrix": [
           [
-            1.0,
+            -1.0,
             0.0,
             0.0,
-            547.5
+            301.9
           ],
           [
             0.0,
-            1.0,
+            -1.0,
             0.0,
-            286.5
+            -286.5
           ],
           [
             0.0,
@@ -1267,16 +1548,16 @@
         "move_grounded": true,
         "to_matrix": [
           [
-            1.0,
+            -1.0,
             0.0,
             0.0,
-            547.5
+            301.9
           ],
           [
             0.0,
-            1.0,
+            -1.0,
             0.0,
-            286.5
+            -286.5
           ],
           [
             0.0,
@@ -1304,7 +1585,7 @@
             -1.0,
             0.0,
             0.0,
-            499.0
+            241.89999999999998
           ],
           [
             0.0,
@@ -1338,7 +1619,7 @@
             -1.0,
             0.0,
             0.0,
-            499.0
+            241.89999999999998
           ],
           [
             0.0,
@@ -1372,7 +1653,7 @@
             -1.0,
             0.0,
             0.0,
-            329.0
+            430.45
           ],
           [
             0.0,
@@ -1406,7 +1687,7 @@
             -1.0,
             0.0,
             0.0,
-            329.0
+            519.0
           ],
           [
             0.0,
@@ -1432,27 +1713,27 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 36,
+        "occurrence": 61,
         "capture": true,
         "move_grounded": true,
-        "matrix": [
+        "to_matrix": [
           [
-            1,
-            0,
-            0,
-            430.45
+            -1.0,
+            0.0,
+            0.0,
+            519.0
           ],
           [
-            0,
-            1,
-            0,
-            286.5
+            0.0,
+            -1.0,
+            0.0,
+            -286.5
           ],
           [
-            0,
-            0,
-            1,
-            "worktop_thickness_mm"
+            0.0,
+            0.0,
+            1.0,
+            0
           ],
           [
             0,
@@ -1460,14 +1741,81 @@
             0,
             1
           ]
-        ],
-        "space": "local"
+        ]
       }
     },
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 61,
+        "occurrence": 62,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            341.9
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            -286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 63,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            341.9
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            -286.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 64,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1502,41 +1850,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 41,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 46,
+        "occurrence": 34,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1571,6 +1885,40 @@
       "command": "occurrence.move",
       "params": {
         "occurrence": 39,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 32,
         "capture": true,
         "move_grounded": true,
         "matrix": [
