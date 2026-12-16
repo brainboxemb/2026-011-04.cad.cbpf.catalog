@@ -1,51 +1,38 @@
-## Qualification purpose
+## A compact MFT with a full-width fence
 
-This model deliberately stays separate from the full Simple MFT assembly while
-the bracket dimensions are still provisional.
+The aim is to turn the perforated MFT top into a one-metre work surface for positioning and cutting sheet material. The rear fence provides a straight reference edge, and an adjustable stop makes repeated positioning possible.
 
-The two short rail pieces reproduce the same corner orientation used on the MFT
-support frame:
+### Worktop and support rails
 
-- one rail runs along +X with its C-opening toward −Y;
-- one rail runs along +Y with its C-opening toward −X;
-- both rail back webs meet at the inside corner;
-- the bracket occupies the +X/+Y inside quadrant;
-- the top bracket face is flush with the future MFT underside plane at Z=0.
+A 195 mm extension sits alongside the original 805 mm worktop. Two standard steel rails run underneath, with their channels facing outward for mounting accessories.
 
-The first two round rail perforations are used as the bracket fixing datum:
-12.5 mm and 62.5 mm from each rail end. Both linked rail occurrences now
-share one editable length and one native transverse-cut switch. Each nominal
-150 mm rail has three rounds, two longitudinal slots and one transverse slot;
-the unchanged historical reference retains four openings.
+The left side uses two identical short rail sections so the standard hole pattern can be retained. A printed coupler supports both sections from below, just like the corner brackets, without obstructing the channel. Two further printed brackets support the joint between the worktop and its extension.
 
-The MFT underside screw position and all non-rail bracket dimensions remain
-provisional until the real worktop/hardware are measured.
+### Fence and sliding stop
 
+The rear fence is made from a standard one-metre M8 rail, resting directly on the MDF. Three printed hooks attach it to the rear support rail. The front lip remains free for a sliding stop, which clamps using an ordinary M8 square nut and thumb screw.
 
-## Load-bearing foot and separate corner insert
+### Low end beneath the saw guide
 
-The prototype bracket now continues underneath both rails. Each 75 mm rail end
-rests on a 6 mm printed shoe. This gives the corner bracket a second function:
-it becomes a small height-adjusting/support foot rather than only a side clamp.
+The last 200 mm of the fence is lowered from 18 mm to 6 mm. A printed PETG cap covers the cut steel edges and continues the reference face at a height of 8 mm. The cap extends 50 mm into the full-height profile and is held with double-sided tape. A wide, short bracket on the outside of the rear rail supports the lowered steel face without covering the cap.
 
-The structural bracket still carries both rail ends on 6 mm printed support
-feet, but the supplied native source refines the outside corner in two ways.
+The fence ends just inside the right edge of the saw guide, rather than extending into the intended cutting area. In this concept, that requires a left overhang of approximately 96 mm.
 
-First, the bracket's own lower corner is an exact R18 quarter-round sector,
-rather than the earlier segmented R22 approximation.
+| Key dimension | Value |
+| --- | ---: |
+| Work surface | 1000 × 555 × 18 mm |
+| Steel rail section | 27 × 18 mm |
+| Rear fence | 1000 mm |
+| Full-height / low section | 800 / 200 mm |
+| Finished low section height | 8 mm |
+| Printed cap | 250 mm, including 50 mm insertion |
 
-Second, the visible outside-corner filler is now a separate physical part:
-`MFT Rail Corner Insert`. The insert has its own R18 outer arc, a source-shaped
-inner relief and two integral PETG clip lips with sloped lead-ins. This makes
-the exposed corner protection independently printable and replaceable while
-the structural bracket remains unchanged in service.
+### Prototype status
 
-## Native assembly reference
+The guide is shown raised for clearance review. The nominal 5 mm setback from its right edge is not a verified blade clearance. Before cutting, confirm the actual blade path and depth, keep all fasteners outside that envelope, and check workpiece support and resistance of the three hook connections to longitudinal slip. Print fit and fastening strength also remain to be tested.
 
-The supplied complete native model is preserved with this subassembly:
+The detailed parts list, assembly sequence and hardware choices are retained with the model source in `verify/prototype-notes.md`; independent geometry requirements remain in `verify/verification.md`.
 
-- `reference/hoek_assembly.sc`;
-- `reference/hoek_assembly.json`.
+### Individual models
 
-Those files describe the complete rail/bracket/insert corner and are kept here
-rather than duplicated under the individual component owners.
+The complete MFT, corner and stop subassemblies and all distinct parts share this model family. Select a part for its editable SolidCraft, STEP and STL files. Generic worktop, rail, guide and dog definitions are reused at the exact installed sizes. Steel and installed-dog meshes are references, not instructions to print those parts.

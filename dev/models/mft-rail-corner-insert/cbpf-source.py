@@ -1,9 +1,7 @@
 """Standalone insert instance for the retained PETG prototype."""
 
 from cbpf import Material
-from models.components.mft_rail_corner_insert.cbpf.mft_rail_corner_insert import (
-    MFTRailCornerInsert,
-)
+from mft_rail_corner_insert import MFTRailCornerInsert
 
 PETG = Material("PETG prototype", density_g_cm3=1.27, color="#30343B")
 
