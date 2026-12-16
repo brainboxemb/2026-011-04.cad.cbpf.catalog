@@ -17,14 +17,14 @@ def test_worktop_height(model: NativeModelProbe) -> None:
                              ("worktop_thickness_mm", nominal))),
         strict=True,
     ):
-        expected = [-thickness - 12, 0, 0, 25, 25, 50]
+        expected = [-thickness - 5, 0, 0, 25, 18, 40]
         assert all(isclose(a, b, abs_tol=0.01, rel_tol=0)
                    for a, b in zip(state.minimum + state.maximum, expected, strict=True))
         # Base section: lower wall, connecting bridge, rear wall and shelf.
-        area = 10 * 17 + 25 * 6 + 10 * (thickness + 14) + 15 * 8
-        ribs = 2 * 5 * 10 * (thickness - 6) / 2
-        slots = 10 * (pi * 4.25**2 + 4 * 8.5)
-        bore = 8 * pi * 2.25**2
-        assert isclose(state.volume, 50 * area + ribs - slots - bore,
+        area = 8 * 20 + 18 * 6 + 6 * (thickness + 4) + 12 * 6
+        ribs = 2 * 4 * 9 * (thickness - 7) / 2
+        slots = 8 * (pi * 4.25**2 + 4 * 8.5)
+        bore = 6 * pi * 2.25**2
+        assert isclose(state.volume, 40 * area + ribs - slots - bore,
                        abs_tol=0.05, rel_tol=0)
         state.require_presentation(model.contract["presentation"])

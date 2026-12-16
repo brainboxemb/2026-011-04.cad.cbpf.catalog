@@ -1,16 +1,16 @@
 # MFT VIDGA fence experiment — verification
 
 The provisional rail is used directly as the fence. Three linked PETG
-brackets support its bottom and rear faces. The front is at the rear
-edge of the worktop (Y=0), with the rail bottom at worktop height.
+brackets support its bottom and rear faces. The rail front overlaps the worktop edge by 3 mm (Y=-3), with its
+bottom at worktop height.
 
 | Check | Expected result |
 | --- | --- |
 | Rail | 1000 × 15 × 22 mm, one closed body |
-| Bracket | 50 × 25 × 55 mm at 18 mm worktop thickness, one closed solid |
-| Bracket volume | 37565.315324475 mm³ (section, ribs, minus both cuts) |
+| Bracket | 40 × 18 × 48 mm at 18 mm worktop thickness, one closed solid |
+| Bracket volume | 18454.613984703 mm³ (section, ribs, minus both cuts) |
 | Side fixing | 8.5 mm slot, 4 mm vertical travel, centre Z=-13.5 |
-| Lower track fixing | 4.5 mm bore through the 8 mm shelf at Y=7.5 |
+| Lower track fixing | 4.5 mm bore through the 6 mm shelf at Y=4.5 |
 | Assembly | Rail and three linked brackets at 208.9, 458.9, 708.9 mm; no positive-volume intersections |
 | Edit | Worktop 22 mm, then 18 mm; shelf and gussets follow |
 
