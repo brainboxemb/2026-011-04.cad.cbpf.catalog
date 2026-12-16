@@ -103,6 +103,7 @@ def build(
     source_repository: str | None = None,
     renderer_root: Path | None = None,
     release_index: dict | None = None,
+    review_package: bool = False,
 ) -> None:
     started = perf_counter()
     source_root = source_root.resolve()
@@ -110,6 +111,8 @@ def build(
     build_scope = build_scope.resolve()
     plan = read_build_plan(build_scope)
     build_namespace = plan["namespace"]
+    if review_package and build_namespace != "test":
+        raise PagesVerificationError("local review assets require TEST output")
     if build_scope.name != build_namespace:
         raise PagesVerificationError("build scope directory does not match its plan")
     source_commit = git_head(source_root)
@@ -152,7 +155,11 @@ def build(
     env["HUGO_BASEURL"] = base_url
     env["HUGO_PARAMS_SOURCEREF"] = source_commit
     env["HUGO_PARAMS_BUILDSCOPE"] = build_namespace
-    env["HUGO_PARAMS_BUILDREF"] = build_commit or "build"
+    env["HUGO_PARAMS_BUILDREF"] = "review-package" if review_package else build_commit or "build"
+    env.pop("HUGO_PARAMS_REVIEWASSETS", None)
+    review_assets = base_url.rstrip("/") + "/cad/" if review_package else None
+    if review_assets:
+        env["HUGO_PARAMS_REVIEWASSETS"] = review_assets
     if source_repository:
         env["HUGO_PARAMS_CADSOURCEREPOSITORY"] = source_repository
 
@@ -177,7 +184,8 @@ def build(
         site=destination,
         build_scope=build_scope,
         source_repository=source_repository,
-        build_ref=build_commit or "build",
+        build_ref="review-package" if review_package else build_commit or "build",
+        review_assets=review_assets,
         source_commit=source_commit,
         renderer_root=renderer_root,
     )

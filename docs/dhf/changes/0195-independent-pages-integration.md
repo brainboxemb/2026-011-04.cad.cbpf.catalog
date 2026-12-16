@@ -81,3 +81,7 @@ index changes and only receipt-owned closed review removals. It checks all
 other Git entries, rechecks current PR metadata, and retries competing pushes.
 The real closure/schedule workflow remains disabled until cutover. The legacy
 rolling TEST root is not automatically deleted during candidate testing.
+
+## Independent TEST producer
+
+Render only the selected public physical owners and their variants. This avoids copying an entire catalog into every PR. Candidate verification results remain independent of preview generation. For a failed build use the same review's previous artifact first, then the matching DEV variant, or show unavailable. Keep its actual built source and toolchain. Package only referenced CAD files under the review's own cad/ URL; no mutable build/test links. The candidate module validates its own build evidence; the trusted publisher does not interpret it. The permanent renderer remains unchanged. Exact Hugo and real TEST CI evidence remain to be demonstrated.

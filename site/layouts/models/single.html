@@ -104,6 +104,7 @@
 {{ $drawings := default (slice) (index $build "drawings") }}
 {{ $blobBase := printf "https://github.com/%s/blob/%s/%s/" $repo $buildRef $scope }}
 {{ $rawBase := printf "https://raw.githubusercontent.com/%s/%s/%s/" $repo $buildRef $scope }}
+{{ with site.Params.reviewAssets }}{{ $blobBase = . }}{{ $rawBase = . }}{{ end }}
 {{ $toolchain := .Params.toolchain }}
 {{ $sourceEvidence := index $toolchain "source" }}
 {{ $forge := index $toolchain "forge" }}
@@ -181,7 +182,7 @@
         {{ with $commandsPath }}<a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">Command JSON ↗</a>{{ end }}
         {{ with index $native "sc" }}<a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">SolidCraft .sc ↗</a>{{ end }}
         {{ with index $native "stl" }}
-          <a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">View STL on GitHub ↗</a>
+          <a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">{{ if site.Params.reviewAssets }}Open STL ↗{{ else }}View STL on GitHub ↗{{ end }}</a>
           <a href="{{ printf "%s%s" $rawBase . }}" download>Download STL</a>
         {{ end }}
         {{ with index $native "step" }}<a href="{{ printf "%s%s" $blobBase . }}" target="_blank" rel="noopener noreferrer">STEP ↗</a>{{ end }}

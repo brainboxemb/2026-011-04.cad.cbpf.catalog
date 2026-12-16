@@ -1,0 +1,191 @@
+"""Produce a self-contained TEST website using the exact candidate renderer."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import tempfile
+
+from .build import build
+from .history import git_head
+from .scope_package import make_package
+from .verify import PagesVerificationError
+
+
+def _read_plan(scope: Path) -> dict:
+    plan = json.loads((scope / "build-plan.json").read_text(encoding="utf-8"))
+    if (not isinstance(plan, dict) or plan.get("schema") != 1
+            or not isinstance(plan.get("models"), list)
+            or plan.get("publication_previews", True) is not True):
+        raise PagesVerificationError("invalid review CAD plan")
+    return plan
+
+
+def _rows(plan):
+    result = {}
+    for row in plan["models"]:
+        variant = row.get("id")
+        if (not isinstance(variant, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", variant)
+                or variant in result):
+            raise PagesVerificationError("invalid or duplicate review variant")
+        result[variant] = row
+    return result
+
+
+def _pins(row, plan):
+    if "built_toolchain" not in row:
+        row = {**row, "built_toolchain": (
+            {"forge": plan["forge"], "solidcraft": plan["solidcraft"]}
+            if row.get("built_source_sha") == plan.get("source_sha") else None)}
+    return row
+
+
+def _copy_declared(scope: Path, target: Path, row: dict) -> None:
+    """Copy only files exposed by the review, not unrelated CAD evidence."""
+    names = [row["commands"], *row["native"].values()]
+    names.extend(item["path"] for item in row.get("snapshots", []))
+    for drawing in row.get("drawings", []):
+        names.extend(drawing.get(key) for key in ("path", "preview", "inspect"))
+    for name in set(filter(None, names)):
+        path = PurePosixPath(name)
+        if (path.is_absolute() or path.as_posix() != name or "\\" in name
+                or ".." in path.parts or path.parts[:2] != ("models", row["id"])
+                or len(path.parts) < 3):
+            raise PagesVerificationError("review artifact is outside its variant")
+        source = scope / path
+        if not source.is_file() or source.resolve() != source or not source.stat().st_size:
+            raise PagesVerificationError(f"missing or unsafe review artifact: {name}")
+        destination = target / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+
+
+def prepare_review(*, candidate: Path, target: Path, results: dict, run: dict,
+                   baseline: Path | None = None, previous: Path | None = None) -> dict:
+    """Select public candidate variants, preserving prior preview provenance.
+
+    A failed build can retain the same review's prior artifacts or an accepted
+    DEV variant. A newly added variant without a usable preview stays unavailable.
+    Unrelated catalog models are not copied into the review package.
+    """
+    candidate, target = candidate.resolve(), target.resolve()
+    plan = _read_plan(candidate)
+    if (plan.get("namespace") != "test" or "review_run" in plan
+            or set(run) != {"id", "number", "attempt"}
+            or any(type(v) is not int or v < 1 for v in run.values())):
+        raise PagesVerificationError("invalid exact TEST candidate identity")
+    selected = _rows(plan)
+    if set(results) != set(selected):
+        raise PagesVerificationError("review results do not cover the candidate plan")
+    origins = []
+    for scope, namespace in ((previous, "test"), (baseline, "dev")):
+        if scope is None:
+            continue
+        scope = scope.resolve()
+        if not (scope / "build-plan.json").is_file():
+            continue
+        old = _read_plan(scope)
+        if old.get("namespace") != namespace:
+            raise PagesVerificationError("invalid preview baseline namespace")
+        if namespace == "test" and old.get("source_ref") != plan["source_ref"]:
+            raise PagesVerificationError("previous preview belongs to another review branch")
+        origins.append((scope, old, _rows(old)))
+    target.mkdir(parents=True)
+    public = []
+    for variant, row in sorted(selected.items()):
+        if row.get("qualification_only", False):
+            continue
+        result = results[variant]
+        if result.get("build_status") == "passed":
+            preview, origin, item = "current", candidate, _pins(row, plan)
+        else:
+            preview, origin, item = "unavailable", None, {
+                **row, "commands": None, "native": {key: None for key in row["native"]},
+                "snapshots": [], "drawings": [], "built_source_sha": None,
+                "built_toolchain": None}
+            for scope, old, old_rows in origins:
+                prior = old_rows.get(variant)
+                if (prior and prior.get("commands") and prior.get("built_source_sha")
+                        and not prior.get("qualification_only", False)
+                        and prior.get("owner") == row.get("owner")):
+                    preview, origin, item = "stale", scope, _pins(prior, old)
+                    break
+        if origin is not None:
+            _copy_declared(origin, target, item)
+        public.append({**item, "review": {**result, "preview": preview,
+                                         "source_sha": plan["source_sha"]}})
+    if not public:
+        raise PagesVerificationError("no public model variants in review")
+    output = {**plan, "models": public, "review_run": run}
+    (target / "build-plan.json").write_text(json.dumps(
+        output, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    return output
+
+
+def render_review(*, repo: Path, candidate: Path, destination: Path, review: int,
+                  renderer: str, run: dict, base_url: str,
+                  source_repository: str, baseline: Path | None = None,
+                  previous: Path | None = None) -> dict:
+    # The candidate build module owns the exact export/verification evidence.
+    # This producer runs with read-only credentials, never in the publisher.
+    from cad_model_build.test_preview import require_test_review
+
+    repo, candidate, destination = repo.resolve(), candidate.resolve(), destination.resolve()
+    if (type(review) is not int or review < 1 or git_head(repo) != renderer
+            or destination.exists() or repo.is_relative_to(destination)
+            or (destination.is_relative_to(repo) and not destination.is_relative_to(repo / "build"))
+            or candidate.is_relative_to(destination) or destination.is_relative_to(candidate)):
+        raise PagesVerificationError("invalid review destination or source")
+    plan = _read_plan(candidate)
+    if plan.get("source_sha") != renderer:
+        raise PagesVerificationError("TEST requires its exact source renderer")
+    results = require_test_review(candidate, plan)
+    destination.mkdir(parents=True)
+    with tempfile.TemporaryDirectory(prefix="pages-review-") as tmp:
+        staged = Path(tmp) / "test"
+        prepare_review(candidate=candidate, target=staged, results=results, run=run,
+                       baseline=baseline, previous=previous)
+        site = destination / "site"
+        build(source_root=repo, renderer_root=repo, build_scope=staged, destination=site,
+              base_url=base_url.rstrip("/") + f"/test/pr-{review}/", source_ref=renderer,
+              source_repository=source_repository, review_package=True)
+        shutil.copytree(staged, site / "cad")
+        identity = {"scope": "test", "review": review, "source": renderer,
+                    "renderer": renderer, "build": None,
+                    "plan_sha256": hashlib.sha256((staged / "build-plan.json").read_bytes()).hexdigest()}
+    manifest = make_package(site, identity)
+    (destination / "manifest.json").write_text(json.dumps(
+        manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    print(f"TEST PR {review}: {len(manifest['files'])} static files; exact source {renderer}",
+          flush=True)
+    return manifest
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--candidate", type=Path, required=True)
+    parser.add_argument("--destination", type=Path, required=True)
+    parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--previous", type=Path)
+    parser.add_argument("--review", type=int, required=True)
+    parser.add_argument("--renderer", required=True)
+    parser.add_argument("--run-id", type=int, required=True)
+    parser.add_argument("--run-number", type=int, required=True)
+    parser.add_argument("--run-attempt", type=int, required=True)
+    parser.add_argument("--base-url", required=True)
+    parser.add_argument("--source-repository", required=True)
+    args = parser.parse_args(argv)
+    render_review(repo=args.repo, candidate=args.candidate, destination=args.destination,
+                  review=args.review, renderer=args.renderer,
+                  run={"id": args.run_id, "number": args.run_number, "attempt": args.run_attempt},
+                  base_url=args.base_url, source_repository=args.source_repository,
+                  baseline=args.baseline, previous=args.previous)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
