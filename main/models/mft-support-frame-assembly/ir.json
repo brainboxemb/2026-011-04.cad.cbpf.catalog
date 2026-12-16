@@ -1,0 +1,3780 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "MFTSupportFrameAssembly",
+      "objects": [
+        {
+          "type": "component",
+          "name": "MountingRailM8",
+          "objects": [
+            {
+              "geometry": {
+                "type": "sheet_fold",
+                "source": {
+                  "geometry": {
+                    "type": "sheet_fold",
+                    "source": {
+                      "geometry": {
+                        "type": "sheet_fold",
+                        "source": {
+                          "geometry": {
+                            "type": "sheet_fold",
+                            "source": {
+                              "geometry": {
+                                "type": "boolean",
+                                "operation": "cut",
+                                "left": {
+                                  "geometry": {
+                                    "type": "boolean",
+                                    "operation": "cut",
+                                    "left": {
+                                      "geometry": {
+                                        "type": "sheet_base",
+                                        "blank": {
+                                          "type": "sketch",
+                                          "name": "Flat rail blank",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "rectangle2d",
+                                              "length": 65.99557428756428,
+                                              "width": 1000.0,
+                                              "position": [
+                                                0,
+                                                500.0
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "rule": {
+                                          "name": "Mounting Rail M8 Rule",
+                                          "thickness": 1.25,
+                                          "bend_radius": 1.25,
+                                          "k_factor": 0.4
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "right": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Round and longitudinal openings",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "circle2d",
+                                              "diameter": 12.5,
+                                              "position": [
+                                                0,
+                                                12.5
+                                              ]
+                                            },
+                                            {
+                                              "type": "straight_slot2d",
+                                              "construction": "center_to_center",
+                                              "p0": [
+                                                0,
+                                                35.7
+                                              ],
+                                              "p1": [
+                                                0,
+                                                39.3
+                                              ],
+                                              "width": 6.4,
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ],
+                                          "offset": 1.25,
+                                          "patterns": [
+                                            {
+                                              "type": "rectangular_pattern",
+                                              "source": {
+                                                "kind": "entity",
+                                                "index": 0
+                                              },
+                                              "count": 20.0,
+                                              "spacing": 50.0,
+                                              "count2": 1,
+                                              "spacing2": null,
+                                              "direction": [
+                                                0,
+                                                1
+                                              ],
+                                              "direction2": null,
+                                              "alignment": "start",
+                                              "alignment2": "start",
+                                              "reversed": false,
+                                              "reversed2": false
+                                            },
+                                            {
+                                              "type": "rectangular_pattern",
+                                              "source": {
+                                                "kind": "entity",
+                                                "index": 1
+                                              },
+                                              "count": 10.0,
+                                              "spacing": 100,
+                                              "count2": 1,
+                                              "spacing2": null,
+                                              "direction": [
+                                                0,
+                                                1
+                                              ],
+                                              "direction2": null,
+                                              "alignment": "start",
+                                              "alignment2": "start",
+                                              "reversed": false,
+                                              "reversed2": false
+                                            }
+                                          ]
+                                        },
+                                        "distance": -2.5,
+                                        "direction": null
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Optional transverse openings",
+                                      "plane": "XY",
+                                      "entities": [
+                                        {
+                                          "type": "straight_slot2d",
+                                          "construction": "center_to_center",
+                                          "p0": [
+                                            -3.3,
+                                            87.5
+                                          ],
+                                          "p1": [
+                                            3.3,
+                                            87.5
+                                          ],
+                                          "width": 8.4,
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ],
+                                      "offset": 1.25,
+                                      "patterns": [
+                                        {
+                                          "type": "rectangular_pattern",
+                                          "source": {
+                                            "kind": "entity",
+                                            "index": 0
+                                          },
+                                          "count": 10.0,
+                                          "spacing": 100,
+                                          "count2": 1,
+                                          "spacing2": null,
+                                          "direction": [
+                                            0,
+                                            1
+                                          ],
+                                          "direction2": null,
+                                          "alignment": "start",
+                                          "alignment2": "start",
+                                          "reversed": false,
+                                          "reversed2": false,
+                                          "auto_suppress": true
+                                        }
+                                      ]
+                                    },
+                                    "distance": -2.5,
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "line": [
+                              [
+                                -28.123340357836604,
+                                0.0,
+                                0.0
+                              ],
+                              [
+                                -28.123340357836604,
+                                250.0,
+                                0.0
+                              ]
+                            ],
+                            "angle": 90.0,
+                            "fixed": [
+                              0.0,
+                              25.0,
+                              0.0
+                            ],
+                            "position": "centerline",
+                            "flip": false
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "line": [
+                          [
+                            28.123340357836604,
+                            0.0,
+                            0.0
+                          ],
+                          [
+                            28.123340357836604,
+                            250.0,
+                            0.0
+                          ]
+                        ],
+                        "angle": 90.0,
+                        "fixed": [
+                          0.0,
+                          25.0,
+                          0.0
+                        ],
+                        "position": "centerline",
+                        "flip": false
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "line": [
+                      [
+                        -12.374446785945535,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        -12.374446785945535,
+                        250.0,
+                        0.0
+                      ]
+                    ],
+                    "angle": 90.0,
+                    "fixed": [
+                      0.0,
+                      25.0,
+                      0.0
+                    ],
+                    "position": "centerline",
+                    "flip": false
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "line": [
+                  [
+                    12.374446785945535,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    12.374446785945535,
+                    250.0,
+                    0.0
+                  ]
+                ],
+                "angle": 90.0,
+                "fixed": [
+                  0.0,
+                  25.0,
+                  0.0
+                ],
+                "position": "centerline",
+                "flip": false
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "Upper rail",
+          "material": {
+            "name": "Galvanized steel",
+            "density_g_cm3": 7.85,
+            "color": "#9EA6AA"
+          }
+        },
+        {
+          "type": "placement",
+          "target": 0,
+          "operation": "at",
+          "xyz": [
+            -384.5,
+            259.5,
+            -13.5
+          ],
+          "rotation": [
+            0.0,
+            -90.0,
+            -90.0
+          ]
+        },
+        {
+          "type": "occurrence",
+          "source": 0,
+          "name": "Lower rail",
+          "inherit_pose": false
+        },
+        {
+          "type": "placement",
+          "target": 2,
+          "operation": "at",
+          "xyz": [
+            -384.5,
+            -259.5,
+            -13.5
+          ],
+          "rotation": [
+            0.0,
+            90.0,
+            -90.0
+          ]
+        },
+        {
+          "type": "component",
+          "name": "MountingRailM8",
+          "objects": [
+            {
+              "geometry": {
+                "type": "sheet_fold",
+                "source": {
+                  "geometry": {
+                    "type": "sheet_fold",
+                    "source": {
+                      "geometry": {
+                        "type": "sheet_fold",
+                        "source": {
+                          "geometry": {
+                            "type": "sheet_fold",
+                            "source": {
+                              "geometry": {
+                                "type": "boolean",
+                                "operation": "cut",
+                                "left": {
+                                  "geometry": {
+                                    "type": "boolean",
+                                    "operation": "cut",
+                                    "left": {
+                                      "geometry": {
+                                        "type": "sheet_base",
+                                        "blank": {
+                                          "type": "sketch",
+                                          "name": "Flat rail blank",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "rectangle2d",
+                                              "length": 65.99557428756428,
+                                              "width": 259.5,
+                                              "position": [
+                                                0,
+                                                129.75
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "rule": {
+                                          "name": "Mounting Rail M8 Rule",
+                                          "thickness": 1.25,
+                                          "bend_radius": 1.25,
+                                          "k_factor": 0.4
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "right": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Round and longitudinal openings",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "circle2d",
+                                              "diameter": 12.5,
+                                              "position": [
+                                                0,
+                                                12.5
+                                              ]
+                                            },
+                                            {
+                                              "type": "straight_slot2d",
+                                              "construction": "center_to_center",
+                                              "p0": [
+                                                0,
+                                                35.7
+                                              ],
+                                              "p1": [
+                                                0,
+                                                39.3
+                                              ],
+                                              "width": 6.4,
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ],
+                                          "offset": 1.25,
+                                          "patterns": [
+                                            {
+                                              "type": "rectangular_pattern",
+                                              "source": {
+                                                "kind": "entity",
+                                                "index": 0
+                                              },
+                                              "count": 5.0,
+                                              "spacing": 50.0,
+                                              "count2": 1,
+                                              "spacing2": null,
+                                              "direction": [
+                                                0,
+                                                1
+                                              ],
+                                              "direction2": null,
+                                              "alignment": "start",
+                                              "alignment2": "start",
+                                              "reversed": false,
+                                              "reversed2": false
+                                            },
+                                            {
+                                              "type": "rectangular_pattern",
+                                              "source": {
+                                                "kind": "entity",
+                                                "index": 1
+                                              },
+                                              "count": 3.0,
+                                              "spacing": 100,
+                                              "count2": 1,
+                                              "spacing2": null,
+                                              "direction": [
+                                                0,
+                                                1
+                                              ],
+                                              "direction2": null,
+                                              "alignment": "start",
+                                              "alignment2": "start",
+                                              "reversed": false,
+                                              "reversed2": false
+                                            }
+                                          ]
+                                        },
+                                        "distance": -2.5,
+                                        "direction": null
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Optional transverse openings",
+                                      "plane": "XY",
+                                      "entities": [
+                                        {
+                                          "type": "straight_slot2d",
+                                          "construction": "center_to_center",
+                                          "p0": [
+                                            -3.3,
+                                            87.5
+                                          ],
+                                          "p1": [
+                                            3.3,
+                                            87.5
+                                          ],
+                                          "width": 8.4,
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ],
+                                      "offset": 1.25,
+                                      "patterns": [
+                                        {
+                                          "type": "rectangular_pattern",
+                                          "source": {
+                                            "kind": "entity",
+                                            "index": 0
+                                          },
+                                          "count": 2.0,
+                                          "spacing": 100,
+                                          "count2": 1,
+                                          "spacing2": null,
+                                          "direction": [
+                                            0,
+                                            1
+                                          ],
+                                          "direction2": null,
+                                          "alignment": "start",
+                                          "alignment2": "start",
+                                          "reversed": false,
+                                          "reversed2": false,
+                                          "auto_suppress": true
+                                        }
+                                      ]
+                                    },
+                                    "distance": -2.5,
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "line": [
+                              [
+                                -28.123340357836604,
+                                0.0,
+                                0.0
+                              ],
+                              [
+                                -28.123340357836604,
+                                250.0,
+                                0.0
+                              ]
+                            ],
+                            "angle": 90.0,
+                            "fixed": [
+                              0.0,
+                              25.0,
+                              0.0
+                            ],
+                            "position": "centerline",
+                            "flip": false
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "line": [
+                          [
+                            28.123340357836604,
+                            0.0,
+                            0.0
+                          ],
+                          [
+                            28.123340357836604,
+                            250.0,
+                            0.0
+                          ]
+                        ],
+                        "angle": 90.0,
+                        "fixed": [
+                          0.0,
+                          25.0,
+                          0.0
+                        ],
+                        "position": "centerline",
+                        "flip": false
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "line": [
+                      [
+                        -12.374446785945535,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        -12.374446785945535,
+                        250.0,
+                        0.0
+                      ]
+                    ],
+                    "angle": 90.0,
+                    "fixed": [
+                      0.0,
+                      25.0,
+                      0.0
+                    ],
+                    "position": "centerline",
+                    "flip": false
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "line": [
+                  [
+                    12.374446785945535,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    12.374446785945535,
+                    250.0,
+                    0.0
+                  ]
+                ],
+                "angle": 90.0,
+                "fixed": [
+                  0.0,
+                  25.0,
+                  0.0
+                ],
+                "position": "centerline",
+                "flip": false
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "Left rail lower",
+          "material": {
+            "name": "Galvanized steel",
+            "density_g_cm3": 7.85,
+            "color": "#9EA6AA"
+          }
+        },
+        {
+          "type": "placement",
+          "target": 4,
+          "operation": "at",
+          "xyz": [
+            -384.5,
+            -259.5,
+            -13.5
+          ],
+          "rotation": [
+            0.0,
+            -90.0,
+            0.0
+          ]
+        },
+        {
+          "type": "occurrence",
+          "source": 4,
+          "name": "Left rail upper"
+        },
+        {
+          "type": "placement",
+          "target": 6,
+          "operation": "at",
+          "xyz": [
+            -384.5,
+            259.5,
+            -13.5
+          ],
+          "rotation": [
+            180.0,
+            90.0,
+            0.0
+          ]
+        },
+        {
+          "type": "component",
+          "name": "MFTRailStraightCoupler",
+          "objects": [
+            {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Straight rail support",
+                      "plane": "XZ",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                -17.2,
+                                0
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                4.199999999999999,
+                                0
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                4.999999999999999,
+                                0.8
+                              ],
+                              "name": "vertex3"
+                            },
+                            {
+                              "point": [
+                                4.999999999999999,
+                                32.199999999999996
+                              ],
+                              "name": "vertex4"
+                            },
+                            {
+                              "point": [
+                                4.199999999999999,
+                                32.99999999999999
+                              ],
+                              "name": "vertex5"
+                            },
+                            {
+                              "point": [
+                                -8.881784197001252e-16,
+                                32.99999999999999
+                              ],
+                              "name": "vertex6"
+                            },
+                            {
+                              "point": [
+                                -8.881784197001252e-16,
+                                5.999999999999993
+                              ],
+                              "name": "vertex7"
+                            },
+                            {
+                              "point": [
+                                -17.2,
+                                5.999999999999993
+                              ],
+                              "name": "vertex8"
+                            },
+                            {
+                              "point": [
+                                -18.0,
+                                5.199999999999993
+                              ],
+                              "name": "vertex9"
+                            },
+                            {
+                              "point": [
+                                -18.0,
+                                0.7999999999999927
+                              ],
+                              "name": "vertex10"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line4"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line5"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line6"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line7"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line8"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line9"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line10"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    "distance": 120,
+                    "direction": "both"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Joint fastener clearances",
+                      "plane": "YZ",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                -50.00520382004283,
+                                22.505203820042826
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                -43.99479617995717,
+                                22.505203820042826
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                -47,
+                                25.510407640085653
+                              ],
+                              "name": "vertex3"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "arc_three_point",
+                              "name": "arc1",
+                              "through": [
+                                -47,
+                                15.25
+                              ]
+                            },
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                43.99479617995717,
+                                22.505203820042826
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                50.00520382004283,
+                                22.505203820042826
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                47,
+                                25.510407640085653
+                              ],
+                              "name": "vertex3"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "arc_three_point",
+                              "name": "arc1",
+                              "through": [
+                                47,
+                                15.25
+                              ]
+                            },
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                -24.333452377915606,
+                                21.833452377915606
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                -19.666547622084394,
+                                21.833452377915606
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                -22,
+                                24.16690475583121
+                              ],
+                              "name": "vertex3"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "arc_three_point",
+                              "name": "arc1",
+                              "through": [
+                                -22,
+                                16.2
+                              ]
+                            },
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        },
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                19.666547622084394,
+                                21.833452377915606
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                24.333452377915606,
+                                21.833452377915606
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                22,
+                                24.16690475583121
+                              ],
+                              "name": "vertex3"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "arc_three_point",
+                              "name": "arc1",
+                              "through": [
+                                22,
+                                16.2
+                              ]
+                            },
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    "distance": 5,
+                    "direction": null
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "Left rail coupler",
+          "material": {
+            "name": "PETG prototype",
+            "density_g_cm3": 1.27,
+            "color": "#30343B"
+          }
+        },
+        {
+          "type": "placement",
+          "target": 8,
+          "operation": "at",
+          "xyz": [
+            -384.5,
+            0,
+            -33.0
+          ]
+        },
+        {
+          "type": "component",
+          "name": "MFTRailCornerBracket",
+          "objects": [
+            {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "body_pattern",
+                    "source": {
+                      "geometry": {
+                        "type": "hole",
+                        "source": {
+                          "geometry": {
+                            "type": "body_pattern",
+                            "source": {
+                              "geometry": {
+                                "type": "hole",
+                                "source": {
+                                  "geometry": {
+                                    "type": "boolean",
+                                    "operation": "cut",
+                                    "left": {
+                                      "geometry": {
+                                        "type": "boolean",
+                                        "operation": "cut",
+                                        "left": {
+                                          "geometry": {
+                                            "type": "edge_modifier",
+                                            "kind": "chamfer",
+                                            "source": {
+                                              "geometry": {
+                                                "type": "boolean",
+                                                "operation": "join",
+                                                "left": {
+                                                  "geometry": {
+                                                    "type": "edge_modifier",
+                                                    "kind": "chamfer",
+                                                    "source": {
+                                                      "geometry": {
+                                                        "type": "extrude",
+                                                        "source": {
+                                                          "type": "sketch",
+                                                          "name": "Closed corner stock",
+                                                          "plane": "XY",
+                                                          "entities": [
+                                                            {
+                                                              "type": "contour",
+                                                              "vertices": [
+                                                                {
+                                                                  "point": [
+                                                                    0,
+                                                                    0
+                                                                  ],
+                                                                  "name": "vertex1"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    75,
+                                                                    0
+                                                                  ],
+                                                                  "name": "vertex2"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    75,
+                                                                    5
+                                                                  ],
+                                                                  "name": "vertex3"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    50,
+                                                                    5
+                                                                  ],
+                                                                  "name": "vertex4"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    5,
+                                                                    50
+                                                                  ],
+                                                                  "name": "vertex5"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    5,
+                                                                    75
+                                                                  ],
+                                                                  "name": "vertex6"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    0,
+                                                                    75
+                                                                  ],
+                                                                  "name": "vertex7"
+                                                                }
+                                                              ],
+                                                              "segments": [
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "rail_x"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "end_x"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "inside_x"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "diagonal"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "inside_y"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "end_y"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "rail_y"
+                                                                }
+                                                              ],
+                                                              "position": [
+                                                                0,
+                                                                0
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        "distance": 33.0,
+                                                        "direction": null
+                                                      },
+                                                      "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                      ]
+                                                    },
+                                                    "size": 0.8,
+                                                    "edges": {
+                                                      "kind": "union",
+                                                      "faces": [],
+                                                      "points": [],
+                                                      "members": [
+                                                        {
+                                                          "kind": "faces",
+                                                          "faces": [
+                                                            "top"
+                                                          ],
+                                                          "points": []
+                                                        },
+                                                        {
+                                                          "kind": "at_start",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "end_x"
+                                                          ]
+                                                        },
+                                                        {
+                                                          "kind": "at_end",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "end_x"
+                                                          ]
+                                                        },
+                                                        {
+                                                          "kind": "at_start",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "end_y"
+                                                          ]
+                                                        },
+                                                        {
+                                                          "kind": "at_end",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "end_y"
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ]
+                                                },
+                                                "right": {
+                                                  "geometry": {
+                                                    "type": "edge_modifier",
+                                                    "kind": "chamfer",
+                                                    "source": {
+                                                      "geometry": {
+                                                        "type": "extrude",
+                                                        "source": {
+                                                          "type": "sketch",
+                                                          "name": "Support feet",
+                                                          "plane": "XY",
+                                                          "entities": [
+                                                            {
+                                                              "type": "contour",
+                                                              "vertices": [
+                                                                {
+                                                                  "point": [
+                                                                    0,
+                                                                    0
+                                                                  ],
+                                                                  "name": "vertex1"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    75,
+                                                                    0
+                                                                  ],
+                                                                  "name": "vertex2"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    75,
+                                                                    -18.0
+                                                                  ],
+                                                                  "name": "vertex3"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    0,
+                                                                    -18.0
+                                                                  ],
+                                                                  "name": "vertex4"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    -18.0,
+                                                                    0
+                                                                  ],
+                                                                  "name": "vertex5"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    -18.0,
+                                                                    75
+                                                                  ],
+                                                                  "name": "vertex6"
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    0.0,
+                                                                    75
+                                                                  ],
+                                                                  "name": "vertex7"
+                                                                }
+                                                              ],
+                                                              "segments": [
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "seat_x"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "end_x"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "outer_x"
+                                                                },
+                                                                {
+                                                                  "type": "arc_three_point",
+                                                                  "name": "round",
+                                                                  "through": [
+                                                                    -12.727922061357855,
+                                                                    -12.727922061357855
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "outer_y"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "end_y"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "seat_y"
+                                                                }
+                                                              ],
+                                                              "position": [
+                                                                0,
+                                                                0
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        "distance": 6,
+                                                        "direction": null
+                                                      },
+                                                      "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                      ]
+                                                    },
+                                                    "size": 0.8,
+                                                    "edges": {
+                                                      "kind": "union",
+                                                      "faces": [],
+                                                      "points": [],
+                                                      "members": [
+                                                        {
+                                                          "kind": "profile",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "end_x"
+                                                          ],
+                                                          "sides": "top"
+                                                        },
+                                                        {
+                                                          "kind": "profile",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "outer_x"
+                                                          ],
+                                                          "sides": "top"
+                                                        },
+                                                        {
+                                                          "kind": "profile",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "round"
+                                                          ],
+                                                          "sides": "top"
+                                                        },
+                                                        {
+                                                          "kind": "profile",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "outer_y"
+                                                          ],
+                                                          "sides": "top"
+                                                        },
+                                                        {
+                                                          "kind": "profile",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "end_y"
+                                                          ],
+                                                          "sides": "top"
+                                                        },
+                                                        {
+                                                          "kind": "at_end",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "end_x"
+                                                          ]
+                                                        },
+                                                        {
+                                                          "kind": "at_start",
+                                                          "faces": [],
+                                                          "points": [],
+                                                          "names": [
+                                                            "end_y"
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ]
+                                                }
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ]
+                                            },
+                                            "size": 0.8,
+                                            "edges": {
+                                              "kind": "faces",
+                                              "faces": [
+                                                "bottom"
+                                              ],
+                                              "points": []
+                                            }
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        },
+                                        "right": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Bolt tool passages",
+                                              "plane": "XZ",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        5.5,
+                                                        12.5
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        19.5,
+                                                        12.5
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        19.5,
+                                                        22.5
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        12.5,
+                                                        29.5
+                                                      ],
+                                                      "name": "vertex4"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        5.5,
+                                                        22.5
+                                                      ],
+                                                      "name": "vertex5"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line5"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                },
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        55.5,
+                                                        12.5
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        69.5,
+                                                        12.5
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        69.5,
+                                                        22.5
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        62.5,
+                                                        29.5
+                                                      ],
+                                                      "name": "vertex4"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        55.5,
+                                                        22.5
+                                                      ],
+                                                      "name": "vertex5"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line5"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ],
+                                              "offset": -5.0
+                                            },
+                                            "distance": -75,
+                                            "direction": null
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "right": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Bolt tool passages",
+                                          "plane": "YZ",
+                                          "entities": [
+                                            {
+                                              "type": "contour",
+                                              "vertices": [
+                                                {
+                                                  "point": [
+                                                    5.5,
+                                                    12.5
+                                                  ],
+                                                  "name": "vertex1"
+                                                },
+                                                {
+                                                  "point": [
+                                                    19.5,
+                                                    12.5
+                                                  ],
+                                                  "name": "vertex2"
+                                                },
+                                                {
+                                                  "point": [
+                                                    19.5,
+                                                    22.5
+                                                  ],
+                                                  "name": "vertex3"
+                                                },
+                                                {
+                                                  "point": [
+                                                    12.5,
+                                                    29.5
+                                                  ],
+                                                  "name": "vertex4"
+                                                },
+                                                {
+                                                  "point": [
+                                                    5.5,
+                                                    22.5
+                                                  ],
+                                                  "name": "vertex5"
+                                                }
+                                              ],
+                                              "segments": [
+                                                {
+                                                  "type": "line",
+                                                  "name": "line1"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line2"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line3"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line4"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line5"
+                                                }
+                                              ],
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            },
+                                            {
+                                              "type": "contour",
+                                              "vertices": [
+                                                {
+                                                  "point": [
+                                                    55.5,
+                                                    12.5
+                                                  ],
+                                                  "name": "vertex1"
+                                                },
+                                                {
+                                                  "point": [
+                                                    69.5,
+                                                    12.5
+                                                  ],
+                                                  "name": "vertex2"
+                                                },
+                                                {
+                                                  "point": [
+                                                    69.5,
+                                                    22.5
+                                                  ],
+                                                  "name": "vertex3"
+                                                },
+                                                {
+                                                  "point": [
+                                                    62.5,
+                                                    29.5
+                                                  ],
+                                                  "name": "vertex4"
+                                                },
+                                                {
+                                                  "point": [
+                                                    55.5,
+                                                    22.5
+                                                  ],
+                                                  "name": "vertex5"
+                                                }
+                                              ],
+                                              "segments": [
+                                                {
+                                                  "type": "line",
+                                                  "name": "line1"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line2"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line3"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line4"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line5"
+                                                }
+                                              ],
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ],
+                                          "offset": 5.0
+                                        },
+                                        "distance": 75,
+                                        "direction": null
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "diameter": 8.5,
+                                "depth": 5.0,
+                                "entry": [
+                                  12.5,
+                                  0.0,
+                                  19.5
+                                ],
+                                "direction": [
+                                  0.0,
+                                  1.0,
+                                  0.0
+                                ],
+                                "options": {
+                                  "type": "countersink",
+                                  "diameter": 9.3,
+                                  "angle": 90.0
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "kind": "linear",
+                            "counts": [
+                              2
+                            ],
+                            "spacing": [
+                              50.0
+                            ],
+                            "direction": [
+                              1.0,
+                              0.0,
+                              0.0
+                            ],
+                            "direction2": null,
+                            "angle": 360,
+                            "alignment": [
+                              "start"
+                            ],
+                            "reversed": [
+                              false
+                            ],
+                            "feature": null,
+                            "source_step": 0
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "diameter": 8.5,
+                        "depth": 5.0,
+                        "entry": [
+                          0.0,
+                          12.5,
+                          19.5
+                        ],
+                        "direction": [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        "options": {
+                          "type": "countersink",
+                          "diameter": 9.3,
+                          "angle": 90.0
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "kind": "linear",
+                    "counts": [
+                      2
+                    ],
+                    "spacing": [
+                      50.0
+                    ],
+                    "direction": [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    "direction2": null,
+                    "angle": 360,
+                    "alignment": [
+                      "start"
+                    ],
+                    "reversed": [
+                      false
+                    ],
+                    "feature": null,
+                    "source_step": 0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "revolve",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Driver and screw seat",
+                      "plane": "XZ",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                0,
+                                0
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                7.4,
+                                0
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                7.0,
+                                0.4
+                              ],
+                              "name": "vertex3"
+                            },
+                            {
+                              "point": [
+                                7.0,
+                                26.25
+                              ],
+                              "name": "vertex4"
+                            },
+                            {
+                              "point": [
+                                2.75,
+                                30.5
+                              ],
+                              "name": "vertex5"
+                            },
+                            {
+                              "point": [
+                                2.75,
+                                32.6
+                              ],
+                              "name": "vertex6"
+                            },
+                            {
+                              "point": [
+                                3.15,
+                                33.0
+                              ],
+                              "name": "vertex7"
+                            },
+                            {
+                              "point": [
+                                3.15,
+                                34.0
+                              ],
+                              "name": "vertex8"
+                            },
+                            {
+                              "point": [
+                                0.0,
+                                34.0
+                              ],
+                              "name": "vertex9"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line4"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line5"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line6"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line7"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line8"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line9"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ],
+                      "origin": [
+                        20.0,
+                        20.0,
+                        0.0
+                      ]
+                    },
+                    "axis": {
+                      "origin": [
+                        20.0,
+                        20.0,
+                        0.0
+                      ],
+                      "direction": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ]
+                    },
+                    "angle": 360.0,
+                    "sym": false
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "Lower left bracket",
+          "material": {
+            "name": "PETG prototype",
+            "density_g_cm3": 1.27,
+            "color": "#30343B"
+          }
+        },
+        {
+          "type": "placement",
+          "target": 10,
+          "operation": "at",
+          "xyz": [
+            -384.5,
+            -259.5,
+            -33.0
+          ]
+        },
+        {
+          "type": "component",
+          "name": "MFTRailCornerInsert",
+          "objects": [
+            {
+              "geometry": {
+                "type": "edge_modifier",
+                "kind": "fillet",
+                "source": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "join",
+                    "left": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "join",
+                        "left": {
+                          "geometry": {
+                            "type": "boolean",
+                            "operation": "join",
+                            "left": {
+                              "geometry": {
+                                "type": "boolean",
+                                "operation": "join",
+                                "left": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Corner outline",
+                                      "plane": "XY",
+                                      "entities": [
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                -18,
+                                                0
+                                              ],
+                                              "name": "vertex1"
+                                            },
+                                            {
+                                              "point": [
+                                                -4.525483399593904,
+                                                0
+                                              ],
+                                              "name": "vertex2"
+                                            },
+                                            {
+                                              "point": [
+                                                -3.111269837220809,
+                                                -1.4142135623730951
+                                              ],
+                                              "name": "vertex3"
+                                            },
+                                            {
+                                              "point": [
+                                                -10.182337649086284,
+                                                -8.48528137423857
+                                              ],
+                                              "name": "vertex4"
+                                            },
+                                            {
+                                              "point": [
+                                                -8.48528137423857,
+                                                -10.182337649086284
+                                              ],
+                                              "name": "vertex5"
+                                            },
+                                            {
+                                              "point": [
+                                                -1.4142135623730951,
+                                                -3.111269837220809
+                                              ],
+                                              "name": "vertex6"
+                                            },
+                                            {
+                                              "point": [
+                                                0,
+                                                -4.525483399593904
+                                              ],
+                                              "name": "vertex7"
+                                            },
+                                            {
+                                              "point": [
+                                                0,
+                                                -18
+                                              ],
+                                              "name": "vertex8"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "arc_three_point",
+                                              "name": "arc1",
+                                              "through": [
+                                                -10.182337649086284,
+                                                -10.182337649086284
+                                              ]
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line5"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line6"
+                                            },
+                                            {
+                                              "type": "arc_three_point",
+                                              "name": "arc2",
+                                              "through": [
+                                                -12.727922061357855,
+                                                -12.727922061357855
+                                              ]
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "distance": 26.6,
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "CornerInsert"
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "body_move",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Retaining lip",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "contour",
+                                              "vertices": [
+                                                {
+                                                  "point": [
+                                                    -1,
+                                                    -16.5
+                                                  ],
+                                                  "name": "vertex1"
+                                                },
+                                                {
+                                                  "point": [
+                                                    4.5,
+                                                    -16.5
+                                                  ],
+                                                  "name": "vertex2"
+                                                },
+                                                {
+                                                  "point": [
+                                                    5.5,
+                                                    -15.5
+                                                  ],
+                                                  "name": "vertex3"
+                                                },
+                                                {
+                                                  "point": [
+                                                    5.5,
+                                                    -13.3
+                                                  ],
+                                                  "name": "vertex4"
+                                                },
+                                                {
+                                                  "point": [
+                                                    -1.0,
+                                                    -13.3
+                                                  ],
+                                                  "name": "vertex5"
+                                                }
+                                              ],
+                                              "segments": [
+                                                {
+                                                  "type": "line",
+                                                  "name": "line1"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line2"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line3"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line4"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line5"
+                                                }
+                                              ],
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "distance": 17.5,
+                                        "direction": null
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "name": "LipY"
+                                    },
+                                    "offset": [
+                                      0.0,
+                                      0.0,
+                                      4.550000000000001
+                                    ]
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "LipY"
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "CornerInsert"
+                            },
+                            "right": {
+                              "geometry": {
+                                "type": "body_mirror",
+                                "source": {
+                                  "geometry": {
+                                    "type": "body_copy",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "body_move",
+                                        "source": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Retaining lip",
+                                              "plane": "XY",
+                                              "entities": [
+                                                {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        -1,
+                                                        -16.5
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        4.5,
+                                                        -16.5
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        5.5,
+                                                        -15.5
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        5.5,
+                                                        -13.3
+                                                      ],
+                                                      "name": "vertex4"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        -1.0,
+                                                        -13.3
+                                                      ],
+                                                      "name": "vertex5"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line5"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "distance": 17.5,
+                                            "direction": null
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ],
+                                          "name": "LipY"
+                                        },
+                                        "offset": [
+                                          0.0,
+                                          0.0,
+                                          4.550000000000001
+                                        ]
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "name": "LipY"
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "LipX"
+                                },
+                                "plane": {
+                                  "type": "construction_plane",
+                                  "base": "XZ",
+                                  "origin": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "rotations": [
+                                    [
+                                      0.0,
+                                      0.0,
+                                      45.0
+                                    ]
+                                  ]
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "LipX"
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "CornerInsert"
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "body_move",
+                            "source": {
+                              "geometry": {
+                                "type": "extrude",
+                                "source": {
+                                  "type": "sketch",
+                                  "name": "Click lug",
+                                  "plane": "XY",
+                                  "entities": [
+                                    {
+                                      "type": "contour",
+                                      "vertices": [
+                                        {
+                                          "point": [
+                                            0.5,
+                                            -16
+                                          ],
+                                          "name": "vertex1"
+                                        },
+                                        {
+                                          "point": [
+                                            0.5,
+                                            -18.25
+                                          ],
+                                          "name": "vertex2"
+                                        },
+                                        {
+                                          "point": [
+                                            3.3,
+                                            -18.25
+                                          ],
+                                          "name": "vertex3"
+                                        },
+                                        {
+                                          "point": [
+                                            4.5,
+                                            -16.5
+                                          ],
+                                          "name": "vertex4"
+                                        },
+                                        {
+                                          "point": [
+                                            4.5,
+                                            -16.0
+                                          ],
+                                          "name": "vertex5"
+                                        }
+                                      ],
+                                      "segments": [
+                                        {
+                                          "type": "line",
+                                          "name": "line1"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line2"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line3"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line4"
+                                        },
+                                        {
+                                          "type": "line",
+                                          "name": "line5"
+                                        }
+                                      ],
+                                      "position": [
+                                        0,
+                                        0
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "distance": 12,
+                                "direction": null
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "LugY"
+                            },
+                            "offset": [
+                              0.0,
+                              0.0,
+                              7.300000000000001
+                            ]
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "LugY"
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "CornerInsert"
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "body_mirror",
+                        "source": {
+                          "geometry": {
+                            "type": "body_copy",
+                            "source": {
+                              "geometry": {
+                                "type": "body_move",
+                                "source": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Click lug",
+                                      "plane": "XY",
+                                      "entities": [
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                0.5,
+                                                -16
+                                              ],
+                                              "name": "vertex1"
+                                            },
+                                            {
+                                              "point": [
+                                                0.5,
+                                                -18.25
+                                              ],
+                                              "name": "vertex2"
+                                            },
+                                            {
+                                              "point": [
+                                                3.3,
+                                                -18.25
+                                              ],
+                                              "name": "vertex3"
+                                            },
+                                            {
+                                              "point": [
+                                                4.5,
+                                                -16.5
+                                              ],
+                                              "name": "vertex4"
+                                            },
+                                            {
+                                              "point": [
+                                                4.5,
+                                                -16.0
+                                              ],
+                                              "name": "vertex5"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line5"
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "distance": 12,
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "name": "LugY"
+                                },
+                                "offset": [
+                                  0.0,
+                                  0.0,
+                                  7.300000000000001
+                                ]
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "name": "LugY"
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "name": "LugX"
+                        },
+                        "plane": {
+                          "type": "construction_plane",
+                          "base": "XZ",
+                          "origin": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "rotations": [
+                            [
+                              0.0,
+                              0.0,
+                              45.0
+                            ]
+                          ]
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "LugX"
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "CornerInsert"
+                },
+                "size": 0.8,
+                "edges": {
+                  "kind": "union",
+                  "faces": [],
+                  "points": [],
+                  "members": [
+                    {
+                      "kind": "join_between",
+                      "faces": [
+                        "right",
+                        "back"
+                      ],
+                      "points": [],
+                      "names": [
+                        "CornerInsert",
+                        "LipY"
+                      ]
+                    },
+                    {
+                      "kind": "join_between",
+                      "faces": [
+                        "back",
+                        "right"
+                      ],
+                      "points": [],
+                      "names": [
+                        "CornerInsert",
+                        "LipX"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "name": "CornerInsert"
+            }
+          ],
+          "occurrence_name": "Lower left insert",
+          "material": {
+            "name": "PETG prototype",
+            "density_g_cm3": 1.27,
+            "color": "#30343B"
+          }
+        },
+        {
+          "type": "placement",
+          "target": 12,
+          "operation": "at",
+          "xyz": [
+            -384.5,
+            -259.5,
+            -26.8
+          ]
+        },
+        {
+          "type": "occurrence",
+          "source": 10,
+          "name": "Upper left bracket",
+          "inherit_pose": false
+        },
+        {
+          "type": "placement",
+          "target": 14,
+          "operation": "at",
+          "xyz": [
+            -384.5,
+            259.5,
+            -33.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -90.0
+          ]
+        },
+        {
+          "type": "occurrence",
+          "source": 12,
+          "name": "Upper left insert",
+          "inherit_pose": false
+        },
+        {
+          "type": "placement",
+          "target": 16,
+          "operation": "at",
+          "xyz": [
+            -384.5,
+            259.5,
+            -26.8
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -90.0
+          ]
+        },
+        {
+          "type": "component",
+          "name": "MFTRailSupportBracket",
+          "objects": [
+            {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "cut",
+                    "left": {
+                      "geometry": {
+                        "type": "body_pattern",
+                        "source": {
+                          "geometry": {
+                            "type": "hole",
+                            "source": {
+                              "geometry": {
+                                "type": "boolean",
+                                "operation": "cut",
+                                "left": {
+                                  "geometry": {
+                                    "type": "edge_modifier",
+                                    "kind": "chamfer",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "boolean",
+                                        "operation": "join",
+                                        "left": {
+                                          "geometry": {
+                                            "type": "edge_modifier",
+                                            "kind": "chamfer",
+                                            "source": {
+                                              "geometry": {
+                                                "type": "extrude",
+                                                "source": {
+                                                  "type": "sketch",
+                                                  "name": "Tapered support",
+                                                  "plane": "XY",
+                                                  "entities": [
+                                                    {
+                                                      "type": "contour",
+                                                      "vertices": [
+                                                        {
+                                                          "point": [
+                                                            0,
+                                                            0
+                                                          ],
+                                                          "name": "vertex1"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            75,
+                                                            0
+                                                          ],
+                                                          "name": "vertex2"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            75,
+                                                            5
+                                                          ],
+                                                          "name": "vertex3"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            52.5,
+                                                            35
+                                                          ],
+                                                          "name": "vertex4"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            22.5,
+                                                            35
+                                                          ],
+                                                          "name": "vertex5"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            0,
+                                                            5
+                                                          ],
+                                                          "name": "vertex6"
+                                                        }
+                                                      ],
+                                                      "segments": [
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line1"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line2"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line3"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line4"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line5"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line6"
+                                                        }
+                                                      ],
+                                                      "position": [
+                                                        0,
+                                                        0
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                "distance": 33.0,
+                                                "direction": null
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ]
+                                            },
+                                            "size": 0.8,
+                                            "edges": {
+                                              "kind": "union",
+                                              "faces": [],
+                                              "points": [],
+                                              "members": [
+                                                {
+                                                  "kind": "vertical",
+                                                  "faces": [],
+                                                  "points": []
+                                                },
+                                                {
+                                                  "kind": "faces",
+                                                  "faces": [
+                                                    "top"
+                                                  ],
+                                                  "points": []
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        },
+                                        "right": {
+                                          "geometry": {
+                                            "type": "edge_modifier",
+                                            "kind": "chamfer",
+                                            "source": {
+                                              "geometry": {
+                                                "type": "extrude",
+                                                "source": {
+                                                  "type": "sketch",
+                                                  "name": "Rail seat",
+                                                  "plane": "XY",
+                                                  "entities": [
+                                                    {
+                                                      "type": "contour",
+                                                      "vertices": [
+                                                        {
+                                                          "point": [
+                                                            0,
+                                                            0
+                                                          ],
+                                                          "name": "vertex1"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            75,
+                                                            0
+                                                          ],
+                                                          "name": "vertex2"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            75,
+                                                            -18.0
+                                                          ],
+                                                          "name": "vertex3"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            0,
+                                                            -18.0
+                                                          ],
+                                                          "name": "vertex4"
+                                                        }
+                                                      ],
+                                                      "segments": [
+                                                        {
+                                                          "type": "line",
+                                                          "name": "rail_joint"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "end_right"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "outer"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "end_left"
+                                                        }
+                                                      ],
+                                                      "position": [
+                                                        0,
+                                                        0
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                "distance": 6,
+                                                "direction": null
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ]
+                                            },
+                                            "size": 0.8,
+                                            "edges": {
+                                              "kind": "union",
+                                              "faces": [],
+                                              "points": [],
+                                              "members": [
+                                                {
+                                                  "kind": "profile",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "end_right"
+                                                  ],
+                                                  "sides": "top"
+                                                },
+                                                {
+                                                  "kind": "profile",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "outer"
+                                                  ],
+                                                  "sides": "top"
+                                                },
+                                                {
+                                                  "kind": "profile",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "end_left"
+                                                  ],
+                                                  "sides": "top"
+                                                },
+                                                {
+                                                  "kind": "at_end",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "end_right"
+                                                  ]
+                                                },
+                                                {
+                                                  "kind": "at_start",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "end_left"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
+                                        }
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "size": 0.8,
+                                    "edges": {
+                                      "kind": "faces",
+                                      "faces": [
+                                        "bottom"
+                                      ],
+                                      "points": []
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Bolt access",
+                                      "plane": "XZ",
+                                      "entities": [
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                5.5,
+                                                12.5
+                                              ],
+                                              "name": "vertex1"
+                                            },
+                                            {
+                                              "point": [
+                                                19.5,
+                                                12.5
+                                              ],
+                                              "name": "vertex2"
+                                            },
+                                            {
+                                              "point": [
+                                                19.5,
+                                                22.5
+                                              ],
+                                              "name": "vertex3"
+                                            },
+                                            {
+                                              "point": [
+                                                12.5,
+                                                29.5
+                                              ],
+                                              "name": "vertex4"
+                                            },
+                                            {
+                                              "point": [
+                                                5.5,
+                                                22.5
+                                              ],
+                                              "name": "vertex5"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line5"
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        },
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                55.5,
+                                                12.5
+                                              ],
+                                              "name": "vertex1"
+                                            },
+                                            {
+                                              "point": [
+                                                69.5,
+                                                12.5
+                                              ],
+                                              "name": "vertex2"
+                                            },
+                                            {
+                                              "point": [
+                                                69.5,
+                                                22.5
+                                              ],
+                                              "name": "vertex3"
+                                            },
+                                            {
+                                              "point": [
+                                                62.5,
+                                                29.5
+                                              ],
+                                              "name": "vertex4"
+                                            },
+                                            {
+                                              "point": [
+                                                55.5,
+                                                22.5
+                                              ],
+                                              "name": "vertex5"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line5"
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ],
+                                      "offset": -5.0
+                                    },
+                                    "distance": -35,
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "diameter": 8.5,
+                            "depth": 5.0,
+                            "entry": [
+                              12.5,
+                              0.0,
+                              19.5
+                            ],
+                            "direction": [
+                              0.0,
+                              1.0,
+                              0.0
+                            ],
+                            "options": {
+                              "type": "countersink",
+                              "diameter": 9.3,
+                              "angle": 90.0
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "kind": "linear",
+                        "counts": [
+                          2
+                        ],
+                        "spacing": [
+                          50.0
+                        ],
+                        "direction": [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        "direction2": null,
+                        "angle": 360,
+                        "alignment": [
+                          "start"
+                        ],
+                        "reversed": [
+                          false
+                        ],
+                        "feature": null,
+                        "source_step": 0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "revolve",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Wood screw and driver",
+                          "plane": "XZ",
+                          "entities": [
+                            {
+                              "type": "contour",
+                              "vertices": [
+                                {
+                                  "point": [
+                                    0,
+                                    0
+                                  ],
+                                  "name": "vertex1"
+                                },
+                                {
+                                  "point": [
+                                    7.4,
+                                    0
+                                  ],
+                                  "name": "vertex2"
+                                },
+                                {
+                                  "point": [
+                                    7.0,
+                                    0.4
+                                  ],
+                                  "name": "vertex3"
+                                },
+                                {
+                                  "point": [
+                                    7.0,
+                                    26.25
+                                  ],
+                                  "name": "vertex4"
+                                },
+                                {
+                                  "point": [
+                                    2.75,
+                                    30.5
+                                  ],
+                                  "name": "vertex5"
+                                },
+                                {
+                                  "point": [
+                                    2.75,
+                                    32.6
+                                  ],
+                                  "name": "vertex6"
+                                },
+                                {
+                                  "point": [
+                                    3.15,
+                                    33.0
+                                  ],
+                                  "name": "vertex7"
+                                },
+                                {
+                                  "point": [
+                                    3.15,
+                                    34.0
+                                  ],
+                                  "name": "vertex8"
+                                },
+                                {
+                                  "point": [
+                                    0.0,
+                                    34.0
+                                  ],
+                                  "name": "vertex9"
+                                }
+                              ],
+                              "segments": [
+                                {
+                                  "type": "line",
+                                  "name": "line1"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line2"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line3"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line4"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line5"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line6"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line7"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line8"
+                                },
+                                {
+                                  "type": "line",
+                                  "name": "line9"
+                                }
+                              ],
+                              "position": [
+                                0,
+                                0
+                              ]
+                            }
+                          ],
+                          "origin": [
+                            25.0,
+                            22.0,
+                            0.0
+                          ]
+                        },
+                        "axis": {
+                          "origin": [
+                            25.0,
+                            22.0,
+                            0.0
+                          ],
+                          "direction": [
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "angle": 360.0,
+                        "sym": false
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "revolve",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Wood screw and driver",
+                      "plane": "XZ",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                0,
+                                0
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                7.4,
+                                0
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                7.0,
+                                0.4
+                              ],
+                              "name": "vertex3"
+                            },
+                            {
+                              "point": [
+                                7.0,
+                                26.25
+                              ],
+                              "name": "vertex4"
+                            },
+                            {
+                              "point": [
+                                2.75,
+                                30.5
+                              ],
+                              "name": "vertex5"
+                            },
+                            {
+                              "point": [
+                                2.75,
+                                32.6
+                              ],
+                              "name": "vertex6"
+                            },
+                            {
+                              "point": [
+                                3.15,
+                                33.0
+                              ],
+                              "name": "vertex7"
+                            },
+                            {
+                              "point": [
+                                3.15,
+                                34.0
+                              ],
+                              "name": "vertex8"
+                            },
+                            {
+                              "point": [
+                                0.0,
+                                34.0
+                              ],
+                              "name": "vertex9"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line4"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line5"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line6"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line7"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line8"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line9"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ],
+                      "origin": [
+                        50.0,
+                        22.0,
+                        0.0
+                      ]
+                    },
+                    "axis": {
+                      "origin": [
+                        50.0,
+                        22.0,
+                        0.0
+                      ],
+                      "direction": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ]
+                    },
+                    "angle": 360.0,
+                    "sym": false
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "occurrence_name": "Lower seam support",
+          "material": {
+            "name": "PETG prototype",
+            "density_g_cm3": 1.27,
+            "color": "#30343B"
+          }
+        },
+        {
+          "type": "placement",
+          "target": 18,
+          "operation": "at",
+          "xyz": [
+            365.5,
+            -259.5,
+            -33.0
+          ]
+        },
+        {
+          "type": "occurrence",
+          "source": 18,
+          "name": "Upper seam support"
+        },
+        {
+          "type": "placement",
+          "target": 20,
+          "operation": "at",
+          "xyz": [
+            440.5,
+            259.5,
+            -33.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            180.0
+          ]
+        }
+      ],
+      "assembly": true
+    }
+  ]
+}
