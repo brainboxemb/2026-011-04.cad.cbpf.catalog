@@ -1,6 +1,6 @@
 # Licensing
 
-This repository uses separate licenses for its own CAD designs and its Python infrastructure. Neither license overrides the rights or notices of third parties.
+This repository uses separate licenses for its own CAD designs and its Python infrastructure. Neither license overrides the rights or notices of third parties. [LICENSE.policy.json](LICENSE.policy.json) summarizes this notice for the catalog and release manifest; the applicable license terms and notices govern.
 
 ## CAD models and designs — CC BY-NC-SA 4.0
 
