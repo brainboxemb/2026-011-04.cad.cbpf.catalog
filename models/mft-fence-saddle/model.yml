@@ -21,19 +21,42 @@ stages:
   - Lower the fence end and fit the PETG cap beneath the guide
 
 variant_groups:
-  - title: "Assembly"
+  - title: Complete MFT
     variants: [simple-mft-assembly]
-  - title: "Subassemblies"
-    variants: [mft-rail-corner-assembly, mft-fence-stop-assembly]
-  - title: "Individual parts"
-    variants: [mft-rail-corner-bracket, mft-rail-corner-insert, mft-rail-support-bracket, mft-right-extension, mft-rail-straight-coupler, mft-fence-saddle, mft-fence-back-support, mft-fence-cap, mft-fence-stop, mft-fence-stop-nut, mft-fence-stop-screw, mft-modified-fence-rail]
-  - title: "Generic parts — exact MFT configuration"
-    variants: [mft-worktop-805, mft-support-rail-1000, mft-cross-rail-259-5, mft-guide-rail-800, mft-bench-dog-installed]
+  - title: Work surface
+    variants: [mft-work-surface-assembly, mft-worktop-805, mft-right-extension]
+  - title: Support frame
+    variants: [mft-support-frame-assembly, mft-rail-corner-assembly, mft-support-rail-1000, mft-cross-rail-259-5, mft-rail-corner-bracket, mft-rail-corner-insert, mft-rail-support-bracket, mft-rail-straight-coupler]
+  - title: Fence
+    variants: [mft-fence-assembly, mft-modified-fence-rail, mft-fence-cap, mft-fence-saddle, mft-fence-back-support, mft-fence-stop-assembly, mft-fence-stop, mft-fence-stop-nut, mft-fence-stop-screw]
+  - title: Guide and accessories
+    variants: [mft-guide-rail-800, mft-bench-dog-installed]
 
 variants:
+  mft-work-surface-assembly:
+    title: MFT Work Surface Assembly
+    tagline: "Perforated worktop and right extension"
+    description: "The two MDF boards form the one-metre work surface. The original dog-hole layout is retained; the joint hardware remains open."
+    parameters: "1000 × 555 × 18 mm; editable board thickness"
+    stages: []
+    source_files: [cbpf/mft_work_surface_assembly.py]
+  mft-support-frame-assembly:
+    title: MFT Support Frame Assembly
+    tagline: "Steel support rails with printed joints and brackets"
+    description: "Two long rails and two left cross rails support the work surface. Printed corner brackets, inserts, coupler and seam supports connect the rails."
+    parameters: "Two 1000 mm rails; two 259.5 mm cross rails; 33 mm installed depth"
+    stages: []
+    source_files: [cbpf/mft_support_frame_assembly.py]
+  mft-fence-assembly:
+    title: MFT Fence Assembly
+    tagline: "Complete rear fence with four mounting supports and stop"
+    description: "The steel rail, PETG cap, three tall saddles, low back support and sliding stop form one removable assembly. The stop contains its own block, nut and screw. Physical retention and blade clearance remain untested."
+    parameters: "1000 mm rail; 800/200 mm height split; 250 mm cap; editable worktop thickness"
+    stages: []
+    source_files: [cbpf/mft_fence_assembly.py]
   simple-mft-assembly:
     title: Simple MFT Complete Assembly
-    source_files: [cbpf/mft_dimensions.py, cbpf/mft_materials.py, cbpf/mft_right_extension.py, cbpf/mft_fence_saddle.py, cbpf/mft_fence_back_support.py, cbpf/mft_fence_cap.py, cbpf/mft_rail_straight_coupler.py]
+    source_files: [cbpf/mft_work_surface_assembly.py, cbpf/mft_support_frame_assembly.py, cbpf/mft_fence_assembly.py, cbpf/mft_dimensions.py, cbpf/mft_materials.py, cbpf/mft_right_extension.py, cbpf/mft_fence_saddle.py, cbpf/mft_fence_back_support.py, cbpf/mft_fence_cap.py, cbpf/mft_rail_straight_coupler.py]
     extra_views:
       title: Design details
       items:
