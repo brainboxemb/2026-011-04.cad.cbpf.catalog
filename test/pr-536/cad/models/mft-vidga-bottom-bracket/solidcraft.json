@@ -34,7 +34,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Supported seat and spine",
+        "name": "Captured lower-slot section",
         "plane": "YZ"
       }
     },
@@ -52,27 +52,43 @@
           ],
           [
             12,
-            "(-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm))"
+            "(worktop_thickness_mm + 5 mm)"
           ],
           [
-            0,
-            "(-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm))"
+            7,
+            "(worktop_thickness_mm + 5 mm)"
           ],
           [
-            0,
-            "((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm)"
+            7,
+            "((worktop_thickness_mm + 5 mm) + -5 mm)"
           ],
           [
-            -15,
-            "((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm)"
+            2.5999999999999996,
+            "((worktop_thickness_mm + 5 mm) + -5 mm)"
           ],
           [
-            -15,
-            "(((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm) + -8 mm)"
+            2.5999999999999996,
+            "(((worktop_thickness_mm + 5 mm) + -5 mm) + 1.2 mm)"
           ],
           [
-            0,
-            "(((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm) + -8 mm)"
+            5.6,
+            "(((worktop_thickness_mm + 5 mm) + -5 mm) + 1.2 mm)"
+          ],
+          [
+            5.6,
+            "((((worktop_thickness_mm + 5 mm) + -5 mm) + 1.2 mm) + 5.6 mm)"
+          ],
+          [
+            -6.6,
+            "((((worktop_thickness_mm + 5 mm) + -5 mm) + 1.2 mm) + 5.6 mm)"
+          ],
+          [
+            -6.6,
+            "(((((worktop_thickness_mm + 5 mm) + -5 mm) + 1.2 mm) + 5.6 mm) + -5.6 mm)"
+          ],
+          [
+            0.0,
+            "(((((worktop_thickness_mm + 5 mm) + -5 mm) + 1.2 mm) + 5.6 mm) + -5.6 mm)"
           ]
         ],
         "closed": true
@@ -94,7 +110,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Left rear gusset",
+        "name": "Left gusset",
         "plane": {
           "origin": [
             -30.0,
@@ -129,11 +145,11 @@
           ],
           [
             12,
-            "(worktop_thickness_mm + 8 mm)"
+            "worktop_thickness_mm"
           ],
           [
             11,
-            "(worktop_thickness_mm + 8 mm)"
+            "worktop_thickness_mm"
           ]
         ],
         "closed": true
@@ -166,7 +182,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Right rear gusset",
+        "name": "Right gusset",
         "plane": {
           "origin": [
             22.0,
@@ -201,11 +217,11 @@
           ],
           [
             12,
-            "(worktop_thickness_mm + 8 mm)"
+            "worktop_thickness_mm"
           ],
           [
             11,
-            "(worktop_thickness_mm + 8 mm)"
+            "worktop_thickness_mm"
           ]
         ],
         "closed": true
@@ -236,159 +252,9 @@
       }
     },
     {
-      "command": "solid.box",
-      "params": {
-        "length": 18.0,
-        "width": 2.1,
-        "height": 14.0,
-        "operation": "join",
-        "corner": [
-          -30.0,
-          -2.0,
-          -20.5
-        ],
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 18.0,
-        "width": 2.1,
-        "height": 14.0,
-        "operation": "join",
-        "corner": [
-          12.0,
-          -2.0,
-          -20.5
-        ],
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
       "command": "sketch.create",
       "params": {
-        "name": "Lower-channel screw",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "worktop_thickness_mm"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          0,
-          -7.5
-        ],
-        "diameter": 4.5
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 13,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 8
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body4"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Flush screw head pocket",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "worktop_thickness_mm"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          0,
-          -7.5
-        ],
-        "diameter": 8.0
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 16,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 3
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body5"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "M8 clamp bore",
+        "name": "Quarter-turn key insertion",
         "plane": {
           "origin": [
             0,
@@ -410,13 +276,16 @@
       }
     },
     {
-      "command": "sketch.circle.center",
+      "command": "sketch.rectangle.center",
       "params": {
         "center": [
           0,
           -13.5
         ],
-        "diameter": 8.5
+        "corner": [
+          10.25,
+          -8.25
+        ]
       }
     },
     {
@@ -424,9 +293,15 @@
       "params": {}
     },
     {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 11
+      }
+    },
+    {
       "command": "solid.extrude",
       "params": {
-        "sketch": 19,
+        "sketch": 11,
         "direction": "positive",
         "operation": "new",
         "distance": 12
@@ -438,7 +313,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body6"
+          "Body4"
         ],
         "keep_tools": false
       }

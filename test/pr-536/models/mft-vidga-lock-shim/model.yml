@@ -1,0 +1,73 @@
+status: concept
+maturity: low
+license: null
+purpose: [example]
+section: assemblies
+group: mft
+priority: 25
+title: MFT VIDGA Fence Experiment
+tagline: Direct-seated aluminium fence with screwless locks
+description: >
+  A one-metre VIDGA rail rests directly at worktop height. Its front
+  lip rests on the board; its rear lip rests on a reinforced bracket.
+  Integral T-heads and tapered locks secure the two channels without
+  screws. Physical fit and retention remain open.
+parameters: 1000 mm rail; three 60 mm brackets; 18 mm nominal worktop thickness
+variant_groups:
+  - title: Fence
+    variants: [mft-vidga-installed-review, mft-vidga-fence-experiment, mft-vidga-bottom-bracket, mft-vidga-turn-key, mft-vidga-fork-wedge, mft-vidga-lock-shim]
+variants:
+  mft-vidga-installed-review:
+    title: MFT with VIDGA Fence
+    tagline: Experimental fence installed on the existing MFT
+    description: >
+      The front lip rests directly on the MDF and the rear lip on
+      the bracket, without a raised seat. The saw guide and stop
+      are not included; their fit remains open.
+    parameters: 1000 mm rail; 1000 x 555 mm work surface; 18 mm nominal thickness
+    source_files: [cbpf/mft_vidga_fence.py, cbpf/mft_vidga_bottom_bracket.py, cbpf/mft_vidga_hardware.py]
+    extra_views:
+      title: Mounting views
+      items:
+        - kind: build
+          src: rear-overview.png
+          alt: Full fence from the rear
+          caption: Three supports connect the fence to the existing side rail.
+        - kind: build
+          src: mounting-detail.png
+          alt: Bottom bracket at the steel rail
+          caption: View of the screwless quarter-turn key and fork wedge.
+        - kind: build
+          src: fence-front.png
+          alt: Workpiece side of the fence
+          caption: The workpiece face remains unobstructed.
+  mft-vidga-fence-experiment:
+    title: MFT VIDGA Fence Review
+    description: >
+      Three supports engage both rails using integral T-heads,
+      quarter-turn keys and tapered wedges. No threaded fixings.
+    source_files: [cbpf/mft_vidga_fence.py, cbpf/mft_vidga_bottom_bracket.py, cbpf/mft_vidga_materials.py, cbpf/mft_vidga_hardware.py]
+  mft-vidga-bottom-bracket:
+    title: MFT VIDGA Bottom Bracket
+    tagline: Reinforced PETG support with integral T-head
+    description: >
+      A solid spine and two gussets support the rear lip at board
+      height. A captive T-head engages the VIDGA channel and a
+      separate quarter-turn key locks into the steel side rail.
+    parameters: 60 mm wide; 28.6 mm deep; 18 mm nominal worktop
+    source_files: [cbpf/mft_vidga_bottom_bracket.py, cbpf/mft_vidga_materials.py]
+  mft-vidga-turn-key:
+    title: M8 Quarter-turn Key
+    description: Unthreaded key with a rectangular head, round stem and an external orientation grip.
+    parameters: 20 x 10 mm head; 10 mm stem; 4 mm wedge seat
+    source_files: [cbpf/mft_vidga_hardware.py, cbpf/mft_vidga_materials.py]
+  mft-vidga-fork-wedge:
+    title: M8 Fork Wedge
+    description: Tapered fork pulls the quarter-turn key against the steel rail lips.
+    parameters: 36 mm length; 1.5 to 4 mm wedge; 10.4 mm fork gap
+    source_files: [cbpf/mft_vidga_hardware.py, cbpf/mft_vidga_materials.py]
+  mft-vidga-lock-shim:
+    title: VIDGA Lock Shim
+    description: Tapered insert between the T-head and lower channel web.
+    parameters: 68 x 12 mm; 0.5 to 1.5 mm thickness
+    source_files: [cbpf/mft_vidga_hardware.py, cbpf/mft_vidga_materials.py]

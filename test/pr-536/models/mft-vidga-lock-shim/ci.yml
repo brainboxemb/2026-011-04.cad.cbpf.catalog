@@ -1,0 +1,75 @@
+schema: 1
+id: mft-vidga-fence-experiment
+builder: forge
+process: false
+dependencies: [vidga-rail, simple-mft-assembly]
+variants:
+  - id: mft-vidga-installed-review
+    source: cbpf/installed.py
+    artifacts: []
+    snapshot:
+      camera:
+        target: [50, 0, 0]
+        yaw: -0.65
+        pitch: 0.55
+        distance: 1250
+        fov: 0
+    snapshots:
+      - name: rear-overview.png
+        camera:
+          target: [0, 270, 10]
+          yaw: 2.35
+          pitch: 0.45
+          distance: 1100
+          fov: 0
+      - name: mounting-detail.png
+        camera:
+          target: [-40, 285, 8]
+          yaw: 2.85
+          pitch: -0.18
+          distance: 190
+          fov: 0
+      - name: fence-front.png
+        camera:
+          target: [-40, 277.5, 24]
+          yaw: -0.25
+          pitch: 0.20
+          distance: 175
+          fov: 0
+  - id: mft-vidga-fence-experiment
+    source: cbpf/model.py
+    artifacts: []
+    snapshot:
+      camera:
+        target: [500, 10, 5]
+        yaw: -0.35
+        pitch: 0.35
+        distance: 1250
+        fov: 0
+    snapshots:
+      - name: bottom-mount-detail.png
+        camera:
+          target: [458.9, 12, 12]
+          yaw: 2.75
+          pitch: -0.18
+          distance: 150
+          fov: 0
+  - id: mft-vidga-bottom-bracket
+    source: cbpf/parts/bracket.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [0, 3, 30]
+        yaw: -0.65
+        pitch: 0.45
+        distance: 135
+        fov: 0
+  - id: mft-vidga-turn-key
+    source: cbpf/parts/turn_key.py
+    artifacts: []
+  - id: mft-vidga-fork-wedge
+    source: cbpf/parts/fork_wedge.py
+    artifacts: [stl]
+  - id: mft-vidga-lock-shim
+    source: cbpf/parts/lock_shim.py
+    artifacts: [stl]
