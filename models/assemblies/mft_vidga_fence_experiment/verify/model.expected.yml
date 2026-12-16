@@ -1,0 +1,79 @@
+# Provisional geometry, independently calculated from design dimensions.
+tolerance_mm: 0.01
+tolerance_mm3: 0.05
+unordered_bodies: true
+assembly:
+  placements:
+    - label: "VIDGA rail"
+      definition: "VidgaRail"
+      definition_key: "vidga_rail"
+      parent_definition: "MFTVidgaFenceExperiment"
+      no_children: true
+      frame:
+        origin: [0, 7.5, 18]
+        x: [0, -1, 0]
+        "y": [1, 0, 0]
+        z: [0, 0, 1]
+      minimum: [0, 0, 18]
+      maximum: [1000, 15, 40]
+      volume_mm3: 84540
+      closed: true
+      material: "Aluminium"
+      density_g_cm3: 2.7
+      color: "#C4C8CB"
+    - label: "Bottom bracket 1"
+      definition: "MFTVidgaBottomBracket"
+      definition_key: "vidga_bottom_bracket"
+      parent_definition: "MFTVidgaFenceExperiment"
+      no_children: true
+      frame:
+        origin: [208.9, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [183.9, 0, -25]
+      maximum: [233.9, 25, 30]
+      volume_mm3: 37565.315324474956
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Bottom bracket 2"
+      definition: "MFTVidgaBottomBracket"
+      definition_key: "vidga_bottom_bracket"
+      parent_definition: "MFTVidgaFenceExperiment"
+      no_children: true
+      frame:
+        origin: [458.9, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [433.9, 0, -25]
+      maximum: [483.9, 25, 30]
+      volume_mm3: 37565.315324474956
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Bottom bracket 3"
+      definition: "MFTVidgaBottomBracket"
+      definition_key: "vidga_bottom_bracket"
+      parent_definition: "MFTVidgaFenceExperiment"
+      no_children: true
+      frame:
+        origin: [708.9, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [683.9, 0, -25]
+      maximum: [733.9, 25, 30]
+      volume_mm3: 37565.315324474956
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+  contacts: []
+parameters:
+  worktop_thickness_mm:
+    unit: "mm"
+    value: 18
