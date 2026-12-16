@@ -34,7 +34,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Bottom support section",
+        "name": "Supported seat and spine",
         "plane": "YZ"
       }
     },
@@ -47,48 +47,32 @@
             -25
           ],
           [
-            8,
+            12,
             -25
           ],
           [
-            8,
-            -5
-          ],
-          [
-            18,
-            -5
-          ],
-          [
-            18,
-            "(worktop_thickness_mm + 5 mm)"
-          ],
-          [
             12,
-            "(worktop_thickness_mm + 5 mm)"
-          ],
-          [
-            12,
-            "((worktop_thickness_mm + 5 mm) + -5 mm)"
+            "(-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm))"
           ],
           [
             0,
-            "((worktop_thickness_mm + 5 mm) + -5 mm)"
+            "(-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm))"
           ],
           [
             0,
-            "(((worktop_thickness_mm + 5 mm) + -5 mm) + -6 mm)"
+            "((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm)"
           ],
           [
-            12,
-            "(((worktop_thickness_mm + 5 mm) + -5 mm) + -6 mm)"
+            -15,
+            "((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm)"
           ],
           [
-            12,
-            1
+            -15,
+            "(((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm) + -8 mm)"
           ],
           [
             0,
-            1
+            "(((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm) + -8 mm)"
           ]
         ],
         "closed": true
@@ -104,16 +88,16 @@
         "sketch": 3,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 40.0
+        "distance": 60.0
       }
     },
     {
       "command": "sketch.create",
       "params": {
-        "name": "Left gusset",
+        "name": "Left rear gusset",
         "plane": {
           "origin": [
-            -20.0,
+            -30.0,
             0,
             0
           ],
@@ -136,24 +120,20 @@
       "params": {
         "points": [
           [
-            3,
-            "(worktop_thickness_mm - 6 mm)"
+            11,
+            -25
           ],
           [
-            3,
-            "((worktop_thickness_mm - 6 mm) + 1 mm)"
-          ],
-          [
-            13,
-            "((worktop_thickness_mm - 6 mm) + 1 mm)"
-          ],
-          [
-            13,
-            1
+            22,
+            -25
           ],
           [
             12,
-            1
+            "(worktop_thickness_mm + 8 mm)"
+          ],
+          [
+            11,
+            "(worktop_thickness_mm + 8 mm)"
           ]
         ],
         "closed": true
@@ -169,7 +149,7 @@
         "sketch": 5,
         "direction": "positive",
         "operation": "new",
-        "distance": 4
+        "distance": 8
       }
     },
     {
@@ -186,10 +166,10 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Right gusset",
+        "name": "Right rear gusset",
         "plane": {
           "origin": [
-            16.0,
+            22.0,
             0,
             0
           ],
@@ -212,24 +192,20 @@
       "params": {
         "points": [
           [
-            3,
-            "(worktop_thickness_mm - 6 mm)"
+            11,
+            -25
           ],
           [
-            3,
-            "((worktop_thickness_mm - 6 mm) + 1 mm)"
-          ],
-          [
-            13,
-            "((worktop_thickness_mm - 6 mm) + 1 mm)"
-          ],
-          [
-            13,
-            1
+            22,
+            -25
           ],
           [
             12,
-            1
+            "(worktop_thickness_mm + 8 mm)"
+          ],
+          [
+            11,
+            "(worktop_thickness_mm + 8 mm)"
           ]
         ],
         "closed": true
@@ -245,7 +221,7 @@
         "sketch": 8,
         "direction": "positive",
         "operation": "new",
-        "distance": 4
+        "distance": 8
       }
     },
     {
@@ -260,9 +236,43 @@
       }
     },
     {
+      "command": "solid.box",
+      "params": {
+        "length": 18.0,
+        "width": 2.1,
+        "height": 14.0,
+        "operation": "join",
+        "corner": [
+          -30.0,
+          -2.0,
+          -20.5
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 18.0,
+        "width": 2.1,
+        "height": 14.0,
+        "operation": "join",
+        "corner": [
+          12.0,
+          -2.0,
+          -20.5
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
       "command": "sketch.create",
       "params": {
-        "name": "Lower channel fixing",
+        "name": "Lower-channel screw",
         "plane": {
           "origin": [
             0,
@@ -288,7 +298,7 @@
       "params": {
         "center": [
           0,
-          4.5
+          -7.5
         ],
         "diameter": 4.5
       }
@@ -300,10 +310,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 11,
-        "direction": "negative",
+        "sketch": 13,
+        "direction": "positive",
         "operation": "new",
-        "distance": 6
+        "distance": 8
       }
     },
     {
@@ -320,11 +330,69 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "M8 side rail adjustment",
+        "name": "Flush screw head pocket",
         "plane": {
           "origin": [
             0,
-            8.0,
+            0,
+            "worktop_thickness_mm"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          -7.5
+        ],
+        "diameter": 8.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 16,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "M8 clamp bore",
+        "plane": {
+          "origin": [
+            0,
+            12.0,
             0
           ],
           "x_dir": [
@@ -342,26 +410,13 @@
       }
     },
     {
-      "command": "sketch.draw.dimensioned",
+      "command": "sketch.circle.center",
       "params": {
-        "command": "sketch.slot.center_to_center",
-        "params": {
-          "p0": [
-            0,
-            -15.5
-          ],
-          "p1": [
-            0,
-            -11.5
-          ],
-          "width": 8.5,
-          "connect": false
-        },
-        "dimensions": {
-          "width": 8.5,
-          "length": 4.0
-        },
-        "locate": true
+        "center": [
+          0,
+          -13.5
+        ],
+        "diameter": 8.5
       }
     },
     {
@@ -369,18 +424,12 @@
       "params": {}
     },
     {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 14
-      }
-    },
-    {
       "command": "solid.extrude",
       "params": {
-        "sketch": 14,
+        "sketch": 19,
         "direction": "positive",
         "operation": "new",
-        "distance": 8
+        "distance": 12
       }
     },
     {
@@ -389,7 +438,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body5"
+          "Body6"
         ],
         "keep_tools": false
       }
@@ -444,7 +493,7 @@
             1.0,
             0.0,
             0.0,
-            20
+            30
           ],
           [
             0,

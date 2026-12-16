@@ -11,6 +11,10 @@
       "params": {}
     },
     {
+      "command": "material.list",
+      "params": {}
+    },
+    {
       "command": "parameters.add",
       "params": {
         "name": "worktop_thickness_mm",
@@ -216,7 +220,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Bottom support section",
+        "name": "Supported seat and spine",
         "plane": "YZ"
       }
     },
@@ -229,48 +233,32 @@
             -25
           ],
           [
-            8,
+            12,
             -25
           ],
           [
-            8,
-            -5
-          ],
-          [
-            18,
-            -5
-          ],
-          [
-            18,
-            "(worktop_thickness_mm + 5 mm)"
-          ],
-          [
             12,
-            "(worktop_thickness_mm + 5 mm)"
-          ],
-          [
-            12,
-            "((worktop_thickness_mm + 5 mm) + -5 mm)"
+            "(-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm))"
           ],
           [
             0,
-            "((worktop_thickness_mm + 5 mm) + -5 mm)"
+            "(-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm))"
           ],
           [
             0,
-            "(((worktop_thickness_mm + 5 mm) + -5 mm) + -6 mm)"
+            "((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm)"
           ],
           [
-            12,
-            "(((worktop_thickness_mm + 5 mm) + -5 mm) + -6 mm)"
+            -15,
+            "((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm)"
           ],
           [
-            12,
-            1
+            -15,
+            "(((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm) + -8 mm)"
           ],
           [
             0,
-            1
+            "(((-25 mm + (((worktop_thickness_mm + 8 mm) + 6 mm) + 25 mm)) + -6 mm) + -8 mm)"
           ]
         ],
         "closed": true
@@ -286,16 +274,16 @@
         "sketch": 9,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 40.0
+        "distance": 60.0
       }
     },
     {
       "command": "sketch.create",
       "params": {
-        "name": "Left gusset",
+        "name": "Left rear gusset",
         "plane": {
           "origin": [
-            -20.0,
+            -30.0,
             0,
             0
           ],
@@ -318,24 +306,20 @@
       "params": {
         "points": [
           [
-            3,
-            "(worktop_thickness_mm - 6 mm)"
+            11,
+            -25
           ],
           [
-            3,
-            "((worktop_thickness_mm - 6 mm) + 1 mm)"
-          ],
-          [
-            13,
-            "((worktop_thickness_mm - 6 mm) + 1 mm)"
-          ],
-          [
-            13,
-            1
+            22,
+            -25
           ],
           [
             12,
-            1
+            "(worktop_thickness_mm + 8 mm)"
+          ],
+          [
+            11,
+            "(worktop_thickness_mm + 8 mm)"
           ]
         ],
         "closed": true
@@ -351,7 +335,7 @@
         "sketch": 11,
         "direction": "positive",
         "operation": "new",
-        "distance": 4
+        "distance": 8
       }
     },
     {
@@ -368,10 +352,10 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Right gusset",
+        "name": "Right rear gusset",
         "plane": {
           "origin": [
-            16.0,
+            22.0,
             0,
             0
           ],
@@ -394,24 +378,20 @@
       "params": {
         "points": [
           [
-            3,
-            "(worktop_thickness_mm - 6 mm)"
+            11,
+            -25
           ],
           [
-            3,
-            "((worktop_thickness_mm - 6 mm) + 1 mm)"
-          ],
-          [
-            13,
-            "((worktop_thickness_mm - 6 mm) + 1 mm)"
-          ],
-          [
-            13,
-            1
+            22,
+            -25
           ],
           [
             12,
-            1
+            "(worktop_thickness_mm + 8 mm)"
+          ],
+          [
+            11,
+            "(worktop_thickness_mm + 8 mm)"
           ]
         ],
         "closed": true
@@ -427,7 +407,7 @@
         "sketch": 14,
         "direction": "positive",
         "operation": "new",
-        "distance": 4
+        "distance": 8
       }
     },
     {
@@ -442,9 +422,43 @@
       }
     },
     {
+      "command": "solid.box",
+      "params": {
+        "length": 18.0,
+        "width": 2.1,
+        "height": 14.0,
+        "operation": "join",
+        "corner": [
+          -30.0,
+          -2.0,
+          -20.5
+        ],
+        "targets": [
+          "Body2"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 18.0,
+        "width": 2.1,
+        "height": 14.0,
+        "operation": "join",
+        "corner": [
+          12.0,
+          -2.0,
+          -20.5
+        ],
+        "targets": [
+          "Body2"
+        ]
+      }
+    },
+    {
       "command": "sketch.create",
       "params": {
-        "name": "Lower channel fixing",
+        "name": "Lower-channel screw",
         "plane": {
           "origin": [
             0,
@@ -470,7 +484,7 @@
       "params": {
         "center": [
           0,
-          4.5
+          -7.5
         ],
         "diameter": 4.5
       }
@@ -482,10 +496,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 17,
-        "direction": "negative",
+        "sketch": 19,
+        "direction": "positive",
         "operation": "new",
-        "distance": 6
+        "distance": 8
       }
     },
     {
@@ -502,11 +516,69 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "M8 side rail adjustment",
+        "name": "Flush screw head pocket",
         "plane": {
           "origin": [
             0,
-            8.0,
+            0,
+            "worktop_thickness_mm"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          -7.5
+        ],
+        "diameter": 8.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 22,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body2",
+        "tools": [
+          "Body6"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "M8 clamp bore",
+        "plane": {
+          "origin": [
+            0,
+            12.0,
             0
           ],
           "x_dir": [
@@ -524,26 +596,13 @@
       }
     },
     {
-      "command": "sketch.draw.dimensioned",
+      "command": "sketch.circle.center",
       "params": {
-        "command": "sketch.slot.center_to_center",
-        "params": {
-          "p0": [
-            0,
-            -15.5
-          ],
-          "p1": [
-            0,
-            -11.5
-          ],
-          "width": 8.5,
-          "connect": false
-        },
-        "dimensions": {
-          "width": 8.5,
-          "length": 4.0
-        },
-        "locate": true
+        "center": [
+          0,
+          -13.5
+        ],
+        "diameter": 8.5
       }
     },
     {
@@ -551,18 +610,12 @@
       "params": {}
     },
     {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 20
-      }
-    },
-    {
       "command": "solid.extrude",
       "params": {
-        "sketch": 20,
+        "sketch": 25,
         "direction": "positive",
         "operation": "new",
-        "distance": 8
+        "distance": 12
       }
     },
     {
@@ -571,7 +624,7 @@
         "operation": "cut",
         "target": "Body2",
         "tools": [
-          "Body6"
+          "Body7"
         ],
         "keep_tools": false
       }
@@ -604,6 +657,412 @@
       }
     },
     {
+      "command": "component.create",
+      "params": {
+        "name": "MFTVidgaM4Nut",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 14.0,
+        "width": 10.5,
+        "height": 3.0,
+        "operation": "new",
+        "corner": [
+          -7.0,
+          -5.25,
+          -1.5
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.2,
+        "height": 3.0,
+        "base": [
+          0.0,
+          0.0,
+          -1.5
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "Steel hardware (reference)",
+        "density_g_cm3": 7.85,
+        "color": "#A5A9AF"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "material": "Steel hardware (reference)"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTVidgaM4Screw",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 7.5,
+        "height": 3.0,
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.0,
+        "height": 9.3,
+        "base": [
+          0.0,
+          0.0,
+          2.8999999999999995
+        ],
+        "axis": "Z",
+        "operation": "join",
+        "targets": [
+          "Cylinder"
+        ]
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Steel hardware (reference)"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Cylinder"
+        ],
+        "material": "Steel hardware (reference)"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTVidgaM8Nut",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 20.0,
+        "width": 6.0,
+        "height": 20.0,
+        "operation": "new",
+        "corner": [
+          -10.0,
+          -3.0,
+          -10.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.2,
+        "height": 6.0,
+        "base": [
+          0.0,
+          -3.0,
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "Body8"
+        ]
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Steel hardware (reference)"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body8"
+        ],
+        "material": "Steel hardware (reference)"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTVidgaM8Screw",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": 20.1,
+        "base": [
+          0.0,
+          -20.0,
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 16.0,
+        "height": 5.3,
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "join",
+        "targets": [
+          "Body9"
+        ]
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Steel hardware (reference)"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body9"
+        ],
+        "material": "Steel hardware (reference)"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTVidgaSeatStrip",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 178.9,
+        "width": 15.0,
+        "height": 8.0,
+        "operation": "new",
+        "corner": [
+          -89.45,
+          -7.5,
+          -4.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Aluminium"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body10"
+        ],
+        "material": "Aluminium"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTVidgaSeatStrip",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 190.0,
+        "width": 15.0,
+        "height": 8.0,
+        "operation": "new",
+        "corner": [
+          -95.0,
+          -7.5,
+          -4.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Aluminium"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body11"
+        ],
+        "material": "Aluminium"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTVidgaSeatStrip",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 261.1,
+        "width": 15.0,
+        "height": 8.0,
+        "operation": "new",
+        "corner": [
+          -130.55,
+          -7.5,
+          -4.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Aluminium"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body12"
+        ],
+        "material": "Aluminium"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
       "command": "component.activate",
       "params": {
         "component": 0
@@ -618,7 +1077,61 @@
     {
       "command": "occurrence.copy",
       "params": {
+        "occurrence": 29
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 33
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 37
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 41
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
         "occurrence": 8
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 29
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 33
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 37
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 41
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 48
       }
     },
     {
@@ -642,13 +1155,13 @@
             -1.0,
             0.0,
             0.0,
-            4.5
+            -7.5
           ],
           [
             0.0,
             0.0,
             1.0,
-            "worktop_thickness_mm"
+            "(worktop_thickness_mm + 8 mm)"
           ],
           [
             0,
@@ -697,7 +1210,145 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 23,
+        "occurrence": 29,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            208.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "(((worktop_thickness_mm + 8 mm) + 1.2 mm) + 1.5 mm)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 33,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            208.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "worktop_thickness_mm"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 37,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            208.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -4.25
+          ],
+          [
+            0,
+            0,
+            1,
+            -13.5
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 41,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            208.9
+          ],
+          [
+            0,
+            1,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            1,
+            -13.5
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 53,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -731,7 +1382,145 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 24,
+        "occurrence": 54,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            458.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "(((worktop_thickness_mm + 8 mm) + 1.2 mm) + 1.5 mm)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 55,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            458.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "worktop_thickness_mm"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 56,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            458.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -4.25
+          ],
+          [
+            0,
+            0,
+            1,
+            -13.5
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 57,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            458.9
+          ],
+          [
+            0,
+            1,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            1,
+            -13.5
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 58,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -760,6 +1549,284 @@
             1
           ]
         ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 59,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            708.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "(((worktop_thickness_mm + 8 mm) + 1.2 mm) + 1.5 mm)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 60,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            708.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "worktop_thickness_mm"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 61,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            708.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -4.25
+          ],
+          [
+            0,
+            0,
+            1,
+            -13.5
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 62,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            708.9
+          ],
+          [
+            0,
+            1,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            1,
+            -13.5
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 45,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            89.45
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "(worktop_thickness_mm + 4 mm)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 48,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            333.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "(worktop_thickness_mm + 4 mm)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 63,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            583.9
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "(worktop_thickness_mm + 4 mm)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 51,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            869.45
+          ],
+          [
+            0,
+            1,
+            0,
+            -7.5
+          ],
+          [
+            0,
+            0,
+            1,
+            "(worktop_thickness_mm + 4 mm)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
       }
     },
     {
