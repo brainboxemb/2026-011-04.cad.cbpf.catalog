@@ -11,7 +11,7 @@ import tempfile
 
 from .build import build
 from .history import git_head
-from .scope_package import make_package
+from .scope_package import RECEIPT, destination_parts, make_package
 from .verify import PagesVerificationError
 
 
@@ -143,6 +143,17 @@ def render_review(*, repo: Path, candidate: Path, destination: Path, review: int
     if plan.get("source_sha") != renderer:
         raise PagesVerificationError("TEST requires its exact source renderer")
     results = require_test_review(candidate, plan)
+    if previous is not None and (previous / "build-plan.json").is_file():
+        receipt = json.loads((previous.parent / RECEIPT).read_text(encoding="utf-8"))
+        identity = receipt["identity"]
+        old = _read_plan(previous)
+        if (receipt.get("schema") != 1
+                or destination_parts(identity) != ("test", f"pr-{review}")
+                or receipt.get("source_ref") != plan["source_ref"]
+                or old.get("source_sha") != identity["source"]
+                or hashlib.sha256((previous / "build-plan.json").read_bytes()).hexdigest()
+                    != identity["plan_sha256"]):
+            raise PagesVerificationError("previous TEST package has different review evidence")
     destination.mkdir(parents=True)
     with tempfile.TemporaryDirectory(prefix="pages-review-") as tmp:
         staged = Path(tmp) / "test"

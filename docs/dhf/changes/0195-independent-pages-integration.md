@@ -107,3 +107,17 @@ and refreshes the TEST index after review publication. It never checks out
 or executes candidate source. The extraction limits are conservative pilot
 limits (512 MiB total, 95 MiB per file); review real storage size before cutover.
 No live workflow is enabled by this checkpoint.
+
+## Production workflow candidate
+
+Replace the full-tree Pages writer with a read-only lane renderer and a
+single MAIN publisher. Ordinary builds continue to dispatch the legacy MAIN
+workflow until pages-publish.yml is present on MAIN. After that marker appears,
+each ordinary build dispatches its own source ref. TEST CI retains its exact
+CAD output, then a separate read-only review job produces the static package,
+including after failed verification. The existing TEST publication workflow
+becomes a lifecycle notification only. It dispatches index reconciliation on
+MAIN for closed, reopened, edited and updated reviews; scheduled reconciliation
+recovers missed events, including token-driven merges. The actual live cutover
+requires the legacy writer to be drained and EXP to have a compatible producer.
+No workflow on this draft branch writes gh-pages.

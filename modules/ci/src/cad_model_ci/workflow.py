@@ -94,15 +94,34 @@ def qualification_summary(path: Path) -> str:
             f"- Model owners ({len(models)}): {', '.join(models) or 'none'}\n")
 
 
+def pages_dispatch_ref(repo: Path, branch: str) -> str:
+    """Keep the legacy MAIN route until the new publisher reaches MAIN."""
+    if branch not in {"main", "dev", "exp"}:
+        raise ValueError("Pages dispatch requires a permanent source")
+    if branch == "main":
+        return branch
+    subprocess.run(["git", "-C", str(repo), "fetch", "--no-tags",
+                    "--no-recurse-submodules", "origin", "refs/heads/main"],
+                   check=True)
+    marker = subprocess.check_output(
+        ["git", "-C", str(repo), "ls-tree", "FETCH_HEAD", "--",
+         ".github/workflows/pages-publish.yml"], text=True).strip()
+    return branch if marker else "main"
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("test-output", "pages-route",
                                             "rolling-source", "qualification-summary",
-                                            "permanent-source"))
+                                            "permanent-source", "dispatch-pages"))
     parser.add_argument("--sha")
     args = parser.parse_args(argv)
     repo = Path.cwd()
     branch = os.environ.get("GITHUB_HEAD_REF", "")
+    if args.command == "dispatch-pages":
+        ref = pages_dispatch_ref(repo, os.environ["GITHUB_REF_NAME"])
+        subprocess.run(["gh", "workflow", "run", "pages.yml", "--ref", ref], check=True)
+        return
     if args.command == "permanent-source":
         require_permanent_source(repo, branch=os.environ["GITHUB_REF_NAME"],
                                  event_sha=os.environ["GITHUB_SHA"],
