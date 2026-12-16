@@ -35,6 +35,8 @@ The MAIN renderer currently rebuilds every website and reinterprets candidate bu
 | R4 | The publisher must derive the route from the authorized GitHub run and artifact, never execute a renderer, and preserve sibling Git blobs. | Local Git and API fixtures, then read-only live API check followed by controlled live publication. |
 | R5 | The old full-tree writer and the new scope writer must not run together. | Inspect workflow routes and pending jobs before cutover; verify unchanged sibling paths after each publication. |
 | R6 | Preserve permanent CAD, release and merge gates. | Module tests and ordinary independent DEV/MAIN qualification; no model geometry or pin changes. |
+| R7 | TEST must list reviews by their title, not require a known PR number. | Generate the index from trusted PR metadata; show source, CI link and stale status; escape titles. |
+| R8 | Remove the published preview when its PR closes, including unmerged closure. | Simulate closure and deleted branch; only the receipt-owned review disappears. Incomplete API results must not remove data. |
 
 ## Out of scope
 
@@ -50,7 +52,7 @@ No new model or production release, CAD change, dependency pin change or bypass 
 
 ## Risks and rollback
 
-Keep the legacy writer active until the new producer and trusted publisher pass their exact-head checks. At cutover, drain legacy jobs before enabling the new writer. Never force-push gh-pages. Restore the previous workflow only after stopping the new writer; retain review artifacts and source revisions. Review package size and GitHub Pages limits before enabling multiple full previews. Explicit cleanup and a TEST index are required before full rollout.
+Keep the legacy writer active until the new producer and trusted publisher pass their exact-head checks. At cutover, drain legacy jobs before enabling the new writer. Never force-push gh-pages. Restore the previous workflow only after stopping the new writer; retain review artifacts and source revisions. Review package size and GitHub Pages limits before enabling multiple full previews. A TEST index and cleanup run on publication and independently after closure, with periodic reconciliation to recover missed events. The publisher manages only its own review directories. Source-branch deletion is separate and must preserve unmerged work unless explicitly authorized.
 
 ## Open checks
 
@@ -58,3 +60,7 @@ Keep the legacy writer active until the new producer and trusted publisher pass 
 - [ ] TEST producer with current, failed and stale output and local download links.
 - [ ] Live artifact authorization and cutover, including EXP compatibility.
 - [ ] TEST review index, cleanup and MFT visual review.
+
+## Maintainer clarification — 2026-12-16
+
+The TEST root must list active published reviews by model or PR title. A PR number is an internal directory identifier, not a navigation requirement. Closing or merging a PR must remove its preview and index entry independently of source branch cleanup. The first implementation builds the index from trusted PR metadata and publisher receipts; wiring and live checks remain open.
