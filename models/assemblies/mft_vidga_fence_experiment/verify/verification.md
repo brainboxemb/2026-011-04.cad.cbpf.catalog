@@ -20,3 +20,10 @@ analytic volume. The bracket STL is oriented with a flat side on the bed.
 Actual rail dimensions, fastener fit and access, print strength, fence
 straightness and saw-guide clearance remain open. No cutting use or
 permanent integration has been approved.
+
+## Installed review
+
+The installed target reuses the accepted work surface and support frame.
+Check all 17 bodies against the independent existing placement contracts
+and the translated experimental fence contract, with no positive-volume
+intersections. Saw-guide clearance is not claimed; the guide is omitted.
