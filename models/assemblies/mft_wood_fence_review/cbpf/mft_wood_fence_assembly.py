@@ -3,6 +3,7 @@ from cbpf import *
 from mft_wood_fence_parts import (
     MFTWoodFenceStrip, MFTWoodFenceStop, MFTWoodStopScrew, WoodStripStyle,
     MFTWoodRailBolt, MFTWoodRailNut, MFTWoodGuideSpacer, mounting_stations,
+    GUIDE_SHOULDER_LENGTH_MM,
 )
 import mft_dimensions as d
 
@@ -47,12 +48,13 @@ class MFTWoodFenceAssembly:
                            REAR_LENGTH_MM, WoodStripStyle.REAR, "Rear", 1)
         self._rail_fixings(d.GUIDE_CENTER_X_MM, -edge-9,
                            FRONT_LENGTH_MM, WoodStripStyle.FRONT, "Front", -1)
-        # Identical loose spacers; both use the same workpiece thickness.
+        # Identical rectangular offcuts; the fixed shoulders locate the guide.
         spacer = MFTWoodGuideSpacer.with_material(SPACER_WOOD)
         for label, y in (("Rear", edge+9), ("Front", -edge-9)):
             spacer.instance(name=f"{label} guide spacer",
                             thickness_mm=self.workpiece_thickness_mm).at(
-                x=d.GUIDE_CENTER_X_MM, y=y, z=self.worktop_thickness_mm)
+                x=d.GUIDE_CENTER_X_MM+GUIDE_SHOULDER_LENGTH_MM/2,
+                y=y, z=self.worktop_thickness_mm)
         # Shift the saddle rearward by half the sliding clearance to seat
         # the front jaw against the strip when the screw is tightened.
         MFTWoodStopAssembly.instance(name="Adjustable stop").at(
