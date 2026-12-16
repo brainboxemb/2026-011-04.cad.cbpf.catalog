@@ -207,3 +207,5 @@ Direct merge API calls, auto-merge and UI/manual merge fallback are forbidden.
 - generated `build` branch with permanent source scopes;
 - Basic / Components / Sub Assemblies / Assemblies taxonomy;
 - metadata-driven Display / MFT grouping.
+
+- #514 / Change 0197: repair missed permanent delivery notifications and blocked review closure after successful live MFT publication. Preserve existing independent renderers and authorization.

@@ -128,6 +128,7 @@ class PagesDispatchTests(unittest.TestCase):
     def test_first_main_publication_bootstraps_each_renderer(self):
         for evidence, expected in (([""], ("main",)),
                                    (["marker", ""], ("main", "dev", "exp")),
+                                   (["new", "old"], ("main", "dev", "exp")),
                                    (["marker", "marker"], ("main",))):
             with patch("cad_model_ci.workflow.subprocess.check_output", side_effect=evidence):
                 self.assertEqual(pages_dispatch_refs(Path("."), "main"), expected)
