@@ -1,14 +1,3 @@
-This model reproduces the **default SolidCraft Sheet Metal Bracket** through
-the native sheet-metal API. The CBPF port is under qualification.
+## Flat pattern
 
-It is deliberately not remodelled as ordinary solid geometry. The useful test
-is that the saved design keeps native sheet history:
-
-- one active `Steel 2mm` rule;
-- base sheet from the original XY sketch;
-- two native edge-flange features;
-- one native hem;
-- recoverable flat-pattern semantics.
-
-The hem does not pass an explicit `gap=` override. This intentionally tests
-that SolidCraft's active sheet rule supplies its default hem clearance.
+The model retains its sheet-metal folds, material rule and hem. Open the flat pattern to inspect the blank before forming. The 2 mm steel rule also defines the bend radius and hem clearance.

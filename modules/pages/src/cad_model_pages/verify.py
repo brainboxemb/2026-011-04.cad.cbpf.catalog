@@ -51,6 +51,8 @@ MODEL_MATURITIES = ("low", "medium", "high")
 
 def _validate_model_classification(model: dict, path: Path) -> None:
     """Older source snapshots may omit both presentation fields."""
+    if model.get("license") not in (None, "CC-BY-NC-SA-4.0"):
+        raise PagesVerificationError(f"{path}: invalid model license {model['license']!r}")
     if "status" not in model and "maturity" not in model:
         return
     for key, allowed in (("status", MODEL_STATUSES), ("maturity", MODEL_MATURITIES)):
@@ -74,12 +76,23 @@ def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
     # other variant-owned resources keep their existing separate contracts.
     inherited = {
         key: model[key]
-        for key in ("title", "tagline", "description", "parameters", "stages", "status", "maturity")
+        for key in ("title", "tagline", "description", "parameters", "stages", "status", "maturity", "license")
         if key in model
     }
     effective = {**inherited, **value}
     _validate_model_classification(effective, path)
     return effective
+
+
+def _verify_model_license(html: str, model: dict, path: Path, policy_available: bool) -> None:
+    """Check that the page shows only the declared, applicable design label."""
+    expected = policy_available and model.get("license") == "CC-BY-NC-SA-4.0"
+    count = html.count("data-cad-model-license=")
+    if count != int(expected):
+        raise PagesVerificationError(f"{path}: unexpected number of model license labels")
+    if expected and ("CC BY-NC-SA 4.0" not in html or
+                     "https://creativecommons.org/licenses/by-nc-sa/4.0/" not in html):
+        raise PagesVerificationError(f"{path}: incomplete design license label")
 
 
 def _generation_state(row: dict) -> str:
@@ -539,11 +552,14 @@ def verify(
         page_path = page_root / "index.html"
         _require_file(page_path)
         html = page_path.read_text(encoding="utf-8")
+        policy_available = (repo / "LICENSE.policy.json").is_file()
+        _verify_model_license(html, metadata, page_path, policy_available)
         if has_owner_page:
             assert owner_href is not None
             assert owner_page_path is not None
             _require_file(owner_page_path)
             owner_html = owner_page_path.read_text(encoding="utf-8")
+            _verify_model_license(owner_html, root_metadata, owner_page_path, policy_available)
             _verify_generation_card(owner_html, f"/models/{variant_id}/", _generation_state(row))
             if f"/models/{variant_id}/" not in owner_html:
                 raise PagesVerificationError(
