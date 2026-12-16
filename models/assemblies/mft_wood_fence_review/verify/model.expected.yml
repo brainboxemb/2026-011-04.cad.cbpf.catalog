@@ -1,0 +1,79 @@
+# Independent analytic envelope and volume from Change 0204.
+tolerance_mm: 0.01
+tolerance_mm3: 0.05
+unordered_bodies: true
+assembly:
+  placements:
+    - label: "Rear wooden strip"
+      definition: "MFTWoodFenceStrip"
+      definition_key: "rear_strip"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [97.5,286.5,0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5,277.5,0]
+      maximum: [597.5,295.5,30]
+      volume_mm3: 538330.047155076
+      closed: true
+      material: "Wood (reference)"
+      density_g_cm3: 0.65
+      color: "#C8985A"
+    - label: "Front wooden strip"
+      definition: "MFTWoodFenceStrip"
+      definition_key: "front_strip"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [-252.5,-286.5,0]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5,-295.5,0]
+      maximum: [-102.5,-277.5,30]
+      volume_mm3: 160330.047155076
+      closed: true
+      material: "Wood (reference)"
+      density_g_cm3: 0.65
+      color: "#C8985A"
+    - label: "Stop block"
+      definition: "MFTWoodFenceStop"
+      definition_key: "wood_stop"
+      parent_definition: "MFTWoodStopAssembly"
+      no_children: true
+      frame:
+        origin: [-100,286.75,18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-120,271.5,18]
+      maximum: [-80,304,35.5]
+      volume_mm3: 13330.102669294
+      closed: true
+      material: "PETG stop prototype"
+      density_g_cm3: 1.27
+      color: "#287CBA"
+    - label: "M6 clamp screw"
+      definition: "MFTWoodStopScrew"
+      definition_key: "wood_stop_screw"
+      parent_definition: "MFTWoodStopAssembly"
+      no_children: true
+      frame:
+        origin: [-100,286.75,18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-111,295.5,13]
+      maximum: [-89,321.75,35]
+      volume_mm3: 4146.431063840
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+  contacts: []
+parameters:
+  worktop_thickness_mm:
+    unit: "mm"
+    value: 18
