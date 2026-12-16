@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Accepted on DEV; MAIN promotion in progress |
+| Status | Accepted on DEV; merged to MAIN; permanent MAIN publication pending |
 | Author | ChatGPT, 2026-12-16 |
 | Decision | Keep MFT-specific parts only under Simple MFT Assembly |
 | Issue | #501; maintainer reported remaining MFT corner directories |
@@ -58,4 +58,8 @@ Candidate CI 49782682812, ordinary DEV 49782875908 and independent DEV
 qualification 49782890297 passed. The actual DEV publication receipt for
 renderer 49783007897 identifies the unchanged MFT CAD source. All 23 MFT
 pages have corresponding SC and STEP files, and all 17 part STL files exist.
-MAIN promotion #534 remains in progress. No physical design change.
+Full MAIN promotion #534 passed 82/82 cases in run 49783598457 and
+merged as `22e9a2e12f973abbb1253d4d347dc286bc49ccac`. A recursive MAIN
+tree check confirms zero former paths and the unchanged MFT owner tree.
+The permanent MAIN build and publication are pending. No physical design
+change.

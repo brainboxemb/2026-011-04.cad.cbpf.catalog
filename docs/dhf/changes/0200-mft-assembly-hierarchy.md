@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Accepted on DEV and published; MAIN promotion in progress |
+| Status | Accepted and published on DEV; merged to MAIN; permanent MAIN publication pending |
 | Author | ChatGPT, at maintainer request, 2026-12-16 |
 | Decision | Show real nested assemblies in SolidCraft and corresponding catalog groups |
 | Issue | #501; maintainer feedback on 2026-12-16 |
@@ -92,6 +92,42 @@ The published DEV receipt identifies model source `103fd611091ee4c6d338310d1f912
 and renderer `e912ef38e7758a6a945b3f91d75701630276761b`. This is consistent
 with Change 0201: the source cleanup did not alter the active MFT tree.
 The latest ordinary and independent DEV gates passed (49782875908 and
-49782890297). MAIN promotion #534 was opened at the exact latter revision;
-full promotion run 49783598457 was still running when inspected. Do not mark
-MAIN acceptance before the actual promotion and permanent publication pass.
+49782890297). MAIN promotion #534 used the exact latter revision and passed full CAD verification. The results are listed below.
+
+## Delivery checkpoint — MAIN promotion
+
+The source hierarchy is now integrated on both permanent branches. The
+complete catalog passed all 82 cases in the full promotion test. The MFT
+owner has the same Git tree on DEV and MAIN:
+`456122653ec1fcbe6f8ad964cea33cbd269f44c2`.
+
+| Gate | Workflow run | Cases | CAD build and verification (s) | Total build pipeline (s) |
+| --- | --- | --- | ---: | ---: |
+| Full MFT candidate | 49780373602 | 23/23 | 116.58 | 132.20 |
+| Ordinary DEV | 49781759537 | 23/23 | 44.21 | 58.69 |
+| Independent DEV | 49781793678 | 23/23 full | 104.55 | 121.51 |
+| MAIN promotion | 49783598457 | 82/82 full | 509.61 | 523.22 |
+
+The timings are automated elapsed times, not active engineering hours.
+The merge-policy workflow 49788027868 integrated #534 at 11:40:19 UTC.
+MAIN source is `22e9a2e12f973abbb1253d4d347dc286bc49ccac`.
+Permanent MAIN run 49788082813 and matching Pages publication remain open.
+
+### Direct publication audit
+
+All 23 variant pages were inspected at published DEV tree
+`1434b731814c2c73318a8a0b169b1cf60c8602e3`.
+The source, SC and STEP links on each page resolve to paths in the exact
+referenced Git trees. All 17 individual STL links exist. None of the
+checked source or build paths was missing. The 18 licensed variants each
+show one compact license label; the five reference-only variants show none.
+
+The main model index contains the shared Simple MFT component and the MFT
+family. The Components and Subassemblies indexes contain no MFT-specific
+family variants. The Assemblies index links to the MFT family, which lists
+23 targets in five groups. All 17 individual STEP and STL blobs still match
+the preceding MAIN build.
+
+This audit checks published HTML and referenced Git objects; it is not an
+interactive browser or SolidCraft test. Physical fit and safe operation are
+not established. No new milestone or geometry change was introduced.
