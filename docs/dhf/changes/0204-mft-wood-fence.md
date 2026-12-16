@@ -10,7 +10,7 @@
 | Dependency | CBPF S159 |
 
 ## Summary
-Replace the experimental aluminium fence with two wooden strips fixed to the worktop edges. Fit a sliding stop to the rear strip. Keep the existing work surface and support frame.
+Replace the experimental aluminium fence with two wooden strips fixed to the worktop edges. Lower the right end of the rear strip for the saw guide and fit a sliding stop to its raised section. Keep the existing work surface and support frame.
 
 ## Problem
 The previous mounting arrangement is unnecessarily complex for the intended use.
@@ -24,14 +24,15 @@ The previous mounting arrangement is unnecessarily complex for the intended use.
 ## Requirements and verification
 | ID | Requirement | Planned check |
 |---|---|---|
-| R1 | Rear strip 1000 mm, front strip 300 mm, both 18 mm thick and 30 mm high | Measure component bounds to 0.01 mm |
-| R2 | Both strips project 12 mm above the nominal 18 mm worktop | Inspect installed bounds and edge contact to 0.01 mm |
+| R1 | Rear strip 1000 mm, front strip 200 mm, both 18 mm thick; rear has a 700 mm high section and 300 mm lowered section | Measure component bounds to 0.01 mm |
+| R2 | The high sections project 12 mm above the nominal 18 mm worktop; the rear right end is flush with MDF | Inspect installed bounds and edge contact to 0.01 mm |
 | R3 | Stop straddles the rear strip with 0.5 mm total clearance and rear M6 screw | Measure slot and screw clearance; inspect assembly |
 | R4 | Retain work surface and support frame | Reuse existing definitions; inspect installed assembly |
 | R5 | Publish separate review targets | Check exact TEST build and preview |
+| R6 | Include the existing 800 mm Festool guide, with its bottom at worktop height | Guide spans X=321.9 to 506.1 mm, within lowered rear interval X=297.5 to 597.5 mm; no raised fence in the guide footprint |
 
 ## Out of scope
-Production approval, physical strength, actual blade path, permanent integration.
+Production approval, physical strength, actual blade path verification, permanent integration.
 
 ## Rollout
 1. Add an isolated, process-disabled review owner on a DEV-based branch.
@@ -42,6 +43,9 @@ Production approval, physical strength, actual blade path, permanent integration
 MDF edge screws require physical pull-out and splitting checks. The guide rail must not rock or encounter the stop in its cutting path. Keep the accepted MFT unchanged; discard the review branch if rejected.
 
 ## Open questions
-- [ ] Confirm front strip length and location; 300 mm at left is provisional.
-- [ ] Confirm screw spacing, physical fastening and guide clearance.
+- [ ] Confirm front strip length and location; 200 mm at left is provisional.
+- [ ] Confirm screw spacing, physical fastening and actual blade clearance.
 - [ ] Confirm actual CAD build and TEST publication.
+
+## Review correction — 2026-12-16
+The owner rejected the first review because the guide was omitted and the rear strip was not lowered at the saw. Include the guide in the installed view and shorten the front strip. The 700/300 mm rear split follows the retained guide position; the shorter 200 mm front strip is a provisional choice. Keep the low section at MDF height, not above it. The physical saw and splinterguard path are not modeled.
