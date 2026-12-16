@@ -10,7 +10,7 @@ WOOD = Material("Wood (reference)", density_g_cm3=0.65, color="#C8985A")
 STOP_PETG = Material("PETG stop prototype", density_g_cm3=1.27, color="#287CBA")
 HARDWARE = Material("Steel hardware (reference)", density_g_cm3=7.85, color="#9EA6AA")
 
-FRONT_LENGTH_MM = 200
+FRONT_LENGTH_MM = 250
 REAR_LENGTH_MM = d.SUPPORT_LENGTH_MM
 STOP_X_MM = -100
 
@@ -40,10 +40,10 @@ class MFTWoodFenceAssembly:
         strip.instance(name="Front wooden strip", length_mm=FRONT_LENGTH_MM,
                        style=WoodStripStyle.FRONT,
                        worktop_thickness_mm=self.worktop_thickness_mm).at(
-                           x=left+FRONT_LENGTH_MM/2, y=-edge-9, rotation=(0, 0, 180))
+                           x=d.GUIDE_CENTER_X_MM, y=-edge-9, rotation=(0, 0, 180))
         self._rail_fixings(left+REAR_LENGTH_MM/2, edge+9,
                            REAR_LENGTH_MM, WoodStripStyle.REAR, "Rear", 1)
-        self._rail_fixings(left+FRONT_LENGTH_MM/2, -edge-9,
+        self._rail_fixings(d.GUIDE_CENTER_X_MM, -edge-9,
                            FRONT_LENGTH_MM, WoodStripStyle.FRONT, "Front", -1)
         # Shift the saddle rearward by half the sliding clearance to seat
         # the front jaw against the strip when the screw is tightened.
