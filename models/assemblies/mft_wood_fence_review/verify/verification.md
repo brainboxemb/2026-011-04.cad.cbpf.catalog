@@ -1,35 +1,29 @@
-# Wooden fence review
+# Wooden fence and interchangeable guide spacers
 
-The rear wooden strip is 1000 mm long and 18 mm thick. Its left 724.4 mm
-projects 12 mm above the nominal 18 mm MDF surface. Its right 275.6 mm
-is flush with the MDF. The front support is 250 mm long and centered under the guide.
-Its left 32.9 mm is raised by 12 mm; the remaining 217.1 mm is flush. Both strips
-extend down 27 mm to the bottom of the existing steel C-rail. Overall
-height is 57 mm in the raised sections and 45 mm in the lowered end.
+The rear wooden strip is 1000 mm long, with its first 691.5 mm raised
+12 mm above the nominal MDF surface and its last 308.5 mm flush.
+The front fixed support is 250 mm long and flush with the MDF.
+Both are 18 mm thick and attach to the existing steel C-rails using
+the retained five rear and two front M8 bolts. The stop is unchanged.
 
-Five rear and two front M8 countersunk holes have their axes at Z=-13.5 mm,
-the center of the steel rail opening. The wood is not screwed into the
-MDF. The nominal 20 x 20 x 5 mm slide-in nuts sit behind the 15 mm opening;
-the bolts have flush 16 mm heads and simplified thread cores. A 10 x 14 mm,
-0.5 mm deep pocket on the rear strip clears the existing protruding corner insert.
+Two identical loose wood spacers sit at X=414 mm and Y=±286.5 mm,
+on the MDF-height seats. Each is 250 × 18 mm in plan. Its first 32.9 mm
+forms a shoulder 12 mm above the bearing surface. The remaining
+217.1 mm has the selected stock thickness (6, 12, 15, 18 or 22 mm).
+The guide's left edge and both shoulder faces are at X=321.9 mm.
 
-The 800 mm Festool guide spans X=321.9 to 506.1 mm, with its bottom at
-Z=18 mm. Both steps are at X=321.9 mm, the nominal left edge of the guide.
-Their raised faces locate the guide laterally without intentional gap. The lowered rear strip supports the guide at
-the MDF datum. The front support spans X=289 to 539 mm, covering the full guide width
-with 32.9 mm extra on each side. Its bolts sit at X=329 and 499 mm,
-outside the existing seam support.
-
-The sliding stop is 40 mm wide and straddles the raised rear strip with
-0.5 mm total clearance. Its rear pilot is 5.2 mm for an M6 tap.
+The installed and fence assembly default is 18 mm stock. The guide
+bottom is at Z=36 mm for nominal 18 mm MDF and 18 mm stock. Both spacers
+receive the same workpiece_thickness_mm parameter. The actual workpiece
+is not included in this geometry review.
 
 ## Checks
 
-Measure closed solids, bounds and analytical volume at 0.01 mm and
-0.05 mm³ respectively. The rear relief removes 59529.6 mm³; the front relief removes 46893.6 mm³; the rear corner pocket removes 70 mm³. The independent
-M8 hole volume is 1264.392868299 mm³ per hole. Check the installed bolt and
-nut positions, guide placement and retained work surface and support frame.
-Inspect the rail interfaces and both guide crossings in the installed view.
-The nominal fastener geometry is not a specification for purchased hardware.
-Actual thread fit, nut insertion, retention, wood strength and blade clearance
-remain physical checks; the saw itself is not included.
+Independent spacer volume is 4500 × thickness_mm + 7106.4 mm³.
+All five thicknesses have individual part contracts. The complete
+nominal assembly checks the two spacer placements and guide at the
+selected elevation, including collision checks. Bounds tolerance is
+0.01 mm and volume tolerance is 0.05 mm³. No physical fastening,
+movement resistance, machine housing clearance, blade path or actual
+stock thickness is proven by CAD. Secure the spacers against movement
+and verify all clearances before use.
