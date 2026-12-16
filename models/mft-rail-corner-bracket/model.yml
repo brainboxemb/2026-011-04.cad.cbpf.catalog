@@ -1,44 +1,328 @@
-status: wip
+status: concept
 maturity: low
 purpose: [example]
-section: components
+section: assemblies
 group: mft
-priority: 35
-title: MFT Rail Corner Bracket
-tagline: Closed PETG corner bracket designed for flat printing without supports
+priority: 20
+title: Simple MFT Assembly
+tagline: One-metre MFT work surface with a removable fence and sliding stop
 description: >
-  Prototype monolithic corner bracket for the Simple MFT support frame. Two
-  perpendicular 75 mm arms bolt through the existing round rail perforations at
-  12.5 mm and 62.5 mm from each rail end. Two 6 mm-thick plastic shoes continue
-  underneath the rail profiles so the rails actually rest on the bracket.
-  The two shoes meet through the exact R18 lower outside-corner sector from the
-  native source. Exposed corner filling/protection is now owned by the separate
-  MFT Rail Corner Insert.
-  A full-height triangular block connects both arms. Bolt-access passages
-  have 45-degree roofs. The worktop screw enters through a tapered
-  vertical passage from the flat underside. Print with Z=0 on the bed.
-  Exposed stock edges have 0.8 mm bevels. A 0.4 mm bevel eases the entry
-  of each circular opening without changing its nominal bore.
-  The support-free intent and actual fastener fit require a slicer check
-  and a physical PETG prototype.
-parameters: 75 mm arms; 5 mm walls; 55 mm closed triangular block; 33 mm full-height walls to foot underside; 6 mm under-rail feet; exact R18 lower corner; 4 × Ø8.5 rail holes; 1 × Ø5.5 / Ø10.5 countersunk MFT underside fixing
-source_files:
-  - cbpf/mft_rail_corner_bracket.py
+  A modular MFT extended to one metre using standard steel mounting rails
+  and printed brackets. A removable rear fence and adjustable stop provide
+  a reference for repeat positioning. The lowered, PETG-capped fence end
+  is designed to fit beneath the saw guide without extending beyond its
+  right edge. Physical fit, retention and blade clearance remain open.
+parameters: 1000 × 555 × 18 mm work surface; 1000 mm rear fence; 800 mm full-height section; 200 mm low section; 250 mm PETG cap
 stages:
-  - Arms — two perpendicular 75 × 33 × 5 mm walls, continuous through the 6 mm foot
-  - Rail fixing — two Ø8.5 holes per arm aligned to the 12.5 / 62.5 mm round rail perforations
-  - Rail feet — two 6 mm-thick plastic shoes under the first 75 mm of both rails
-  - Lower corner — R18 quarter-round support-foot sector with beveled rim
-  - Closed block — 55 mm triangular section from bed to worktop
-  - Bolt access — 14 mm wide passages with 45-degree roofs
-  - MFT fixing — Ø14 driver entry, 45-degree taper and Ø5.5 screw bore
-  - Finishing — 0.8 mm perimeter bevels and 0.4 mm circular entry bevels
-  - Material — native dark PETG prototype (1.27 g/cm³)
-extra_views:
-  title: Prototype corner review
-  note: Dimensions other than the existing rail-hole positions are provisional until physical measurement.
-  items:
-    - kind: build
-      src: underside.png
-      alt: Underside view of the MFT rail corner bracket
-      caption: Underside — flat base, driver opening and rail fixing holes
+  - Extend the perforated worktop to one metre
+  - Support the worktop with standard rails and printed brackets
+  - Mount the rear fence and adjustable sliding stop
+  - Lower the fence end and fit the PETG cap beneath the guide
+
+variant_groups:
+  - title: "Assembly"
+    variants: [simple-mft-assembly]
+  - title: "Subassemblies"
+    variants: [mft-rail-corner-assembly, mft-fence-stop-assembly]
+  - title: "Individual parts"
+    variants: [mft-rail-corner-bracket, mft-rail-corner-insert, mft-rail-support-bracket, mft-right-extension, mft-rail-straight-coupler, mft-fence-saddle, mft-fence-back-support, mft-fence-cap, mft-fence-stop, mft-fence-stop-nut, mft-fence-stop-screw, mft-modified-fence-rail]
+  - title: "Generic parts — exact MFT configuration"
+    variants: [mft-worktop-805, mft-support-rail-1000, mft-cross-rail-259-5, mft-guide-rail-800, mft-bench-dog-installed]
+
+variants:
+  simple-mft-assembly:
+    title: Simple MFT Complete Assembly
+    source_files: [cbpf/mft_dimensions.py, cbpf/mft_materials.py, cbpf/mft_right_extension.py, cbpf/mft_fence_saddle.py, cbpf/mft_fence_back_support.py, cbpf/mft_fence_cap.py, cbpf/mft_rail_straight_coupler.py]
+    extra_views:
+      title: Design details
+      items:
+        - kind: build
+          src: support-rails-top.png
+          alt: Top view of the extended work surface
+          caption: The original MFT and its 195 mm extension form a one-metre surface.
+        - kind: build
+          src: support-corners-underneath.png
+          alt: Underside showing the left corner brackets
+          caption: Printed corner brackets connect the outward-facing steel rails.
+        - kind: build
+          src: left-rail-joint.png
+          alt: Printed support joining the two left rail sections
+          caption: A common foot supports the two left rail sections and keeps the channel clear.
+        - kind: build
+          src: seam-supports-underneath.png
+          alt: Printed supports below the worktop seam
+          caption: Two brackets support the joint between the original top and its extension.
+        - kind: build
+          src: fence-overview.png
+          alt: Rear fence and sliding stop
+          caption: Three rear hooks mount the fence; its front lip is available for the sliding stop.
+        - kind: build
+          src: fence-stop-clamp.png
+          alt: Stop with M8 thumb screw and square nut
+          caption: A standard square nut clamps the adjustable stop against the rail lip.
+        - kind: build
+          src: fence-cap-detail.png
+          alt: Low capped end of the fence beneath the saw guide
+          caption: The lowered steel section and PETG cap form an 8 mm high reference edge.
+        - kind: build
+          src: low-fence-back-support.png
+          alt: Wide external bracket supporting the rear face of the low steel fence
+          caption: The short back support braces the steel from outside and leaves the cap free.
+        - kind: build
+          src: fence-cap-exploded.png
+          alt: Printed cap separated from the steel fence
+          caption: The cap has a 50 mm tongue that slides into the full-height rail.
+        - kind: build
+          src: exploded.png
+          alt: Exploded view of the complete assembly
+          caption: The complete assembly, with its individual parts separated for review.
+  mft-rail-corner-bracket:
+    title: MFT Rail Corner Bracket
+    tagline: Closed PETG corner bracket designed for flat printing without supports
+    description: >
+      Prototype monolithic corner bracket for the Simple MFT support frame. Two
+      perpendicular 75 mm arms bolt through the existing round rail perforations at
+      12.5 mm and 62.5 mm from each rail end. Two 6 mm-thick plastic shoes continue
+      underneath the rail profiles so the rails actually rest on the bracket.
+      The two shoes meet through the exact R18 lower outside-corner sector from the
+      native source. Exposed corner filling/protection is now owned by the separate
+      MFT Rail Corner Insert.
+      A full-height triangular block connects both arms. Bolt-access passages
+      have 45-degree roofs. The worktop screw enters through a tapered
+      vertical passage from the flat underside. Print with Z=0 on the bed.
+      Exposed stock edges have 0.8 mm bevels. A 0.4 mm bevel eases the entry
+      of each circular opening without changing its nominal bore.
+      The support-free intent and actual fastener fit require a slicer check
+      and a physical PETG prototype.
+    parameters: 75 mm arms; 5 mm walls; 55 mm closed triangular block; 33 mm full-height walls to foot underside; 6 mm under-rail feet; exact R18 lower corner; 4 × Ø8.5 rail holes; 1 × Ø5.5 / Ø10.5 countersunk MFT underside fixing
+    source_files:
+      - cbpf/mft_rail_corner_bracket.py
+    stages:
+      - Arms — two perpendicular 75 × 33 × 5 mm walls, continuous through the 6 mm foot
+      - Rail fixing — two Ø8.5 holes per arm aligned to the 12.5 / 62.5 mm round rail perforations
+      - Rail feet — two 6 mm-thick plastic shoes under the first 75 mm of both rails
+      - Lower corner — R18 quarter-round support-foot sector with beveled rim
+      - Closed block — 55 mm triangular section from bed to worktop
+      - Bolt access — 14 mm wide passages with 45-degree roofs
+      - MFT fixing — Ø14 driver entry, 45-degree taper and Ø5.5 screw bore
+      - Finishing — 0.8 mm perimeter bevels and 0.4 mm circular entry bevels
+      - Material — native dark PETG prototype (1.27 g/cm³)
+    extra_views:
+      title: Prototype corner review
+      note: Dimensions other than the existing rail-hole positions are provisional until physical measurement.
+      items:
+        - kind: build
+          src: underside.png
+          alt: Underside view of the MFT rail corner bracket
+          caption: Underside — flat base, driver opening and rail fixing holes
+  mft-rail-corner-insert:
+    title: MFT Rail Corner Insert
+    tagline: Replaceable printable outside-corner filler with two integral clip lips
+    description: >
+      Separate printable insert from the native MFT corner assembly. The part fills
+      and rounds the exposed outside corner between the two perpendicular mounting
+      rails. Its source outline uses an exact R18 outer quarter arc, an inner
+      rounded notch and two integral clip lips with sloped lead-ins. The insert is
+      kept separate from the structural rail bracket so it can be printed or
+      replaced independently.
+    parameters: R18 outer corner; 26.6 mm body height; v2 inner notch; enlarged clip lips; two upright C-profile lugs; R0.8 lip-root fillets; PETG prototype
+    source_files:
+      - cbpf/mft_rail_corner_insert.py
+    stages:
+      - Outer shell — exact source outline at local Z=0, extruded 26.6 mm
+      - Inner notch — diagonal source edges with rounded central relief
+      - Clip Y — enlarged retaining lip with 1.0 mm sloped lead-in
+      - Clip X — enlarged perpendicular retaining lip with 1.0 mm sloped lead-in
+      - C-profile lugs — two additional upright source-derived click lugs
+      - Lip roots — R0.8 inner fillets
+      - Material — native PETG prototype (1.27 g/cm³)
+    extra_views:
+      title: Insert fit review
+      verified_only: true
+      items:
+        - kind: build
+          src: top.png
+          alt: Top view of the MFT rail corner insert
+          caption: Top — R18 outside corner and source inner notch
+        - kind: build
+          src: underside.png
+          alt: Underside view of the MFT rail corner insert
+          caption: Underside — two independent clip lips
+  mft-rail-support-bracket:
+    title: MFT Rail Support Bracket
+    tagline: Straight PETG support across the MFT worktop seam
+    description: >
+      A symmetric single-rail bracket intended for the two long rails beneath
+      the transition between the two worktop planks. The tapered block includes two M8 fixing holes,
+      a flat 6 mm rail foot and two accessible upward countersunk screw seats, one on either side of the seam.
+      The screw length and plank joint remain open design decisions.
+      The part is designed to print with Z=0 on the bed.
+      Slicer performance and physical load and fit are not yet qualified.
+    parameters: 75 mm length; 35 mm inward support depth; 33 mm installed height; 2 × Ø8.5 rail holes; 2 × Ø5.5 optional upward screw bores
+    source_files:
+      - cbpf/mft_rail_support_bracket.py
+    stages:
+      - Tapered block — one symmetric full-height support
+      - Rail seat — 6 mm under the existing 18 mm rail depth
+      - Bolt access — 45-degree roofs and patterned M8 clearance holes
+      - Worktop fixing — two Ø14 driver entries and continuous countersunk seats
+      - Finishing — 0.8 mm outer and 0.4 mm opening bevels
+    extra_views:
+      title: Prototype review
+      note: The final plank joint and hardware have not been selected.
+      items:
+        - kind: build
+          src: underside.png
+          alt: Underside of the straight MFT support bracket
+          caption: Upward screw and tool access
+  mft-rail-corner-assembly:
+    title: MFT Rail Corner Assembly
+    tagline: Two perpendicular Mounting Rail M8 profiles with structural bracket and replaceable PETG corner insert
+    description: >
+      Native-source MFT rail corner subassembly. Two 150 mm MountingRailM8 pieces
+      meet at 90 degrees with their C-openings facing outward. The structural PETG
+      bracket fixes and supports both rail ends. A separate replaceable PETG corner
+      insert fills the exposed outside corner and clips into place with two
+      integral retaining lips. The bracket rail holes align with the first and
+      second round perforations, while the closed bracket provides tapered access to the MFT underside
+      screw seat. Both linked rails derive all complete openings from the shared length input,
+      including partial repeats; the 150 mm example has six openings per rail.
+    parameters: one shared rail_length_mm input (150 mm nominal); 2 linked rails; 75 mm bracket arms; 6 mm under-rail feet; exact R18 bracket foot corner; separate PETG corner insert; rail holes at 12.5 / 62.5 mm
+    stages:
+      - X rail — 150 mm MountingRailM8, opening toward -Y
+      - Y rail — 150 mm MountingRailM8, opening toward -X
+      - Bracket — place the reusable MFT Rail Corner Bracket at the common inside corner
+      - Alignment — use existing round perforations for both bracket fixing pairs
+      - Rail support — rest both rail ends on the 6 mm printed feet
+      - Corner insert — place the separate PETG filler/protection part at the exposed outside corner
+      - Clip retention — use the two source-derived insert lips against the rail corner
+      - Access — keep both C-openings and rail ends free for slide-in hardware
+    extra_views:
+      title: Corner fit review
+      items:
+        - kind: build
+          src: top.png
+          alt: Top view of two perpendicular M8 rails and corner bracket
+          caption: Top view — bracket remains inside the rail corner
+        - kind: build
+          src: outside.png
+          alt: Outside view of the MFT rail corner assembly
+          caption: Outside view — both C-openings remain accessible
+  mft-fence-stop-assembly:
+    title: MFT Fence Stop Assembly
+    tagline: Wide front-lip stop with standard M8 square nut
+    description: >
+      A 60 mm wide PETG stop slides along the front lip of the M8 fence rail.
+      Two deep guide sections locate it and keep an ordinary M8 square nut
+      from turning. An M8 × 16 thumb screw pulls the nut against the underside
+      of the lip. No custom metal fabrication is required. The independent rear mounting
+      hooks remain clear. The screw is an envelope, not a finished threaded
+      fastener. Physical fit and clamping force remain open.
+    parameters: 60 mm width; 7.5 mm guide depth; DIN 557 M8 square nut (13 × 13 × 6.5 mm); M8 × 16 thumb screw
+    stages:
+      - Extrude and bevel the printed stop
+      - Add two long guide sections with a 13.4 mm nut slot
+      - Fit the standard square nut and thumb screw
+    extra_views:
+      title: Stop assembly views
+      items:
+        - kind: build
+          src: exploded.png
+          alt: Separate stop, square nut and screw
+          caption: Exploded assembly — three separate components
+        - kind: build
+          src: underside.png
+          alt: Deep guide sections and standard square nut
+          caption: Underside — square nut retained between the guide sections
+  mft-right-extension:
+    title: "Right Extension"
+    tagline: "Plain MDF extension, one required."
+    description: "Plain MDF extension, one required. Same geometry definition as the assembly."
+    parameters: "195 × 555 × 18 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+    source_files: [cbpf/mft_right_extension.py]
+  mft-rail-straight-coupler:
+    title: "Rail Straight Coupler"
+    tagline: "Printed support for the two left rail sections, one required."
+    description: "Printed support for the two left rail sections, one required. Same geometry definition as the assembly."
+    parameters: "23 × 120 × 33 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+    source_files: [cbpf/mft_rail_straight_coupler.py]
+  mft-fence-saddle:
+    title: "Fence Saddle"
+    tagline: "Rear-lip mounting hook, three required. Side-down print orientation."
+    description: "Rear-lip mounting hook, three required. Side-down print orientation. Same geometry definition as the assembly."
+    parameters: "66 × 28.5 × 50 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+    source_files: [cbpf/mft_fence_saddle.py]
+  mft-fence-back-support:
+    title: "Fence Back Support"
+    tagline: "Wide external bracket for the lowered steel fence, one required. Outer face down."
+    description: "Wide external bracket for the lowered steel fence, one required. Outer face down. Same geometry definition as the assembly."
+    parameters: "100 × 49 × 14.5 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+    source_files: [cbpf/mft_fence_back_support.py]
+  mft-fence-cap:
+    title: "Fence Cap"
+    tagline: "250 mm taped PETG cap, one required. Top face down."
+    description: "250 mm taped PETG cap, one required. Top face down. Same geometry definition as the assembly."
+    parameters: "27 × 250 × 6.45 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+    source_files: [cbpf/mft_fence_cap.py]
+  mft-fence-stop:
+    title: "Fence Stop"
+    tagline: "Sliding printed stop block, one required. Cap face down."
+    description: "Sliding printed stop block, one required. Cap face down. Same geometry definition as the assembly."
+    parameters: "60 × 36.5 × 24 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+    source_files: [cbpf/mft_fence_stop_assembly.py]
+  mft-fence-stop-nut:
+    title: "Fence Stop Square Nut"
+    tagline: "Purchased M8 square-nut envelope; STL is reference geometry, not a printable fastener."
+    description: "Purchased M8 square-nut envelope; STL is reference geometry, not a printable fastener. Same geometry definition as the assembly."
+    parameters: "13 × 13 × 6.5 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+    source_files: [cbpf/mft_fence_stop_assembly.py]
+  mft-fence-stop-screw:
+    title: "Fence Stop Thumb Screw"
+    tagline: "Purchased M8 × 16 screw envelope; STL is reference geometry, not a printable fastener."
+    description: "Purchased M8 × 16 screw envelope; STL is reference geometry, not a printable fastener. Same geometry definition as the assembly."
+    parameters: "24 × 24 × 24 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+    source_files: [cbpf/mft_fence_stop_assembly.py]
+  mft-modified-fence-rail:
+    title: "Modified Fence Rail"
+    tagline: "1000 mm steel rail, final 200 mm lowered to 6 mm. Purchased and modified steel."
+    description: "1000 mm steel rail, final 200 mm lowered to 6 mm. Purchased and modified steel. Same geometry definition as the assembly."
+    parameters: "27 × 1000 × 18 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+  mft-worktop-805:
+    title: "MFT Worktop (805 mm)"
+    tagline: "Exact installed perforated worktop from the generic SimpleMFT component."
+    description: "Exact installed perforated worktop from the generic SimpleMFT component. Same geometry definition as the assembly."
+    parameters: "805 × 555 × 18 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+  mft-support-rail-1000:
+    title: "Support Rail (1000 mm)"
+    tagline: "Exact long steel rail stock, two required."
+    description: "Exact long steel rail stock, two required. Same geometry definition as the assembly."
+    parameters: "27 × 1000 × 18 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+  mft-cross-rail-259-5:
+    title: "Cross Rail (259.5 mm)"
+    tagline: "Exact short steel rail stock, two required."
+    description: "Exact short steel rail stock, two required. Same geometry definition as the assembly."
+    parameters: "27 × 259.5 × 18 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+  mft-guide-rail-800:
+    title: "Guide Rail (800 mm)"
+    tagline: "Exact installed Festool guide profile, purchased aluminium."
+    description: "Exact installed Festool guide profile, purchased aluminium. Same geometry definition as the assembly."
+    parameters: "184.2 × 800 × 10.5 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
+  mft-bench-dog-installed:
+    title: "Flex Bench Dog (Installed)"
+    tagline: "Installed deformation reference. For printing use the free Flex Bench Dog generic model."
+    description: "Installed deformation reference. For printing use the free Flex Bench Dog generic model. Same geometry definition as the assembly."
+    parameters: "22 × 22 × 40 mm nominal envelope"
+    stages: ["Build the selected component in its standalone frame"]
