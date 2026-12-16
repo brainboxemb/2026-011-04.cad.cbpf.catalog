@@ -84,6 +84,11 @@ class WorkflowBoundaryTests(unittest.TestCase):
                          "${{ steps.test-output.outputs.enabled }}")
         upload = next(s for s in review["steps"] if s.get("name") == "Upload static Pages package")
         self.assertIn("cad-pages-v1-test-pr-", upload["with"]["name"])
+        raw = next(s for s in jobs["verify"]["steps"] if s.get("name") == "Upload TEST CAD candidate")
+        download = next(s for s in review["steps"] if s.get("uses") == "actions/download-artifact@v7")
+        self.assertEqual(raw["with"]["name"], download["with"]["name"])
+        self.assertIn("cad-review-output-pr-", raw["with"]["name"])
+        self.assertNotIn("cad-test-output-pr-", text)
         self.assertNotIn("deploy-pages", text)
 
     def test_pr_exact_head_checkout_fetches_history_only_for_promotion(self):

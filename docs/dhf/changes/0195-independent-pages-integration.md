@@ -121,3 +121,16 @@ MAIN for closed, reopened, edited and updated reviews; scheduled reconciliation
 recovers missed events, including token-driven merges. The actual live cutover
 requires the legacy writer to be drained and EXP to have a compatible producer.
 No workflow on this draft branch writes gh-pages.
+
+## Exact normal TEST route and live API dry-run
+
+The first real independent TEST demonstration passed at 0e6e6520 (run
+49736077077): Bolted Flange full CAD verification passed, Hugo took 1.86 s,
+and the producer uploaded 43 files (artifact 16970592241, 1,962,636 bytes).
+Now select one existing model in the normal PR build request and exercise the
+actual read-only CI review job. Rename the raw CAD artifact to cad-review-output
+so the old MAIN rolling publisher ignores it during pre-cutover qualification.
+This deliberately prevents the infrastructure PR from overwriting the existing
+live TEST preview. The independent candidate workflow now waits for the exact
+ordinary CI run and uses the real GitHub API and archive download to exercise
+the new receiver in dry-run mode. It never writes to the website.
