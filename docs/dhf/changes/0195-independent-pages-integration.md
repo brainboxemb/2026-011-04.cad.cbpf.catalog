@@ -72,3 +72,12 @@ TEST index and receipt-owned deletion are tested locally. Add the separate
 permanent renderer that reads only its requested scope and keeps release
 metadata. The DEV candidate workflow checks out only build/dev and uploads
 a package without live publication. The old live publisher is unchanged.
+
+## TEST lifecycle Git transaction
+
+The publisher must update the index after a TEST package and independently
+on PR closure and periodic reconciliation. The local Git transaction stages
+index changes and only receipt-owned closed review removals. It checks all
+other Git entries, rechecks current PR metadata, and retries competing pushes.
+The real closure/schedule workflow remains disabled until cutover. The legacy
+rolling TEST root is not automatically deleted during candidate testing.
