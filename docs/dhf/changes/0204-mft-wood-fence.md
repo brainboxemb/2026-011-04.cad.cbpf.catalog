@@ -55,3 +55,6 @@ Use the existing outward-facing M8 C-rails rather than screws into the MDF edge.
 
 ## Third owner correction — front guide support
 The short front strip must support the guide, not sit at the left end of the worktop. Center a 250 mm long, flush-height wooden support at the existing guide center X=414 mm. This covers the 184.2 mm guide width with 32.9 mm extra on each side. Its two M8 bolts at X=329 and 499 mm avoid the existing seam support. Remove the front corner relief, which is not needed at this position. The rear fence, stop and guide pose remain unchanged.
+
+## Fourth owner correction — lateral guide support
+The front support must also have a raised left shoulder, not only a flat bearing surface. Align the rear and front shoulders with the existing guide's nominal left edge at X=321.9 mm. Retain the 250 mm front width, giving a 32.9 mm raised left section and 217.1 mm lowered bearing section. Rear: 724.4 mm raised, 275.6 mm lowered. Both raised sections remain 12 mm above MDF. The shoulders provide nominal lateral locating faces; physical saw housing/blade clearance, squareness and fit must be checked before cutting. No change to steel rails, fasteners, stop or guide pose.
