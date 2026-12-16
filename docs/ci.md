@@ -9,8 +9,8 @@ catalog qualification. Promotion #385 restored the trusted MAIN renderer
 and ordinary stable build publication. Change 0115 restores automatic Pages
 dispatch for successful ordinary permanent builds. Changes 0194–0195 replace
 centralized rendering and rolling TEST with branch-local static packages and
-a MAIN-only publisher. The legacy route remains in effect until MAIN accepts
-the publisher. EXP retains its independent renderer.
+a MAIN-only publisher. MAIN accepted the new route in #513 and the delivery
+repair in #522. EXP retains its independent renderer.
 
 ## Workflow responsibilities
 
@@ -265,17 +265,17 @@ stale if its source differs from the current head. Closing or merging the
 PR removes its receipt-owned preview and entry, whether its source branch
 still exists or not. Lifecycle events request index reconciliation;
 a periodic sweep repairs missed events. The publisher preserves unrelated
-directories and fails closed on incomplete metadata. The previous rolling
-TEST tree remains historical until explicitly retired after a confirmed
-replacement; it is not an active PR-owned preview.
+directories and fails closed on incomplete metadata. The superseded rolling
+TEST website and durable build scope were retired on 2026-12-16 after live
+verification of the replacement. Their Git history remains available. Use
+`/test/` for current reviews; do not use old rolling URLs.
 
 An identical package attempt is a no-op; ordering is per destination,
 not global TEST order. The original source and toolchain remain visible
 even if a newer review uses older CAD. The trusted publisher does not
 execute candidate code. Same-origin static HTML is not browser isolation;
 TEST remains restricted to owner-authorized same-repository reviews.
-The legacy test-publication module remains historical compatibility code
-during cutover. Normal qualification and permanent publication gates are
+The legacy test-publication module remains historical compatibility code. Normal qualification and permanent publication gates are
 unchanged.
 
 Runtime preparation creates the wheel from the exact CBPF pin and pulls the
