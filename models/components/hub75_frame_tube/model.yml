@@ -1,24 +1,21 @@
 status: concept
 maturity: low
+license: null
 purpose: [example]
 section: components
 group: display-frame
 priority: 27
 title: HUB75 Frame Tube — Ø10 × 1 mm
-tagline: Reusable 360 mm hollow aluminum tube for the two-panel display frame
+tagline: Aluminium tube for a two-panel display frame
 description: >
-  One reusable purchased aluminum tube component shared by the top and bottom
-  positions of the HUB75 tube-supported frame. The retained native source uses
-  identical Ø10 mm outside / Ø8 mm inside geometry for both occurrences, so
-  placement belongs to the assembly rather than to separate physical owners.
+  A hollow aluminium tube used at the top and bottom of the display frame. Its length is adjustable.
 parameters: 360 mm default length; Ø10 mm OD; Ø8 mm ID; 1 mm wall; editable length
 source_files:
   - cbpf/hub75_frame_tube_10mm.py
   - cbpf/hub75_frame_tube_materials.py
 stages:
-  - Sketch both concentric Ø10 and Ø8 boundaries on the YZ plane
-  - Extrude the annulus symmetrically along local X to the editable tube length
-  - Apply aluminum material metadata and appearance
+  - Sketch the hollow tube section
+  - Extrude to the required length
 extra_views:
   title: Tube profile review
   note: The end view verifies the annular Ø10/Ø8 section; the side view verifies the 360 mm source-derived default length.
