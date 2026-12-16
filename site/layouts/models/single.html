@@ -198,8 +198,10 @@
       </div>
       <p class="cad-section-help">Generated files are not republished in gh-pages; these links point to the accepted build scope.</p>
 
-      <h3 class="cad-section-subtitle">Construction stages</h3>
-      <ul class="cad-stages">{{ range index $m "stages" }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ with index $m "stages" }}
+        <h3 class="cad-section-subtitle">Construction stages</h3>
+        <ul class="cad-stages">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ end }}
     </aside>
   </div>
 

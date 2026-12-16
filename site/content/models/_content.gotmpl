@@ -326,11 +326,14 @@ Generic model page adapter.
       {{ end }}
     {{ end }}
 
-    {{ with resources.Get (printf "cad-source/%s/page.md" $modelRoot) }}
-      {{ $.AddResource (dict
-        "content" (dict "mediaType" "text/markdown" "value" .Content)
-        "path" (printf "%s/page.md" $slug)
-      ) }}
+    {{/* Keep shared background on the family and primary model, not every part. */}}
+    {{ if or (not $hasOwnerPage) (eq $slug (index $variantIds 0)) }}
+      {{ with resources.Get (printf "cad-source/%s/page.md" $modelRoot) }}
+        {{ $.AddResource (dict
+          "content" (dict "mediaType" "text/markdown" "value" .Content)
+          "path" (printf "%s/page.md" $slug)
+        ) }}
+      {{ end }}
     {{ end }}
 
     {{ with $views := index $model "extra_views" }}

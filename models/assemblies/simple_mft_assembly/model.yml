@@ -110,13 +110,8 @@ variants:
     source_files:
       - cbpf/mft_rail_corner_insert.py
     stages:
-      - Outer shell — exact source outline at local Z=0, extruded 26.6 mm
-      - Inner notch — diagonal source edges with rounded central relief
-      - Clip Y — enlarged retaining lip with 1.0 mm sloped lead-in
-      - Clip X — enlarged perpendicular retaining lip with 1.0 mm sloped lead-in
-      - C-profile lugs — two additional upright source-derived click lugs
-      - Lip roots — R0.8 inner fillets
-      - Material — native PETG prototype (1.27 g/cm³)
+      - Form the rounded corner shell
+      - Add the retaining lips and their lead-ins
     extra_views:
       title: Insert fit review
       verified_only: true
@@ -207,79 +202,93 @@ variants:
           caption: Underside — square nut retained between the guide sections
   mft-right-extension:
     title: "Right Extension"
-    tagline: "Plain MDF extension, one required."
-    description: "Plain MDF extension, one required."
+    tagline: "MDF worktop extension"
+    description: "Extends the original perforated worktop to one metre. The plank joint and final hardware remain open."
     parameters: "195 × 555 × 18 mm nominal envelope"
+    stages: []
     source_files: [cbpf/mft_right_extension.py]
   mft-rail-straight-coupler:
     title: "Rail Straight Coupler"
-    tagline: "Printed support for the two left rail sections, one required."
-    description: "Printed support for the two left rail sections, one required."
+    tagline: "Printed joint support for the left rails"
+    description: "Supports both short rail sections from below and leaves their mounting channels accessible. One is required."
     parameters: "23 × 120 × 33 mm nominal envelope"
+    stages: []
     source_files: [cbpf/mft_rail_straight_coupler.py]
   mft-fence-saddle:
     title: "Fence Saddle"
-    tagline: "Rear-lip mounting hook, three required. Side-down print orientation."
-    description: "Rear-lip mounting hook, three required. Side-down print orientation."
+    tagline: "Printed mounting hook for the rear fence"
+    description: "Three hooks locate the fence from behind while it rests on the worktop. Intended to print on the side."
     parameters: "66 × 28.5 × 50 mm nominal envelope"
+    stages: []
     source_files: [cbpf/mft_fence_saddle.py]
   mft-fence-back-support:
     title: "Fence Back Support"
-    tagline: "Wide external bracket for the lowered steel fence, one required. Outer face down."
-    description: "Wide external bracket for the lowered steel fence, one required. Outer face down."
+    tagline: "Outside support for the lowered fence"
+    description: "Braces the rear steel face without covering the PETG cap. One is required; print with the outer face down."
     parameters: "100 × 49 × 14.5 mm nominal envelope"
+    stages: []
     source_files: [cbpf/mft_fence_back_support.py]
   mft-fence-cap:
     title: "Fence Cap"
-    tagline: "250 mm taped PETG cap, one required. Top face down."
-    description: "250 mm taped PETG cap, one required. Top face down."
+    tagline: "PETG cover for the lowered steel fence"
+    description: "A 250 mm cap with a 50 mm insertion tongue. It covers the cut steel edge and is attached with double-sided tape."
     parameters: "27 × 250 × 6.45 mm nominal envelope"
+    stages: []
     source_files: [cbpf/mft_fence_cap.py]
   mft-fence-stop:
     title: "Fence Stop"
-    tagline: "Sliding printed stop block, one required. Cap face down."
-    description: "Sliding printed stop block, one required. Cap face down."
+    tagline: "Sliding PETG stop for repeated positioning"
+    description: "Slides along the front lip and clamps using a standard M8 square nut and thumb screw. Print cap face down."
     parameters: "60 × 36.5 × 24 mm nominal envelope"
+    stages: []
     source_files: [cbpf/mft_fence_stop_assembly.py]
   mft-fence-stop-nut:
     title: "Fence Stop Square Nut"
-    tagline: "Purchased M8 square-nut envelope; STL is reference geometry, not a printable fastener."
-    description: "Purchased M8 square-nut envelope; STL is reference geometry, not a printable fastener."
+    tagline: "Standard M8 square nut"
+    description: "Purchased nut used to clamp the stop. The mesh is a reference, not a printable fastener."
     parameters: "13 × 13 × 6.5 mm nominal envelope"
+    stages: []
     source_files: [cbpf/mft_fence_stop_assembly.py]
   mft-fence-stop-screw:
     title: "Fence Stop Thumb Screw"
-    tagline: "Purchased M8 × 16 screw envelope; STL is reference geometry, not a printable fastener."
-    description: "Purchased M8 × 16 screw envelope; STL is reference geometry, not a printable fastener."
+    tagline: "M8 × 16 thumb screw"
+    description: "Purchased screw used to tighten the sliding stop. The mesh represents its envelope, not a printable fastener."
     parameters: "24 × 24 × 24 mm nominal envelope"
+    stages: []
     source_files: [cbpf/mft_fence_stop_assembly.py]
   mft-modified-fence-rail:
     title: "Modified Fence Rail"
-    tagline: "1000 mm steel rail, final 200 mm lowered to 6 mm. Purchased and modified steel."
-    description: "1000 mm steel rail, final 200 mm lowered to 6 mm. Purchased and modified steel."
+    tagline: "Steel fence with a lowered end"
+    description: "The first 800 mm retains its full height; the last 200 mm is lowered to 6 mm for the cap."
     parameters: "27 × 1000 × 18 mm nominal envelope"
+    stages: []
   mft-worktop-805:
     title: "MFT Worktop (805 mm)"
-    tagline: "Exact installed perforated worktop from the generic SimpleMFT component."
-    description: "Exact installed perforated worktop from the generic SimpleMFT component."
+    tagline: "Original perforated MDF worktop"
+    description: "The 805 mm worktop is the base of the extended MFT."
     parameters: "805 × 555 × 18 mm nominal envelope"
+    stages: []
   mft-support-rail-1000:
     title: "Support Rail (1000 mm)"
-    tagline: "Exact long steel rail stock, two required."
-    description: "Exact long steel rail stock, two required."
+    tagline: "Long steel support rail"
+    description: "Two one-metre rails support the worktop and provide mounting channels."
     parameters: "27 × 1000 × 18 mm nominal envelope"
+    stages: []
   mft-cross-rail-259-5:
     title: "Cross Rail (259.5 mm)"
-    tagline: "Exact short steel rail stock, two required."
-    description: "Exact short steel rail stock, two required."
+    tagline: "Short steel cross rail"
+    description: "Two short rail sections form the left support, joined by the printed straight coupler."
     parameters: "27 × 259.5 × 18 mm nominal envelope"
+    stages: []
   mft-guide-rail-800:
     title: "Guide Rail (800 mm)"
-    tagline: "Exact installed Festool guide profile, purchased aluminium."
-    description: "Exact installed Festool guide profile, purchased aluminium."
+    tagline: "Purchased aluminium saw guide"
+    description: "The 800 mm guide is represented for assembly layout and clearance review, not manufacture."
     parameters: "184.2 × 800 × 10.5 mm nominal envelope"
+    stages: []
   mft-bench-dog-installed:
     title: "Flex Bench Dog (Installed)"
-    tagline: "Installed deformation reference. For printing use the free Flex Bench Dog generic model."
-    description: "Installed deformation reference. For printing use the free Flex Bench Dog generic model."
+    tagline: "Bench dog in its installed state"
+    description: "This model represents the installed shape. Use the free Flex Bench Dog model for printing."
     parameters: "22 × 22 × 40 mm nominal envelope"
+    stages: []
