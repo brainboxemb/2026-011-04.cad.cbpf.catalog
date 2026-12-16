@@ -16,7 +16,7 @@ assembly:
         z: [0, 0, 1]
       minimum: [-402.5,277.5,-27]
       maximum: [597.5,295.5,30]
-      volume_mm3: 960078.435658503
+      volume_mm3: 952972.035658503
       closed: true
       material: "Wood (reference)"
       density_g_cm3: 0.65
@@ -32,8 +32,8 @@ assembly:
         "y": [0, -1, 0]
         z: [0, 0, 1]
       minimum: [289,-295.5,-27]
-      maximum: [539,-277.5,30]
-      volume_mm3: 207077.614263401
+      maximum: [539,-277.5,18]
+      volume_mm3: 199971.214263401
       closed: true
       material: "Wood (reference)"
       density_g_cm3: 0.65
@@ -310,8 +310,45 @@ assembly:
       material: "Steel hardware (reference)"
       density_g_cm3: 7.85
       color: "#9EA6AA"
+    - label: "Rear guide spacer"
+      definition: "MFTWoodGuideSpacer"
+      definition_key: "guide_spacer"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [414,286.5,18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [289,277.5,18]
+      maximum: [539,295.5,48]
+      volume_mm3: 88106.4
+      closed: true
+      material: "Wood spacer (reference)"
+      density_g_cm3: 0.65
+      color: "#E5BC7C"
+    - label: "Front guide spacer"
+      definition: "MFTWoodGuideSpacer"
+      definition_key: "guide_spacer"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [414,-286.5,18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [289,-295.5,18]
+      maximum: [539,-277.5,48]
+      volume_mm3: 88106.4
+      closed: true
+      material: "Wood spacer (reference)"
+      density_g_cm3: 0.65
+      color: "#E5BC7C"
   contacts: []
 parameters:
+  workpiece_thickness_mm:
+    unit: "mm"
+    value: 18
   worktop_thickness_mm:
     unit: "mm"
     value: 18
