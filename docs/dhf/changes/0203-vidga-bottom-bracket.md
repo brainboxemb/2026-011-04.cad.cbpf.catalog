@@ -61,3 +61,17 @@ on DEV and MAIN unchanged.
 - [ ] Actual lower channel and nut dimensions, screw length and access.
 - [ ] Physical straightness, load and printed bracket stiffness.
 - [ ] Guide clearance and possible shorter rail near the saw.
+
+## First candidate results — 16 December 2026
+
+Candidate `ca37b1f35679211aa42f35e25d5addd792e06c9d` passed all three full CAD cases in run 49802011619.
+The rail length and standalone bracket thickness edits passed. The nominal
+fence contains four closed bodies; placement and assembly checks passed.
+CAD build and verification took 3.81 s; total build pipeline 20.91 s.
+The existing Simple MFT owner tree is identical to DEV.
+
+The Pages review failed because the new assembly metadata omitted the
+required parameters text. Add that description without changing CAD
+geometry. The subsequent publication must pass before the TEST links
+are reported as available. Physical fit, hardware, strength and guide
+clearance remain open.
