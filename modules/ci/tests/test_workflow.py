@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 
-from cad_model_ci.workflow import (pages_dispatch_ref, pages_route, rolling_source, test_output, qualification_summary,
+from cad_model_ci.workflow import (pages_dispatch_ref, pages_dispatch_refs, pages_route, rolling_source, test_output, qualification_summary,
                                    require_permanent_source)
 
 
@@ -124,3 +124,12 @@ class PagesDispatchTests(unittest.TestCase):
             fetch.assert_not_called()
         with self.assertRaises(ValueError):
             pages_dispatch_ref(Path("."), "issue/review")
+
+    def test_first_main_publication_bootstraps_each_renderer(self):
+        for evidence, expected in (([""], ("main",)),
+                                   (["marker", ""], ("main", "dev", "exp")),
+                                   (["marker", "marker"], ("main",))):
+            with patch("cad_model_ci.workflow.subprocess.check_output", side_effect=evidence):
+                self.assertEqual(pages_dispatch_refs(Path("."), "main"), expected)
+        with patch("cad_model_ci.workflow.pages_dispatch_ref", return_value="dev"):
+            self.assertEqual(pages_dispatch_refs(Path("."), "dev"), ("dev",))

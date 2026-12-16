@@ -64,7 +64,8 @@ jobs:
 
   receiver:
     name: Verify the actual TEST artifact without publishing
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # The integration pilot explicitly requests TEST; ordinary Pages PRs need not.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'issue/514-pages-integration'
     runs-on: ubuntu-latest
     permissions:
       contents: read

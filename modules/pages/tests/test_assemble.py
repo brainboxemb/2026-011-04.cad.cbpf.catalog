@@ -118,6 +118,19 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(render.call_args.kwargs["source_ref"], self.current)
         self.assertEqual(render.call_args.kwargs["base_url"], "https://example.test/catalog/dev/")
 
+    def test_single_scope_works_with_sparse_checkout(self):
+        self.git(self.generated, "sparse-checkout", "set", "dev")
+        self.assertFalse((self.generated / "main").exists())
+        self.assertFalse((self.generated / "test").exists())
+        with patch("cad_model_pages.assemble.build") as render:
+            assemble(repo=self.repo, build_root=self.generated, destination=self.destination,
+                     base_url="https://example.test/", scope="dev")
+            render.assert_called_once()
+            self.assertEqual(render.call_args.kwargs["build_scope"], self.generated / "dev")
+            with self.assertRaisesRegex(PagesVerificationError, "not materialized: main"):
+                assemble(repo=self.repo, build_root=self.generated, destination=self.destination,
+                         base_url="https://example.test/", scope="main")
+
     def test_rolling_preview_rejects_missing_or_stale_source(self):
         with patch("cad_model_pages.assemble.build") as render:
             for expected in (None, self.current):

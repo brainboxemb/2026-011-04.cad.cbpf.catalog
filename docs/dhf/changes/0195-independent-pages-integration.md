@@ -56,9 +56,10 @@ Keep the legacy writer active until the new producer and trusted publisher pass 
 
 ## Open checks
 
-- [ ] DEV producer and module tests on exact source.
-- [ ] TEST producer with current, failed and stale output and local download links.
-- [ ] Live artifact authorization and cutover, including EXP compatibility.
+- [x] DEV producer and module tests on exact source.
+- [x] TEST producer with current, failed and stale output and local download links.
+- [x] Live API and archive authorization in read-only mode; EXP producer accepted.
+- [ ] Controlled live cutover and publication.
 - [ ] TEST review index, cleanup and MFT visual review.
 
 ## Maintainer clarification — 2026-12-16
@@ -134,3 +135,5 @@ This deliberately prevents the infrastructure PR from overwriting the existing
 live TEST preview. The independent candidate workflow now waits for the exact
 ordinary CI run and uses the real GitHub API and archive download to exercise
 the new receiver in dry-run mode. It never writes to the website.
+
+Normal PR CI 49737379987 produced exact TEST artifact 16970639579 (43 site files; 1,962,636 bytes). Receiver 49737379937 authenticated its actual GitHub run, attempt and archive without writing; all jobs passed. EXP #515 is merged at 2cfdc55d. Branch cleanup #518 is independently merged at 0fbd74db. Refresh from that DEV revision, make PR presentation verification consume only its requested scope, restrict the TEST-specific receiver pilot to this integration PR, and dispatch all three permanent renderers once on the first successful MAIN build after activation. Subsequent ordinary builds dispatch their own branch only. Existing gates and old route before activation remain.

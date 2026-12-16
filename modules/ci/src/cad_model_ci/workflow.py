@@ -109,6 +109,21 @@ def pages_dispatch_ref(repo: Path, branch: str) -> str:
     return branch if marker else "main"
 
 
+def pages_dispatch_refs(repo: Path, branch: str) -> tuple[str, ...]:
+    """Bootstrap all permanent renderers once when MAIN accepts the publisher."""
+    ref = pages_dispatch_ref(repo, branch)
+    if branch != "main":
+        return (ref,)
+    marker = ".github/workflows/pages-publish.yml"
+    current = subprocess.check_output(
+        ["git", "-C", str(repo), "ls-tree", "HEAD", "--", marker], text=True).strip()
+    if not current:
+        return (ref,)
+    previous = subprocess.check_output(
+        ["git", "-C", str(repo), "ls-tree", "HEAD^1", "--", marker], text=True).strip()
+    return (ref,) if previous else (ref, "dev", "exp")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("test-output", "pages-route",
@@ -119,8 +134,8 @@ def main(argv=None):
     repo = Path.cwd()
     branch = os.environ.get("GITHUB_HEAD_REF", "")
     if args.command == "dispatch-pages":
-        ref = pages_dispatch_ref(repo, os.environ["GITHUB_REF_NAME"])
-        subprocess.run(["gh", "workflow", "run", "pages.yml", "--ref", ref], check=True)
+        for ref in pages_dispatch_refs(repo, os.environ["GITHUB_REF_NAME"]):
+            subprocess.run(["gh", "workflow", "run", "pages.yml", "--ref", ref], check=True)
         return
     if args.command == "permanent-source":
         require_permanent_source(repo, branch=os.environ["GITHUB_REF_NAME"],
