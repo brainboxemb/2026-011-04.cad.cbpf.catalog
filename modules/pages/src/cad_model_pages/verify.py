@@ -51,6 +51,8 @@ MODEL_MATURITIES = ("low", "medium", "high")
 
 def _validate_model_classification(model: dict, path: Path) -> None:
     """Older source snapshots may omit both presentation fields."""
+    if "license" in model and model["license"] != "CC-BY-NC-SA-4.0":
+        raise PagesVerificationError(f"{path}: invalid model license {model['license']!r}")
     if "status" not in model and "maturity" not in model:
         return
     for key, allowed in (("status", MODEL_STATUSES), ("maturity", MODEL_MATURITIES)):
@@ -74,7 +76,7 @@ def _metadata_for_variant(model: dict, variant_id: str, path: Path) -> dict:
     # other variant-owned resources keep their existing separate contracts.
     inherited = {
         key: model[key]
-        for key in ("title", "tagline", "description", "parameters", "stages", "status", "maturity")
+        for key in ("title", "tagline", "description", "parameters", "stages", "status", "maturity", "license")
         if key in model
     }
     effective = {**inherited, **value}

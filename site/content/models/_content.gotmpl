@@ -106,7 +106,7 @@ Generic model page adapter.
              including empty values (the verifier may reject required fields).
              Source lists, aliases and resource metadata remain variant-owned. */}}
         {{ $meta = $variantMeta }}
-        {{ range $key := slice "title" "tagline" "description" "parameters" "stages" "status" "maturity" }}
+        {{ range $key := slice "title" "tagline" "description" "parameters" "stages" "status" "maturity" "license" }}
           {{ if and (not (isset $variantMeta $key)) (isset $rootMeta $key) }}
             {{ $meta = merge (dict $key (index $rootMeta $key)) $meta }}
           {{ end }}
@@ -197,7 +197,7 @@ Generic model page adapter.
       "priority" $priority
     }}
 
-    {{ range $key := slice "status" "maturity" }}
+    {{ range $key := slice "status" "maturity" "license" }}
       {{ if isset $rootMeta $key }}
         {{ $ownerModel = merge (dict $key (index $rootMeta $key)) $ownerModel }}
       {{ end }}

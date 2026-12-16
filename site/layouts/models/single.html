@@ -38,6 +38,7 @@
   <div class="cad-model-statusbar">
     {{ partial "cad/model-classification.html" (dict "model" $m "family" true) }}
     <span class="cad-status">{{ len .Params.ownerVariantIds }} variants</span>
+    {{ partial "cad/model-license.html" . }}
     <span class="cad-status">Physical owner <code>{{ .Params.cadRoot }}</code></span>
   </div>
 
@@ -49,7 +50,6 @@
 
   {{ partial "cad/model-releases.html" (dict "owner" (index .Params.build "owner") "variant" "") }}
 
-  {{ partial "cad/model-license.html" . }}
 
   {{ range $variantGroup := $groups }}
     <section class="cad-section cad-owner-group">
@@ -178,6 +178,7 @@
 
     <aside class="cad-panel cad-files-panel">
       <h2 class="cad-section-title">Files</h2>
+      {{ partial "cad/model-license.html" . }}
       <p>Source stays on the source branch; generated CAD artifacts stay on the durable build branch.</p>
       <div class="cad-links cad-file-links">
         <a class="cad-file-primary" href="https://github.com/{{ $repo }}/blob/{{ $ref }}/{{ $root }}/{{ .Params.sourcePath }}">CBPF source</a>
@@ -204,7 +205,6 @@
 
   {{ partial "cad/model-releases.html" (dict "owner" (index $build "owner") "variant" .Params.cadSlug) }}
 
-  {{ partial "cad/model-license.html" . }}
 
   {{ if gt (len $drawings) 0 }}
     <section class="cad-panel cad-drawings-panel">
