@@ -75,3 +75,21 @@ required parameters text. Add that description without changing CAD
 geometry. The subsequent publication must pass before the TEST links
 are reported as available. Physical fit, hardware, strength and guide
 clearance remain open.
+
+## Installed-context review
+
+The maintainer found the isolated fence view difficult to interpret. It
+shows only the rail and three brackets, without the worktop or the
+lower mounting rail. Add a separate installed review using the accepted
+MFT work surface and support frame, with the same experimental fence.
+Use the original MFT coordinate system, independent existing placement
+contracts, and check all 17 bodies and their interference. Provide a
+full-length overview and close views from front and rear. Retain the
+isolated assembly and bracket targets. The geometry is not approved by
+the maintainer; these views are to support that decision.
+
+The previous fence location places its front at the rear edge, rather
+than on the top surface as in the original MFT. This is a provisional
+design choice to permit underside fastener access without cutting the
+worktop. The installed review must make it explicit. Do not include
+the saw guide in the installed preview as if its clearance were proven.
