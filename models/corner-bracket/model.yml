@@ -1,5 +1,6 @@
 status: concept
 maturity: low
+license: CC-BY-NC-SA-4.0
 purpose: [example]
 section: components
 group: display-case
@@ -7,22 +8,14 @@ priority: 10
 title: Corner Bracket
 source_files:
   - cbpf/corner_bracket.py
-tagline: 24 mm plywood corner bracket with four exact recessed M5 fixing seats
+tagline: Corner bracket for plywood assemblies
 description: >
-  The corner bracket is designed for standalone use and wooden HUB75 assemblies.
-  A shared CBPF geometry class provides a six-segment profile, arm-end bevels,
-  0.6 mm tip relief and an R4 inner fillet by default. Sharp and chamfered
-  inner corners are separate choices. Each arm uses a revolved fixing-seat
-  profile and a linear pattern to produce two seats. Each seat includes a flat
-  head recess, a 90° transition, a through-bore and 0.2 mm edge relief.
+  A 60 mm L-shaped bracket for joining boards at right angles. Four recessed fixing seats accept M5 fasteners. Choose a rounded, sharp or beveled inner corner.
 parameters: 24 mm width, 12 mm wall, 60 mm arms; four Ø5.4 bores with Ø10.4 × 1 mm head seats
 stages:
-  - Profile — named six-segment L outline
-  - Extrude — symmetric 24 mm body
-  - Inner corner — rounded R4 by default; sharp or chamfered alternatives
-  - Chamfer — native arm-end bevels, outside broad-face edges and inside print-face relief
-  - Bolt seats — four Ø5.4 through bores with Ø10.4 × 1 mm flat head recesses
-  - Edge relief — 0.2 mm outside and inside flats within each seat profile
+  - Form the L-shaped body
+  - Finish the inner corner and arm edges
+  - Add four recessed fixing seats
 extra_views:
   title: Arm-tip relief review
   note: Close-up views show the chamfer junctions at both arm tips.

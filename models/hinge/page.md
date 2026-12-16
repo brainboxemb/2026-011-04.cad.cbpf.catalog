@@ -1,8 +1,3 @@
-A compact two-leaf hinge reconstructed from the supplied SolidCraft design.
+## Movement
 
-Both leaves use the same 40 × 30 × 3 mm plate and Ø8 × 40 mm knuckle geometry.
-The hinge opens around the shared X-axis and the supplied design starts at
-**60°**, with a permitted range of **0° to 180°**.
-
-The generated model is intended to retain that movement as a real SolidCraft
-revolute joint rather than as a fixed rotated copy.
+The two identical leaves rotate around a common hinge axis. The saved model starts at 60° and permits movement between 0° and 180°. Change the joint angle in SolidCraft to inspect the open and closed positions.

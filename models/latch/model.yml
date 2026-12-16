@@ -1,26 +1,20 @@
 status: concept
 maturity: low
+license: CC-BY-NC-SA-4.0
 purpose: [example]
 source_files: [cbpf/latch.py]
 section: components
 group: display-case
 priority: 30
 title: Latch
-tagline: Sheet-metal over-centre latch in its original assembled pose
+tagline: Sheet-metal over-centre latch
 description: >
-  Generic latch component reconstructed from the original SolidCraft
-  design. The authoritative source is preserved at reference/latch.sc. The
-  mechanism combines a 2 mm mounting foot, 1.6 mm operating handle, 2 mm pull
-  bail, 0.7 mm locking spring/lip, hinge pins and revolved rivets. The retained production reconstruction uses sheet-metal and revolve
-  primitives without fused-solid approximations. The CBPF reconstruction groups eight physical bodies into three functional components (Base, Handle, Bail) and preserves the original source pose; it is not a driven joint or motion simulation.
+  An over-centre latch with a mounting foot, operating handle, pull bail and locking spring. The model shows the assembled reference position; it does not simulate the latch movement.
 parameters: 73 mm overall; 43 × 16.5 × 2 mm mounting foot; Ø4.2 mounting holes; 16.5 mm handle; 23.5 mm pull bail; Ø3.8/Ø4 hinge and bail pins
 stages:
-  - Reference — preserve byte-identical SolidCraft latch.sc
-  - Mounting foot — 2.0 mm sheet, R0.6, K0.40
-  - Operating handle — 1.6 mm sheet, R0.9, K0.40
-  - Pull bail — 2.0 mm sheet, R1.0, K0.40
-  - Locking spring/lip — 0.7 mm sheet, R0.8, K0.42
-  - Pins and rivets — cylindrical and revolved geometry
+  - Form the sheet-metal foot and handle
+  - Form the pull bail and locking spring
+  - Assemble the pins and rivets
 
 extra_views:
   title: Latch geometry review
