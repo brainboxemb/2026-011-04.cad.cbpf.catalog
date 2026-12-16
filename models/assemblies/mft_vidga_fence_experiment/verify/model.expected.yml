@@ -1,4 +1,4 @@
-# Independent dimensions of the supported top seat and clamp hardware envelopes.
+# Independent dimensions of the screwless direct-seat fence.
 tolerance_mm: 0.01
 tolerance_mm3: 0.05
 unordered_bodies: true
@@ -10,12 +10,12 @@ assembly:
       parent_definition: "MFTVidgaFenceExperiment"
       no_children: true
       frame:
-        origin: [0, -7.5, 26]
+        origin: [0, -0.5, 18]
         x: [0, -1, 0]
         "y": [1, 0, 0]
         z: [0, 0, 1]
-      minimum: [0, -15, 26]
-      maximum: [1000, 0, 48]
+      minimum: [0, -8, 18]
+      maximum: [1000, 7, 40]
       volume_mm3: 84540.000000000
       closed: true
       material: "Aluminium"
@@ -31,67 +31,50 @@ assembly:
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [178.9, -15, -25]
-      maximum: [238.9, 22, 32]
-      volume_mm3: 52416.741780918
+      minimum: [178.9, -6.6, -25]
+      maximum: [238.9, 22, 24.8]
+      volume_mm3: 37603.400000000
       closed: true
       material: "PETG prototype"
       density_g_cm3: 1.27
       color: "#30343B"
-    - label: "VIDGA sliding nut 1"
-      definition: "MFTVidgaM4Nut"
-      definition_key: "vidga_m4_nut"
+    - label: "VIDGA lock shim 1"
+      definition: "MFTVidgaLockShim"
+      definition_key: "vidga_lock_shim"
       parent_definition: "MFTVidgaFenceExperiment"
       no_children: true
       frame:
-        origin: [208.9, -7.5, 28.7]
+        origin: [208.9, -0.5, 24.8]
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [201.9, -12.75, 27.2]
-      maximum: [215.9, -2.25, 30.2]
-      volume_mm3: 399.436729193
+      minimum: [170.9, -6.5, 24.8]
+      maximum: [238.9, 5.5, 26.3]
+      volume_mm3: 1176.000000000
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "M8 turn key 1"
+      definition: "MFTVidgaTurnKey"
+      definition_key: "m8_turn_key"
+      parent_definition: "MFTVidgaFenceExperiment"
+      no_children: true
+      frame:
+        origin: [208.9, 0, -13.5]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [198.9, -5.25, -23.5]
+      maximum: [218.9, 20, -3.5]
+      volume_mm3: 3411.448893297
       closed: true
       material: "Steel hardware (reference)"
       density_g_cm3: 7.85
       color: "#A5A9AF"
-    - label: "VIDGA screw 1"
-      definition: "MFTVidgaM4Screw"
-      definition_key: "vidga_m4_screw"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [208.9, -7.5, 18]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [205.15, -11.25, 18]
-      maximum: [212.65, -3.75, 30.2]
-      volume_mm3: 248.146549725
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#A5A9AF"
-    - label: "M8 sliding nut 1"
-      definition: "MFTVidgaM8Nut"
-      definition_key: "vidga_m8_nut"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [208.9, -4.25, -13.5]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [198.9, -7.25, -23.5]
-      maximum: [218.9, -1.25, -3.5]
-      volume_mm3: 2083.138964959
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#A5A9AF"
-    - label: "M8 flange screw 1"
-      definition: "MFTVidgaM8Screw"
-      definition_key: "vidga_m8_screw"
+    - label: "M8 fork wedge 1"
+      definition: "MFTVidgaForkWedge"
+      definition_key: "m8_fork_wedge"
       parent_definition: "MFTVidgaFenceExperiment"
       no_children: true
       frame:
@@ -99,13 +82,13 @@ assembly:
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [200.9, -8, -21.5]
-      maximum: [216.9, 17.3, -5.5]
-      volume_mm3: 2070.937877246
+      minimum: [190.9, 12, -22.7]
+      maximum: [226.9, 16, -4.3]
+      volume_mm3: 1208.400000000
       closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#A5A9AF"
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
     - label: "Bottom bracket 2"
       definition: "MFTVidgaBottomBracket"
       definition_key: "vidga_bottom_bracket"
@@ -116,67 +99,50 @@ assembly:
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [428.9, -15, -25]
-      maximum: [488.9, 22, 32]
-      volume_mm3: 52416.741780918
+      minimum: [428.9, -6.6, -25]
+      maximum: [488.9, 22, 24.8]
+      volume_mm3: 37603.400000000
       closed: true
       material: "PETG prototype"
       density_g_cm3: 1.27
       color: "#30343B"
-    - label: "VIDGA sliding nut 2"
-      definition: "MFTVidgaM4Nut"
-      definition_key: "vidga_m4_nut"
+    - label: "VIDGA lock shim 2"
+      definition: "MFTVidgaLockShim"
+      definition_key: "vidga_lock_shim"
       parent_definition: "MFTVidgaFenceExperiment"
       no_children: true
       frame:
-        origin: [458.9, -7.5, 28.7]
+        origin: [458.9, -0.5, 24.8]
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [451.9, -12.75, 27.2]
-      maximum: [465.9, -2.25, 30.2]
-      volume_mm3: 399.436729193
+      minimum: [420.9, -6.5, 24.8]
+      maximum: [488.9, 5.5, 26.3]
+      volume_mm3: 1176.000000000
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "M8 turn key 2"
+      definition: "MFTVidgaTurnKey"
+      definition_key: "m8_turn_key"
+      parent_definition: "MFTVidgaFenceExperiment"
+      no_children: true
+      frame:
+        origin: [458.9, 0, -13.5]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [448.9, -5.25, -23.5]
+      maximum: [468.9, 20, -3.5]
+      volume_mm3: 3411.448893297
       closed: true
       material: "Steel hardware (reference)"
       density_g_cm3: 7.85
       color: "#A5A9AF"
-    - label: "VIDGA screw 2"
-      definition: "MFTVidgaM4Screw"
-      definition_key: "vidga_m4_screw"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [458.9, -7.5, 18]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [455.15, -11.25, 18]
-      maximum: [462.65, -3.75, 30.2]
-      volume_mm3: 248.146549725
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#A5A9AF"
-    - label: "M8 sliding nut 2"
-      definition: "MFTVidgaM8Nut"
-      definition_key: "vidga_m8_nut"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [458.9, -4.25, -13.5]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [448.9, -7.25, -23.5]
-      maximum: [468.9, -1.25, -3.5]
-      volume_mm3: 2083.138964959
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#A5A9AF"
-    - label: "M8 flange screw 2"
-      definition: "MFTVidgaM8Screw"
-      definition_key: "vidga_m8_screw"
+    - label: "M8 fork wedge 2"
+      definition: "MFTVidgaForkWedge"
+      definition_key: "m8_fork_wedge"
       parent_definition: "MFTVidgaFenceExperiment"
       no_children: true
       frame:
@@ -184,13 +150,13 @@ assembly:
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [450.9, -8, -21.5]
-      maximum: [466.9, 17.3, -5.5]
-      volume_mm3: 2070.937877246
+      minimum: [440.9, 12, -22.7]
+      maximum: [476.9, 16, -4.3]
+      volume_mm3: 1208.400000000
       closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#A5A9AF"
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
     - label: "Bottom bracket 3"
       definition: "MFTVidgaBottomBracket"
       definition_key: "vidga_bottom_bracket"
@@ -201,67 +167,50 @@ assembly:
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [678.9, -15, -25]
-      maximum: [738.9, 22, 32]
-      volume_mm3: 52416.741780918
+      minimum: [678.9, -6.6, -25]
+      maximum: [738.9, 22, 24.8]
+      volume_mm3: 37603.400000000
       closed: true
       material: "PETG prototype"
       density_g_cm3: 1.27
       color: "#30343B"
-    - label: "VIDGA sliding nut 3"
-      definition: "MFTVidgaM4Nut"
-      definition_key: "vidga_m4_nut"
+    - label: "VIDGA lock shim 3"
+      definition: "MFTVidgaLockShim"
+      definition_key: "vidga_lock_shim"
       parent_definition: "MFTVidgaFenceExperiment"
       no_children: true
       frame:
-        origin: [708.9, -7.5, 28.7]
+        origin: [708.9, -0.5, 24.8]
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [701.9, -12.75, 27.2]
-      maximum: [715.9, -2.25, 30.2]
-      volume_mm3: 399.436729193
+      minimum: [670.9, -6.5, 24.8]
+      maximum: [738.9, 5.5, 26.3]
+      volume_mm3: 1176.000000000
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "M8 turn key 3"
+      definition: "MFTVidgaTurnKey"
+      definition_key: "m8_turn_key"
+      parent_definition: "MFTVidgaFenceExperiment"
+      no_children: true
+      frame:
+        origin: [708.9, 0, -13.5]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [698.9, -5.25, -23.5]
+      maximum: [718.9, 20, -3.5]
+      volume_mm3: 3411.448893297
       closed: true
       material: "Steel hardware (reference)"
       density_g_cm3: 7.85
       color: "#A5A9AF"
-    - label: "VIDGA screw 3"
-      definition: "MFTVidgaM4Screw"
-      definition_key: "vidga_m4_screw"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [708.9, -7.5, 18]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [705.15, -11.25, 18]
-      maximum: [712.65, -3.75, 30.2]
-      volume_mm3: 248.146549725
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#A5A9AF"
-    - label: "M8 sliding nut 3"
-      definition: "MFTVidgaM8Nut"
-      definition_key: "vidga_m8_nut"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [708.9, -4.25, -13.5]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [698.9, -7.25, -23.5]
-      maximum: [718.9, -1.25, -3.5]
-      volume_mm3: 2083.138964959
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#A5A9AF"
-    - label: "M8 flange screw 3"
-      definition: "MFTVidgaM8Screw"
-      definition_key: "vidga_m8_screw"
+    - label: "M8 fork wedge 3"
+      definition: "MFTVidgaForkWedge"
+      definition_key: "m8_fork_wedge"
       parent_definition: "MFTVidgaFenceExperiment"
       no_children: true
       frame:
@@ -269,81 +218,13 @@ assembly:
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [700.9, -8, -21.5]
-      maximum: [716.9, 17.3, -5.5]
-      volume_mm3: 2070.937877246
+      minimum: [690.9, 12, -22.7]
+      maximum: [726.9, 16, -4.3]
+      volume_mm3: 1208.400000000
       closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#A5A9AF"
-    - label: "Seat strip 1"
-      definition: "MFTVidgaSeatStrip"
-      definition_key: "seat_1789"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [89.45, -7.5, 22]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [0, -15, 18]
-      maximum: [178.9, 0, 26]
-      volume_mm3: 21468.000000000
-      closed: true
-      material: "Aluminium"
-      density_g_cm3: 2.7
-      color: "#C4C8CB"
-    - label: "Seat strip 2"
-      definition: "MFTVidgaSeatStrip"
-      definition_key: "seat_1900"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [333.9, -7.5, 22]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [238.9, -15, 18]
-      maximum: [428.9, 0, 26]
-      volume_mm3: 22800.000000000
-      closed: true
-      material: "Aluminium"
-      density_g_cm3: 2.7
-      color: "#C4C8CB"
-    - label: "Seat strip 3"
-      definition: "MFTVidgaSeatStrip"
-      definition_key: "seat_1900"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [583.9, -7.5, 22]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [488.9, -15, 18]
-      maximum: [678.9, 0, 26]
-      volume_mm3: 22800.000000000
-      closed: true
-      material: "Aluminium"
-      density_g_cm3: 2.7
-      color: "#C4C8CB"
-    - label: "Seat strip 4"
-      definition: "MFTVidgaSeatStrip"
-      definition_key: "seat_2611"
-      parent_definition: "MFTVidgaFenceExperiment"
-      no_children: true
-      frame:
-        origin: [869.45, -7.5, 22]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [738.9, -15, 18]
-      maximum: [1000, 0, 26]
-      volume_mm3: 31332.000000000
-      closed: true
-      material: "Aluminium"
-      density_g_cm3: 2.7
-      color: "#C4C8CB"
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
   contacts: []
 parameters:
   worktop_thickness_mm:

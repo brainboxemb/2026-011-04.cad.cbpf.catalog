@@ -1,48 +1,46 @@
-"""Nominal solid envelopes of the proposed clamp hardware, not supplier CAD."""
+"""Screwless locking parts, provisional fit geometry rather than rated hardware."""
 from cbpf import *
 
 
 @component
-class MFTVidgaM4Nut:
-    """14 x 10.5 x 3 mm sliding nut inside the VIDGA lower channel."""
+class MFTVidgaTurnKey:
+    """Quarter-turn key in its locked orientation, with a round outer shoulder."""
 
     def build(self):
-        return Box(14, 10.5, 3) - Cylinder(d=4.2, h=3)
+        # Head bears on the inner steel lips at Y=-1.25.
+        head = Box(10, 4, 20).move(y=-3.25)
+        stem = Cylinder(d=10, h=17.45, axis=Axis.Y).move(y=7.475)
+        shoulder = Cylinder(d=20, h=4, axis=Axis.Y).move(y=18)
+        return head + stem + shoulder
 
 
 @component
-class MFTVidgaM4Screw:
-    """Low head and plain shank envelope; origin at the underside of the head."""
+class MFTVidgaForkWedge:
+    """Fork slides around the stem and draws its shoulder against the bracket."""
 
     def build(self):
-        head = Cylinder(d=7.5, h=3, anchor=BOTTOM)
-        shank = Cylinder(d=4, h=9.3).move(z=7.55)
-        return head + shank
+        # Wedge thickness increases from 1.5 to 4 mm over the lead-in.
+        # The 4 mm land is the nominal seated position, not a preload claim.
+        arms = []
+        for z, name in ((-9.2, "Lower"), (5.2, "Upper")):
+            with Sketch(f"{name} wedge arm", plane=Plane.XY, offset=z) as section:
+                Path2D([
+                    Start(-18, 0), Right(36), Up(4), Left(25),
+                    LineTo(-18, 1.5), Close(),
+                ])
+            arms.append(section.extrude(4))
+        bridge = Box(4, 4, 10.4).move(x=16, y=2)
+        return arms[0] + arms[1] + bridge
 
 
 @component
-class MFTVidgaM8Nut:
-    """20 mm square sliding nut, 6 mm thick; steel lip bearing faces."""
+class MFTVidgaLockShim:
+    """End-fed tapered shim between the VIDGA T-head and the channel web."""
 
     def build(self):
-        return Box(20, 6, 20) - Cylinder(d=8.2, h=6, axis=Axis.Y)
-
-
-@component
-class MFTVidgaM8Screw:
-    """M8 x 20 nominal shank and flange head, origin at the bearing face."""
-
-    def build(self):
-        shank = Cylinder(d=8, h=20.1, axis=Axis.Y).move(y=-9.95)
-        head = Cylinder(d=16, h=5.3, axis=Axis.Y).move(y=2.65)
-        return shank + head
-
-
-@component
-class MFTVidgaSeatStrip:
-    """Removable support strip with a face aligned with the aluminium fence."""
-
-    length_mm = 100
-
-    def build(self):
-        return Box(self.length_mm, 15, 8)
+        with Sketch("Tapered lock shim", plane=Plane.XZ, offset=6) as section:
+            Path2D([
+                Start(-38, 0), Right(68), Up(1.5), Left(60),
+                LineTo(-38, .5), Close(),
+            ])
+        return section.extrude(12)

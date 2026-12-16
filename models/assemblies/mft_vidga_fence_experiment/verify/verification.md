@@ -1,23 +1,21 @@
-# MFT VIDGA supported fence — verification
+# Screwless VIDGA fence — verification
 
-The compact edge-hanging concept was rejected. This candidate keeps the
-full rail section on an 8 mm high removable seat above the unmodified
-worktop. The height is a provisional design decision, not owner approval.
+The threaded and raised-seat concepts were rejected. Both aluminium
+bearing lips now sit at worktop height. The front lip sits directly on
+MDF; the rear lip sits on the bracket. The rail overlaps the board by
+8 mm and projects 7 mm outside the edge. The board remains unchanged.
 
 | Check | Expected result |
 | --- | --- |
-| VIDGA rail | 1000 x 15 x 22 mm; entirely above the worktop in Y |
-| Bracket | 60 x 37 x 57 mm; closed solid; volume 52416.741781 mm³ |
-| Reinforcement | 12 mm spine; two 8 mm gussets; 14 mm high keys entering the 15 mm side-rail opening |
-| M4 fixing | 4.5 mm bore, 8 mm flush head pocket, 14 x 10.5 x 3 mm nut |
-| M8 fixing | 8.5 mm bore, 20 x 20 x 6 mm nut bearing on both inner steel lips |
-| Seats | 8 mm thick, front flush with fence, gaps filled by four removable strips |
-| Assembly | 20 closed bodies; installed review 33; zero material intersections |
-| Edits | Worktop 18→22→18 mm; all changed placements, bores, volumes and clearances |
+| Rail | 1000 x 15 x 22 mm; underside at Z=18 |
+| Bracket | 60 x 28.6 x 49.8 mm; volume 37603.400000 mm³ |
+| Upper engagement | 12.2 mm T-head in 12.6 mm cavity; 2.6 mm neck through mouth |
+| Lower engagement | 20 x 10 mm quarter-turn head; 20.5 x 10.5 mm insertion passage |
+| Wedges | Upper shim 0.5 to 1.5 mm; lower fork 1.5 to 4 mm |
+| Assembly | 13 fence bodies; 26 installed bodies; no volume intersections |
+| Edits | Worktop 18→22→18 mm; check placements, volumes and clearances |
 
-CAD tolerances are 0.01 mm and 0.05 mm³. Nominal hardware envelopes
-do not establish thread engagement or fastening strength. The strips
-are separate removable parts; their retention needs a physical design
-review. Actual extrusion dimensions, fastener selection, structural
-strength, full-length straightness and guide clearance remain open.
-Do not install for sawing before these checks.
+No screws, nuts or raised seat. Both wedges are nominal contact geometry;
+the actual preload, insertion, resistance to loosening, material strength,
+profile dimensions and saw-guide clearance remain unverified. Do not use
+for cutting before physical validation.
