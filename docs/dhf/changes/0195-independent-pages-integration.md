@@ -1,0 +1,60 @@
+# Change 0195 — Integrate independent Pages renderers and static publication
+
+| Field | Value |
+| --- | --- |
+| Status | Integration candidate; production cutover not enabled |
+| Author | ChatGPT, at maintainer request |
+| Decision | Each branch owns its renderer and each review owns its website |
+| Issue | [#514](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/514), [#465](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/465) |
+| Base revision | `4fa8af3ccb93c8865d6fa3a8653ed77af1650351` |
+| Dependencies | EXP Change 0194, PR #515, exact candidate 22e923b0; existing build and release contracts |
+
+## Summary
+
+Transfer the verified EXP publication core to DEV without merging EXP. Render a single website on its own source branch. Render TEST reviews from their own generated CAD files. Keep the existing live publisher until the replacement passes the integration checks.
+
+## Problem
+
+The MAIN renderer currently rebuilds every website and reinterprets candidate build configuration. This blocks MFT review #502 on a MAIN promotion, and new reviews displace unrelated reviews.
+
+## Behaviour
+
+| Current | Intended |
+| --- | --- |
+| One MAIN renderer for every environment | MAIN, DEV and EXP use their own renderer and durable CAD scope |
+| TEST is one rolling scope | Each PR renders its own review, with downloads and status, at test/pr-N |
+| Complete gh-pages replacement | The trusted publisher verifies a static package and changes only the authorized directory |
+
+## Requirements and verification
+
+| ID | Requirement | Verification and pass condition |
+| --- | --- | --- |
+| R1 | Transfer the proven static package, Git publisher and authorization modules unchanged unless adaptation is needed. | Compare file hashes with EXP; all 23 retained tests pass. |
+| R2 | A permanent renderer must consume only its own durable CAD scope and keep release links. | Render one real DEV scope in read-only CI; record separate source, renderer and generated commit; no sibling reads required for assembly. |
+| R3 | TEST must render from the exact PR CAD output using its own code, without requiring the stable build schema. | Test candidate overlay against DEV baseline, current/stale/unavailable states, local CAD links and exact run evidence. Demonstrate MFT output in a subsequent exact-head review. |
+| R4 | The publisher must derive the route from the authorized GitHub run and artifact, never execute a renderer, and preserve sibling Git blobs. | Local Git and API fixtures, then read-only live API check followed by controlled live publication. |
+| R5 | The old full-tree writer and the new scope writer must not run together. | Inspect workflow routes and pending jobs before cutover; verify unchanged sibling paths after each publication. |
+| R6 | Preserve permanent CAD, release and merge gates. | Module tests and ordinary independent DEV/MAIN qualification; no model geometry or pin changes. |
+
+## Out of scope
+
+No new model or production release, CAD change, dependency pin change or bypass of existing verification. The first candidate is read-only. Same-origin HTML is not browser isolation; live TEST remains restricted to owner-authorized same-repository reviews.
+
+## Rollout
+
+1. Transfer only the accepted EXP publication files and their tests to a new DEV branch.
+2. Implement the branch-local producer and exercise it against real durable output in PR CI.
+3. Add self-contained TEST render and download handling, preserving failed and stale review semantics.
+4. Qualify the trusted publisher against real GitHub metadata without writing.
+5. Switch routing in a controlled promotion, stop the legacy writer and verify each environment and MFT TEST.
+
+## Risks and rollback
+
+Keep the legacy writer active until the new producer and trusted publisher pass their exact-head checks. At cutover, drain legacy jobs before enabling the new writer. Never force-push gh-pages. Restore the previous workflow only after stopping the new writer; retain review artifacts and source revisions. Review package size and GitHub Pages limits before enabling multiple full previews. Explicit cleanup and a TEST index are required before full rollout.
+
+## Open checks
+
+- [ ] DEV producer and module tests on exact source.
+- [ ] TEST producer with current, failed and stale output and local download links.
+- [ ] Live artifact authorization and cutover, including EXP compatibility.
+- [ ] TEST review index, cleanup and MFT visual review.
