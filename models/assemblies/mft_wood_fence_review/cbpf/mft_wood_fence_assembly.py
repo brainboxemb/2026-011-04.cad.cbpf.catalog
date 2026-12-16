@@ -1,9 +1,9 @@
 """Model-local fence assemblies and their materials."""
 from cbpf import *
 from mft_wood_fence_parts import (
-    MFTWoodFenceStrip, MFTWoodFenceStop, MFTWoodStopScrew, WoodStripStyle,
+    MFTWoodFenceStrip, MFTWoodFenceStop, MFTWoodStopScrew,
     MFTWoodRailBolt, MFTWoodRailNut, MFTWoodGuideSpacer, mounting_stations,
-    GUIDE_SHOULDER_LENGTH_MM,
+    GUIDE_SHOULDER_LENGTH_MM, GUIDE_SHOULDER_HEIGHT_MM, SPACER_LENGTH_MM,
 )
 import mft_dimensions as d
 
@@ -12,8 +12,10 @@ SPACER_WOOD = Material("Wood spacer (reference)", density_g_cm3=0.65, color="#E5
 STOP_PETG = Material("PETG stop prototype", density_g_cm3=1.27, color="#287CBA")
 HARDWARE = Material("Steel hardware (reference)", density_g_cm3=7.85, color="#9EA6AA")
 
-FRONT_LENGTH_MM = 250
-REAR_LENGTH_MM = d.SUPPORT_LENGTH_MM
+REAR_START_X_MM = -370
+GUIDE_LEFT_X_MM = d.GUIDE_CENTER_X_MM-d.FESTOOL_WIDTH_MM/2
+LOCATOR_START_X_MM = GUIDE_LEFT_X_MM-GUIDE_SHOULDER_LENGTH_MM
+REAR_LENGTH_MM = LOCATOR_START_X_MM-REAR_START_X_MM
 STOP_X_MM = -100
 
 
@@ -34,35 +36,36 @@ class MFTWoodFenceAssembly:
     workpiece_thickness_mm = 18
 
     def build(self):
-        left = -d.WORKTOP_WIDTH_MM/2
         edge = d.WORKTOP_DEPTH_MM/2
-        strip = MFTWoodFenceStrip.with_material(WOOD)
-        strip.instance(name="Rear wooden strip", length_mm=REAR_LENGTH_MM,
-                       worktop_thickness_mm=self.worktop_thickness_mm).at(
-                           x=left+REAR_LENGTH_MM/2, y=edge+9)
-        strip.instance(name="Front wooden strip", length_mm=FRONT_LENGTH_MM,
-                       style=WoodStripStyle.FRONT,
-                       worktop_thickness_mm=self.worktop_thickness_mm).at(
-                           x=d.GUIDE_CENTER_X_MM, y=-edge-9, rotation=(0, 0, 180))
-        self._rail_fixings(left+REAR_LENGTH_MM/2, edge+9,
-                           REAR_LENGTH_MM, WoodStripStyle.REAR, "Rear", 1)
-        self._rail_fixings(d.GUIDE_CENTER_X_MM, -edge-9,
-                           FRONT_LENGTH_MM, WoodStripStyle.FRONT, "Front", -1)
-        # Identical rectangular offcuts; the fixed shoulders locate the guide.
-        spacer = MFTWoodGuideSpacer.with_material(SPACER_WOOD)
-        for label, y in (("Rear", edge+9), ("Front", -edge-9)):
-            spacer.instance(name=f"{label} guide spacer",
-                            thickness_mm=self.workpiece_thickness_mm).at(
-                x=d.GUIDE_CENTER_X_MM+GUIDE_SHOULDER_LENGTH_MM/2,
-                y=y, z=self.worktop_thickness_mm)
+        # Each fixed piece is its own straight-cut board, not a fused step.
+        self._board("Rear fence", REAR_START_X_MM, REAR_LENGTH_MM, 12, 3,
+                    edge+9, 1)
+        for label, y, sign in (("Rear", edge+9, 1), ("Front", -edge-9, -1)):
+            self._board(f"{label} locator", LOCATOR_START_X_MM,
+                        GUIDE_SHOULDER_LENGTH_MM, GUIDE_SHOULDER_HEIGHT_MM,
+                        2, y, sign)
+            self._board(f"{label} bearing", GUIDE_LEFT_X_MM,
+                        SPACER_LENGTH_MM, 0, 2, y, sign)
+            MFTWoodGuideSpacer.with_material(SPACER_WOOD).instance(
+                name=f"{label} guide spacer",
+                thickness_mm=self.workpiece_thickness_mm).at(
+                    x=GUIDE_LEFT_X_MM+SPACER_LENGTH_MM/2,
+                    y=y, z=self.worktop_thickness_mm)
         # Shift the saddle rearward by half the sliding clearance to seat
         # the front jaw against the strip when the screw is tightened.
         MFTWoodStopAssembly.instance(name="Adjustable stop").at(
             x=STOP_X_MM, y=edge+9+0.25, z=self.worktop_thickness_mm)
 
-    def _rail_fixings(self, center_x, center_y, length_mm, style, label, sign):
-        """Install ordinary countersunk bolts and captured channel nuts."""
-        for index, station in enumerate(mounting_stations(length_mm, style), 1):
+    def _board(self, label, start_x, length_mm, projection_mm, hole_count,
+               center_y, sign):
+        center_x = start_x+length_mm/2
+        rotation = (0, 0, 0 if sign == 1 else 180)
+        MFTWoodFenceStrip.with_material(WOOD).instance(
+            name=label, length_mm=length_mm,
+            worktop_thickness_mm=self.worktop_thickness_mm,
+            projection_mm=projection_mm, hole_count=hole_count).at(
+                x=center_x, y=center_y, rotation=rotation)
+        for index, station in enumerate(mounting_stations(length_mm, hole_count), 1):
             rotation = (0, 0, 0 if sign == 1 else 180)
             x = center_x+sign*station
             MFTWoodRailBolt.with_material(HARDWARE).instance(
