@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Accepted and published on DEV; merged to MAIN; permanent MAIN publication pending |
+| Status | Accepted and published on DEV and MAIN |
 | Author | ChatGPT, at maintainer request, 2026-12-16 |
 | Decision | Show real nested assemblies in SolidCraft and corresponding catalog groups |
 | Issue | #501; maintainer feedback on 2026-12-16 |
@@ -107,11 +107,12 @@ owner has the same Git tree on DEV and MAIN:
 | Ordinary DEV | 49781759537 | 23/23 | 44.21 | 58.69 |
 | Independent DEV | 49781793678 | 23/23 full | 104.55 | 121.51 |
 | MAIN promotion | 49783598457 | 82/82 full | 509.61 | 523.22 |
+| Permanent MAIN | 49788082813 | 82/82 | 120.57 | 134.99 |
 
 The timings are automated elapsed times, not active engineering hours.
 The merge-policy workflow 49788027868 integrated #534 at 11:40:19 UTC.
 MAIN source is `22e9a2e12f973abbb1253d4d347dc286bc49ccac`.
-Permanent MAIN run 49788082813 and matching Pages publication remain open.
+Permanent MAIN run 49788082813 passed at 11:44 UTC. The matching Pages renderer, trusted publication and deployment passed.
 
 ### Direct publication audit
 
@@ -131,3 +132,38 @@ the preceding MAIN build.
 This audit checks published HTML and referenced Git objects; it is not an
 interactive browser or SolidCraft test. Physical fit and safe operation are
 not established. No new milestone or geometry change was introduced.
+
+## Final acceptance — 16 December 2026
+
+| Scope | CAD source | Published build | Pages renderer |
+| --- | --- | --- | --- |
+| DEV | `103fd611091ee4c6d338310d1f91278d88dc16b6` | `9e4e6b1482be120e0913e01255667a858360c986` | 49783007897 |
+| MAIN | `22e9a2e12f973abbb1253d4d347dc286bc49ccac` | `fefaa8f05a205dbc9862c1c05691949959b668bd` | 49788708992 |
+
+The MAIN publisher 49788902095 and deployment 49789093173 passed. The root
+publication receipt identifies the matching MAIN source and build. Direct
+inspection of the deployed tree `72f8bb64d03f017bc088478a68996e2366032557`
+confirmed all 23 variant pages and all five family groups. All 23 Python,
+SC and STEP links and all 17 STL links reference existing immutable Git
+objects. No checked link is missing. Each of the 18 licensed variants
+has one label; the five reference-only variants have none. The Components
+and Subassemblies indexes contain no MFT-specific family variant cards.
+All 17 part STEP and STL blobs match the published DEV counterparts.
+
+### Delivery review
+
+The initial family consolidation left the CAD tree too flat and retained
+five obsolete directories. The owner identified both problems. Changes
+0200 and 0201 corrected them; the full MFT test and the subsequent catalog
+promotion preserved the independent design checks. Future family migrations
+must inspect the saved component tree, owner directories, category indexes
+and individual download links before requesting acceptance. The old TEST
+review has been removed. No release or physical manufacturing approval
+has been issued.
+
+The owner confirmed the hierarchy appears correct in SolidCraft. The agent
+checked generated evidence and deployed HTML, not an interactive desktop
+session. Physical fit, load capacity, clamping, retention, actual blade
+clearance and interactive Remote execution remain open. Active engineering
+time was not measured completely; CI durations above are measured automated
+elapsed times. No new milestone was introduced.

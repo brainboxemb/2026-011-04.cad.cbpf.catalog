@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Accepted on DEV; merged to MAIN; permanent MAIN publication pending |
+| Status | Accepted and published on DEV and MAIN |
 | Author | ChatGPT, 2026-12-16 |
 | Decision | Keep MFT-specific parts only under Simple MFT Assembly |
 | Issue | #501; maintainer reported remaining MFT corner directories |
@@ -61,5 +61,8 @@ pages have corresponding SC and STEP files, and all 17 part STL files exist.
 Full MAIN promotion #534 passed 82/82 cases in run 49783598457 and
 merged as `22e9a2e12f973abbb1253d4d347dc286bc49ccac`. A recursive MAIN
 tree check confirms zero former paths and the unchanged MFT owner tree.
-The permanent MAIN build and publication are pending. No physical design
-change.
+Permanent MAIN build 49788082813, renderer 49788708992, publisher
+49788902095 and deployment 49789093173 passed. The deployed MAIN family
+contains all 23 targets; no obsolete family card appears under Components
+or Subassemblies. The final publication and timing evidence is recorded
+in [Change 0200](0200-mft-assembly-hierarchy.md). No physical design change.

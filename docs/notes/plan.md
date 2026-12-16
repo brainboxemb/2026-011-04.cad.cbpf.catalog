@@ -23,8 +23,6 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #501 / Changes 0200–0201: real nested MFT assemblies and removal of five former owner directories are accepted on DEV. All 23 MFT targets are published, with 17 unchanged part meshes. MAIN promotion #534 passed all 82 full catalog cases and merged. Verify permanent MAIN run 49788082813 and its Pages publication. The maintainer reports that the hierarchy appears correct in SolidCraft.
-
 - #488 / #501: the MFT concept is published on DEV and MAIN (Changes 0178, 0192–0193). Remaining physical work is fit, fastening, longitudinal fence retention and actual blade clearance. CBPF #413 retains the separate true post-fold trim capability request. No manufacturing approval.
 
 - #492: concise model descriptions and model-local license labels are published on DEV and MAIN (Change 0199). The release mechanism and repository license policy are accepted on MAIN. The first production model and version require an owner decision. Audit its third-party provenance before release.
