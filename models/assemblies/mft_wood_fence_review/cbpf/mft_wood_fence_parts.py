@@ -5,6 +5,11 @@ from cbpf import *
 STRIP_THICKNESS_MM = 18
 PROJECTION_MM = 12
 LOW_END_LENGTH_MM = 300
+RAIL_DEPTH_MM = 27
+RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
+M8_CLEARANCE_MM = 8.5
+M8_HEAD_MM = 16
+M8_CORE_MM = 6.8
 STOP_WIDTH_MM = 40
 FRONT_WALL_MM = 6
 REAR_WALL_MM = 8
@@ -22,15 +27,16 @@ class WoodStripStyle(Enum):
 
 @component
 class MFTWoodFenceStrip:
-    """Wood strip with its lower face level with the underside of the MDF."""
+    """Wood strip covering the side rail and the worktop edge."""
 
     length_mm = 1000
     worktop_thickness_mm = 18
     style = WoodStripStyle.REAR
 
     def build(self):
-        height_mm = self.worktop_thickness_mm + PROJECTION_MM
-        strip = Box(self.length_mm, STRIP_THICKNESS_MM, height_mm, anchor=BOTTOM)
+        height_mm = RAIL_DEPTH_MM + self.worktop_thickness_mm + PROJECTION_MM
+        strip = Box(self.length_mm, STRIP_THICKNESS_MM, height_mm,
+                    anchor=BOTTOM).move(z=-RAIL_DEPTH_MM)
         # The right end is flush with the MDF, leaving the saw guide flat.
         if self.style == WoodStripStyle.REAR:
             relief = Box(LOW_END_LENGTH_MM+1, STRIP_THICKNESS_MM+2,
@@ -38,17 +44,46 @@ class MFTWoodFenceStrip:
                 x=self.length_mm/2-LOW_END_LENGTH_MM/2+0.5,
                 z=self.worktop_thickness_mm)
             strip = strip - relief
-            stations, end_margin = (-1, -0.5, 0, 0.5, 1), 50
-        else:
-            stations, end_margin = (-1, 0, 1), 35
-        # Flush screws enter the outside face at the MDF mid-height.
-        for station in stations:
+        # M8 bolts engage channel nuts in the steel rail, not the MDF.
+        for x in mounting_stations(self.length_mm, self.style):
             strip = strip + CountersinkHole(
-                d=4.5, countersink_d=9, through_all=True,
+                d=M8_CLEARANCE_MM, countersink_d=M8_HEAD_MM, through_all=True,
                 direction=Vector(0, -1, 0),
-            ).at(station*(self.length_mm/2-end_margin), STRIP_THICKNESS_MM/2,
-                 self.worktop_thickness_mm/2)
+            ).at(x, STRIP_THICKNESS_MM/2, RAIL_CENTER_Z_MM)
         return strip
+
+
+def mounting_stations(length_mm, style):
+    """Keep the nominal mounting points outside the corner/seam supports."""
+    fractions = (-0.375, -0.225, 0, 0.225, 0.45)
+    if style == WoodStripStyle.FRONT:
+        fractions = (-0.325, -0.075)
+    return tuple(length_mm*fraction for fraction in fractions)
+
+
+@component
+class MFTWoodRailBolt:
+    """Nominal M8 flush bolt with simplified thread core in the channel nut."""
+
+    def build(self):
+        head = Cone(d=M8_HEAD_MM, top_d=8, h=4, axis=Vector(0, -1, 0)).move(
+            y=7, z=RAIL_CENTER_Z_MM)
+        shank = Cylinder(d=8, h=15.35, axis=Axis.Y).move(
+            y=-2.575, z=RAIL_CENTER_Z_MM)
+        core = Cylinder(d=M8_CORE_MM, h=5.1, axis=Axis.Y).move(
+            y=-12.7, z=RAIL_CENTER_Z_MM)
+        return head + shank + core
+
+
+@component
+class MFTWoodRailNut:
+    """Nominal slide-in M8 channel nut, behind both steel lips."""
+
+    def build(self):
+        nut = Box(20, 5, 20).move(y=-12.75, z=RAIL_CENTER_Z_MM)
+        bore = Cylinder(d=M8_CORE_MM, h=7, axis=Axis.Y).move(
+            y=-12.75, z=RAIL_CENTER_Z_MM)
+        return nut - bore
 
 
 @component
