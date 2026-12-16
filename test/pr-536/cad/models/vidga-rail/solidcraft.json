@@ -1,0 +1,187 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length_mm",
+        "expression": 1400.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "VidgaRail",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Opposed track section",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -7.5,
+            0
+          ],
+          [
+            -3.25,
+            0
+          ],
+          [
+            -3.25,
+            1.2
+          ],
+          [
+            -6.3,
+            1.2
+          ],
+          [
+            -6.3,
+            8.3
+          ],
+          [
+            6.3,
+            8.3
+          ],
+          [
+            6.3,
+            1.2
+          ],
+          [
+            3.25,
+            1.2
+          ],
+          [
+            3.25,
+            0
+          ],
+          [
+            7.5,
+            0
+          ],
+          [
+            7.5,
+            22
+          ],
+          [
+            4.0,
+            22
+          ],
+          [
+            4.0,
+            20.8
+          ],
+          [
+            6.3,
+            20.8
+          ],
+          [
+            6.3,
+            9.8
+          ],
+          [
+            -6.3,
+            9.8
+          ],
+          [
+            -6.3,
+            20.8
+          ],
+          [
+            -4.0,
+            20.8
+          ],
+          [
+            -4.0,
+            22
+          ],
+          [
+            -7.5,
+            22
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "negative",
+        "operation": "new",
+        "distance": "length_mm"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "Aluminium",
+        "density_g_cm3": 2.7,
+        "color": "#C4C8CB"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "material": "Aluminium"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}
