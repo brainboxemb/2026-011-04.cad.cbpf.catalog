@@ -123,3 +123,4 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Exact EXP candidate plan routing | [0117-exp-candidate-plan.md](0117-exp-candidate-plan.md) |
 | Independent CAD model release pilot | [0181-model-release-exp.md](0181-model-release-exp.md) |
 | Render and publish each website scope independently | [0194-independent-pages.md](0194-independent-pages.md) |
+| Notify MAIN after independent EXP rendering | [0198-exp-delivery-notification.md](0198-exp-delivery-notification.md) |
