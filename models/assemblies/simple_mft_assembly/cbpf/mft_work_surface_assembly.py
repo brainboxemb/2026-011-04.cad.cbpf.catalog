@@ -1,6 +1,6 @@
 """Original perforated board and its right extension."""
 from cbpf import *
-from mft_materials import MDF, STEEL, PETG
+from mft_materials import MDF
 import mft_dimensions as d
 from simple_mft import SimpleMFT
 from mft_right_extension import SimpleMFTRightExtension
@@ -13,9 +13,6 @@ class MFTWorkSurfaceAssembly:
     worktop_thickness_mm = 18
 
     def build(self):
-        self._work_surface()
-
-    def _work_surface(self):
         """Keep the original perforated top centered; extend only to the right."""
         SimpleMFT.with_material(MDF).instance(
             name="Worktop",

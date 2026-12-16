@@ -4,11 +4,20 @@ import tempfile
 import unittest
 
 from cad_model_pages.verify import (
-    PagesVerificationError, _extra_source_files, _metadata_for_variant, _source_metadata_by_id, read_build_plan, verify,
+    PagesVerificationError, _verify_no_family_variant_cards, _extra_source_files, _metadata_for_variant, _source_metadata_by_id, read_build_plan, verify,
 )
 
 
 class PagesVerifyTests(unittest.TestCase):
+    def test_family_variants_do_not_leak_into_top_level_catalogs(self):
+        html = ('<a class=cad-model-card href=/dev/models/owners/assemblies/mft/>MFT</a>'
+                '<a class=cad-model-card href=/dev/models/mounting-rail/>Generic rail</a>'
+                '<a href=/dev/models/fence/>Ordinary link</a>')
+        _verify_no_family_variant_cards(html, {"fence", "fence-stop"}, "components")
+        leaked = html + '<a class="cad-model-card" href="/dev/models/fence-stop/">Stop</a>'
+        with self.assertRaisesRegex(PagesVerificationError, "family child 'fence-stop'"):
+            _verify_no_family_variant_cards(leaked, {"fence", "fence-stop"}, "components")
+
     def test_pages_plan_accepts_each_public_scope_but_not_qualification(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

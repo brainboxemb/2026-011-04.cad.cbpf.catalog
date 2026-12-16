@@ -140,6 +140,18 @@ def _verify_generation_card(html: str, href: str, state: str) -> None:
         raise PagesVerificationError(f"{href}: expected generation card state {state!r}")
 
 
+def _verify_no_family_variant_cards(html: str, variant_ids: set[str], context: str) -> None:
+    """Only the physical owner's card belongs in the top-level catalog."""
+    cards = _GenerationCards()
+    cards.feed(html)
+    for variant_id in sorted(variant_ids):
+        href = f"/models/{variant_id}/"
+        if any(path.endswith(href) for path in cards.states):
+            raise PagesVerificationError(
+                f"{context}: family child {variant_id!r} appears as a separate catalog card"
+            )
+
+
 class _AnchorLinks(HTMLParser):
     """Read actual href attributes, including minified unquoted attributes."""
 
@@ -465,6 +477,15 @@ def verify(
             raise PagesVerificationError(
                 f"model catalog lacks section heading {heading!r}"
             )
+
+    family_variant_ids = {
+        variant_id
+        for variant_ids in source_ids_by_path.values()
+        if len(variant_ids) > 1
+        for variant_id in variant_ids
+    }
+    for context, html in (("home", home_html), ("catalog", catalog_html), *category_html.items()):
+        _verify_no_family_variant_cards(html, family_variant_ids, context)
 
     reserved_aliases = set(source_by_id) | set(section_by_id) | {"owners"}
     seen: set[str] = set()

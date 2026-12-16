@@ -1,6 +1,6 @@
 """Four support rails and their printed brackets."""
 from cbpf import *
-from mft_materials import MDF, STEEL, PETG
+from mft_materials import STEEL, PETG
 import mft_dimensions as d
 from mounting_rail_m8 import MountingRailM8
 from mft_rail_corner_bracket import MFTRailCornerBracket
