@@ -323,6 +323,22 @@ class SiteContractTests(unittest.TestCase):
         self.assertNotIn("cad_model_pages.publish", workflow)
         self.assertNotIn("actions/deploy-pages", workflow)
 
+    def test_exp_notifier_requests_only_exact_permanent_run(self):
+        workflow = yaml.safe_load((ROOT / ".github/workflows/pages.yml").read_text())
+        notify = workflow["jobs"]["notify-publisher"]
+        self.assertEqual(notify["needs"], "render")
+        self.assertEqual(notify["if"],
+                         "github.event_name == 'workflow_dispatch' && github.ref_name == 'exp'")
+        self.assertEqual(notify["permissions"], {"actions": "write"})
+        self.assertEqual(len(notify["steps"]), 1)
+        self.assertNotIn("uses", notify["steps"][0])
+        command = notify["steps"][0]["run"]
+        self.assertIn("gh workflow run pages-publish.yml", command)
+        self.assertIn("--ref main", command)
+        for arg in ('run="$GITHUB_RUN_ID"', 'attempt="$GITHUB_RUN_ATTEMPT"',
+                    'renderer="$GITHUB_SHA"'):
+            self.assertIn(arg, command)
+
     @unittest.skipIf((ROOT / ".github/workflows/pages.yml").exists(), "EXP only")
     def test_experiment_pages_render_without_publishing(self):
         workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
