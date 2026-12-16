@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Development candidate |
+| Status | Accepted on MAIN; website presentation superseded by Change 0199 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Expose the approved dual license without claiming rights over third-party designs |
 | Issue | [#492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) |
@@ -67,3 +67,13 @@ The structured policy is a summary, not a substitute for the license text. A fut
 ## Refresh after independent Pages cutover — 2026-12-16
 
 The first candidate #512 passed exact module CI 49640544342 and Hugo CI 49640543749, but predates independent Pages. Automatic release delivery is now accepted on MAIN via #513. The refresh starts from DEV `5073dc4544010162ae9efb6e6819f67acde0abf7`. Transfer the exact original license, release code, tests and partial. Apply only the original policy-data mount, template calls and Hugo test step to the current renderer. Preserve self-contained TEST downloads, read-only rendering and the trusted MAIN publisher. Run the existing Build, CI and Pages tests, actual Hugo license checks and the current matching-scope site verification. Permanent impact selection remains unchanged, including any CAD checks required by the release/build module changes. No real release, model source changes or new license terms. Exact refreshed verification remains pending.
+
+## Accepted delivery
+
+PR #527 integrated the policy on DEV. Ordinary DEV CI 49767802094,
+independent verification 49767818686 and Pages deployment 49769001473
+passed. MAIN promotion #528 passed all 79 catalog cases and merged as
+dcb45dfad94c3088d15b089be88ee956d01ea494. Permanent MAIN CI 49774787173
+and Pages deployment 49775793531 passed. Change 0199 subsequently replaces
+the long website panel with model-local compact labels; release policy and
+repository licensing remain unchanged. No production model release was made.
