@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Published on DEV; merged to MAIN; permanent MAIN publication pending |
+| Status | Accepted and published on DEV and MAIN |
 | Author | ChatGPT, at maintainer request, 2026-12-16 |
 | Decision | Keep the website focused on the physical model; keep software licensing in the repository |
 | Issue | #492 (license presentation); maintainer feedback on MFT and Mounting Rail M8 |
@@ -74,6 +74,6 @@ reference hardware.
 Promotion #532 reused the complete independent DEV proof. Its 79 baseline
 cases passed in 122.27 s (135.16 s total build pipeline). The MAIN merge
 `b2efe3ecfbdc70eb1af316d9755af13ce4f862e8` was accepted through /merge.
-Permanent MAIN run 49781654885 remains in progress at this checkpoint.
+Permanent MAIN run 49781654885 passed. The root publication receipt records the exact source and renderer `b2efe3ecfbdc70eb1af316d9755af13ce4f862e8` and successful Pages run 49782525584. The trusted publisher installed that scope.
 No geometry source, independent verification, or repository license scope
 changed.

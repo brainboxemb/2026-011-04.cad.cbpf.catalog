@@ -23,13 +23,11 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #501 / Change 0200: the nested MFT hierarchy passed 23/23 full candidate cases and TEST publication; #531 merged to DEV. Verify ordinary and independent DEV runs 49781759537 and 49781793678, the 23-target DEV site, and normal MAIN promotion. The existing physical geometry and 17 individual STL files are unchanged.
-
-- #492 / Change 0199: concise model descriptions and model-local license labels are published on DEV; #532 merged to MAIN. Confirm permanent MAIN CI and publication for b2efe3ec.
+- #501 / Changes 0200–0201: real nested MFT assemblies and removal of five former owner directories are accepted on DEV. All 23 MFT targets are published, with 17 unchanged part meshes. Complete MAIN promotion #534 and verify permanent MAIN and Pages. The maintainer reports that the hierarchy appears correct in SolidCraft.
 
 - #488 / #501: the MFT concept is published on DEV and MAIN (Changes 0178, 0192–0193). Remaining physical work is fit, fastening, longitudinal fence retention and actual blade clearance. CBPF #413 retains the separate true post-fold trim capability request. No manufacturing approval.
 
-- #492: the release mechanism and repository license policy are accepted on MAIN. The first production model and version require an owner decision. Audit its third-party provenance before release.
+- #492: concise model descriptions and model-local license labels are published on DEV and MAIN (Change 0199). The release mechanism and repository license policy are accepted on MAIN. The first production model and version require an owner decision. Audit its third-party provenance before release.
 
 - #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
 

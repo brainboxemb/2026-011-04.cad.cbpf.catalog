@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Full candidate passed, TEST published and DEV merged; permanent gates pending |
+| Status | Accepted on DEV and published; MAIN promotion in progress |
 | Author | ChatGPT, at maintainer request, 2026-12-16 |
 | Decision | Show real nested assemblies in SolidCraft and corresponding catalog groups |
 | Issue | #501; maintainer feedback on 2026-12-16 |
@@ -73,7 +73,25 @@ candidate tree (`456122653ec1fcbe6f8ad964cea33cbd269f44c2`).
 
 PR #531 merged through /merge as
 `103fd611091ee4c6d338310d1f91278d88dc16b6`. Ordinary DEV build
-49781759537 and independent DEV qualification 49781793678 are pending at
-this checkpoint. MAIN promotion and permanent Pages acceptance are not
-yet claimed. The owner accepted continued integration, not physical
-manufacture. Desktop interaction was not observed directly.
+49781759537 and independent DEV qualification 49781793678 passed.
+The maintainer subsequently confirmed that the hierarchy appears correct in
+SolidCraft. This is a user observation; the agent did not open the desktop
+application. Physical prototype acceptance remains open.
+
+## Permanent DEV checkpoint — 16 December 2026
+
+The published DEV family contains 23 model pages, with 23 SC files, 23 STEP
+files and 17 STL files at build revision `9e4e6b1482be120e0913e01255667a858360c986`.
+All 17 standalone part STEP and STL blobs match the preceding MAIN delivery.
+The full assembly measurement file contains 24 closed bodies. Its CAD command
+record shows nested component creation and occurrence paths for the support
+frame and fence. The exploded view evidence records restoration of the
+assembled state. The TEST review tree for #531 is absent.
+
+The published DEV receipt identifies model source `103fd611091ee4c6d338310d1f91278d88dc16b6`
+and renderer `e912ef38e7758a6a945b3f91d75701630276761b`. This is consistent
+with Change 0201: the source cleanup did not alter the active MFT tree.
+The latest ordinary and independent DEV gates passed (49782875908 and
+49782890297). MAIN promotion #534 was opened at the exact latter revision;
+full promotion run 49783598457 was still running when inspected. Do not mark
+MAIN acceptance before the actual promotion and permanent publication pass.
