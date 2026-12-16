@@ -94,7 +94,7 @@ owners' `reference/` directories without changing their bytes.
 See [manual.md](../manual.md) for import paths and reference ownership;
 do not duplicate those contracts here.
 
-MAIN has merged S138 via #410; stable publication verification is pending at this checkpoint. DEV S138 permanent ordinary and regression qualification and Pages passed. S139 / SolidCraft 0.61.0 is under qualification (#411 / Change 0133) with the same inventory. EXP separately retains S121 and one active case. TEST is retained historical output.
+MAIN has merged S138 via #410; stable publication verification is pending at this checkpoint. DEV S138 permanent ordinary and regression qualification and Pages passed. S139 / SolidCraft 0.61.0 is under qualification (#411 / Change 0133) with the same inventory. EXP separately retains S121 and one active case. TEST now contains independent active PR reviews; navigate via the title-based index.
 Three real internal geometry variants remain (short M8 stock and two patterned HUB75 representations).
 Latch diagnostic roots and obsolete MFT diagnostic roots have been retired.
 See [migration-history.md](../migration-history.md) for exact acceptance evidence. Issue #72 remains open for
@@ -151,7 +151,6 @@ Unmerged historical PRs and issues are linked in #1.
 
 ## Independent Pages publication
 
-- #514 / Changes 0195, 0197 and EXP 0198: independent publication and live review retirement are accepted on MAIN (#522). Only explicit retirement of the legacy rolling TEST files remains open. Keep the active PR-owned preview and both index files unchanged. MFT #502 remains a separate visual review; do not merge it without acceptance.
 - #517 / Change 0196: safe automatic source-branch cleanup is accepted. Decide separately whether to retire the two no-PR strict DEV ancestors and how to retain or dispose of the divergent historical branches. Do not delete these under the current policy.
 
 ## CI follow-up (#10)

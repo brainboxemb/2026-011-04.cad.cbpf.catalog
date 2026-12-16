@@ -71,4 +71,16 @@ Duplicate notifications must be harmless: existing receipt ordering and Git fres
 
 All listed runs completed successfully. The exact Git-tree comparison in #514 recorded 88 changed files for DEV, 18 for EXP and 88 for MAIN, with no sibling changes. Closing #519 removed its 44 files and changed only the two TEST index files outside its directory. MFT #502 retained subtree `768ddc39c13952f0708cd9391fcd63af83618fff` throughout.
 
-A subsequent read-only Git-tree inspection confirmed 260 files under test/pr-502 (including the receipt), one current indexed review, and 315 legacy files outside the review and the two index files. The legacy files total 14,601,507 bytes and remain untouched. Their retirement needs a separate explicit decision; it is not part of the successful closure proof. No CAD model or toolchain change was made. Active labor and elapsed work-block times for this follow-up are not inferred from run duration.
+A subsequent read-only Git-tree inspection confirmed 260 files under test/pr-502 (including the receipt), one current indexed review, and 315 legacy files outside the review and the two index files. At that checkpoint, the 14,601,507 legacy bytes remained untouched. Their later one-time retirement is recorded in Change 0195; it is not part of the closure proof. No CAD model or toolchain change was made. Active labor and elapsed work-block times for this follow-up are not inferred from run duration.
+
+## Additional live regression — 2026-12-16
+
+Diagnostic #524 used one existing Bolted Flange variant without changing accepted source or requirements. The first fixture changed only a temporary expected volume. The second fixture deliberately failed before generating geometry. Neither fixture was merged.
+
+| Scenario | Exact candidate | CI | Trusted publisher | Successful deployment |
+| --- | --- | --- | --- | --- |
+| Verification fails; current preview | `ae7d61165f2fc5fe42aba9334134b03f25afa449` | 49755934678 | 49756211225 | 49756325736 |
+| Generation fails; stale preview | `defe8f2f9f32f5ab03f23e05e30b9c0bf9e450fb` | 49756391468 | 49756667790 | 49756796779 |
+| Close diagnostic | same head, unmerged | lifecycle 49757080846 | 49757104755 | 49757162643 |
+
+Both CAD CI runs failed as intended and both read-only renderer jobs passed. The published plan and HTML distinguished current and earlier geometry, with exact source and run links. All four CAD artifact blobs and modes were identical between previews. Closing the diagnostic removed only 44 files in its review and changed the two index files. The MFT review subtree remained unchanged. Earlier multi-variant and drawing proof remains in #453; this diagnostic did not repeat it. Issues #453 and #465 were closed.

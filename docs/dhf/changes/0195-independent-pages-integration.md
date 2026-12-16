@@ -62,7 +62,7 @@ Keep the legacy writer active until the new producer and trusted publisher pass 
 - [x] Controlled live cutover and publication (Change 0197).
 - [x] Live TEST index and independent review cleanup (Change 0197).
 - [ ] MFT visual review, tracked separately in #502.
-- [ ] Explicit retirement of legacy rolling TEST files; no automatic deletion.
+- [x] One-time retirement of the superseded rolling TEST files; history retained.
 
 ## Maintainer clarification — 2026-12-16
 
@@ -143,3 +143,16 @@ Normal PR CI 49737379987 produced exact TEST artifact 16970639579 (43 site files
 ## Live acceptance — 2026-12-16
 
 DEV #516 merged at `c81644240c3c788fe502f53caae4b1282850fba8` and MAIN #513 at `0b23f39cfaa6167be7518147bd9864a76258e93e`. The first live TEST deployment succeeded. The permanent delivery and review closure defects were corrected in Changes 0197 (DEV and MAIN) and 0198 (EXP). See [0197](0197-pages-delivery-repair.md) for the exact acceptance evidence. The MFT geometry and its acceptance remain independent of this infrastructure change.
+
+## Legacy TEST retirement — 2026-12-16
+
+The independent review route replaced the old rolling site and durable TEST build. Diagnostic #524 confirmed that a failed verification publishes current geometry and that a failed build retains the previous geometry with its actual source. Both reviews were deployed, then the diagnostic was closed without merging. The trusted publisher removed only its 44 review files and updated the two index files. See [Change 0197](0197-pages-delivery-repair.md) for run evidence.
+
+The maintainer requested continued work after the generated-data cleanup proposal. This was taken as authorization for a one-time generated-data retirement, not deletion of source branches. The replacement and both exact generated heads were verified before a non-force update. Each cleanup commit is a direct child of the old head; all historical files remain reachable from that parent.
+
+| Generated branch | Old head | New head | Removed files | Removed bytes |
+| --- | --- | --- | ---: | ---: |
+| build | `586a57e37281c5a18d9413cd6aa432f4561246bd` | `988880a3fc232a24d92d48e291133b72d104077c` | 858 | 137,128,314 |
+| gh-pages | `d5a6e8e096ad5284f053380ab0c2735310462858` | `6ef62e90127183357023c848c0750c5a04eae157` | 315 | 14,601,507 |
+
+The recursive comparison found zero added files and zero changed retained blobs or modes in either branch. The current website TEST tree contains only `index.html`, `reviews.json` and `pr-502/`; the latter retains tree `768ddc39c13952f0708cd9391fcd63af83618fff`. The generated build tree contains only main, dev and exp. The exact Pages deployment [49758063756](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49758063756) succeeded. Old rolling links no longer resolve; use `/test/` to navigate current reviews. This removes bytes from current trees, not from Git history. Do not force-push or add legacy deletion to normal review cleanup. Restore only the affected historical paths in a new commit if needed.
