@@ -64,3 +64,11 @@ Keep the legacy writer active until the new producer and trusted publisher pass 
 ## Maintainer clarification — 2026-12-16
 
 The TEST root must list active published reviews by model or PR title. A PR number is an internal directory identifier, not a navigation requirement. Closing or merging a PR must remove its preview and index entry independently of source branch cleanup. The first implementation builds the index from trusted PR metadata and publisher receipts; wiring and live checks remain open.
+
+## First DEV checkpoint
+
+Candidate c91888ed passed regular CI 49734553106 and Pages 49734553235. The
+TEST index and receipt-owned deletion are tested locally. Add the separate
+permanent renderer that reads only its requested scope and keeps release
+metadata. The DEV candidate workflow checks out only build/dev and uploads
+a package without live publication. The old live publisher is unchanged.
