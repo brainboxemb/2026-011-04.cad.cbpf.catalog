@@ -149,6 +149,10 @@ Unmerged historical PRs and issues are linked in #1.
   the historical SCPF catalog unchanged. Review genuine upstream blockers in
   existing issues before creating new ones. Do not activate unqualified owners.
 
+## Independent Pages publication
+
+- #514 / Change 0195: transfer the qualified EXP pilot #515 (0194) onto DEV. Render branch-local packages and independent PR reviews. Keep the live publisher unchanged until the integration and cutover gates pass. MFT #502 remains a separate model review. TEST must have a title-based index, remove closed reviews, and reconcile missed cleanup events. Source-branch cleanup remains a separate operation with exact-head protection.
+
 ## CI follow-up (#10)
 
 - Define SMART design requirements and distinguish initial qualification from

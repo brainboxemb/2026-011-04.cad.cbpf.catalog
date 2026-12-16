@@ -6,6 +6,7 @@
 {{ $native := index $build "native" }}
 {{ $pngPath := index $native "png" }}
 {{ $rawBase := printf "https://raw.githubusercontent.com/%s/%s/%s/" site.Params.cadSourceRepository site.Params.buildRef site.Params.buildScope }}
+{{ with site.Params.reviewAssets }}{{ $rawBase = . }}{{ end }}
 {{ $isOwner := eq $page.Params.cadOwnerIndex true }}
 {{ $generation := partial "cad/generation-state.html" $build }}
 {{ if $isOwner }}

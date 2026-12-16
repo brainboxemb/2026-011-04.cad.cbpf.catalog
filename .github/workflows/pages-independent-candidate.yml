@@ -1,0 +1,93 @@
+name: Independent Pages candidate
+
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - ".github/workflows/pages-independent-candidate.yml"
+      - "modules/pages/**"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out candidate renderer
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out only durable DEV scope
+        uses: actions/checkout@v7
+        with:
+          ref: build
+          path: build/generated
+          fetch-depth: 1
+          sparse-checkout: dev
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - run: python -m pip install PyYAML==6.0.2
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+
+      - name: Render independent DEV candidate package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/pages/src
+          RENDERER: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          python -m cad_model_pages.scope_render
+          --build-root build/generated
+          --destination build/pages/independent-dev
+          --scope dev --renderer "$RENDERER"
+          --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          --source-repository "${{ github.repository }}"
+
+      - name: Retain static candidate package
+        uses: actions/upload-artifact@v7
+        with:
+          name: independent-dev-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/pages/independent-dev/
+          if-no-files-found: error
+
+  receiver:
+    name: Verify the actual TEST artifact without publishing
+    # The integration pilot explicitly requests TEST; ordinary Pages PRs need not.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'issue/514-pages-integration'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - name: Check out candidate receiver
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Authenticate and verify actual ordinary CI package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/pages/src
+          REVIEW: ${{ github.event.pull_request.number }}
+          RENDERER: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          python -m cad_model_pages.scope_receiver_pilot
+          --repository "$GITHUB_REPOSITORY" --renderer "$RENDERER" --review "$REVIEW"

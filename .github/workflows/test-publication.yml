@@ -1,116 +1,29 @@
-name: TEST publication
-# Publish completed TEST review output without executing CAD again.
-run-name: ${{ format('Publish TEST from CI {0}', github.event.workflow_run.id) }}
-
+name: TEST review lifecycle
+# No candidate checkout or publication permissions. MAIN owns all writes.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  pull_request_target:
+    branches: [dev]
+    types: [closed, reopened, synchronize, edited]
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
-  # The default-branch workflow consumes data from read-only PR CI.
-  publish-test:
-    name: test-output
-    if: >-
-      github.event_name == 'workflow_run' &&
-      github.ref == 'refs/heads/main' &&
-      github.event.workflow_run.event == 'pull_request' &&
-      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure') &&
-      github.event.workflow_run.head_repository.full_name == github.repository
+  notify:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    concurrency:
-      # Ordinary CI on another branch must not cancel a queued TEST review.
-      # The publisher checks global review order and retries conflicting Git pushes.
-      group: cad-test-output-${{ github.event.workflow_run.head_branch }}
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      actions: write
-      pull-requests: read
     steps:
-      - name: Check out stable publisher
+      - name: Check out accepted MAIN
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.sha }}
-          path: source-main
-          fetch-depth: 0
-          persist-credentials: true
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - run: python -m pip install PyYAML==6.0.2
-
-      - name: Resolve completed TEST request
-        id: review
-        working-directory: source-main
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: modules/test-publication/src:modules/ci/src:modules/build/src
-          REVIEW_RUN: ${{ github.event.workflow_run.id }}
-          REVIEW_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
-          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: >-
-          python -m cad_model_test_publication completed-run
-          --run "$REVIEW_RUN" --attempt "$REVIEW_ATTEMPT"
-          --sha "$SOURCE_SHA" >> "$GITHUB_OUTPUT"
-
-      - name: Check out exact candidate source
-        if: steps.review.outputs.enabled == 'true'
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ steps.review.outputs.source_sha }}
-          path: source-pr
-          fetch-depth: 1
+          ref: main
           persist-credentials: false
 
-      - name: Download exact rolling test artifact
-        if: steps.review.outputs.enabled == 'true'
-        uses: actions/download-artifact@v7
-        with:
-          artifact-ids: ${{ steps.review.outputs.artifact_id }}
-          run-id: ${{ steps.review.outputs.run_id }}
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          path: review-artifact
-
-      - name: Validate and stage the candidate
-        if: steps.review.outputs.enabled == 'true'
-        working-directory: source-main
-        env:
-          PYTHONPATH: modules/test-publication/src:modules/ci/src:modules/build/src
-          SOURCE_REF: ${{ steps.review.outputs.source_ref }}
-          SOURCE_SHA: ${{ steps.review.outputs.source_sha }}
-        run: >-
-          python -m cad_model_test_publication stage-review-candidate
-          --candidate-repo ../source-pr --artifact ../review-artifact
-          --branch "$SOURCE_REF" --sha "$SOURCE_SHA"
-
-      - name: Publish rolling test scope
-        if: steps.review.outputs.enabled == 'true'
-        working-directory: source-main
-        env:
-          PYTHONPATH: modules/build/src
-          SOURCE_REF: ${{ steps.review.outputs.source_ref }}
-        run: >-
-          python -m cad_model_build.publish
-          --repo ../source-pr
-          --publisher-repo .
-          --namespace test
-          --source-ref "$SOURCE_REF"
-          --source-sha "${{ steps.review.outputs.source_sha }}"
-          --review-run-id "${{ steps.review.outputs.run_id }}"
-          --review-run-number "${{ steps.review.outputs.run_number }}"
-          --review-run-attempt "${{ steps.review.outputs.run_attempt }}"
-          --full
-
-      - name: Dispatch Pages
-        if: success() && steps.review.outputs.enabled == 'true'
-        working-directory: source-main
+      - name: Request index reconciliation after review change
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
+        run: |
+          if git cat-file -e HEAD:.github/workflows/pages-publish.yml; then
+            gh workflow run pages-publish.yml --ref main -f mode=reconcile-test
+          fi
