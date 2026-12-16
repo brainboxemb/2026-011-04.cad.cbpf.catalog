@@ -1,0 +1,86 @@
+status: concept
+maturity: low
+license: null
+purpose: [example]
+section: assemblies
+group: mft
+priority: 25
+title: MFT Wooden Fence Review
+tagline: Two edge-mounted wooden strips and a sliding stop
+description: >
+  Simple wooden strips bolt to the existing front and rear steel rails
+  using ordinary M8 channel nuts. A printed saddle slides along the rear strip and locks
+  with a rear M6 screw. The rear strip steps down to the worktop datum
+  under the Festool saw guide. A stepped front support is centered under the opposite end of
+  the guide. Both raised left shoulders locate the same guide edge. Actual blade clearance and physical fit
+  remain to be checked.
+parameters: 1000 mm rear strip; 250 mm front support; interchangeable 6–22 mm guide spacers
+variant_groups:
+  - title: Wooden fence
+    variants: [mft-wood-fence-installed, mft-wood-fence-review, mft-wood-stop-assembly, mft-wood-rear-strip, mft-wood-front-strip, mft-wood-stop, mft-wood-stop-screw]
+  - title: Interchangeable guide spacers
+    variants: [mft-wood-guide-spacer-6, mft-wood-guide-spacer-12, mft-wood-guide-spacer-15, mft-wood-guide-spacer-18, mft-wood-guide-spacer-22]
+variants:
+  mft-wood-fence-installed:
+    title: MFT with Wooden Fence
+    parameters: 1000 x 555 mm work surface; 18 mm nominal MDF; 800 mm guide; 18 mm removable spacers
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+    extra_views:
+      title: Guide clearance and stop
+      items:
+        - kind: build
+          src: guide-detail.png
+          alt: Guide crossing the lowered rear strip
+          caption: The loose wooden spacer raises the guide by the selected stock thickness.
+        - kind: build
+          src: front-guide-detail.png
+          alt: Front guide support with left locating shoulder
+          caption: The removable stepped spacer locates and supports the guide.
+        - kind: build
+          src: rear-detail.png
+          alt: Rear stop and screw
+          caption: The stop slides along the raised section.
+  mft-wood-fence-review:
+    title: Wooden Fence Assembly
+    parameters: 1000 mm rear strip; 250 mm front support; 18 mm thickness; M8 rail mount
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-stop-assembly:
+    title: Adjustable Stop Assembly
+    parameters: 40 mm wide saddle; M6 rear clamp screw
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-rear-strip:
+    title: Rear Wooden Strip
+    parameters: 1000 x 18 mm; 57/45 mm height; five M8 holes
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-front-strip:
+    title: Front Guide Support
+    parameters: 250 x 18 x 45 mm; flush base; two M8 holes
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-stop:
+    title: Printed Stop Block
+    parameters: 40 mm wide; 18.5 mm slot; 5.2 mm tap pilot
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-stop-screw:
+    title: M6 Clamp Screw
+    parameters: M6 nominal screw; 22 mm knob; thread core only
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-guide-spacer-6:
+    title: Guide Spacer 6 mm
+    parameters: 250 x 18 mm; 6 mm bearing height; 18 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-spacer-12:
+    title: Guide Spacer 12 mm
+    parameters: 250 x 18 mm; 12 mm bearing height; 24 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-spacer-15:
+    title: Guide Spacer 15 mm
+    parameters: 250 x 18 mm; 15 mm bearing height; 27 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-spacer-18:
+    title: Guide Spacer 18 mm
+    parameters: 250 x 18 mm; 18 mm bearing height; 30 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-spacer-22:
+    title: Guide Spacer 22 mm
+    parameters: 250 x 18 mm; 22 mm bearing height; 34 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]

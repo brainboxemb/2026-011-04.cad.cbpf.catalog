@@ -14,14 +14,16 @@ description: >
   under the Festool saw guide. A stepped front support is centered under the opposite end of
   the guide. Both raised left shoulders locate the same guide edge. Actual blade clearance and physical fit
   remain to be checked.
-parameters: 1000 mm rear strip; 250 mm front support; 12 mm projection above the worktop
+parameters: 1000 mm rear strip; 250 mm front support; interchangeable 6–22 mm guide spacers
 variant_groups:
   - title: Wooden fence
     variants: [mft-wood-fence-installed, mft-wood-fence-review, mft-wood-stop-assembly, mft-wood-rear-strip, mft-wood-front-strip, mft-wood-stop, mft-wood-stop-screw]
+  - title: Interchangeable guide spacers
+    variants: [mft-wood-guide-spacer-6, mft-wood-guide-spacer-12, mft-wood-guide-spacer-15, mft-wood-guide-spacer-18, mft-wood-guide-spacer-22]
 variants:
   mft-wood-fence-installed:
     title: MFT with Wooden Fence
-    parameters: 1000 x 555 mm work surface; 18 mm nominal MDF; 800 mm guide; stepped rear fence
+    parameters: 1000 x 555 mm work surface; 18 mm nominal MDF; 800 mm guide; 18 mm removable spacers
     source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
     extra_views:
       title: Guide clearance and stop
@@ -29,11 +31,11 @@ variants:
         - kind: build
           src: guide-detail.png
           alt: Guide crossing the lowered rear strip
-          caption: The guide rests at the MDF datum. The wooden strip bolts into the lower steel rail.
+          caption: The loose wooden spacer raises the guide by the selected stock thickness.
         - kind: build
           src: front-guide-detail.png
           alt: Front guide support with left locating shoulder
-          caption: The left shoulder locates the guide and the lowered section supports it.
+          caption: The removable stepped spacer locates and supports the guide.
         - kind: build
           src: rear-detail.png
           alt: Rear stop and screw
@@ -52,7 +54,7 @@ variants:
     source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
   mft-wood-front-strip:
     title: Front Guide Support
-    parameters: 250 x 18 mm; 57/45 mm stepped height; two M8 holes
+    parameters: 250 x 18 x 45 mm; flush base; two M8 holes
     source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
   mft-wood-stop:
     title: Printed Stop Block
@@ -62,3 +64,23 @@ variants:
     title: M6 Clamp Screw
     parameters: M6 nominal screw; 22 mm knob; thread core only
     source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-guide-spacer-6:
+    title: Guide Spacer 6 mm
+    parameters: 250 x 18 mm; 6 mm bearing height; 18 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-spacer-12:
+    title: Guide Spacer 12 mm
+    parameters: 250 x 18 mm; 12 mm bearing height; 24 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-spacer-15:
+    title: Guide Spacer 15 mm
+    parameters: 250 x 18 mm; 15 mm bearing height; 27 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-spacer-18:
+    title: Guide Spacer 18 mm
+    parameters: 250 x 18 mm; 18 mm bearing height; 30 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-spacer-22:
+    title: Guide Spacer 22 mm
+    parameters: 250 x 18 mm; 22 mm bearing height; 34 mm shoulder height
+    source_files: [cbpf/mft_wood_fence_parts.py]

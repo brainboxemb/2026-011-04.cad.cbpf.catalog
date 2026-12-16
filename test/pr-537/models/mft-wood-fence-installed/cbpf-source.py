@@ -12,19 +12,21 @@ import mft_dimensions as d
 class MFTWoodFenceInstalledReview:
     worktop_thickness_mm = 18
     guide_rail_length_mm = 800
+    workpiece_thickness_mm = 18
 
     def build(self):
         MFTWorkSurfaceAssembly.instance(name="Work surface",
             worktop_thickness_mm=self.worktop_thickness_mm).at()
         MFTSupportFrameAssembly.instance(name="Support frame").at()
         MFTWoodFenceAssembly.instance(name="Wooden fence",
-            worktop_thickness_mm=self.worktop_thickness_mm).at()
-        # The lowered rear strip and bare MDF share the guide's bottom datum.
+            worktop_thickness_mm=self.worktop_thickness_mm,
+            workpiece_thickness_mm=self.workpiece_thickness_mm).at()
+        # The guide is supported at the same height as the selected stock.
         GuideRail.with_material(ALUMINIUM).instance(
             name="Guide rail", profile=GuideRailProfile.FESTOOL,
             length_mm=self.guide_rail_length_mm,
         ).at(x=d.GUIDE_CENTER_X_MM-d.FESTOOL_WIDTH_MM/2,
-             z=self.worktop_thickness_mm)
+             z=self.worktop_thickness_mm+self.workpiece_thickness_mm)
 
 
 model = MFTWoodFenceInstalledReview()

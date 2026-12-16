@@ -1,0 +1,71 @@
+schema: 1
+id: mft-wood-fence-review
+builder: forge
+process: false
+dependencies: [simple-mft-assembly]
+variants:
+  - id: mft-wood-fence-installed
+    source: cbpf/installed.py
+    artifacts: []
+    snapshot:
+      camera:
+        target: [90, 0, 0]
+        yaw: -0.65
+        pitch: 0.55
+        distance: 1250
+        fov: 0
+    snapshots:
+      - name: rear-detail.png
+        camera:
+          target: [-100, 285, 25]
+          yaw: 2.35
+          pitch: 0.40
+          distance: 220
+          fov: 0
+      - name: guide-detail.png
+        camera:
+          target: [405, 275, 20]
+          yaw: 2.35
+          pitch: 0.55
+          distance: 440
+          fov: 0
+      - name: front-guide-detail.png
+        camera:
+          target: [414, -278, 10]
+          yaw: -0.65
+          pitch: 0.45
+          distance: 440
+          fov: 0
+  - id: mft-wood-fence-review
+    source: cbpf/model.py
+    artifacts: []
+  - id: mft-wood-stop-assembly
+    source: cbpf/stop_assembly.py
+    artifacts: []
+  - id: mft-wood-rear-strip
+    source: cbpf/parts/rear_strip.py
+    artifacts: []
+  - id: mft-wood-front-strip
+    source: cbpf/parts/front_strip.py
+    artifacts: []
+  - id: mft-wood-stop
+    source: cbpf/parts/stop.py
+    artifacts: [stl]
+  - id: mft-wood-stop-screw
+    source: cbpf/parts/screw.py
+    artifacts: []
+  - id: mft-wood-guide-spacer-6
+    source: cbpf/parts/guide_spacer_6.py
+    artifacts: []
+  - id: mft-wood-guide-spacer-12
+    source: cbpf/parts/guide_spacer_12.py
+    artifacts: []
+  - id: mft-wood-guide-spacer-15
+    source: cbpf/parts/guide_spacer_15.py
+    artifacts: []
+  - id: mft-wood-guide-spacer-18
+    source: cbpf/parts/guide_spacer_18.py
+    artifacts: []
+  - id: mft-wood-guide-spacer-22
+    source: cbpf/parts/guide_spacer_22.py
+    artifacts: []
