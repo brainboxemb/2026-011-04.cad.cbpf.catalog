@@ -17,7 +17,7 @@ class WorkflowBoundaryTests(unittest.TestCase):
         jobs = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())["jobs"]
         dispatch = next(s for s in jobs["build"]["steps"] if s.get("name") == "Dispatch Pages")
         self.assertEqual(dispatch["if"], "success()")
-        self.assertEqual(dispatch["run"], "gh workflow run pages.yml --ref main")
+        self.assertEqual(dispatch["run"], "python -m cad_model_ci.workflow dispatch-pages")
         self.assertIn("github.event_name != 'pull_request'", jobs["build"]["if"])
         self.assertIn("inputs.mode != 'qualification'", jobs["build"]["if"])
         for branch in ("main", "dev", "exp"):
@@ -29,8 +29,10 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertFalse(any(s.get("name", "").startswith("Refuse stable promotion")
                              for s in jobs["verify"]["steps"]))
         pages = yaml.safe_load(Path(".github/workflows/pages.yml").read_text())
-        self.assertEqual(pages["jobs"]["assemble"]["if"],
-                         "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'")
+        self.assertEqual(pages["jobs"]["render"]["name"], "pages-render")
+        for branch in ("main", "dev", "exp"):
+            self.assertIn(f"github.ref_name == '{branch}'", pages["jobs"]["render"]["if"])
+        self.assertNotIn("permissions", pages["jobs"]["render"])
         self.assertEqual(pages["jobs"]["verify"]["if"], "github.event_name == 'pull_request'")
         self.assertEqual(pages["jobs"]["verify"].get("permissions", pages["permissions"]),
                          {"contents": "read"})
@@ -64,8 +66,24 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertIn("contents: write", text)
         self.assertIn("python -m cad_model_build.publish", text)
         self.assertIn("PYTHONPATH: modules/build/src", text)
-        self.assertNotIn("cad_model_pages", text)
-        self.assertNotIn("actions-hugo", text)
+        import yaml
+        jobs = yaml.safe_load(text)["jobs"]
+        for name in ("verify", "build", "qualification"):
+            self.assertNotIn("cad_model_pages", str(jobs[name]))
+            self.assertNotIn("actions-hugo", str(jobs[name]))
+        review = jobs["pages-review"]
+        self.assertEqual(review["permissions"], {"contents": "read"})
+        self.assertEqual(review["needs"], "verify")
+        self.assertIn("always()", review["if"])
+        self.assertIn("!cancelled()", review["if"])
+        self.assertIn("needs.verify.outputs.test_enabled == 'true'", review["if"])
+        self.assertIn("github.base_ref == 'dev'", review["if"])
+        self.assertIn("cad_model_pages.scope_review", str(review["steps"]))
+        self.assertNotIn("cad_model_pages.scope_publish", str(review["steps"]))
+        self.assertEqual(jobs["verify"]["outputs"]["test_enabled"],
+                         "${{ steps.test-output.outputs.enabled }}")
+        upload = next(s for s in review["steps"] if s.get("name") == "Upload static Pages package")
+        self.assertIn("cad-pages-v1-test-pr-", upload["with"]["name"])
         self.assertNotIn("deploy-pages", text)
 
     def test_pr_exact_head_checkout_fetches_history_only_for_promotion(self):
@@ -93,12 +111,15 @@ class WorkflowBoundaryTests(unittest.TestCase):
             ci,
         )
         self.assertIn("actions: write", ci)
-        self.assertIn("gh workflow run pages.yml --ref main", ci)
+        self.assertIn("python -m cad_model_ci.workflow dispatch-pages", ci)
         self.assertIn("workflow_dispatch:", pages)
         self.assertNotIn("workflow_run:", pages)
         self.assertIn("peaceiris/actions-hugo@v3", pages)
-        self.assertIn("python -m cad_model_pages.publish", pages)
-        self.assertIn("--repo source-main", pages)
+        self.assertIn("python -m cad_model_pages.scope_render", pages)
+        self.assertNotIn("contents: write", pages)
+        publisher = Path(".github/workflows/pages-publish.yml").read_text(encoding="utf-8")
+        self.assertIn("cad_model_pages.scope_publish", publisher)
+        self.assertNotIn("actions-hugo", publisher)
         self.assertNotIn("actions/deploy-pages", pages)
         self.assertNotIn("github-pages", pages)
 
