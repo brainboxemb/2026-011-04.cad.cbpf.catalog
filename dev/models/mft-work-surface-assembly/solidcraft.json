@@ -1,0 +1,605 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "worktop_thickness_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTWorkSurfaceAssembly",
+        "parent": 0,
+        "activate": true,
+        "grounded": false
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "SimpleMFT",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 805.0,
+        "width": 555.0,
+        "height": "worktop_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-(worktop_thickness_mm * 0.5)))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box",
+        "edges": [
+          {
+            "body": "Box",
+            "index": 4
+          },
+          {
+            "body": "Box",
+            "index": 6
+          },
+          {
+            "body": "Box",
+            "index": 8
+          },
+          {
+            "body": "Box",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 20.0
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane1",
+        "base": {
+          "origin": [
+            -304.0,
+            -228.0,
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Dog hole section",
+        "plane": 7
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            10.0,
+            0
+          ],
+          [
+            10.0,
+            "(worktop_thickness_mm - 1 mm)"
+          ],
+          [
+            11.0,
+            "((worktop_thickness_mm - 1 mm) + 1 mm)"
+          ],
+          [
+            0.0,
+            "((worktop_thickness_mm - 1 mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": 8,
+        "axis": {
+          "origin": [
+            -304.0,
+            -228.0,
+            0.0
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "angle": 360.0,
+        "operation": "cut",
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 9
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 9,
+        "spacing1": 76,
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "count2": 7,
+        "spacing2": 76,
+        "dir2": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "alignment2": "right",
+        "reversed2": false,
+        "skip": [
+          8,
+          14,
+          16,
+          20,
+          24,
+          25,
+          26,
+          31,
+          32,
+          33,
+          38,
+          39,
+          40,
+          44,
+          48,
+          50,
+          56
+        ],
+        "features": [
+          "Revolve1"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Clamp slot",
+        "plane": {
+          "face": [
+            359.9290907666177,
+            0.8221845461701084,
+            18.0
+          ],
+          "body": "Box",
+          "index": 3
+        },
+        "project_edges": false
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            76,
+            76
+          ],
+          "p1": [
+            132.5685424949238,
+            132.5685424949238
+          ],
+          "width": 24.0,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 24.0,
+          "length": 80.0
+        },
+        "locate": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 11
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 11,
+        "direction": "negative",
+        "operation": "cut",
+        "through_all": true,
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 12
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box",
+        "edges": [
+          {
+            "body": "Box",
+            "index": 116
+          },
+          {
+            "body": "Box",
+            "index": 117
+          },
+          {
+            "body": "Box",
+            "index": 118
+          },
+          {
+            "body": "Box",
+            "index": 119
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 13
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": 134.96046148071045,
+        "dir1": [
+          0.7071067811865475,
+          0.7071067811865475,
+          0.0
+        ],
+        "features": [
+          "Extrude1",
+          "Chamfer2"
+        ]
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 14
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "features": [
+          "Extrude1",
+          "Chamfer2",
+          "RectangularPattern2"
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 15
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "features": [
+          "Extrude1",
+          "Chamfer2",
+          "RectangularPattern2",
+          "Mirror1"
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "MDF",
+        "density_g_cm3": 0.7,
+        "color": "#C8A46A"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "material": "MDF"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "SimpleMFTRightExtension",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 195.0,
+        "width": 555.0,
+        "height": "worktop_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-(worktop_thickness_mm * 0.5)))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "MDF"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "material": "MDF"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 4,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 18,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            500.0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
+    },
+    {
+      "command": "assembly.mass_properties",
+      "params": {
+        "every_placement": true
+      }
+    },
+    {
+      "command": "inspect.interference",
+      "params": {
+        "budget_s": 120
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    }
+  ]
+}
