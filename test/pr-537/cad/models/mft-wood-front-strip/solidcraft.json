@@ -10,7 +10,7 @@
       "command": "parameters.add",
       "params": {
         "name": "length_mm",
-        "expression": 300.0,
+        "expression": 200.0,
         "unit": "mm"
       }
     },
@@ -35,35 +35,74 @@
       "params": {
         "length": "length_mm",
         "width": 18.0,
-        "height": "(worktop_thickness_mm + 12 mm)",
+        "height": "((27 mm + worktop_thickness_mm) + 12 mm)",
         "operation": "new",
         "center": [
           0.0,
           0.0,
-          "(-(-((worktop_thickness_mm + 12 mm) * 0.5)))"
+          "(-27 mm + (-(-(((27 mm + worktop_thickness_mm) + 12 mm) * 0.5))))"
         ],
         "body_name": "Box"
       }
     },
     {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 1.5,
+        "height": 14.0,
+        "operation": "new",
+        "corner": [
+          -5.0,
+          -0.75,
+          -7.0
+        ],
+        "body_name": "Box2"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box2"
+        ],
+        "translate": [
+          "((length_mm / 2) - 20 mm)",
+          -9.25,
+          -13.5
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Box2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
       "command": "solid.hole",
       "params": {
         "targets": [
           "Box"
         ],
         "position": [
-          "(-1 * ((length_mm / 2) - 50 mm))",
+          "(length_mm * -0.325)",
           9.0,
-          "(worktop_thickness_mm / 2)"
+          -13.5
         ],
         "direction": [
           0.0,
           -1.0,
           0.0
         ],
-        "diameter": 4.5,
+        "diameter": 8.5,
         "type": "countersink",
-        "cs_diameter": 9.0,
+        "cs_diameter": 16.0,
         "cs_angle": 90.0
       }
     },
@@ -74,84 +113,18 @@
           "Box"
         ],
         "position": [
-          "(-0.5 * ((length_mm / 2) - 50 mm))",
+          "(length_mm * -0.075)",
           9.0,
-          "(worktop_thickness_mm / 2)"
+          -13.5
         ],
         "direction": [
           0.0,
           -1.0,
           0.0
         ],
-        "diameter": 4.5,
+        "diameter": 8.5,
         "type": "countersink",
-        "cs_diameter": 9.0,
-        "cs_angle": 90.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Box"
-        ],
-        "position": [
-          "(0 * ((length_mm / 2) - 50 mm))",
-          9.0,
-          "(worktop_thickness_mm / 2)"
-        ],
-        "direction": [
-          0.0,
-          -1.0,
-          0.0
-        ],
-        "diameter": 4.5,
-        "type": "countersink",
-        "cs_diameter": 9.0,
-        "cs_angle": 90.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Box"
-        ],
-        "position": [
-          "(0.5 * ((length_mm / 2) - 50 mm))",
-          9.0,
-          "(worktop_thickness_mm / 2)"
-        ],
-        "direction": [
-          0.0,
-          -1.0,
-          0.0
-        ],
-        "diameter": 4.5,
-        "type": "countersink",
-        "cs_diameter": 9.0,
-        "cs_angle": 90.0
-      }
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Box"
-        ],
-        "position": [
-          "(1 * ((length_mm / 2) - 50 mm))",
-          9.0,
-          "(worktop_thickness_mm / 2)"
-        ],
-        "direction": [
-          0.0,
-          -1.0,
-          0.0
-        ],
-        "diameter": 4.5,
-        "type": "countersink",
-        "cs_diameter": 9.0,
+        "cs_diameter": 16.0,
         "cs_angle": 90.0
       }
     },

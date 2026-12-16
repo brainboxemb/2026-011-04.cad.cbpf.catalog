@@ -8,21 +8,34 @@ priority: 25
 title: MFT Wooden Fence Review
 tagline: Two edge-mounted wooden strips and a sliding stop
 description: >
-  Simple wooden strips screw directly to the front and rear edges of
-  the worktop. A printed saddle slides along the rear strip and locks
-  with a rear M6 screw. Saw guide clearance and physical fit are not yet proven.
-parameters: 1000 mm rear strip; 300 mm front strip; 12 mm projection above the worktop
+  Simple wooden strips bolt to the existing front and rear steel rails
+  using ordinary M8 channel nuts. A printed saddle slides along the rear strip and locks
+  with a rear M6 screw. The rear strip steps down to the worktop datum
+  under the Festool saw guide. Actual blade clearance and physical fit
+  remain to be checked.
+parameters: 1000 mm rear strip; 200 mm front strip; 12 mm projection above the worktop
 variant_groups:
   - title: Wooden fence
     variants: [mft-wood-fence-installed, mft-wood-fence-review, mft-wood-stop-assembly, mft-wood-rear-strip, mft-wood-front-strip, mft-wood-stop, mft-wood-stop-screw]
 variants:
   mft-wood-fence-installed:
     title: MFT with Wooden Fence
-    parameters: 1000 x 555 mm work surface; 18 mm nominal MDF; 12 mm fence projection
+    parameters: 1000 x 555 mm work surface; 18 mm nominal MDF; 800 mm guide; stepped rear fence
     source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+    extra_views:
+      title: Guide clearance and stop
+      items:
+        - kind: build
+          src: guide-detail.png
+          alt: Guide crossing the lowered rear strip
+          caption: The guide rests at the MDF datum. The wooden strip bolts into the lower steel rail.
+        - kind: build
+          src: rear-detail.png
+          alt: Rear stop and screw
+          caption: The stop slides along the raised section.
   mft-wood-fence-review:
     title: Wooden Fence Assembly
-    parameters: 1000 mm rear strip; 300 mm front strip; 18 x 30 mm section
+    parameters: 1000 mm rear strip; 200 mm front strip; 18 mm thickness; M8 rail mount
     source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
   mft-wood-stop-assembly:
     title: Adjustable Stop Assembly
@@ -30,11 +43,11 @@ variants:
     source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
   mft-wood-rear-strip:
     title: Rear Wooden Strip
-    parameters: 1000 x 18 x 30 mm; five countersunk mounting holes
+    parameters: 1000 x 18 mm; 57/45 mm height; five M8 holes
     source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
   mft-wood-front-strip:
     title: Front Wooden Strip
-    parameters: 300 x 18 x 30 mm; five countersunk mounting holes
+    parameters: 200 x 18 x 57 mm; two M8 holes
     source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
   mft-wood-stop:
     title: Printed Stop Block
