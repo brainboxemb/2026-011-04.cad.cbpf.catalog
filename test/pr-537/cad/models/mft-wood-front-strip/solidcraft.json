@@ -35,14 +35,53 @@
       "params": {
         "length": "length_mm",
         "width": 18.0,
-        "height": "(27 mm + worktop_thickness_mm)",
+        "height": "((27 mm + worktop_thickness_mm) + 12 mm)",
         "operation": "new",
         "center": [
           0.0,
           0.0,
-          "(-27 mm + (-(-((27 mm + worktop_thickness_mm) * 0.5))))"
+          "(-27 mm + (-(-(((27 mm + worktop_thickness_mm) + 12 mm) * 0.5))))"
         ],
         "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 218.1,
+        "width": 20.0,
+        "height": 13.0,
+        "operation": "new",
+        "corner": [
+          -109.05,
+          -10.0,
+          0.0
+        ],
+        "body_name": "Box2"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box2"
+        ],
+        "translate": [
+          "(-1 * (((length_mm / 2) - 108.55 mm) + 0.5 mm))",
+          0.0,
+          "worktop_thickness_mm"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Box2"
+        ],
+        "keep_tools": false
       }
     },
     {
