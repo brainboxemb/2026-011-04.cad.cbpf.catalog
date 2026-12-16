@@ -11,7 +11,7 @@ assembly:
     - label: "Worktop"
       definition: "SimpleMFT"
       definition_key: "worktop"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTWorkSurfaceAssembly"
       no_children: true
       frame:
         origin: [0, 0, 0]
@@ -28,7 +28,7 @@ assembly:
     - label: "Right extension"
       definition: "SimpleMFTRightExtension"
       definition_key: "extension"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTWorkSurfaceAssembly"
       no_children: true
       frame:
         origin: [500, 0, 0]
@@ -62,7 +62,7 @@ assembly:
     - label: "Upper rail"
       definition: "MountingRailM8"
       definition_key: "long_rail"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
       frame:
         origin: [-384.5, 259.5, -13.5]
@@ -79,7 +79,7 @@ assembly:
     - label: "Lower rail"
       definition: "MountingRailM8"
       definition_key: "long_rail"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
       frame:
         origin: [-384.5, -259.5, -13.5]
@@ -96,7 +96,7 @@ assembly:
     - label: "Left rail lower"
       definition: "MountingRailM8"
       definition_key: "left_section"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
       frame:
         origin: [-384.5, -259.5, -13.5]
@@ -113,7 +113,7 @@ assembly:
     - label: "Left rail upper"
       definition: "MountingRailM8"
       definition_key: "left_section"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
       frame:
         origin: [-384.5, 259.5, -13.5]
@@ -130,7 +130,7 @@ assembly:
     - label: "Left rail coupler"
       definition: "MFTRailStraightCoupler"
       definition_key: "left_coupler"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
       frame:
         origin: [-384.5, 0, -33]
@@ -173,7 +173,7 @@ assembly:
       density_g_cm3: 1.27
       color: "#30343B"
       closed: true
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
     - label: "Lower left insert"
       definition: "MFTRailCornerInsert"
@@ -190,7 +190,7 @@ assembly:
       density_g_cm3: 1.27
       color: "#30343B"
       closed: true
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
     - label: "Upper left bracket"
       definition: "MFTRailCornerBracket"
@@ -207,7 +207,7 @@ assembly:
       density_g_cm3: 1.27
       color: "#30343B"
       closed: true
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
     - label: "Upper left insert"
       definition: "MFTRailCornerInsert"
@@ -224,12 +224,12 @@ assembly:
       density_g_cm3: 1.27
       color: "#30343B"
       closed: true
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
     - label: "Lower seam support"
       definition: "MFTRailSupportBracket"
       definition_key: "seam_support"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
       frame:
         origin: [365.5, -259.5, -33]
@@ -246,7 +246,7 @@ assembly:
     - label: "Upper seam support"
       definition: "MFTRailSupportBracket"
       definition_key: "seam_support"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTSupportFrameAssembly"
       no_children: true
       frame:
         origin: [440.5, 259.5, -33]
@@ -263,7 +263,7 @@ assembly:
     - label: "Fence rail"
       definition: "MountingRailM8"
       definition_key: "fence_rail"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTFenceAssembly"
       no_children: true
       frame:
         origin: [-498.9, 264, 18]
@@ -280,7 +280,7 @@ assembly:
     - label: "Fence cap"
       definition: "MFTFenceCap"
       definition_key: "fence_cap"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTFenceAssembly"
       no_children: true
       frame:
         origin: [251.1, 264, 18]
@@ -297,7 +297,7 @@ assembly:
     - label: "Fence saddle 1"
       definition: "MFTFenceSaddle"
       definition_key: "fence_saddle"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTFenceAssembly"
       no_children: true
       frame:
         origin: [-290, 277.5, 0]
@@ -314,7 +314,7 @@ assembly:
     - label: "Fence saddle 2"
       definition: "MFTFenceSaddle"
       definition_key: "fence_saddle"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTFenceAssembly"
       no_children: true
       frame:
         origin: [-40, 277.5, 0]
@@ -331,7 +331,7 @@ assembly:
     - label: "Fence saddle 3"
       definition: "MFTFenceSaddle"
       definition_key: "fence_saddle"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTFenceAssembly"
       no_children: true
       frame:
         origin: [210, 277.5, 0]
@@ -348,7 +348,7 @@ assembly:
     - label: "Low fence back support"
       definition: "MFTFenceBackSupport"
       definition_key: "low_fence_back_support"
-      parent_definition: "SimpleMFTAssembly"
+      parent_definition: "MFTFenceAssembly"
       no_children: true
       frame:
         origin: [446.1, 277.5, 0]

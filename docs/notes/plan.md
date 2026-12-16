@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #501 / Change 0200: organize the MFT into real nested Work surface, Support frame and Fence assemblies; retain the sliding stop hierarchy, 24 physical parts, original world poses, four edit checks and exploded view. Add three standalone targets. Verify that only shared reusable models appear separately under Components. Wait for Change 0199 permanent DEV acceptance before merging this candidate.
+
 - #492 / Change 0199: simplify the catalog's public model descriptions and show only a compact design license from model.yml near the file links. Keep software license terms in the repository. Review the complete catalog metadata and background text, preserve all independent verification and CAD source, and use normal Pages acceptance and promotion.
 
 - #501 / Changes 0192–0193: maintainer requested DEV and MAIN integration on 2026-12-16. Refresh #502 without changing its qualified MFT model tree. Change 0189 and independent TEST publication are accepted on MAIN. Run exact full candidate, permanent DEV and normal MAIN checks; publish all 20 family targets. Keep Concept/Low and physical prototype limitations.
