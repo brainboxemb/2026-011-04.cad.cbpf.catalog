@@ -220,3 +220,7 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Support the lowered MFT fence from the outside | [0192-mft-cut-line-support.md](0192-mft-cut-line-support.md) |
 
 | Own and export individual MFT family parts | [0193-mft-family-parts.md](0193-mft-family-parts.md) |
+
+| Integrate independent Pages renderers and static publication | [0195-independent-pages-integration.md](0195-independent-pages-integration.md) |
+
+| Reconcile temporary branches safely | [0196-branch-cleanup-reconciliation.md](0196-branch-cleanup-reconciliation.md) |

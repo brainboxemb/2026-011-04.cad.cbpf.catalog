@@ -165,10 +165,10 @@ duration. Maintain the normal qualification and merge gates throughout.
 
 Catalog restoration (#178, Changes 0111–0115): the complete qualified
 inventory is restored and the stable renderer accepted by #385. Successful
-ordinary permanent builds dispatch the stable Pages workflow. The existing
-historical EXP source requires controlled reconciliation before live use.
-Rolling TEST publication uses the trusted MAIN workflow for an explicit TEST
-request on a same-repository DEV PR (Changes 0158 and 0160). A generated
+ordinary permanent builds dispatch their own Pages renderer after the trusted
+publisher is activated on MAIN (Changes 0194–0195). Until activation, retain
+the legacy MAIN dispatch. Independent TEST publication uses a read-only
+renderer at the exact owner-authorized same-repository DEV PR head. A generated
 preview is independent of its verification result. A failed build retains the
 last preview with its actual source revision, or shows that none exists.
 Independent catalog verification never publishes. Incomplete models may be active only on a review PR; do not activate
@@ -214,7 +214,10 @@ DEV-based change, with its normal independent qualification.
 Temporary branches use only configured prefixes from root `ci.yml`.
 
 After a successful same-repository short-lived PR is merged into `dev` or `exp`, its
-source branch is removed by `modules/branch-cleanup`.
+exact integrated source head may be removed by `modules/branch-cleanup` if no
+open PR uses it. The scheduled sweep and audit classify closed-unmerged,
+advanced/reused and no-PR branches without deleting them. Use the exact Git
+lease; never delete unmerged work solely because a PR closed.
 
 `main`, `dev` and `exp` are never cleanup candidates.
 
@@ -222,9 +225,11 @@ The generated `build` branch is not a source branch. It stores generated
 technical output for the permanent source scopes and is never a cleanup
 candidate.
 
-The generated `gh-pages` branch is also not a source branch. Pages are built
-from `main + build/main` and `dev + build/dev`, assembled as one tree, and
-published there after successful build publication.
+The generated `gh-pages` branch is also not a source branch. Each permanent
+branch renders its own scope from the corresponding durable CAD output.
+TEST reviews use `/test/pr-N/` with a title-based index at `/test/`. The
+trusted MAIN publisher installs only an authorized static package and
+preserves sibling scopes. Never merge generated branches into source.
 
 ## Migration discipline
 
@@ -406,10 +411,12 @@ main/
 ```
 
 PR/work-branch CI has read-only source permissions. A same-repository DEV PR
-may request rolling TEST output in its matching `build.yml`. On completed CI,
-including failed model checks,
-`test-publication.yml` automatically checks the exact artifact and publishes
-TEST using MAIN code only. It never executes candidate code or merges source.
+may request TEST output in its matching `build.yml`. After CAD CI, including
+failed model checks, a separate read-only PR job renders its own selected
+models and packages referenced CAD files. After cutover, `pages-publish.yml`
+authenticates the exact owner-authorized run and copies the static files; it
+never executes candidate code or merges source. `test-publication.yml` only
+notifies the trusted index reconciler of review lifecycle changes.
 Incremental
 `dev` publication replaces only rebuilt model directories and preserves other
 active model output. `main` is full and replaces its complete scope.
@@ -430,8 +437,16 @@ The page data boundary is explicit:
 Shared layouts must not branch on model names. Model-specific content belongs in
 model-owned metadata/resources. Pages never runs Forge or SolidCraft.
 
-Pages runs separately from CAD CI. Successful ordinary permanent builds dispatch the accepted stable `pages.yml` after publication and finish without waiting. That
-workflow assembles the stable root, `/dev/` and any committed TEST or EXP scopes from exact recorded source and generated revisions, then publishes the complete tree to `ci.yml.generated.pages_branch` (`gh-pages`).
+Pages runs separately from permanent CAD CI. Successful ordinary permanent
+builds dispatch branch-local `pages.yml` after publication and finish without
+waiting. The first accepted MAIN build after cutover dispatches all three
+permanent renderers once. Renderers are read-only and use their own code and
+matching generated scope. The MAIN-only `pages-publish.yml` verifies the
+exact run, package digest, file inventory and current source identity; it
+changes only the authorized destination in `gh-pages` using non-force Git
+updates. TEST lifecycle reconciliation owns the index and removes only
+receipt-owned closed reviews. The legacy rolling TEST data is not a PR-owned
+preview; retire it explicitly after a replacement is confirmed.
 
 ## Item impact
 

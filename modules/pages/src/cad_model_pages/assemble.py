@@ -11,7 +11,7 @@ from time import perf_counter
 from .build import build, build_checkout_commit
 from .history import git_head
 from .releases import read_release_index
-from .verify import PUBLIC_SCOPES, PagesVerificationError, read_durable_scopes
+from .verify import PUBLIC_SCOPES, PagesVerificationError, read_durable_scope, read_durable_scopes
 
 
 def _git(repo: Path, *args: str, check: bool = True):
@@ -40,18 +40,16 @@ def assemble(*, repo: Path, build_root: Path, destination: Path, base_url: str,
             or destination.is_relative_to(build_root) or build_root.is_relative_to(destination)):
         raise PagesVerificationError("Pages destination overlaps an input directory")
 
-    scopes = read_durable_scopes(build_root)
     if scope is None:
+        scopes = read_durable_scopes(build_root)
         if expected_source_sha is not None:
             raise PagesVerificationError("an expected source requires one preview scope")
     else:
-        if scope not in scopes:
-            raise PagesVerificationError(f"preview scope is not available: {scope}")
+        scopes = {scope: read_durable_scope(build_root, scope)}
         if scope == "test" and expected_source_sha is None:
             raise PagesVerificationError("a rolling test preview requires its exact source SHA")
         if expected_source_sha is not None and scopes[scope]["source_sha"] != expected_source_sha:
             raise PagesVerificationError(f"preview scope source does not match: {scope}")
-        scopes = {scope: scopes[scope]}
     single_scope = scope is not None
     renderer_commit = git_head(repo)
     build_commit = git_head(build_root)
