@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #501 / Change 0189: qualify and promote the backward-compatible variant export/view configuration before the MFT family uses it in TEST publication.
+- #501 / Change 0189: variant export/view configuration accepted on MAIN in #513. MFT #502 is now published on TEST with 20 targets and remains draft until visual acceptance.
 
 - #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, three rear hooks and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. The equivalent developed blank passes all seven affected full CI variants and exact independent geometry comparison; true post-fold trim remains open in CBPF #413. Separate end keepers removed at maintainer request; verify longitudinal slip at the three hook connections, actual blade clearance, print fit and fasteners; no DEV merge before visual review.
 
@@ -151,7 +151,8 @@ Unmerged historical PRs and issues are linked in #1.
 
 ## Independent Pages publication
 
-- #514 / Change 0195: transfer the qualified EXP pilot #515 (0194) onto DEV. Render branch-local packages and independent PR reviews. Keep the live publisher unchanged until the integration and cutover gates pass. MFT #502 remains a separate model review. TEST must have a title-based index, remove closed reviews, and reconcile missed cleanup events. Source-branch cleanup remains a separate operation with exact-head protection.
+- #514 / Changes 0195, 0197 and EXP 0198: independent publication and live review retirement are accepted on MAIN (#522). Only explicit retirement of the legacy rolling TEST files remains open. Keep the active PR-owned preview and both index files unchanged. MFT #502 remains a separate visual review; do not merge it without acceptance.
+- #517 / Change 0196: safe automatic source-branch cleanup is accepted. Decide separately whether to retire the two no-PR strict DEV ancestors and how to retain or dispose of the divergent historical branches. Do not delete these under the current policy.
 
 ## CI follow-up (#10)
 
@@ -208,4 +209,3 @@ Direct merge API calls, auto-merge and UI/manual merge fallback are forbidden.
 - Basic / Components / Sub Assemblies / Assemblies taxonomy;
 - metadata-driven Display / MFT grouping.
 
-- #514 / Change 0197: repair missed permanent delivery notifications and blocked review closure after successful live MFT publication. Preserve existing independent renderers and authorization.
