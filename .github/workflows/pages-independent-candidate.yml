@@ -61,3 +61,57 @@ jobs:
           name: independent-dev-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/pages/independent-dev/
           if-no-files-found: error
+
+  review:
+    name: Independent TEST producer
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out candidate renderer and CAD source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - run: python -m pip install PyYAML==6.0.2
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+
+      - name: Build and verify one existing model for a read-only TEST demonstration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/build/src
+          SOURCE_REF: ${{ github.event.pull_request.head.ref }}
+        run: >-
+          python -m cad_model_build --namespace test
+          --source-ref "$SOURCE_REF" --model bolted-flange --verification full
+
+      - name: Render independent TEST candidate package
+        env:
+          PYTHONPATH: modules/pages/src:modules/build/src
+          RENDERER: ${{ github.event.pull_request.head.sha }}
+          REVIEW: ${{ github.event.pull_request.number }}
+        run: >-
+          python -m cad_model_pages.scope_review
+          --candidate build/test
+          --destination build/pages/independent-test
+          --review "$REVIEW" --renderer "$RENDERER"
+          --run-id "$GITHUB_RUN_ID" --run-number "$GITHUB_RUN_NUMBER"
+          --run-attempt "$GITHUB_RUN_ATTEMPT"
+          --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          --source-repository "${{ github.repository }}"
+
+      - name: Retain static TEST demonstration package
+        uses: actions/upload-artifact@v7
+        with:
+          name: independent-test-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/pages/independent-test/
+          if-no-files-found: error
