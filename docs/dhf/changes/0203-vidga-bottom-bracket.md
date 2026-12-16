@@ -93,3 +93,16 @@ than on the top surface as in the original MFT. This is a provisional
 design choice to permit underside fastener access without cutting the
 worktop. The installed review must make it explicit. Do not include
 the saw guide in the installed preview as if its clearance were proven.
+
+## Compact revision — owner feedback
+
+Reduce the bracket from 50 x 25 x 55 mm to 40 x 18 x 48 mm. Move the
+rail 3 mm towards the worktop so its front lip rests on the board.
+The rail centre is 4.5 mm outside the edge; the lower channel remains
+accessible from outside. Reduce the shelf to 6 mm and the rear register
+to 5 mm. Use two 4 mm gussets and retain the M8 side slot and M4 bore.
+The nominal analytic volume is 18454.613984703 mm³. Verify the new
+geometry and thickness edits using the independent dimensions. Check
+both fence-only and installed assemblies against the revised placements.
+This is a candidate for visual review, not an approved structural design.
+The M4 screw head and short tool clearance remain physical checks.
