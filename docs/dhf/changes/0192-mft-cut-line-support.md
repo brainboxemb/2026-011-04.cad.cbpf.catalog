@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Corrected external support passed full CAD verification; visual and physical review open |
+| Status | Corrected external support passed full CAD verification; catalog integration requested; physical review open |
 | Decision | Maintainer, 2026-12-15 |
 | Issue | #501 |
 | Base | DEV 3e43c057 |
@@ -112,3 +112,7 @@ Renumbered from the unmerged Change 0184 because DEV assigned that number to the
 DEV assigned 0186 to the independent manual-release workflow after the earlier collision. Reserve 0188 for this unmerged design change; original commits and evidence remain immutable.
 
 DEV subsequently assigned 0188 to release ZIP distribution. Reserve 0192 for this unmerged MFT change; the original evidence and commit identities remain unchanged. The work branch is refreshed from DEV 4fa8af3c without changing CAD source or verification inputs.
+
+## Catalog integration decision — 2026-12-16
+
+The maintainer requested DEV and MAIN publication of the existing MFT concept at 10:06 UTC. The prior visual review hold is released for catalog integration only. The physical risks above remain open; no manufacturing or safe cutting claim. Exact TEST source `c48ed995fd0e88d2110a0954ab4f30e4db688381` passed full CI 49738910781. Refresh on accepted DEV `44b3dadaae56d10586d401e8df6d4536ed41e239` with the entire qualified model tree unchanged. Repeat full MFT checks, ordinary and independent DEV gates, then normal MAIN promotion.

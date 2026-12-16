@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Full MFT CAD verification passed; publication prerequisite open |
+| Status | Full MFT CAD verification and TEST publication passed; catalog integration requested |
 | Author | ChatGPT |
 | Decision | 2026-12-15 |
 | Issue | #501 / PR #502 |
@@ -101,3 +101,7 @@ No CAD geometry changes in this evidence update. Do not merge before the
 prerequisite and maintainer acceptance.
 
 DEV subsequently assigned 0190 to automatic release delivery. Reserve 0193 for this unmerged MFT migration. Exact-head full CI 49632152852 succeeded at 1db62a42. Refresh from DEV 4fa8af3c, retaining the release workflows, module changes and documentation. No CAD source, verification input or reference changes are included in this refresh. Repeat the required exact-source checks; trusted TEST publication still depends on MAIN promotion #513.
+
+## TEST publication and integration decision — 2026-12-16
+
+Exact source `c48ed995fd0e88d2110a0954ab4f30e4db688381` passed full CI 49738910781 (20 targets; 77.81 s CAD build and verification, 91.06 s total pipeline). The independent TEST site deployed 20 SC files, 20 STEP files, 17 STL files and 45 PNG files. All 31 HTML files were checked for static local links; none were missing. The live review tree remained unchanged throughout other publications. Change 0189 and the independent publisher are accepted on MAIN. The maintainer requested DEV and MAIN integration on 2026-12-16 at 10:06 UTC. Refresh the existing review onto accepted DEV `44b3dadaae56d10586d401e8df6d4536ed41e239` with the exact same models tree `a4c0ae0f88060ffbdac3b9cf60093cb1cb534113`. Repeat exact full candidate and permanent gates. No physical approval, production release, toolchain or model geometry change.

@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from cad_model_pages.scope_auth import AuthorizationError
 from cad_model_pages.scope_package import make_package
-from cad_model_pages.scope_publish import publish_run
+from cad_model_pages.scope_publish import publish_run, wait_for_completed_permanent
 
 
 class ScopePublishTests(unittest.TestCase):
@@ -81,6 +81,51 @@ class ScopePublishTests(unittest.TestCase):
             with self.assertRaises(AuthorizationError):
                 self.run_package(download=closed)
             publish.assert_not_called()
+
+
+class PermanentNotificationTests(unittest.TestCase):
+    def setUp(self):
+        repo = {"full_name": "owner/catalog"}
+        self.sha = "a" * 40
+        self.row = {"id": 11, "run_attempt": 2, "head_sha": self.sha,
+                    "path": ".github/workflows/pages.yml", "event": "workflow_dispatch",
+                    "head_branch": "dev", "repository": repo, "head_repository": repo,
+                    "status": "in_progress"}
+
+    def wait(self, get, **kwargs):
+        return wait_for_completed_permanent(get=get, repository="owner/catalog",
+                                            run_id=11, attempt=2, renderer=self.sha,
+                                            **kwargs)
+
+    def test_waits_for_exact_permanent_attempt(self):
+        rows = [self.row, {**self.row, "status": "completed"}]
+        def get(path):
+            self.assertEqual(path, "/repos/owner/catalog/actions/runs/11")
+            return rows.pop(0)
+        pauses = []
+        self.wait(get, pause=pauses.append)
+        self.assertEqual(pauses, [2])
+        self.assertEqual(rows, [])
+
+    def test_refuses_changed_attempt_or_nonpermanent_notification(self):
+        for changed in ({"run_attempt": 3}, {"head_sha": "b" * 40},
+                        {"path": ".github/workflows/ci.yml"}, {"event": "pull_request"},
+                        {"head_branch": "issue/review"}, {"head_repository": None}):
+            with self.subTest(changed=changed), self.assertRaises(AuthorizationError):
+                self.wait(lambda _: {**self.row, **changed}, timeout=0)
+
+    def test_bounded_wait_refuses_unfinished_run(self):
+        with self.assertRaisesRegex(AuthorizationError, "did not finish"):
+            self.wait(lambda _: self.row, timeout=0)
+
+    def test_completed_run_still_uses_normal_authorization(self):
+        with (patch("cad_model_pages.scope_publish.wait_for_completed_permanent") as wait,
+              patch("cad_model_pages.scope_publish.resolve_run", return_value=None) as resolve):
+            self.assertIsNone(publish_run(repository="owner/catalog", run_id=11,
+                              attempt=2, renderer=self.sha, execute=False,
+                              wait_for_completion=True, get=lambda _: self.row))
+            wait.assert_called_once()
+            resolve.assert_called_once()
 
 
 if __name__ == "__main__":

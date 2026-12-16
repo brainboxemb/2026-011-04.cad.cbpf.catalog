@@ -9,8 +9,8 @@ catalog qualification. Promotion #385 restored the trusted MAIN renderer
 and ordinary stable build publication. Change 0115 restores automatic Pages
 dispatch for successful ordinary permanent builds. Changes 0194–0195 replace
 centralized rendering and rolling TEST with branch-local static packages and
-a MAIN-only publisher. The legacy route remains in effect until MAIN accepts
-the publisher. EXP retains its independent renderer.
+a MAIN-only publisher. MAIN accepted the new route in #513 and the delivery
+repair in #522. EXP retains its independent renderer.
 
 ## Workflow responsibilities
 
@@ -265,17 +265,17 @@ stale if its source differs from the current head. Closing or merging the
 PR removes its receipt-owned preview and entry, whether its source branch
 still exists or not. Lifecycle events request index reconciliation;
 a periodic sweep repairs missed events. The publisher preserves unrelated
-directories and fails closed on incomplete metadata. The previous rolling
-TEST tree remains historical until explicitly retired after a confirmed
-replacement; it is not an active PR-owned preview.
+directories and fails closed on incomplete metadata. The superseded rolling
+TEST website and durable build scope were retired on 2026-12-16 after live
+verification of the replacement. Their Git history remains available. Use
+`/test/` for current reviews; do not use old rolling URLs.
 
 An identical package attempt is a no-op; ordering is per destination,
 not global TEST order. The original source and toolchain remain visible
 even if a newer review uses older CAD. The trusted publisher does not
 execute candidate code. Same-origin static HTML is not browser isolation;
 TEST remains restricted to owner-authorized same-repository reviews.
-The legacy test-publication module remains historical compatibility code
-during cutover. Normal qualification and permanent publication gates are
+The legacy test-publication module remains historical compatibility code. Normal qualification and permanent publication gates are
 unchanged.
 
 Runtime preparation creates the wheel from the exact CBPF pin and pulls the
@@ -389,3 +389,7 @@ After this workflow reaches MAIN, the repository owner can open **Actions → Di
 ## Automatic release delivery
 
 A confirmed **Release CAD model** request on MAIN publishes the verified package, distributes the ZIP of that exact package, and dispatches the MAIN Pages workflow. The release summary records the package commit and ZIP download. This does not rebuild CAD. If distribution fails, the package remains published: use **Distribute CAD model release** with the same model and version to resume. Successful recovery also dispatches Pages. The Pages renderer checks published asset metadata and the original release tag before adding a ZIP link; if that metadata is unavailable it retains the source and CAD links without a ZIP link. The distribution workflow verifies the downloaded ZIP bytes; Pages does not download and hash every asset again.
+
+## Model license and attribution
+
+`LICENSE.md` records the approved scope: CC BY-NC-SA 4.0 for original catalog-owned designs, and MIT for repository-owned Python infrastructure. `LICENSE.policy.json` summarizes that notice for Pages and new release manifests. The model page reads the policy from its exact source revision and links to the original source and official terms. New packages retain both files and record the same policy under `licensing` in `manifest.json`. Historical sources without the policy remain unlabelled by this mechanism. Third-party rights and specific applicable notices remain unchanged; the policy does not certify third-party provenance.

@@ -217,6 +217,8 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Deliver the ZIP and refresh Pages after a confirmed model release | [0190-automatic-release-delivery.md](0190-automatic-release-delivery.md) |
 
+| Show the applicable design policy on model pages and release packages | [0191-release-license-presentation.md](0191-release-license-presentation.md) |
+
 | Support the lowered MFT fence from the outside | [0192-mft-cut-line-support.md](0192-mft-cut-line-support.md) |
 
 | Own and export individual MFT family parts | [0193-mft-family-parts.md](0193-mft-family-parts.md) |
@@ -224,3 +226,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Integrate independent Pages renderers and static publication | [0195-independent-pages-integration.md](0195-independent-pages-integration.md) |
 
 | Reconcile temporary branches safely | [0196-branch-cleanup-reconciliation.md](0196-branch-cleanup-reconciliation.md) |
+
+| Restore independent Pages delivery and review retirement | [0197-pages-delivery-repair.md](0197-pages-delivery-repair.md) |
