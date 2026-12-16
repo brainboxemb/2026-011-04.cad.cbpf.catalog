@@ -4,8 +4,9 @@ from cbpf import *
 
 STRIP_THICKNESS_MM = 18
 PROJECTION_MM = 12
-REAR_LOW_END_MM = 275.6
-FRONT_LOW_END_MM = 217.1
+REAR_LOW_END_MM = 308.5
+SPACER_LENGTH_MM = 250
+SPACER_SHOULDER_MM = 32.9
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
 M8_CLEARANCE_MM = 8.5
@@ -23,7 +24,7 @@ PILOT_DIAMETER_MM = 5.2
 
 class WoodStripStyle(Enum):
     REAR = "stepped rear"
-    FRONT = "stepped guide support"
+    FRONT = "flat guide support"
 
 
 @component
@@ -35,21 +36,19 @@ class MFTWoodFenceStrip:
     style = WoodStripStyle.REAR
 
     def build(self):
-        height_mm = RAIL_DEPTH_MM + self.worktop_thickness_mm + PROJECTION_MM
+        height_mm = RAIL_DEPTH_MM + self.worktop_thickness_mm
+        if self.style == WoodStripStyle.REAR:
+            height_mm += PROJECTION_MM
         strip = Box(self.length_mm, STRIP_THICKNESS_MM, height_mm,
                     anchor=BOTTOM).move(z=-RAIL_DEPTH_MM)
-        # Both strips locate the left edge of the guide. The front
-        # occurrence is rotated 180 degrees, so its low end is local -X.
-        low_end = REAR_LOW_END_MM
-        direction = 1
-        if self.style == WoodStripStyle.FRONT:
-            low_end = FRONT_LOW_END_MM
-            direction = -1
-        relief = Box(low_end+1, STRIP_THICKNESS_MM+2,
-                     PROJECTION_MM+1, anchor=BOTTOM).move(
-            x=direction*(self.length_mm/2-low_end/2+0.5),
-            z=self.worktop_thickness_mm)
-        strip = strip - relief
+        # The removable spacer supplies the locating shoulder and bearing
+        # height. Its fixed seating surface is flush with the MDF.
+        if self.style == WoodStripStyle.REAR:
+            relief = Box(REAR_LOW_END_MM+1, STRIP_THICKNESS_MM+2,
+                         PROJECTION_MM+1, anchor=BOTTOM).move(
+                x=self.length_mm/2-REAR_LOW_END_MM/2+0.5,
+                z=self.worktop_thickness_mm)
+            strip = strip - relief
         # The existing corner insert stands 0.25 mm proud of the rail.
         # A shallow pocket keeps the remainder of the wood flat on the rail.
         if self.style == WoodStripStyle.REAR:
@@ -72,6 +71,23 @@ def mounting_stations(length_mm, style):
     if style == WoodStripStyle.FRONT:
         fractions = (-0.34, 0.34)
     return tuple(length_mm*fraction for fraction in fractions)
+
+
+@component
+class MFTWoodGuideSpacer:
+    """Removable wood spacer with a left locating shoulder."""
+
+    thickness_mm = 18
+
+    def build(self):
+        block = Box(SPACER_LENGTH_MM, STRIP_THICKNESS_MM,
+                    self.thickness_mm+PROJECTION_MM, anchor=BOTTOM)
+        low_end = SPACER_LENGTH_MM-SPACER_SHOULDER_MM
+        relief = Box(low_end+1, STRIP_THICKNESS_MM+2,
+                     PROJECTION_MM+1, anchor=BOTTOM).move(
+            x=SPACER_LENGTH_MM/2-low_end/2+0.5,
+            z=self.thickness_mm)
+        return block - relief
 
 
 @component
