@@ -234,3 +234,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Organize the MFT into physical subassemblies | [0200-mft-assembly-hierarchy.md](0200-mft-assembly-hierarchy.md) |
 
 | Remove obsolete MFT owner directories | [0201-retire-mft-owner-stubs.md](0201-retire-mft-owner-stubs.md) |
+
+| Fit wooden fences to the MFT edges | [0204-mft-wood-fence.md](0204-mft-wood-fence.md) |
