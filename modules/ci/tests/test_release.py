@@ -86,6 +86,9 @@ class MainAssemblyReleaseTests(unittest.TestCase):
         self.commit("main base")
         self.git("switch", "-c", "dev")
         (self.repo / "LICENSE").write_text("Fixture license\n")
+        catalog = Path(__file__).resolve().parents[3]
+        for name in ("LICENSE.md", "LICENSE.policy.json"):
+            (self.repo / name).write_bytes((catalog / name).read_bytes())
         self.promoted = self.commit("qualified source")
         self.git("switch", "main")
         self.git("merge", "--no-ff", "dev", "-m", "stable promotion")
@@ -192,6 +195,24 @@ class MainAssemblyReleaseTests(unittest.TestCase):
         self.assertEqual(self.assemble(), package)
         self.assertEqual(self.git("show-ref"), refs)
         self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_license_policy_is_copied_and_matches_exact_source(self):
+        package = self.assemble()
+        policy = json.loads((package / "source/LICENSE.policy.json").read_text())
+        manifest = json.loads((package / "manifest.json").read_text())
+        self.assertEqual(manifest["licensing"], policy)
+        self.assertEqual(policy["designs"]["spdx"], "CC-BY-NC-SA-4.0")
+        self.assertEqual(policy["software"]["spdx"], "MIT")
+        self.assertIn("Third-party", policy["exceptions"])
+        self.assertEqual((package / "source/LICENSE.md").read_bytes(),
+                         subprocess.check_output(["git", "-C", str(self.repo), "show",
+                                                  f"{self.source}:LICENSE.md"]))
+        self.assertIn("source/LICENSE.md", (package / "README.md").read_text())
+        manifest["licensing"]["designs"]["spdx"] = "MIT"
+        self.write(package / "manifest.json", manifest)
+        with self.assertRaisesRegex(ReleaseError, "license metadata differs"):
+            verify_package_files(package, GitSnapshot(self.repo, self.source),
+                                 GitSnapshot(self.repo, self.build), "main")
 
     def test_modified_file_and_rewritten_manifest_still_fail_git_check(self):
         package = self.assemble()

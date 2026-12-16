@@ -217,6 +217,8 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Deliver the ZIP and refresh Pages after a confirmed model release | [0190-automatic-release-delivery.md](0190-automatic-release-delivery.md) |
 
+| Show the applicable design policy on model pages and release packages | [0191-release-license-presentation.md](0191-release-license-presentation.md) |
+
 | Integrate independent Pages renderers and static publication | [0195-independent-pages-integration.md](0195-independent-pages-integration.md) |
 
 | Reconcile temporary branches safely | [0196-branch-cleanup-reconciliation.md](0196-branch-cleanup-reconciliation.md) |
