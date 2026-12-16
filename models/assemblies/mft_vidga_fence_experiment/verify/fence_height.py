@@ -32,18 +32,18 @@ def verify_fence_height(model: NativeModelProbe) -> None:
             maximum = list(expected["maximum"])
             origin = list(expected["frame"]["origin"])
             volume = expected["volume_mm3"]
-            if label == "VIDGA rail":
+            if label == "VIDGA rail" or label.startswith(("VIDGA sliding nut ", "VIDGA screw ", "Seat strip ")):
                 minimum[2] += delta
                 maximum[2] += delta
                 origin[2] += delta
             elif label.startswith("Bottom bracket "):
                 maximum[2] += delta
-                # Rear web and two triangular gussets grow with board height.
-                volume += (40 * 6 + 2 * 4 * 9 / 2) * delta
+                # The full spine and both gussets follow the top datum.
+                volume += (60 * 12 + 2 * 8 * 10 / 2) * delta
                 part.require_bores([
-                    {"axis": "z", "point_mm": [0, 4.5, 0], "radius_mm": 2.25},
-                    {"axis": "y", "point_mm": [0, 0, -15.5], "radius_mm": 4.25},
-                    {"axis": "y", "point_mm": [0, 0, -11.5], "radius_mm": 4.25},
+                    {"axis": "z", "point_mm": [0, -7.5, 0], "radius_mm": 2.25},
+                    {"axis": "z", "point_mm": [0, -7.5, 0], "radius_mm": 4},
+                    {"axis": "y", "point_mm": [0, 0, -13.5], "radius_mm": 4.25},
                 ])
                 brackets.append(part.component)
             elif label == "Worktop":
