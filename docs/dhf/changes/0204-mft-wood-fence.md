@@ -24,12 +24,12 @@ The previous mounting arrangement is unnecessarily complex for the intended use.
 ## Requirements and verification
 | ID | Requirement | Planned check |
 |---|---|---|
-| R1 | Rear strip 1000 mm, front strip 200 mm, both 18 mm thick and extend 27 mm below the MDF; rear has a 700 mm high section and 300 mm lowered section | Measure component bounds to 0.01 mm |
-| R2 | The high sections project 12 mm above the nominal 18 mm worktop; the rear right end is flush with MDF | Inspect installed bounds and edge contact to 0.01 mm |
+| R1 | Rear strip 1000 mm, front support 250 mm, both 18 mm thick and extend 27 mm below the MDF; rear has a 700 mm high section and 300 mm lowered section | Measure component bounds to 0.01 mm |
+| R2 | The raised rear section projects 12 mm above MDF; the lowered rear end and front support are flush with MDF | Inspect installed bounds and edge contact to 0.01 mm |
 | R3 | Stop straddles the rear strip with 0.5 mm total clearance and rear M6 screw | Measure slot and screw clearance; inspect assembly |
 | R4 | Retain work surface and support frame | Reuse existing definitions; inspect installed assembly |
 | R5 | Publish separate review targets | Check exact TEST build and preview |
-| R6 | Include the existing 800 mm Festool guide, with its bottom at worktop height | Guide spans X=321.9 to 506.1 mm, within lowered rear interval X=297.5 to 597.5 mm; no raised fence in the guide footprint |
+| R6 | Include the existing 800 mm Festool guide, with its bottom at worktop height | Guide spans X=321.9 to 506.1 mm, within lowered rear interval X=297.5 to 597.5 mm; front support spans X=289 to 539 mm at the MDF datum; no raised fence in the guide footprint |
 
 ## Out of scope
 Production approval, physical strength, actual blade path verification, permanent integration.
@@ -43,7 +43,7 @@ Production approval, physical strength, actual blade path verification, permanen
 M8 channel nuts and bolts require physical fit and retention checks. The guide rail must not rock or encounter the stop in its cutting path. Keep the accepted MFT unchanged; discard the review branch if rejected.
 
 ## Open questions
-- [ ] Confirm front strip length and location; 200 mm at left is provisional.
+- [ ] Confirm front strip length and location; 250 mm centered under the guide is provisional.
 - [ ] Confirm M8 channel nut fit, physical fastening and actual blade clearance.
 - [ ] Confirm actual CAD build and TEST publication.
 
@@ -52,3 +52,6 @@ The owner rejected the first review because the guide was omitted and the rear s
 
 ## Second owner correction
 Use the existing outward-facing M8 C-rails rather than screws into the MDF edge. Extend the wood 27 mm downward and drill M8 clearance holes at rail center Z=-13.5 mm. The rear strip is 57 mm high on the left and 45 mm on the right; the front strip is 57 mm high. Nominal mounting points avoid the left corner hardware and the seam support. Use ordinary M8 channel nuts and countersunk bolts; no new printed mounting brackets. Physical nut insertion and fastening remain to be checked.
+
+## Third owner correction — front guide support
+The short front strip must support the guide, not sit at the left end of the worktop. Center a 250 mm long, flush-height wooden support at the existing guide center X=414 mm. This covers the 184.2 mm guide width with 32.9 mm extra on each side. Its two M8 bolts at X=329 and 499 mm avoid the existing seam support. Remove the front corner relief, which is not needed at this position. The rear fence, stop and guide pose remain unchanged.
