@@ -1,0 +1,531 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_diameter_mm",
+        "expression": 22.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_diameter_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "above_worktop_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "interference_mm",
+        "expression": 0.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "installed",
+        "expression": 1.0,
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "insertion_length_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_width_mm",
+        "expression": 1.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_corner_radius_mm",
+        "expression": 0.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "FlexBenchDog",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "rim_diameter_mm",
+        "height": 1.5,
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "FlexBenchDog",
+        "edges": [
+          {
+            "body": "FlexBenchDog",
+            "index": 1
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_diameter_mm",
+        "height": "(above_worktop_mm - 1.5 mm)",
+        "base": [
+          0.0,
+          0.0,
+          "((1.5 mm + (-(-((above_worktop_mm - 1.5 mm) * 0.5)))) + ((above_worktop_mm - 1.5 mm) * -0.5))"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder3"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Cylinder3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Cylinder3"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Cylinder3",
+        "edges": [
+          {
+            "body": "Cylinder3",
+            "index": 2
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.6
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Cylinder3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "diameter": "(hole_diameter_mm + (interference_mm * (1 - installed)))",
+        "height": "insertion_length_mm",
+        "top_diameter": "hole_diameter_mm",
+        "base": [
+          "(-((min((-((hole_diameter_mm + (interference_mm * (1 - installed))) * 0.5)), (-(hole_diameter_mm * 0.5))) + max(((hole_diameter_mm + (interference_mm * (1 - installed))) * 0.5), (hole_diameter_mm * 0.5))) * 0.5))",
+          "(-((min((-((hole_diameter_mm + (interference_mm * (1 - installed))) * 0.5)), (-(hole_diameter_mm * 0.5))) + max(((hole_diameter_mm + (interference_mm * (1 - installed))) * 0.5), (hole_diameter_mm * 0.5))) * 0.5))",
+          "((-(-((max(0 mm, insertion_length_mm) + (-min(0 mm, insertion_length_mm))) * 0.5))) + (-((min(0 mm, insertion_length_mm) + max(0 mm, insertion_length_mm)) * 0.5)))"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cone6"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cone6"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          "(-insertion_length_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Cone6"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "FlexBenchDog"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "FlexBenchDog",
+        "edges": [
+          {
+            "body": "FlexBenchDog",
+            "index": 12
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Flex cross",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(-insertion_length_mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2)",
+            "((-slot_width_mm) / 2)"
+          ],
+          [
+            "(((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))",
+            "((-slot_width_mm) / 2)"
+          ],
+          [
+            "(((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))",
+            "(((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)))"
+          ],
+          [
+            "((((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm)",
+            "(((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)))"
+          ],
+          [
+            "((((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm)",
+            "((((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))"
+          ],
+          [
+            "(((((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))",
+            "((((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))"
+          ],
+          [
+            "(((((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))",
+            "(((((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm)"
+          ],
+          [
+            "((((((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)))",
+            "(((((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm)"
+          ],
+          [
+            "((((((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)))",
+            "((((((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))"
+          ],
+          [
+            "(((((((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + (-slot_width_mm))",
+            "((((((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))"
+          ],
+          [
+            "(((((((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + (-slot_width_mm))",
+            "(((((((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)))"
+          ],
+          [
+            "((((((((-((hole_diameter_mm + interference_mm) + 2 mm)) / 2) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + (-slot_width_mm)) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)))",
+            "(((((((-slot_width_mm) / 2) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2))) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + slot_width_mm) + ((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)) + (-((((hole_diameter_mm + interference_mm) + 2 mm) - slot_width_mm) / 2)))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": "slot_corner_radius_mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l4",
+        "b": "l5",
+        "radius": "slot_corner_radius_mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l7",
+        "b": "l8",
+        "radius": "slot_corner_radius_mm"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l10",
+        "b": "l11",
+        "radius": "slot_corner_radius_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 12
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 12,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(insertion_length_mm - 4 mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "FlexBenchDog",
+        "tools": [
+          "Body1"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "BrainBox logo",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            "above_worktop_mm"
+          ],
+          "x_dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 7.528203230275508,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0.34641016151377546,
+            0
+          ],
+          [
+            2.0,
+            2.8641016151377543
+          ],
+          [
+            3.6535898384862247,
+            0
+          ],
+          [
+            2.0,
+            -2.8641016151377543
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -0.17320508075688773,
+            0.3
+          ],
+          [
+            1.4803847577293368,
+            3.1641016151377546
+          ],
+          [
+            -1.8267949192431123,
+            3.1641016151377546
+          ],
+          [
+            -3.480384757729337,
+            0.3
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -0.17320508075688773,
+            -0.3
+          ],
+          [
+            1.4803847577293368,
+            -3.1641016151377546
+          ],
+          [
+            -1.8267949192431123,
+            -3.1641016151377546
+          ],
+          [
+            -3.480384757729337,
+            -0.3
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 15
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 15,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": 0.6,
+        "targets": [
+          "FlexBenchDog"
+        ],
+        "profiles": [
+          {
+            "point": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}
