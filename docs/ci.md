@@ -389,3 +389,7 @@ After this workflow reaches MAIN, the repository owner can open **Actions → Di
 ## Automatic release delivery
 
 A confirmed **Release CAD model** request on MAIN publishes the verified package, distributes the ZIP of that exact package, and dispatches the MAIN Pages workflow. The release summary records the package commit and ZIP download. This does not rebuild CAD. If distribution fails, the package remains published: use **Distribute CAD model release** with the same model and version to resume. Successful recovery also dispatches Pages. The Pages renderer checks published asset metadata and the original release tag before adding a ZIP link; if that metadata is unavailable it retains the source and CAD links without a ZIP link. The distribution workflow verifies the downloaded ZIP bytes; Pages does not download and hash every asset again.
+
+## Model license and attribution
+
+`LICENSE.md` records the approved scope: CC BY-NC-SA 4.0 for original catalog-owned designs, and MIT for repository-owned Python infrastructure. `LICENSE.policy.json` summarizes that notice for Pages and new release manifests. The model page reads the policy from its exact source revision and links to the original source and official terms. New packages retain both files and record the same policy under `licensing` in `manifest.json`. Historical sources without the policy remain unlabelled by this mechanism. Third-party rights and specific applicable notices remain unchanged; the policy does not certify third-party provenance.

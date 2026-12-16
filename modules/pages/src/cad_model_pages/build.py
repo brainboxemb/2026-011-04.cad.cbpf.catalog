@@ -15,6 +15,7 @@ import tomllib
 from time import perf_counter
 
 from .history import build_manifest, git_head
+from .license_policy import read_license_policy
 from .verify import PagesVerificationError, read_build_plan, verify
 
 
@@ -81,13 +82,15 @@ def _hugo_config(*, temporary: Path, site_root: Path, source_root: Path,
     history.mkdir()
     (history / "model_history.json").write_text(json.dumps(manifest), encoding="utf-8")
     (history / "release_index.json").write_text(json.dumps(release_index or {"commit": None, "owners": {}}), encoding="utf-8")
+    policy = read_license_policy(source_root, git_head(source_root))
+    (history / "license_policy.json").write_text(json.dumps(policy), encoding="utf-8")
     mounts = module["mounts"]
     model_mounts = [mount for mount in mounts if mount["target"] == "assets/cad-source"]
     if len(model_mounts) != 1:
         raise PagesVerificationError("site requires exactly one model resource mount")
     model_mounts[0]["source"] = str(source_root / "models")
     mounts.insert(0, {"source": str(history), "target": "data/cad",
-                      "files": ["model_history.json", "release_index.json"]})
+                      "files": ["model_history.json", "release_index.json", "license_policy.json"]})
     mounts.append({"source": str(build_scope), "target": "assets/build", "files": paths})
     module_file.with_suffix(".json").write_text(json.dumps(module), encoding="utf-8")
     return config

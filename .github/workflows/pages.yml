@@ -46,6 +46,11 @@ jobs:
           PYTHONPATH: modules/pages/src
         run: python -m unittest discover -s modules/pages/tests -p test_releases.py
 
+      - name: Test model license presentation with Hugo
+        env:
+          PYTHONPATH: modules/pages/src
+        run: python -m unittest discover -s modules/pages/tests -p test_license_policy.py
+
       - name: Resolve Pages verification route
         id: candidate
         env:

@@ -169,6 +169,8 @@ def verify_package_files(package: Path, source: GitSnapshot, build: GitSnapshot,
             or manifest.get("build_commit") != build.revision
             or manifest.get("files") != actual):
         raise ReleaseError("release manifest differs from package inventory")
+    if manifest.get("licensing") != package_license_policy(package):
+        raise ReleaseError("release license metadata differs from source policy")
     counts = {"source": 0, "build": 0, "evidence": 0}
     for path in actual:
         if path == "README.md":
@@ -232,6 +234,34 @@ def stage_package(*, repo: Path, output: Path, owner_id: str, version: str,
     return target
 
 
+def package_license_policy(package: Path) -> dict | None:
+    """Read the scoped source policy already copied into this package."""
+    policy = package / "source/LICENSE.policy.json"
+    if not policy.is_file():
+        return None
+    data = json.loads(policy.read_text(encoding="utf-8"))
+    if (not isinstance(data, dict) or data.get("schema") != 1
+            or data.get("notice") != "LICENSE.md"
+            or not (package / "source/LICENSE.md").is_file()
+            or not isinstance(data.get("designs"), dict)
+            or not isinstance(data.get("software"), dict)
+            or not isinstance(data.get("exceptions"), str)
+            or not data["exceptions"]):
+        raise ReleaseError("invalid or incomplete source license policy")
+    for key, spdx, url in (
+        ("designs", "CC-BY-NC-SA-4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/"),
+        ("software", "MIT", "https://opensource.org/license/mit"),
+    ):
+        item = data[key]
+        if (item.get("spdx") != spdx or item.get("url") != url
+                or not isinstance(item.get("scope"), str) or not item["scope"]):
+            raise ReleaseError("invalid scoped license terms")
+    if (not isinstance(data["designs"].get("attribution"), str)
+            or not data["designs"]["attribution"]):
+        raise ReleaseError("invalid or incomplete source license policy")
+    return data
+
+
 def write_package(*, package, source, build, source_repo, project, models, owner_id,
                   version, public_rows, evidence_paths, metadata, channel="experimental"):
     """Write a package from already-validated immutable release evidence."""
@@ -245,6 +275,10 @@ def write_package(*, package, source, build, source_repo, project, models, owner
              if channel == "experimental" else "Stable model release package.")
     rights = ("Licensing is not yet approved." if channel == "experimental"
               else "The package generator does not grant redistribution rights.")
+    licensing = package_license_policy(package)
+    if licensing is not None:
+        rights = ("See source/LICENSE.md and source/LICENSE.policy.json for the scoped "
+                  "design and software license terms. Third-party rights remain unchanged.")
     (package / "README.md").write_text(
         f"# {owner_id} — {version}\n\n{label}\n\n"
         "The source tree contains the requested owner and all declared component owners. "
@@ -263,6 +297,8 @@ def write_package(*, package, source, build, source_repo, project, models, owner
         "files": file_inventory(package, include_manifest=False),
         **metadata,
     }
+    if licensing is not None:
+        manifest["licensing"] = licensing
     (package / "manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return verify_package_files(package, source, build, namespace)

@@ -23,11 +23,11 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #501 / Change 0189: variant export/view configuration accepted on MAIN in #513. MFT #502 is now published on TEST with 20 targets and remains draft until visual acceptance.
+- #501 / Changes 0192–0193: maintainer requested DEV and MAIN integration on 2026-12-16. Refresh #502 without changing its qualified MFT model tree. Change 0189 and independent TEST publication are accepted on MAIN. Run exact full candidate, permanent DEV and normal MAIN checks; publish all 20 family targets. Keep Concept/Low and physical prototype limitations.
 
-- #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, three rear hooks and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. The equivalent developed blank passes all seven affected full CI variants and exact independent geometry comparison; true post-fold trim remains open in CBPF #413. Separate end keepers removed at maintainer request; verify longitudinal slip at the three hook connections, actual blade clearance, print fit and fasteners; no DEV merge before visual review.
+- #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, three rear hooks and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. The equivalent developed blank passes all seven affected full CI variants and exact independent geometry comparison; true post-fold trim remains open in CBPF #413. Separate end keepers removed at maintainer request; verify longitudinal slip at the three hook connections, actual blade clearance, print fit and fasteners. Catalog integration of the existing concept is approved in #502; these physical checks remain open.
 
-- #492 / Change 0190: ZIP distribution integrated via #510 after exact refreshed CI passed. Complete automatic distribution and Pages refresh, with links only for visible published ZIP assets. No real model version is selected. Model license presentation and first production acceptance remain next.
+- #492 / Change 0191: automatic release delivery is accepted on MAIN (#513). Present the scoped license policy from the exact selected model source on pages and in new release manifests. Change 0191 merged DEV via #527; ordinary DEV 49767802094, independent DEV 49767818686 and Pages deployment 49769001473 passed. Promote with the next accepted MFT delivery. First selected production version remains an owner decision.
 
 - #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
 

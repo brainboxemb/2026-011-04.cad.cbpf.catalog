@@ -7,6 +7,7 @@ import unittest
 from cad_model_build.config import discover_models, load_project
 from cad_model_build.release import (
     GitSnapshot, ReleaseError, dependency_closure, source_paths, stage_package,
+    package_license_policy,
 )
 from test_config import write_project, write_source
 
@@ -68,6 +69,20 @@ class ReleasePackageTests(unittest.TestCase):
         selected = dependency_closure("selected", models)
         with self.assertRaisesRegex(ReleaseError, "unpackaged watched"):
             source_paths(GitSnapshot(self.repo, sha), project, selected, self.repo)
+
+    def test_license_policy_is_optional_for_historical_sources(self):
+        package = self.root / "package"
+        source = package / "source"
+        source.mkdir(parents=True)
+        self.assertIsNone(package_license_policy(package))
+        catalog = Path(__file__).resolve().parents[3]
+        (source / "LICENSE.policy.json").write_bytes(
+            (catalog / "LICENSE.policy.json").read_bytes())
+        with self.assertRaisesRegex(ReleaseError, "incomplete"):
+            package_license_policy(package)
+        (source / "LICENSE.md").write_bytes((catalog / "LICENSE.md").read_bytes())
+        self.assertEqual(package_license_policy(package)["designs"]["spdx"],
+                         "CC-BY-NC-SA-4.0")
 
     def test_failed_writer_leaves_no_version_or_lock(self):
         def writer(package):
