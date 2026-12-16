@@ -1,14 +1,5 @@
-## Lower mounting screw access
+## Mounting access
 
-The lower Ø4.2 mm mounting hole passes only through the 6 mm rear mounting
-spine. A separate Ø8 mm opening through the diagonal reinforcement gives a
-straight screwdriver/bit path to the lower screw while keeping the mounting
-wall intact.
+The lower screw passes through the 6 mm rear mounting wall. A separate Ø8 mm opening through the diagonal reinforcement provides a straight path for the screwdriver.
 
-## Technical drawing
-
-The original production Wall Hook includes a native SolidCraft A4 landscape
-engineering sheet. The original drawing inspection record is retained under
-`reference/`. This CBPF geometry is independently qualified
-against the original production STEP, but native drawing generation is not
-yet qualified for this catalog. No newly regenerated drawing is claimed.
+The original reference drawing is retained with the model source. The current model does not include a regenerated drawing.

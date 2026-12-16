@@ -1,14 +1,6 @@
-{{ $page := . }}
+{{ $license := index .Params.model "license" }}
 {{ with hugo.Data.cad.license_policy }}
-  {{ $policy := . }}
-  {{ $repo := site.Params.cadSourceRepository }}
-  {{ $ref := site.Params.sourceRef }}
-  <section class="cad-panel cad-model-license">
-    <h2 class="cad-section-title">License and attribution</h2>
-    <p>{{ .designs.scope }}: <a href="{{ .designs.url }}">{{ .designs.spdx }}</a>. Noncommercial use and adaptation are permitted under its terms.</p>
-    <p>Credit <strong>{{ .designs.attribution }}</strong>, link to the <a href="{{ printf "https://github.com/%s/tree/%s/models/%s" $repo $ref $page.Params.cadRoot }}">original model source</a> and license, and indicate changes. Distributed adaptations must follow the share-alike terms.</p>
-    <p>{{ .exceptions }}</p>
-    <p>{{ .software.scope }}: <a href="{{ .software.url }}">{{ .software.spdx }}</a>.</p>
-    <p><a href="{{ printf "https://github.com/%s/blob/%s/%s" $repo $ref $policy.notice }}">Full license notice</a></p>
-  </section>
+  {{ if and $license (eq $license .designs.spdx) }}
+    <small class="cad-model-license" data-cad-model-license="{{ $license }}"><a href="{{ .designs.url }}" title="Original catalog-owned design material only; third-party rights remain applicable.">CC BY-NC-SA 4.0</a></small>
+  {{ end }}
 {{ end }}

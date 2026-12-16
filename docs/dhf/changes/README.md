@@ -228,3 +228,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Reconcile temporary branches safely | [0196-branch-cleanup-reconciliation.md](0196-branch-cleanup-reconciliation.md) |
 
 | Restore independent Pages delivery and review retirement | [0197-pages-delivery-repair.md](0197-pages-delivery-repair.md) |
+
+| Concise model descriptions and license labels | [0199-compact-model-license.md](0199-compact-model-license.md) |
