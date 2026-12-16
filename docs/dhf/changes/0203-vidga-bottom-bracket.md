@@ -134,3 +134,42 @@ solid bridge below it. A straight axial driver is blocked from below.
 Preassemble the rail and brackets before mounting to the MFT.
 Physical screw, nut and tool fit remain open. No geometry change or
 physical approval is implied by these additional checks.
+
+## Owner rejection of compact bracket — 16 December 2026
+
+The owner identified three issues: insufficient stiffness, the fence
+still hanging off the rear edge, and no positive clamp in the rails.
+Reject the compact design as a mechanical solution; retain its history.
+The earlier CAD checks establish geometric consistency, not suitability.
+
+### Revised prototype: supported top seat and two positive clamps
+
+The lower VIDGA slot cannot accept a screw from below if the entire rail
+sits flush on an unmodified board. A local recess or through-hole in the
+MDF would be needed. Do not change the existing worktop without approval.
+Instead test a removable, 8 mm high seat on top of the board. The fence
+is wholly inboard of the rear edge and has a continuous lower reference
+face formed by the seat pieces. The owner has not yet accepted the
+8 mm height increase. The rail itself remains the aluminium reference.
+
+- Use a 60 mm wide bracket, 12 mm solid spine and two 8 mm gussets.
+- Seat the bracket on the board, not on a cantilevered shelf outside it.
+- Reuse the known 15 mm lower M8 channel; locate with two 14 mm high
+  tabs and clamp its inner lips with a separate metal sliding nut.
+- Model a representative M8 flanged screw and sliding nut, plus the
+  M4 lower-channel nut and low-head screw with a flush head recess.
+  Threads are represented by nominal cylindrical envelopes, not modeled
+  thread engagement or a qualified purchased item.
+- Fill the gaps between the three top seats with removable aluminium
+  spacers. All have a 15 x 8 mm cross-section, with their front faces
+  aligned with the fence. No MDF cutting and no wooden fence.
+- Preassemble the rail and its lower fasteners before setting it on the
+  board; attach the M8 clamps from the rear.
+- Keep the original three attachment stations and the existing MFT
+  owner unchanged. Verify placement and all interference; check
+  worktop height edits, and inspect actual rendered views.
+
+The new fence height is provisional. The full-height rail may conflict
+with the saw guide. Stiffness, clamp force, real rail dimensions, hardware
+availability, tightening access and saw clearance still require physical
+verification. Do not use for cutting before those checks.
