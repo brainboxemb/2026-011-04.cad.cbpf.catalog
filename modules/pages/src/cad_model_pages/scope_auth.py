@@ -111,6 +111,8 @@ def resolve_run(*, get, repository: str, run_id: int, attempt: int,
     if (artifact.get("expired") is not False
             or not _positive(artifact.get("id"))
             or not _positive(artifact.get("size_in_bytes"))
+            or not isinstance(artifact.get("digest"), str)
+            or not re.fullmatch(r"sha256:[0-9a-f]{64}", artifact["digest"])
             or origin.get("id") != run_id or origin.get("head_sha") != renderer
             or origin.get("head_branch") != branch
             or origin.get("repository_id") != repo_id
@@ -132,7 +134,8 @@ def resolve_run(*, get, repository: str, run_id: int, attempt: int,
             or uploads[0].get("conclusion") != "success"):
         raise AuthorizationError("static package upload did not pass")
     return {"scope": scope, "review": review, "source_ref": branch,
-            "renderer": renderer, "run": {
+            "renderer": renderer, "artifact_digest": artifact["digest"],
+            "artifact_size": artifact["size_in_bytes"], "run": {
                 "workflow": workflow["id"], "id": run_id, "number": run["run_number"],
                 "attempt": attempt, "artifact": artifact["id"],
             }}

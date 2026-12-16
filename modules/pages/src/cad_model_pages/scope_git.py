@@ -187,7 +187,7 @@ def _push(repo: Path):
 
 
 def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
-                  source_ref: str, run: dict, max_attempts: int = 3) -> str:
+                  source_ref: str, run: dict, max_attempts: int = 3, require_current=None) -> str:
     """Stage a complete scope, preserve sibling Git blobs and retry races.
 
     Origin, source_ref and expected identity come from the trusted caller,
@@ -209,6 +209,8 @@ def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
             base = _fetch(repo, "gh-pages", "pages")
             _git(repo, "checkout", "--detach", "--force", base)
             _git(repo, "clean", "-ffdx")
+            if require_current is not None:
+                require_current()
             _fresh(repo, expected, source_ref)
             if not (repo / ".nojekyll").is_file() or (repo / ".nojekyll").is_symlink():
                 raise ScopePublishError("existing Pages tree lacks regular .nojekyll")
@@ -229,6 +231,8 @@ def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
             # Recheck source and only this generated scope after staging.
             # Other build scopes may advance without invalidating the package.
             _fresh(repo, expected, source_ref)
+            if require_current is not None:
+                require_current()
             if _fetch(repo, "gh-pages", "pages") != base:
                 continue
             if unchanged.returncode == 0:

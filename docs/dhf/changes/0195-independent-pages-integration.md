@@ -95,3 +95,15 @@ its own run identity, local CAD files and static manifest. Its artifact name
 cannot trigger the existing rolling TEST publication. No model file or
 verification requirement changes. This demonstrates the producer before
 attaching it to the normal requested TEST path.
+
+## Trusted package receiver
+
+The receiver resolves the exact GitHub run and artifact. It verifies the API
+archive SHA-256 and size before extraction, bounds entry count and expanded
+bytes, rejects links and path collisions, and verifies the static manifest.
+Its dry-run route never writes Git. The explicit live route requires the
+current MAIN checkout, rechecks authorization before the Git commit/push,
+and refreshes the TEST index after review publication. It never checks out
+or executes candidate source. The extraction limits are conservative pilot
+limits (512 MiB total, 95 MiB per file); review real storage size before cutover.
+No live workflow is enabled by this checkpoint.

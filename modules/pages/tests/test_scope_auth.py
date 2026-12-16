@@ -24,7 +24,7 @@ class ScopeAuthTests(unittest.TestCase):
         self.artifacts = {"total_count": 1, "artifacts": [{
             "id": 33, "name": ("cad-pages-v1-test-pr-502-11-2" if test
                                else "cad-pages-v1-exp-11-2"),
-            "size_in_bytes": 1000, "expired": False,
+            "size_in_bytes": 1000, "digest": "sha256:" + "f" * 64, "expired": False,
             "workflow_run": {"id": 11, "head_sha": self.sha, "head_branch": branch,
                              "repository_id": 7, "head_repository_id": 7},
         }]}
@@ -54,6 +54,8 @@ class ScopeAuthTests(unittest.TestCase):
         self.fixture()
         request = self.resolve()
         self.assertEqual((request["scope"], request["review"]), ("exp", None))
+        self.assertEqual(request["artifact_digest"], "sha256:" + "f" * 64)
+        self.assertEqual(request["artifact_size"], 1000)
         self.assertEqual(request["run"], {"workflow": 9, "id": 11, "number": 18,
                                          "attempt": 2, "artifact": 33})
         identity = {"scope": "exp", "review": None, "source": "b" * 40,
@@ -101,6 +103,10 @@ class ScopeAuthTests(unittest.TestCase):
     def test_artifact_origin_and_job_must_match(self):
         self.fixture()
         self.artifacts["artifacts"][0]["workflow_run"]["id"] = 99
+        with self.assertRaises(AuthorizationError):
+            self.resolve()
+        self.fixture()
+        self.artifacts["artifacts"][0].pop("digest")
         with self.assertRaises(AuthorizationError):
             self.resolve()
         self.fixture()
