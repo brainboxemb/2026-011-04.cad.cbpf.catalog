@@ -106,3 +106,31 @@ geometry and thickness edits using the independent dimensions. Check
 both fence-only and installed assemblies against the revised placements.
 This is a candidate for visual review, not an approved structural design.
 The M4 screw head and short tool clearance remain physical checks.
+
+## Compact revision — first verified installed delivery
+
+Candidate `8b08de22108be033ce5661ecdb8e69ab19b422e7` passed all four full CAD cases in run 49811491150.
+The installed MFT contains 17 closed bodies and passed its placement
+and interference checks. The bracket thickness edits passed. CAD build
+and verification took 27.02 s, including 23.21 s for the installed
+review. Total CAD pipeline time was 40.57 s.
+Renderer, publisher 49811914503 and deployment 49812044545 passed.
+The installed overview and detail images were inspected directly.
+The fence is clearly visible on the complete MFT. The close views were
+still looking mostly along the rail, so rotate them to show the mounting
+face and the workpiece face.
+
+The installed review initially failed its project descriptor validation
+(runs 49806532493, 49811225408 and 49811328093). The descriptor omitted
+a transitive import directory and did not follow the required order.
+The final correction matched the existing descriptor contract; no
+framework changes were made.
+
+Add changed-thickness checks to both assemblies, including actual
+fastener-axis observations, shared definition identity and complete
+interference checks. This closes a gap in the previous standalone-only
+edit coverage. The compact tool pocket has only 11 mm height and a
+solid bridge below it. A straight axial driver is blocked from below.
+Preassemble the rail and brackets before mounting to the MFT.
+Physical screw, nut and tool fit remain open. No geometry change or
+physical approval is implied by these additional checks.

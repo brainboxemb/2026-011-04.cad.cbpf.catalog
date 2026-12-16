@@ -27,3 +27,19 @@ The installed target reuses the accepted work surface and support frame.
 Check all 17 bodies against the independent existing placement contracts
 and the translated experimental fence contract, with no positive-volume
 intersections. Saw-guide clearance is not claimed; the guide is omitted.
+
+## Assembly edit and mounting access
+
+Edit the worktop thickness from 18 to 22 mm and back to 18 mm in both
+the fence-only and installed assemblies. Verify each physical occurrence,
+the shared bracket definition, all three fastener axes on each bracket,
+the unchanged aluminium section and the complete interference result.
+
+For the compact bracket, the screw axis is 4.5 mm outside the worktop,
+with a 6 mm thick shelf and an 11 mm high pocket at nominal thickness.
+A long straight screwdriver cannot approach from below through the solid
+bridge. Assemble the brackets onto the rail before attaching them to the
+MFT; a short right-angle tool may still be necessary. Actual screw head,
+nut dimensions, tool clearance and retention must be checked on the
+physical profile. No fastening or cutting approval follows from these
+CAD checks.
