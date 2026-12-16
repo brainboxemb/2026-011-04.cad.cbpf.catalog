@@ -1,3 +1,6 @@
+# Diagnostic only: force generation failure before creating geometry.
+raise RuntimeError("INTENTIONAL TEST BUILD FAILURE — DO NOT MERGE")
+
 from cbpf import Anchor, Axis, Cylinder, Hole, half
 
 flange_diameter_mm = 100
