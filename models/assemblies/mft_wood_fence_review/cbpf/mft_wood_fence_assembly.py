@@ -1,6 +1,9 @@
 """Model-local fence assemblies and their materials."""
 from cbpf import *
-from mft_wood_fence_parts import MFTWoodFenceStrip, MFTWoodFenceStop, MFTWoodStopScrew, WoodStripStyle
+from mft_wood_fence_parts import (
+    MFTWoodFenceStrip, MFTWoodFenceStop, MFTWoodStopScrew, WoodStripStyle,
+    MFTWoodRailBolt, MFTWoodRailNut, mounting_stations,
+)
 import mft_dimensions as d
 
 WOOD = Material("Wood (reference)", density_g_cm3=0.65, color="#C8985A")
@@ -23,7 +26,7 @@ class MFTWoodStopAssembly:
 
 @assembly
 class MFTWoodFenceAssembly:
-    """Mount wooden strips directly against the two long MDF edges."""
+    """Bolt wooden strips to the existing outward-facing steel rails."""
 
     worktop_thickness_mm = 18
 
@@ -38,7 +41,23 @@ class MFTWoodFenceAssembly:
                        style=WoodStripStyle.FRONT,
                        worktop_thickness_mm=self.worktop_thickness_mm).at(
                            x=left+FRONT_LENGTH_MM/2, y=-edge-9, rotation=(0, 0, 180))
+        self._rail_fixings(left+REAR_LENGTH_MM/2, edge+9,
+                           REAR_LENGTH_MM, WoodStripStyle.REAR, "Rear", 1)
+        self._rail_fixings(left+FRONT_LENGTH_MM/2, -edge-9,
+                           FRONT_LENGTH_MM, WoodStripStyle.FRONT, "Front", -1)
         # Shift the saddle rearward by half the sliding clearance to seat
         # the front jaw against the strip when the screw is tightened.
         MFTWoodStopAssembly.instance(name="Adjustable stop").at(
             x=STOP_X_MM, y=edge+9+0.25, z=self.worktop_thickness_mm)
+
+    def _rail_fixings(self, center_x, center_y, length_mm, style, label, sign):
+        """Install ordinary countersunk bolts and captured channel nuts."""
+        for index, station in enumerate(mounting_stations(length_mm, style), 1):
+            rotation = (0, 0, 0 if sign == 1 else 180)
+            x = center_x+sign*station
+            MFTWoodRailBolt.with_material(HARDWARE).instance(
+                name=f"{label} M8 bolt {index}").at(
+                    x=x, y=center_y, rotation=rotation)
+            MFTWoodRailNut.with_material(HARDWARE).instance(
+                name=f"{label} M8 channel nut {index}").at(
+                    x=x, y=center_y, rotation=rotation)
