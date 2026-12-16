@@ -22,7 +22,7 @@ PILOT_DIAMETER_MM = 5.2
 
 class WoodStripStyle(Enum):
     REAR = "stepped rear"
-    FRONT = "short front"
+    FRONT = "flush guide support"
 
 
 @component
@@ -34,7 +34,9 @@ class MFTWoodFenceStrip:
     style = WoodStripStyle.REAR
 
     def build(self):
-        height_mm = RAIL_DEPTH_MM + self.worktop_thickness_mm + PROJECTION_MM
+        height_mm = RAIL_DEPTH_MM + self.worktop_thickness_mm
+        if self.style == WoodStripStyle.REAR:
+            height_mm += PROJECTION_MM
         strip = Box(self.length_mm, STRIP_THICKNESS_MM, height_mm,
                     anchor=BOTTOM).move(z=-RAIL_DEPTH_MM)
         # The right end is flush with the MDF, leaving the saw guide flat.
@@ -46,12 +48,11 @@ class MFTWoodFenceStrip:
             strip = strip - relief
         # The existing corner insert stands 0.25 mm proud of the rail.
         # A shallow pocket keeps the remainder of the wood flat on the rail.
-        corner_x = -self.length_mm/2+20
-        if self.style == WoodStripStyle.FRONT:
-            corner_x = self.length_mm/2-20
-        pocket = Box(10, 1.5, 14).move(
-            x=corner_x, y=-STRIP_THICKNESS_MM/2-0.25, z=RAIL_CENTER_Z_MM)
-        strip = strip - pocket
+        if self.style == WoodStripStyle.REAR:
+            pocket = Box(10, 1.5, 14).move(
+                x=-self.length_mm/2+20, y=-STRIP_THICKNESS_MM/2-0.25,
+                z=RAIL_CENTER_Z_MM)
+            strip = strip - pocket
         # M8 bolts engage channel nuts in the steel rail, not the MDF.
         for x in mounting_stations(self.length_mm, self.style):
             strip = strip + CountersinkHole(
@@ -65,7 +66,7 @@ def mounting_stations(length_mm, style):
     """Keep the nominal mounting points outside the corner/seam supports."""
     fractions = (-0.375, -0.225, 0, 0.225, 0.45)
     if style == WoodStripStyle.FRONT:
-        fractions = (-0.325, -0.075)
+        fractions = (-0.34, 0.34)
     return tuple(length_mm*fraction for fraction in fractions)
 
 
