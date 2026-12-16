@@ -1,0 +1,127 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTFenceStopNut",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 13.0,
+        "width": 13.0,
+        "height": 6.5,
+        "operation": "new",
+        "corner": [
+          -6.5,
+          4.0,
+          9.899999999999999
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "M8 thread envelope",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            9.899999999999999
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          10.5
+        ],
+        "diameter": 8.2
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 4,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 6.5
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body1"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "Galvanized steel",
+        "density_g_cm3": 7.85,
+        "color": "#9EA6AA"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "material": "Galvanized steel"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

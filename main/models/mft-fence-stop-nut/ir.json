@@ -1,0 +1,69 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "MFTFenceStopNut",
+      "objects": [
+        {
+          "geometry": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
+              "geometry": {
+                "type": "box",
+                "length": 13.0,
+                "width": 13.0,
+                "height": 6.5
+              },
+              "position": [
+                0.0,
+                10.5,
+                9.899999999999999
+              ],
+              "anchor": "bottom"
+            },
+            "right": {
+              "geometry": {
+                "type": "extrude",
+                "source": {
+                  "type": "sketch",
+                  "name": "M8 thread envelope",
+                  "plane": "XY",
+                  "entities": [
+                    {
+                      "type": "circle2d",
+                      "diameter": 8.2,
+                      "position": [
+                        0,
+                        10.5
+                      ]
+                    }
+                  ],
+                  "offset": 9.899999999999999
+                },
+                "distance": 6.5,
+                "direction": null
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "name": "Galvanized steel",
+        "density_g_cm3": 7.85,
+        "color": "#9EA6AA"
+      }
+    }
+  ]
+}

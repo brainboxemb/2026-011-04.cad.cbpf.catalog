@@ -1,0 +1,320 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTRailStraightCoupler",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Straight rail support",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -17.2,
+            0
+          ],
+          [
+            4.199999999999999,
+            0
+          ],
+          [
+            4.999999999999999,
+            0.8
+          ],
+          [
+            4.999999999999999,
+            32.199999999999996
+          ],
+          [
+            4.199999999999999,
+            32.99999999999999
+          ],
+          [
+            -8.881784197001252e-16,
+            32.99999999999999
+          ],
+          [
+            -8.881784197001252e-16,
+            5.999999999999993
+          ],
+          [
+            -17.2,
+            5.999999999999993
+          ],
+          [
+            -18.0,
+            5.199999999999993
+          ],
+          [
+            -18.0,
+            0.7999999999999927
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 120.0
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Joint fastener clearances",
+        "plane": "YZ"
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -50.00520382004283,
+          22.505203820042826
+        ],
+        "end": [
+          -43.99479617995717,
+          22.505203820042826
+        ],
+        "through": [
+          -47,
+          15.25
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -43.99479617995717,
+            22.505203820042826
+          ],
+          [
+            -47,
+            25.510407640085653
+          ],
+          [
+            -50.00520382004283,
+            22.505203820042826
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          43.99479617995717,
+          22.505203820042826
+        ],
+        "end": [
+          50.00520382004283,
+          22.505203820042826
+        ],
+        "through": [
+          47,
+          15.25
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            50.00520382004283,
+            22.505203820042826
+          ],
+          [
+            47,
+            25.510407640085653
+          ],
+          [
+            43.99479617995717,
+            22.505203820042826
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          -24.333452377915606,
+          21.833452377915606
+        ],
+        "end": [
+          -19.666547622084394,
+          21.833452377915606
+        ],
+        "through": [
+          -22,
+          16.2
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -19.666547622084394,
+            21.833452377915606
+          ],
+          [
+            -22,
+            24.16690475583121
+          ],
+          [
+            -24.333452377915606,
+            21.833452377915606
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          19.666547622084394,
+          21.833452377915606
+        ],
+        "end": [
+          24.333452377915606,
+          21.833452377915606
+        ],
+        "through": [
+          22,
+          16.2
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            24.333452377915606,
+            21.833452377915606
+          ],
+          [
+            22,
+            24.16690475583121
+          ],
+          [
+            19.666547622084394,
+            21.833452377915606
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 5
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "positive",
+        "operation": "cut",
+        "distance": 5,
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "PETG prototype",
+        "density_g_cm3": 1.27,
+        "color": "#30343B"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}
