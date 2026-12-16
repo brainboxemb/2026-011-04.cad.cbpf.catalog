@@ -1,4 +1,4 @@
-"""Verify the model license panel against exact Git source revisions."""
+"""Verify the compact model license label against exact Git source revisions."""
 import json
 from pathlib import Path
 import shutil
@@ -62,6 +62,8 @@ class LicensePolicyTests(unittest.TestCase):
         model = {"license": "CC-BY-NC-SA-4.0", "variants": {"box": {"title": "Box"}}}
         self.assertEqual(_metadata_for_variant(model, "box", Path("model.yml"))["license"],
                          "CC-BY-NC-SA-4.0")
+        model["variants"]["box"]["license"] = None
+        self.assertIsNone(_metadata_for_variant(model, "box", Path("model.yml"))["license"])
         with self.assertRaises(PagesVerificationError):
             _metadata_for_variant({"license": "invalid"}, "box", Path("model.yml"))
 

@@ -50,3 +50,11 @@ Do not assign a license to third-party geometry simply because a model contains 
 
 - Model-specific third-party provenance remains subject to review before production release.
 - The current repository distinction between model definitions and Python infrastructure remains unchanged; no legal scope change was requested explicitly.
+
+## Implementation checkpoint
+
+Reviewed all 35 owner metadata files and 11 model background files. Updated 35 metadata files and 10 background files; retained the complete MFT family background because it already gives a physical overview and explicit limits. The primary variant retains shared background; secondary variant pages contain only their own descriptions. Empty construction-stage lists no longer produce an empty heading.
+
+The label is an SPDX identifier in model.yml, with an explicit null available for reference-only models or purchased-part variants. Inherited labels apply only to original catalog-owned design material under the existing repository notice. Do not display a design license on the reference-only guide, panel, tube or simple panel-layout models, nor on the five purchased MFT hardware/stock reference variants. No legal rights, repository notices, release metadata, model source, geometry, verification expectations or toolchain have changed.
+
+The exact Pages candidate must still pass unit tests and full matching-scope site verification. No permanent publication is claimed yet.

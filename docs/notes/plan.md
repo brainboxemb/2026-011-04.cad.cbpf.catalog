@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #492 / Change 0199: simplify the catalog's public model descriptions and show only a compact design license from model.yml near the file links. Keep software license terms in the repository. Review the complete catalog metadata and background text, preserve all independent verification and CAD source, and use normal Pages acceptance and promotion.
+
 - #501 / Changes 0192–0193: maintainer requested DEV and MAIN integration on 2026-12-16. Refresh #502 without changing its qualified MFT model tree. Change 0189 and independent TEST publication are accepted on MAIN. Run exact full candidate, permanent DEV and normal MAIN checks; publish all 20 family targets. Keep Concept/Low and physical prototype limitations.
 
 - #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, three rear hooks and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. The equivalent developed blank passes all seven affected full CI variants and exact independent geometry comparison; true post-fold trim remains open in CBPF #413. Separate end keepers removed at maintainer request; verify longitudinal slip at the three hook connections, actual blade clearance, print fit and fasteners. Catalog integration of the existing concept is approved in #502; these physical checks remain open.
