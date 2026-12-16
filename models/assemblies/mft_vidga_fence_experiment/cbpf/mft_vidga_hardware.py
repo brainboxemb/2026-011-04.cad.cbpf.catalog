@@ -11,7 +11,9 @@ class MFTVidgaTurnKey:
         head = Box(10, 4, 20).move(y=-3.25)
         stem = Cylinder(d=10, h=17.45, axis=Axis.Y).move(y=7.475)
         shoulder = Cylinder(d=20, h=4, axis=Axis.Y).move(y=18)
-        return head + stem + shoulder
+        # Flat grip also indicates the orientation of the hidden T-head.
+        grip = Box(5, 4, 20).move(y=22)
+        return head + stem + shoulder + grip
 
 
 @component
@@ -38,7 +40,7 @@ class MFTVidgaLockShim:
     """End-fed tapered shim between the VIDGA T-head and the channel web."""
 
     def build(self):
-        with Sketch("Tapered lock shim", plane=Plane.XZ, offset=6) as section:
+        with Sketch("Tapered lock shim", plane=Plane.XZ, offset=-6) as section:
             Path2D([
                 Start(-38, 0), Right(68), Up(1.5), Left(60),
                 LineTo(-38, .5), Close(),

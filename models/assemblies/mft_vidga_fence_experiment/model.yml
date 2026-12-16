@@ -15,7 +15,7 @@ description: >
 parameters: 1000 mm rail; three 60 mm brackets; 18 mm nominal worktop thickness
 variant_groups:
   - title: Fence
-    variants: [mft-vidga-installed-review, mft-vidga-fence-experiment, mft-vidga-bottom-bracket]
+    variants: [mft-vidga-installed-review, mft-vidga-fence-experiment, mft-vidga-bottom-bracket, mft-vidga-turn-key, mft-vidga-fork-wedge, mft-vidga-lock-shim]
 variants:
   mft-vidga-installed-review:
     title: MFT with VIDGA Fence
@@ -56,3 +56,18 @@ variants:
       separate quarter-turn key locks into the steel side rail.
     parameters: 60 mm wide; 28.6 mm deep; 18 mm nominal worktop
     source_files: [cbpf/mft_vidga_bottom_bracket.py, cbpf/mft_vidga_materials.py]
+  mft-vidga-turn-key:
+    title: M8 Quarter-turn Key
+    description: Unthreaded key with a rectangular head, round stem and an external orientation grip.
+    parameters: 20 x 10 mm head; 10 mm stem; 4 mm wedge seat
+    source_files: [cbpf/mft_vidga_hardware.py, cbpf/mft_vidga_materials.py]
+  mft-vidga-fork-wedge:
+    title: M8 Fork Wedge
+    description: Tapered fork pulls the quarter-turn key against the steel rail lips.
+    parameters: 36 mm length; 1.5 to 4 mm wedge; 10.4 mm fork gap
+    source_files: [cbpf/mft_vidga_hardware.py, cbpf/mft_vidga_materials.py]
+  mft-vidga-lock-shim:
+    title: VIDGA Lock Shim
+    description: Tapered insert between the T-head and lower channel web.
+    parameters: 68 x 12 mm; 0.5 to 1.5 mm thickness
+    source_files: [cbpf/mft_vidga_hardware.py, cbpf/mft_vidga_materials.py]

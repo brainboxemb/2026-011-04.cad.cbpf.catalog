@@ -19,3 +19,5 @@ No screws, nuts or raised seat. Both wedges are nominal contact geometry;
 the actual preload, insertion, resistance to loosening, material strength,
 profile dimensions and saw-guide clearance remain unverified. Do not use
 for cutting before physical validation.
+
+The quarter-turn key, fork wedge and lower-channel shim also have separate CAD targets. The key has a flat outer grip aligned with the hidden head. The wedge and shim are experimental print parts; the key is a metal reference part.

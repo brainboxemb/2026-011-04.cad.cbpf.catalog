@@ -1,7 +1,7 @@
-"""Independently verify the thickness-driven bracket section and fastener cuts."""
+"""Independently verify the thickness-driven bracket section and key passage."""
 from __future__ import annotations
 
-from math import isclose, pi
+from math import isclose
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
