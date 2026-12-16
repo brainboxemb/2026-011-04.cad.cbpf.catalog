@@ -59,11 +59,11 @@ class MFTWoodFenceStop:
 
 @component
 class MFTWoodStopScrew:
-    """Nominal M6 clamp screw and knob envelope; threads are not modeled."""
+    """M6 clamp screw core and knob envelope; threads are not modeled."""
 
     def build(self):
-        shaft = Cylinder(d=6, h=16.25, axis=Axis.Y).move(
-            y=8.75+16.25/2, z=SCREW_AXIS_Z_MM)
+        shaft = Cylinder(d=PILOT_DIAMETER_MM, h=16.35, axis=Axis.Y).move(
+            y=8.75+16.35/2, z=SCREW_AXIS_Z_MM)
         knob = Cylinder(d=22, h=10, axis=Axis.Y).move(
             y=30, z=SCREW_AXIS_Z_MM)
         return shaft + knob
