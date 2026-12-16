@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #535 / Change 0204: review a simple wooden front and rear fence with a rear-screw sliding stop. Keep the VIDGA candidate #536 as historical experiment evidence; do not integrate it. Confirm TEST, physical screw fit and actual saw guide clearance before permanent integration.
+
 - #488 / #501: the MFT concept is published on DEV and MAIN (Changes 0178, 0192–0193). Remaining physical work is fit, fastening, longitudinal fence retention and actual blade clearance. CBPF #413 retains the separate true post-fold trim capability request. No manufacturing approval.
 
 - #492: concise model descriptions and model-local license labels are published on DEV and MAIN (Change 0199). The release mechanism and repository license policy are accepted on MAIN. The first production model and version require an owner decision. Audit its third-party provenance before release.
