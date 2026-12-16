@@ -1,44 +1,16 @@
-## Mounting rail
+## Profile and fixing holes
 
-Generic galvanized M8 mounting rail, modelled as a **27 × 18 × 1.25 mm**
-C-profile. The standalone CAD example is **250 mm** long; the retail reference
-product is sold as a 1 metre rail.
+The rail has a 27 × 18 mm C-profile, made from 1.25 mm sheet steel. Its 15 mm opening accommodates sliding hardware. The back has a repeating pattern of round holes and two types of slot, with centres 25 mm apart.
 
-This type of light installation rail is also commonly seen at originally
-German DIY/building-supply chains in the Netherlands. Its profile and punch
-layout resemble the **MÜPRO MPC 27/18 system**.
+| Opening | Dimensions |
+| --- | --- |
+| Round hole | Ø12.5 mm |
+| Longitudinal slot | 10 × 6.4 mm |
+| Transverse slot | 15 × 8.4 mm |
+| Pattern repeat | 100 mm |
 
-## Repeating hole pattern
+Change `length_mm` to any length from 50 to 2000 mm. The model includes only complete openings. Check the end clearance and actual hardware against the purchased rail before fabrication.
 
-One **100 mm** repeat consists of:
+## Product references
 
-- **Ø12.5 mm** round hole;
-- **10 × 6.4 mm** longitudinal slot;
-- **Ø12.5 mm** round hole;
-- **15 × 8.4 mm** transverse slot.
-
-The four feature centres are **25 mm** apart. Only `length_mm` is editable. Independent native sketch patterns retain every
-complete round or slot profile, including partial 100 mm repeats, for lengths
-from 50 to 2000 mm. The transverse cut is suppressed below 91.7 mm and
-reactivates natively when the first transverse slot fits. At exactly a profile's
-end threshold it touches the rail end; this is a geometric inclusion rule,
-not a claim of adequate manufacturing edge clearance.
-
-The historic 250 mm explicit-repeat example had eight openings. The new
-length-only 250 mm example has ten. The original STEP is retained and the
-actual length-driven model verifies the two additional openings against it.
-Both the corner and full Simple MFT assemblies now use the length-driven
-component. The obsolete explicit-repeat model is retained in Git history,
-not as an active diagnostic model.
-
-## References
-
-Product/photo reference:
-[HORNBACH — DRESSELHAUS M8 mounting rail](https://www.hornbach.nl/p/dresselhaus-montagerail-t-b-v-m8-draadeinden-en-buisklemmen-1-meter/12515908/).
-
-Possible additional geometry references:
-[MÜPRO MPC 27/18/1.25 data sheet](https://www.muepro.de/out/media/DATENBLATT_MA_MPC-SYSS_VZ_DEU_DEU.PDF)
-and
-[MÜPRO MPC European Technical Assessment](https://www.muepro.de/out/media/EUROPAISCHE_TECHNISCHE_BEWERTUNG_ETA-25-1243_MPC-SCHIENEN.PDF).
-
-The MÜPRO documents are used as generic 27/18 references.
+The model uses a generic 27/18 profile rather than a certified manufacturer drawing. The [DRESSELHAUS rail at HORNBACH](https://www.hornbach.nl/p/dresselhaus-montagerail-t-b-v-m8-draadeinden-en-buisklemmen-1-meter/12515908/) is the retail reference. The [MÜPRO MPC data sheet](https://www.muepro.de/out/media/DATENBLATT_MA_MPC-SYSS_VZ_DEU_DEU.PDF) and [technical assessment](https://www.muepro.de/out/media/EUROPAISCHE_TECHNISCHE_BEWERTUNG_ETA-25-1243_MPC-SCHIENEN.PDF) provide generic section references.
