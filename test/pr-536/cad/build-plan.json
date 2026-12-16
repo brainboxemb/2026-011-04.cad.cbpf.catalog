@@ -16,7 +16,7 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "c41f7137a9babcfca9cc9f9e2b94a600370e6f61",
+      "built_source_sha": "8b08de22108be033ce5661ecdb8e69ab19b422e7",
       "built_toolchain": {
         "forge": {
           "repository": "brainboxemb/lib.py.cad.cbpf",
@@ -33,11 +33,13 @@
       },
       "commands": "models/mft-vidga-bottom-bracket/solidcraft.json",
       "dependencies": [
-        "vidga-rail"
+        "vidga-rail",
+        "simple-mft-assembly"
       ],
       "drawings": [],
       "execution_dependencies": [
-        "vidga-rail"
+        "vidga-rail",
+        "simple-mft-assembly"
       ],
       "id": "mft-vidga-bottom-bracket",
       "native": {
@@ -53,19 +55,19 @@
         "failure_stage": null,
         "message": "",
         "preview": "current",
-        "source_sha": "c41f7137a9babcfca9cc9f9e2b94a600370e6f61",
+        "source_sha": "8b08de22108be033ce5661ecdb8e69ab19b422e7",
         "verification_status": "passed"
       },
       "root": "models/assemblies/mft_vidga_fence_experiment",
       "snapshot": {
         "camera": {
-          "distance": 125,
+          "distance": 105,
           "fov": 0,
           "pitch": 0.45,
           "target": [
             0,
-            12.5,
-            25
+            9,
+            20
           ],
           "yaw": -0.65
         }
@@ -77,7 +79,7 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "c41f7137a9babcfca9cc9f9e2b94a600370e6f61",
+      "built_source_sha": "8b08de22108be033ce5661ecdb8e69ab19b422e7",
       "built_toolchain": {
         "forge": {
           "repository": "brainboxemb/lib.py.cad.cbpf",
@@ -94,11 +96,13 @@
       },
       "commands": "models/mft-vidga-fence-experiment/solidcraft.json",
       "dependencies": [
-        "vidga-rail"
+        "vidga-rail",
+        "simple-mft-assembly"
       ],
       "drawings": [],
       "execution_dependencies": [
-        "vidga-rail"
+        "vidga-rail",
+        "simple-mft-assembly"
       ],
       "id": "mft-vidga-fence-experiment",
       "native": {
@@ -114,7 +118,7 @@
         "failure_stage": null,
         "message": "",
         "preview": "current",
-        "source_sha": "c41f7137a9babcfca9cc9f9e2b94a600370e6f61",
+        "source_sha": "8b08de22108be033ce5661ecdb8e69ab19b422e7",
         "verification_status": "passed"
       },
       "root": "models/assemblies/mft_vidga_fence_experiment",
@@ -122,13 +126,13 @@
         "camera": {
           "distance": 1250,
           "fov": 0,
-          "pitch": 0.3,
+          "pitch": 0.35,
           "target": [
             500,
             10,
             5
           ],
-          "yaw": -0.75
+          "yaw": -0.35
         }
       },
       "snapshots": [
@@ -136,13 +140,13 @@
           "camera": {
             "distance": 150,
             "fov": 0,
-            "pitch": -0.25,
+            "pitch": -0.18,
             "target": [
               458.9,
               12,
               12
             ],
-            "yaw": -0.9
+            "yaw": 1.65
           },
           "name": "bottom-mount-detail.png",
           "path": "models/mft-vidga-fence-experiment/bottom-mount-detail.png"
@@ -154,7 +158,116 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "c41f7137a9babcfca9cc9f9e2b94a600370e6f61",
+      "built_source_sha": "8b08de22108be033ce5661ecdb8e69ab19b422e7",
+      "built_toolchain": {
+        "forge": {
+          "repository": "brainboxemb/lib.py.cad.cbpf",
+          "snapshot": "step0159",
+          "version": "4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f"
+        },
+        "solidcraft": {
+          "allowed_paths": [
+            "/usr/share/fonts"
+          ],
+          "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
+          "version": "0.61.0"
+        }
+      },
+      "commands": "models/mft-vidga-installed-review/solidcraft.json",
+      "dependencies": [
+        "vidga-rail",
+        "simple-mft-assembly"
+      ],
+      "drawings": [],
+      "execution_dependencies": [
+        "vidga-rail",
+        "simple-mft-assembly"
+      ],
+      "id": "mft-vidga-installed-review",
+      "native": {
+        "png": "models/mft-vidga-installed-review/model.png",
+        "sc": "models/mft-vidga-installed-review/model.sc",
+        "step": "models/mft-vidga-installed-review/model.step",
+        "stl": null
+      },
+      "owner": "mft-vidga-fence-experiment",
+      "priority": 40,
+      "review": {
+        "build_status": "passed",
+        "failure_stage": null,
+        "message": "",
+        "preview": "current",
+        "source_sha": "8b08de22108be033ce5661ecdb8e69ab19b422e7",
+        "verification_status": "passed"
+      },
+      "root": "models/assemblies/mft_vidga_fence_experiment",
+      "snapshot": {
+        "camera": {
+          "distance": 1250,
+          "fov": 0,
+          "pitch": 0.55,
+          "target": [
+            50,
+            0,
+            0
+          ],
+          "yaw": -0.65
+        }
+      },
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 1100,
+            "fov": 0,
+            "pitch": 0.45,
+            "target": [
+              0,
+              270,
+              10
+            ],
+            "yaw": 2.35
+          },
+          "name": "rear-overview.png",
+          "path": "models/mft-vidga-installed-review/rear-overview.png"
+        },
+        {
+          "camera": {
+            "distance": 190,
+            "fov": 0,
+            "pitch": -0.28,
+            "target": [
+              -40,
+              285,
+              8
+            ],
+            "yaw": 1.65
+          },
+          "name": "mounting-detail.png",
+          "path": "models/mft-vidga-installed-review/mounting-detail.png"
+        },
+        {
+          "camera": {
+            "distance": 175,
+            "fov": 0,
+            "pitch": 0.25,
+            "target": [
+              -40,
+              277.5,
+              24
+            ],
+            "yaw": -1.55
+          },
+          "name": "fence-front.png",
+          "path": "models/mft-vidga-installed-review/fence-front.png"
+        }
+      ],
+      "source": "models/assemblies/mft_vidga_fence_experiment/cbpf/installed.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "8b08de22108be033ce5661ecdb8e69ab19b422e7",
       "built_toolchain": {
         "forge": {
           "repository": "brainboxemb/lib.py.cad.cbpf",
@@ -187,7 +300,7 @@
         "failure_stage": null,
         "message": "",
         "preview": "current",
-        "source_sha": "c41f7137a9babcfca9cc9f9e2b94a600370e6f61",
+        "source_sha": "8b08de22108be033ce5661ecdb8e69ab19b422e7",
         "verification_status": "passed"
       },
       "root": "models/components/vidga_rail",
@@ -228,8 +341,8 @@
   "namespace": "test",
   "review_run": {
     "attempt": 1,
-    "id": 49805424923,
-    "number": 1668
+    "id": 49811491150,
+    "number": 1673
   },
   "schema": 1,
   "solidcraft": {
@@ -240,6 +353,6 @@
     "version": "0.61.0"
   },
   "source_ref": "issue/535-vidga-rail",
-  "source_sha": "c41f7137a9babcfca9cc9f9e2b94a600370e6f61",
+  "source_sha": "8b08de22108be033ce5661ecdb8e69ab19b422e7",
   "verification": "full"
 }

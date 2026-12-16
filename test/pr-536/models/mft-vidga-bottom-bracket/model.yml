@@ -12,18 +12,41 @@ description: >
   backing. Three printed brackets attach below the rail, leaving the
   upper channel open for a future flip stop. The profile, hardware fit
   and guide clearance remain unverified.
-parameters: 1000 mm rail; three 50 mm brackets; 18 mm nominal worktop thickness
+parameters: 1000 mm rail; three 40 mm brackets; 18 mm nominal worktop thickness
 variant_groups:
   - title: Fence
-    variants: [mft-vidga-fence-experiment, mft-vidga-bottom-bracket]
+    variants: [mft-vidga-installed-review, mft-vidga-fence-experiment, mft-vidga-bottom-bracket]
 variants:
+  mft-vidga-installed-review:
+    title: MFT with VIDGA Fence
+    tagline: Experimental fence installed on the existing MFT
+    description: >
+      The existing worktop and support frame show where the three lower
+      mounts attach. The front lip overlaps the worktop edge by 3 mm. The saw guide and stop are not included; their fit is open.
+    parameters: 1000 mm rail; 1000 x 555 mm work surface; 18 mm nominal thickness
+    source_files: [cbpf/mft_vidga_fence.py, cbpf/mft_vidga_bottom_bracket.py]
+    extra_views:
+      title: Mounting views
+      items:
+        - kind: build
+          src: rear-overview.png
+          alt: Full fence from the rear
+          caption: Three supports connect the fence to the existing side rail.
+        - kind: build
+          src: mounting-detail.png
+          alt: Bottom bracket at the steel rail
+          caption: View of the underside connection and tool pocket.
+        - kind: build
+          src: fence-front.png
+          alt: Workpiece side of the fence
+          caption: The workpiece face remains unobstructed.
   mft-vidga-fence-experiment:
     title: MFT VIDGA Fence Review
     description: >
       Three supports use the existing rear M8 mounting stations. The
-      rail front is flush with the worktop edge. No stop, nuts, screws
+      rail front overlaps the worktop by 3 mm. No stop, nuts, screws
       or saw guide are included.
-    source_files: [cbpf/mft_vidga_bottom_bracket.py, cbpf/mft_vidga_materials.py]
+    source_files: [cbpf/mft_vidga_fence.py, cbpf/mft_vidga_bottom_bracket.py, cbpf/mft_vidga_materials.py]
   mft-vidga-bottom-bracket:
     title: MFT VIDGA Bottom Bracket
     tagline: Ribbed PETG support with M4 and M8 clearances
@@ -31,5 +54,5 @@ variants:
       A shelf supports the rail from below, with a rear register and two
       gussets. The open centre allows access to the lower-channel screw.
       The M8 slot adjusts height on the existing side rail.
-    parameters: 50 mm wide; 25 mm deep; 18 mm nominal worktop; 4.5 mm and 8.5 mm clearances
+    parameters: 40 mm wide; 18 mm deep; 18 mm nominal worktop; 4.5 mm and 8.5 mm clearances
     source_files: [cbpf/mft_vidga_bottom_bracket.py, cbpf/mft_vidga_materials.py]
