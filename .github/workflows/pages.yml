@@ -1,6 +1,5 @@
 name: Pages
-# Website only; the stable source supplies the trusted publisher.
-# The current stable source provides the renderer; build plans own CAD provenance.
+# EXP renders only its own static website; the accepted MAIN publisher writes Pages.
 
 on:
   pull_request:
@@ -12,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: pages-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'publish' }}
+  group: pages-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -74,27 +73,25 @@ jobs:
           --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           --source-repository "${{ github.repository }}"
 
-  assemble:
-    name: pages-build
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+  render:
+    name: pages-render
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'exp'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - name: Check out exact stable renderer
+      - name: Check out exact lane renderer
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
-          path: source-main
           fetch-depth: 0
-          persist-credentials: true
+          persist-credentials: false
 
-      - name: Check out generated catalog
+      - name: Check out only matching durable CAD scope
         uses: actions/checkout@v7
         with:
           ref: build
           path: build/generated
           fetch-depth: 1
+          sparse-checkout: ${{ github.ref_name }}
           persist-credentials: false
 
       - uses: actions/setup-python@v7
@@ -108,24 +105,21 @@ jobs:
           hugo-version: "0.169.0"
           extended: true
 
-      - name: Assemble verified site
+      - name: Render independent static scope
         env:
-          PYTHONPATH: source-main/modules/pages/src
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/pages/src
         run: >-
-          python -m cad_model_pages.assemble
-          --repo source-main
-          --build-root build/generated
-          --destination build/pages/site
+          python -m cad_model_pages.scope_render
+          --build-root build/generated --destination build/pages/package
+          --scope "$GITHUB_REF_NAME" --renderer "$GITHUB_SHA"
           --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           --source-repository "${{ github.repository }}"
 
-      - name: Publish Pages branch
-        env:
-          PYTHONPATH: source-main/modules/pages/src
-        run: >-
-          python -m cad_model_pages.publish
-          --repo source-main
-          --site build/pages/site
-          --build-root build/generated
-          --source-ref main
-          --source-sha "${{ github.sha }}"
+      - name: Upload static Pages package
+        uses: actions/upload-artifact@v7
+        with:
+          name: cad-pages-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/pages/package/
+          include-hidden-files: true
+          if-no-files-found: error

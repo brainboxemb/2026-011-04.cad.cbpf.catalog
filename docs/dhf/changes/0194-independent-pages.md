@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Read-only rendering, opaque package contract and local Git publication passed; review isolation under test |
+| Status | Read-only rendering passed; EXP producer routing under review |
 | Author | ChatGPT, at maintainer request |
 | Decision | Each environment owns its renderer; the publisher copies static files |
 | Issue | [#514](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/514), related [#465](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/465) |
@@ -113,3 +113,15 @@ renderer job and artifact-upload step independently of TEST verification status.
 Reject ambiguous, foreign or stale requests. Bind the manifest to the resolved
 scope, review number and renderer SHA. Test with independent API response
 fixtures; no write-enabled workflow is activated in EXP.
+
+## EXP permanent producer compatibility
+
+DEV integration #516 uses the common static package contract but adds release
+navigation not present on this historical EXP renderer. Keep EXP's own
+renderer and its exact CAD pin. Add its branch-local producer without
+importing DEV release code. The EXP dispatch uses the legacy MAIN route until
+the new trusted publisher workflow is present on MAIN. After cutover the
+EXP dispatch renders only build/exp, uploads the static package, and never
+writes gh-pages. The pilot exercises the same producer against a sparse EXP
+checkout. No CAD model or dependency pin changes; the permanent EXP build
+and live writer remain subject to normal acceptance.

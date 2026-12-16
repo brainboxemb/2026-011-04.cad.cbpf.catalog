@@ -29,6 +29,7 @@ jobs:
           ref: build
           path: build/generated
           fetch-depth: 1
+          sparse-checkout: exp
           persist-credentials: false
 
       - uses: actions/setup-python@v7
@@ -50,25 +51,14 @@ jobs:
       - name: Render EXP with its own candidate renderer
         env:
           PYTHONPATH: modules/pages/src
+          RENDERER: ${{ github.event.pull_request.head.sha }}
         run: >-
-          python -m cad_model_pages.assemble
-          --repo .
+          python -m cad_model_pages.scope_render
           --build-root build/generated
-          --destination build/pages/independent-exp/site
-          --scope exp
+          --destination build/pages/independent-exp
+          --scope exp --renderer "$RENDERER"
           --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           --source-repository "${{ github.repository }}"
-
-      - name: Package and verify static output
-        env:
-          PYTHONPATH: modules/pages/src
-          RENDERER_SHA: ${{ github.event.pull_request.head.sha }}
-        run: >-
-          python -m cad_model_pages.scope_pilot
-          --site build/pages/independent-exp/site
-          --manifest build/pages/independent-exp/manifest.json
-          --build-root build/generated
-          --renderer "$RENDERER_SHA"
 
       - name: Retain independently rendered EXP website
         uses: actions/upload-artifact@v7
