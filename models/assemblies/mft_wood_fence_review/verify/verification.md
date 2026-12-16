@@ -9,7 +9,8 @@ height is 57 mm in the raised sections and 45 mm in the lowered end.
 Five rear and two front M8 countersunk holes have their axes at Z=-13.5 mm,
 the center of the steel rail opening. The wood is not screwed into the
 MDF. The nominal 20 x 20 x 5 mm slide-in nuts sit behind the 15 mm opening;
-the bolts have flush 16 mm heads and simplified thread cores.
+the bolts have flush 16 mm heads and simplified thread cores. A 10 x 14 mm,
+0.5 mm deep pocket on each strip clears the existing protruding corner insert.
 
 The 800 mm Festool guide spans X=321.9 to 506.1 mm, with its bottom at
 Z=18 mm. The step at X=297.5 mm leaves 24.4 mm of horizontal clearance
@@ -22,7 +23,7 @@ The sliding stop is 40 mm wide and straddles the raised rear strip with
 ## Checks
 
 Measure closed solids, bounds and analytical volume at 0.01 mm and
-0.05 mm³ respectively. The rear relief removes 64800 mm³. The independent
+0.05 mm³ respectively. The rear relief removes 64800 mm³; each corner pocket removes 70 mm³. The independent
 M8 hole volume is 1264.392868299 mm³ per hole. Check the installed bolt and
 nut positions, guide placement and retained work surface and support frame.
 Inspect the rail interfaces and both guide crossings in the installed view.
