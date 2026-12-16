@@ -354,7 +354,8 @@ jobs:
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
+          PYTHONPATH: modules/ci/src:modules/build/src
+        run: python -m cad_model_ci.workflow dispatch-pages
 
       # EXP only: a newly committed explicit request, never an ordinary build trigger.
       - name: Detect explicit EXP release request

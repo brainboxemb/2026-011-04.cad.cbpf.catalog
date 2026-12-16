@@ -254,39 +254,29 @@ class SiteContractTests(unittest.TestCase):
         )
 
     @unittest.skipUnless((ROOT / ".github/workflows/pages.yml").exists(), "Production Pages workflow is absent on EXP")
-    def test_pages_workflow_builds_main_dev_and_test_scopes(self):
-        workflow = (ROOT / ".github/workflows/pages.yml").read_text(
-            encoding="utf-8"
-        )
+    def test_pages_workflow_renders_only_its_own_scope(self):
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
         jobs = yaml.safe_load(workflow)["jobs"]
-        steps = jobs["assemble"]["steps"]
+        steps = jobs["render"]["steps"]
         checkouts = [s for s in steps if s.get("uses") == "actions/checkout@v7"]
         self.assertEqual(len(checkouts), 2)
         self.assertEqual(checkouts[0]["with"]["ref"], "${{ github.sha }}")
-        self.assertEqual(checkouts[0]["with"]["path"], "source-main")
         self.assertEqual(checkouts[0]["with"]["fetch-depth"], 0)
+        self.assertFalse(checkouts[0]["with"]["persist-credentials"])
         self.assertEqual(checkouts[1]["with"]["path"], "build/generated")
         self.assertEqual(checkouts[1]["with"]["ref"], "build")
-        self.assertNotIn("sparse-checkout", checkouts[1]["with"])
+        self.assertEqual(checkouts[1]["with"]["sparse-checkout"], "${{ github.ref_name }}")
         commands = [s.get("run", "") for s in steps]
-        assembly = [run for run in commands if "cad_model_pages.assemble" in run]
-        self.assertEqual(len(assembly), 1)
-        self.assertIn("--repo source-main", assembly[0])
-        self.assertIn("--build-root build/generated", assembly[0])
-        self.assertIn("--destination build/pages/site", assembly[0])
-        self.assertNotIn("--scope", assembly[0])
-        self.assertNotIn("source-dev", workflow)
-        self.assertNotIn("source-test", workflow)
-        self.assertNotIn("cad_model_pages.build", workflow)
-        self.assertNotIn("cad_model_ci.workflow rolling-source", workflow)
+        render = [run for run in commands if "cad_model_pages.scope_render" in run]
+        self.assertEqual(len(render), 1)
+        self.assertIn("--build-root build/generated", render[0])
+        self.assertIn("--destination build/pages/package", render[0])
+        self.assertIn('--scope "$GITHUB_REF_NAME"', render[0])
+        self.assertIn('--renderer "$GITHUB_SHA"', render[0])
+        self.assertIn('--source-repository "${{ github.repository }}"', render[0])
+        self.assertNotIn("cad_model_pages.publish", workflow)
+        self.assertNotIn("contents: write", workflow)
         self.assertNotIn("python - <<", workflow)
-        self.assertIn("github.repository_owner", workflow)
-        self.assertIn("github.event.repository.name", workflow)
-        self.assertIn('--source-repository "${{ github.repository }}"', workflow)
-        self.assertNotIn("2026-011-02.cad.solidcraft.NEW", workflow)
-        self.assertNotIn("simple-box", workflow)
-        self.assertNotIn("simple-mft", workflow)
-        self.assertIn("fetch-depth: 0", workflow)
 
     @unittest.skipUnless((ROOT / ".github/workflows/pages.yml").exists(), "Production Pages workflow is absent on EXP")
     def test_pages_pr_verifies_matching_durable_scope(self):
@@ -320,37 +310,18 @@ class SiteContractTests(unittest.TestCase):
         self.assertNotIn("steps.test.outputs.source_sha", workflow)
 
     @unittest.skipUnless((ROOT / ".github/workflows/pages.yml").exists(), "Production Pages workflow is absent on EXP")
-    def test_pages_publish_jobs_run_only_from_explicit_dispatch(self):
-        workflow = (ROOT / ".github/workflows/pages.yml").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("workflow_dispatch:", workflow)
-        self.assertNotIn("workflow_run:", workflow)
+    def test_exp_renderer_has_no_live_write_permissions(self):
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
         jobs = yaml.safe_load(workflow)["jobs"]
-        self.assertEqual(jobs["assemble"]["if"],
-                         "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'")
+        self.assertEqual(jobs["render"]["if"],
+                         "github.event_name == 'workflow_dispatch' && github.ref_name == 'exp'")
+        self.assertEqual(jobs["render"]["name"], "pages-render")
         self.assertEqual(jobs["verify"]["if"], "github.event_name == 'pull_request'")
-        self.assertEqual(jobs["assemble"]["permissions"], {"contents": "write"})
+        self.assertNotIn("permissions", jobs["render"])
         self.assertEqual(yaml.safe_load(workflow)["permissions"], {"contents": "read"})
-        self.assertNotIn("cad_model_pages.publish", str(jobs["verify"]["steps"]))
-
-    @unittest.skipUnless((ROOT / ".github/workflows/pages.yml").exists(), "Production Pages workflow is absent on EXP")
-    def test_pages_workflow_publishes_configured_gh_pages_branch(self):
-        workflow = (ROOT / ".github/workflows/pages.yml").read_text(
-            encoding="utf-8"
-        )
-        config = (ROOT / "ci.yml").read_text(encoding="utf-8")
-        self.assertIn("pages_branch: gh-pages", config)
-        self.assertIn("cad_model_pages.publish", workflow)
-        self.assertIn("--repo source-main", workflow)
-        self.assertIn("--site build/pages/site", workflow)
-        self.assertIn("--build-root build/generated", workflow)
-        self.assertIn('--source-sha "${{ github.sha }}"', workflow)
-        self.assertIn("contents: write", workflow)
-        self.assertNotIn("actions/configure-pages", workflow)
-        self.assertNotIn("actions/upload-pages-artifact", workflow)
+        self.assertNotIn("contents: write", workflow)
+        self.assertNotIn("cad_model_pages.publish", workflow)
         self.assertNotIn("actions/deploy-pages", workflow)
-        self.assertNotIn("github-pages", workflow)
 
     @unittest.skipIf((ROOT / ".github/workflows/pages.yml").exists(), "EXP only")
     def test_experiment_pages_render_without_publishing(self):
