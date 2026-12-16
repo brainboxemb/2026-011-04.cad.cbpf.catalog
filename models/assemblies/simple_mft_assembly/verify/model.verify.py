@@ -42,6 +42,7 @@ def test_native_assembly_edits(model: NativeModelProbe) -> None:
         _check_support_rails(state)
         _check_left_corners(state)
         _check_seam_supports(state)
+        _check_low_fence_back_support(state, thickness)
         _check_fence(state, thickness)
         _check_clearance(model)
     _check_exploded_view(model)
@@ -71,6 +72,7 @@ def _check_exploded_view(model):
         "Fence saddle 1": (0, 260, -40),
         "Fence saddle 2": (0, 260, -40),
         "Fence saddle 3": (0, 260, -40),
+        "Low fence back support": (0, 260, -40),
         "Fence stop": (0, 310, 250),
         "Fence stop nut": (0, 310, 215),
         "Fence stop screw": (0, 310, 295),
@@ -86,13 +88,13 @@ def _check_exploded_view(model):
     assert view["name"] == "Assembly review"
     wanted_moves = {model.labels[label]["path"][-1]: delta
                     for label, delta in offsets.items()}
-    assert len(view["moves"]) == len(wanted_moves) == 23
+    assert len(view["moves"]) == len(wanted_moves) == 24
     assert {identity: tuple(delta) for identity, delta in view["moves"]} == wanted_moves
 
     physical = physical_transforms()
     bom = query(model.backend, "assembly.bom", {})
     before = {body.name: body for body in model.engine.measure()}
-    assert len(before) == 23
+    assert len(before) == 24
     mass = query(model.backend, "assembly.mass_properties", {"every_placement": True})
     names_by_path = {tuple(row["path"]): row["bodies"][0]["name"]
                      for row in mass["occurrences"] if row["bodies"]}
@@ -139,7 +141,7 @@ def _check_exploded_view(model):
 
 
 def _check_edited_placements(state, contract, length, thickness):
-    """Check all twenty-three physical frames and envelopes in the actual edited state."""
+    """Check all twenty-four physical frames and envelopes in the actual edited state."""
     # The nominal YAML is an independent world-space design contract. Only
     # guide length and the worktop upper datum change in this edit sequence.
     thickness_delta = thickness - contract["parameters"]["worktop_thickness_mm"]["value"]
@@ -158,7 +160,7 @@ def _check_edited_placements(state, contract, length, thickness):
             minimum[2] += thickness_delta
             maximum[2] += thickness_delta
             origin[2] += thickness_delta
-        if label.startswith("Fence saddle "):
+        if label.startswith("Fence saddle ") or label == "Low fence back support":
             maximum[2] += thickness_delta
         if label == "Guide rail":
             minimum[1] -= length_delta / 2
@@ -189,7 +191,7 @@ def _check_work_surface(state, length, thickness):
     near(board.maximum[2], thickness)
     # Worktop geometry is independently checked here. The full assembly
     # material inventory is already checked at nominal and baseline reopen;
-    # a standalone material assertion cannot inspect one of twenty-three bodies.
+    # a standalone material assertion cannot inspect one of twenty-four bodies.
     check_board(board, {**NOMINAL, "thickness_mm": thickness})
     near(extension.maximum[2], thickness)
     near(extension.volume, 195 * 555 * thickness, 0.05)
@@ -298,11 +300,30 @@ def _check_seam_supports(state):
             *({"axis": "z", "point_mm": [x, 22, 33], "radius_mm": 2.75}
               for x in (25, 50)),
         ])
-    # Both round rail holes are at 762.5 / 812.5 in rail-local Y.
-    near(lower.origin[0] + 12.5, -384.5 + 762.5)
-    near(lower.origin[0] + 62.5, -384.5 + 812.5)
-    near(upper.origin[0] - 62.5, -384.5 + 762.5)
-    near(upper.origin[0] - 12.5, -384.5 + 812.5)
+    near(lower.origin[0]+12.5, -384.5+762.5)
+    near(lower.origin[0]+62.5, -384.5+812.5)
+    near(upper.origin[0]-62.5, -384.5+762.5)
+    near(upper.origin[0]-12.5, -384.5+812.5)
+
+
+def _check_low_fence_back_support(state, thickness):
+    """Back the steel without covering the cap or moving the guide."""
+    part = state.part("Low fence back support")
+    fence = state.part("Fence rail")
+    guide = state.part("Guide rail")
+    near(part.size[0], 100)
+    near(part.minimum[2], -25)
+    near(part.maximum[2], thickness+6)
+    near(part.maximum[1], fence.maximum[1]+12)
+    near(part.minimum[1], fence.maximum[1]-2.5)
+    near(fence.maximum[0]-part.maximum[0], 5)
+    near(guide.maximum[0]-part.maximum[0], 10)
+    near(guide.minimum[2]-part.maximum[2], 2.5)
+    near(part.volume, 59289.03958466885+1200*(thickness-18), 0.05)
+    part.require_bores([
+        {"axis": "y", "point_mm": [x, 0, -13.5], "radius_mm": 4.25}
+        for x in (-25,25)
+    ])
 
 
 def _check_fence(state, thickness):
@@ -412,7 +433,7 @@ def near(a, b, tol=0.01):
 def _check_original_reference(model: NativeModelProbe) -> None:
     """Verify the immutable original assembly and documented design differences."""
     candidates = model.engine.measure()
-    assert len(candidates) == 23 and all(body.closed for body in candidates)
+    assert len(candidates) == 24 and all(body.closed for body in candidates)
     # Select the six retained physical occurrences by their checked paths,
     # not by excluding volumes of new parts. The support design may change
     # without changing which components have a historical reference.
@@ -439,7 +460,7 @@ def _check_original_reference(model: NativeModelProbe) -> None:
         })
         assert imported["content_sha256"] == sha256(data).hexdigest()
         bodies = model.engine.measure()
-        assert len(bodies) == 30
+        assert len(bodies) == 31
         names = {b.name for b in candidates}
         remaining = [b for b in bodies if b.name not in names]
         expected_profiles, used_profiles = profiles(), set()

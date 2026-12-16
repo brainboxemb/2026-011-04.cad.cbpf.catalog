@@ -1,12 +1,48 @@
-schema: 1
-entry: model.py
+schema: 2
 import_paths:
   - '.'
   - '../../../components/flex_bench_dog/cbpf'
   - '../../../components/guide_rail/cbpf'
-  - '../../../components/mft_rail_corner_bracket/cbpf'
-  - '../../../components/mft_rail_corner_insert/cbpf'
-  - '../../../components/mft_rail_support_bracket/cbpf'
   - '../../../components/mounting_rail_m8/cbpf'
   - '../../../components/simple_mft/cbpf'
-  - '../../../subassemblies/mft_fence_stop_assembly/cbpf'
+targets:
+  - name: "Complete MFT"
+    entry: model.py
+  - name: "Rail Corner Assembly"
+    entry: subassemblies/rail_corner.py
+  - name: "Fence Stop Assembly"
+    entry: subassemblies/fence_stop.py
+  - name: "Rail Corner Bracket"
+    entry: parts/rail_corner_bracket.py
+  - name: "Rail Corner Insert"
+    entry: parts/rail_corner_insert.py
+  - name: "Rail Support Bracket"
+    entry: parts/rail_support_bracket.py
+  - name: "Right Extension"
+    entry: parts/right_extension.py
+  - name: "Rail Straight Coupler"
+    entry: parts/rail_straight_coupler.py
+  - name: "Fence Saddle"
+    entry: parts/fence_saddle.py
+  - name: "Fence Back Support"
+    entry: parts/fence_back_support.py
+  - name: "Fence Cap"
+    entry: parts/fence_cap.py
+  - name: "Fence Stop"
+    entry: parts/fence_stop.py
+  - name: "Fence Stop Square Nut"
+    entry: parts/fence_stop_nut.py
+  - name: "Fence Stop Thumb Screw"
+    entry: parts/fence_stop_screw.py
+  - name: "Modified Fence Rail"
+    entry: parts/modified_fence_rail.py
+  - name: "MFT Worktop (805 mm)"
+    entry: parts/worktop.py
+  - name: "Support Rail (1000 mm)"
+    entry: parts/support_rail_1000.py
+  - name: "Cross Rail (259.5 mm)"
+    entry: parts/cross_rail.py
+  - name: "Guide Rail (800 mm)"
+    entry: parts/guide_rail.py
+  - name: "Flex Bench Dog (Installed)"
+    entry: parts/bench_dog_installed.py

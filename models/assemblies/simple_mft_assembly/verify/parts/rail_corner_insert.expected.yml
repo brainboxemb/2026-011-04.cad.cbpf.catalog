@@ -1,0 +1,93 @@
+# Independent model expectations. See docs/verification.md for fields and units.
+tolerance_mm: 0.0001
+
+tolerance_mm3: 0.01
+
+bodies:
+  - closed: true
+    minimum: [-18.25, -18.25, 0]
+    maximum: [5.5, 5.5, 26.6]
+    volume_mm3: 6544.030830062914
+
+parameters:
+  outer_radius_mm:
+    unit: "mm"
+    value: 18
+  body_height_mm:
+    unit: "mm"
+    value: 26.6
+  notch_entry_mm:
+    unit: "mm"
+    value: 3.2
+  notch_length_mm:
+    unit: "mm"
+    value: 10
+  notch_radius_mm:
+    unit: "mm"
+    value: 1.2
+  lip_height_mm:
+    unit: "mm"
+    value: 17.5
+  lug_height_mm:
+    unit: "mm"
+    value: 12
+  lip_root_fillet_mm:
+    unit: "mm"
+    value: 0.8
+
+native_commands:
+  "solid.extrude": 3
+  "solid.fillet": 1
+  "sketch.arc.three_point": 2
+  "solid.mirror": 2
+  "solid.combine": 4
+  "solid.move": 4
+  "construct.plane.at_angle": 1
+  "material.create": 1
+  "material.assign": 1
+
+cylindrical_walls:
+  - axis: "z"
+    center_mm: [0, 0]
+    radius_mm: 18
+    axial_interval_mm: [0, 26.6]
+    sweep_deg: 90
+    radial_direction: [-0.7071067811865476, -0.7071067811865476]
+  - axis: "z"
+    center_mm: [-9.333809511662427, -9.333809511662427]
+    radius_mm: 1.2
+    axial_interval_mm: [0, 26.6]
+    sweep_deg: 180
+    radial_direction: [-0.7071067811865476, -0.7071067811865476]
+  - axis: "z"
+    center_mm: [0.8, -12.5]
+    radius_mm: 0.8
+    axial_interval_mm: [4.55, 22.05]
+    sweep_deg: 90
+    radial_direction: [-0.7071067811865476, -0.7071067811865476]
+  - axis: "z"
+    center_mm: [-12.5, 0.8]
+    radius_mm: 0.8
+    axial_interval_mm: [4.55, 22.05]
+    sweep_deg: 90
+    radial_direction: [-0.7071067811865476, -0.7071067811865476]
+
+reference_step:
+  file: "reference/parts/rail_corner_insert/production-reference.step"
+  git_blob: "60d3707736ea6243d167d3044b3b696f681ac056"
+  tolerance_mm: 0.05
+  volume_tolerance_mm3: 0.05
+  spacing_mm: 0.25
+  translation_mm: [0, 0, 26.8]
+
+planar_faces:
+  - axis: "z"
+    interval_mm: [0, 26.6]
+    coordinates_mm: [4.55, 4.55, 7.3, 7.3, 19.3, 19.3, 22.05, 22.05]
+
+presentation:
+  material: "PETG prototype"
+  density_g_cm3: 1.27
+  color: "#30343B"
+
+model_checks: true
