@@ -1,0 +1,300 @@
+# Independent analytic envelope and volume from Change 0204.
+tolerance_mm: 0.01
+tolerance_mm3: 0.05
+unordered_bodies: true
+assembly:
+  placements:
+    - label: "Worktop"
+      definition: "SimpleMFT"
+      definition_key: "worktop"
+      parent_definition: "MFTWorkSurfaceAssembly"
+      no_children: true
+      frame:
+        origin: [0, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5, -277.5, 0]
+      maximum: [402.5, 277.5, 18]
+      volume_mm3: 7423358.788834766
+      closed: true
+      material: "MDF"
+      density_g_cm3: 0.7
+      color: "#C8A46A"
+    - label: "Right extension"
+      definition: "SimpleMFTRightExtension"
+      definition_key: "extension"
+      parent_definition: "MFTWorkSurfaceAssembly"
+      no_children: true
+      frame:
+        origin: [500, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [402.5, -277.5, 0]
+      maximum: [597.5, 277.5, 18]
+      volume_mm3: 1948050
+      closed: true
+      material: "MDF"
+      density_g_cm3: 0.7
+      color: "#C8A46A"
+    - label: "Upper rail"
+      definition: "MountingRailM8"
+      definition_key: "long_rail"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, 259.5, -13.5]
+        x: [0, 0, 1]
+        "y": [1, 0, 0]
+        z: [0, 1, 0]
+      minimum: [-384.5, 259.5, -27]
+      maximum: [615.5, 277.5, 0]
+      volume_mm3: 78332.40894815483
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Lower rail"
+      definition: "MountingRailM8"
+      definition_key: "long_rail"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, -259.5, -13.5]
+        x: [0, 0, -1]
+        "y": [1, 0, 0]
+        z: [0, -1, 0]
+      minimum: [-384.5, -277.5, -27]
+      maximum: [615.5, -259.5, 0]
+      volume_mm3: 78332.40894815483
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Left rail lower"
+      definition: "MountingRailM8"
+      definition_key: "left_section"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, -259.5, -13.5]
+        x: [0, 0, 1]
+        "y": [0, 1, 0]
+        z: [-1, 0, 0]
+      minimum: [-402.5, -259.5, -27]
+      maximum: [-384.5, 0, 0]
+      volume_mm3: 20410.90615091673
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Left rail upper"
+      definition: "MountingRailM8"
+      definition_key: "left_section"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, 259.5, -13.5]
+        x: [0, 0, -1]
+        "y": [0, -1, 0]
+        z: [-1, 0, 0]
+      minimum: [-402.5, 0, -27]
+      maximum: [-384.5, 259.5, 0]
+      volume_mm3: 20410.90615091673
+      closed: true
+      material: "Galvanized steel"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Left rail coupler"
+      definition: "MFTRailStraightCoupler"
+      definition_key: "left_coupler"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [-384.5, 0, -33]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5, -60, -33]
+      maximum: [-379.5, 60, 0]
+      volume_mm3: 31634.697790227063
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Lower left bracket"
+      definition: "MFTRailCornerBracket"
+      definition_key: "corner_bracket"
+      frame:
+        origin: [-384.5, -259.5, -33]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5, -277.5, -33]
+      maximum: [-309.5, -184.5, 0]
+      volume_mm3: 58804.35659717896
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+      closed: true
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+    - label: "Upper left bracket"
+      definition: "MFTRailCornerBracket"
+      definition_key: "corner_bracket"
+      frame:
+        origin: [-384.5, 259.5, -33]
+        x: [0, -1, 0]
+        "y": [1, 0, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5, 184.5, -33]
+      maximum: [-309.5, 277.5, 0]
+      volume_mm3: 58804.35659717896
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+      closed: true
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+    - label: "Lower left insert"
+      definition: "MFTRailCornerInsert"
+      definition_key: "corner_insert"
+      frame:
+        origin: [-384.5, -259.5, -26.8]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.75, -277.75, -26.8]
+      maximum: [-379, -254, -0.2]
+      volume_mm3: 6544.030830062914
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+      closed: true
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+    - label: "Upper left insert"
+      definition: "MFTRailCornerInsert"
+      definition_key: "corner_insert"
+      frame:
+        origin: [-384.5, 259.5, -26.8]
+        x: [0, -1, 0]
+        "y": [1, 0, 0]
+        z: [0, 0, 1]
+      minimum: [-402.75, 254, -26.8]
+      maximum: [-379, 277.75, -0.2]
+      volume_mm3: 6544.030830062914
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+      closed: true
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+    - label: "Lower seam support"
+      definition: "MFTRailSupportBracket"
+      definition_key: "seam_support"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [365.5, -259.5, -33]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [365.5, -277.5, -33]
+      maximum: [440.5, -224.5, 0]
+      volume_mm3: 56659.98315766949
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Upper seam support"
+      definition: "MFTRailSupportBracket"
+      definition_key: "seam_support"
+      parent_definition: "MFTSupportFrameAssembly"
+      no_children: true
+      frame:
+        origin: [440.5, 259.5, -33]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [365.5, 224.5, -33]
+      maximum: [440.5, 277.5, 0]
+      volume_mm3: 56659.98315766949
+      closed: true
+      material: "PETG prototype"
+      density_g_cm3: 1.27
+      color: "#30343B"
+    - label: "Rear wooden strip"
+      definition: "MFTWoodFenceStrip"
+      definition_key: "rear_strip"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [97.5,286.5,0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5,277.5,0]
+      maximum: [597.5,295.5,30]
+      volume_mm3: 538330.047155076
+      closed: true
+      material: "Wood (reference)"
+      density_g_cm3: 0.65
+      color: "#C8985A"
+    - label: "Front wooden strip"
+      definition: "MFTWoodFenceStrip"
+      definition_key: "front_strip"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [-252.5,-286.5,0]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [-402.5,-295.5,0]
+      maximum: [-102.5,-277.5,30]
+      volume_mm3: 160330.047155076
+      closed: true
+      material: "Wood (reference)"
+      density_g_cm3: 0.65
+      color: "#C8985A"
+    - label: "Stop block"
+      definition: "MFTWoodFenceStop"
+      definition_key: "wood_stop"
+      parent_definition: "MFTWoodStopAssembly"
+      no_children: true
+      frame:
+        origin: [-100,286.75,18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-120,271.5,18]
+      maximum: [-80,304,35.5]
+      volume_mm3: 13330.102669294
+      closed: true
+      material: "PETG stop prototype"
+      density_g_cm3: 1.27
+      color: "#287CBA"
+    - label: "M6 clamp screw"
+      definition: "MFTWoodStopScrew"
+      definition_key: "wood_stop_screw"
+      parent_definition: "MFTWoodStopAssembly"
+      no_children: true
+      frame:
+        origin: [-100,286.75,18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-111,295.5,13]
+      maximum: [-89,321.75,35]
+      volume_mm3: 4146.431063840
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+  contacts: []
+parameters:
+  worktop_thickness_mm:
+    unit: "mm"
+    value: 18
