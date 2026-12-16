@@ -110,7 +110,7 @@ def pages_dispatch_ref(repo: Path, branch: str) -> str:
 
 
 def pages_dispatch_refs(repo: Path, branch: str) -> tuple[str, ...]:
-    """Bootstrap all permanent renderers once when MAIN accepts the publisher."""
+    """Bootstrap all permanent renderers when MAIN changes the publisher."""
     ref = pages_dispatch_ref(repo, branch)
     if branch != "main":
         return (ref,)
@@ -121,7 +121,7 @@ def pages_dispatch_refs(repo: Path, branch: str) -> tuple[str, ...]:
         return (ref,)
     previous = subprocess.check_output(
         ["git", "-C", str(repo), "ls-tree", "HEAD^1", "--", marker], text=True).strip()
-    return (ref,) if previous else (ref, "dev", "exp")
+    return (ref,) if previous == current else (ref, "dev", "exp")
 
 
 def main(argv=None):
