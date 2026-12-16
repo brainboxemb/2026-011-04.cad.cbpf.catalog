@@ -5,8 +5,10 @@ from cbpf import *
 STRIP_THICKNESS_MM = 18
 PROJECTION_MM = 12
 REAR_LOW_END_MM = 308.5
-SPACER_LENGTH_MM = 250
-SPACER_SHOULDER_MM = 32.9
+GUIDE_SUPPORT_LENGTH_MM = 250
+GUIDE_SHOULDER_LENGTH_MM = 32.9
+GUIDE_SHOULDER_HEIGHT_MM = 34
+SPACER_LENGTH_MM = GUIDE_SUPPORT_LENGTH_MM-GUIDE_SHOULDER_LENGTH_MM
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
 M8_CLEARANCE_MM = 8.5
@@ -41,14 +43,22 @@ class MFTWoodFenceStrip:
             height_mm += PROJECTION_MM
         strip = Box(self.length_mm, STRIP_THICKNESS_MM, height_mm,
                     anchor=BOTTOM).move(z=-RAIL_DEPTH_MM)
-        # The removable spacer supplies the locating shoulder and bearing
-        # height. Its fixed seating surface is flush with the MDF.
+        # Fixed seating surface at MDF height; the fixed shoulder locates
+        # the guide, while a plain removable offcut sets its height.
         if self.style == WoodStripStyle.REAR:
             relief = Box(REAR_LOW_END_MM+1, STRIP_THICKNESS_MM+2,
                          PROJECTION_MM+1, anchor=BOTTOM).move(
                 x=self.length_mm/2-REAR_LOW_END_MM/2+0.5,
                 z=self.worktop_thickness_mm)
             strip = strip - relief
+        # The front occurrence is rotated 180 degrees in the assembly.
+        shoulder_x = self.length_mm/2-GUIDE_SHOULDER_LENGTH_MM/2
+        if self.style == WoodStripStyle.REAR:
+            shoulder_x = self.length_mm/2-REAR_LOW_END_MM+GUIDE_SHOULDER_LENGTH_MM/2
+        shoulder = Box(GUIDE_SHOULDER_LENGTH_MM, STRIP_THICKNESS_MM,
+                       GUIDE_SHOULDER_HEIGHT_MM+1, anchor=BOTTOM).move(
+            x=shoulder_x, z=self.worktop_thickness_mm-1)
+        strip = strip + shoulder
         # The existing corner insert stands 0.25 mm proud of the rail.
         # A shallow pocket keeps the remainder of the wood flat on the rail.
         if self.style == WoodStripStyle.REAR:
@@ -75,19 +85,13 @@ def mounting_stations(length_mm, style):
 
 @component
 class MFTWoodGuideSpacer:
-    """Removable wood spacer with a left locating shoulder."""
+    """Plain rectangular wooden offcut, matching the stock thickness."""
 
     thickness_mm = 18
 
     def build(self):
-        block = Box(SPACER_LENGTH_MM, STRIP_THICKNESS_MM,
-                    self.thickness_mm+PROJECTION_MM, anchor=BOTTOM)
-        low_end = SPACER_LENGTH_MM-SPACER_SHOULDER_MM
-        relief = Box(low_end+1, STRIP_THICKNESS_MM+2,
-                     PROJECTION_MM+1, anchor=BOTTOM).move(
-            x=SPACER_LENGTH_MM/2-low_end/2+0.5,
-            z=self.thickness_mm)
-        return block - relief
+        return Box(SPACER_LENGTH_MM, STRIP_THICKNESS_MM,
+                   self.thickness_mm, anchor=BOTTOM)
 
 
 @component
