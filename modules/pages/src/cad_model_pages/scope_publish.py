@@ -8,9 +8,10 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+from time import monotonic, sleep
 
 from .scope_archive import unpack
-from .scope_auth import AuthorizationError, bind_manifest, resolve_run
+from .scope_auth import AuthorizationError, PERMANENT, PAGES, bind_manifest, resolve_run
 from .scope_git import publish_scope
 from .scope_lifecycle import sync_test_index
 from .scope_package import verify_package
@@ -42,13 +43,48 @@ def _require_trusted_checkout(repository: str, repo: Path):
         raise AuthorizationError("trusted publisher revision has moved")
 
 
+def wait_for_completed_permanent(*, get, repository: str, run_id: int,
+                                 attempt: int, renderer: str, timeout=90,
+                                 interval=2, clock=monotonic, pause=sleep):
+    """Wait for the exact permanent producer's notification job to finish.
+
+    A workflow dispatch can arrive before GitHub marks its originating run
+    completed. Poll only that run. Never switch to a newer attempt or a
+    different workflow. The normal artifact authorization follows this wait.
+    """
+    if (type(run_id) is not int or run_id < 1 or type(attempt) is not int
+            or attempt < 1 or not re.fullmatch(r"[0-9a-f]{40}", renderer)):
+        raise AuthorizationError("invalid permanent notification identity")
+    deadline = clock() + timeout
+    while True:
+        run = get(f"/repos/{repository}/actions/runs/{run_id}")
+        if (run.get("id") != run_id or run.get("run_attempt") != attempt
+                or run.get("head_sha") != renderer or run.get("path") != PAGES
+                or run.get("event") != "workflow_dispatch"
+                or run.get("head_branch") not in PERMANENT
+                or (run.get("repository") or {}).get("full_name") != repository
+                or (run.get("head_repository") or {}).get("full_name") != repository):
+            raise AuthorizationError("notification is not the exact permanent producer")
+        if run.get("status") == "completed":
+            return
+        if run.get("status") not in {"queued", "in_progress", "waiting", "pending", "requested"}:
+            raise AuthorizationError("unexpected producer run state")
+        if clock() >= deadline:
+            raise AuthorizationError("permanent producer did not finish within notification limit")
+        pause(interval)
+
+
 def publish_run(*, repository: str, run_id: int, attempt: int, renderer: str,
-                execute: bool, repo: Path = Path.cwd(), get=_api, download=_api):
+                execute: bool, repo: Path = Path.cwd(), get=_api, download=_api,
+                wait_for_completion: bool = False):
     """Resolve and verify a single run, then optionally commit its static scope."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
         raise AuthorizationError("invalid repository")
     if execute:
         _require_trusted_checkout(repository, repo)
+    if wait_for_completion:
+        wait_for_completed_permanent(get=get, repository=repository, run_id=run_id,
+                                     attempt=attempt, renderer=renderer)
     def resolve():
         return resolve_run(get=get, repository=repository, run_id=run_id,
                            attempt=attempt, renderer=renderer)
@@ -99,11 +135,13 @@ def main(argv=None):
     run.add_argument("--run", type=int, required=True)
     run.add_argument("--attempt", type=int, required=True)
     run.add_argument("--renderer", required=True)
+    run.add_argument("--wait-for-completion", choices=("true", "false"), default="false")
     sub.add_parser("reconcile-test")
     args = parser.parse_args(argv)
     if args.command == "completed-run":
         publish_run(repository=args.repository, run_id=args.run, attempt=args.attempt,
-                    renderer=args.renderer, execute=args.execute, repo=args.repo)
+                    renderer=args.renderer, execute=args.execute, repo=args.repo,
+                    wait_for_completion=args.wait_for_completion == "true")
     else:
         if not args.execute:
             raise AuthorizationError("TEST reconciliation requires an explicit live invocation")

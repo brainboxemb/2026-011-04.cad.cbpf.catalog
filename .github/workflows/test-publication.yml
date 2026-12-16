@@ -1,29 +1,16 @@
 name: TEST review lifecycle
-# No candidate checkout or publication permissions. MAIN owns all writes.
+# No token permissions, candidate checkout, or artifact. MAIN owns all writes.
 on:
-  pull_request_target:
+  pull_request:
     branches: [dev]
     types: [closed, reopened, synchronize, edited]
 
-permissions:
-  contents: read
-  actions: write
+permissions: {}
 
 jobs:
   notify:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Check out accepted MAIN
-        uses: actions/checkout@v7
-        with:
-          ref: main
-          persist-credentials: false
-
-      - name: Request index reconciliation after review change
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if git cat-file -e HEAD:.github/workflows/pages-publish.yml; then
-            gh workflow run pages-publish.yml --ref main -f mode=reconcile-test
-          fi
+      - name: Signal review lifecycle change
+        run: echo "Reconcile the current TEST review inventory."

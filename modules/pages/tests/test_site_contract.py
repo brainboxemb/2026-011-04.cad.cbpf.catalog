@@ -381,6 +381,21 @@ class SiteContractTests(unittest.TestCase):
         self.assertNotIn("permissions", jobs["render"])
         self.assertEqual(yaml.safe_load(workflow)["permissions"], {"contents": "read"})
 
+    def test_permanent_delivery_notifier_has_no_contents_permission(self):
+        workflow = yaml.safe_load((ROOT / ".github/workflows/pages.yml").read_text())
+        notify = workflow["jobs"]["notify-publisher"]
+        self.assertEqual(notify["needs"], "render")
+        self.assertIn("github.event_name == 'workflow_dispatch'", notify["if"])
+        self.assertEqual(notify["permissions"], {"actions": "write"})
+        self.assertEqual(len(notify["steps"]), 1)
+        command = notify["steps"][0]["run"]
+        self.assertIn("gh workflow run pages-publish.yml", command)
+        self.assertIn('--ref main', command)
+        for arg in ('run="$GITHUB_RUN_ID"', 'attempt="$GITHUB_RUN_ATTEMPT"',
+                    'renderer="$GITHUB_SHA"'):
+            self.assertIn(arg, command)
+        self.assertNotIn("uses", notify["steps"][0])
+
     @unittest.skipUnless((ROOT / ".github/workflows/pages-publish.yml").exists(), "Publisher absent on EXP")
     def test_only_trusted_publisher_can_write_pages(self):
         workflow = (ROOT / ".github/workflows/pages-publish.yml").read_text(encoding="utf-8")
@@ -396,6 +411,9 @@ class SiteContractTests(unittest.TestCase):
             self.assertFalse(checkout["with"]["persist-credentials"])
         self.assertIn("cad_model_pages.scope_publish", workflow)
         self.assertIn("--execute completed-run", workflow)
+        self.assertIn("--wait-for-completion", workflow)
+        self.assertIn("github.actor == 'github-actions[bot]'", jobs["publish"]["if"])
+        self.assertIn("github.event.workflow_run.path == '.github/workflows/ci.yml'", jobs["publish"]["if"])
         self.assertIn("--execute reconcile-test", workflow)
         self.assertNotIn("cad_model_pages.assemble", workflow)
         self.assertNotIn("cad_model_pages.scope_render", workflow)
