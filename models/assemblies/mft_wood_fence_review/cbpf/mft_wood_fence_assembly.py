@@ -2,11 +2,12 @@
 from cbpf import *
 from mft_wood_fence_parts import (
     MFTWoodFenceStrip, MFTWoodFenceStop, MFTWoodStopScrew, WoodStripStyle,
-    MFTWoodRailBolt, MFTWoodRailNut, mounting_stations,
+    MFTWoodRailBolt, MFTWoodRailNut, MFTWoodGuideSpacer, mounting_stations,
 )
 import mft_dimensions as d
 
 WOOD = Material("Wood (reference)", density_g_cm3=0.65, color="#C8985A")
+SPACER_WOOD = Material("Wood spacer (reference)", density_g_cm3=0.65, color="#E5BC7C")
 STOP_PETG = Material("PETG stop prototype", density_g_cm3=1.27, color="#287CBA")
 HARDWARE = Material("Steel hardware (reference)", density_g_cm3=7.85, color="#9EA6AA")
 
@@ -29,6 +30,7 @@ class MFTWoodFenceAssembly:
     """Bolt wooden strips to the existing outward-facing steel rails."""
 
     worktop_thickness_mm = 18
+    workpiece_thickness_mm = 18
 
     def build(self):
         left = -d.WORKTOP_WIDTH_MM/2
@@ -45,6 +47,12 @@ class MFTWoodFenceAssembly:
                            REAR_LENGTH_MM, WoodStripStyle.REAR, "Rear", 1)
         self._rail_fixings(d.GUIDE_CENTER_X_MM, -edge-9,
                            FRONT_LENGTH_MM, WoodStripStyle.FRONT, "Front", -1)
+        # Identical loose spacers; both use the same workpiece thickness.
+        spacer = MFTWoodGuideSpacer.with_material(SPACER_WOOD)
+        for label, y in (("Rear", edge+9), ("Front", -edge-9)):
+            spacer.instance(name=f"{label} guide spacer",
+                            thickness_mm=self.workpiece_thickness_mm).at(
+                x=d.GUIDE_CENTER_X_MM, y=y, z=self.worktop_thickness_mm)
         # Shift the saddle rearward by half the sliding clearance to seat
         # the front jaw against the strip when the screw is tightened.
         MFTWoodStopAssembly.instance(name="Adjustable stop").at(
