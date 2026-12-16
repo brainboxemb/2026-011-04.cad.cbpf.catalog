@@ -123,3 +123,19 @@ jobs:
           path: build/pages/package/
           include-hidden-files: true
           if-no-files-found: error
+
+  notify-publisher:
+    name: Request trusted publication
+    needs: render
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'exp'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Send exact completed-run request to MAIN
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh workflow run pages-publish.yml --repo "$GITHUB_REPOSITORY" --ref main
+          -f mode=completed-run -f run="$GITHUB_RUN_ID"
+          -f attempt="$GITHUB_RUN_ATTEMPT" -f renderer="$GITHUB_SHA"
