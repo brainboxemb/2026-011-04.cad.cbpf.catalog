@@ -44,6 +44,14 @@ class MFTWoodFenceStrip:
                 x=self.length_mm/2-LOW_END_LENGTH_MM/2+0.5,
                 z=self.worktop_thickness_mm)
             strip = strip - relief
+        # The existing corner insert stands 0.25 mm proud of the rail.
+        # A shallow pocket keeps the remainder of the wood flat on the rail.
+        corner_x = -self.length_mm/2+20
+        if self.style == WoodStripStyle.FRONT:
+            corner_x = self.length_mm/2-20
+        pocket = Box(10, 1.5, 14).move(
+            x=corner_x, y=-STRIP_THICKNESS_MM/2-0.25, z=RAIL_CENTER_Z_MM)
+        strip = strip - pocket
         # M8 bolts engage channel nuts in the steel rail, not the MDF.
         for x in mounting_stations(self.length_mm, self.style):
             strip = strip + CountersinkHole(
