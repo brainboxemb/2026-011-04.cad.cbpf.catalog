@@ -12,7 +12,8 @@ from cad_model_build.plan import resolve_plan, source_sha
 from cad_model_ci.items import discover_models
 
 from cad_model_ci.workflow import (pages_route, rolling_source, test_output, qualification_summary,
-                                   review_request, stage_review_candidate, require_permanent_source)
+                                   review_request, stage_review_candidate, require_permanent_source,
+                                   prepare_source_history, require_qualified_source)
 
 
 class WorkflowAdapterTests(unittest.TestCase):
@@ -51,6 +52,32 @@ class WorkflowAdapterTests(unittest.TestCase):
         with patch("cad_model_ci.workflow.source_sha", return_value="b" * 40):
             with self.assertRaisesRegex(ValueError, "checked-out source"):
                 require_permanent_source(repo, branch="main", event_sha=sha)
+
+    def test_qualification_requires_exact_ancestry_and_development_branch(self):
+        repo = Path(".")
+        source, dispatch = "a"*40, "b"*40
+        with (patch("cad_model_ci.workflow.source_sha", return_value=source),
+              patch("cad_model_ci.workflow.require_exact_history") as history,
+              patch("cad_model_ci.workflow.subprocess.run") as git):
+            git.return_value.returncode = 0
+            summary = require_qualified_source(repo, branch="dev", source=source,
+                                               dispatch_sha=dispatch)
+            self.assertIn(source, summary)
+            self.assertIn(dispatch, summary)
+            history.assert_called_once_with(repo, source, dispatch)
+            git.assert_called_once_with(["git", "-C", ".", "merge-base", "--is-ancestor",
+                                         source, dispatch], capture_output=True)
+            git.return_value.returncode = 1
+            with self.assertRaisesRegex(ValueError, "not an ancestor"):
+                require_qualified_source(repo, branch="dev", source=source, dispatch_sha=dispatch)
+            for branch, sha in (("main", source), ("dev", "dev"), ("dev", dispatch)):
+                with self.assertRaises(ValueError):
+                    require_qualified_source(repo, branch=branch, source=sha, dispatch_sha=dispatch)
+            history.reset_mock()
+            prepare_source_history(repo, source)
+            history.assert_called_once_with(repo, source)
+            with self.assertRaises(ValueError):
+                prepare_source_history(repo, dispatch)
 
     def test_rolling_candidate_routes_and_missing_build(self):
         with TemporaryDirectory() as tmp:

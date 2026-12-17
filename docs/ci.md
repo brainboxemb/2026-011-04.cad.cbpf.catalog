@@ -10,6 +10,10 @@ and ordinary stable build publication. Change 0115 restores automatic Pages
 dispatch for successful ordinary permanent builds. Rolling TEST publication
 remains separately disabled. EXP source reconciliation is tracked in #383.
 
+## EXP checkout and publication contract
+
+The active EXP source keeps S121 and SolidCraft 0.57.0. Its persistent work request selects only Bolted Flange. The initial checkouts declare depth 1, no tags, exact source revision and credential policy; restore required ancestry through the CI or Pages module. The CI evidence adapter preserves the original artifact layout. The EXP pilot and permanent renderer read only the matching generated scope; the MAIN publisher is the only Pages writer. The historical rolling TEST job is frozen and must not be enabled. Experimental release remains a separate explicit accepted request; ordinary builds never release. Branch cleanup uses the accepted lease-protected module. See Change 0206 for the exact transfer and verification.
+
 ## Workflow responsibilities
 
 | Workflow | Trigger | Responsibility | Writes |
@@ -135,7 +139,7 @@ rerun the model's design assertions on the host.
 
 ## Publication boundaries
 
-Permanent build publication is enabled after the complete qualified inventory is restored. Ordinary builds must match the requested merge source, workflow event, checkout and current remote branch before selection. Independent qualification uses the same requested source; historical explicit qualification retains its immutable source. Successful ordinary permanent builds dispatch the trusted MAIN Pages workflow after the publisher returns successfully. EXP publication is restricted to a complete full/regression build of its single active owner from the exact EXP ref. It replaces only build/exp, never DEV, MAIN or TEST. The active stable dispatcher is restored; the existing divergent EXP branch must still be reconciled before live use. The offline scope tests check that full replacements of
+Permanent build publication is enabled after the complete qualified inventory is restored. Ordinary builds must match the requested merge source, workflow event, checkout and current remote branch before selection. Independent qualification uses the same requested source; historical explicit qualification retains its immutable source. Successful EXP builds dispatch the independent EXP renderer after build publication. The trusted MAIN publisher receives its static package. EXP publication is restricted to a complete full/regression build of its single active owner from the exact EXP ref. It replaces only build/exp, never DEV, MAIN or TEST. The active independent renderer is retained; compatible workflow changes are verified on the separate EXP source. The offline scope tests check that full replacements of
 main, dev or exp preserve all sibling scopes. A rolling test review candidate
 requires an explicit matching temporary-branch build selection and a build
 plan at the exact checked-out SHA. It never uses EXP as a temporary source.

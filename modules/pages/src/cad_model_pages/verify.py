@@ -235,20 +235,20 @@ def read_build_plan(build_scope: Path) -> dict:
     return plan
 
 
-def read_durable_scopes(build_root: Path) -> dict[str, dict]:
-    """Read the required MAIN/DEV plans and any optional EXP/TEST plans."""
+def _read_durable_scopes(build_root: Path, requested: tuple[str, ...]) -> dict[str, dict]:
+    """Check only requested paths against the committed inventory."""
     # The committed tree, not the visible worktree, defines the complete
     # inventory. A deleted or sparse-omitted optional scope is not absent.
     result = subprocess.run(
         ["git", "-C", str(build_root), "ls-tree", "-z", "--name-only",
-         "HEAD", "--", *PUBLIC_SCOPES],
+         "HEAD", "--", *requested],
         capture_output=True, text=True, check=False,
     )
     if result.returncode:
         raise PagesVerificationError(f"cannot read generated Git tree: {result.stderr.strip()}")
     committed = set(result.stdout.split("\0")) - {""}
     scopes = {}
-    for scope in PUBLIC_SCOPES:
+    for scope in requested:
         path = build_root / scope
         if scope not in committed:
             if scope in ("main", "dev"):
@@ -273,6 +273,21 @@ def read_durable_scopes(build_root: Path) -> dict[str, dict]:
             raise PagesVerificationError(f"generated scope source ref does not match: {scope}")
         scopes[scope] = plan
     return scopes
+
+
+def read_durable_scopes(build_root: Path) -> dict[str, dict]:
+    """Read the complete legacy assembly inventory."""
+    return _read_durable_scopes(build_root, PUBLIC_SCOPES)
+
+
+def read_durable_scope(build_root: Path, scope: str) -> dict:
+    """Read one committed scope, independent of sibling checkout state."""
+    if scope not in PUBLIC_SCOPES:
+        raise PagesVerificationError(f"unknown generated scope: {scope}")
+    scopes = _read_durable_scopes(build_root, (scope,))
+    if scope not in scopes:
+        raise PagesVerificationError(f"preview scope is not available: {scope}")
+    return scopes[scope]
 
 
 def _model_runtime_version(row: dict, plan: dict) -> str | None:

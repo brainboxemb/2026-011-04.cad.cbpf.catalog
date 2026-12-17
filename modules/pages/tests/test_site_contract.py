@@ -261,7 +261,8 @@ class SiteContractTests(unittest.TestCase):
         checkouts = [s for s in steps if s.get("uses") == "actions/checkout@v7"]
         self.assertEqual(len(checkouts), 2)
         self.assertEqual(checkouts[0]["with"]["ref"], "${{ github.sha }}")
-        self.assertEqual(checkouts[0]["with"]["fetch-depth"], 0)
+        self.assertEqual(checkouts[0]["with"]["fetch-depth"], 1)
+        self.assertFalse(checkouts[0]["with"]["fetch-tags"])
         self.assertFalse(checkouts[0]["with"]["persist-credentials"])
         self.assertEqual(checkouts[1]["with"]["path"], "build/generated")
         self.assertEqual(checkouts[1]["with"]["ref"], "build")
@@ -306,7 +307,7 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn("cad_model_ci.workflow pages-route", workflow)
         self.assertIn("PR_HEAD_REPO:", workflow)
         self.assertIn("if: steps.candidate.outputs.rolling != 'true'", workflow)
-        self.assertIn("Rolling TEST is verified by stable assembly after successful CI publication.", workflow)
+        self.assertIn("TEST reviews are produced by the independent DEV review renderer.", workflow)
         self.assertNotIn("steps.test.outputs.source_sha", workflow)
 
     @unittest.skipUnless((ROOT / ".github/workflows/pages.yml").exists(), "Production Pages workflow is absent on EXP")

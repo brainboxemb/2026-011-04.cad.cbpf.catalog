@@ -124,3 +124,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Independent CAD model release pilot | [0181-model-release-exp.md](0181-model-release-exp.md) |
 | Render and publish each website scope independently | [0194-independent-pages.md](0194-independent-pages.md) |
 | Notify MAIN after independent EXP rendering | [0198-exp-delivery-notification.md](0198-exp-delivery-notification.md) |
+
+| Align the independent EXP workflow checkout policy | [0206-exp-workflow-architecture.md](0206-exp-workflow-architecture.md) |

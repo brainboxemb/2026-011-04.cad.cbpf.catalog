@@ -27,15 +27,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Check out generated catalog
-        uses: actions/checkout@v7
-        with:
-          ref: build
-          path: build/generated
           fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - uses: actions/setup-python@v7
@@ -56,9 +49,20 @@ jobs:
           PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
         run: python -m cad_model_ci.workflow pages-route >> "$GITHUB_OUTPUT"
 
+      - name: Check out only matching durable CAD scope
+        if: steps.candidate.outputs.rolling != 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: build
+          path: build/generated
+          sparse-checkout: ${{ steps.candidate.outputs.scope }}
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+
       - name: Record deferred rolling review
         if: steps.candidate.outputs.rolling == 'true'
-        run: echo "Rolling TEST is verified by stable assembly after successful CI publication." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "TEST reviews are produced by the independent DEV review renderer." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify matching durable scope
         if: steps.candidate.outputs.rolling != 'true'
@@ -82,7 +86,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 0
+          fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - name: Check out only matching durable CAD scope
@@ -91,6 +96,7 @@ jobs:
           ref: build
           path: build/generated
           fetch-depth: 1
+          fetch-tags: false
           sparse-checkout: ${{ github.ref_name }}
           persist-credentials: false
 
