@@ -38,3 +38,7 @@ work with that pin.
 Historical i004 opt-in tests must be run from their immutable historical
 checkout, not the refreshed EXP candidate. See the [original experiment
 instructions](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/122ec9e2055ef0308813921fadf8a3e650f93757/docs/ci.md).
+
+## Current infrastructure transfer
+
+#538 / Change 0206: transfer compatible exact-history, evidence and checkout policy from accepted DEV Change 0205. Preserve the single Bolted Flange owner, historical toolchain, explicit EXP release gate and isolated static publication.
