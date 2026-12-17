@@ -1,0 +1,151 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "projection_mm",
+        "expression": 25.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTWoodGuideStop",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 16.0,
+        "width": 5.0,
+        "height": "(34 mm + projection_mm)",
+        "operation": "new",
+        "center": [
+          -8.0,
+          -2.5,
+          "(-34 mm + (-(-((34 mm + projection_mm) * 0.5))))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 45.0,
+        "width": 5.0,
+        "height": 14.0,
+        "operation": "join",
+        "corner": [
+          -1.0,
+          -5.0,
+          -20.0
+        ],
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Box"
+        ],
+        "position": [
+          -8.0,
+          -5.0,
+          -13.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "diameter": 4.5,
+        "type": "countersink",
+        "cs_diameter": 9.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Box"
+        ],
+        "position": [
+          34.0,
+          -5.0,
+          -13.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "diameter": 4.5,
+        "type": "countersink",
+        "cs_diameter": 9.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Box"
+        ],
+        "position": [
+          -8.0,
+          -5.0,
+          -26.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "diameter": 4.5,
+        "type": "countersink",
+        "cs_diameter": 9.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "PETG guide stop prototype",
+        "density_g_cm3": 1.27,
+        "color": "#287CBA"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "material": "PETG guide stop prototype"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

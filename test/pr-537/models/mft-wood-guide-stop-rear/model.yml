@@ -1,0 +1,72 @@
+status: concept
+maturity: low
+license: null
+purpose: [example]
+section: assemblies
+group: mft
+priority: 25
+title: MFT Wooden Fence Review
+tagline: Straight-cut wooden fence with side-fastened printed guide stops
+description: >
+  A straight rear fence and two low boards bolt to the existing steel rails.
+  Two flat sideways T-stops locate the Festool guide laterally.
+  The workpiece sets the guide height.
+  Actual screw fit, guide alignment and saw clearance remain to be checked.
+parameters: 675.4 mm rear fence; two 195.2 mm low boards; 25 mm guide stop projection
+variant_groups:
+  - title: Wooden fence
+    variants: [mft-wood-fence-installed, mft-wood-fence-review, mft-wood-stop-assembly, mft-wood-rear-strip, mft-wood-front-strip, mft-wood-stop, mft-wood-stop-screw]
+  - title: Printed guide stops
+    variants: [mft-wood-guide-stop-rear, mft-wood-guide-stop-front]
+variants:
+  mft-wood-fence-installed:
+    title: MFT with Wooden Fence
+    parameters: 1000 x 555 mm work surface; 18 mm nominal MDF; 800 mm guide; 25 mm guide stop projection
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+    extra_views:
+      title: Guide clearance and stop
+      items:
+        - kind: build
+          src: guide-detail.png
+          alt: Guide crossing the lowered rear strip
+          caption: A flat T-shaped stop projects above the wood and locates the guide laterally.
+        - kind: build
+          src: front-guide-detail.png
+          alt: Front printed guide stop
+          caption: Three countersunk screws secure the flat front stop against the wood.
+        - kind: build
+          src: rear-detail.png
+          alt: Rear stop and screw
+          caption: The stop is shown at its rightmost fully supported position.
+  mft-wood-fence-review:
+    title: Wooden Fence Assembly
+    parameters: 675.4 mm rear fence; two 195.2 mm low boards; 18 mm wood; M8 rail mount
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-stop-assembly:
+    title: Adjustable Stop Assembly
+    parameters: 40 mm wide saddle; M6 rear clamp screw
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-rear-strip:
+    title: Rear Wooden Fence
+    parameters: 675.4 x 18 x 57 mm at nominal MDF; three M8 holes
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-front-strip:
+    title: Low Wooden Bearing Board
+    parameters: 195.2 x 18 x 45 mm at nominal MDF; two M8 holes
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-stop:
+    title: Printed Stop Block
+    parameters: 40 mm wide; 18.5 mm slot; 5.2 mm tap pilot
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-stop-screw:
+    title: M6 Clamp Screw
+    parameters: M6 nominal screw; 22 mm knob; thread core only
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-guide-stop-rear:
+    title: Rear Guide Stop
+    parameters: 60 mm sideways T; 5 mm plate; 25 mm projection; three countersunk holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-stop-front:
+    title: Front Guide Stop
+    parameters: 60 mm sideways T; 5 mm plate; 25 mm projection; three countersunk holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
