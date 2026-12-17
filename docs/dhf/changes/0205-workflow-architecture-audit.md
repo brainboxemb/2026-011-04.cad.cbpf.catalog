@@ -55,9 +55,11 @@ A shallow checkout alone makes Git path history incomplete. Fail before publishi
 
 ## Open checks
 
-- [ ] Exact candidate and measured Pages checkout.
-- [ ] Complete CI/release ref and policy audit; EXP compatibility.
-- [ ] Architecture/documentation review and live permanent acceptance.
+- [x] Exact candidate and measured Pages checkout.
+- [x] Live successful and failed-generation TEST review, with provenance and sibling isolation.
+- [x] DEV/MAIN CI and release checkout/policy audit.
+- [ ] Exact restored candidate and permanent DEV/MAIN acceptance.
+- [ ] Independent EXP compatibility transfer and acceptance.
 
 ## Implementation checkpoint — Pages producers
 
@@ -97,3 +99,45 @@ Compare the published CAD artifact bytes with the original. No permanent scope
 may be changed by this experiment. Restore the exact original model file before
 requesting review and return build.yml to module-only verification. This is a
 temporary failure injection, not a model change or new production feature.
+
+### Diagnostic result and restoration
+
+| Check | Result |
+| --- | --- |
+| Exact failed candidate | `d01d579a3ccf097dc4746ccdddf354b6b0e09b0f`; run 50113552836 |
+| Module tests | 219 CI and 131 Pages passed |
+| CAD generation | Failed as intended at load_model; verification not run |
+| Fallback checkouts | Both previous review and DEV executed successfully |
+| Pages package | Renderer succeeded; artifact 17144178944; exact candidate source |
+| Trusted publication | Run 50113852189 succeeded; current receipt refers to run 50113552836 |
+| Published preview | stale, build_status failed, verification_status not_run; original built source `b31e844d2d19939f1baffba583e07a7cc3878c34` |
+| Exact CAD bytes | Identical Git subtree `590da893ff29e19e25e6c24c61c9ef4df189d907` before and after |
+| Permanent site isolation | Every top-level gh-pages entry except test identical between `95eaaa4e8bcc6819fa4c729242f6aad1e0edf5e9` and `f239daf9a5ecc0e6b7cc0fb9c291b1151d4ab5af` |
+
+The previous successful preview is retained without claiming it was generated
+from the failing revision. The DEV-only fallback and missing-preview cases
+are covered by the focused unit tests; the live diagnostic proves the
+previous-review route, not every fallback permutation.
+
+Restore the exact Bolted Flange entry from the successful candidate.
+The final work request selects CI and Pages tests, no CAD models and no TEST
+output. No diagnostic source change is permitted in the acceptance diff.
+
+### Final architecture review and EXP transfer boundary
+
+All ten DEV/MAIN workflow files now use explicit shallow/no-tag checkouts.
+The only remaining multiline shell block checks the requested qualification
+SHA and branch before checking out candidate code. Retain that small
+bootstrap guard; it is not duplicated release or CAD policy. The final
+architecture review removes obsolete rolling TEST and activation wording.
+
+EXP was inventoried at `dc9c21a91863bb3752b3060b9729449b4935406d`.
+It uses CBPF S121 and SolidCraft 0.57.0 with one selected Bolted Flange owner.
+Its CI contains a disabled historical TEST writer, an explicit experimental
+release request and an independent EXP renderer/pilot. A wholesale DEV
+workflow or module replacement would break those contracts. Transfer the
+targeted history helpers and compatible checkout/evidence changes separately
+from its own source. Retain the EXP release-request authorization and toolchain.
+Verify its existing module tests, one CAD owner and isolated Pages publication.
+No source lane merge or reset is authorized. This transfer must follow DEV
+candidate acceptance; the current diagnostic does not establish EXP acceptance.

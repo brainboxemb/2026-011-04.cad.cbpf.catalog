@@ -115,7 +115,7 @@ flowchart TD
     P --> S["gh-pages"]
 ```
 
-The two DEV CAD jobs are independent, not sequential. The diagram shows the accepted route, not permission to merge a failing change. Promotion #385 activated the trusted MAIN renderer and default-branch dispatcher. Change 0115 restores automatic stable Pages dispatch from successful ordinary permanent builds. Change 0151 separates TEST publication into its own workflow and module. Change 0158 replaces manual dispatch with automatic publication of explicitly requested successful CI output. See [CI YAML](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/ci.yml) and [Pages YAML](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/pages.yml).
+The ordinary DEV build and independent qualification run separately. Each permanent branch renders its own website after a successful ordinary build. An explicitly requested TEST review uses the exact candidate CAD output, even when verification fails. The trusted MAIN publisher accepts static packages only.
 
 ## 3. Workflow execution
 
@@ -145,7 +145,9 @@ flowchart TD
     E -- Yes --> F["Build and verify selected owners"]
     E -- No --> G["Report selected tests"]
     F --> G
-    G --> H["Retain evidence; no publication"]
+    G --> H["Retain evidence"]
+    H --> T{"Explicit TEST request?"}
+    T -- Yes --> V["Read-only TEST renderer; see 3.5"]
 ```
 
 | Step | Input → output | Why / failure |
@@ -207,7 +209,7 @@ flowchart TD
 | Select | Successful ordinary DEV ancestor + diff, or MAIN inventory → scope | DEV incremental, MAIN all active owners; missing safe history means full selection. |
 | Execute | Selected items and profile → results and plan | DEV baseline; MAIN full unless exact receipt permits baseline. Ordinary MAIN may retain a complete earlier build when the same receipt, immutable generated tree, permitted source changes and actual image all agree. |
 | Publish | Completed plan, host report and live ref → build branch commit | No plan means no CAD publication. Verified MAIN reuse instead rechecks source and generated MAIN tree and retains the original scope. Other builds check plan digest, source, pins and mode; preserve sibling scopes. DEV updates selected output; MAIN replaces entire scope. |
-| Dispatch | Successful ordinary permanent build → matching branch Pages workflow | Read-only renderer; no qualification dispatch. Legacy MAIN route before cutover. |
+| Dispatch | Successful ordinary permanent build → matching branch Pages workflow | Read-only matching renderer. Independent qualification does not publish. Only historical sources predating the trusted publisher use the compatibility route. |
 
 Code: [source guard](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/src/cad_model_ci/workflow.py), [ordinary history](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/src/cad_model_ci/history.py), [selection](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/src/cad_model_ci/selection.py), [publisher](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/src/cad_model_build/publish.py). Tests: [guard](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/tests/test_workflow.py), [history](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/tests/test_history.py), [publication](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/tests/test_publish.py). Cancelled DEV runs do not advance the successful ordinary baseline.
 
@@ -310,9 +312,9 @@ ref and SHA with explicit EXP base routing, and never publishes. After squash,
 the request still matches. Ordinary EXP CI checks exact source freshness
 and replaces the whole EXP output scope, excluding internal cases and
 preserving MAIN, DEV and TEST. It never schedules DEV qualification or
-retains promotion evidence. After Change 0194 is accepted on EXP and Change
-0195 reaches MAIN, EXP dispatches its own renderer and the trusted publisher
-replaces only /exp/. Before cutover it retains the legacy dispatch. No direct source
+retains promotion evidence. EXP dispatches its own renderer and the trusted MAIN publisher replaces only
+/exp/. The current historical EXP source still uses older checkout and release
+logic, which must be adapted without merging another permanent source lane. No direct source
 reset or history rewrite is part of the restoration.
 
 Implementation: [CI selection](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/src/cad_model_ci/__main__.py), [publication](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/src/cad_model_build/publish.py), [merge policy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/src/cad_model_merge_policy/policy.py). Tests: [EXP selection](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/tests/test_verification_mode.py), [isolated real Git publication](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/tests/test_publish.py), [merge policy tests](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/tests/test_policy.py).
@@ -355,7 +357,7 @@ This diagram covers changed-path selection after resolving the relevant baseline
 | Rule | Current behavior and reason |
 | --- | --- |
 | Root ci.yml | Full selection: global configuration can affect every model. Pure-pin independent qualification has a regression shortcut. |
-| [CI module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/ci.yml), impact: full | All modules and active owners; conservative because selection, tests and proof are shared. The TEST publication workflow and policy have their own module with self impact; isolated changes do not select CAD models on DEV. |
+| [CI module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/ci.yml), impact: full | All modules and active owners; conservative because selection, tests and proof are shared. The read-only TEST renderer is a CI job and uses the Pages module. The retained historical TEST-publication module has self impact; the CI module still selects all active owners on permanent DEV when changed. |
 | [Build module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/ci.yml), impact: models | Matching modules and all active owners; shared execution or verification can affect every model. |
 | Other module, self | Matching module tests; explicit extra watches allowed. |
 | Model source/config | Matching active owner plus downstream consumers; geometry can change indirectly. |
@@ -371,7 +373,7 @@ Implementation: [changed_selection and expand_model_dependents](https://github.c
 | regression | Named groups and eligible unchanged impacted consumers | Nominal checks and named cases; full fallback without a group. |
 | full | New/changed models, activation, independent qualification and stable fallback | All declared checks including independent references and required saved-state behavior. |
 
-Explicit focused/regression/full temporary DEV selections are exact; select additional consumers deliberately. Baseline selections and rolling review output expand dependencies automatically. Model-local verification.model and verification.regression define the test sets. The actual build plan records each variant's profile.
+Explicit focused/regression/full temporary DEV selections are exact; select additional consumers deliberately. Baseline selections and explicit TEST review output expand dependencies automatically. Model-local verification.model and verification.regression define the test sets. The actual build plan records each variant's profile.
 
 ## 5. CAD pipeline and evidence reuse
 

@@ -88,8 +88,9 @@ and selects fresh full CAD verification. This is implemented and tested in
 The build module owns project and model configuration. CI loads the project and inventory, selects the requested owners, runs software tests and passes the same configuration and selected models to the build pipeline. SolidCraft runs in its managed container. Standalone build CLI calls use the same pipeline and load configuration when it is not supplied. CI depends on build; build does not depend on CI.
 
 `cad_model_ci.workflow` provides small CLI adapters for workflow outputs:
-test output detection, Pages route, exact rolling source and readable
-qualification scope. Their behavior is covered by ordinary unit tests.
+TEST output detection, Pages route, exact candidate source and readable
+qualification scope. The same module checks exact permanent and qualified
+source ancestry before CAD selection. Their behavior is covered by ordinary unit tests.
 `cad_model_build.publish --permanent` encapsulates the existing permanent
 publication rule, including the stable receipt and no-plan case.
 The workflow uses straightforward module commands, not inline programs.

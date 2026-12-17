@@ -1,6 +1,3 @@
-# TEMPORARY Change 0205 diagnostic; remove before review.
-raise RuntimeError("Change 0205: intentional TEST generation failure")
-
 from cbpf import Anchor, Axis, Cylinder, Hole, half
 
 flange_diameter_mm = 100
