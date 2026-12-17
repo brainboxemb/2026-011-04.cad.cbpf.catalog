@@ -21,3 +21,16 @@ Ten independent part expectations check the solid envelope and volume.
 Assembly expectations check nominal placement and interference.
 The physical saw and screws are not modeled. Confirm actual bearing,
 rocking, alignment, screw fit and saw clearance before cutting.
+
+The installed model must also support a real parameter edit of the stock
+height. Edit 18 mm to 6 mm, then 22 mm, then restore 18 mm. At each
+state the guide underside and both seat tops must remain at the same
+height; the low wooden boards and stop end must not move. The support
+volume is calculated from its rectangular seat and flange minus two
+cylindrical/frustum bores. Check the full installed interference result
+at each state.
+
+For the nominal measured Festool profile, the 60 mm shelf covers two
+zero-height bearing lands, 16.052 and 3.762 mm wide. With a 23 mm shelf
+depth their combined geometric contact area is 455.722 mm² per support.
+The actual guide tape and loaded stability have not been established.
