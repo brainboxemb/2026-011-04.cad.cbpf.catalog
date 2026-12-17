@@ -146,3 +146,7 @@ The low boards start 2 mm further right to accommodate the end lip without short
 Source contracts: catalog pin CBPF step0159, 4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f. Read the model authoring guide, Path2D, Plane.XZ, signed sketch extrusion, named profile edge selection, chamfer, Box and CountersinkHole contracts and examples. Absolute hole entries retain the already verified XZ-side orientation; face-relative holes on other extrusion planes are not qualified at this pin. Focused work request remains the MFT review owner, no unrelated model changes.
 
 Implementation detail: four R2 outline corners (two lower upright corners and two outer arm corners), two 1 mm top edge bevels. The guide-contact face remains square below the bevel. The independent volume is 15307.688642225 mm³. Top lip X=12..28, end lip X=-16..-14. Low-board length 193.2 mm; no further reduction in sliding stop travel.
+
+### Review presentation checkpoint
+
+Run 50112826925 passed all nine full variants and the three stock edits. The published TEST receipt and all nine current previews match d6f2c178e14f9ef88516747e2d10070c7991f3b7. Actual rear part and installed render were inspected. The previous front camera hid the T-stop behind the guide; change only that camera to a closer, lower mirrored rear-side view. Preserve all CAD source, dimensions, hole positions, contracts and STL targets. Visual review and physical saw clearance remain open.
