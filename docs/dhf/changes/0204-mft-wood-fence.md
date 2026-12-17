@@ -154,3 +154,7 @@ Run 50112826925 passed all nine full variants and the three stock edits. The pub
 ### Review branch synchronization
 
 The presentation-only camera candidate `a534d4e53b5fc50a5a20e1292827feb08e63a8d3` became unmergeable after DEV infrastructure integration and the i006 plan update. Synchronize only this temporary review branch with exact DEV `411fc82994ad3b4c6b4bafa6f93e49465bec385b`, preserving its MFT owner tree and build.yml request byte-for-byte. Resolve the change index and plan by retaining both accepted infrastructure and the MFT record. This does not integrate the MFT into DEV or MAIN. The normal /merge policy remains the only final integration route. Reverify the nine requested targets with the current independent renderer.
+
+### Unobstructed mounting views
+
+The previous close front installed camera still showed mostly the rail because the rail extends to Y=-400 mm while the mounting face is at Y=-303.5 mm. Preserve the existing geometry; the installed view uses the mirrored rear-side azimuth candidate. Add two close mounting views to the existing wooden-fence assembly variant, which contains no guide rail. This shows both T-stop mounting faces without removing any part from the installed CAD model. All original geometry sources, STL targets and independent verification contracts remain unchanged. Actual camera results require inspection before visual acceptance.
