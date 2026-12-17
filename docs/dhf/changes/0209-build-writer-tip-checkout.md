@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Design; candidate |
+| Status | Implemented; candidate verification open |
 | Author | ChatGPT, at maintainer request |
 | Issue | [#550](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/550) |
 | Base revision | `817d6e96973021e77a83c81b9f8e920e36db098a` |
@@ -65,3 +65,7 @@ not a production performance estimate.
 - [ ] Focused build-module and actual Git publication tests.
 - [ ] Permanent DEV and MAIN acceptance.
 - [ ] Live timing and generated scope isolation.
+
+## Implementation checkpoint
+
+The existing worktree helper retrieves only the current generated tip. The plus refspec affects only the local tracking ref; publication still uses an ordinary push. A failed fetch checks the exact remote branch before allowing orphan initialization. Added stage timings, refusal of a failed staged diff, and a fresh-source recheck before a no-op return. Historical MAIN reuse functions remain untouched. Four new real Git cases cover retired blobs, initial branch creation, fetch failure and failed staging inspection. The existing concurrency, stale source and sibling tests continue to execute the real publisher.
