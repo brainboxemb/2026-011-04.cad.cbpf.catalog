@@ -34,15 +34,29 @@ def _value(repo: Path, *args: str) -> str:
     return _git(repo, *args).stdout.decode("utf-8").strip()
 
 
-def _fetch(repo: Path, branch: str, slot: str, *, tip_only: bool = False) -> str:
-    """Fetch one ref, retaining ancestry unless only its current tree is needed."""
+def _fetch(repo: Path, branch: str, slot: str, *, tip_only: bool = False,
+           filter_blobs: bool = False) -> str:
+    """Fetch one ref, explicitly preserving the requested depth and blob policy.
+
+    Git persists the filter on the promisor remote. Always request --no-filter
+    for the Pages tree and unfiltered source history, including later rechecks.
+    """
+    if tip_only and filter_blobs:
+        raise ScopePublishError("current Pages tree must be fully materialized")
     started = perf_counter()
     ref = f"refs/remotes/origin/{slot}"
     depth = ("--depth=1",) if tip_only else ()
-    _git(repo, "fetch", *depth, "--no-tags", "--no-recurse-submodules", "origin",
-         f"+refs/heads/{branch}:{ref}")
+    blob_policy = "--filter=blob:none" if filter_blobs else "--no-filter"
+    result = _git(repo, "fetch", *depth, blob_policy, "--no-tags",
+                  "--no-recurse-submodules", "origin", f"+refs/heads/{branch}:{ref}")
     revision = _value(repo, "rev-parse", ref)
     mode = "tip only" if tip_only else "required history"
+    if filter_blobs:
+        warning = result.stderr.decode(errors="replace").lower()
+        if "filtering not recognized by server" in warning:
+            mode += " (filter unsupported; full transfer)"
+        else:
+            mode += " (blob:none requested)"
     print(f"Pages Git fetch: {slot}; {mode}; {revision}; "
           f"{perf_counter() - started:.2f} s", flush=True)
     return revision
@@ -79,16 +93,19 @@ def _fresh(repo: Path, expected: dict, source_ref: str) -> None:
     # artifact by the caller. It need not already exist on the build branch.
     if scope == "test" and expected["build"] is None:
         return
-    build = _fetch(repo, "build", "build")
+    build = _fetch(repo, "build", "build", filter_blobs=True)
     original = expected["build"]
     if not _ancestor(repo, original, build):
         raise ScopePublishError("generated build is not on the accepted history")
     if (_value(repo, "rev-parse", f"{original}:{scope}")
             != _value(repo, "rev-parse", f"{build}:{scope}")):
         raise ScopePublishError("generated scope moved")
+    started = perf_counter()
     plan_bytes = _git(repo, "show", f"{original}:{scope}/build-plan.json").stdout
     if hashlib.sha256(plan_bytes).hexdigest() != expected["plan_sha256"]:
         raise ScopePublishError("generated plan hash differs")
+    print(f"Pages Git plan: {scope}; {original}; {len(plan_bytes)} bytes; "
+          f"{perf_counter() - started:.2f} s", flush=True)
 
 
 

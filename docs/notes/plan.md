@@ -23,7 +23,9 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #544 / Change 0207: fetch only the current gh-pages tip in the trusted static publisher and TEST reconciliation. Retain source/build ancestry, sibling proof and non-forced push; measure each retrieval. Focused Pages candidate, then normal DEV and MAIN acceptance.
+- #544 / Change 0207: accepted on MAIN; live static writer measured, TEST lifecycle measurement remains open. See Change 0207.
+
+- #547 / Change 0208: use filtered build history in the trusted static writer while preserving complete ancestry, exact scope tree and plan hash. Verify with real Git and normal integration; measure live proof retrieval.
 
 - #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.
 
