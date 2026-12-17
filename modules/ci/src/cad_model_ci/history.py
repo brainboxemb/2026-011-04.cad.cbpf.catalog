@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import sys
 from time import perf_counter
 from urllib import parse, request
 
@@ -51,7 +52,7 @@ def require_exact_history(repo, *commits: str) -> None:
     except subprocess.CalledProcessError as exc:
         raise HistoryError("cannot retrieve exact commit history") from exc
     print(f"Exact source history: {len(commits)} commits requested; "
-          f"{perf_counter()-started:.2f} s", flush=True)
+          f"{perf_counter()-started:.2f} s", file=sys.stderr, flush=True)
 
 
 def _json(url: str, token: str):

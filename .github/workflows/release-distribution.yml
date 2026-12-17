@@ -41,7 +41,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 0
+          fetch-depth: 1
+          fetch-tags: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -53,14 +54,7 @@ jobs:
           MODEL_OWNER: ${{ inputs.model }}
           RELEASE_VERSION: ${{ inputs.version }}
           MAIN_SHA: ${{ github.sha }}
-        run: |
-          test "$(git rev-parse HEAD)" = "$MAIN_SHA"
-          test "$(git ls-remote --heads origin refs/heads/main | cut -f1)" = "$MAIN_SHA"
-          result=$(python -m cad_model_ci.release_distribution --repo . --repository "$GITHUB_REPOSITORY" --owner "$MODEL_OWNER" --version "$RELEASE_VERSION")
-          tag=$(jq -er '.tag' <<< "$result")
-          asset=$(jq -er '.asset' <<< "$result")
-          commit=$(jq -er '.commit' <<< "$result")
-          printf 'Download [%s](https://github.com/%s/releases/download/%s/%s)\n\nRelease commit: `%s`\n' "$asset" "$GITHUB_REPOSITORY" "$tag" "$asset" "$commit" >> "$GITHUB_STEP_SUMMARY"
+        run: python -m cad_model_ci.release_workflow distribute
 
   refresh-pages:
     needs: distribute
