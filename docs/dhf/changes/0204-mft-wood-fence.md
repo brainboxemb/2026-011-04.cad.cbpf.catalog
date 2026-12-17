@@ -87,3 +87,17 @@ The owner identified the 100 mm raised locator as a restriction on stop travel. 
 The compact locating lip is a provisional design choice to retain lateral guide positioning without the previous broad raised block. Its height is 5 mm above the bearing surface. The two support screws are provisionally 4 mm wood screws with countersunk heads; only the holes are modeled. A 16 mm nominal screw would penetrate approximately 11 mm into the 18 mm board. Confirm the actual screw, guide profile, square alignment, retention, and saw clearance before use.
 
 Implementation uses the existing CBPF S159 pin 4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f. Reviewed the pinned model-authoring guide, Box, union, countersink, mirror, component and occurrence placement records and applicable examples. Update stale part entrypoints and assembly expectations together with the new geometry. Keep the candidate process-disabled and TEST-only; no DEV or MAIN merge. The prior review revision is retained in Git history.
+
+## Ninth owner correction — compact guide support
+
+The owner rejected the large printed seat. Replace it with a simple 60 mm wide L-section, with no raised locating lip. Retain the three straight-cut boards and the existing stop end position. The shelf rests directly on the wood; the outside flange attaches with two countersunk screws. Only the stock thickness changes between the five height variants. The front and rear sections remain mirrored.
+
+| ID | Requirement | Independent check |
+|---|---|---|
+| R13 | Each support has a 60 × 18 mm contact area on wood, a 5 mm outside flange, and a 60 × 23 mm top envelope. No raised locator. | Check ten independent part envelopes and volumes. |
+| R14 | Two 4.5 mm through holes with 9 mm countersinks are 30 mm apart; retain 18 mm flange drop. | Measure holes and compare front/rear volumes. |
+| R15 | Keep stop edge at X=317.4 mm and guide left edge X=321.9 mm. Position support directly under the guide from X=321.9 to 381.9 mm. | Verify both assemblies and separate STL targets. |
+
+The 60 mm width and placement are provisional. The guide section has recessed underside regions; the shelf intersects its nominal lowest bearing lands but does not support the full width. Check actual rocking, guide alignment, screw fit, saw housing and blade clearance with the physical parts. The former locating function is deliberately removed; guide alignment must be established separately. No production or permanent integration approval.
+
+Previous exact build ef4f24a8 passed 17/17 CAD targets (run 50003400795); CAD 31.81 s, total build 50.78 s. The owner rejected its size despite the passed checks. The workflow performance and architecture correction is independent, tracked by #538 / Change 0205.
