@@ -21,7 +21,7 @@ DEV/MAIN models and root dependency configuration are unchanged between the audi
 
 | Responsibility | Change | Independent evidence |
 | --- | --- | --- |
-| Initial checkouts | Every DEV/MAIN checkout (22 across ten workflow files) and EXP checkout (16 across five files) explicitly sets ref, depth 1, no tags and credential policy. | YAML source audit and workflow tests; no depth-0 checkout remains. |
+| Initial checkouts | Every DEV/MAIN checkout (23 across ten workflow files) and EXP checkout (16 across five files) explicitly sets ref, depth 1, no tags and credential policy. | YAML source audit and workflow tests; no depth-0 checkout remains. |
 | Source ancestry | CI and Pages restore exact required commit history instead of every branch and tag. | Real Git fixtures with unrelated refs, source dates, shallow history refusal and ancestor proof. |
 | TEST fallback | The Pages adapter validates candidate evidence before requesting prior CAD. | Current, stale, unavailable and internal-only tests; successful and deliberately failed live review. |
 | Workflow responsibilities | CI evidence paths and release preparation/output/summary policy moved to Python. | CI and release unit tests preserve path inventories, identities, refusal cases and existing write permissions. |
