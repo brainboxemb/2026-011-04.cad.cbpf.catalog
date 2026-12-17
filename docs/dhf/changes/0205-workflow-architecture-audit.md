@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In development; DEV candidate implementation and tests |
+| Status | Accepted on DEV, MAIN and EXP |
 | Author | ChatGPT, at maintainer request |
 | Decision | Correct checkout overhead, restore thin workflows and current documentation |
 | Issue | [#538](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/538) |
@@ -58,8 +58,8 @@ A shallow checkout alone makes Git path history incomplete. Fail before publishi
 - [x] Exact candidate and measured Pages checkout.
 - [x] Live successful and failed-generation TEST review, with provenance and sibling isolation.
 - [x] DEV/MAIN CI and release checkout/policy audit.
-- [ ] Exact restored candidate and permanent DEV/MAIN acceptance.
-- [ ] Independent EXP compatibility transfer and acceptance.
+- [x] Exact restored candidate and permanent DEV/MAIN acceptance.
+- [x] Independent EXP compatibility transfer and acceptance.
 
 ## Implementation checkpoint — Pages producers
 
@@ -141,3 +141,7 @@ from its own source. Retain the EXP release-request authorization and toolchain.
 Verify its existing module tests, one CAD owner and isolated Pages publication.
 No source lane merge or reset is authorized. This transfer must follow DEV
 candidate acceptance; the current diagnostic does not establish EXP acceptance.
+
+## Closure
+
+Accepted through #539 (DEV), #541 (MAIN), and the independent Change 0206 / #540 and #542 (EXP). All ordinary and independent acceptance gates passed and exact Pages receipts were checked. See the [i006 delivery review](../history/reviews/i006-workflow-architecture.md) for run IDs, measured timings, scope isolation, the rejected stale EXP publication, documentation correction and remaining writer performance limitation.
