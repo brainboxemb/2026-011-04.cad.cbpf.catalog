@@ -1,14 +1,14 @@
 # CAD build verification report
 
-Recorded: 2026-12-17T17:42:22+00:00
-Source: `exp` / `317418c37f1ae95ce6b925518d602c1773128435`
+Recorded: 2026-12-17T17:52:31+00:00
+Source: `exp` / `60e61fac8a784d445c0e6032c5b07afd35cfddb2`
 CBPF: `84e953381052c73319491a52aea43ddcc3c7234a` (step0121)
 SolidCraft: 0.57.0
 Build result: **passed**
-Total build pipeline: 21.35 s
-CAD build and verification: 5.64 s
+Total build pipeline: 19.09 s
+CAD build and verification: 4.94 s
 
-GitHub Actions run 50116828828, attempt 1.
+GitHub Actions run 50118885093, attempt 1.
 
 This report covers only the selected variants in this attempt. A previous run or an unselected model is not current qualification. Phase and RPC durations are inclusive and can overlap.
 
@@ -16,15 +16,15 @@ This report covers only the selected variants in this attempt. A previous run or
 
 | Variant | Profile | Build | Verification | Coverage | Recorded parameter-change calls | Seconds |
 |---|---|---|---|---|---:|---:|
-| bolted-flange | full | passed | passed | performed | 16 | 5.63 |
+| bolted-flange | full | passed | passed | performed | 16 | 4.93 |
 
 ### bolted-flange
 
 Build: **passed**. Verification: **passed**. Profile: **full**. Coverage: **performed**.
 
-[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/317418c37f1ae95ce6b925518d602c1773128435/models/basic/bolted_flange/verify/verification.md): `models/basic/bolted_flange/verify/verification.md`.
+[Verification specification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/60e61fac8a784d445c0e6032c5b07afd35cfddb2/models/basic/bolted_flange/verify/verification.md): `models/basic/bolted_flange/verify/verification.md`.
 
-Independent expectations: [`models/basic/bolted_flange/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/317418c37f1ae95ce6b925518d602c1773128435/models/basic/bolted_flange/verify/model.expected.yml).
+Independent expectations: [`models/basic/bolted_flange/verify/model.expected.yml`](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/60e61fac8a784d445c0e6032c5b07afd35cfddb2/models/basic/bolted_flange/verify/model.expected.yml).
 
 Nominal geometry (aggregate overview; individual body checks remain authoritative).
 
@@ -71,33 +71,33 @@ Feature counts are reported by SolidCraft; zero does not prove that geometry was
 
 | Sequence or test | Requested values | Seconds | Recomputed | Restored |
 |---|---|---:|---:|---:|
-| test_bolt_circle | bolt_circle_mm=76 | 0.17 | 7 | 1 |
-| test_bolt_count | bolt_count=8 | 0.20 | 5 | 1 |
-| test_bolt_diameter | bolt_diameter_mm=10 | 0.17 | 6 | 1 |
-| test_bore_diameter | bore_diameter_mm=26 | 0.05 | 1 | 0 |
-| test_flange_diameter | flange_diameter_mm=110 | 0.19 | 8 | 1 |
-| test_hub_diameter | hub_diameter_mm=48 | 0.07 | 5 | 0 |
-| test_hub_height | hub_height_mm=20 | 0.06 | 5 | 0 |
-| test_parameter_sequence | flange_thickness_mm=12 | 0.18 | 8 | 1 |
-| test_parameter_sequence | hub_height_mm=20 | 0.06 | 5 | 0 |
+| test_bolt_circle | bolt_circle_mm=76 | 0.15 | 7 | 1 |
+| test_bolt_count | bolt_count=8 | 0.17 | 5 | 1 |
+| test_bolt_diameter | bolt_diameter_mm=10 | 0.15 | 6 | 1 |
+| test_bore_diameter | bore_diameter_mm=26 | 0.04 | 1 | 0 |
+| test_flange_diameter | flange_diameter_mm=110 | 0.16 | 8 | 1 |
+| test_hub_diameter | hub_diameter_mm=48 | 0.05 | 5 | 0 |
+| test_hub_height | hub_height_mm=20 | 0.05 | 5 | 0 |
+| test_parameter_sequence | flange_thickness_mm=12 | 0.15 | 8 | 1 |
+| test_parameter_sequence | hub_height_mm=20 | 0.05 | 5 | 0 |
 | test_parameter_sequence | bolt_circle_mm=76 | 0.16 | 7 | 1 |
-| test_parameter_sequence | bolt_count=8 | 0.18 | 5 | 1 |
-| test_parameter_sequence | bolt_diameter_mm=10 | 0.21 | 6 | 1 |
-| test_parameter_sequence | bore_diameter_mm=26 | 0.04 | 1 | 0 |
-| test_parameter_sequence | hub_diameter_mm=48 | 0.06 | 5 | 0 |
-| test_parameter_sequence | flange_diameter_mm=110 | 0.29 | 8 | 1 |
-| test_combined_parameters | flange_thickness_mm=12, hub_height_mm=20, bolt_circle_mm=76, bolt_count=8, bolt_diameter_mm=10, bore_diameter_mm=26, hub_diameter_mm=48, flange_diameter_mm=110 | 0.19 | 9 | 0 |
+| test_parameter_sequence | bolt_count=8 | 0.15 | 5 | 1 |
+| test_parameter_sequence | bolt_diameter_mm=10 | 0.18 | 6 | 1 |
+| test_parameter_sequence | bore_diameter_mm=26 | 0.03 | 1 | 0 |
+| test_parameter_sequence | hub_diameter_mm=48 | 0.05 | 5 | 0 |
+| test_parameter_sequence | flange_diameter_mm=110 | 0.26 | 8 | 1 |
+| test_combined_parameters | flange_thickness_mm=12, hub_height_mm=20, bolt_circle_mm=76, bolt_count=8, bolt_diameter_mm=10, bore_diameter_mm=26, hub_diameter_mm=48, flange_diameter_mm=110 | 0.16 | 9 | 0 |
 
 | CAD phase | Calls | Failed | Total (s) |
 |---|---:|---:|---:|
-| focused_model_checks | 1 | 0 | 4.11 |
-| parameter_edit | 16 | 0 | 2.27 |
-| execute_model | 1 | 0 | 0.31 |
-| measure_save | 1 | 0 | 0.23 |
-| snapshot | 1 | 0 | 0.16 |
-| parameter_verification | 1 | 0 | 0.13 |
-| verify_document_reset_open | 10 | 0 | 0.10 |
-| load_model | 1 | 0 | 0.09 |
+| focused_model_checks | 1 | 0 | 3.63 |
+| parameter_edit | 16 | 0 | 1.97 |
+| execute_model | 1 | 0 | 0.27 |
+| measure_save | 1 | 0 | 0.20 |
+| snapshot | 1 | 0 | 0.13 |
+| parameter_verification | 1 | 0 | 0.12 |
+| load_model | 1 | 0 | 0.08 |
+| verify_document_reset_open | 10 | 0 | 0.07 |
 | build_document_reset | 1 | 0 | 0.00 |
 | export_step | 1 | 0 | 0.00 |
 
@@ -105,9 +105,9 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 | Most expensive recorded direct RPCs | Calls | Total (s) | Mean (s) |
 |---|---:|---:|---:|
-| parameters.change | 16 | 2.27 | 0.14 |
-| model.faces | 17 | 0.57 | 0.03 |
-| view.pick | 17 | 0.31 | 0.02 |
-| parameters.list | 63 | 0.06 | 0.00 |
-| doc.open | 10 | 0.04 | 0.00 |
+| parameters.change | 16 | 1.97 | 0.12 |
+| model.faces | 17 | 0.53 | 0.03 |
+| view.pick | 17 | 0.26 | 0.02 |
+| parameters.list | 63 | 0.04 | 0.00 |
+| doc.open | 10 | 0.03 | 0.00 |
 
