@@ -5,15 +5,12 @@ from cbpf import *
 
 STRIP_THICKNESS_MM = 18
 PROJECTION_MM = 12
-GUIDE_BEARING_LENGTH_MM = 160
-GUIDE_LOCATOR_WIDTH_MM = 4
-GUIDE_LOCATOR_HEIGHT_MM = 5
-GUIDE_SUPPORT_LENGTH_MM = GUIDE_BEARING_LENGTH_MM + GUIDE_LOCATOR_WIDTH_MM
+GUIDE_SUPPORT_LENGTH_MM = 60
 GUIDE_FLANGE_MM = 5
 GUIDE_FLANGE_DROP_MM = 18
 GUIDE_SCREW_DIAMETER_MM = 4.5
 GUIDE_SCREW_HEAD_MM = 9
-GUIDE_SCREW_PITCH_MM = 100
+GUIDE_SCREW_PITCH_MM = 30
 GUIDE_JOIN_OVERLAP_MM = 1
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
@@ -70,13 +67,13 @@ def mounting_stations(length_mm, style):
 
 @component
 class MFTWoodGuideSupport:
-    """L-shaped PETG seat with an outside screw flange and left guide locator."""
+    """Compact L-shaped PETG seat with an outside screw flange."""
 
     thickness_mm = 18
     side = GuideSupportSide.REAR
 
     def build(self):
-        # X: 4 mm locating lip, then 160 mm bearing surface.
+        # X: 60 mm wide local bearing, without a locating lip.
         # YZ section, rear hand (front hand is reflected across XZ):
         #              guide bottom at Z=thickness_mm
         #            +-----------------------+
@@ -98,12 +95,7 @@ class MFTWoodGuideSupport:
                      GUIDE_FLANGE_DROP_MM+GUIDE_JOIN_OVERLAP_MM,
                      anchor=BOTTOM).move(
                          y=outward*width_mm/2, z=-GUIDE_FLANGE_DROP_MM)
-        locator = Box(GUIDE_LOCATOR_WIDTH_MM, width_mm,
-                      GUIDE_LOCATOR_HEIGHT_MM+GUIDE_JOIN_OVERLAP_MM,
-                      anchor=BOTTOM).move(
-                          x=-GUIDE_BEARING_LENGTH_MM/2, y=center_y,
-                          z=self.thickness_mm-GUIDE_JOIN_OVERLAP_MM)
-        return (seat + flange) + locator
+        return seat + flange
 
     def _screw_holes(self, support, outward):
         # Drill inward from the exposed face; at this Z only the flange exists.
