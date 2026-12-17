@@ -129,3 +129,18 @@ Mounting requires wood under all three screws, and the old maximum stop location
 Replace ten height-specific support targets with two handed stop targets. Verify flat silhouette envelope, analytical volume, countersunk hole axes, wood-side seating, X contact datum and positive vertical overlap with the guide at 6, 18 and 22 mm stock. The guide underside remains set by the stock, not by this stop. The actual saw envelope, screw length, mounting alignment and safe passage past the stop remain physical checks; no operating approval is implied.
 
 The first candidate run 50015424257 passed both flat printed parts and five other individual targets, but failed both assembly contracts: the unequal low-board bolt offsets were reversed by the front-board rotation. Correct the front board's local drilling pattern to preserve the same global M8 positions as the rear; retain separate handed board definitions using one class. No change to the T geometry or the approved triangular hole layout.
+
+## Twelfth owner correction — finish and locate the accepted T-stop
+
+The owner accepted the flat T silhouette in the installed view and requested a thicker, finished part and small wood alignment edges. Keep the existing guide-contact face, triangular screw positions and 25 mm upright projection. The horizontal arm now reaches 3 mm above the low wood. Increase plate thickness from 5 to 8 mm. Add a short 3 mm deep top lip and a 2 mm wide end lip, both on the wood-facing side. Keep the guide-contact face square; round the non-contact outline corners and bevel only the exposed top edge of the upright. Do not restore a weight-bearing shelf.
+
+| ID | Requirement | Independent verification |
+| --- | --- | --- |
+| R16 | Plate is 8 mm thick with unchanged X contact datum and upright height. | Part envelope and installed guide contact; 6, 18, 22 mm stock edits. |
+| R17 | Arm top projects 3 mm above wood; top lip bears on wood top at Z=0, end lip registers against board end at X=-14. | Part envelope, volume, wood seating and assembly interference. |
+| R18 | Three countersunk holes retain their XZ centers and open through the plate. | Native cylindrical and conical face checks. |
+| R19 | Round non-contact outline corners R2 and chamfer the exposed upright top edge 1 mm. | Independent volume and envelope; inspect installed view. |
+
+The low boards start 2 mm further right to accommodate the end lip without shortening the high fence again. Their mounting stations stay unchanged. These dimensions are provisional. Top lip is local, not a guide support. Check physical fit, saw clearance and screw length before use.
+
+Source contracts: catalog pin CBPF step0159, 4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f. Read the model authoring guide, Path2D, Plane.XZ, signed sketch extrusion, named profile edge selection, chamfer, Box and CountersinkHole contracts and examples. Absolute hole entries retain the already verified XZ-side orientation; face-relative holes on other extrusion planes are not qualified at this pin. Focused work request remains the MFT review owner, no unrelated model changes.
