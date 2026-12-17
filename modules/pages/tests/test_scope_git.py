@@ -211,7 +211,7 @@ class ScopeGitTests(unittest.TestCase):
             self.assertEqual(self.git(repo, "rev-parse", "--is-shallow-repository"), "true")
             for object_id in (old + "^{commit}", blob):
                 self.assertNotEqual(subprocess.run(
-                    ["git", "-C", str(repo), "cat-file", "-e", object_id],
+                    ["git", "--no-lazy-fetch", "-C", str(repo), "cat-file", "-e", object_id],
                     capture_output=True).returncode, 0)
             self.git(repo, "merge-base", "--is-ancestor", self.sha, renderer)
             self.git(repo, "merge-base", "--is-ancestor", self.build_sha, build_tip)

@@ -128,7 +128,7 @@ The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob
 | Ordinary PR verification | Exact head only; promotion additionally needs evidence ancestry | Candidate artifacts only |
 | Ordinary permanent CI / qualification | Exact source ancestry; qualification also retrieves the immutable dispatch revision and proves ancestry | Matching durable build scope where required |
 | Pages PR, permanent and TEST renderer | Exact head initially; restore only renderer ancestry for model dates and proof | Matching build scope; TEST falls back only for missing public previews |
-| Trusted Pages writer | Exact MAIN source plus required producer/source and generated build ancestry | Current gh-pages tip only; validated static package, sibling proof and non-forced update |
+| Trusted Pages writer | Exact MAIN source; full producer/source and generated build commit ancestry; blob-filtered build history with exact plan blob | Fully materialized current gh-pages tip; validated package and plan digest, sibling proof and non-forced update |
 | Release preview, publish and distribution | Exact MAIN, generated MAIN and release ancestry as needed | Selected stable package only |
 | Merge and cleanup | Exact policy source; remote refs and API evidence | None |
 
@@ -423,7 +423,3 @@ Different runners and profiles prevent a controlled comparison. CAD batch time i
 **Design trade-off:** conservative full impact protects against unrecognized shared selection and verification changes. It is too broad for pure dispatch edits; current code cannot distinguish all such risks. A narrower policy requires equivalent selection and fail-closed proof in tests and controlled measurements. Do not remove independent checks merely to meet a timing target.
 
 For a slow run, start with actual selection and profile, then the CI job summary, qualification-selection.json (independent jobs), build-plan.json, verification-report.md, performance.json and host-performance.json. Compare actual source, attempt, profile and cases. This document does not change the selection policy.
-
-### Trusted static writer: retrieval boundary
-
-The trusted MAIN writer materializes the current gh-pages tree only. It retains full source and build commit ancestry; the build fetch requests `blob:none`, and the only required generated blob is the exact build plan used for the SHA-256 proof. The current website tree is always fetched unfiltered, even after the build promisor remote is configured. The same scope tree, source ancestry, exact plan digest, package manifest, sibling preservation and ordinary fast-forward push gates remain authoritative. Unsupported filtering changes transfer cost, not correctness.
