@@ -64,6 +64,9 @@ def main(argv=None):
     if args.detect:
         print("requested=" + str(request_changed(args.repo, args.expected_sha)).lower())
     else:
+        # Git identity belongs to the explicit release entry point, not CI YAML.
+        _git(args.repo, "config", "user.name", "github-actions[bot]")
+        _git(args.repo, "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
         print(publish_request(args.repo, args.expected_sha))
     return 0
 
