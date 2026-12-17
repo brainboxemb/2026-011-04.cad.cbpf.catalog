@@ -1,22 +1,21 @@
-# Flat sideways T guide stops
+# Finished sideways T guide stops
 
-The two printed stops are flat 5 mm plates in the XZ plane, mounted
-against the outward wooden faces. Each has a 16 mm wide upright and
-44 mm horizontal arm. The upright reaches 25 mm above the low wood,
-34 mm below it; the 14 mm arm sits below the wood top. Three countersunk
-side holes are arranged in a triangle, two in the horizontal band and
-one below in the upright. No part wraps over the top of the wood.
+Each printed stop is an 8 mm thick sideways T in the XZ plane. Its
+16 mm upright projects 25 mm above the low wood. The 44 mm horizontal
+arm rises 3 mm above the wood top. Four non-contact outline corners
+have radius 2 mm. The upright top has a 1 mm edge chamfer on both
+plate faces. The right upright face at X=321.9 mm locates the guide.
 
-The upright's right X face at 321.9 mm locates the left edge of the
-modeled rail. The rail elevation is set by the workpiece, not the stop.
-The low boards begin at 305.9 mm; the high rear fence ends at 305.4 mm.
-This preserves 0.5 mm stop clearance but reduces the previous sliding
-stop reach by 12 mm. The low-board M8 stations are unchanged.
+Two short lips extend 3 mm toward the wood. The 16 mm top lip seats
+on the wood top; the 2 mm wide end lip registers against its end.
+The low boards begin at 307.9 mm, 2 mm further right than before.
+The high fence and all M8 bolt stations remain unchanged.
 
-The independent part checks cover the silhouette, volume (7418.296492589 mm³),
-three through bores and cone orientation. The installed model tests
-6, 22 and 18 mm stock: the guide must move vertically without moving the
-stops, and each upright must continue to overlap the guide side in Y/Z.
-Check interference in every state. The actual saw housing, blade,
-screw lengths and passage over the upright are not modeled; do not
-assume safe operation from these CAD checks.
+Three through holes of diameter 4.5 mm have 9 mm countersinks. Their
+centers and guide datum are unchanged. Expected volume: 15307.688642225 mm³,
+from the profile area less four rounded corners, two edge bevels
+and three bores, plus the two lip extensions. Part envelope is
+60 × 11 × 59 mm. The installed model checks the seating datums,
+fixed lateral guide position and interference at 6, 18 and 22 mm
+stock. Actual saw passage, screw length, mounting alignment and
+loaded guide behavior require physical checks.

@@ -7,14 +7,19 @@ STRIP_THICKNESS_MM = 18
 PROJECTION_MM = 12
 GUIDE_STOP_LENGTH_MM = 60
 GUIDE_STOP_HEAD_WIDTH_MM = 16
-GUIDE_STOP_PLATE_MM = 5
+GUIDE_STOP_PLATE_MM = 8
 GUIDE_STOP_DROP_MM = 34
-GUIDE_STOP_ARM_HEIGHT_MM = 14
-GUIDE_STOP_ARM_TOP_MM = -6
+GUIDE_STOP_ARM_BOTTOM_MM = -20
+GUIDE_STOP_ARM_TOP_MM = 3
+GUIDE_STOP_CORNER_RADIUS_MM = 2
+GUIDE_STOP_CHAMFER_MM = 1
+GUIDE_STOP_LIP_DEPTH_MM = 3
+GUIDE_STOP_END_LIP_WIDTH_MM = 2
+GUIDE_STOP_TOP_LIP_LENGTH_MM = 16
 GUIDE_SCREW_DIAMETER_MM = 4.5
 GUIDE_SCREW_HEAD_MM = 9
 GUIDE_JOIN_OVERLAP_MM = 1
-LOW_BOARD_FIRST_BOLT_OFFSET_MM = 32
+LOW_BOARD_FIRST_BOLT_OFFSET_MM = 30
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
 M8_CLEARANCE_MM = 8.5
@@ -74,31 +79,56 @@ def mounting_stations(length_mm, style):
 
 @component
 class MFTWoodGuideStop:
-    """Flat sideways T in XZ; X=0 is the guide's lateral contact face."""
+    """Sideways T in XZ; X=0 locates the guide and Z=0 seats on the wood."""
 
     projection_mm = 25
     side = GuideStopSide.REAR
 
     def build(self):
         outward = 1 if self.side is GuideStopSide.REAR else -1
-        center_y = outward * GUIDE_STOP_PLATE_MM/2
-        head = Box(GUIDE_STOP_HEAD_WIDTH_MM, GUIDE_STOP_PLATE_MM,
-                   GUIDE_STOP_DROP_MM+self.projection_mm, anchor=BOTTOM).move(
-                       x=-GUIDE_STOP_HEAD_WIDTH_MM/2, y=center_y,
-                       z=-GUIDE_STOP_DROP_MM)
-        arm_length = GUIDE_STOP_LENGTH_MM-GUIDE_STOP_HEAD_WIDTH_MM
-        arm = Box(arm_length+GUIDE_JOIN_OVERLAP_MM, GUIDE_STOP_PLATE_MM,
-                  GUIDE_STOP_ARM_HEIGHT_MM, anchor=BOTTOM).move(
-                      x=(arm_length-GUIDE_JOIN_OVERLAP_MM)/2, y=center_y,
-                      z=GUIDE_STOP_ARM_TOP_MM-GUIDE_STOP_ARM_HEIGHT_MM)
-        stop = head + arm
-        # Both band screws and the lower head screw enter the wooden side.
+        stop = self._plate(outward)
+        stop = self._alignment_lips(stop, outward)
+        # Existing triangular screw positions, drilled from the outer face.
         for x, z in ((-8, -13), (34, -13), (-8, -26)):
             stop = stop + CountersinkHole(
                 d=GUIDE_SCREW_DIAMETER_MM, countersink_d=GUIDE_SCREW_HEAD_MM,
                 through_all=True, direction=Vector(0, -outward, 0),
             ).at(x, outward*GUIDE_STOP_PLATE_MM, z)
         return stop
+
+    def _plate(self, outward):
+        # Front elevation: upright left, arm right below the guide.
+        # Keep the right face of the upright at X=0.
+        radius = GUIDE_STOP_CORNER_RADIUS_MM
+        arm_length = GUIDE_STOP_LENGTH_MM-GUIDE_STOP_HEAD_WIDTH_MM
+        with Sketch("T stop outline", plane=Plane.XZ) as outline:
+            Path2D([
+                Start(-GUIDE_STOP_HEAD_WIDTH_MM, -GUIDE_STOP_DROP_MM, radius=radius),
+                Right(GUIDE_STOP_HEAD_WIDTH_MM),
+                Up(GUIDE_STOP_DROP_MM+GUIDE_STOP_ARM_BOTTOM_MM, radius=radius),
+                Right(arm_length),
+                Up(GUIDE_STOP_ARM_TOP_MM-GUIDE_STOP_ARM_BOTTOM_MM, radius=radius),
+                Left(arm_length, radius=radius),
+                Up(self.projection_mm-GUIDE_STOP_ARM_TOP_MM),
+                Left(GUIDE_STOP_HEAD_WIDTH_MM, name="upright_top"),
+                Close(),
+            ])
+        plate = outline.extrude(-outward*GUIDE_STOP_PLATE_MM)
+        return plate.chamfer(GUIDE_STOP_CHAMFER_MM,
+                             edges=Edges.from_profile("upright_top", sides="both"))
+
+    def _alignment_lips(self, stop, outward):
+        # Two short registration surfaces on the wooden side:
+        # top lip underside at Z=0; end lip right face at board start.
+        lip_width = GUIDE_STOP_LIP_DEPTH_MM+GUIDE_JOIN_OVERLAP_MM
+        lip_y = outward*(GUIDE_JOIN_OVERLAP_MM-GUIDE_STOP_LIP_DEPTH_MM)/2
+        top = Box(GUIDE_STOP_TOP_LIP_LENGTH_MM, lip_width,
+                  GUIDE_STOP_ARM_TOP_MM, anchor=BOTTOM).move(x=20, y=lip_y)
+        end = Box(GUIDE_STOP_END_LIP_WIDTH_MM, lip_width, 14,
+                  anchor=BOTTOM).move(
+                      x=-GUIDE_STOP_HEAD_WIDTH_MM+GUIDE_STOP_END_LIP_WIDTH_MM/2,
+                      y=lip_y, z=GUIDE_STOP_ARM_BOTTOM_MM)
+        return stop + top + end
 
 
 @component
