@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | MAIN accepted; static writer measured; lifecycle measurement pending |
+| Status | Accepted; static writer and lifecycle measured |
 | Author | ChatGPT, at maintainer request |
 | Decision | Avoid historical website blobs while retaining proof and fast-forward publication |
 | Issue | [#544](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/544) |
@@ -77,7 +77,7 @@ acceptance or live performance evidence.
 
 - [x] Exact candidate and all Pages tests.
 - [x] Permanent DEV and MAIN acceptance.
-- [ ] Measured trusted writer and TEST reconciliation.
+- [x] Measured trusted writer and TEST reconciliation.
 
 ## Implementation checkpoint
 
@@ -94,3 +94,7 @@ PR #546 integrated at `85fee665e6ba4045e8ad6e5562a336f22c6fbfc4`. Promotion run 
 | Build history | 25.08 | 0.19 |
 
 Publication command took approximately 39.91 s including authorization and Git work, compared with 58.61 s for an earlier MAIN publication. Different runs and contents prevent a controlled comparison. The first build-history transfer is the largest measured remaining retrieval cost; Change 0208 / #547 isolates that optimization. Live TEST index reconciliation under the updated writer is not yet measured.
+
+## Lifecycle acceptance
+
+Live TEST index run 50126428688 succeeded. Tip retrieval took 1.02 s, recheck 0.34 s. Commit `81f6cc53622b6cc4b3af50732f4aef3c77c733d8` changed only test/index.html and test/reviews.json. No review retirement was required. Concurrent DEV writer 50126357090 retried successfully after the index advanced the tip. Issue #544 closed.

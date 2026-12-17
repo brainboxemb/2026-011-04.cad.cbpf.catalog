@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import tempfile
+from time import perf_counter
 
 from .config import active_variant_ids, BuildConfigError, discover_models, load_project
 from .drawing_artifacts import attach_drawing_artifacts
@@ -272,21 +273,33 @@ def _merge_plan(
 
 
 def _prepare_worktree(repo: Path, branch: str, target: Path) -> bool:
+    """Materialize the current generated tree; do not retrieve retired blobs.
+
+    This is the ordinary writer, not the historical MAIN reuse proof.
+    A plus refspec refreshes only the local tracking ref when shallow history
+    cannot prove a fast-forward. The actual publication push is never forced.
+    """
+    started = perf_counter()
+    tracking = f"refs/remotes/origin/{branch}"
     fetch = _run(
         [
-            "git",
-            "fetch",
-            "--no-tags",
-            "origin",
-            f"refs/heads/{branch}:refs/remotes/origin/{branch}",
+            "git", "fetch", "--depth=1", "--no-tags",
+            "--no-recurse-submodules", "--refmap=", "origin",
+            f"+refs/heads/{branch}:{tracking}",
         ],
         cwd=repo,
         check=False,
     )
     exists = fetch.returncode == 0
+    if not exists and _remote_sha(repo, branch) is not None:
+        raise PublishError(f"could not fetch existing generated branch {branch!r}")
+    mode = "current tip" if exists else "confirmed absent"
+    print(f"Build Git fetch: {branch}; {mode}; "
+          f"{perf_counter() - started:.2f} s", flush=True)
+    started = perf_counter()
     if exists:
         _run(
-            ["git", "worktree", "add", "--detach", str(target), f"refs/remotes/origin/{branch}"],
+            ["git", "worktree", "add", "--detach", str(target), tracking],
             cwd=repo,
         )
     else:
@@ -309,6 +322,8 @@ def _prepare_worktree(repo: Path, branch: str, target: Path) -> bool:
         ],
         cwd=target,
     )
+    print(f"Build Git worktree: {branch}; {perf_counter() - started:.2f} s",
+          flush=True)
     return exists
 
 
@@ -794,7 +809,10 @@ def publish(
                     cwd=worktree,
                     check=False,
                 )
+                if diff.returncode not in (0, 1):
+                    raise PublishError("cannot inspect staged build scope")
                 if diff.returncode == 0:
+                    require_fresh_inputs()
                     return _run(["git", "rev-parse", "HEAD"], cwd=worktree).stdout.strip()
 
                 _run(
@@ -803,6 +821,7 @@ def publish(
                 )
                 commit = _run(["git", "rev-parse", "HEAD"], cwd=worktree).stdout.strip()
                 require_fresh_inputs()
+                push_started = perf_counter()
                 pushed = _run(
                     [
                         "git",
@@ -813,6 +832,10 @@ def publish(
                     cwd=worktree,
                     check=False,
                 )
+                print(f"Build Git push: {namespace}; attempt {attempt}; "
+                      f"{perf_counter() - push_started:.2f} s; "
+                      f"{'accepted' if pushed.returncode == 0 else 'rejected'}",
+                      flush=True)
                 if pushed.returncode == 0:
                     return commit
             finally:
