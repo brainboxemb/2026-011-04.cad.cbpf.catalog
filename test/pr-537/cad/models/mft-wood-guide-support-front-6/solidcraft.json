@@ -25,7 +25,7 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 164.0,
+        "length": 60.0,
         "width": 23.0,
         "height": "thickness_mm",
         "operation": "new",
@@ -40,12 +40,12 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 164.0,
+        "length": 60.0,
         "width": 5.0,
         "height": 19.0,
         "operation": "join",
         "corner": [
-          -82.0,
+          -30.0,
           -14.0,
           -18.0
         ],
@@ -55,52 +55,13 @@
       }
     },
     {
-      "command": "solid.box",
-      "params": {
-        "length": 4.0,
-        "width": 23.0,
-        "height": 6.0,
-        "operation": "new",
-        "corner": [
-          -2.0,
-          -11.5,
-          0.0
-        ],
-        "body_name": "Box3"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Box3"
-        ],
-        "translate": [
-          -80.0,
-          -2.5,
-          "(thickness_mm - 1 mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Box",
-        "tools": [
-          "Box3"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
       "command": "solid.hole",
       "params": {
         "targets": [
           "Box"
         ],
         "position": [
-          -50.0,
+          -15.0,
           -14.0,
           -9.0
         ],
@@ -122,7 +83,7 @@
           "Box"
         ],
         "position": [
-          50.0,
+          15.0,
           -14.0,
           -9.0
         ],
