@@ -1,0 +1,104 @@
+status: concept
+maturity: low
+license: null
+purpose: [example]
+section: assemblies
+group: mft
+priority: 25
+title: MFT Wooden Fence Review
+tagline: Straight-cut wooden fence with side-fastened printed guide supports
+description: >
+  A straight rear fence and two low boards bolt to the existing steel rails.
+  Side-fastened printed supports set the Festool guide height to the stock
+  thickness. The sliding stop reaches almost to the left guide edge.
+  Actual screw fit, guide alignment and saw clearance remain to be checked.
+parameters: 687.4 mm rear fence; two 183.2 mm low boards; 6–22 mm printed guide supports
+variant_groups:
+  - title: Wooden fence
+    variants: [mft-wood-fence-installed, mft-wood-fence-review, mft-wood-stop-assembly, mft-wood-rear-strip, mft-wood-front-strip, mft-wood-stop, mft-wood-stop-screw]
+  - title: Printed guide supports
+    variants: [mft-wood-guide-support-rear-6, mft-wood-guide-support-front-6, mft-wood-guide-support-rear-12, mft-wood-guide-support-front-12, mft-wood-guide-support-rear-15, mft-wood-guide-support-front-15, mft-wood-guide-support-rear-18, mft-wood-guide-support-front-18, mft-wood-guide-support-rear-22, mft-wood-guide-support-front-22]
+variants:
+  mft-wood-fence-installed:
+    title: MFT with Wooden Fence
+    parameters: 1000 x 555 mm work surface; 18 mm nominal MDF; 800 mm guide; 18 mm printed guide supports
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+    extra_views:
+      title: Guide clearance and stop
+      items:
+        - kind: build
+          src: guide-detail.png
+          alt: Guide crossing the lowered rear strip
+          caption: A side-fastened PETG support raises the guide by the selected stock thickness.
+        - kind: build
+          src: front-guide-detail.png
+          alt: Front printed guide support
+          caption: The mirrored front support has a small locating lip and two side screw holes.
+        - kind: build
+          src: rear-detail.png
+          alt: Rear stop and screw
+          caption: The stop is shown at its rightmost fully supported position.
+  mft-wood-fence-review:
+    title: Wooden Fence Assembly
+    parameters: 687.4 mm rear fence; two 183.2 mm low boards; 18 mm wood; M8 rail mount
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-stop-assembly:
+    title: Adjustable Stop Assembly
+    parameters: 40 mm wide saddle; M6 rear clamp screw
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-rear-strip:
+    title: Rear Wooden Fence
+    parameters: 687.4 x 18 x 57 mm at nominal MDF; three M8 holes
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-front-strip:
+    title: Low Wooden Bearing Board
+    parameters: 183.2 x 18 x 45 mm at nominal MDF; two M8 holes
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-stop:
+    title: Printed Stop Block
+    parameters: 40 mm wide; 18.5 mm slot; 5.2 mm tap pilot
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-stop-screw:
+    title: M6 Clamp Screw
+    parameters: M6 nominal screw; 22 mm knob; thread core only
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-guide-support-rear-6:
+    title: Rear Guide Support 6 mm
+    parameters: 160 x 18 mm wood bearing area; 6 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-support-front-6:
+    title: Front Guide Support 6 mm
+    parameters: 160 x 18 mm wood bearing area; 6 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-support-rear-12:
+    title: Rear Guide Support 12 mm
+    parameters: 160 x 18 mm wood bearing area; 12 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-support-front-12:
+    title: Front Guide Support 12 mm
+    parameters: 160 x 18 mm wood bearing area; 12 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-support-rear-15:
+    title: Rear Guide Support 15 mm
+    parameters: 160 x 18 mm wood bearing area; 15 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-support-front-15:
+    title: Front Guide Support 15 mm
+    parameters: 160 x 18 mm wood bearing area; 15 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-support-rear-18:
+    title: Rear Guide Support 18 mm
+    parameters: 160 x 18 mm wood bearing area; 18 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-support-front-18:
+    title: Front Guide Support 18 mm
+    parameters: 160 x 18 mm wood bearing area; 18 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-support-rear-22:
+    title: Rear Guide Support 22 mm
+    parameters: 160 x 18 mm wood bearing area; 22 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-support-front-22:
+    title: Front Guide Support 22 mm
+    parameters: 160 x 18 mm wood bearing area; 22 mm bearing height; two countersunk side holes
+    source_files: [cbpf/mft_wood_fence_parts.py]

@@ -10,7 +10,7 @@
       "command": "parameters.add",
       "params": {
         "name": "length_mm",
-        "expression": 250.0,
+        "expression": 183.20000000000005,
         "unit": "mm"
       }
     },
@@ -35,53 +35,14 @@
       "params": {
         "length": "length_mm",
         "width": 18.0,
-        "height": "(27 mm + worktop_thickness_mm)",
+        "height": "((27 mm + worktop_thickness_mm) + 0 mm)",
         "operation": "new",
         "center": [
           0.0,
           0.0,
-          "(-27 mm + (-(-((27 mm + worktop_thickness_mm) * 0.5))))"
+          "(-27 mm + (-(-(((27 mm + worktop_thickness_mm) + 0 mm) * 0.5))))"
         ],
         "body_name": "Box"
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 32.9,
-        "width": 18.0,
-        "height": 35.0,
-        "operation": "new",
-        "corner": [
-          -16.45,
-          -9.0,
-          0.0
-        ],
-        "body_name": "Box2"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Box2"
-        ],
-        "translate": [
-          "((length_mm / 2) - 16.45 mm)",
-          0.0,
-          "(worktop_thickness_mm - 1 mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Box",
-        "tools": [
-          "Box2"
-        ],
-        "keep_tools": false
       }
     },
     {
@@ -91,7 +52,7 @@
           "Box"
         ],
         "position": [
-          "(length_mm * -0.34)",
+          "(((-length_mm) / 2) + 20 mm)",
           9.0,
           -13.5
         ],
@@ -113,7 +74,7 @@
           "Box"
         ],
         "position": [
-          "(length_mm * 0.34)",
+          "((length_mm / 2) - 20 mm)",
           9.0,
           -13.5
         ],
