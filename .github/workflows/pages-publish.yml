@@ -50,6 +50,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
 
       - uses: actions/setup-python@v7
         with:
@@ -95,6 +97,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
 
       - uses: actions/setup-python@v7
         with:

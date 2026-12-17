@@ -48,14 +48,16 @@ jobs:
           fetch-tags: false
           persist-credentials: false
 
-      - name: Resolve exact source
-        id: source
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      - name: Resolve exact source and evidence layout
+        id: source
+        env:
+          PYTHONPATH: modules/ci/src
+        run: python -m cad_model_ci.workflow_evidence --github-output "$GITHUB_OUTPUT"
 
       - name: Install CI runtime dependencies
         run: python -m pip install PyYAML==6.0.2
@@ -104,19 +106,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: cad-performance-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            build/*/performance.json
-            build/*/host-performance.json
-            build/*/native-batch-sessions.json
-            build/*/verification-report.md
-            build/*/build-plan.json
-            build/*/models/*/*verification*.json
-            build/*/models/*/measurements.json
-            build/*/models/*/parameter-baseline.json
-            build/*/models/*/model-checks.json
-            build/*/models/*/reference-comparison.json
-            build/*/models/*/joint-baseline.json
-            build/*/models/*/drawing-artifacts.json
+          path: ${{ steps.source.outputs.performance_paths }}
           if-no-files-found: error
 
       - name: Retain current PR verification evidence
@@ -124,17 +114,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: cad-verification-${{ steps.source.outputs.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            build/*/build-plan.json
-            build/*/verification-report.md
-            build/*/models/*/*verification*.json
-            build/*/models/*/measurements.json
-            build/*/models/*/parameter-baseline.json
-            build/*/models/*/model-checks.json
-            build/*/models/*/reference-comparison.json
-            build/*/models/*/joint-baseline.json
-            build/*/models/*/drawing-artifacts.json
-            build/*/models/*/drawings/**
+          path: ${{ steps.source.outputs.verification_paths }}
           if-no-files-found: warn
 
       - name: Detect rolling test output
@@ -200,6 +180,7 @@ jobs:
           path: build/generated
           sparse-checkout: dev
           fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - name: Check out previous preview of this review only
@@ -210,6 +191,7 @@ jobs:
           path: build/previous-pages
           sparse-checkout: test/pr-${{ github.event.pull_request.number }}
           fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - uses: peaceiris/actions-hugo@v3
@@ -260,15 +242,18 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 1
           fetch-tags: false
-
-      - name: Resolve exact source
-        id: source
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      - name: Resolve exact source and evidence layout
+        id: source
+        env:
+          PYTHONPATH: modules/ci/src
+        run: python -m cad_model_ci.workflow_evidence --github-output "$GITHUB_OUTPUT"
 
       - name: Install CI runtime dependencies
         run: python -m pip install PyYAML==6.0.2
@@ -300,19 +285,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: cad-performance-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            build/*/performance.json
-            build/*/host-performance.json
-            build/*/native-batch-sessions.json
-            build/*/verification-report.md
-            build/*/build-plan.json
-            build/*/models/*/*verification*.json
-            build/*/models/*/measurements.json
-            build/*/models/*/parameter-baseline.json
-            build/*/models/*/model-checks.json
-            build/*/models/*/reference-comparison.json
-            build/*/models/*/joint-baseline.json
-            build/*/models/*/drawing-artifacts.json
+          path: ${{ steps.source.outputs.performance_paths }}
           if-no-files-found: error
 
       - name: Retain stable publication verification decision
@@ -396,6 +369,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Resolve exact source and evidence layout
+        id: source
+        env:
+          PYTHONPATH: modules/ci/src
+        run: python -m cad_model_ci.workflow_evidence --github-output "$GITHUB_OUTPUT"
       - run: python -m pip install PyYAML==6.0.2
       - name: Require exact qualified DEV source
         env:
@@ -432,21 +410,9 @@ jobs:
           --root build --summary "$GITHUB_STEP_SUMMARY"
           --github-output "$GITHUB_OUTPUT"
       - name: Retain immutable qualification evidence
-        if: always()
+        if: always() && steps.source.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
           name: catalog-qualification-${{ inputs.source_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            build/qualification-selection.json
-            build/*/build-plan.json
-            build/*/performance.json
-            build/*/host-performance.json
-            build/*/native-batch-sessions.json
-            build/*/verification-report.md
-            build/*/models/*/*verification*.json
-            build/*/models/*/measurements.json
-            build/*/models/*/parameter-baseline.json
-            build/*/models/*/model-checks.json
-            build/*/models/*/reference-comparison.json
-            build/*/models/*/joint-baseline.json
+          path: ${{ steps.source.outputs.qualification_paths }}
           if-no-files-found: warn

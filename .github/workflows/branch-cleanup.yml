@@ -30,7 +30,10 @@ jobs:
       - name: Check out accepted source
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: true
 
       - uses: actions/setup-python@v7
         with:
@@ -65,6 +68,11 @@ jobs:
       pull-requests: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: true
 
       - uses: actions/setup-python@v7
         with:
@@ -86,6 +94,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - uses: actions/setup-python@v7

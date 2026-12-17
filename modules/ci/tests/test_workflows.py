@@ -173,7 +173,7 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertEqual(qualify["permissions"]["contents"], "read")
         steps = str(qualify["steps"])
         self.assertIn("python -m cad_model_ci --qualification --qualification-scope", steps)
-        self.assertIn("build/qualification-selection.json", steps)
+        self.assertIn("steps.source.outputs.qualification_paths", steps)
         self.assertIn("GH_TOKEN", steps)
         self.assertIn('test "$GITHUB_REF_NAME" = dev', steps)
         self.assertIn("cad_model_ci.workflow qualified-source", steps)
@@ -190,7 +190,7 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertIn("success()", retain["if"])
         self.assertIn("${{ github.run_attempt }}", retain["with"]["name"])
         self.assertEqual(retain["with"]["path"], "build/dev-qualification-evidence/")
-        self.assertIn("build/*/models/*/model-checks.json", steps)
+        self.assertIn("cad_model_ci.workflow_evidence", steps)
         self.assertIn("--github-output", steps)
         self.assertNotIn("cad_model_build.publish", steps)
         self.assertNotIn("pages.yml", steps)
@@ -230,10 +230,7 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertIn("steps.source.outputs.sha", step["with"]["name"])
         self.assertEqual(step["with"]["name"],
                          "cad-verification-${{ steps.source.outputs.sha }}-${{ github.run_id }}-${{ github.run_attempt }}")
-        for path in ("build/*/build-plan.json", "build/*/models/*/*verification*.json",
-                     "build/*/models/*/model-checks.json",
-                     "build/*/models/*/reference-comparison.json"):
-            self.assertIn(path, step["with"]["path"])
+        self.assertEqual(step["with"]["path"], "${{ steps.source.outputs.verification_paths }}")
         self.assertEqual(step["with"]["if-no-files-found"], "warn")
 
     def test_report_artifact_names_identify_exact_attempt(self):
@@ -245,10 +242,32 @@ class WorkflowBoundaryTests(unittest.TestCase):
                         if s.get("name") == "Upload current performance evidence")
             self.assertEqual(step["with"]["name"],
                              "cad-performance-${{ github.run_id }}-${{ github.run_attempt }}")
+            self.assertEqual(step["with"]["path"], "${{ steps.source.outputs.performance_paths }}")
         step = next(s for s in jobs["qualification"]["steps"]
                     if s.get("name") == "Retain immutable qualification evidence")
         self.assertEqual(step["with"]["name"],
                          "catalog-qualification-${{ inputs.source_sha }}-${{ github.run_id }}-${{ github.run_attempt }}")
+        self.assertEqual(step["with"]["path"], "${{ steps.source.outputs.qualification_paths }}")
+
+    def test_all_workflow_checkouts_declare_depth_ref_tags_and_credentials(self):
+        import yaml
+        for path in sorted(Path(".github/workflows").glob("*.yml")):
+            jobs = yaml.safe_load(path.read_text())["jobs"]
+            for job_name, job in jobs.items():
+                for step in job.get("steps", []):
+                    if not step.get("uses", "").startswith("actions/checkout@"):
+                        continue
+                    with self.subTest(workflow=path.name, job=job_name):
+                        options = step["with"]
+                        self.assertEqual(options["fetch-depth"], 1)
+                        self.assertFalse(options["fetch-tags"])
+                        self.assertIsInstance(options["persist-credentials"], bool)
+                        self.assertTrue(options["ref"])
+                        if options["ref"] in ("build", "gh-pages"):
+                            self.assertTrue(options["sparse-checkout"])
+                            self.assertFalse(options["persist-credentials"])
+                        else:
+                            self.assertNotIn(".ref }}", options["ref"])
 
     def test_workflow_actions_use_readable_release_tags(self):
         for path in Path(".github/workflows").glob("*.yml"):

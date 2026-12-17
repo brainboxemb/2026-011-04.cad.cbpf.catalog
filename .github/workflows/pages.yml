@@ -73,6 +73,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: ${{ steps.candidate.outputs.scope }}
           persist-credentials: false
+          fetch-tags: false
 
       - name: Verify matching durable scope
         if: steps.candidate.outputs.rolling != 'true'
@@ -110,6 +111,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: ${{ github.ref_name }}
           persist-credentials: false
+          fetch-tags: false
 
       - uses: actions/setup-python@v7
         with:
