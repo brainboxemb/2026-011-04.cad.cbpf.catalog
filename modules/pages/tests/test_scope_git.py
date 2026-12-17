@@ -6,8 +6,10 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+from contextlib import redirect_stdout
+from io import StringIO
 
-from cad_model_pages.scope_git import ScopePublishError, publish_scope, _push
+from cad_model_pages.scope_git import ScopePublishError, publish_scope, _fetch, _push
 from cad_model_pages.scope_package import make_package
 
 
@@ -36,6 +38,8 @@ class ScopeGitTests(unittest.TestCase):
         self.root = Path(temporary.name)
         self.origin = self.root / "origin.git"
         self.git(self.root, "init", "--bare", str(self.origin))
+        self.git(self.origin, "config", "uploadpack.allowFilter", "true")
+        self.git(self.origin, "config", "uploadpack.allowAnySHA1InWant", "true")
         self.source = self.root / "source"
         self.init(self.source, "main")
         (self.source / "README.md").write_text("source")
@@ -84,7 +88,7 @@ class ScopeGitTests(unittest.TestCase):
             "renderer_commit": self.sha, "build_commit": self.build_sha,
             "plan_source_sha": self.sha, "plan_sha256": self.plans[scope],
         }))
-        return dict(origin=str(self.origin), site=site, expected=expected,
+        return dict(origin=self.origin.as_uri(), site=site, expected=expected,
                     manifest=make_package(site, expected),
                     source_ref="issue/review" if scope == "test" else scope,
                     run={"workflow": 1, "id": 20, "number": 20, "attempt": 1, "artifact": 30})
@@ -97,6 +101,87 @@ class ScopeGitTests(unittest.TestCase):
 
     def show(self, path):
         return self.git(self.origin, "show", "gh-pages:" + path)
+
+    def missing_objects(self, repo, revision):
+        rows = self.git(repo, "rev-list", "--objects", "--missing=print",
+                        "--no-object-names", revision).splitlines()
+        return {row[1:] for row in rows if row.startswith("?")}
+
+    def add_unrelated_cad_blob(self):
+        (self.build / "exp" / "unrelated.step").write_bytes(b"CAD export" * 10000)
+        tip = self.commit(self.build, "unrelated CAD export", "build")
+        return tip, self.git(self.build, "rev-parse", f"{tip}:exp/unrelated.step")
+
+    def test_build_filter_retains_ancestry_and_fetches_only_plan(self):
+        args = self.package("dev")
+        tip, cad = self.add_unrelated_cad_blob()
+        plan = self.git(self.build, "rev-parse", f"{self.build_sha}:dev/build-plan.json")
+        before = self.pages_sha()
+
+        def inspect_and_push(repo):
+            self.git(repo, "merge-base", "--is-ancestor", self.build_sha, tip)
+            missing = self.missing_objects(repo, tip)
+            self.assertIn(cad, missing)
+            self.assertNotIn(plan, missing)
+            self.assertEqual(self.git(repo, "show", f"{self.build_sha}:dev/build-plan.json"),
+                             (self.build / "dev/build-plan.json").read_text())
+            result = _push(repo)
+            self.assertIn(cad, self.missing_objects(repo, tip))
+            return result
+
+        with patch("cad_model_pages.scope_git._push", side_effect=inspect_and_push) as push:
+            commit = publish_scope(**args)
+        push.assert_called_once()
+        self.git(self.origin, "merge-base", "--is-ancestor", before, commit)
+        self.assertEqual(self.pages_sha(), commit)
+        self.assertEqual(self.show("exp/index.html"), "old exp")
+
+    def test_unfiltered_pages_fetch_after_filtered_build(self):
+        tip, cad = self.add_unrelated_cad_blob()
+        proof = self.root / "proof"
+        self.init(proof, "main")
+        self.git(proof, "remote", "set-url", "origin", self.origin.as_uri())
+        self.assertEqual(_fetch(proof, "build", "build", filter_blobs=True), tip)
+        self.assertIn(cad, self.missing_objects(proof, tip))
+        # The Pages blob exists only on gh-pages. Inspect before checkout;
+        # a checkout could otherwise mask an accidentally inherited filter.
+        (self.pages / "dev" / "fresh.html").write_text("new Pages sibling")
+        page_tip = self.commit(self.pages, "new Pages sibling", "gh-pages")
+        self.assertEqual(_fetch(proof, "gh-pages", "pages", tip_only=True), page_tip)
+        self.assertEqual(self.missing_objects(proof, page_tip), set())
+        self.assertEqual(self.git(proof, "show", f"{page_tip}:dev/fresh.html"),
+                         "new Pages sibling")
+        self.assertIn(cad, self.missing_objects(proof, tip))
+
+    def test_unsupported_filter_keeps_full_proof(self):
+        args = self.package("dev")
+        tip, cad = self.add_unrelated_cad_blob()
+        self.git(self.origin, "config", "uploadpack.allowFilter", "false")
+
+        def inspect_and_push(repo):
+            self.git(repo, "merge-base", "--is-ancestor", self.build_sha, tip)
+            self.assertNotIn(cad, self.missing_objects(repo, tip))
+            return _push(repo)
+
+        log = StringIO()
+        with redirect_stdout(log), patch("cad_model_pages.scope_git._push",
+                                        side_effect=inspect_and_push):
+            commit = publish_scope(**args)
+        self.assertIn("filter unsupported; full transfer", log.getvalue())
+        self.assertEqual(self.pages_sha(), commit)
+
+    def test_filtered_build_rejects_wrong_plan_hash(self):
+        args = self.package("dev")
+        before = self.pages_sha()
+        args["expected"]["plan_sha256"] = "0" * 64
+        evidence = args["site"] / "pages-build.json"
+        data = json.loads(evidence.read_text())
+        data["plan_sha256"] = args["expected"]["plan_sha256"]
+        evidence.write_text(json.dumps(data))
+        args["manifest"] = make_package(args["site"], args["expected"])
+        with self.assertRaisesRegex(ScopePublishError, "generated plan hash differs"):
+            publish_scope(**args)
+        self.assertEqual(self.pages_sha(), before)
 
     def test_tip_fetch_excludes_retired_pages_objects_but_preserves_proof(self):
         # A previous Pages revision has a unique file that is no longer live.
@@ -126,7 +211,7 @@ class ScopeGitTests(unittest.TestCase):
             self.assertEqual(self.git(repo, "rev-parse", "--is-shallow-repository"), "true")
             for object_id in (old + "^{commit}", blob):
                 self.assertNotEqual(subprocess.run(
-                    ["git", "-C", str(repo), "cat-file", "-e", object_id],
+                    ["git", "--no-lazy-fetch", "-C", str(repo), "cat-file", "-e", object_id],
                     capture_output=True).returncode, 0)
             self.git(repo, "merge-base", "--is-ancestor", self.sha, renderer)
             self.git(repo, "merge-base", "--is-ancestor", self.build_sha, build_tip)

@@ -128,7 +128,7 @@ The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob
 | Ordinary PR verification | Exact head only; promotion additionally needs evidence ancestry | Candidate artifacts only |
 | Ordinary permanent CI / qualification | Exact source ancestry; qualification also retrieves the immutable dispatch revision and proves ancestry | Matching durable build scope where required |
 | Pages PR, permanent and TEST renderer | Exact head initially; restore only renderer ancestry for model dates and proof | Matching build scope; TEST falls back only for missing public previews |
-| Trusted Pages writer | Exact MAIN source plus required producer/source and generated build ancestry | Current gh-pages tip only; validated static package, sibling proof and non-forced update |
+| Trusted Pages writer | Exact MAIN source; full producer/source and generated build commit ancestry; blob-filtered build history with exact plan blob | Fully materialized current gh-pages tip; validated package and plan digest, sibling proof and non-forced update |
 | Release preview, publish and distribution | Exact MAIN, generated MAIN and release ancestry as needed | Selected stable package only |
 | Merge and cleanup | Exact policy source; remote refs and API evidence | None |
 

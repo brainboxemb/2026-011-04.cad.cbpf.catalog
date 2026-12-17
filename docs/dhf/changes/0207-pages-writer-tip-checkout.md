@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented; candidate verification open |
+| Status | MAIN accepted; static writer measured; lifecycle measurement pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Avoid historical website blobs while retaining proof and fast-forward publication |
 | Issue | [#544](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/544) |
@@ -75,10 +75,22 @@ acceptance or live performance evidence.
 
 ## Open checks
 
-- [ ] Exact candidate and all Pages tests.
-- [ ] Permanent DEV and MAIN acceptance.
+- [x] Exact candidate and all Pages tests.
+- [x] Permanent DEV and MAIN acceptance.
 - [ ] Measured trusted writer and TEST reconciliation.
 
 ## Implementation checkpoint
 
 The existing shared Git fetch helper now has an explicit tip-only option, selected for gh-pages in both static scope installation and lifecycle reconciliation. The original source/build fetch and ancestor checks remain unchanged. Two real Git tests check retired objects are absent in the disposable repository while prior source/build proof and remote ancestry remain valid. Existing non-forced competing-push and receipt-owned deletion tests remain unchanged. No live writer execution is authorized from the candidate.
+
+## Permanent MAIN acceptance
+
+PR #546 integrated at `85fee665e6ba4045e8ad6e5562a336f22c6fbfc4`. Promotion run 50121501842 passed 82 full CAD variants and 734 software tests. Ordinary MAIN run 50123062112 passed 82 baseline variants; 187.64 s CAD and 200.08 s pipeline. Renderer run 50124108967 and trusted writer 50124247724 succeeded. Receipt source/renderer matches MAIN exactly; build `51c93989292b000521c96fab9f8b643c52441c2d`. Website commit `af49a001eff1b6cbdb3a0e7d9bb89c06f071f1c9` preserved DEV, EXP, TEST, .nojekyll and CNAME byte-identically.
+
+| Live fetch | First (s) | Recheck (s) |
+| --- | ---: | ---: |
+| Current Pages tip | 0.94 | 0.30 |
+| Renderer history | 1.12 | 0.21 |
+| Build history | 25.08 | 0.19 |
+
+Publication command took approximately 39.91 s including authorization and Git work, compared with 58.61 s for an earlier MAIN publication. Different runs and contents prevent a controlled comparison. The first build-history transfer is the largest measured remaining retrieval cost; Change 0208 / #547 isolates that optimization. Live TEST index reconciliation under the updated writer is not yet measured.
