@@ -23,8 +23,6 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #547 / Change 0208: MAIN integration accepted; permanent measurement pending.
-
 - #550 / Change 0209: retrieve the current generated build tree for ordinary CAD writes; preserve historical proof, normal pushes and all scope checks. Verify with real Git and measure individual stages.
 
 - #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.

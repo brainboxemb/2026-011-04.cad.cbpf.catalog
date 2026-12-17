@@ -69,3 +69,5 @@ not a production performance estimate.
 ## Implementation checkpoint
 
 The existing worktree helper retrieves only the current generated tip. The plus refspec affects only the local tracking ref; publication still uses an ordinary push. A failed fetch checks the exact remote branch before allowing orphan initialization. Added stage timings, refusal of a failed staged diff, and a fresh-source recheck before a no-op return. Historical MAIN reuse functions remain untouched. Four new real Git cases cover retired blobs, initial branch creation, fetch failure and failed staging inspection. The existing concurrency, stale source and sibling tests continue to execute the real publisher.
+
+Candidate checkpoint: 3b5f50f042cecf71e515c61f92ebb33550a14e4b passed 344 build tests in run 50145830710 (including the four new cases and competing push); the Pages candidate run 50145830804 passed. No CAD requested. The exact final documentation-only update will be rechecked before integration.
