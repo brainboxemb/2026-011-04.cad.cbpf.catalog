@@ -316,7 +316,13 @@ and verified results, recording unknown provenance honestly.
 GitHub Actions YAML files describe orchestration only: triggers, permissions,
 checkout, module commands and artifacts. Keep executable policy in the existing
 Python modules with unit tests; do not embed Python programs in workflow YAML.
-Read [Repository and CI Architecture](site/content/architecture.md) for workflow steps, selection decisions, evidence reuse and implementation/tests. See the [CI manual](docs/ci.md) for local commands and reports. Qualification never publishes or dispatches Pages.
+Every initial checkout must explicitly declare ref, fetch-depth: 1,
+fetch-tags: false, and the required credential policy. Source checkouts use
+the exact event or requested commit; generated inputs use the required sparse
+scope. Restore necessary exact commit ancestry through a tested module,
+never an all-refs fetch. Keep the workflow/job inventory in docs/ci.md and
+the architecture synchronized with the implementation. Regression tests must
+enforce these boundaries. Read [Repository and CI Architecture](site/content/architecture.md) for workflow steps, selection decisions, evidence reuse and implementation/tests. See the [CI manual](docs/ci.md) for local commands and reports. Qualification never publishes or dispatches Pages.
 
 ## CI selection modes
 

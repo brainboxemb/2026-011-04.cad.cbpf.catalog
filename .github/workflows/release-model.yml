@@ -78,6 +78,7 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 1
           fetch-tags: false
+          persist-credentials: true
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -111,6 +112,7 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 1
           fetch-tags: false
+          persist-credentials: true
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

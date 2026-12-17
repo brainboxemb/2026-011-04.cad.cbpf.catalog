@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In development; audit started |
+| Status | In development; DEV candidate implementation and tests |
 | Author | ChatGPT, at maintainer request |
 | Decision | Correct checkout overhead, restore thin workflows and current documentation |
 | Issue | [#538](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/538) |
@@ -64,3 +64,19 @@ A shallow checkout alone makes Git path history incomplete. Fail before publishi
 The candidate changes all four DEV/MAIN Pages producer checkouts to exact depth 1 without tags, restores only the immutable renderer ancestry inside the Pages module, and tests incomplete-history refusal. It also reads candidate evidence to decide whether TEST needs the two fallback checkouts. Verification failure alone does not trigger a fallback if the current preview exists. Architecture and CI manual now identify the current producer, writer, lifecycle, release-distribution and diagnostic jobs. The workflow source headers link the module and documentation.
 
 Remaining: real CI qualification and timing comparison; live TEST success and failed-generation proof; remaining CI/release checkout and shell-policy migration; EXP compatibility; source integration and live permanent acceptance. Do not claim a speedup until measured.
+
+## Implementation checkpoint — CI and releases
+
+The DEV/MAIN candidate uses explicit shallow, no-tag checkouts for every workflow job. The CI history module restores only the exact requested source ancestry. Independent qualification additionally retrieves and checks the dispatch revision. Release preparation restores the MAIN and build histories it needs; distribution restores the release history. The release adapter owns checkout checks, preflight outputs, publication identity, distribution results and summaries. Existing owner confirmation and permission conditions remain in YAML. The evidence adapter preserves the three existing archive path inventories, including drawings, while removing duplicated lists from CI YAML. Post-merge cleanup uses the exact merge revision. The historical branch-specific receiver job is removed; its implementation and tests are retained for diagnostic reproduction.
+
+Real candidate results before the evidence-inventory refactor:
+
+| Revision | CI | Pages PR | Independent DEV render |
+| --- | --- | --- | --- |
+| `335ae6914ea91f517954d9e6331eb78eb8ad0f99` | 50006995712 passed; 208 CI and 131 Pages tests | 50006995709 passed | Not run |
+| `bcf610a5782f0b75e1552f26e1713eaa4e6f5292` | 50008709019 passed | 50008709067 passed | 50008709041 passed |
+| `455618c31db7b4230e645f831a9ec84f5775b47b` | 50009094313 passed; 216 CI and 131 Pages tests | 50009094238 passed | 50009094220 passed |
+
+For the last two renderer jobs, the exact SHA fetch took 0.62 and 0.85 s; the targeted ancestry retrieval took 0.66 and 0.77 s. The previous all-refs TEST fetch measured 26.85 s. These are actual individual stages on different candidate runners, not a paired benchmark or a complete publication speedup. The successful TEST path must still be exercised with a real CAD artifact.
+
+The next exact-head check uses the unchanged active Bolted Flange as a small diagnostic. It runs the CI and Pages suites and one full CAD variant. The TEST package verifies the new evidence upload paths, exact renderer, and skipped fallback checkouts. No CAD source changes or permanent model release is requested. Once measured, the work request can return to module-only tests. Failed-generation fallback and permanent acceptance remain separate checks; EXP has not been changed.
