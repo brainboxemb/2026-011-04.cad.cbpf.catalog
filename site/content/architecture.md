@@ -118,6 +118,10 @@ The two DEV CAD jobs are independent, not sequential. The diagram shows the acce
 
 ## 3. Workflow execution
 
+### EXP workflow boundaries
+
+EXP uses the historical S121 toolchain and a single selected Bolted Flange owner. Each initial checkout names the exact revision or required generated scope, uses depth 1 and no tags, and explicitly declares credential persistence. The CI and Pages history modules restore only the required source ancestry. The CI evidence module owns archive paths. The independent Pages pilot and permanent renderer read only build/exp; trusted MAIN installs their validated static packages. The old rolling TEST writer remains disabled and is not an EXP publication route. The separate experimental release job still requires a newly committed explicit request and accepted exact EXP dispatch. See the EXP CI manual and Change 0206.
+
 ### 3.1 PR verification — ci
 
 ```mermaid

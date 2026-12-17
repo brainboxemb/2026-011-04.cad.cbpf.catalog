@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Design; EXP candidate |
+| Status | Implementation; EXP candidate |
 | Author | ChatGPT, at maintainer request |
 | Decision | Transfer compatible infrastructure from Change 0205 without merging DEV |
 | Issue | [#538](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/538) |
@@ -58,3 +58,7 @@ the ordinary EXP merge path if an existing contract fails.
 - [ ] Exact candidate and all existing selected EXP tests.
 - [ ] Live EXP render and isolated permanent publication.
 - [ ] No changes to the historical pins, models, or release requests.
+
+## Implementation checkpoint
+
+Transferred the exact-history and evidence adapters and their Git fixtures. The EXP CI, renderer and pilot declare shallow no-tag checkouts. Release request publication restores exact accepted source history and retains its explicit request gate. The accepted lease-protected cleanup module replaces the older EXP copy. The frozen rolling TEST writer remains disabled. No model, root pin, work request or release request changed. The actual candidate and permanent acceptance remain open.
