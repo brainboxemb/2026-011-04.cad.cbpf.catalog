@@ -70,3 +70,20 @@ The pinned CBPF S100 instance contract (retained in S159) shares a definition fo
 
 ## Seventh owner correction — straight-cut boards only
 No stepped monolithic wood geometry, including the fixed bases. Use one rectangular rail-board definition with length, projection and hole layout parameters. Rear fence X=-370 to 221.9 (591.9 mm), 12 mm projection; identical front/rear locating boards X=221.9 to 321.9 (100 mm), 34 mm projection; identical front/rear bearing boards X=321.9 to 539 (217.1 mm), flush with MDF. All are 18 mm thick and independently fixed to steel with countersunk M8 bolts. The rear fence starts after the protruding corner insert, eliminating its pocket. The loose rectangular shims are unchanged. Board stock heights at nominal MDF are 57, 79 and 45 mm. Two bolts per short board and three for the long fence. No contour machining. Retain the accepted steel profile and guide pose. Shortened rear coverage and 100 mm locator width are provisional practical choices for fastener spacing. Physical support restraint and saw clearance remain open.
+
+## Eighth owner correction — side-fastened printed guide supports
+
+The owner identified the 100 mm raised locator as a restriction on stop travel. Replace both raised wooden locators and loose shims with two side-fastened PETG guide supports. The high rear fence, low rear board and low front board are straight rectangular stock; no wood contour machining. Retain the existing MFT and its M8 rail interface.
+
+| ID | Requirement | Planned independent check |
+|---|---|---|
+| R7 | Rear high fence ends at X=317.4 mm; low boards span X=317.9–501.1 mm, with their top at MDF height | Check nominal installed bounds within 0.01 mm; no raised wooden locator |
+| R8 | The printed supports have a 160 mm bearing surface within the nominal guide footprint, a 4 mm left locating lip and a 5 mm outside flange extending 18 mm below the board top | Check the independent envelope and solid volume for each thickness and hand |
+| R9 | Each flange has two 4.5 mm through holes with 9 mm, 90-degree countersinks; screw axes are 9 mm below the board top | Check hole geometry and side access; actual screw head and penetration remain to be confirmed |
+| R10 | The front support is the Y-reflection of the rear; both use the same selected stock thickness (6, 12, 15, 18 or 22 mm) | Compare opposite envelopes and equal independent volumes; export separate printable part targets |
+| R11 | The tightened stop's right edge reaches X=317.4 mm, leaving 0.5 mm to the printed locator and 4.5 mm to the nominal guide edge | Check the assembled end position and interference; 95.5 mm more nominal reach than the seventh correction |
+| R12 | The printed bearing and wood end before the modeled right edge of the guide | Check 24.2 mm and 5 mm nominal setbacks respectively; actual saw blade and housing clearance still require physical verification |
+
+The compact locating lip is a provisional design choice to retain lateral guide positioning without the previous broad raised block. Its height is 5 mm above the bearing surface. The two support screws are provisionally 4 mm wood screws with countersunk heads; only the holes are modeled. A 16 mm nominal screw would penetrate approximately 11 mm into the 18 mm board. Confirm the actual screw, guide profile, square alignment, retention, and saw clearance before use.
+
+Implementation uses the existing CBPF S159 pin 4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f. Reviewed the pinned model-authoring guide, Box, union, countersink, mirror, component and occurrence placement records and applicable examples. Update stale part entrypoints and assembly expectations together with the new geometry. Keep the candidate process-disabled and TEST-only; no DEV or MAIN merge. The prior review revision is retained in Git history.
