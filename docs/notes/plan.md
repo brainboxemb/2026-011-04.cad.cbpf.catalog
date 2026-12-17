@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #535 / Change 0204: review three straight wooden boards, a rear-screw sliding stop and two side-fastened printed guide supports. Keep the VIDGA candidate #536 as historical experiment evidence; do not integrate it. Confirm TEST, physical screw fit, full stop travel and actual saw guide clearance before permanent integration.
+- #535 / Change 0204: review three straight wooden boards, a rear-screw sliding stop and two flat sideways T guide stops. Keep the VIDGA candidate #536 as historical experiment evidence; do not integrate it. Confirm TEST, physical screw fit, full stop travel and actual saw guide clearance before permanent integration.
 
 - #488 / #501: the MFT concept is published on DEV and MAIN (Changes 0178, 0192–0193). Remaining physical work is fit, fastening, longitudinal fence retention and actual blade clearance. CBPF #413 retains the separate true post-fold trim capability request. No manufacturing approval.
 

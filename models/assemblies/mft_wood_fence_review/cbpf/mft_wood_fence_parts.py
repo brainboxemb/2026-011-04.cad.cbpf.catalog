@@ -33,6 +33,7 @@ PILOT_DIAMETER_MM = 5.2
 class WoodStripStyle(Enum):
     FENCE = "fence"
     BEARING = "bearing"
+    BEARING_FRONT = "bearing_front"
 
 
 class GuideStopSide(Enum):
@@ -65,7 +66,10 @@ def mounting_stations(length_mm, style):
     """Keep the M8 nuts away from the existing corner and seam brackets."""
     if style is WoodStripStyle.FENCE:
         return (-length_mm/2+92.5, 0, length_mm/2-92.5)
-    return (-length_mm/2+LOW_BOARD_FIRST_BOLT_OFFSET_MM, length_mm/2-20)
+    stations = (-length_mm/2+LOW_BOARD_FIRST_BOLT_OFFSET_MM, length_mm/2-20)
+    if style is WoodStripStyle.BEARING_FRONT:
+        return (-stations[1], -stations[0])
+    return stations
 
 
 @component

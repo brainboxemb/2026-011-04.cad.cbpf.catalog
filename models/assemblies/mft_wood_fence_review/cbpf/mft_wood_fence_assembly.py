@@ -49,8 +49,9 @@ class MFTWoodFenceAssembly:
             ("Front", -1, GuideStopSide.FRONT),
         ):
             y = outward*board_center_y
+            style = WoodStripStyle.BEARING if outward == 1 else WoodStripStyle.BEARING_FRONT
             self._board(f"{label} bearing", LOW_START_X_MM, LOW_LENGTH_MM,
-                        WoodStripStyle.BEARING, y, outward)
+                        style, y, outward)
             MFTWoodGuideStop.with_material(GUIDE_PETG).instance(
                 name=f"{label} guide stop", side=side).at(
                     x=GUIDE_LEFT_X_MM, y=outward*(edge+STRIP_THICKNESS_MM),
