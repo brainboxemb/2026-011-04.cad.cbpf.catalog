@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Design; read-only candidate |
+| Status | Implemented; candidate verification open |
 | Author | ChatGPT, at maintainer request |
 | Decision | Avoid historical website blobs while retaining proof and fast-forward publication |
 | Issue | [#544](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/544) |
@@ -78,3 +78,7 @@ acceptance or live performance evidence.
 - [ ] Exact candidate and all Pages tests.
 - [ ] Permanent DEV and MAIN acceptance.
 - [ ] Measured trusted writer and TEST reconciliation.
+
+## Implementation checkpoint
+
+The existing shared Git fetch helper now has an explicit tip-only option, selected for gh-pages in both static scope installation and lifecycle reconciliation. The original source/build fetch and ancestor checks remain unchanged. Two real Git tests check retired objects are absent in the disposable repository while prior source/build proof and remote ancestry remain valid. Existing non-forced competing-push and receipt-owned deletion tests remain unchanged. No live writer execution is authorized from the candidate.

@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from time import perf_counter
 
 from .scope_package import RECEIPT, destination_parts, replace_scope, verify_package
 
@@ -33,11 +34,18 @@ def _value(repo: Path, *args: str) -> str:
     return _git(repo, *args).stdout.decode("utf-8").strip()
 
 
-def _fetch(repo: Path, branch: str, slot: str) -> str:
+def _fetch(repo: Path, branch: str, slot: str, *, tip_only: bool = False) -> str:
+    """Fetch one ref, retaining ancestry unless only its current tree is needed."""
+    started = perf_counter()
     ref = f"refs/remotes/origin/{slot}"
-    _git(repo, "fetch", "--no-tags", "--no-recurse-submodules", "origin",
+    depth = ("--depth=1",) if tip_only else ()
+    _git(repo, "fetch", *depth, "--no-tags", "--no-recurse-submodules", "origin",
          f"+refs/heads/{branch}:{ref}")
-    return _value(repo, "rev-parse", ref)
+    revision = _value(repo, "rev-parse", ref)
+    mode = "tip only" if tip_only else "required history"
+    print(f"Pages Git fetch: {slot}; {mode}; {revision}; "
+          f"{perf_counter() - started:.2f} s", flush=True)
+    return revision
 
 
 def _require_source_ref(repo: Path, scope: str, source_ref: str) -> None:
@@ -206,7 +214,7 @@ def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
              "41898282+github-actions[bot]@users.noreply.github.com")
         _require_source_ref(repo, expected["scope"], source_ref)
         for _ in range(max_attempts):
-            base = _fetch(repo, "gh-pages", "pages")
+            base = _fetch(repo, "gh-pages", "pages", tip_only=True)
             _git(repo, "checkout", "--detach", "--force", base)
             _git(repo, "clean", "-ffdx")
             if require_current is not None:
@@ -233,13 +241,13 @@ def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
             _fresh(repo, expected, source_ref)
             if require_current is not None:
                 require_current()
-            if _fetch(repo, "gh-pages", "pages") != base:
+            if _fetch(repo, "gh-pages", "pages", tip_only=True) != base:
                 continue
             if unchanged.returncode == 0:
                 return commit
             result = _push(repo)
             if result.returncode == 0:
                 return commit
-            if _fetch(repo, "gh-pages", "pages") == base:
+            if _fetch(repo, "gh-pages", "pages", tip_only=True) == base:
                 raise ScopePublishError("Pages push failed without a competing update")
         raise ScopePublishError("Pages update did not converge within retry limit")

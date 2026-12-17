@@ -37,7 +37,7 @@ def sync_test_index(*, origin: str, repository: str, get_review,
         _git(repo, "config", "user.email",
              "41898282+github-actions[bot]@users.noreply.github.com")
         for _ in range(max_attempts):
-            base = _fetch(repo, "gh-pages", "pages")
+            base = _fetch(repo, "gh-pages", "pages", tip_only=True)
             _git(repo, "checkout", "--detach", "--force", base)
             _git(repo, "clean", "-ffdx")
             observed = {}
@@ -76,10 +76,10 @@ def sync_test_index(*, origin: str, repository: str, get_review,
             if any(_state(get_review(number)) != state
                    for number, state in observed.items()):
                 continue
-            if _fetch(repo, "gh-pages", "pages") != base:
+            if _fetch(repo, "gh-pages", "pages", tip_only=True) != base:
                 continue
             if not diff.returncode or _push(repo).returncode == 0:
                 return commit, retired
-            if _fetch(repo, "gh-pages", "pages") == base:
+            if _fetch(repo, "gh-pages", "pages", tip_only=True) == base:
                 raise ScopePublishError("TEST index push failed without a competing update")
         raise ScopePublishError("TEST index did not converge within retry limit")

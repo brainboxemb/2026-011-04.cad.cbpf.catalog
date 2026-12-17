@@ -62,6 +62,34 @@ class ScopeLifecycleTests(unittest.TestCase):
     def show(self, path):
         return self.git(self.origin, "show", "gh-pages:" + path)
 
+    def test_index_tip_fetch_excludes_retired_pages_objects(self):
+        retired = self.pages / "retired.bin"
+        retired.write_bytes(b"historical index artifact" * 1000)
+        self.commit("historical Pages artifact")
+        old = self.git(self.pages, "rev-parse", "HEAD")
+        blob = self.git(self.pages, "rev-parse", f"{old}:retired.bin")
+        retired.unlink()
+        self.commit("retire old artifact")
+        tip = self.git(self.pages, "rev-parse", "HEAD")
+        self.prs[501]["state"] = "closed"
+
+        def inspect_and_push(repo):
+            self.assertEqual(self.git(repo, "rev-parse", "--is-shallow-repository"), "true")
+            for object_id in (old + "^{commit}", blob):
+                self.assertNotEqual(subprocess.run(
+                    ["git", "-C", str(repo), "cat-file", "-e", object_id],
+                    capture_output=True).returncode, 0)
+            self.assertEqual(self.git(repo, "rev-parse", "HEAD^"), tip)
+            return _push(repo)
+
+        with patch("cad_model_pages.scope_lifecycle._push", side_effect=inspect_and_push) as push:
+            commit, retired_reviews = self.sync()
+        push.assert_called_once()
+        self.assertEqual(retired_reviews, (501,))
+        self.git(self.origin, "merge-base", "--is-ancestor", old, commit)
+        self.assertEqual(self.show("dev/index.html"), "previous dev")
+        self.assertEqual(self.show("test/pr-502/index.html"), "review 502")
+
     def test_closed_preview_and_index_are_updated_together(self):
         self.prs[501]["state"] = "closed"
         commit, retired = self.sync()
