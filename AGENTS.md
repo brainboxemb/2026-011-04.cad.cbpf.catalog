@@ -161,17 +161,16 @@ duration. Maintain the normal qualification and merge gates throughout.
 
 ## Branch model
 
-Catalog restoration (#178, Changes 0111–0115): the complete qualified
-inventory is restored and the stable renderer accepted by #385. Successful
-ordinary permanent builds dispatch the stable Pages workflow. The existing
-historical EXP source requires controlled reconciliation before live use.
-Rolling TEST publication remains separately disabled. Qualification never
-publishes. No unqualified owner is activated.
+Catalog restoration (#178, Changes 0111–0115) and independent publication
+(Changes 0194–0198) are accepted. Each permanent branch renders its own scope.
+MAIN installs validated static packages. EXP uses its persistent single-owner
+request. The historical rolling TEST writer remains disabled; current TEST
+reviews belong to DEV. Qualification never publishes. No unaccepted owner
+is activated.
 
 Permanent source branches are `main`, `dev` and `exp`. MAIN and DEV retain
-their ordinary verification policy. EXP is an isolated experiment lane;
-its current historical source must be reconciled with accepted infrastructure
-before activating it. Do not reset or force-push EXP. Keep exactly one active
+their ordinary verification policy. EXP is an isolated experiment lane with its own accepted infrastructure
+and historical toolchain. Do not reset or force-push EXP. Keep exactly one active
 model owner on an experimental CAD request, with full or regression
 verification; other owners stay process-disabled.
 
@@ -208,7 +207,9 @@ DEV-based change, with its normal independent qualification.
 Temporary branches use only configured prefixes from root `ci.yml`.
 
 After a successful same-repository short-lived PR is merged into `dev` or `exp`, its
-source branch is removed by `modules/branch-cleanup`.
+exact integrated source head may be removed by `modules/branch-cleanup`
+using a Git lease only when no open PR uses it. Never delete unmerged or
+advanced work merely because a PR closed.
 
 `main`, `dev` and `exp` are never cleanup candidates.
 
@@ -399,7 +400,9 @@ main/
   models/
 ```
 
-PR/work-branch output is verification-only. A same-repository DEV PR may request rolling TEST output; publication requires a separate authorized MAIN dispatch, currently disabled. Incremental
+EXP PR output is verification-only. Current DEV TEST reviews use the
+independent DEV producer and trusted MAIN static writer; the frozen EXP
+rolling writer is not a publication route. Incremental
 `dev` publication replaces only rebuilt model directories and preserves other
 active model output. `main` is full and replaces its complete scope.
 
@@ -419,8 +422,12 @@ The page data boundary is explicit:
 Shared layouts must not branch on model names. Model-specific content belongs in
 model-owned metadata/resources. Pages never runs Forge or SolidCraft.
 
-Pages runs separately from CAD CI. Successful ordinary permanent builds dispatch the accepted stable `pages.yml` after publication and finish without waiting. That
-workflow assembles the stable root, `/dev/` and any committed TEST or EXP scopes from exact recorded source and generated revisions, then publishes the complete tree to `ci.yml.generated.pages_branch` (`gh-pages`).
+Pages runs separately from CAD CI. Successful ordinary EXP builds dispatch
+EXP's own `pages.yml` after publication. The read-only renderer restores
+exact source ancestry and consumes only build/exp. It produces a static
+package for the trusted MAIN publisher, which replaces only /exp/ in gh-pages.
+Never run candidate CAD or Hugo in the trusted writer. Declare exact refs,
+depth 1, no tags and credential policy in workflow checkouts.
 
 ## Item impact
 
@@ -506,4 +513,4 @@ an internal API workaround just to obtain green CI.
 
 ## i004 acceptance and temporary publication freeze
 
-The EXP branch retains the isolated experiment and its evidence. Do not merge its tree or temporary selection into DEV. The integrated CI and build modules use one CBPF pipeline with the exact root pin; historical SCPF regeneration belongs to its historical checkout. The historical Change 0021 freeze was superseded by the maintainer-approved Changes 0111–0112 after full catalog qualification. Keep rolling TEST publication separately authorized; follow the current branch and publication rules above. See [CI](docs/ci.md).
+The EXP branch retains the isolated experiment and its evidence. Do not merge its tree or temporary selection into DEV. The integrated CI and build modules use one CBPF pipeline with the exact root pin; historical SCPF regeneration belongs to its historical checkout. The historical Change 0021 freeze was superseded by the maintainer-approved Changes 0111–0112 after full catalog qualification. Keep the historical EXP rolling TEST writer disabled; follow the current independent scope publication rules above. See [CI](docs/ci.md).

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implementation; EXP candidate |
+| Status | Accepted on EXP; documentation closure |
 | Author | ChatGPT, at maintainer request |
 | Decision | Transfer compatible infrastructure from Change 0205 without merging DEV |
 | Issue | [#538](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/538) |
@@ -55,10 +55,39 @@ the ordinary EXP merge path if an existing contract fails.
 
 ## Open checks
 
-- [ ] Exact candidate and all existing selected EXP tests.
-- [ ] Live EXP render and isolated permanent publication.
-- [ ] No changes to the historical pins, models, or release requests.
+- [x] Exact candidate and all existing selected EXP tests.
+- [x] Live EXP render and isolated permanent publication.
+- [x] No changes to the historical pins, models, or release requests.
 
 ## Implementation checkpoint
 
 Transferred the exact-history and evidence adapters and their Git fixtures. The EXP CI, renderer and pilot declare shallow no-tag checkouts. Release request publication restores exact accepted source history and retains its explicit request gate. The accepted lease-protected cleanup module replaces the older EXP copy. The frozen rolling TEST writer remains disabled. No model, root pin, work request or release request changed. The actual candidate and permanent acceptance remain open.
+
+## Permanent acceptance
+
+PR #540 was integrated by the owner-authorized merge policy at
+`317418c37f1ae95ce6b925518d602c1773128435`. The comparison with the EXP
+base contains no model, root pin, work request or release request change.
+All 16 workflow checkouts declare depth 1, no tags and explicit credential
+policy. The original software suites and full one-owner CAD run passed.
+
+| Evidence | Observed result |
+| --- | --- |
+| Candidate CI 50116468753 | 588 software tests, 1 full CAD variant; CAD 4.94 s, pipeline 22.92 s |
+| Candidate Pages pilot 50116468815 | 26 scope tests; exact ancestry 0.61 s; 38 static files |
+| Permanent EXP CI 50116828828 | 588 software tests, 1 full CAD variant; CAD 5.64 s, pipeline 21.35 s |
+| Permanent EXP Pages 50117102862 | Exact renderer ancestry 0.64 s, successful static package and MAIN publication |
+| Durable build commit | `e571ff4a31bab50ea7924fb6a8f43388e877b09b`: only exp changed |
+| Static publication commit | `e52b0254992ce540d36e4b8b4cb4e19613ba43ad`: only exp changed, all sibling root entries byte-identical |
+
+The published receipt identifies the exact EXP source and renderer
+`317418c37f1ae95ce6b925518d602c1773128435`, generated commit
+`e571ff4a31bab50ea7924fb6a8f43388e877b09b`, and producer run 50117102862.
+The ordinary build correctly skipped the release job; no release was requested.
+The release request path has unit coverage, not a new live release in this change.
+
+The closing documentation review found residual centralized-assembly and
+rolling TEST descriptions in the older EXP manual, architecture and agent
+instructions despite the first implementation checkpoint. Correct those passages
+in this Markdown-only follow-up; retain historical details at their immutable
+revision. No additional code or toolchain change is required for this correction.

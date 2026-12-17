@@ -4,11 +4,9 @@ Start with [Repository and CI Architecture](../site/content/architecture.md) for
 
 Root `ci.yml` defines branch roles, toolchain pins and execution settings. Root `build.yml` selects work for a matching branch; model-local `ci.yml` defines the model sources, variants, dependencies and verification groups. The same build pipeline serves CI and local use.
 
-The temporary reduced-catalog freeze ended with Change 0111 after complete
-catalog qualification. Promotion #385 restored the trusted MAIN renderer
-and ordinary stable build publication. Change 0115 restores automatic Pages
-dispatch for successful ordinary permanent builds. Rolling TEST publication
-remains separately disabled. EXP source reconciliation is tracked in #383.
+This manual describes the isolated EXP implementation. For current DEV/MAIN
+and independent TEST reviews, use the [DEV CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md).
+Historical centralized rendering and the rolling TEST writer were superseded by Changes 0194–0198.
 
 ## EXP checkout and publication contract
 
@@ -16,23 +14,22 @@ The active EXP source keeps S121 and SolidCraft 0.57.0. Its persistent work requ
 
 ## Workflow responsibilities
 
-| Workflow | Trigger | Responsibility | Writes |
+| Workflow / job | Trigger and input | Output and authority | Module |
 | --- | --- | --- | --- |
-| ci.yml / ci | PR to dev or main | Verify exact PR head using selected scope | Artifacts only |
-| ci.yml / test-output (proposed) | Explicit MAIN dispatch for a successful same-repository DEV PR | Check and publish the selected review candidate | build/test, dispatch Pages |
-| ci.yml / build | Permanent dev/main/exp push or explicit ordinary dispatch | Build selected models and publish | build/dev, build/main or isolated build/exp; dispatch stable Pages on success |
-| ci.yml / schedule-qualification | Permanent DEV build event | Dispatch independent impacted qualification, without waiting for publication | Actions dispatch only |
-| ci.yml / catalog-qualification | Explicit qualification dispatch on DEV | Full or impacted regression verification at exact immutable source SHA | Artifacts only |
-| pages.yml | Site PR or explicit dispatch | Build and verify website from prepared CAD output | gh-pages on dispatch only |
-| merge-policy.yml | Maintainer merge command | Apply repository merge policy | Source branches as authorized |
-| branch-cleanup.yml | Merge or explicit cleanup | Remove merged temporary branches | Temporary branches only |
+| ci.yml / verify (ci) | PR to EXP; exact candidate SHA and persistent EXP request | Read-only module/CAD results and attempt-specific artifacts | ci, build |
+| ci.yml / build | Permanent EXP push or explicit dispatch; exact current EXP SHA | Replace only build/exp, then dispatch EXP Pages; contents/actions write | ci, build |
+| ci.yml / release-exp | Explicit accepted EXP dispatch with a new release request; successful build prerequisite | Append immutable package to release-exp; contents write | build release_request, release_publish |
+| pages-scope-pilot.yml / scope-pilot | Same-repository EXP Pages PR | Read-only independent renderer tests and static package | pages |
+| pages.yml / render | EXP dispatch; exact renderer and matching build/exp | Read-only static package and manifest | pages |
+| pages.yml / notify-publisher | Successful EXP render | Exact completed run request to MAIN; actions write only | GitHub event transport |
+| pages.yml / verify | Historical DEV/MAIN site PR compatibility | Read-only requested-scope verification | pages, ci route |
+| merge-policy.yml / merge | Authorized maintainer command | Source integration and exact CI dispatch | merge-policy |
+| branch-cleanup.yml / post_merge, sweep, audit | Merged PR, authorized or scheduled cleanup, explicit audit | Lease-protected temporary branch cleanup or read-only inventory | branch-cleanup |
 
-The normal PR check remains named `ci`. Qualification has no dependency
-on publication and never runs Pages. DEV builds can be superseded, but
-qualifications of different immutable SHAs remain independent. MAIN promotion
-can reuse only the exact complete independent qualification evidence; this is
-implemented and tested in `cad_model_ci.promotion`, not guessed from a
-successful build. The existing PR, build and qualification gates remain. The TEST authorization remains frozen. The trusted MAIN Pages assembly is activated through normal promotion.
+The shared CI workflow also retains DEV-only independent qualification jobs and
+a disabled historical `publish-test` job. They are not EXP execution routes.
+Only the trusted MAIN publisher installs static packages in gh-pages. EXP never
+runs the current DEV TEST renderer or publishes a review directly.
 
 ## Read the code by responsibility
 
@@ -47,8 +44,8 @@ successful build. The existing PR, build and qualification gates remain. The TES
 The build module owns project and model configuration. CI loads the project and inventory, selects the requested owners, runs software tests and passes the same configuration and selected models to the build pipeline. SolidCraft runs in its managed container. Standalone build CLI calls use the same pipeline and load configuration when it is not supplied. CI depends on build; build does not depend on CI.
 
 `cad_model_ci.workflow` provides small CLI adapters for workflow outputs:
-test output detection, Pages route, exact rolling source and readable
-qualification scope. Their behavior is covered by ordinary unit tests.
+exact source history, qualified-source proof, Pages routing and readable
+qualification scope. Historical TEST adapter functions remain for compatibility. Their behavior is covered by ordinary unit tests.
 `cad_model_build.publish --permanent` encapsulates the existing permanent
 publication rule, including the stable receipt and no-plan case.
 The workflow uses straightforward module commands, not inline programs.
@@ -139,15 +136,7 @@ rerun the model's design assertions on the host.
 
 ## Publication boundaries
 
-Permanent build publication is enabled after the complete qualified inventory is restored. Ordinary builds must match the requested merge source, workflow event, checkout and current remote branch before selection. Independent qualification uses the same requested source; historical explicit qualification retains its immutable source. Successful EXP builds dispatch the independent EXP renderer after build publication. The trusted MAIN publisher receives its static package. EXP publication is restricted to a complete full/regression build of its single active owner from the exact EXP ref. It replaces only build/exp, never DEV, MAIN or TEST. The active independent renderer is retained; compatible workflow changes are verified on the separate EXP source. The offline scope tests check that full replacements of
-main, dev or exp preserve all sibling scopes. A rolling test review candidate
-requires an explicit matching temporary-branch build selection and a build
-plan at the exact checked-out SHA. It never uses EXP as a temporary source.
-A rolling scope combines the active public models from the durable dev
-baseline and the candidate; it retains each model's actual build source.
-Run-level reports describe only the latest candidate run, not the entire
-mixed durable inventory. Qualification-only models and unrelated baseline
-qualification reports do not become public review models.
+Permanent build publication is enabled after the complete qualified inventory is restored. Ordinary builds must match the requested merge source, workflow event, checkout and current remote branch before selection. Independent qualification uses the same requested source; historical explicit qualification retains its immutable source. Successful EXP builds dispatch the independent EXP renderer after build publication. The trusted MAIN publisher receives its static package. EXP publication is restricted to a complete full/regression build of its single active owner from the exact EXP ref. It replaces only build/exp, never DEV, MAIN or TEST. The active independent renderer is retained; compatible workflow changes are verified on the separate EXP source. The scope tests verify that publication preserves sibling scopes. The live Change 0206 acceptance also compares Git trees before and after the EXP build and Pages updates. The current DEV TEST reviews are separate static packages under /test/pr-N/; they do not depend on the disabled EXP rolling writer.
 
 The publisher also checks the completed host build report against the exact
 candidate plan (SHA-256, source, pins, mode and variant count). A new build
@@ -160,88 +149,46 @@ digest is historical evidence only; it cannot satisfy the proposed reuse
 contract. The normal fallback is a new full qualification, not acceptance of
 an incomplete archive.
 
-### Local website verification and durable assembly
+### Local website verification and independent publication
 
-Hugo mounts the build plan, command JSON and model
-source files directly. The builder creates temporary configuration and
-model history inputs only. It does not copy CAD files or write into
-model source. Both source and renderer input paths must be clean at their
-recorded Git revisions before and after rendering. Hugo runs without its
-persistent source-directory lock file. The pinned Hextra module's
-checksums are committed in `site/go.sum`. The Pages destination must not
-overlap a source checkout, CAD scope or separate generated Git checkout.
+Hugo consumes the recorded model source, build plan and generated artifacts.
+Use a separate, clean generated-branch checkout containing the selected scope.
+The Pages module restores exact source ancestry to preserve Git-derived
+modification dates and verify that the generated model source is an ancestor
+of the renderer. It never runs CAD.
 
-To render an existing generated checkout without running CAD, use:
+To create the same read-only static package as the EXP renderer:
 
 ```bash
-PYTHONPATH=modules/pages/src python -m cad_model_pages.assemble \
+PYTHONPATH=modules/pages/src python -m cad_model_pages.scope_render \
   --repo . --build-root /path/to/generated-checkout \
-  --destination build/pages/assembly \
+  --destination build/pages/package --scope exp \
+  --renderer "$(git rev-parse HEAD)" \
   --base-url https://example.test/catalog/
 ```
 
-The assembler reads the MAIN and DEV plans and any committed EXP or TEST
-plans. All committed public scopes must be materialized in the generated
-checkout; a deleted or sparse-omitted scope is not treated as absent.
-The assembler uses temporary Git worktrees at each plan's exact model
-source and the current source checkout as the renderer. It never publishes.
-No separate source clone is needed per scope.
+The generated checkout may be sparse with only exp materialized. Each
+package records the exact renderer SHA, CAD source SHA, generated commit,
+plan digest and file manifest. The model source may precede the renderer
+when only the website changes. The destination must be new and must not
+overlap source or generated inputs. Both remain clean at their recorded
+revisions. The trusted MAIN publisher verifies the package and replaces
+only /exp/; it does not rerun Hugo or CAD.
 
-For read-only PR presentation verification, use the same command with
-`--scope dev` or `--scope main` to render only the relevant durable scope
-into the requested destination. A rolling `--scope test` preview requires
-`--expected-source-sha` matching the actual test plan; it rejects a stale
-or unrelated review before rendering. The complete stable assembly does
-not need an expected test SHA because it consumes the selected immutable
-generated tree. Neither preview nor assembly performs publication.
+For a local read-only preview of an existing durable scope, the legacy
+`cad_model_pages.assemble --scope exp` command also reads only that scope.
+Complete multi-scope assembly remains a historical local diagnostic and
+requires all committed scopes; it is not the permanent publication route.
 
-Each site slice records the model source commit, renderer commit, generated
-build commit and exact plan digest in `pages-build.json`. Durable artifact
-links use the generated commit instead of a moving branch. The Pages publication preflight requires the renderer of every slice to equal
-the exact current stable source. The accepted MAIN model
-source must be an ancestor of that stable commit, but does not have to
-equal it. Historical CAD remains identified by its own source and generated
-build revision. This permits a website-only update without CAD rebuilding.
-The preflight was tested using local Git remotes; Change 0112 restores production activation through normal promotion. The stable workflow
-must render from trusted source, not a PR checkout.
+### Historical rolling TEST
 
-### Rolling review order (proposed)
+The frozen EXP workflow retains the older rolling TEST proposal as historical
+code. It cannot publish a review. For its original design see
+[the immutable pre-transfer manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dc9c21a91863bb3752b3060b9729449b4935406d/docs/ci.md).
+Current reviews belong to the independently rendered DEV TEST route documented
+in the DEV manual. Do not enable the old writer.
 
-A rolling test publication records the originating CI workflow run ID,
-run number and attempt, plus the original candidate plan digest. A newer
-run number wins even if an older run finishes later; attempts are ordered
-within the same run. An identical attempt is a no-op. The first ordered
-publication may replace legacy output without run metadata. A stale
-candidate is rejected, including after a non-fast-forward push and retry.
-This rule assumes the same CI workflow lineage; a workflow replacement
-that resets run numbering requires an explicit migration. The future
-authorized publication job must pass the trusted workflow's run metadata
-using `--review-run-id`, `--review-run-number` and `--review-run-attempt`.
-It must invoke the publisher from the separate exact stable checkout using
-`--repo <candidate-checkout> --publisher-repo .`. The current frozen proposal uses
-an explicit MAIN-only dispatch selecting the PR number, CI run ID, attempt and
-source SHA. It verifies the open same-repository DEV PR, successful CI job and
-build/output steps, resolves exactly one PR-number/run/attempt artifact ID, and
-stages the downloaded files from a separate directory after checking the matching
-committed build.yml. It resolves the expected model plan from the committed
-configuration and compares it with the final artifact plan, including verified
-drawing records. This is a read-only check, not a second CAD build.
-The publisher checks both
-origins, routing configuration, clean relevant inputs, current source refs
-and regular artifact trees. This protects the Git write implementation from
-candidate Python imports; the rolling review also refuses to remove any existing
-DEV public model. Intentional removal requires an accepted DEV inventory change.
-The proposal does not authorize PR-controlled workflows or
-establish the trustworthiness of a candidate build. Publication remains frozen.
-
-The proposed use is: request TEST output in a same-repository DEV PR's matching build.yml,
-run ordinary PR CI, then let an authorized maintainer choose that PR number,
-successful run ID, attempt and exact source SHA in the MAIN CI dispatch.
-The publisher uses those existing artifacts; it does not build CAD again.
-The Pages workflow is dispatched on MAIN only after successful publication.
-The maintainer must approve the authorization policy before activation.
-It must not cancel newer publication work when an older job finishes.
-This does not make GitHub's pending-job queue an ordered delivery queue.
+### Build pipeline timing
 
 Runtime preparation creates the wheel from the exact CBPF pin and pulls the
 configured Docker image concurrently. The SolidCraft container starts once, only
