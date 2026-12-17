@@ -107,15 +107,21 @@ class WorkflowBoundaryTests(unittest.TestCase):
         checkout = next(s["with"] for s in jobs["verify"]["steps"]
                         if s.get("uses") == "actions/checkout@v7")
         self.assertEqual(checkout["ref"], "${{ github.event.pull_request.head.sha }}")
-        self.assertEqual(checkout["fetch-depth"],
-                         "${{ github.head_ref == 'dev' && github.base_ref == 'main' && "
-                         "github.event.pull_request.head.repo.full_name == github.repository "
-                         "&& '0' || '1' }}")
+        self.assertEqual(checkout["fetch-depth"], 1)
+        self.assertFalse(checkout["fetch-tags"])
         self.assertFalse(checkout["persist-credentials"])
+        history = next(s for s in jobs["verify"]["steps"]
+                       if s.get("name") == "Retrieve exact promotion ancestry")
+        self.assertIn("github.head_ref == 'dev'", history["if"])
+        self.assertIn("github.base_ref == 'main'", history["if"])
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", history["if"])
+        self.assertIn("cad_model_ci.workflow source-history", history["run"])
         for name in ("build", "qualification"):
             permanent = next(s["with"] for s in jobs[name]["steps"]
                              if s.get("uses") == "actions/checkout@v7")
-            self.assertEqual(permanent["fetch-depth"], 0)
+            self.assertEqual(permanent["fetch-depth"], 1)
+            self.assertFalse(permanent["fetch-tags"])
+        self.assertIn("cad_model_ci.workflow permanent-source", str(jobs["build"]["steps"]))
 
     def test_pages_are_dispatched_after_build_without_blocking_ci(self):
         ci = Path(".github/workflows/ci.yml").read_text(encoding="utf-8")
@@ -170,12 +176,14 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertIn("build/qualification-selection.json", steps)
         self.assertIn("GH_TOKEN", steps)
         self.assertIn('test "$GITHUB_REF_NAME" = dev', steps)
-        self.assertIn("GITHUB_SHA", steps)
+        self.assertIn("cad_model_ci.workflow qualified-source", steps)
         self.assertIn("inputs.source_sha", workflow["run-name"])
         checkout = next(step for step in qualify["steps"] if step.get("uses") == "actions/checkout@v7")
         self.assertEqual(checkout["with"]["ref"], "${{ inputs.source_sha }}")
-        self.assertEqual(checkout["with"]["fetch-depth"], 0)
-        self.assertIn('git merge-base --is-ancestor "$SOURCE_SHA" "$GITHUB_SHA"', steps)
+        self.assertEqual(checkout["with"]["fetch-depth"], 1)
+        self.assertFalse(checkout["with"]["fetch-tags"])
+        self.assertIn("cad_model_ci.workflow qualified-source", steps)
+        self.assertNotIn("git merge-base", steps)
         self.assertIn("catalog-qualification-${{ inputs.source_sha }}", steps)
         retain = next(s for s in qualify["steps"]
                       if s.get("name") == "Retain complete independent qualification for promotion")

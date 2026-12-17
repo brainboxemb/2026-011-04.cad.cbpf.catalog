@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+from time import perf_counter
 from urllib import parse, request
 
 import yaml
@@ -12,6 +13,45 @@ import yaml
 
 class HistoryError(RuntimeError):
     """GitHub or Git history cannot provide a safe incremental baseline."""
+
+
+def require_exact_history(repo, *commits: str) -> None:
+    """Restore only the requested commit ancestries, not all remote refs."""
+    started = perf_counter()
+
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "-C", str(repo), *args], text=True,
+            stderr=subprocess.PIPE).strip()
+
+    if not commits or any(not re.fullmatch(r"[0-9a-f]{40}", sha) for sha in commits):
+        raise HistoryError("history requires exact commit SHAs")
+    head = git("rev-parse", "HEAD")
+    commits = tuple(dict.fromkeys((head, *commits)))
+    shallow = git("rev-parse", "--is-shallow-repository")
+    if shallow not in ("true", "false"):
+        raise HistoryError("cannot determine shallow repository state")
+    try:
+        if shallow == "true":
+            missing = commits
+        else:
+            missing = tuple(sha for sha in commits if subprocess.run(
+                ["git", "-C", str(repo), "cat-file", "-e", sha + "^{commit}"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode)
+        if missing:
+            options = ["--unshallow"] if shallow == "true" else []
+            git("fetch", *options, "--no-tags", "--no-recurse-submodules",
+                "--no-write-fetch-head", "--refmap=", "origin", *missing)
+        if git("rev-parse", "--is-shallow-repository") != "false":
+            raise HistoryError("required commit history remains shallow")
+        if any(git("cat-file", "-t", sha) != "commit" for sha in commits):
+            raise HistoryError("requested history does not identify commits")
+        if git("rev-parse", "HEAD") != head:
+            raise HistoryError("source checkout moved during history retrieval")
+    except subprocess.CalledProcessError as exc:
+        raise HistoryError("cannot retrieve exact commit history") from exc
+    print(f"Exact source history: {len(commits)} commits requested; "
+          f"{perf_counter()-started:.2f} s", flush=True)
 
 
 def _json(url: str, token: str):
