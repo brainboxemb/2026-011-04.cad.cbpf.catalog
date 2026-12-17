@@ -10,7 +10,7 @@ import tempfile
 
 from .assemble import _git
 from .build import build, build_checkout_commit
-from .history import git_head
+from .history import git_head, restore_source_history
 from .releases import read_release_index
 from .scope_package import make_package
 from .verify import PagesVerificationError, read_build_plan
@@ -40,6 +40,7 @@ def render_scope(*, repo: Path, build_root: Path, destination: Path,
     if (plan["namespace"] != scope or plan.get("source_ref") != scope
             or not isinstance(source, str) or not re.fullmatch(r"[0-9a-f]{40}", source)):
         raise PagesVerificationError("generated source identity differs from requested scope")
+    restore_source_history(repo, renderer)
     if _git(repo, "cat-file", "-e", source + "^{commit}", check=False).returncode:
         _git(repo, "fetch", "--no-tags", "origin", source)
     if _git(repo, "merge-base", "--is-ancestor", source, renderer, check=False).returncode:

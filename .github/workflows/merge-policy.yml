@@ -1,4 +1,5 @@
 name: Merge policy
+# Maintainer-authorized source integration. See docs/ci.md and modules/merge-policy.
 
 on:
   issue_comment:
@@ -23,6 +24,11 @@ jobs:
     steps:
       - name: Check out policy source
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v7

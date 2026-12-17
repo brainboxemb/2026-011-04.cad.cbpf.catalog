@@ -23,15 +23,11 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #501 / Change 0200: organize the MFT into real nested Work surface, Support frame and Fence assemblies; retain the sliding stop hierarchy, 24 physical parts, original world poses, four edit checks and exploded view. Add three standalone targets. Verify that only shared reusable models appear separately under Components. Wait for Change 0199 permanent DEV acceptance before merging this candidate.
+- #538 / Change 0205: audit workflow ownership and documentation, restore exact targeted Pages source history, avoid unnecessary fallback downloads, then simplify remaining CI and release policy. Preserve the independent publication architecture and all acceptance gates. Keep EXP compatibility separate and do not mix with MFT geometry.
 
-- #492 / Change 0199: simplify the catalog's public model descriptions and show only a compact design license from model.yml near the file links. Keep software license terms in the repository. Review the complete catalog metadata and background text, preserve all independent verification and CAD source, and use normal Pages acceptance and promotion.
+- #488 / #501: the MFT concept is published on DEV and MAIN (Changes 0178, 0192–0193). Remaining physical work is fit, fastening, longitudinal fence retention and actual blade clearance. CBPF #413 retains the separate true post-fold trim capability request. No manufacturing approval.
 
-- #501 / Changes 0192–0193: maintainer requested DEV and MAIN integration on 2026-12-16. Refresh #502 without changing its qualified MFT model tree. Change 0189 and independent TEST publication are accepted on MAIN. Run exact full candidate, permanent DEV and normal MAIN checks; publish all 20 family targets. Keep Concept/Low and physical prototype limitations.
-
-- #488 / Change 0178: supported PETG left rail joint accepted for continued concept work; review the 1000 mm fence with 800/200 mm height split, taped 250 mm cap, three rear hooks and square-nut stop on TEST. Keep steel and cap 5 mm inside the modeled guide edge. The equivalent developed blank passes all seven affected full CI variants and exact independent geometry comparison; true post-fold trim remains open in CBPF #413. Separate end keepers removed at maintainer request; verify longitudinal slip at the three hook connections, actual blade clearance, print fit and fasteners. Catalog integration of the existing concept is approved in #502; these physical checks remain open.
-
-- #492 / Change 0191: automatic release delivery is accepted on MAIN (#513). Present the scoped license policy from the exact selected model source on pages and in new release manifests. Change 0191 merged DEV via #527; ordinary DEV 49767802094, independent DEV 49767818686 and Pages deployment 49769001473 passed. Promote with the next accepted MFT delivery. First selected production version remains an owner decision.
+- #492: concise model descriptions and model-local license labels are published on DEV and MAIN (Change 0199). The release mechanism and repository license policy are accepted on MAIN. The first production model and version require an owner decision. Audit its third-party provenance before release.
 
 - #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
 
