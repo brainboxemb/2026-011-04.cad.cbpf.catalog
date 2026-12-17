@@ -80,3 +80,20 @@ Real candidate results before the evidence-inventory refactor:
 For the last two renderer jobs, the exact SHA fetch took 0.62 and 0.85 s; the targeted ancestry retrieval took 0.66 and 0.77 s. The previous all-refs TEST fetch measured 26.85 s. These are actual individual stages on different candidate runners, not a paired benchmark or a complete publication speedup. The successful TEST path must still be exercised with a real CAD artifact.
 
 The next exact-head check uses the unchanged active Bolted Flange as a small diagnostic. It runs the CI and Pages suites and one full CAD variant. The TEST package verifies the new evidence upload paths, exact renderer, and skipped fallback checkouts. No CAD source changes or permanent model release is requested. Once measured, the work request can return to module-only tests. Failed-generation fallback and permanent acceptance remain separate checks; EXP has not been changed.
+
+## Live failure diagnostic — draft only
+
+The successful diagnostic run 50010601637 published the Bolted Flange from
+`b31e844d2d19939f1baffba583e07a7cc3878c34`. The current TEST receipt and plan
+confirm that exact source and current preview. All 219 CI and 131 Pages tests
+passed. Both fallback checkouts were skipped.
+
+To exercise R3 end to end, intentionally stop only the selected Bolted Flange
+before CAD generation with a temporary explicit RuntimeError in its entry file.
+Keep this PR a draft. Expect CI failure and a successful Pages review, with both
+fallback checkouts executed. The published review must identify the new renderer
+but retain the preceding successful CAD source and mark the preview stale.
+Compare the published CAD artifact bytes with the original. No permanent scope
+may be changed by this experiment. Restore the exact original model file before
+requesting review and return build.yml to module-only verification. This is a
+temporary failure injection, not a model change or new production feature.
