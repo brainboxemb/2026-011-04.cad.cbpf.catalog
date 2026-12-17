@@ -320,7 +320,8 @@ class SiteContractTests(unittest.TestCase):
         checkouts = [s for s in steps if s.get("uses") == "actions/checkout@v7"]
         self.assertEqual(len(checkouts), 2)
         self.assertEqual(checkouts[0]["with"]["ref"], "${{ github.sha }}")
-        self.assertEqual(checkouts[0]["with"]["fetch-depth"], 0)
+        self.assertEqual(checkouts[0]["with"]["fetch-depth"], 1)
+        self.assertFalse(checkouts[0]["with"]["fetch-tags"])
         self.assertFalse(checkouts[0]["with"]["persist-credentials"])
         self.assertEqual(checkouts[1]["with"]["path"], "build/generated")
         self.assertEqual(checkouts[1]["with"]["ref"], "build")
@@ -345,6 +346,10 @@ class SiteContractTests(unittest.TestCase):
         self.assertNotIn('"${{ github.base_ref }}" = "exp"', workflow)
         self.assertNotIn("prepared-build/exp/build-plan.json", workflow)
         self.assertIn("cad_model_ci.workflow pages-route", workflow)
+        checkout = next(s["with"] for s in yaml.safe_load(workflow)["jobs"]["verify"]["steps"]
+                        if s.get("uses") == "actions/checkout@v7")
+        self.assertEqual(checkout["fetch-depth"], 1)
+        self.assertFalse(checkout["fetch-tags"])
         self.assertIn(' --scope "${{ steps.candidate.outputs.scope }}"', 
                       next(s["run"] for s in yaml.safe_load(workflow)["jobs"]["verify"]["steps"]
                            if s.get("name") == "Verify matching durable scope"))

@@ -159,7 +159,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
+          fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - name: Download exact candidate CAD output
@@ -168,7 +169,23 @@ jobs:
           name: cad-review-output-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/test
 
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - run: python -m pip install PyYAML==6.0.2
+
+      - name: Check whether previous CAD output is needed
+        id: fallback
+        env:
+          PYTHONPATH: modules/pages/src:modules/build/src
+          RENDERER: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          python -m cad_model_pages.review_fallback
+          --candidate build/test --renderer "$RENDERER" >> "$GITHUB_OUTPUT"
+
       - name: Check out accepted DEV fallback
+        if: steps.fallback.outputs.required == 'true'
         uses: actions/checkout@v7
         with:
           ref: build
@@ -178,6 +195,7 @@ jobs:
           persist-credentials: false
 
       - name: Check out previous preview of this review only
+        if: steps.fallback.outputs.required == 'true'
         uses: actions/checkout@v7
         with:
           ref: gh-pages
@@ -185,12 +203,6 @@ jobs:
           sparse-checkout: test/pr-${{ github.event.pull_request.number }}
           fetch-depth: 1
           persist-credentials: false
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - run: python -m pip install PyYAML==6.0.2
 
       - uses: peaceiris/actions-hugo@v3
         with:

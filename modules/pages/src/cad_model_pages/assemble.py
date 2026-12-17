@@ -9,7 +9,7 @@ import tempfile
 from time import perf_counter
 
 from .build import build, build_checkout_commit
-from .history import git_head
+from .history import git_head, restore_source_history
 from .releases import read_release_index
 from .verify import PUBLIC_SCOPES, PagesVerificationError, read_durable_scope, read_durable_scopes
 
@@ -56,6 +56,8 @@ def assemble(*, repo: Path, build_root: Path, destination: Path, base_url: str,
     for scope in scopes:
         if build_checkout_commit(build_root / scope) != build_commit:
             raise PagesVerificationError("generated build checkout moved before assembly")
+
+    restore_source_history(repo, renderer_commit)
 
     # Fetch only a historical source absent from the existing repository.
     # This never writes to the remote. Resolve all sources before rendering.

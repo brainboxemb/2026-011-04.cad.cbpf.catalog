@@ -80,6 +80,16 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertIn("github.base_ref == 'dev'", review["if"])
         self.assertIn("cad_model_pages.scope_review", str(review["steps"]))
         self.assertNotIn("cad_model_pages.scope_publish", str(review["steps"]))
+        checkouts = [s for s in review["steps"] if s.get("uses") == "actions/checkout@v7"]
+        self.assertEqual(checkouts[0]["with"]["ref"], "${{ github.event.pull_request.head.sha }}")
+        self.assertEqual(checkouts[0]["with"]["fetch-depth"], 1)
+        self.assertFalse(checkouts[0]["with"]["fetch-tags"])
+        self.assertFalse(checkouts[0]["with"]["persist-credentials"])
+        for checkout in checkouts[1:]:
+            self.assertEqual(checkout["if"], "steps.fallback.outputs.required == 'true'")
+            self.assertEqual(checkout["with"]["fetch-depth"], 1)
+        fallback = next(s for s in review["steps"] if s.get("id") == "fallback")
+        self.assertIn("cad_model_pages.review_fallback", fallback["run"])
         self.assertEqual(jobs["verify"]["outputs"]["test_enabled"],
                          "${{ steps.test-output.outputs.enabled }}")
         upload = next(s for s in review["steps"] if s.get("name") == "Upload static Pages package")
