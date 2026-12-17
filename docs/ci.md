@@ -415,3 +415,7 @@ A confirmed **Release CAD model** request on MAIN publishes the verified package
 ## Model license and attribution
 
 `LICENSE.md` records the approved scope: CC BY-NC-SA 4.0 for original catalog-owned designs, and MIT for repository-owned Python infrastructure. `LICENSE.policy.json` summarizes that notice for Pages and new release manifests. The model page reads the policy from its exact source revision and links to the original source and official terms. New packages retain both files and record the same policy under `licensing` in `manifest.json`. Historical sources without the policy remain unlabelled by this mechanism. Third-party rights and specific applicable notices remain unchanged; the policy does not certify third-party provenance.
+
+### Trusted writer build-history proof
+
+The static writer retrieves the current gh-pages tree at depth 1 with all of its blobs. Source history remains unfiltered. For the generated build history it requests `--filter=blob:none` without truncating commits; Git retrieves the exact `build-plan.json` blob on demand. The ancestor, same-scope tree and plan digest checks are unchanged. Git's persisted remote filter is explicitly disabled for every subsequent unfiltered fetch. An unsupported filter is logged and falls back to the full transfer; it does not waive proof. Each fetch and plan read reports elapsed time. The writer never checks out CAD source or generated build content.

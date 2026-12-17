@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Design; read-only candidate |
+| Status | Implemented; candidate verification open |
 | Author | ChatGPT, at maintainer request |
 | Decision | Blob-filter only the build history in trusted Pages publication |
 | Issue | [#547](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/547) |
@@ -46,3 +46,7 @@ This is a local feasibility result, not live performance evidence.
 - [ ] All Pages tests and read-only candidate render.
 - [ ] Permanent DEV and MAIN acceptance.
 - [ ] Actual build proof fetch timing, plan retrieval and publication receipt.
+
+## Implementation checkpoint
+
+The existing fetch helper requests blob:none only for the build ancestry and explicit no-filter for other fetches. No depth is applied to source or build proof. The exact plan read is timed separately after its hash is verified. Added four real-Git checks: unrelated CAD object remains missing before/after push, unfiltered current Pages objects after a filtered fetch, unsupported filter full-transfer fallback, and refusal of a wrong plan digest. Existing concurrency, ordering, source and scope movement tests now run against a filter-enabled remote.
