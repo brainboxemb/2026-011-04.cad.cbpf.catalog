@@ -153,6 +153,7 @@ ordering or fast-forward push checks. No target is claimed for a future change.
   failed publication attempt and the correct freshness outcome; the new
   EXP source was subsequently built, rendered and published successfully.
   It was not retried with a weakened check.
+- The first retrospective PR inherited a mismatched work request and therefore selected the full catalog. Corrected its branch-specific work request to CI tests only, with no CAD tasks. The previous PR run is superseded by the existing concurrency guard. This is a work-selection correction, not an infrastructure or model-source change.
 - Actual CI and Pages log timestamps on 2026-12-17 show the first sampled
   checkout at 07:45 UTC, live successful review at 08:31 UTC, final failed
   diagnostic at 17:26 UTC, DEV ordinary acceptance at 17:35 UTC, independent
