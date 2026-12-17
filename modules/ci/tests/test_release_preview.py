@@ -57,6 +57,36 @@ class PreviewIdentityTests(unittest.TestCase):
         self.assertEqual(self.git("show-ref"), refs)
         self.assertEqual(self.git("status", "--porcelain"), "")
 
+    def test_shallow_main_restores_exact_build_history_without_other_refs(self):
+        (self.repo / "dev").mkdir()
+        (self.repo / "dev/output").write_text("unrelated sibling scope")
+        self.commit("dev output")
+        self.git("push", "origin", "build")
+        self.git("switch", "--orphan", "gh-pages")
+        (self.repo / "page").write_text("unrelated website")
+        other = self.commit("website")
+        self.git("push", "origin", "gh-pages")
+        shallow = self.root / "shallow"
+        shallow.mkdir()
+
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(shallow), *args],
+                                           stderr=subprocess.STDOUT).decode().strip()
+
+        git("init")
+        git("remote", "add", "origin", (self.root / "remote.git").as_uri())
+        git("fetch", "--depth=1", "--no-tags", "origin", self.main)
+        git("checkout", "--detach", self.main)
+        self.assertEqual(git("rev-parse", "--is-shallow-repository"), "true")
+        selected = resolve_main(shallow, self.main)
+        self.assertEqual(selected[:2], (self.main, self.build))
+        self.assertEqual(git("rev-parse", "--is-shallow-repository"), "false")
+        self.assertEqual(git("rev-parse", "HEAD"), self.main)
+        self.assertNotEqual(subprocess.run(
+            ["git", "-C", str(shallow), "cat-file", "-e", other+"^{commit}"],
+            capture_output=True).returncode, 0)
+        self.assertEqual(git("for-each-ref", "--format=%(refname)"), "")
+
     def test_changed_main_scope_refuses_original_preview(self):
         initial = resolve_main(self.repo, self.main)
         (self.repo / "main/output").write_text("changed")
@@ -128,7 +158,10 @@ class PreviewWorkflowTests(unittest.TestCase):
                           "github.actor == github.repository_owner",
                           "github.triggering_actor == github.repository_owner"):
             self.assertIn(condition, job["if"])
-        self.assertIn("cad_model_ci.release_preview", str(job["steps"]))
+        self.assertIn("cad_model_ci.release_workflow preview", str(job["steps"]))
+        self.assertEqual(job["steps"][0]["with"]["fetch-depth"], 1)
+        self.assertFalse(job["steps"][0]["with"]["fetch-tags"])
+        self.assertFalse(job["steps"][0]["with"]["persist-credentials"])
         self.assertIn("actions/upload-artifact", str(job["steps"]))
 
     def test_stable_release_workflow_is_manual_confirmed_and_owner_only(self):
@@ -154,9 +187,13 @@ class PreviewWorkflowTests(unittest.TestCase):
                           "inputs.confirm == true"):
                 self.assertIn(guard, job["if"])
             self.assertEqual(job["steps"][0]["with"]["ref"], "${{ github.sha }}")
-        self.assertIn("--prepare", str(preflight["steps"]))
-        self.assertNotIn("--publish", str(preflight["steps"]))
-        self.assertIn("--publish", str(publish["steps"]))
+        self.assertIn("cad_model_ci.release_workflow preflight", str(preflight["steps"]))
+        self.assertNotIn("cad_model_ci.release_workflow publish", str(preflight["steps"]))
+        self.assertIn("cad_model_ci.release_workflow publish", str(publish["steps"]))
+        for job in (preflight, publish):
+            self.assertEqual(job["steps"][0]["with"]["fetch-depth"], 1)
+            self.assertFalse(job["steps"][0]["with"]["fetch-tags"])
+        self.assertFalse(preflight["steps"][0]["with"]["persist-credentials"])
         self.assertIn("needs.preflight.outputs.source", str(publish["steps"]))
         self.assertIn("needs.preflight.outputs.build", str(publish["steps"]))
         distribution = workflow["jobs"]["distribute"]
@@ -164,7 +201,9 @@ class PreviewWorkflowTests(unittest.TestCase):
         self.assertIn("needs.publish.result == 'success'", distribution["if"])
         self.assertEqual(distribution["permissions"], {"contents": "write"})
         self.assertIn("needs.publish.outputs.commit", str(distribution["steps"]))
-        self.assertIn("--expected-release", str(distribution["steps"]))
+        self.assertIn("cad_model_ci.release_workflow distribute-published", str(distribution["steps"]))
+        self.assertEqual(distribution["steps"][0]["with"]["fetch-depth"], 1)
+        self.assertFalse(distribution["steps"][0]["with"]["fetch-tags"])
         self.assertIn("steps.publish.outputs.commit", publish["outputs"]["commit"])
         refresh = workflow["jobs"]["refresh-pages"]
         self.assertEqual(refresh["needs"], "distribute")

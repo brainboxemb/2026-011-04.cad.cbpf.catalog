@@ -1,4 +1,5 @@
 name: Pages publication
+# Trusted MAIN static package writer and TEST reconciliation. See docs/ci.md and modules/pages.
 # The default branch is the only writer. Producers supply static packages.
 on:
   workflow_run:
@@ -49,6 +50,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
 
       - uses: actions/setup-python@v7
         with:
@@ -94,6 +97,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
 
       - uses: actions/setup-python@v7
         with:

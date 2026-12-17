@@ -13,6 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from cad_model_build.release import ReleaseError, _git, file_inventory
 
+from .history import HistoryError, require_exact_history
 from .release import assemble_main_release
 
 
@@ -30,11 +31,11 @@ def _remote_tips(repo):
 
 
 def _fetch_commits(repo, *commits):
-    # Fetch objects without updating tracking refs or the working tree.
-    _git(repo, "fetch", "--no-tags", "--no-write-fetch-head",
-         "--no-recurse-submodules", "--refmap=", "origin", *commits)
-    if _git(repo, "rev-parse", "--is-shallow-repository").strip() != b"false":
-        raise ReleaseError("release preview requires complete Git history")
+    # The release proof needs the exact MAIN and build ancestries only.
+    try:
+        require_exact_history(repo, *commits)
+    except HistoryError as exc:
+        raise ReleaseError("release preview requires exact complete Git history") from exc
 
 
 def _scope_tree(repo, sha):

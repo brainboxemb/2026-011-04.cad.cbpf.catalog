@@ -150,3 +150,7 @@ Implementation detail: four R2 outline corners (two lower upright corners and tw
 ### Review presentation checkpoint
 
 Run 50112826925 passed all nine full variants and the three stock edits. The published TEST receipt and all nine current previews match d6f2c178e14f9ef88516747e2d10070c7991f3b7. Actual rear part and installed render were inspected. The previous front camera hid the T-stop behind the guide; change only that camera to a closer, lower mirrored rear-side view. Preserve all CAD source, dimensions, hole positions, contracts and STL targets. Visual review and physical saw clearance remain open.
+
+### Review branch synchronization
+
+The presentation-only camera candidate `a534d4e53b5fc50a5a20e1292827feb08e63a8d3` became unmergeable after DEV infrastructure integration and the i006 plan update. Synchronize only this temporary review branch with exact DEV `411fc82994ad3b4c6b4bafa6f93e49465bec385b`, preserving its MFT owner tree and build.yml request byte-for-byte. Resolve the change index and plan by retaining both accepted infrastructure and the MFT record. This does not integrate the MFT into DEV or MAIN. The normal /merge policy remains the only final integration route. Reverify the nine requested targets with the current independent renderer.

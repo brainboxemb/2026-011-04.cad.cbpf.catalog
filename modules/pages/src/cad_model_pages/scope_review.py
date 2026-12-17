@@ -10,7 +10,7 @@ import shutil
 import tempfile
 
 from .build import build
-from .history import git_head
+from .history import git_head, restore_source_history
 from .scope_package import RECEIPT, destination_parts, make_package
 from .verify import PagesVerificationError
 
@@ -143,6 +143,7 @@ def render_review(*, repo: Path, candidate: Path, destination: Path, review: int
     if plan.get("source_sha") != renderer:
         raise PagesVerificationError("TEST requires its exact source renderer")
     results = require_test_review(candidate, plan)
+    restore_source_history(repo, renderer)
     if previous is not None and (previous / "build-plan.json").is_file():
         receipt = json.loads((previous.parent / RECEIPT).read_text(encoding="utf-8"))
         identity = receipt["identity"]
@@ -173,6 +174,32 @@ def render_review(*, repo: Path, candidate: Path, destination: Path, review: int
     print(f"TEST PR {review}: {len(manifest['files'])} static files; exact source {renderer}",
           flush=True)
     return manifest
+
+
+def needs_fallback(plan: dict, results: dict) -> bool:
+    """Only public variants without a current preview require old CAD files."""
+    selected = _rows(plan)
+    if set(results) != set(selected):
+        raise PagesVerificationError("review results do not cover the candidate plan")
+    return any(not row.get("qualification_only", False)
+               and results[variant].get("build_status") != "passed"
+               for variant, row in selected.items())
+
+
+def fallback_main(argv=None):
+    """Emit the GitHub output from independently validated candidate evidence."""
+    from cad_model_build.test_preview import require_test_review
+
+    parser = argparse.ArgumentParser(description="Determine whether TEST needs earlier CAD files.")
+    parser.add_argument("--candidate", type=Path, required=True)
+    parser.add_argument("--renderer", required=True)
+    args = parser.parse_args(argv)
+    plan = _read_plan(args.candidate)
+    if plan.get("source_sha") != args.renderer or git_head(Path.cwd()) != args.renderer:
+        raise PagesVerificationError("TEST requires its exact source renderer")
+    results = require_test_review(args.candidate, plan)
+    print("required=" + str(needs_fallback(plan, results)).lower())
+    return 0
 
 
 def main(argv=None):

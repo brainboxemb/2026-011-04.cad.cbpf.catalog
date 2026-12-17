@@ -1,4 +1,5 @@
 name: Independent Pages candidate
+# Read-only independent renderer diagnostic; no publication. See docs/ci.md and modules/pages.
 
 on:
   pull_request:
@@ -19,7 +20,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
+          fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - name: Check out only durable DEV scope
@@ -30,6 +32,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: dev
           persist-credentials: false
+          fetch-tags: false
 
       - uses: actions/setup-python@v7
         with:
@@ -62,32 +65,3 @@ jobs:
           path: build/pages/independent-dev/
           if-no-files-found: error
 
-  receiver:
-    name: Verify the actual TEST artifact without publishing
-    # The integration pilot explicitly requests TEST; ordinary Pages PRs need not.
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'issue/514-pages-integration'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: read
-      pull-requests: read
-    steps:
-      - name: Check out candidate receiver
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Authenticate and verify actual ordinary CI package
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: modules/pages/src
-          REVIEW: ${{ github.event.pull_request.number }}
-          RENDERER: ${{ github.event.pull_request.head.sha }}
-        run: >-
-          python -m cad_model_pages.scope_receiver_pilot
-          --repository "$GITHUB_REPOSITORY" --renderer "$RENDERER" --review "$REVIEW"

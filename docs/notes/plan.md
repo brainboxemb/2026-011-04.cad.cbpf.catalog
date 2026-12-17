@@ -14,7 +14,7 @@ The complete inventory and ordinary DEV build publication are restored.
 Promotion #385 and Change 0115 restored the stable renderer, exact-source
 dispatcher and automatic DEV Pages dispatch. Permanent ordinary and independent
 qualification and generated site provenance are accepted; #178 and #378
-closed. The isolated EXP route is also restored (#383, Changes 0116 on EXP and 0117 on DEV); EXP retains one active Bolted Flange at S121 and its historical parent. MAIN/DEV/TEST trees were unchanged by the EXP publication. Rolling TEST authorization remains separate.
+closed. The isolated EXP route is also restored (#383, Changes 0116 on EXP and 0117 on DEV); EXP retains one active Bolted Flange at S121 and its historical parent. MAIN/DEV/TEST trees were unchanged by the EXP publication. Independent TEST publication uses the exact DEV review renderer and trusted MAIN writer. Changes 0205/0206 are accepted on DEV, MAIN and EXP; see [i006 review](../dhf/history/reviews/i006-workflow-architecture.md).
 The accepted S128 qualification and owner reviews are recorded in the
 [accepted reviews](../dhf/history/reviews/README.md) and numbered change records.
 Continue the source-first #133 review using the mandatory Forge model-authoring
@@ -23,7 +23,9 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #535 / Change 0204: review three straight wooden boards, a rear-screw sliding stop and two flat sideways T guide stops. Keep the VIDGA candidate #536 as historical experiment evidence; do not integrate it. Confirm TEST, physical screw fit, full stop travel and actual saw guide clearance before permanent integration.
+- #544 / Change 0207: fetch only the current gh-pages tip in the trusted static publisher and TEST reconciliation. Retain source/build ancestry, sibling proof and non-forced push; measure each retrieval. Focused Pages candidate, then normal DEV and MAIN acceptance.
+
+- #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. Keep the VIDGA candidate #536 as historical experiment evidence; do not integrate it. No geometry change or integration implied by i006.
 
 - #488 / #501: the MFT concept is published on DEV and MAIN (Changes 0178, 0192–0193). Remaining physical work is fit, fastening, longitudinal fence retention and actual blade clearance. CBPF #413 retains the separate true post-fold trim capability request. No manufacturing approval.
 
