@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #538 / Change 0205: audit workflow ownership and documentation, restore exact targeted Pages source history, avoid unnecessary fallback downloads, then simplify remaining CI and release policy. Preserve the independent publication architecture and all acceptance gates. Keep EXP compatibility separate and do not mix with MFT geometry.
+
 - #488 / #501: the MFT concept is published on DEV and MAIN (Changes 0178, 0192–0193). Remaining physical work is fit, fastening, longitudinal fence retention and actual blade clearance. CBPF #413 retains the separate true post-fold trim capability request. No manufacturing approval.
 
 - #492: concise model descriptions and model-local license labels are published on DEV and MAIN (Change 0199). The release mechanism and repository license policy are accepted on MAIN. The first production model and version require an owner decision. Audit its third-party provenance before release.

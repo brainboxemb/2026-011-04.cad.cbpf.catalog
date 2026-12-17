@@ -9,6 +9,7 @@ import re
 import subprocess
 
 from .config import load_build, load_project
+from .history import require_exact_history
 from cad_model_build.plan import source_sha
 
 
@@ -35,6 +36,32 @@ def require_permanent_source(repo: Path, *, branch: str, event_sha: str,
     if remote != [expected, ref]:
         raise ValueError(f"permanent source ref moved or is stale: {branch}, expected {expected}")
     print(f"Verified permanent source: {branch} {expected}", flush=True)
+
+
+def prepare_source_history(repo: Path, source: str) -> None:
+    """Preserve the immutable checkout while retrieving its ancestry."""
+    if not re.fullmatch(r"[0-9a-f]{40}", source) or source_sha(repo) != source:
+        raise ValueError("checked-out source does not match workflow revision")
+    require_exact_history(repo, source)
+
+
+def require_qualified_source(repo: Path, *, branch: str, source: str,
+                             dispatch_sha: str) -> str:
+    """Prove that the requested immutable source was in the dispatched DEV history."""
+    project = load_project(repo)
+    if branch != project.development_branch:
+        raise ValueError("qualification requires the configured development branch")
+    if not all(re.fullmatch(r"[0-9a-f]{40}", sha) for sha in (source, dispatch_sha)):
+        raise ValueError("qualification requires exact source and dispatch SHAs")
+    if source_sha(repo) != source:
+        raise ValueError("qualified source differs from checkout")
+    require_exact_history(repo, source, dispatch_sha)
+    result = subprocess.run(
+        ["git", "-C", str(repo), "merge-base", "--is-ancestor", source, dispatch_sha],
+        capture_output=True)
+    if result.returncode:
+        raise ValueError("qualified source is not an ancestor of dispatched DEV")
+    return f"Qualified source: `{source}`\nDispatch ref head: `{dispatch_sha}`\n"
 
 
 def test_output(repo: Path, branch: str) -> dict[str, str]:
@@ -128,7 +155,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("test-output", "pages-route",
                                             "rolling-source", "qualification-summary",
-                                            "permanent-source", "dispatch-pages"))
+                                            "permanent-source", "source-history",
+                                            "qualified-source", "dispatch-pages"))
     parser.add_argument("--sha")
     args = parser.parse_args(argv)
     repo = Path.cwd()
@@ -137,10 +165,19 @@ def main(argv=None):
         for ref in pages_dispatch_refs(repo, os.environ["GITHUB_REF_NAME"]):
             subprocess.run(["gh", "workflow", "run", "pages.yml", "--ref", ref], check=True)
         return
+    if args.command == "source-history":
+        prepare_source_history(repo, args.sha or "")
+        return
+    if args.command == "qualified-source":
+        print(require_qualified_source(repo, branch=os.environ["GITHUB_REF_NAME"],
+                                       source=args.sha or "", dispatch_sha=os.environ["GITHUB_SHA"]),
+              end="")
+        return
     if args.command == "permanent-source":
         require_permanent_source(repo, branch=os.environ["GITHUB_REF_NAME"],
                                  event_sha=os.environ["GITHUB_SHA"],
                                  requested_sha=args.sha or "")
+        prepare_source_history(repo, os.environ["GITHUB_SHA"])
         return
     if args.command == "test-output":
         outputs = test_output(repo, branch)

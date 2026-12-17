@@ -187,7 +187,9 @@ class DistributionWorkflowTests(unittest.TestCase):
                       "github.actor == github.repository_owner",
                       "github.triggering_actor == github.repository_owner", "inputs.confirm == true"):
             self.assertIn(guard, job["if"])
-        self.assertIn("cad_model_ci.release_distribution", str(job["steps"]))
+        self.assertIn("cad_model_ci.release_workflow distribute", str(job["steps"]))
+        self.assertEqual(job["steps"][0]["with"]["fetch-depth"], 1)
+        self.assertFalse(job["steps"][0]["with"]["fetch-tags"])
         self.assertNotIn("cad_model_ci.release_publish", str(job["steps"]))
         refresh = workflow["jobs"]["refresh-pages"]
         self.assertEqual(refresh["needs"], "distribute")

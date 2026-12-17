@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cad_model_pages.scope_review import prepare_review
+from cad_model_pages.scope_review import needs_fallback, prepare_review
 from cad_model_pages.verify import PagesVerificationError
 
 
@@ -47,6 +47,19 @@ class ReviewProducerTests(unittest.TestCase):
                    for variant in ("new", "old", "missing", "internal")}
         return dict(candidate=self.candidate, target=self.target, results=results,
                     run=self.run, baseline=self.baseline, previous=self.previous)
+
+    def test_fallback_only_for_missing_public_preview(self):
+        plan = json.loads((self.candidate / "build-plan.json").read_text())
+        results = self.args()["results"]
+        self.assertTrue(needs_fallback(plan, results))
+        for variant in ("old", "missing"):
+            results[variant]["build_status"] = "passed"
+        results["internal"]["build_status"] = "failed"
+        # The new variant has failed verification, but its preview exists.
+        self.assertFalse(needs_fallback(plan, results))
+        del results["new"]
+        with self.assertRaises(PagesVerificationError):
+            needs_fallback(plan, results)
 
     def test_selected_current_stale_unavailable_and_exact_pins(self):
         plan = prepare_review(**self.args())

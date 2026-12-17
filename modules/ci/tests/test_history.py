@@ -6,7 +6,8 @@ from unittest.mock import patch
 
 import yaml
 
-from cad_model_ci.history import changed_paths, last_successful_dev_sha, toolchain_pin_update
+from cad_model_ci.history import (HistoryError, changed_paths, last_successful_dev_sha,
+                                  require_exact_history, toolchain_pin_update)
 
 
 class HistoryTests(unittest.TestCase):
@@ -169,6 +170,52 @@ class HistoryTests(unittest.TestCase):
         show.assert_not_called()
         show.side_effect = subprocess.CalledProcessError(1, ["git"])
         self.assertFalse(toolchain_pin_update(".", "old", "new", ("ci.yml",)))
+
+class ExactHistoryTests(unittest.TestCase):
+    def test_shallow_source_and_later_dispatch_restore_only_needed_ancestry(self):
+        def git(repo, *args):
+            return subprocess.check_output(["git", "-C", str(repo), *args],
+                                           text=True, stderr=subprocess.DEVNULL).strip()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            origin, shallow = root / "origin", root / "shallow"
+            origin.mkdir()
+            shallow.mkdir()
+            git(origin, "init", "-b", "dev")
+            git(origin, "config", "user.name", "Test")
+            git(origin, "config", "user.email", "test@example.invalid")
+            (origin / "source").write_text("baseline")
+            git(origin, "add", ".")
+            git(origin, "commit", "-m", "baseline")
+            baseline = git(origin, "rev-parse", "HEAD")
+            (origin / "source").write_text("qualified")
+            git(origin, "commit", "-am", "qualified")
+            source = git(origin, "rev-parse", "HEAD")
+            (origin / "source").write_text("dispatch")
+            git(origin, "commit", "-am", "dispatch")
+            dispatch = git(origin, "rev-parse", "HEAD")
+            git(origin, "checkout", "-b", "generated", baseline)
+            (origin / "generated").write_text("unrelated")
+            git(origin, "add", ".")
+            git(origin, "commit", "-m", "generated")
+            unrelated = git(origin, "rev-parse", "HEAD")
+            git(shallow, "init")
+            git(shallow, "remote", "add", "origin", origin.as_uri())
+            git(shallow, "fetch", "--depth=1", "--no-tags", "origin", source)
+            git(shallow, "checkout", "--detach", source)
+            require_exact_history(shallow, source, dispatch)
+            self.assertEqual(git(shallow, "rev-parse", "HEAD"), source)
+            self.assertEqual(git(shallow, "rev-parse", "--is-shallow-repository"), "false")
+            self.assertEqual(changed_paths(shallow, baseline, source), ("source",))
+            git(shallow, "merge-base", "--is-ancestor", source, dispatch)
+            self.assertNotEqual(subprocess.run(
+                ["git", "-C", str(shallow), "cat-file", "-e", unrelated+"^{commit}"],
+                capture_output=True).returncode, 0)
+            self.assertEqual(git(shallow, "for-each-ref", "--format=%(refname)"), "")
+            require_exact_history(shallow, source)
+            with self.assertRaises(HistoryError):
+                require_exact_history(shallow, "dev")
 
 
 if __name__ == "__main__":

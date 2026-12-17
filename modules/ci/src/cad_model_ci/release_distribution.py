@@ -11,6 +11,7 @@ import tempfile
 
 from cad_model_build.release import GitSnapshot, ReleaseError, _git, file_inventory, require_version
 from cad_model_build.release_publish import _check_remote, _ensure_commit, _remote_tip
+from .history import HistoryError, require_exact_history
 from .release_preview import write_zip
 
 
@@ -27,7 +28,10 @@ def resolve_package(repo, owner, version):
     tip = _remote_tip(repo)
     if tip is None:
         raise ReleaseError("no published stable release branch")
-    _ensure_commit(repo, tip)
+    try:
+        require_exact_history(repo, tip)
+    except HistoryError as exc:
+        raise ReleaseError("release distribution requires exact complete Git history") from exc
     commits = _git(repo, "log", "--first-parent", "--full-history", "--format=%H",
                    tip, "--", prefix).decode().splitlines()
     if len(commits) != 1:
@@ -185,6 +189,15 @@ def distribute(*, repo, owner, version, service, expected_release=None):
         return {"commit": commit, "tag": tag, "asset": archive.name}
 
 
+def github_service(repo, repository):
+    """Bind the API destination to the same repository as Git origin."""
+    service = GitHubReleaseService(repository)
+    origin = _git(repo, "remote", "get-url", "origin").decode().strip()
+    if origin.removesuffix(".git").casefold() != f"https://github.com/{repository}".casefold():
+        raise ReleaseError("GitHub release repository does not match origin")
+    return service
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
@@ -193,10 +206,7 @@ def main(argv=None):
     parser.add_argument("--version", required=True)
     parser.add_argument("--expected-release")
     args = parser.parse_args(argv)
-    service = GitHubReleaseService(args.repository)
-    origin = _git(args.repo, "remote", "get-url", "origin").decode().strip()
-    if origin.removesuffix(".git").casefold() != f"https://github.com/{args.repository}".casefold():
-        raise ReleaseError("GitHub release repository does not match origin")
+    service = github_service(args.repo, args.repository)
     print(json.dumps(distribute(repo=args.repo, owner=args.owner,
                                 version=args.version, service=service,
                                 expected_release=args.expected_release), sort_keys=True))
