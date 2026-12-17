@@ -158,3 +158,5 @@ The presentation-only camera candidate `a534d4e53b5fc50a5a20e1292827feb08e63a8d3
 ### Unobstructed mounting views
 
 The previous close front installed camera still showed mostly the rail because the rail extends to Y=-400 mm while the mounting face is at Y=-303.5 mm. Preserve the existing geometry; the installed view uses the mirrored rear-side azimuth candidate. Add two close mounting views to the existing wooden-fence assembly variant, which contains no guide rail. This shows both T-stop mounting faces without removing any part from the installed CAD model. All original geometry sources, STL targets and independent verification contracts remain unchanged. Actual camera results require inspection before visual acceptance.
+
+The review branch is synchronized with DEV `817d6e96973021e77a83c81b9f8e920e36db098a` after Change 0208 integration. All 25 model-local blobs, including the new camera metadata, and the focused work request are preserved exactly. This does not integrate the MFT into DEV.
