@@ -527,6 +527,85 @@ class LocalGitPublicationTests(unittest.TestCase):
     def show(self, path):
         return self.git(self.remote, "show", f"refs/heads/build:{path}")
 
+    def test_writer_fetches_only_current_generated_tree(self):
+        # The source checkout has never fetched the generated branch.
+        # Put a unique blob on the remote, then remove it from the live tree.
+        retired = self.seed / "dev" / "retired.bin"
+        retired.write_bytes(b"retired CAD artifact" * 10000)
+        self.git(self.seed, "add", ".")
+        self.git(self.seed, "commit", "-m", "retired CAD artifact")
+        old = self.git(self.seed, "rev-parse", "HEAD")
+        blob = self.git(self.seed, "rev-parse", "HEAD:dev/retired.bin")
+        retired.unlink()
+        self.git(self.seed, "add", "-A")
+        self.git(self.seed, "commit", "-m", "remove old CAD artifact")
+        tip = self.git(self.seed, "rev-parse", "HEAD")
+        self.git(self.seed, "push", "origin", "build")
+        self.git(self.repo, "remote", "set-url", "origin", self.remote.as_uri())
+        before = self.trees()
+        self.materialize(self.repo / "build/dev", "dev", "dev", ("a",), "candidate")
+        commit = publish(repo=self.repo, namespace="dev", source_ref="dev",
+                         source_sha=self.sha)
+        for object_id in (old + "^{commit}", blob):
+            result = subprocess.run(
+                ["git", "--no-lazy-fetch", "-C", str(self.repo),
+                 "cat-file", "-e", object_id], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.git(self.repo, "rev-parse", "HEAD"), self.sha)
+        self.assertEqual(self.git(self.remote, "rev-parse", commit + "^"), tip)
+        self.git(self.remote, "merge-base", "--is-ancestor", old, commit)
+        self.assertEqual(self.show("dev/models/a/model.sc"), "candidate-a")
+        after = self.trees()
+        for scope in ("main", "exp", "test"):
+            self.assertEqual(before[scope], after[scope])
+
+    def test_confirmed_absent_build_branch_initializes_orphan(self):
+        self.git(self.seed, "push", "origin", ":build")
+        self.materialize(self.repo / "build/dev", "dev", "dev", ("a",), "candidate")
+        commit = publish(repo=self.repo, namespace="dev", source_ref="dev",
+                         source_sha=self.sha)
+        self.assertEqual(self.git(self.remote, "rev-list", "--count", commit), "1")
+        self.assertEqual(self.git(self.remote, "ls-tree", "--name-only", commit), "dev")
+        self.assertEqual(self.show("dev/models/a/model.sc"), "candidate-a")
+
+    def test_existing_build_branch_fetch_failure_does_not_initialize(self):
+        from cad_model_build import publish as publisher
+        self.materialize(self.repo / "build/dev", "dev", "dev", ("a",), "candidate")
+        before = self.git(self.remote, "rev-parse", "refs/heads/build")
+        original = publisher._run
+        commands = []
+
+        def fail_fetch(command, *, cwd, check=True):
+            commands.append(command)
+            if command[:2] == ["git", "fetch"]:
+                return subprocess.CompletedProcess(command, 1, "", "transport error")
+            return original(command, cwd=cwd, check=check)
+
+        with patch("cad_model_build.publish._run", side_effect=fail_fetch):
+            with self.assertRaisesRegex(PublishError, "could not fetch existing"):
+                publish(repo=self.repo, namespace="dev", source_ref="dev",
+                        source_sha=self.sha)
+        self.assertFalse(any(c[:2] == ["git", "switch"] for c in commands))
+        self.assertFalse(any(c[:2] == ["git", "push"] for c in commands))
+        self.assertEqual(self.git(self.remote, "rev-parse", "refs/heads/build"), before)
+
+    def test_staged_diff_error_is_not_treated_as_a_change(self):
+        from cad_model_build import publish as publisher
+        self.materialize(self.repo / "build/dev", "dev", "dev", ("a",), "candidate")
+        before = self.git(self.remote, "rev-parse", "refs/heads/build")
+        original = publisher._run
+
+        def fail_diff(command, *, cwd, check=True):
+            if command == ["git", "diff", "--cached", "--quiet"]:
+                return subprocess.CompletedProcess(command, 2, "", "diff error")
+            return original(command, cwd=cwd, check=check)
+
+        with patch("cad_model_build.publish._run", side_effect=fail_diff):
+            with self.assertRaisesRegex(PublishError, "cannot inspect staged"):
+                publish(repo=self.repo, namespace="dev", source_ref="dev",
+                        source_sha=self.sha)
+        self.assertEqual(self.git(self.remote, "rev-parse", "refs/heads/build"), before)
+
     def test_real_scope_updates_preserve_sibling_trees_and_source_refs(self):
         for namespace, source, ids, full in (
             ("dev", "dev", ("a",), False),

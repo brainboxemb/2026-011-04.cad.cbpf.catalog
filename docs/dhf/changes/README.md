@@ -242,3 +242,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Fetch only the current Pages tree for trusted writes | [0207-pages-writer-tip-checkout.md](0207-pages-writer-tip-checkout.md) |
 
 | Retrieve build ancestry without unrelated CAD blobs | [0208-pages-build-proof-filter.md](0208-pages-build-proof-filter.md) |
+
+| Retrieve the current generated tree for ordinary CAD publication | [0209-build-writer-tip-checkout.md](0209-build-writer-tip-checkout.md) |
