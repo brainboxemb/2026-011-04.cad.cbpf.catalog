@@ -2,21 +2,26 @@
 from cbpf import *
 from mft_wood_fence_parts import (
     MFTWoodFenceStrip, MFTWoodFenceStop, MFTWoodStopScrew,
-    MFTWoodRailBolt, MFTWoodRailNut, MFTWoodGuideSpacer, mounting_stations,
-    GUIDE_SHOULDER_LENGTH_MM, GUIDE_SHOULDER_HEIGHT_MM, SPACER_LENGTH_MM,
+    MFTWoodRailBolt, MFTWoodRailNut, MFTWoodGuideSupport, mounting_stations,
+    WoodStripStyle, GuideSupportSide, GUIDE_LOCATOR_WIDTH_MM,
+    GUIDE_SUPPORT_LENGTH_MM, STOP_WIDTH_MM, STRIP_THICKNESS_MM,
 )
 import mft_dimensions as d
 
 WOOD = Material("Wood (reference)", density_g_cm3=0.65, color="#C8985A")
-SPACER_WOOD = Material("Wood spacer (reference)", density_g_cm3=0.65, color="#E5BC7C")
+GUIDE_PETG = Material("PETG guide support prototype", density_g_cm3=1.27, color="#287CBA")
 STOP_PETG = Material("PETG stop prototype", density_g_cm3=1.27, color="#287CBA")
 HARDWARE = Material("Steel hardware (reference)", density_g_cm3=7.85, color="#9EA6AA")
 
 REAR_START_X_MM = -370
 GUIDE_LEFT_X_MM = d.GUIDE_CENTER_X_MM-d.FESTOOL_WIDTH_MM/2
-LOCATOR_START_X_MM = GUIDE_LEFT_X_MM-GUIDE_SHOULDER_LENGTH_MM
-REAR_LENGTH_MM = LOCATOR_START_X_MM-REAR_START_X_MM
-STOP_X_MM = -100
+LOW_START_X_MM = GUIDE_LEFT_X_MM-GUIDE_LOCATOR_WIDTH_MM
+LOW_END_X_MM = d.GUIDE_CENTER_X_MM+d.FESTOOL_WIDTH_MM/2-5
+LOW_LENGTH_MM = LOW_END_X_MM-LOW_START_X_MM
+SUPPORT_CENTER_X_MM = LOW_START_X_MM+GUIDE_SUPPORT_LENGTH_MM/2
+REAR_END_X_MM = LOW_START_X_MM-0.5
+REAR_LENGTH_MM = REAR_END_X_MM-REAR_START_X_MM
+STOP_X_MM = REAR_END_X_MM-STOP_WIDTH_MM/2
 
 
 @assembly
@@ -37,36 +42,33 @@ class MFTWoodFenceAssembly:
 
     def build(self):
         edge = d.WORKTOP_DEPTH_MM/2
-        # Each fixed piece is its own straight-cut board, not a fused step.
-        self._board("Rear fence", REAR_START_X_MM, REAR_LENGTH_MM, 12, 3,
-                    edge+9, 1)
-        for label, y, sign in (("Rear", edge+9, 1), ("Front", -edge-9, -1)):
-            self._board(f"{label} locator", LOCATOR_START_X_MM,
-                        GUIDE_SHOULDER_LENGTH_MM, GUIDE_SHOULDER_HEIGHT_MM,
-                        2, y, sign)
-            self._board(f"{label} bearing", GUIDE_LEFT_X_MM,
-                        SPACER_LENGTH_MM, 0, 2, y, sign)
-            MFTWoodGuideSpacer.with_material(SPACER_WOOD).instance(
-                name=f"{label} guide spacer",
+        board_center_y = edge+STRIP_THICKNESS_MM/2
+        # Three plain boards; the high fence runs almost to the guide.
+        self._board("Rear fence", REAR_START_X_MM, REAR_LENGTH_MM,
+                    WoodStripStyle.FENCE, board_center_y, 1)
+        for label, outward, side in (
+            ("Rear", 1, GuideSupportSide.REAR),
+            ("Front", -1, GuideSupportSide.FRONT),
+        ):
+            y = outward*board_center_y
+            self._board(f"{label} bearing", LOW_START_X_MM, LOW_LENGTH_MM,
+                        WoodStripStyle.BEARING, y, outward)
+            MFTWoodGuideSupport.with_material(GUIDE_PETG).instance(
+                name=f"{label} guide support", side=side,
                 thickness_mm=self.workpiece_thickness_mm).at(
-                    x=GUIDE_LEFT_X_MM+SPACER_LENGTH_MM/2,
-                    y=y, z=self.worktop_thickness_mm)
-        # Shift the saddle rearward by half the sliding clearance to seat
-        # the front jaw against the strip when the screw is tightened.
+                    x=SUPPORT_CENTER_X_MM, y=y, z=self.worktop_thickness_mm)
+        # Tightened stop at the rightmost fully supported position.
         MFTWoodStopAssembly.instance(name="Adjustable stop").at(
-            x=STOP_X_MM, y=edge+9+0.25, z=self.worktop_thickness_mm)
+            x=STOP_X_MM, y=board_center_y+0.25, z=self.worktop_thickness_mm)
 
-    def _board(self, label, start_x, length_mm, projection_mm, hole_count,
-               center_y, sign):
+    def _board(self, label, start_x, length_mm, style, center_y, sign):
         center_x = start_x+length_mm/2
         rotation = (0, 0, 0 if sign == 1 else 180)
         MFTWoodFenceStrip.with_material(WOOD).instance(
             name=label, length_mm=length_mm,
             worktop_thickness_mm=self.worktop_thickness_mm,
-            projection_mm=projection_mm, hole_count=hole_count).at(
-                x=center_x, y=center_y, rotation=rotation)
-        for index, station in enumerate(mounting_stations(length_mm, hole_count), 1):
-            rotation = (0, 0, 0 if sign == 1 else 180)
+            style=style).at(x=center_x, y=center_y, rotation=rotation)
+        for index, station in enumerate(mounting_stations(length_mm, style), 1):
             x = center_x+sign*station
             MFTWoodRailBolt.with_material(HARDWARE).instance(
                 name=f"{label} M8 bolt {index}").at(

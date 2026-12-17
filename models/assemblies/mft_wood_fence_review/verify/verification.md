@@ -1,21 +1,34 @@
-# Wooden fence with plain interchangeable height shims
+# Wooden fence with side-fastened printed guide supports
 
-The fixed rear and front wood rails bolt to the existing steel C-rails.
-The rear workpiece fence and stop retain their 12 mm projection. Both
-fixed rails include a 32.9 mm long locating shoulder at X=289–321.9 mm,
-projecting 34 mm above the worktop. The seats to the right of the
-shoulders are flush with the MDF. The shoulders locate the left edge
-of the saw guide independently of the removable shims.
+The high rear fence ends at X=317.4 mm. Two straight low boards extend
+from X=317.9 to 501.1 mm, with their top flush with the MDF. They use the
+existing M8 channel mounts. All boards are 18 mm thick. At nominal 18 mm
+MDF the high board is 57 mm tall, and the two low boards are 45 mm tall.
 
-The two identical removable shims are plain rectangular wooden
-offcuts, 217.1 x 18 mm in plan. Their thickness is 6, 12, 15, 18 or
-22 mm, matching the stock. They require no notch or stepped machining.
-The installed review defaults to 18 mm. Both shims and the guide
-elevation use the same workpiece_thickness_mm parameter.
+The two printed supports have a 164 mm long seat, including a 4 mm lip
+on the left. The seat extends 18 mm over the wood and 5 mm outside it.
+The flange drops 18 mm below the board top. Each has two 4.5 mm holes
+with 9 mm countersinks on the exposed side, 100 mm apart. Their axes
+are 9 mm below the board top. The front and rear supports have reflected
+sections about the XZ plane and the same volume.
 
-The independent shoulder volume above the flush seat is 20134.8 mm³.
-The independent shim volume is 3907.8 × thickness_mm mm³.
-Nominal bounds, volume, assembly placement and interference contracts
-are checked. The workpiece is not modeled. Actual fastening, shim
-restraint, blade and saw housing clearance and squareness are not
-established; check these before use.
+The bearing surface is 160 mm long from X=321.9 to 481.9 mm. Its height
+equals the selected 6, 12, 15, 18 or 22 mm stock. The installed model
+defaults to 18 mm. The small lip rises 5 mm above the bearing surface.
+The guide right edge is at X=506.1 mm; the wood ends 5 mm before it.
+
+The tightened stop is placed with its right edge at X=317.4 mm:
+0.5 mm before the printed support and 4.5 mm before the guide edge.
+This is 95.5 mm beyond the preceding broad locator design.
+
+The expectation files check closed solids, dimensions within 0.01 mm,
+analytic volumes within 0.05 mm³, placement, and interference.
+The support volume is 164 × 23 × thickness + 164 × 5 × 18 +
+4 × 23 × 5 minus the two cylindrical and conical hole volumes.
+Each 90-degree countersink adds a 2.25 mm deep conical recess to
+the through-hole. The 10 separate support targets check both hands and
+all five stock thicknesses; the assembly check uses the nominal stock.
+
+Actual screw fit, strength, guide alignment, saw housing and blade
+clearance are not established. The wood screws and actual saw are not
+modeled. Check these before using the design for cutting.

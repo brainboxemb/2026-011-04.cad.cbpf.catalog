@@ -1,11 +1,20 @@
 """Wooden edge strip and a sliding stop, with X along the fence."""
+from enum import Enum
+
 from cbpf import *
 
 STRIP_THICKNESS_MM = 18
 PROJECTION_MM = 12
-GUIDE_SHOULDER_LENGTH_MM = 100
-GUIDE_SHOULDER_HEIGHT_MM = 34
-SPACER_LENGTH_MM = 217.1
+GUIDE_BEARING_LENGTH_MM = 160
+GUIDE_LOCATOR_WIDTH_MM = 4
+GUIDE_LOCATOR_HEIGHT_MM = 5
+GUIDE_SUPPORT_LENGTH_MM = GUIDE_BEARING_LENGTH_MM + GUIDE_LOCATOR_WIDTH_MM
+GUIDE_FLANGE_MM = 5
+GUIDE_FLANGE_DROP_MM = 18
+GUIDE_SCREW_DIAMETER_MM = 4.5
+GUIDE_SCREW_HEAD_MM = 9
+GUIDE_SCREW_PITCH_MM = 100
+GUIDE_JOIN_OVERLAP_MM = 1
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
 M8_CLEARANCE_MM = 8.5
@@ -21,20 +30,30 @@ SCREW_AXIS_Z_MM = 6
 PILOT_DIAMETER_MM = 5.2
 
 
+class WoodStripStyle(Enum):
+    FENCE = "fence"
+    BEARING = "bearing"
+
+
+class GuideSupportSide(Enum):
+    REAR = "rear"
+    FRONT = "front"
+
+
 @component
 class MFTWoodFenceStrip:
     """Straight-cut rectangular board with countersunk M8 holes."""
 
-    length_mm = 591.9
+    length_mm = 687.4
     worktop_thickness_mm = 18
-    projection_mm = 12
-    hole_count = 3
+    style = WoodStripStyle.FENCE
 
     def build(self):
-        height_mm = RAIL_DEPTH_MM + self.worktop_thickness_mm + self.projection_mm
+        projection_mm = PROJECTION_MM if self.style is WoodStripStyle.FENCE else 0
+        height_mm = RAIL_DEPTH_MM + self.worktop_thickness_mm + projection_mm
         strip = Box(self.length_mm, STRIP_THICKNESS_MM, height_mm,
                     anchor=BOTTOM).move(z=-RAIL_DEPTH_MM)
-        for x in mounting_stations(self.length_mm, self.hole_count):
+        for x in mounting_stations(self.length_mm, self.style):
             strip = strip + CountersinkHole(
                 d=M8_CLEARANCE_MM, countersink_d=M8_HEAD_MM, through_all=True,
                 direction=Vector(0, -1, 0),
@@ -42,22 +61,59 @@ class MFTWoodFenceStrip:
         return strip
 
 
-def mounting_stations(length_mm, hole_count):
-    """Two end fixings, and a center fixing for the long fence."""
-    if hole_count == 3:
-        return (-length_mm/2+40, 0, length_mm/2-40)
+def mounting_stations(length_mm, style):
+    """Keep the M8 nuts away from the existing corner and seam brackets."""
+    if style is WoodStripStyle.FENCE:
+        return (-length_mm/2+92.5, 0, length_mm/2-92.5)
     return (-length_mm/2+20, length_mm/2-20)
 
 
 @component
-class MFTWoodGuideSpacer:
-    """Plain rectangular wooden offcut, matching the stock thickness."""
+class MFTWoodGuideSupport:
+    """L-shaped PETG seat with an outside screw flange and left guide locator."""
 
     thickness_mm = 18
+    side = GuideSupportSide.REAR
 
     def build(self):
-        return Box(SPACER_LENGTH_MM, STRIP_THICKNESS_MM,
-                   self.thickness_mm, anchor=BOTTOM)
+        # X: 4 mm locating lip, then 160 mm bearing surface.
+        # YZ section, rear hand (front hand is reflected across XZ):
+        #              guide bottom at Z=thickness_mm
+        #            +-----------------------+
+        #            |         seat          | +Y outward
+        # Z=0  ------+-----------------+     |
+        #            |  18 mm wood     |     |  <-- screws
+        #            |                 |     |
+        #                              +-----+ Z=-18
+        outward = 1 if self.side is GuideSupportSide.REAR else -1
+        support = self._seat(outward)
+        return self._screw_holes(support, outward)
+
+    def _seat(self, outward):
+        width_mm = STRIP_THICKNESS_MM + GUIDE_FLANGE_MM
+        center_y = outward * GUIDE_FLANGE_MM/2
+        seat = Box(GUIDE_SUPPORT_LENGTH_MM, width_mm, self.thickness_mm,
+                   anchor=BOTTOM).move(y=center_y)
+        flange = Box(GUIDE_SUPPORT_LENGTH_MM, GUIDE_FLANGE_MM,
+                     GUIDE_FLANGE_DROP_MM+GUIDE_JOIN_OVERLAP_MM,
+                     anchor=BOTTOM).move(
+                         y=outward*width_mm/2, z=-GUIDE_FLANGE_DROP_MM)
+        locator = Box(GUIDE_LOCATOR_WIDTH_MM, width_mm,
+                      GUIDE_LOCATOR_HEIGHT_MM+GUIDE_JOIN_OVERLAP_MM,
+                      anchor=BOTTOM).move(
+                          x=-GUIDE_BEARING_LENGTH_MM/2, y=center_y,
+                          z=self.thickness_mm-GUIDE_JOIN_OVERLAP_MM)
+        return (seat + flange) + locator
+
+    def _screw_holes(self, support, outward):
+        # Drill inward from the exposed face; at this Z only the flange exists.
+        outside_y = outward*(STRIP_THICKNESS_MM/2+GUIDE_FLANGE_MM)
+        for x in (-GUIDE_SCREW_PITCH_MM/2, GUIDE_SCREW_PITCH_MM/2):
+            support = support + CountersinkHole(
+                d=GUIDE_SCREW_DIAMETER_MM, countersink_d=GUIDE_SCREW_HEAD_MM,
+                through_all=True, direction=Vector(0, -outward, 0),
+            ).at(x, outside_y, -GUIDE_FLANGE_DROP_MM/2)
+        return support
 
 
 @component

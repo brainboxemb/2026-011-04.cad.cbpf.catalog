@@ -4,52 +4,341 @@ tolerance_mm3: 0.05
 unordered_bodies: true
 assembly:
   placements:
-    - label: "Rear wooden strip"
+    - label: "Rear fence"
       definition: "MFTWoodFenceStrip"
       definition_key: "rear_strip"
       parent_definition: "MFTWoodFenceAssembly"
       no_children: true
       frame:
-        origin: [97.5,286.5,0]
+        origin: [-26.3, 286.5, 0]
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [-402.5,277.5,-27]
-      maximum: [597.5,295.5,52]
-      volume_mm3: 973106.835658503
+      minimum: [-370, 277.5, -27]
+      maximum: [317.4, 295.5, 30]
+      volume_mm3: 701479.221395102
       closed: true
       material: "Wood (reference)"
       density_g_cm3: 0.65
       color: "#C8985A"
-    - label: "Front wooden strip"
+    - label: "Rear bearing"
       definition: "MFTWoodFenceStrip"
-      definition_key: "front_strip"
+      definition_key: "bearing_board"
       parent_definition: "MFTWoodFenceAssembly"
       no_children: true
       frame:
-        origin: [414,-286.5,0]
-        x: [-1, 0, 0]
-        "y": [0, -1, 0]
+        origin: [409.5, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [289,-295.5,-27]
-      maximum: [539,-277.5,52]
-      volume_mm3: 220106.014263401
+      minimum: [317.9, 277.5, -27]
+      maximum: [501.1, 295.5, 18]
+      volume_mm3: 145863.214263401
       closed: true
       material: "Wood (reference)"
       density_g_cm3: 0.65
       color: "#C8985A"
+    - label: "Rear guide support"
+      definition: "MFTWoodGuideSupport"
+      definition_key: "rear_guide_support"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [399.9, 286.5, 18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [317.9, 277.5, 0]
+      maximum: [481.9, 300.5, 41]
+      volume_mm3: 82861.530995059
+      closed: true
+      material: "PETG guide support prototype"
+      density_g_cm3: 1.27
+      color: "#287CBA"
+    - label: "Rear bearing M8 bolt 1"
+      definition: "MFTWoodRailBolt"
+      definition_key: "wood_rail_bolt"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [337.9, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [329.9, 271.25, -21.5]
+      maximum: [345.9, 295.5, -5.5]
+      volume_mm3: 1417.277165789
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Rear bearing M8 channel nut 1"
+      definition: "MFTWoodRailNut"
+      definition_key: "wood_rail_nut"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [337.9, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [327.9, 271.25, -23.5]
+      maximum: [347.9, 276.25, -3.5]
+      volume_mm3: 1818.415944623
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Rear bearing M8 bolt 2"
+      definition: "MFTWoodRailBolt"
+      definition_key: "wood_rail_bolt"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [481.1, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [473.1, 271.25, -21.5]
+      maximum: [489.1, 295.5, -5.5]
+      volume_mm3: 1417.277165789
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Rear bearing M8 channel nut 2"
+      definition: "MFTWoodRailNut"
+      definition_key: "wood_rail_nut"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [481.1, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [471.1, 271.25, -23.5]
+      maximum: [491.1, 276.25, -3.5]
+      volume_mm3: 1818.415944623
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Front bearing"
+      definition: "MFTWoodFenceStrip"
+      definition_key: "bearing_board"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [409.5, -286.5, 0]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [317.9, -295.5, -27]
+      maximum: [501.1, -277.5, 18]
+      volume_mm3: 145863.214263401
+      closed: true
+      material: "Wood (reference)"
+      density_g_cm3: 0.65
+      color: "#C8985A"
+    - label: "Front guide support"
+      definition: "MFTWoodGuideSupport"
+      definition_key: "front_guide_support"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [399.9, -286.5, 18]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [317.9, -300.5, 0]
+      maximum: [481.9, -277.5, 41]
+      volume_mm3: 82861.530995059
+      closed: true
+      material: "PETG guide support prototype"
+      density_g_cm3: 1.27
+      color: "#287CBA"
+    - label: "Front bearing M8 bolt 1"
+      definition: "MFTWoodRailBolt"
+      definition_key: "wood_rail_bolt"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [481.1, -286.5, 0]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [473.1, -295.5, -21.5]
+      maximum: [489.1, -271.25, -5.5]
+      volume_mm3: 1417.277165789
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Front bearing M8 channel nut 1"
+      definition: "MFTWoodRailNut"
+      definition_key: "wood_rail_nut"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [481.1, -286.5, 0]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [471.1, -276.25, -23.5]
+      maximum: [491.1, -271.25, -3.5]
+      volume_mm3: 1818.415944623
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Front bearing M8 bolt 2"
+      definition: "MFTWoodRailBolt"
+      definition_key: "wood_rail_bolt"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [337.9, -286.5, 0]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [329.9, -295.5, -21.5]
+      maximum: [345.9, -271.25, -5.5]
+      volume_mm3: 1417.277165789
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Front bearing M8 channel nut 2"
+      definition: "MFTWoodRailNut"
+      definition_key: "wood_rail_nut"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [337.9, -286.5, 0]
+        x: [-1, 0, 0]
+        "y": [0, -1, 0]
+        z: [0, 0, 1]
+      minimum: [327.9, -276.25, -23.5]
+      maximum: [347.9, -271.25, -3.5]
+      volume_mm3: 1818.415944623
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Rear fence M8 bolt 1"
+      definition: "MFTWoodRailBolt"
+      definition_key: "wood_rail_bolt"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [-277.5, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-285.5, 271.25, -21.5]
+      maximum: [-269.5, 295.5, -5.5]
+      volume_mm3: 1417.277165789
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Rear fence M8 channel nut 1"
+      definition: "MFTWoodRailNut"
+      definition_key: "wood_rail_nut"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [-277.5, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-287.5, 271.25, -23.5]
+      maximum: [-267.5, 276.25, -3.5]
+      volume_mm3: 1818.415944623
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Rear fence M8 bolt 2"
+      definition: "MFTWoodRailBolt"
+      definition_key: "wood_rail_bolt"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [-26.3, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-34.3, 271.25, -21.5]
+      maximum: [-18.3, 295.5, -5.5]
+      volume_mm3: 1417.277165789
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Rear fence M8 channel nut 2"
+      definition: "MFTWoodRailNut"
+      definition_key: "wood_rail_nut"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [-26.3, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [-36.3, 271.25, -23.5]
+      maximum: [-16.3, 276.25, -3.5]
+      volume_mm3: 1818.415944623
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Rear fence M8 bolt 3"
+      definition: "MFTWoodRailBolt"
+      definition_key: "wood_rail_bolt"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [224.9, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [216.9, 271.25, -21.5]
+      maximum: [232.9, 295.5, -5.5]
+      volume_mm3: 1417.277165789
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
+    - label: "Rear fence M8 channel nut 3"
+      definition: "MFTWoodRailNut"
+      definition_key: "wood_rail_nut"
+      parent_definition: "MFTWoodFenceAssembly"
+      no_children: true
+      frame:
+        origin: [224.9, 286.5, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      minimum: [214.9, 271.25, -23.5]
+      maximum: [234.9, 276.25, -3.5]
+      volume_mm3: 1818.415944623
+      closed: true
+      material: "Steel hardware (reference)"
+      density_g_cm3: 7.85
+      color: "#9EA6AA"
     - label: "Stop block"
       definition: "MFTWoodFenceStop"
       definition_key: "wood_stop"
       parent_definition: "MFTWoodStopAssembly"
       no_children: true
       frame:
-        origin: [-100,286.75,18]
+        origin: [297.4, 286.75, 18]
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [-120,271.5,18]
-      maximum: [-80,304,35.5]
+      minimum: [277.4, 271.5, 18]
+      maximum: [317.4, 304, 35.5]
       volume_mm3: 13330.102669294
       closed: true
       material: "PETG stop prototype"
@@ -61,289 +350,17 @@ assembly:
       parent_definition: "MFTWoodStopAssembly"
       no_children: true
       frame:
-        origin: [-100,286.75,18]
+        origin: [297.4, 286.75, 18]
         x: [1, 0, 0]
         "y": [0, 1, 0]
         z: [0, 0, 1]
-      minimum: [-111,295.5,13]
-      maximum: [-89,321.75,35]
-      volume_mm3: 4146.431063840
+      minimum: [286.4, 295.5, 13]
+      maximum: [308.4, 321.75, 35]
+      volume_mm3: 4146.43106384
       closed: true
       material: "Steel hardware (reference)"
       density_g_cm3: 7.85
       color: "#9EA6AA"
-    - label: "Rear M8 bolt 1"
-      definition: "MFTWoodRailBolt"
-      definition_key: "wood_rail_bolt"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [-277.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [-285.5,271.25,-21.5]
-      maximum: [-269.5,295.5,-5.5]
-      volume_mm3: 1417.277165789
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear M8 channel nut 1"
-      definition: "MFTWoodRailNut"
-      definition_key: "wood_rail_nut"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [-277.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [-287.5,271.25,-23.5]
-      maximum: [-267.5,276.25,-3.5]
-      volume_mm3: 1818.415944623
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear M8 bolt 2"
-      definition: "MFTWoodRailBolt"
-      definition_key: "wood_rail_bolt"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [-127.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [-135.5,271.25,-21.5]
-      maximum: [-119.5,295.5,-5.5]
-      volume_mm3: 1417.277165789
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear M8 channel nut 2"
-      definition: "MFTWoodRailNut"
-      definition_key: "wood_rail_nut"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [-127.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [-137.5,271.25,-23.5]
-      maximum: [-117.5,276.25,-3.5]
-      volume_mm3: 1818.415944623
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear M8 bolt 3"
-      definition: "MFTWoodRailBolt"
-      definition_key: "wood_rail_bolt"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [97.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [89.5,271.25,-21.5]
-      maximum: [105.5,295.5,-5.5]
-      volume_mm3: 1417.277165789
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear M8 channel nut 3"
-      definition: "MFTWoodRailNut"
-      definition_key: "wood_rail_nut"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [97.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [87.5,271.25,-23.5]
-      maximum: [107.5,276.25,-3.5]
-      volume_mm3: 1818.415944623
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear M8 bolt 4"
-      definition: "MFTWoodRailBolt"
-      definition_key: "wood_rail_bolt"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [322.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [314.5,271.25,-21.5]
-      maximum: [330.5,295.5,-5.5]
-      volume_mm3: 1417.277165789
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear M8 channel nut 4"
-      definition: "MFTWoodRailNut"
-      definition_key: "wood_rail_nut"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [322.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [312.5,271.25,-23.5]
-      maximum: [332.5,276.25,-3.5]
-      volume_mm3: 1818.415944623
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear M8 bolt 5"
-      definition: "MFTWoodRailBolt"
-      definition_key: "wood_rail_bolt"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [547.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [539.5,271.25,-21.5]
-      maximum: [555.5,295.5,-5.5]
-      volume_mm3: 1417.277165789
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear M8 channel nut 5"
-      definition: "MFTWoodRailNut"
-      definition_key: "wood_rail_nut"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [547.5,286.5,0]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [537.5,271.25,-23.5]
-      maximum: [557.5,276.25,-3.5]
-      volume_mm3: 1818.415944623
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Front M8 bolt 1"
-      definition: "MFTWoodRailBolt"
-      definition_key: "wood_rail_bolt"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [499,-286.5,0]
-        x: [-1, 0, 0]
-        "y": [0, -1, 0]
-        z: [0, 0, 1]
-      minimum: [491,-295.5,-21.5]
-      maximum: [507,-271.25,-5.5]
-      volume_mm3: 1417.277165789
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Front M8 channel nut 1"
-      definition: "MFTWoodRailNut"
-      definition_key: "wood_rail_nut"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [499,-286.5,0]
-        x: [-1, 0, 0]
-        "y": [0, -1, 0]
-        z: [0, 0, 1]
-      minimum: [489,-276.25,-23.5]
-      maximum: [509,-271.25,-3.5]
-      volume_mm3: 1818.415944623
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Front M8 bolt 2"
-      definition: "MFTWoodRailBolt"
-      definition_key: "wood_rail_bolt"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [329,-286.5,0]
-        x: [-1, 0, 0]
-        "y": [0, -1, 0]
-        z: [0, 0, 1]
-      minimum: [321,-295.5,-21.5]
-      maximum: [337,-271.25,-5.5]
-      volume_mm3: 1417.277165789
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Front M8 channel nut 2"
-      definition: "MFTWoodRailNut"
-      definition_key: "wood_rail_nut"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [329,-286.5,0]
-        x: [-1, 0, 0]
-        "y": [0, -1, 0]
-        z: [0, 0, 1]
-      minimum: [319,-276.25,-23.5]
-      maximum: [339,-271.25,-3.5]
-      volume_mm3: 1818.415944623
-      closed: true
-      material: "Steel hardware (reference)"
-      density_g_cm3: 7.85
-      color: "#9EA6AA"
-    - label: "Rear guide spacer"
-      definition: "MFTWoodGuideSpacer"
-      definition_key: "guide_spacer"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [430.45,286.5,18]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [321.9,277.5,18]
-      maximum: [539,295.5,36]
-      volume_mm3: 70340.4
-      closed: true
-      material: "Wood spacer (reference)"
-      density_g_cm3: 0.65
-      color: "#E5BC7C"
-    - label: "Front guide spacer"
-      definition: "MFTWoodGuideSpacer"
-      definition_key: "guide_spacer"
-      parent_definition: "MFTWoodFenceAssembly"
-      no_children: true
-      frame:
-        origin: [430.45,-286.5,18]
-        x: [1, 0, 0]
-        "y": [0, 1, 0]
-        z: [0, 0, 1]
-      minimum: [321.9,-295.5,18]
-      maximum: [539,-277.5,36]
-      volume_mm3: 70340.4
-      closed: true
-      material: "Wood spacer (reference)"
-      density_g_cm3: 0.65
-      color: "#E5BC7C"
   contacts: []
 parameters:
   workpiece_thickness_mm:
