@@ -10,7 +10,9 @@ GUIDE_FLANGE_MM = 5
 GUIDE_FLANGE_DROP_MM = 18
 GUIDE_SCREW_DIAMETER_MM = 4.5
 GUIDE_SCREW_HEAD_MM = 9
-GUIDE_SCREW_PITCH_MM = 30
+GUIDE_SCREW_PITCH_MM = 15
+GUIDE_RIB_REACH_MM = 8
+GUIDE_RIB_THICKNESS_MM = 4
 GUIDE_JOIN_OVERLAP_MM = 1
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
@@ -67,40 +69,35 @@ def mounting_stations(length_mm, style):
 
 @component
 class MFTWoodGuideSupport:
-    """Compact L-shaped PETG seat with an outside screw flange."""
+    """Sideways T-section: outside plate and short wood-top locating rib."""
 
     thickness_mm = 18
     side = GuideSupportSide.REAR
 
     def build(self):
-        # X: 60 mm wide local bearing, without a locating lip.
-        # YZ section, rear hand (front hand is reflected across XZ):
-        #              guide bottom at Z=thickness_mm
-        #            +-----------------------+
-        #            |         seat          | +Y outward
-        # Z=0  ------+-----------------+     |
-        #            |  18 mm wood     |     |  <-- screws
-        #            |                 |     |
-        #                              +-----+ Z=-18
+        # Outside plate supports the guide at its top edge.
+        # Short rib rests on the board, without covering its full depth.
         outward = 1 if self.side is GuideSupportSide.REAR else -1
         support = self._seat(outward)
         return self._screw_holes(support, outward)
 
     def _seat(self, outward):
-        width_mm = STRIP_THICKNESS_MM + GUIDE_FLANGE_MM
-        center_y = outward * GUIDE_FLANGE_MM/2
-        seat = Box(GUIDE_SUPPORT_LENGTH_MM, width_mm, self.thickness_mm,
-                   anchor=BOTTOM).move(y=center_y)
-        flange = Box(GUIDE_SUPPORT_LENGTH_MM, GUIDE_FLANGE_MM,
-                     GUIDE_FLANGE_DROP_MM+GUIDE_JOIN_OVERLAP_MM,
-                     anchor=BOTTOM).move(
-                         y=outward*width_mm/2, z=-GUIDE_FLANGE_DROP_MM)
-        return seat + flange
+        plate = Box(GUIDE_SUPPORT_LENGTH_MM, GUIDE_FLANGE_MM,
+                    GUIDE_FLANGE_DROP_MM+self.thickness_mm,
+                    anchor=BOTTOM).move(
+                        y=outward*(STRIP_THICKNESS_MM+GUIDE_FLANGE_MM)/2,
+                        z=-GUIDE_FLANGE_DROP_MM)
+        rib = Box(GUIDE_SUPPORT_LENGTH_MM,
+                  GUIDE_RIB_REACH_MM+GUIDE_JOIN_OVERLAP_MM,
+                  GUIDE_RIB_THICKNESS_MM, anchor=BOTTOM).move(
+                      y=outward*(STRIP_THICKNESS_MM/2
+                          +(GUIDE_JOIN_OVERLAP_MM-GUIDE_RIB_REACH_MM)/2))
+        return plate + rib
 
     def _screw_holes(self, support, outward):
         # Drill inward from the exposed face; at this Z only the flange exists.
         outside_y = outward*(STRIP_THICKNESS_MM/2+GUIDE_FLANGE_MM)
-        for x in (-GUIDE_SCREW_PITCH_MM/2, GUIDE_SCREW_PITCH_MM/2):
+        for x in (-GUIDE_SCREW_PITCH_MM, 0, GUIDE_SCREW_PITCH_MM):
             support = support + CountersinkHole(
                 d=GUIDE_SCREW_DIAMETER_MM, countersink_d=GUIDE_SCREW_HEAD_MM,
                 through_all=True, direction=Vector(0, -outward, 0),

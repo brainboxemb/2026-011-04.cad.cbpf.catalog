@@ -10,12 +10,12 @@ def _near(actual, expected, tolerance=0.01):
 
 
 def _support_volume(thickness):
-    # Independent rectangular shelf and flange, less two through countersinks.
+    # Independent vertical plate and short rib, less three countersinks.
     radius, head_radius, wall = 2.25, 4.5, 5
     cone_depth = head_radius - radius
     hole = pi * ((wall-cone_depth)*radius**2
                  + cone_depth*(head_radius**2 + head_radius*radius + radius**2)/3)
-    return 60*23*thickness + 60*5*18 - 2*hole
+    return 60*(5*(18+thickness)+8*4) - 3*hole
 
 
 def _check_fit(state, stock):
@@ -38,16 +38,16 @@ def _check_fit(state, stock):
         _near(support.maximum[0], 381.9)
         _near(support.minimum[2], 0)
         _near(support.maximum[2], guide.minimum[2])
-        _near(support.size[1], 23)
+        _near(support.size[1], 13)
         _near(support.volume, _support_volume(stock), 0.05)
-        # Shelf lies across the full 18 mm wooden edge; the 5 mm flange
-        # sits outside the board, not inside it.
+        # Only the short 8 mm rib overlaps the wooden top.
+        # The plate sits outside the board.
         if side == "Rear":
-            _near(support.minimum[1], board.minimum[1])
+            _near(support.minimum[1], board.maximum[1] - 8)
             _near(support.maximum[1], board.maximum[1] + 5)
         else:
             _near(support.minimum[1], board.minimum[1] - 5)
-            _near(support.maximum[1], board.maximum[1])
+            _near(support.maximum[1], board.minimum[1] + 8)
 
 
 def test_stock_height_moves_supports_and_guide_together(model):
