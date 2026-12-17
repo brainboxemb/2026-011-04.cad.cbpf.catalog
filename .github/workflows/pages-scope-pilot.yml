@@ -1,4 +1,5 @@
 name: EXP independent Pages pilot
+# Read-only exact candidate against the isolated EXP scope. See docs/ci.md.
 
 on:
   pull_request:
@@ -20,7 +21,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
+          fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - name: Check out durable CAD output
@@ -29,6 +31,7 @@ jobs:
           ref: build
           path: build/generated
           fetch-depth: 1
+          fetch-tags: false
           sparse-checkout: exp
           persist-credentials: false
 

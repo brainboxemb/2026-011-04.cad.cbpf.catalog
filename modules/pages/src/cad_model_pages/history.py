@@ -8,7 +8,9 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
+import re
 import subprocess
+from time import perf_counter
 
 
 class ModelHistoryError(RuntimeError):
@@ -44,6 +46,26 @@ def _git(repo: Path, *args: str) -> str:
 
 def git_head(repo: Path) -> str:
     return _git(repo, "rev-parse", "HEAD")
+
+
+def restore_source_history(repo: Path, renderer: str) -> None:
+    """Restore only the exact renderer ancestry, preserving lastmod and proof."""
+    started = perf_counter()
+    if not re.fullmatch(r"[0-9a-f]{40}", renderer) or git_head(repo) != renderer:
+        raise ModelHistoryError("renderer does not match the exact checkout")
+    try:
+        if _git(repo, "rev-parse", "--is-shallow-repository") == "true":
+            _git(repo, "fetch", "--unshallow", "--no-tags",
+                 "--no-recurse-submodules", "--no-write-fetch-head",
+                 "--refmap=", "origin", renderer)
+    except subprocess.CalledProcessError as exc:
+        raise ModelHistoryError("cannot restore exact renderer history") from exc
+    if _git(repo, "rev-parse", "--is-shallow-repository") != "false":
+        raise ModelHistoryError("renderer history remains shallow")
+    if git_head(repo) != renderer:
+        raise ModelHistoryError("renderer moved while restoring history")
+    print(f"Exact renderer ancestry: {renderer}; {perf_counter()-started:.2f} s",
+          flush=True)
 
 
 def git_lastmod(repo: Path, model_root: str) -> str:
