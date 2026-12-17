@@ -5,15 +5,16 @@ from cbpf import *
 
 STRIP_THICKNESS_MM = 18
 PROJECTION_MM = 12
-GUIDE_SUPPORT_LENGTH_MM = 60
-GUIDE_FLANGE_MM = 5
-GUIDE_FLANGE_DROP_MM = 18
+GUIDE_STOP_LENGTH_MM = 60
+GUIDE_STOP_HEAD_WIDTH_MM = 16
+GUIDE_STOP_PLATE_MM = 5
+GUIDE_STOP_DROP_MM = 34
+GUIDE_STOP_ARM_HEIGHT_MM = 14
+GUIDE_STOP_ARM_TOP_MM = -6
 GUIDE_SCREW_DIAMETER_MM = 4.5
 GUIDE_SCREW_HEAD_MM = 9
-GUIDE_SCREW_PITCH_MM = 15
-GUIDE_RIB_REACH_MM = 8
-GUIDE_RIB_THICKNESS_MM = 4
 GUIDE_JOIN_OVERLAP_MM = 1
+LOW_BOARD_FIRST_BOLT_OFFSET_MM = 32
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
 M8_CLEARANCE_MM = 8.5
@@ -34,7 +35,7 @@ class WoodStripStyle(Enum):
     BEARING = "bearing"
 
 
-class GuideSupportSide(Enum):
+class GuideStopSide(Enum):
     REAR = "rear"
     FRONT = "front"
 
@@ -43,7 +44,7 @@ class GuideSupportSide(Enum):
 class MFTWoodFenceStrip:
     """Straight-cut rectangular board with countersunk M8 holes."""
 
-    length_mm = 687.4
+    length_mm = 675.4
     worktop_thickness_mm = 18
     style = WoodStripStyle.FENCE
 
@@ -64,45 +65,36 @@ def mounting_stations(length_mm, style):
     """Keep the M8 nuts away from the existing corner and seam brackets."""
     if style is WoodStripStyle.FENCE:
         return (-length_mm/2+92.5, 0, length_mm/2-92.5)
-    return (-length_mm/2+20, length_mm/2-20)
+    return (-length_mm/2+LOW_BOARD_FIRST_BOLT_OFFSET_MM, length_mm/2-20)
 
 
 @component
-class MFTWoodGuideSupport:
-    """Sideways T-section: outside plate and short wood-top locating rib."""
+class MFTWoodGuideStop:
+    """Flat sideways T in XZ; X=0 is the guide's lateral contact face."""
 
-    thickness_mm = 18
-    side = GuideSupportSide.REAR
+    projection_mm = 25
+    side = GuideStopSide.REAR
 
     def build(self):
-        # Outside plate supports the guide at its top edge.
-        # Short rib rests on the board, without covering its full depth.
-        outward = 1 if self.side is GuideSupportSide.REAR else -1
-        support = self._seat(outward)
-        return self._screw_holes(support, outward)
-
-    def _seat(self, outward):
-        plate = Box(GUIDE_SUPPORT_LENGTH_MM, GUIDE_FLANGE_MM,
-                    GUIDE_FLANGE_DROP_MM+self.thickness_mm,
-                    anchor=BOTTOM).move(
-                        y=outward*(STRIP_THICKNESS_MM+GUIDE_FLANGE_MM)/2,
-                        z=-GUIDE_FLANGE_DROP_MM)
-        rib = Box(GUIDE_SUPPORT_LENGTH_MM,
-                  GUIDE_RIB_REACH_MM+GUIDE_JOIN_OVERLAP_MM,
-                  GUIDE_RIB_THICKNESS_MM, anchor=BOTTOM).move(
-                      y=outward*(STRIP_THICKNESS_MM/2
-                          +(GUIDE_JOIN_OVERLAP_MM-GUIDE_RIB_REACH_MM)/2))
-        return plate + rib
-
-    def _screw_holes(self, support, outward):
-        # Drill inward from the exposed face; at this Z only the flange exists.
-        outside_y = outward*(STRIP_THICKNESS_MM/2+GUIDE_FLANGE_MM)
-        for x in (-GUIDE_SCREW_PITCH_MM, 0, GUIDE_SCREW_PITCH_MM):
-            support = support + CountersinkHole(
+        outward = 1 if self.side is GuideStopSide.REAR else -1
+        center_y = outward * GUIDE_STOP_PLATE_MM/2
+        head = Box(GUIDE_STOP_HEAD_WIDTH_MM, GUIDE_STOP_PLATE_MM,
+                   GUIDE_STOP_DROP_MM+self.projection_mm, anchor=BOTTOM).move(
+                       x=-GUIDE_STOP_HEAD_WIDTH_MM/2, y=center_y,
+                       z=-GUIDE_STOP_DROP_MM)
+        arm_length = GUIDE_STOP_LENGTH_MM-GUIDE_STOP_HEAD_WIDTH_MM
+        arm = Box(arm_length+GUIDE_JOIN_OVERLAP_MM, GUIDE_STOP_PLATE_MM,
+                  GUIDE_STOP_ARM_HEIGHT_MM, anchor=BOTTOM).move(
+                      x=(arm_length-GUIDE_JOIN_OVERLAP_MM)/2, y=center_y,
+                      z=GUIDE_STOP_ARM_TOP_MM-GUIDE_STOP_ARM_HEIGHT_MM)
+        stop = head + arm
+        # Both band screws and the lower head screw enter the wooden side.
+        for x, z in ((-8, -13), (34, -13), (-8, -26)):
+            stop = stop + CountersinkHole(
                 d=GUIDE_SCREW_DIAMETER_MM, countersink_d=GUIDE_SCREW_HEAD_MM,
                 through_all=True, direction=Vector(0, -outward, 0),
-            ).at(x, outside_y, -GUIDE_FLANGE_DROP_MM/2)
-        return support
+            ).at(x, outward*GUIDE_STOP_PLATE_MM, z)
+        return stop
 
 
 @component

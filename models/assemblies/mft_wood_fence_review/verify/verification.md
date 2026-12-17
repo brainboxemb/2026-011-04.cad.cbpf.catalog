@@ -1,25 +1,22 @@
-# Wooden fence with sideways T guide supports
+# Flat sideways T guide stops
 
-The high rear fence ends at X=317.4 mm. Two straight low boards extend
-from X=317.9 to 501.1 mm, with their top flush with the MDF. All boards
-are 18 mm thick and use the existing M8 channel mounts.
+The two printed stops are flat 5 mm plates in the XZ plane, mounted
+against the outward wooden faces. Each has a 16 mm wide upright and
+44 mm horizontal arm. The upright reaches 25 mm above the low wood,
+34 mm below it; the 14 mm arm sits below the wood top. Three countersunk
+side holes are arranged in a triangle, two in the horizontal band and
+one below in the upright. No part wraps over the top of the wood.
 
-Each support is a 60 mm wide sideways T-section: a 5 mm outside plate
-extends 18 mm below the wooden top and reaches the guide underside.
-An 8 mm inward rib, 4 mm thick, rests on the wood to establish the
-mounting datum. There is no solid fill above the rib, full-width cap,
-or raised guide locator. Three 4.5 mm through holes with 9 mm
-countersinks are 15 mm apart, 9 mm below the board top.
+The upright's right X face at 321.9 mm locates the left edge of the
+modeled rail. The rail elevation is set by the workpiece, not the stop.
+The low boards begin at 305.9 mm; the high rear fence ends at 305.4 mm.
+This preserves 0.5 mm stop clearance but reduces the previous sliding
+stop reach by 12 mm. The low-board M8 stations are unchanged.
 
-The plate top follows the selected stock height (6, 12, 15, 18 or
-22 mm). The front and rear sections are mirrored. The stop position
-and board geometry are unchanged. The ten separate support contracts
-check the exact bounds and independently calculated volumes. At 18 mm
-the support volume is 12338.296492589 mm³. Its top edge supports the
-guide along a nominal 5 mm depth; the physical guide tape, alignment,
-rocking, screw fit and actual saw clearance remain unverified.
-
-The installed model changes stock from 18 to 6, 22 and back to 18 mm.
-Both supports and guide elevation must follow the parameter while the
-boards and stop remain unchanged. The full assembly interference check
-must pass at each edit.
+The independent part checks cover the silhouette, volume (7418.296492589 mm³),
+three through bores and cone orientation. The installed model tests
+6, 22 and 18 mm stock: the guide must move vertically without moving the
+stops, and each upright must continue to overlap the guide side in Y/Z.
+Check interference in every state. The actual saw housing, blade,
+screw lengths and passage over the upright are not modeled; do not
+assume safe operation from these CAD checks.

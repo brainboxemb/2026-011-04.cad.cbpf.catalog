@@ -2,24 +2,22 @@
 from cbpf import *
 from mft_wood_fence_parts import (
     MFTWoodFenceStrip, MFTWoodFenceStop, MFTWoodStopScrew,
-    MFTWoodRailBolt, MFTWoodRailNut, MFTWoodGuideSupport, mounting_stations,
-    WoodStripStyle, GuideSupportSide,
-    GUIDE_SUPPORT_LENGTH_MM, STOP_WIDTH_MM, STRIP_THICKNESS_MM,
+    MFTWoodRailBolt, MFTWoodRailNut, MFTWoodGuideStop, mounting_stations,
+    WoodStripStyle, GuideStopSide,
+    GUIDE_STOP_HEAD_WIDTH_MM, STOP_WIDTH_MM, STRIP_THICKNESS_MM,
 )
 import mft_dimensions as d
 
 WOOD = Material("Wood (reference)", density_g_cm3=0.65, color="#C8985A")
-GUIDE_PETG = Material("PETG guide support prototype", density_g_cm3=1.27, color="#287CBA")
+GUIDE_PETG = Material("PETG guide stop prototype", density_g_cm3=1.27, color="#287CBA")
 STOP_PETG = Material("PETG stop prototype", density_g_cm3=1.27, color="#287CBA")
 HARDWARE = Material("Steel hardware (reference)", density_g_cm3=7.85, color="#9EA6AA")
 
 REAR_START_X_MM = -370
 GUIDE_LEFT_X_MM = d.GUIDE_CENTER_X_MM-d.FESTOOL_WIDTH_MM/2
-LOW_BOARD_MARGIN_MM = 4
-LOW_START_X_MM = GUIDE_LEFT_X_MM-LOW_BOARD_MARGIN_MM
+LOW_START_X_MM = GUIDE_LEFT_X_MM-GUIDE_STOP_HEAD_WIDTH_MM
 LOW_END_X_MM = d.GUIDE_CENTER_X_MM+d.FESTOOL_WIDTH_MM/2-5
 LOW_LENGTH_MM = LOW_END_X_MM-LOW_START_X_MM
-SUPPORT_CENTER_X_MM = GUIDE_LEFT_X_MM+GUIDE_SUPPORT_LENGTH_MM/2
 REAR_END_X_MM = LOW_START_X_MM-0.5
 REAR_LENGTH_MM = REAR_END_X_MM-REAR_START_X_MM
 STOP_X_MM = REAR_END_X_MM-STOP_WIDTH_MM/2
@@ -39,7 +37,6 @@ class MFTWoodFenceAssembly:
     """Bolt wooden strips to the existing outward-facing steel rails."""
 
     worktop_thickness_mm = 18
-    workpiece_thickness_mm = 18
 
     def build(self):
         edge = d.WORKTOP_DEPTH_MM/2
@@ -48,16 +45,16 @@ class MFTWoodFenceAssembly:
         self._board("Rear fence", REAR_START_X_MM, REAR_LENGTH_MM,
                     WoodStripStyle.FENCE, board_center_y, 1)
         for label, outward, side in (
-            ("Rear", 1, GuideSupportSide.REAR),
-            ("Front", -1, GuideSupportSide.FRONT),
+            ("Rear", 1, GuideStopSide.REAR),
+            ("Front", -1, GuideStopSide.FRONT),
         ):
             y = outward*board_center_y
             self._board(f"{label} bearing", LOW_START_X_MM, LOW_LENGTH_MM,
                         WoodStripStyle.BEARING, y, outward)
-            MFTWoodGuideSupport.with_material(GUIDE_PETG).instance(
-                name=f"{label} guide support", side=side,
-                thickness_mm=self.workpiece_thickness_mm).at(
-                    x=SUPPORT_CENTER_X_MM, y=y, z=self.worktop_thickness_mm)
+            MFTWoodGuideStop.with_material(GUIDE_PETG).instance(
+                name=f"{label} guide stop", side=side).at(
+                    x=GUIDE_LEFT_X_MM, y=outward*(edge+STRIP_THICKNESS_MM),
+                    z=self.worktop_thickness_mm)
         # Tightened stop at the rightmost fully supported position.
         MFTWoodStopAssembly.instance(name="Adjustable stop").at(
             x=STOP_X_MM, y=board_center_y+0.25, z=self.worktop_thickness_mm)

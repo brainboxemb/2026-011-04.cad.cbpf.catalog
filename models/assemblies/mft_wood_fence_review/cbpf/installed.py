@@ -19,9 +19,8 @@ class MFTWoodFenceInstalledReview:
             worktop_thickness_mm=self.worktop_thickness_mm).at()
         MFTSupportFrameAssembly.instance(name="Support frame").at()
         MFTWoodFenceAssembly.instance(name="Wooden fence",
-            worktop_thickness_mm=self.worktop_thickness_mm,
-            workpiece_thickness_mm=self.workpiece_thickness_mm).at()
-        # The guide is supported at the same height as the selected stock.
+            worktop_thickness_mm=self.worktop_thickness_mm).at()
+        # The workpiece sets the guide elevation; the two T-stops locate it laterally.
         GuideRail.with_material(ALUMINIUM).instance(
             name="Guide rail", profile=GuideRailProfile.FESTOOL,
             length_mm=self.guide_rail_length_mm,

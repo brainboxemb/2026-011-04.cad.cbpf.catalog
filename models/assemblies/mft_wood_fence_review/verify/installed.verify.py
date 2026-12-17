@@ -1,63 +1,44 @@
-"""Verify the compact guide seats follow the installed stock height."""
+"""Verify the fixed rail stops locate, rather than carry, the guide."""
 from math import isclose, pi
-
 from cad_model_build.snapshot_batch import query
 
 
-def _near(actual, expected, tolerance=0.01):
+def near(actual, expected, tolerance=0.01):
     assert isclose(actual, expected, abs_tol=tolerance, rel_tol=0), (
         f"Expected {expected}, observed {actual}")
 
 
-def _support_volume(thickness):
-    # Independent vertical plate and short rib, less three countersinks.
-    radius, head_radius, wall = 2.25, 4.5, 5
-    cone_depth = head_radius - radius
-    hole = pi * ((wall-cone_depth)*radius**2
-                 + cone_depth*(head_radius**2 + head_radius*radius + radius**2)/3)
-    return 60*(5*(18+thickness)+8*4) - 3*hole
-
-
-def _check_fit(state, stock):
-    guide = state.part("Guide rail")
-    _near(guide.minimum[0], 321.9)
-    _near(guide.maximum[0], 506.1)
-    _near(guide.minimum[2], 18 + stock)
-    _near(guide.maximum[2], 28.5 + stock)
-    _near(guide.volume, 357418.96, 0.05)
-    stop = state.part("Stop block")
-    _near(stop.maximum[0], 317.4)
-    _near(guide.minimum[0] - stop.maximum[0], 4.5)
-    for side in ("Front", "Rear"):
-        board = state.part(f"{side} bearing")
-        support = state.part(f"{side} guide support")
-        _near(board.minimum[0], 317.9)
-        _near(board.maximum[0], 501.1)
-        _near(board.maximum[2], 18)
-        _near(support.minimum[0], 321.9)
-        _near(support.maximum[0], 381.9)
-        _near(support.minimum[2], 0)
-        _near(support.maximum[2], guide.minimum[2])
-        _near(support.size[1], 13)
-        _near(support.volume, _support_volume(stock), 0.05)
-        # Only the short 8 mm rib overlaps the wooden top.
-        # The plate sits outside the board.
-        if side == "Rear":
-            _near(support.minimum[1], board.maximum[1] - 8)
-            _near(support.maximum[1], board.maximum[1] + 5)
-        else:
-            _near(support.minimum[1], board.minimum[1] - 5)
-            _near(support.maximum[1], board.minimum[1] + 8)
-
-
-def test_stock_height_moves_supports_and_guide_together(model):
+def test_stock_height_preserves_lateral_guide_stops(model):
     heights = (6, 22, 18)
+    hole = pi*(2.75*2.25**2+2.25*(4.5**2+4.5*2.25+2.25**2)/3)
+    volume = 5*(16*59+44*14)-3*hole
     changes = tuple(("workpiece_thickness_mm", height) for height in heights)
-    for height, state in zip(heights, model.edit_sequence(changes), strict=True):
-        _check_fit(state, height)
+    for stock, state in zip(heights, model.edit_sequence(changes), strict=True):
+        guide = state.part("Guide rail")
+        near(guide.minimum[0], 321.9)
+        near(guide.minimum[2], 18+stock)
+        near(guide.maximum[2], 28.5+stock)
+        near(state.part("Stop block").maximum[0], 305.4)
+        for side in ("Front", "Rear"):
+            board = state.part(f"{side} bearing")
+            stop = state.part(f"{side} guide stop")
+            near(board.minimum[0], 305.9)
+            near(board.maximum[2], 18)
+            near(stop.minimum[0], 305.9)
+            near(stop.maximum[0], 365.9)
+            near(stop.origin[0], guide.minimum[0])
+            near(stop.maximum[2]-board.maximum[2], 25)
+            near(stop.minimum[2], -16)
+            near(stop.size[1], 5)
+            near(stop.volume, volume, 0.05)
+            # The entire plate is outside the wood, with no over-wood rib.
+            near(stop.minimum[1] if side == "Rear" else stop.maximum[1],
+                 board.maximum[1] if side == "Rear" else board.minimum[1])
+            assert min(stop.maximum[2], guide.maximum[2]) > guide.minimum[2]
+            assert min(stop.maximum[1], guide.maximum[1]) > max(stop.minimum[1], guide.minimum[1])
         result = query(model.backend, "inspect.interference", {"budget_s": 120})
         assert result["checked"] == len(model.contract["assembly"]["placements"])
         assert not result["unchecked"] and not result["budget_exceeded"]
         assert not result.get("truncated", False) and not result["interferences"]
-        model.edits[-1]["checks"].append({"kind": "guide_support_fit",
-            "stock_height_mm": height, "result": result})
+        model.edits[-1]["checks"].append({"kind": "lateral_guide_stop_fit",
+            "stock_height_mm": stock, "result": result})
