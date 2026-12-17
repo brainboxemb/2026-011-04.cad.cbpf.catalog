@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- Measure the trusted static publisher separately: its disposable Git checkout still retrieves generated branch history. Optimize only with equivalent exact freshness, scope isolation, ordering and non-forced push proof. This is separate from the accepted renderer checkout correction.
+- #544 / Change 0207: fetch only the current gh-pages tip in the trusted static publisher and TEST reconciliation. Retain source/build ancestry, sibling proof and non-forced push; measure each retrieval. Focused Pages candidate, then normal DEV and MAIN acceptance.
 
 - #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.
 

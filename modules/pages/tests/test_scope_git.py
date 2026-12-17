@@ -98,6 +98,49 @@ class ScopeGitTests(unittest.TestCase):
     def show(self, path):
         return self.git(self.origin, "show", "gh-pages:" + path)
 
+    def test_tip_fetch_excludes_retired_pages_objects_but_preserves_proof(self):
+        # A previous Pages revision has a unique file that is no longer live.
+        retired = self.pages / "retired.bin"
+        retired.write_bytes(b"historical static artifact" * 1000)
+        old = self.commit(self.pages, "historical Pages artifact", "gh-pages")
+        blob = self.git(self.pages, "rev-parse", f"{old}:retired.bin")
+        retired.unlink()
+        tip = self.commit(self.pages, "retire old artifact", "gh-pages")
+
+        args = self.package("dev")
+        # A website-only source advance and a sibling CAD advance must keep
+        # the previous source/build ancestry available in the shallow writer.
+        self.git(self.source, "switch", "-c", "dev")
+        (self.source / "README.md").write_text("new renderer")
+        renderer = self.commit(self.source, "renderer-only change", "dev")
+        args["expected"]["renderer"] = renderer
+        evidence = args["site"] / "pages-build.json"
+        data = json.loads(evidence.read_text())
+        data["renderer_commit"] = renderer
+        evidence.write_text(json.dumps(data))
+        args["manifest"] = make_package(args["site"], args["expected"])
+        (self.build / "exp" / "new.txt").write_text("unrelated build")
+        build_tip = self.commit(self.build, "advance sibling CAD", "build")
+
+        def inspect_and_push(repo):
+            self.assertEqual(self.git(repo, "rev-parse", "--is-shallow-repository"), "true")
+            for object_id in (old + "^{commit}", blob):
+                self.assertNotEqual(subprocess.run(
+                    ["git", "-C", str(repo), "cat-file", "-e", object_id],
+                    capture_output=True).returncode, 0)
+            self.git(repo, "merge-base", "--is-ancestor", self.sha, renderer)
+            self.git(repo, "merge-base", "--is-ancestor", self.build_sha, build_tip)
+            self.assertEqual(self.git(repo, "rev-parse", "HEAD^"), tip)
+            return _push(repo)
+
+        with patch("cad_model_pages.scope_git._push", side_effect=inspect_and_push) as push:
+            commit = publish_scope(**args)
+        push.assert_called_once()
+        self.assertEqual(self.pages_sha(), commit)
+        self.git(self.origin, "merge-base", "--is-ancestor", old, commit)
+        self.assertEqual(self.show("dev/index.html"), "new dev")
+        self.assertEqual(self.show("index.html"), "old main")
+
     def test_independent_updates_and_idempotence(self):
         for scope in ("exp", "dev", "test", "main"):
             args = self.package(scope)
