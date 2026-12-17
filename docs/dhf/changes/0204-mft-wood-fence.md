@@ -101,3 +101,11 @@ The owner rejected the large printed seat. Replace it with a simple 60 mm wide L
 The 60 mm width and placement are provisional. The guide section has recessed underside regions; the shelf intersects its nominal lowest bearing lands but does not support the full width. Check actual rocking, guide alignment, screw fit, saw housing and blade clearance with the physical parts. The former locating function is deliberately removed; guide alignment must be established separately. No production or permanent integration approval.
 
 Previous exact build ef4f24a8 passed 17/17 CAD targets (run 50003400795); CAD 31.81 s, total build 50.78 s. The owner rejected its size despite the passed checks. The workflow performance and architecture correction is independent, tracked by #538 / Change 0205.
+
+### Compact support verification checkpoint
+
+The ninth revision was built at `8f62484bddc3719764875569f3dc5e8d352c45b1`. All 17 full CAD cases passed in run 50006401719 (CAD 27.61 s, total build 40.54 s). The TEST publication receipt identifies that exact source and run. The two 18 mm supports each contain 29,985.53 mm³ of PETG, compared with 82,861.53 mm³ in the rejected revision.
+
+The static part checks cover five stock heights but do not yet demonstrate that editing the installed assembly's stock parameter changes both supports and guide elevation together. Add an independent installed-model test at 6 and 22 mm, then restore 18 mm. Require the exact guide/support X bounds, board and support contact datums, unchanged stop position and no unintended assembly interference. Derive each support's expected volume from two rectangular solids minus two countersunk bores, not the observed CAD output.
+
+The measured profile source places two zero-height bearing lands within the compact 60 mm shelf (0–16.052 mm and 48.207–51.969 mm relative to its left edge). Their nominal contact area is 455.722 mm² per 23 mm deep shelf. This is a geometric calculation for the modeled aluminium profile, not a physical contact, stiffness or rocking test. Actual guide tape, saw load and screw retention remain unverified. Do not extend the shelf or add a locator without an identified design need.
