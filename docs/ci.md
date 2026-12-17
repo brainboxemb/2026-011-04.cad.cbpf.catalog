@@ -14,20 +14,40 @@ repair in #522. EXP retains its independent renderer.
 
 ## Workflow responsibilities
 
-| Workflow | Trigger | Responsibility | Writes |
+The YAML files bootstrap the existing module that owns the policy. Keep GitHub event conditions, job permissions and artifact transport in YAML; put executable business rules and reusable code in the module with tests.
+
+| Workflow / job | Trigger and input | Output and authority | Module |
 | --- | --- | --- | --- |
-| ci.yml / ci | PR to dev or main | Verify exact PR head using selected scope | Artifacts only |
-| ci.yml / pages-review | Completed PR CI for an explicit TEST request | Render selected models and package local CAD downloads | Artifacts only |
-| test-publication.yml | Review lifecycle changes | Notify trusted TEST index reconciler | Actions dispatch only |
-| ci.yml / build | Permanent dev/main/exp push or explicit ordinary dispatch | Build selected models and publish | build/dev, build/main or isolated build/exp; dispatch matching Pages renderer on success |
-| ci.yml / schedule-qualification | Permanent DEV build event | Dispatch independent impacted qualification, without waiting for publication | Actions dispatch only |
-| ci.yml / catalog-qualification | Explicit qualification dispatch on DEV | Full or impacted regression verification at exact immutable source SHA | Artifacts only |
-| pages.yml | Site PR or permanent branch dispatch | Render and verify only the requested website | Artifacts only |
-| pages-publish.yml | Completed producer run or authorized dispatch; scheduled reconciliation | Authenticate package, update one scope, reconcile TEST index | gh-pages only |
-| release-preview.yml | Explicit owner dispatch on MAIN | Prepare verified CAD model release candidate ZIP | Artifacts only |
-| release-model.yml | Confirmed owner dispatch on MAIN | Publish one verified stable model version | release only |
-| merge-policy.yml | Maintainer merge command | Apply repository merge policy | Source branches as authorized |
-| branch-cleanup.yml | Merge, scheduled or explicit cleanup / audit | Classify temporary branches; remove exact integrated heads with no open PR | Eligible temporary branches only |
+| ci.yml / verify (ci) | PR to DEV, MAIN or EXP; exact head, work request or promotion evidence | Tests, CAD report and candidate artifacts; read-only | ci, build |
+| ci.yml / pages-review | Explicit same-repository TEST request; exact attempt's CAD output | Static TEST package; read-only | pages, build preview evidence |
+| ci.yml / build | Permanent branch push or ordinary dispatch; exact source and previous ordinary evidence | Matching build scope and Pages dispatch; contents/actions write | ci, build |
+| ci.yml / schedule-qualification | Ordinary DEV event; exact event SHA | Independent impacted qualification dispatch; actions write | ci orchestration |
+| ci.yml / qualification | DEV qualification request; exact source and scope | Immutable independent evidence; read-only | ci, build |
+| pages.yml / verify (pages) | Site PR; candidate renderer and matching durable scope or TEST route | Read-only Pages tests and preview | pages, ci route |
+| pages.yml / render | MAIN, DEV or EXP dispatch; exact lane renderer and matching build plan | Static package; read-only | pages |
+| pages.yml / notify-publisher | Successful permanent render | Exact run, attempt and renderer dispatch to MAIN; actions write only | GitHub event transport |
+| pages-independent-candidate.yml / render | DEV Pages PR; exact candidate and DEV scope | Read-only diagnostic static package | pages |
+| pages-independent-candidate.yml / receiver | Historical integration pilot branch only | Read-only actual TEST package receiver check | pages |
+| pages-publish.yml / publish | Authorized producer completion or explicit exact-run dispatch on MAIN | One validated scope in gh-pages; contents write | pages |
+| pages-publish.yml / reconcile | MAIN schedule, review event or authorized dispatch | TEST index and receipt-owned cleanup; contents write | pages |
+| test-publication.yml / notify | Same-repository PR lifecycle event | Read-only notification; no candidate checkout | GitHub event transport |
+| release-preview.yml / preview | Explicit owner request on MAIN; model and version | Validated candidate ZIP; read-only | ci, build release |
+| release-model.yml / preflight | Explicit confirmed owner request; exact MAIN and model/version | Validated source/build pair; read-only | ci release |
+| release-model.yml / publish | Successful preflight and approved request | Append one stable release package; contents write | ci, build release |
+| release-model.yml / distribute | Successful publish; exact release commit | Stable ZIP asset; contents write | ci release distribution |
+| release-model.yml / refresh-pages | Successful distribution | MAIN renderer dispatch; actions write | GitHub event transport |
+| release-distribution.yml / distribute | Owner requests distribution of existing stable model version on MAIN | ZIP asset; contents write | ci release distribution |
+| release-distribution.yml / refresh-pages | Successful distribution | MAIN renderer dispatch; actions write | GitHub event transport |
+| merge-policy.yml / merge | Maintainer merge command | Authorized merge and exact CI dispatch; contents/PR/actions write | merge-policy |
+| branch-cleanup.yml / post_merge | Merged PR event | Lease-protected deletion of eligible temporary branch; contents write | branch-cleanup |
+| branch-cleanup.yml / sweep | Schedule or authorized sweep | Eligible integrated temporary branches only; contents write | branch-cleanup |
+| branch-cleanup.yml / audit | Explicit audit | Inventory report; read-only | branch-cleanup |
+
+### Git checkout and source proof
+
+Pages starts with depth 1 and no tags at the exact renderer SHA. The Pages history module restores that SHA's ancestry to preserve Git-derived modification dates and permanent source checks. It does not retrieve the history of build, gh-pages or other unrelated branches. A successful current TEST preview skips both fallback checkouts; an unavailable public preview first uses its previous review, then the matching DEV variant. Read-only jobs do not persist checkout credentials.
+
+Ordinary candidate CI needs only its submitted head. Promotion, permanent CI, independent qualification and release jobs currently still use full history for source and artifact provenance. Their remaining all-refs checkout migration is tracked by Change 0205; no existing ancestry checks may be removed. Generated scopes use depth 1 and sparse paths where applicable. EXP has an independent historical source and workflow set; changes to its live paths require an independent compatible transfer.
 
 The normal PR check remains named `ci`. Qualification has no dependency
 on publication and never runs Pages. DEV builds can be superseded, but
@@ -51,7 +71,7 @@ MAIN tree or source after selection rejects publication; a sibling-only update
 does not. Missing or incomplete proof keeps the ordinary baseline or full
 fallback. A known changed runtime image invalidates the earlier full proof
 and selects fresh full CAD verification. This is implemented and tested in
-`cad_model_ci.promotion`, not guessed from a successful build. The existing PR, build and qualification gates remain. TEST requires the original dispatch actor and the rerun initiator to be the personal repository owner. The trusted static publisher is activated through normal promotion.
+`cad_model_ci.promotion`, not guessed from a successful build. The existing PR, build and qualification gates remain. The trusted publisher verifies the TEST producer's original actor, rerun initiator and exact same-repository review identity. The trusted static publisher is activated through normal promotion.
 
 ## Read the code by responsibility
 
@@ -60,7 +80,7 @@ and selects fresh full CAD verification. This is implemented and tested in
 | modules/ci | Read config, choose items, history, qualification and promotion evidence |
 | modules/build | Model configuration and inventory, CAD build and export, model verification, generated build publication |
 | modules/pages | Website generation, validation and publication |
-| modules/test-publication | Check a selected TEST request and stage its CAD files |
+| modules/test-publication | Retained earlier TEST publication policy and tests; current independent TEST generation uses build preview evidence and the Pages scope modules |
 | modules/merge-policy | Source integration policy |
 | modules/branch-cleanup | Temporary branch cleanup |
 

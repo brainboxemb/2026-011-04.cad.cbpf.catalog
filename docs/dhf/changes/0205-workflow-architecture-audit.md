@@ -58,3 +58,9 @@ A shallow checkout alone makes Git path history incomplete. Fail before publishi
 - [ ] Exact candidate and measured Pages checkout.
 - [ ] Complete CI/release ref and policy audit; EXP compatibility.
 - [ ] Architecture/documentation review and live permanent acceptance.
+
+## Implementation checkpoint — Pages producers
+
+The candidate changes all four DEV/MAIN Pages producer checkouts to exact depth 1 without tags, restores only the immutable renderer ancestry inside the Pages module, and tests incomplete-history refusal. It also reads candidate evidence to decide whether TEST needs the two fallback checkouts. Verification failure alone does not trigger a fallback if the current preview exists. Architecture and CI manual now identify the current producer, writer, lifecycle, release-distribution and diagnostic jobs. The workflow source headers link the module and documentation.
+
+Remaining: real CI qualification and timing comparison; live TEST success and failed-generation proof; remaining CI/release checkout and shell-policy migration; EXP compatibility; source integration and live permanent acceptance. Do not claim a speedup until measured.
