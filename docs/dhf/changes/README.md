@@ -250,3 +250,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Verify fixed products without artificial parameter edits | [0212-fixed-product-verification.md](0212-fixed-product-verification.md) |
 
 | Publish the TEST preview and index together | [0213-atomic-test-publication.md](0213-atomic-test-publication.md) |
+
+| Keep purchased HUB75 panel dimensions fixed | [0214-fixed-hub75-panel.md](0214-fixed-hub75-panel.md) |
