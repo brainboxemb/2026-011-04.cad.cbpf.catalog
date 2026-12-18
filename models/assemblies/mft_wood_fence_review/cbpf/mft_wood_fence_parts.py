@@ -14,6 +14,7 @@ GUIDE_STOP_ARM_BOTTOM_MM = -20
 GUIDE_STOP_ARM_TOP_MM = 0
 GUIDE_STOP_CORNER_RADIUS_MM = 2
 GUIDE_STOP_CHAMFER_MM = 1
+GUIDE_STOP_LIP_CHAMFER_MM = 0.5
 GUIDE_STOP_LIP_DEPTH_MM = 3
 GUIDE_STOP_END_LIP_WIDTH_MM = 2
 GUIDE_SCREW_DIAMETER_MM = 4.5
@@ -106,29 +107,28 @@ class MFTWoodGuideStop:
                 Start(-GUIDE_STOP_HEAD_WIDTH_MM, -GUIDE_STOP_DROP_MM, radius=radius),
                 Right(GUIDE_STOP_HEAD_WIDTH_MM),
                 Up(GUIDE_STOP_DROP_MM+GUIDE_STOP_ARM_BOTTOM_MM, radius=radius),
-                Right(arm_length),
+                Right(arm_length, radius=radius),
                 Up(GUIDE_STOP_ARM_TOP_MM-GUIDE_STOP_ARM_BOTTOM_MM, radius=radius),
                 Left(arm_length, radius=radius),
                 Up(GUIDE_JOIN_OVERLAP_MM),
                 Left(GUIDE_STOP_HEAD_WIDTH_MM),
                 Close(),
             ])
-        return outline.extrude(-outward*GUIDE_STOP_PLATE_MM)
+        plate = outline.extrude(-outward*GUIDE_STOP_PLATE_MM)
+        # Bevel the exposed rim; keep the wood-facing mounting land flat.
+        outer_face = Faces.BACK if outward == 1 else Faces.FRONT
+        return plate.chamfer(GUIDE_STOP_CHAMFER_MM,
+                             edges=Edges.from_faces(outer_face))
 
     def _upright(self):
         # The upper head straddles the mounting plane: 8 mm over the
         # wood, 8 mm outside. Its underside is at wood height.
-        with Sketch("Upright over wood", plane=Plane.XZ) as outline:
-            Path2D([
-                Start(-GUIDE_STOP_HEAD_WIDTH_MM, 0),
-                Right(GUIDE_STOP_HEAD_WIDTH_MM),
-                Up(self.projection_mm),
-                Left(GUIDE_STOP_HEAD_WIDTH_MM, name="upright_top"),
-                Close(),
-            ])
-        head = outline.extrude(GUIDE_STOP_HEAD_DEPTH_MM, dir=Direction.BOTH)
+        head = Box(GUIDE_STOP_HEAD_WIDTH_MM, GUIDE_STOP_HEAD_DEPTH_MM,
+                   self.projection_mm, anchor=BOTTOM).move(
+                       x=-GUIDE_STOP_HEAD_WIDTH_MM/2)
+        head = head.chamfer(GUIDE_STOP_CHAMFER_MM, edges=Edges.VERTICAL)
         return head.chamfer(GUIDE_STOP_CHAMFER_MM,
-                            edges=Edges.from_profile("upright_top", sides="both"))
+                            edges=Edges.from_faces(Faces.TOP))
 
     def _end_lip(self, stop, outward):
         # Register against the board end without covering its top surface.
@@ -138,6 +138,9 @@ class MFTWoodGuideStop:
                   anchor=BOTTOM).move(
                       x=-GUIDE_STOP_HEAD_WIDTH_MM+GUIDE_STOP_END_LIP_WIDTH_MM/2,
                       y=lip_y, z=GUIDE_STOP_ARM_BOTTOM_MM)
+        free_face = Faces.FRONT if outward == 1 else Faces.BACK
+        end = end.chamfer(GUIDE_STOP_LIP_CHAMFER_MM,
+                          edges=Edges.from_faces(free_face))
         return stop + end
 
 
