@@ -1,0 +1,62 @@
+# Change 0219 — Clamp a guide rail square without screws
+
+| Field | Value |
+| --- | --- |
+| Status | Prototype; physical fit and CAD verification pending |
+| Author | ChatGPT, at maintainer request |
+| Decision | Two parallel oblique dovetails with constant section |
+| Issue | [#577](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/577) |
+| Base revision | `001036468dafdfe8b889c8f97b770cac51ccdce8` |
+| Dependencies | CBPF S159 (`4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f`), existing Festool guide rail |
+
+## Summary
+A removable square locates the guide rail at 90 degrees to the workpiece edge. A sliding jaw moves towards the rail because its two dovetail tracks are angled in plan. The dovetails do not taper along their length. The square requires no screw or attachment to the table.
+
+## Problem
+Setting a rail square repeatedly takes time. A detachable square should locate on the rail and provide a straight workpiece datum without occupying the cutting side.
+
+## Behaviour
+| Current | Intended |
+| --- | --- |
+| Rail positioned manually | A horizontal base locates against the workpiece edge |
+| No screw-free square | Two constant-section guides move a jaw laterally as it slides |
+| No model | Separate printable base and jaw, plus a rail fit assembly |
+
+## Design and requirements
+X crosses the rail; Y follows it; Z is up. The workpiece starts at Y=0, with its top at Z=0. The base sits outside the workpiece, and the rail extends over it. The base engages the existing underside T-channel near X=56 mm, opposing the jaw on the non-cutting edge. This avoids contact with the splinter strip. The channel is from the catalog's measured section, not a manufacturer drawing.
+
+| ID | Requirement |
+| --- | --- |
+| R1 | Base has a straight workpiece face at Y=0, perpendicular to the rail axis; no printed material enters Y>0. |
+| R2 | Two parallel constant-section guides have a 3 degree angle from Y, with a 76 mm length and 5 mm exposed height. |
+| R3 | Moving the jaw 20 mm along the tracks opens the lateral gap by 1.047 mm; the jaw face stays parallel to the rail. |
+| R4 | The locked jaw touches the non-cutting rail edge; the fixed T-tongue fits the underside channel without solid interference. |
+| R5 | Export two separate closed printable parts, with assembly and open-state review targets. |
+| R6 | Use the existing rail definition and pinned public CBPF operations, not a second rail model. |
+
+## Out of scope
+Physical force qualification, production release, modifications to the MFT, and alternative rail profiles.
+
+## Verification
+| Requirement | Method | Expected |
+| --- | --- | --- |
+| R1 | Inspect base envelope and datum plane | Y max 0 mm; normal parallel to Y, within 0.1 degrees |
+| R2 | Inspect two section cuts and measure track axis | 8 mm neck at Z=0, 18 mm head at Z=5, constant along 76 mm; angle 3 degrees within 0.1 degrees |
+| R3 | Compare closed and open assembly placement | X delta -1.047 mm, Y delta -19.973 mm, no rotation; within 0.01 mm |
+| R4 | Inspect rail, tongue and jaw sections and interference | No positive-volume overlap; nominal jaw and fixed tongue contact on opposite sides |
+| R5 | Build, save/reopen, inspect exports | Two separate watertight printed solids and two review assemblies |
+| R6 | Source review and exact-head CAD build | Existing rail definition; public component, assembly, sketch/extrude, rotate, move and Boolean APIs |
+
+## Rollout
+1. Reserve this change and keep the new owner disabled on permanent lanes.
+2. Implement the base, jaw and two review poses with standalone print targets.
+3. Run focused candidate CAD checks; inspect fit and TEST images.
+4. Review physical fit and retention before considering activation or integration.
+
+## Risks and rollback
+Print clearance and friction are untested. Do not rely on the square to restrain the rail during cutting. Verify the channel on the real rail, and test the connection without power before use. The prototype is isolated on a review branch; abandon it if unsuitable.
+
+## Open questions
+- [ ] Maintainer: confirm actual rail channel dimensions and physical clamping.
+- [ ] Verify print tolerances and retention against sliding and lift.
+- [ ] Confirm third-party design provenance before any production release.
