@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; initial source and evidence audit complete |
+| Status | Implemented on candidate branch; full CI pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Make the fixed MFT worktop a pilot |
 | Issue | [#559](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/559) |
@@ -105,3 +105,7 @@ until reviewed with the maintainer's practical requirements.
 - [ ] Candidate results and exact nominal evidence.
 - [ ] Remaining owner-by-owner parameter classification.
 - [ ] Review complete MFT root parameters and Wood V1/V2 details before altering those contracts.
+
+## Implementation checkpoint
+
+Both worktop entrypoints collect the reusable fixed component without selected-root binding. Their contracts explicitly require an empty user parameter table. The standalone model uses one nominal test for the independent board geometry, material and historical boundary proof. The existing probe and promotion validator record and check nominal evidence for fixed products only. Added focused regression and malformed-evidence controls; existing editable-product tests remain unchanged. Candidate and permanent results are pending.
