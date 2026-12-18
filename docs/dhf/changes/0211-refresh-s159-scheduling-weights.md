@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; exact profile evidence and replay available |
+| Status | Implemented on candidate branch; full candidate and permanent gates open |
 | Author | ChatGPT, at maintainer request |
 | Decision | Update the existing data file, not the scheduler |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
@@ -117,3 +117,7 @@ source integration; do not lower verification requirements.
 
 - [ ] Candidate results and complete scheduling coverage.
 - [ ] Permanent DEV and MAIN acceptance and actual timing.
+
+## Implementation checkpoint
+
+Committed weight blob `a4fda4131ad3360b2d251adb7c0572e1f262525e` matches the locally executed existing refresh tool exactly. Both profiles have 82 positive finite values and no fallback cases. No executable source or model changes. The branch requests all models, full verification and build-module tests, following Change 0131. Candidate CI is pending.
