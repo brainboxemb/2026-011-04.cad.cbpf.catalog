@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; full consumer verification pending |
+| Status | Accepted on DEV and MAIN |
 | Author | ChatGPT, at maintainer request |
 | Decision | Keep the measured panel fixed; retain the shared component factory |
 | Issue | [#559](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/559) |
@@ -97,8 +97,8 @@ cannot satisfy the unchanged nominal requirements.
 
 ## Open questions
 
-- [ ] Candidate saved-document and consumer results.
-- [ ] Permanent acceptance and measured cost.
+- [x] Candidate saved-document and consumer results.
+- [x] Permanent acceptance and measured cost.
 
 ## Implementation checkpoint
 
@@ -109,3 +109,42 @@ block is byte-identical to the preceding Detailed contract. The empty
 parameter map replaces eleven published values; the ten obsolete edit
 states and four edited reopens are removed. The zero-loft check and all
 nominal dimensions, volumes and geometric limits remain unchanged.
+
+## DEV acceptance checkpoint
+
+Candidate #565 passed 143 Pages tests and all 13 full cases in
+50287719000 (168.96 s CAD, 185.96 s pipeline).
+The merge workflow integrated DEV
+`f2a8cf53978eebdc6f7997fc7a7e3fd5cce0fd8f`.
+Ordinary DEV 50289279791 and independent selected verification
+50289306598 passed 143 Pages tests and all 13 cases.
+The independent selection retained full verification for the directly
+changed panel and the existing downstream regression policy.
+
+| Full Detailed panel sample | Elapsed | Parameter changes |
+| --- | ---: | ---: |
+| 50277865689, before | 48.87 s | 10 |
+| 50287719000, candidate | 10.42 s | 0 |
+| 50289306598, independent DEV | 7.69 s | 0 |
+
+All nominal bounds, body volumes, component pose, bore floors and
+saved document checks passed. The two samples are not a controlled
+comparison. The shared factory, Basic and all consumer contracts
+remain unchanged. Ordinary DEV took 77.22 s CAD and 94.45 s pipeline;
+independent DEV took 130.10 s CAD and 147.12 s pipeline.
+DEV build `d46113c2b72423ae8722e4fa75d5668ee112b6c4`, renderer
+50289635899, writer 50289753254 and deployment 50289823003 passed.
+The receipt matches the actual source and build.
+Promotion #567 subsequently passed the complete MAIN promotion gate.
+
+## MAIN acceptance checkpoint
+
+Promotion #567, run 50290006536, passed 755 software tests and all 82
+full CAD cases (355.91 s CAD, 371.91 s pipeline). MAIN source
+`48787f36b683f31094dbb70952c359d0c67c3f74` passed permanent run
+50291355309: 755 software tests and 82 baseline cases, 169.70 s CAD and
+182.60 s pipeline. Build `fb46868bdfca8d23061b991f72ea27467e7d3c3a`,
+renderer 50292145145, trusted writer 50292246564 and deployment
+50292326233 passed. The MAIN publication receipt at
+`e3eab977f854af341fc89290e37dbed3a03acdc1` names that exact source and
+build. No cabinet input or geometry change was introduced.
