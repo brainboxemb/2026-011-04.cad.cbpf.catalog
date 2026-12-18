@@ -7,6 +7,7 @@ from fnmatch import fnmatchcase
 
 from .config import BuildSelection, ConfigError, full_selection
 from cad_model_build.config import ModelConfig
+from cad_model_build.input_changes import is_model_presentation
 
 from .items import PythonModule
 
@@ -70,7 +71,8 @@ def changed_selection(
     for model in models:
         if not model.process:
             continue
-        matches = [path for path in paths if _matches(path, model.watch)]
+        matches = [path for path in paths if _matches(path, model.watch)
+                   and not is_model_presentation(path, models)]
         if matches:
             selected_models.add(model.id)
             if any(not _local_verification_change(path, model) for path in matches):
