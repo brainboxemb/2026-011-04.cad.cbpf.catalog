@@ -34,13 +34,13 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 185.0,
-        "width": 80.0,
-        "height": 8.0,
+        "length": 190.0,
+        "width": 90.0,
+        "height": 12.0,
         "operation": "new",
         "corner": [
-          -92.5,
-          -40.0,
+          -95.0,
+          -45.0,
           0.0
         ],
         "body_name": "Box"
@@ -81,7 +81,7 @@
           }
         ],
         "tangent_chain": false,
-        "distance": 1.0
+        "distance": 2.0
       }
     },
     {
@@ -91,9 +91,9 @@
           "Box"
         ],
         "translate": [
-          7.5,
-          -40.0,
-          -8.0
+          5.0,
+          -45.0,
+          -12.0
         ]
       }
     },
@@ -113,7 +113,7 @@
         "base": {
           "origin": [
             -65.0,
-            -40.0,
+            -45.0,
             0.0
           ],
           "x_dir": [
@@ -130,7 +130,7 @@
         "axis": {
           "origin": [
             -65.0,
-            -40.0,
+            -45.0,
             0.0
           ],
           "dir": [
@@ -145,7 +145,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Constant section track",
+        "name": "Through dovetail groove",
         "plane": 8
       }
     },
@@ -154,20 +154,20 @@
       "params": {
         "points": [
           [
-            -3.0,
-            -1
+            -9.48,
+            -5.3
           ],
           [
-            3.0,
-            -1
+            9.48,
+            -5.3
           ],
           [
-            9.0,
-            5
+            5.7,
+            1
           ],
           [
-            -9.0,
-            5
+            -5.7,
+            1
           ]
         ],
         "closed": true
@@ -183,13 +183,13 @@
         "sketch": 9,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 76.0
+        "distance": 100.0
       }
     },
     {
       "command": "solid.combine",
       "params": {
-        "operation": "join",
+        "operation": "cut",
         "target": "Box",
         "tools": [
           "Body1"
@@ -204,7 +204,7 @@
         "base": {
           "origin": [
             -27.0,
-            -40.0,
+            -45.0,
             0.0
           ],
           "x_dir": [
@@ -221,7 +221,7 @@
         "axis": {
           "origin": [
             -27.0,
-            -40.0,
+            -45.0,
             0.0
           ],
           "dir": [
@@ -245,7 +245,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Constant section track (2)",
+        "name": "Through dovetail groove (2)",
         "plane": 12
       }
     },
@@ -254,20 +254,20 @@
       "params": {
         "points": [
           [
-            -3.0,
-            -1
+            -9.48,
+            -5.3
           ],
           [
-            3.0,
-            -1
+            9.48,
+            -5.3
           ],
           [
-            9.0,
-            5
+            5.7,
+            1
           ],
           [
-            -9.0,
-            5
+            -5.7,
+            1
           ]
         ],
         "closed": true
@@ -283,13 +283,13 @@
         "sketch": 13,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 76.0
+        "distance": 100.0
       }
     },
     {
       "command": "solid.combine",
       "params": {
-        "operation": "join",
+        "operation": "cut",
         "target": "Box",
         "tools": [
           "Body2"
@@ -298,98 +298,20 @@
       }
     },
     {
-      "command": "construct.plane.offset",
+      "command": "solid.box",
       "params": {
-        "name": "ConstructionPlane3",
-        "base": {
-          "origin": [
-            0.0,
-            -40.0,
-            0.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "offset": 0
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Rail slot key",
-        "plane": 16
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            52.68,
-            -1
-          ],
-          [
-            60.18,
-            -1
-          ],
-          [
-            60.18,
-            2.2
-          ],
-          [
-            61.913000000000004,
-            2.2
-          ],
-          [
-            61.913000000000004,
-            5.5
-          ],
-          [
-            50.313,
-            5.5
-          ],
-          [
-            50.313,
-            2.2
-          ],
-          [
-            52.68,
-            2.2
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 17,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": 60.0
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
+        "length": 8.0,
+        "width": 60.0,
+        "height": 5.0,
         "operation": "join",
-        "target": "Box",
-        "tools": [
-          "Body3"
+        "corner": [
+          52.219,
+          -75.0,
+          -1.0
         ],
-        "keep_tools": false
+        "targets": [
+          "Box"
+        ]
       }
     },
     {
@@ -418,13 +340,13 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 80.0,
-        "width": 48.0,
-        "height": 10.0,
+        "length": 86.0,
+        "width": 64.0,
+        "height": 12.0,
         "operation": "new",
         "corner": [
-          -40.0,
-          -24.0,
+          -43.0,
+          -32.0,
           0.0
         ],
         "body_name": "Box"
@@ -433,50 +355,50 @@
     {
       "command": "model.edges",
       "params": {
-        "body": "Body4"
+        "body": "Body3"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body4"
+        "body": "Body3"
       }
     },
     {
       "command": "solid.chamfer",
       "params": {
-        "body": "Body4",
+        "body": "Body3",
         "edges": [
           {
-            "body": "Body4",
+            "body": "Body3",
             "index": 4
           },
           {
-            "body": "Body4",
+            "body": "Body3",
             "index": 6
           },
           {
-            "body": "Body4",
+            "body": "Body3",
             "index": 8
           },
           {
-            "body": "Body4",
+            "body": "Body3",
             "index": 10
           }
         ],
         "tangent_chain": false,
-        "distance": 1.0
+        "distance": 2.0
       }
     },
     {
       "command": "solid.move",
       "params": {
         "bodies": [
-          "Body4"
+          "Body3"
         ],
         "translate": [
-          -39.75,
-          -40.0,
+          -42.75,
+          -35.0,
           0.25
         ]
       }
@@ -493,11 +415,11 @@
     {
       "command": "construct.plane.at_angle",
       "params": {
-        "name": "ConstructionPlane4_1",
+        "name": "ConstructionPlane3_1",
         "base": {
           "origin": [
-            -65.0,
-            -40.0,
+            -64.47592220716959,
+            -35.0,
             0.0
           ],
           "x_dir": [
@@ -513,8 +435,8 @@
         },
         "axis": {
           "origin": [
-            -65.0,
-            -40.0,
+            -64.47592220716959,
+            -35.0,
             0.0
           ],
           "dir": [
@@ -529,8 +451,8 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Through dovetail socket",
-        "plane": 25
+        "name": "Downward dovetail key",
+        "plane": 22
       }
     },
     {
@@ -538,20 +460,20 @@
       "params": {
         "points": [
           [
-            -3.5,
-            -1
+            -9.0,
+            -5
           ],
           [
-            3.5,
-            -1
+            9.0,
+            -5
           ],
           [
-            9.8,
-            5.3
+            5.4,
+            1
           ],
           [
-            -9.8,
-            5.3
+            -5.4,
+            1
           ]
         ],
         "closed": true
@@ -564,19 +486,19 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 26,
+        "sketch": 23,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 76.0
+        "distance": 60.0
       }
     },
     {
       "command": "solid.combine",
       "params": {
-        "operation": "cut",
-        "target": "Body4",
+        "operation": "join",
+        "target": "Body3",
         "tools": [
-          "Body5"
+          "Body4"
         ],
         "keep_tools": false
       }
@@ -584,11 +506,11 @@
     {
       "command": "construct.plane.at_angle",
       "params": {
-        "name": "ConstructionPlane5_1",
+        "name": "ConstructionPlane4_1",
         "base": {
           "origin": [
-            -27.0,
-            -40.0,
+            -26.47592220716959,
+            -35.0,
             0.0
           ],
           "x_dir": [
@@ -604,8 +526,8 @@
         },
         "axis": {
           "origin": [
-            -27.0,
-            -40.0,
+            -26.47592220716959,
+            -35.0,
             0.0
           ],
           "dir": [
@@ -629,8 +551,8 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Through dovetail socket (2)",
-        "plane": 29
+        "name": "Downward dovetail key (2)",
+        "plane": 26
       }
     },
     {
@@ -638,20 +560,20 @@
       "params": {
         "points": [
           [
-            -3.5,
-            -1
+            -9.0,
+            -5
           ],
           [
-            3.5,
-            -1
+            9.0,
+            -5
           ],
           [
-            9.8,
-            5.3
+            5.4,
+            1
           ],
           [
-            -9.8,
-            5.3
+            -5.4,
+            1
           ]
         ],
         "closed": true
@@ -664,19 +586,19 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 30,
+        "sketch": 27,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 76.0
+        "distance": 60.0
       }
     },
     {
       "command": "solid.combine",
       "params": {
-        "operation": "cut",
-        "target": "Body4",
+        "operation": "join",
+        "target": "Body3",
         "tools": [
-          "Body6"
+          "Body5"
         ],
         "keep_tools": false
       }
@@ -685,7 +607,7 @@
       "command": "appearance.assign",
       "params": {
         "bodies": [
-          "Body4"
+          "Body3"
         ],
         "color": "#515861"
       }
@@ -988,7 +910,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 35,
+        "sketch": 32,
         "direction": "symmetric",
         "operation": "new",
         "distance": 300.0
@@ -1010,7 +932,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body7"
+          "Body6"
         ],
         "material": "Aluminium"
       }
@@ -1030,7 +952,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 21,
+        "occurrence": 18,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1065,7 +987,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 34,
+        "occurrence": 31,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1102,7 +1024,7 @@
         "name": "Exploded",
         "moves": [
           {
-            "occurrence": 21,
+            "occurrence": 18,
             "translate": [
               0,
               -55,
@@ -1110,7 +1032,7 @@
             ]
           },
           {
-            "occurrence": 34,
+            "occurrence": 31,
             "translate": [
               0,
               0,
