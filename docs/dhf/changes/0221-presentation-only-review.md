@@ -1,0 +1,73 @@
+# Change 0221 — Render model descriptions without repeating CAD work
+
+| Field | Value |
+| --- | --- |
+| Status | Proposed; implementation and acceptance pending |
+| Author | ChatGPT, at maintainer request |
+| Decision | Reuse the existing successful TEST artifact; keep one selection policy |
+| Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10); reproduced by [review #579](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/579) |
+| Base revision | `97b47244224a64e966e2eea2ea74c66e645b624f` |
+| Dependencies | Existing TEST producer and trusted publisher; Changes 0205, 0213, 0215 |
+
+## Summary
+
+Changing a product description must not require another CAD build. Use the existing successful review output when only presentation text or a change report has changed. Keep the original CAD evidence and identify its source on the new page. Apply the same model presentation boundary to permanent DEV selection and existing promotion input checks.
+
+## Problem
+
+The guide rail square review changed only its model description and change report. [CI run 50363208269](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50363208269) nevertheless ran 354 software tests and four full CAD variants. The CAD build and verification took 9.37 s; the build pipeline took 25.67 s. The workflow took 101 s before the separate trusted publisher. The explicit work request in build.yml is treated as an unconditional execution list for every PR revision. Automatic DEV selection also treats a model.yml edit as a CAD input because it matches the whole model owner directory.
+
+## Behaviour
+
+| Current | Intended |
+| --- | --- |
+| Model metadata matches the broad CAD owner watch. | Recognize the owner's model.yml and page.md as presentation inputs unless a model explicitly watches them. |
+| A TEST work request repeats tests and CAD for a description edit. | Compare the current source with a successful earlier build from the same review. Reuse its original artifact when all CAD and software inputs are unchanged. |
+| The page identifies the current source as the build source. | Identify the current presentation source and the actual earlier CAD source separately. |
+| Uncertain or missing evidence requires a new build. | Preserve this fallback. |
+
+## Requirements
+
+| ID | Requirement |
+| --- | --- |
+| R1 | Share one classification of owner-local presentation inputs. Explicit model watches must override it, including watches on parked owners. |
+| R2 | A TEST review may skip repeated software tests and CAD only when the exact earlier same-review run passed, its original artifact is available and all variants passed. The work request, CAD inputs, tests, configuration and software must be identical. Only regular modifications to existing owner presentation files and numbered report edits are admitted in this first delivery. |
+| R3 | Keep the original candidate build plan and evidence unchanged. Validate the selected owners, variant IDs and verification profiles against the current request. The renderer must independently check the source difference before it publishes reused output. |
+| R4 | The page must distinguish a reused successful preview from a failed build or a new build. Link the original source and run. The trusted publisher must continue authorizing the current renderer and isolated TEST scope exactly as before. |
+| R5 | Apply the same presentation classification to DEV change selection and existing MAIN proof comparison. Do not reduce the existing stable promotion or independent DEV checks. |
+| R6 | Unknown, added, removed, executable, renamed or explicitly watched presentation files, changed request, changed CAD or software, failed or missing prior evidence, wrong review and missing history must not authorize reuse. |
+
+## Out of scope
+
+Camera-only rerendering, changes to geometry verification coverage, arbitrary site edits in TEST reuse, new workflows, new caches, changes to publisher authorization or runner scheduling. Do not redesign MAIN promotion in this change.
+
+## Design
+
+The build module already owns model configuration and TEST completion evidence. Keep the model presentation boundary there and use it in ordinary CI selection. The CI module locates an existing same-review successful artifact using GitHub run metadata. It calls the build module to validate the input difference and exact original evidence. The same build-side validator is called by the existing renderer. Keep an origin reference with the artifact; never rewrite the earlier build report to claim a current CAD build. The current review package still has the current source and renderer identity. The page carries the earlier built source and run.
+
+## Verification
+
+| Covers | Method | Expected result |
+| --- | --- | --- |
+| R1, R5 | Selection tests with owner metadata, a dependent owner, explicit watches and actual Pages module watches. | Pages selected where appropriate; no CAD owners for isolated presentation; explicit watches and source changes still select CAD. |
+| R2, R3, R6 | Real Git fixtures and completed TEST artifact tests. Exercise metadata/report edits and rejected source, request, mode, history, and evidence changes. | Only isolated edits with complete original proof are reusable. All other cases follow ordinary execution. |
+| R4 | Existing review producer and site contract tests; add reused preview test. | Current presentation source, earlier built source and run remain distinct. Failed and missing preview behaviour stays unchanged. |
+| R1–R6 | Candidate CI and later normal DEV and MAIN gates. | Selected software suites pass; permanent gates unchanged. |
+| R2, R4 | After acceptance, use the existing guide rail review and a genuine description-only edit. | Zero repeated software tests and CAD execution, correct text and earlier CAD provenance in published TEST. Measure the complete workflow and trusted publication separately. |
+
+## Rollout
+
+1. Reserve this record and update the live plan.
+2. Implement the shared boundary and original-artifact reuse in existing modules.
+3. Run focused CI, build and Pages module tests. Inspect exact selection and artifact validation.
+4. Integrate through the normal permanent acceptance process. Rebase the existing review through a normal source update; establish an eligible successful build before measuring a text edit.
+
+## Risks and rollback
+
+The repository mounts source files for CAD execution. External file dependencies must remain declared in model watches. Unknown inputs or an unavailable artifact cause a full requested build, never a falsely successful reuse. The retained artifact proves its original runtime only; the page identifies that origin. Revert this change through normal merge policy if the boundary or evidence checks are insufficient.
+
+## Open questions
+
+- [ ] Candidate tests and permanent acceptance.
+- [ ] Observe a live text-only TEST reuse after integration.
+- [ ] Camera-only generation remains a separate architecture task.
