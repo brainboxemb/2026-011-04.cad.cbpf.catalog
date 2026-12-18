@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Prototype; physical fit and CAD verification pending |
+| Status | Prototype; candidate CAD verification passed, visual and physical review pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Two parallel oblique dovetails with constant section |
 | Issue | [#577](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/577) |
@@ -70,3 +70,7 @@ The four review targets and independent analytical expectations are committed in
 - Run 50349273383 stopped before CAD: project import directories were not in catalog order. Corrected the descriptor without changing source geometry.
 - Run 50349436728 built both printed parts and verified their independent nominal geometry. The closed assembly passed nominal geometry and the edited pose checks before the edit counter gate rejected a zero recompute/restore response. The open variant was not started. The existing tracked issue [CBPF #494](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/494) describes this telemetry discrepancy. Use the existing explicit exception only for these two placement edits; the verifier still requires measured physical change, complete geometry, pose and interference checks, and edited reopen. No tolerance or generic test change.
 - Independent 2D section calculation against the measured catalog rail finds zero overlap for the fixed T-key and closed jaw, and 0.5 mm horizontal clearance per dovetail flank. This calculation is not a physical fit test.
+
+## Candidate results
+
+[Run 50349810809](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50349810809) at `72987fdcbaecd76ed9e6befe37e6f4151b22dd15` passed 354 build-module tests and all four full CAD targets. Both assemblies passed the two placement changes and both edited reopens, including independent interference checks. Both printable parts were exported as STL. CAD build and verification took 3.96 s; total build pipeline 19.50 s. All four pose edits returned the zero counters tracked by CBPF #494, but the measured motion and restored state passed. Request independent TEST publication for visual review. Physical fit and retention remain open.
