@@ -41,8 +41,8 @@ class ReviewReuseTests(unittest.TestCase):
 branches: {stable: main, development: dev, experimental: exp}
 generated: {build_branch: build}
 dependencies:
-  forge: {repository: owner/forge, version: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', snapshot: step0159}
-  solidcraft: {image: ghcr.io/owner/cad:1, version: '0.61.0'}
+  forge: {repository: brainboxemb/lib.py.cad.cbpf, version: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', snapshot: step0159}
+  solidcraft: {image: ghcr.io/brainboxemb/cad-solidcraft:v0.3.14, version: '0.61.0'}
 execution: {import_paths: ['models/**/cbpf']}
 roots: {modules: modules, models: models, output: build}
 """)
