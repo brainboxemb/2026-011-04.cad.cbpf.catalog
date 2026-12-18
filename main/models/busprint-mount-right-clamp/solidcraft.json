@@ -5,62 +5,6 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "end_extension_mm",
-        "expression": 9.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "pcb_width_mm",
-        "expression": 25.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "side_wall_mm",
-        "expression": 3.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "base_thickness_mm",
-        "expression": 2.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "spacer_height_mm",
-        "expression": 2.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "pcb_thickness_mm",
-        "expression": 1.65,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "top_thickness_mm",
-        "expression": 5.35,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
         "name": "label_size_mm",
         "expression": 5.0,
         "unit": "mm"
@@ -75,78 +19,6 @@
       }
     },
     {
-      "command": "parameters.add",
-      "params": {
-        "name": "pcb_hole_inset_mm",
-        "expression": 4.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "ear_diameter_mm",
-        "expression": 10.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "hole_y_offset_mm",
-        "expression": -0.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "outer_boss_diameter_mm",
-        "expression": 7.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "clearance_mm",
-        "expression": 0.3,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "outer_hole_offset_mm",
-        "expression": 3.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "outer_hole_pitch_mm",
-        "expression": 12.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "pcb_overlap_mm",
-        "expression": 10.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "clamp_bore_mm",
-        "expression": 3.5,
-        "unit": "mm"
-      }
-    },
-    {
       "command": "component.create",
       "params": {
         "name": "BusPrintRightClamp",
@@ -157,14 +29,14 @@
     {
       "command": "solid.box",
       "params": {
-        "length": "end_extension_mm",
-        "width": "(pcb_width_mm + (2 * side_wall_mm))",
-        "height": "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)",
+        "length": 9.0,
+        "width": 31.0,
+        "height": 11.0,
         "operation": "new",
-        "center": [
-          "(-(-(end_extension_mm * 0.5)))",
+        "corner": [
           0.0,
-          "(-(-((((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm) * 0.5)))"
+          -15.5,
+          0.0
         ],
         "body_name": "Box"
       }
@@ -207,7 +79,7 @@
         "height": "(0.955538 * label_size_mm)",
         "font": "DejaVu Sans Bold",
         "at": [
-          "((end_extension_mm / 2) - (0.5046495064 * label_size_mm))",
+          "(4.5 mm - (0.5046495064 * label_size_mm))",
           "(-0.466874 * label_size_mm)"
         ]
       }
@@ -259,79 +131,35 @@
     {
       "command": "solid.box",
       "params": {
-        "length": "pcb_hole_inset_mm",
-        "width": "ear_diameter_mm",
-        "height": "(pcb_thickness_mm + top_thickness_mm)",
-        "operation": "new",
-        "center": [
-          "(-(pcb_hole_inset_mm * 0.5))",
-          0.0,
-          "(-(-((pcb_thickness_mm + top_thickness_mm) * 0.5)))"
-        ],
-        "body_name": "Box3"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Box3"
-        ],
-        "translate": [
-          0.0,
-          "hole_y_offset_mm",
-          "(base_thickness_mm + spacer_height_mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
+        "length": 4.0,
+        "width": 10.0,
+        "height": 7.0,
         "operation": "join",
-        "target": "Box",
-        "tools": [
-          "Box3"
+        "corner": [
+          -4.0,
+          -5.5,
+          4.0
         ],
-        "keep_tools": false
+        "targets": [
+          "Box"
+        ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": "ear_diameter_mm",
-        "height": "(pcb_thickness_mm + top_thickness_mm)",
+        "diameter": 10.0,
+        "height": 7.0,
         "base": [
-          0.0,
-          0.0,
-          "((-(-((pcb_thickness_mm + top_thickness_mm) * 0.5))) + ((pcb_thickness_mm + top_thickness_mm) * -0.5))"
+          -4.0,
+          -0.5,
+          4.0
         ],
         "axis": "Z",
-        "operation": "new",
-        "body_name": "Cylinder6"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Cylinder6"
-        ],
-        "translate": [
-          "(-pcb_hole_inset_mm)",
-          "hole_y_offset_mm",
-          "(base_thickness_mm + spacer_height_mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
         "operation": "join",
-        "target": "Box",
-        "tools": [
-          "Cylinder6"
-        ],
-        "keep_tools": false
+        "targets": [
+          "Box"
+        ]
       }
     },
     {
@@ -345,20 +173,20 @@
       "command": "sketch.circle.center",
       "params": {
         "center": [
-          "outer_hole_offset_mm",
-          "((-outer_hole_pitch_mm) / 2)"
+          3.5,
+          -6.0
         ],
-        "diameter": "(outer_boss_diameter_mm + (2 * clearance_mm))"
+        "diameter": 7.6
       }
     },
     {
       "command": "sketch.circle.center",
       "params": {
         "center": [
-          "outer_hole_offset_mm",
-          "(outer_hole_pitch_mm / 2)"
+          3.5,
+          6.0
         ],
-        "diameter": "(outer_boss_diameter_mm + (2 * clearance_mm))"
+        "diameter": 7.6
       }
     },
     {
@@ -368,10 +196,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 12,
+        "sketch": 8,
         "direction": "positive",
         "operation": "cut",
-        "distance": "((base_thickness_mm + spacer_height_mm) + 0.05 mm)",
+        "distance": 4.05,
         "targets": [
           "Box"
         ]
@@ -380,14 +208,14 @@
     {
       "command": "solid.box",
       "params": {
-        "length": "(end_extension_mm + 2 mm)",
-        "width": "(pcb_width_mm + (2 * clearance_mm))",
-        "height": "(base_thickness_mm + 0.1 mm)",
+        "length": 11.0,
+        "width": 25.6,
+        "height": 2.1,
         "operation": "cut",
-        "center": [
-          "(-1 mm + (-(-((end_extension_mm + 2 mm) * 0.5))))",
-          0.0,
-          "(-0.05 mm + (-(-((base_thickness_mm + 0.1 mm) * 0.5))))"
+        "corner": [
+          -1.0,
+          -12.8,
+          -0.050000000000000044
         ],
         "targets": [
           "Box"
@@ -397,40 +225,18 @@
     {
       "command": "solid.box",
       "params": {
-        "length": "(pcb_overlap_mm + 0.1 mm)",
-        "width": "(pcb_width_mm + (2 * clearance_mm))",
-        "height": "(pcb_thickness_mm + 0.1 mm)",
-        "operation": "new",
-        "center": [
-          "(-((pcb_overlap_mm + 0.1 mm) * 0.5))",
-          0.0,
-          "(-(-((pcb_thickness_mm + 0.1 mm) * 0.5)))"
-        ],
-        "body_name": "Box11"
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Box11"
-        ],
-        "translate": [
-          0.1,
-          0.0,
-          "(base_thickness_mm + spacer_height_mm)"
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
+        "length": 10.1,
+        "width": 25.6,
+        "height": 1.75,
         "operation": "cut",
-        "target": "Box",
-        "tools": [
-          "Box11"
+        "corner": [
+          -10.0,
+          -12.8,
+          4.0
         ],
-        "keep_tools": false
+        "targets": [
+          "Box"
+        ]
       }
     },
     {
@@ -440,11 +246,11 @@
           "Box"
         ],
         "position": [
-          "(-pcb_hole_inset_mm)",
-          "hole_y_offset_mm",
-          "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)"
+          -4.0,
+          -0.5,
+          11.0
         ],
-        "diameter": "clamp_bore_mm"
+        "diameter": 3.5
       }
     },
     {
@@ -454,17 +260,17 @@
           "Box"
         ],
         "position": [
-          "outer_hole_offset_mm",
-          "((-outer_hole_pitch_mm) / 2)",
-          "(((base_thickness_mm + spacer_height_mm) + pcb_thickness_mm) + top_thickness_mm)"
+          3.5,
+          -6.0,
+          11.0
         ],
-        "diameter": "clamp_bore_mm"
+        "diameter": 3.5
       }
     },
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 19
+        "feature": 13
       }
     },
     {
@@ -473,14 +279,14 @@
         "alignment": "right",
         "reversed": false,
         "count1": 1,
-        "spacing1": "outer_hole_pitch_mm",
+        "spacing1": 12,
         "dir1": [
           1.0,
           0.0,
           0.0
         ],
         "count2": 2,
-        "spacing2": "outer_hole_pitch_mm",
+        "spacing2": 12,
         "dir2": [
           0.0,
           1.0,
