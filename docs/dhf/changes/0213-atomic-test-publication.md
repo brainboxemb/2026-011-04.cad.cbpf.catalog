@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; live duplicate deployment confirmed |
+| Status | Implemented on candidate branch; focused Pages tests pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | One staged Git transaction for a TEST package and index |
 | Issue | [#561](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/561) |

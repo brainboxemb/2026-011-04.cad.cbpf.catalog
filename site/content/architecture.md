@@ -263,7 +263,7 @@ flowchart TD
 | --- | --- | --- |
 | Resolve | Matching durable scope or exact PR output | No unrelated model scope or central renderer is required. The Pages module restores only the exact renderer ancestry. |
 | Render and verify | Own renderer → static package with manifest | Read-only; retain source, renderer and generated evidence, exact review links and local CAD files for TEST. |
-| Publish | Trusted workflow/run/attempt, archive and manifest → one destination | Only MAIN writes; rejects stale identity and unsafe files, preserves siblings, retries competing non-force updates. |
+| Publish | Trusted workflow/run/attempt, archive and manifest → one destination | Only MAIN writes; rejects stale identity and unsafe files, preserves siblings, retries competing non-force updates. TEST installs its package and reconciles the index in one commit. |
 | Reconcile | Current PR metadata and publisher receipts → TEST index | List titles, mark stale previews, remove only closed receipt-owned reviews. |
 
 Ordinary builds dispatch their own branch. A change to the trusted publisher triggers all three permanent renderers once. The TEST renderer is a read-only PR CI job. The current public preview requires no fallback checkout, even when verification fails. A missing public preview enables the prior-review and DEV fallback checkouts. The publisher never reruns candidate CAD or Hugo and
