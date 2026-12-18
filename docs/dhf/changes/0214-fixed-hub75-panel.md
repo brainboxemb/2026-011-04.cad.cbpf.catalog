@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; independent nominal contract reviewed |
+| Status | Implemented on candidate branch; full consumer verification pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Keep the measured panel fixed; retain the shared component factory |
 | Issue | [#559](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/559) |
@@ -99,3 +99,13 @@ cannot satisfy the unchanged nominal requirements.
 
 - [ ] Candidate saved-document and consumer results.
 - [ ] Permanent acceptance and measured cost.
+
+## Implementation checkpoint
+
+Only the Detailed entrypoint changes: it collects the existing component
+factory without selected-root binding. The shared housing source, Basic
+entrypoint and all consumer sources are untouched. The nominal assembly
+block is byte-identical to the preceding Detailed contract. The empty
+parameter map replaces eleven published values; the ten obsolete edit
+states and four edited reopens are removed. The zero-loft check and all
+nominal dimensions, volumes and geometric limits remain unchanged.
