@@ -10,12 +10,11 @@ GUIDE_STOP_HEAD_WIDTH_MM = 16
 GUIDE_STOP_PLATE_MM = 8
 GUIDE_STOP_DROP_MM = 34
 GUIDE_STOP_ARM_BOTTOM_MM = -20
-GUIDE_STOP_ARM_TOP_MM = 3
+GUIDE_STOP_ARM_TOP_MM = 0
 GUIDE_STOP_CORNER_RADIUS_MM = 2
 GUIDE_STOP_CHAMFER_MM = 1
 GUIDE_STOP_LIP_DEPTH_MM = 3
 GUIDE_STOP_END_LIP_WIDTH_MM = 2
-GUIDE_STOP_TOP_LIP_LENGTH_MM = 16
 GUIDE_SCREW_DIAMETER_MM = 4.5
 GUIDE_SCREW_HEAD_MM = 9
 GUIDE_JOIN_OVERLAP_MM = 1
@@ -87,7 +86,7 @@ class MFTWoodGuideStop:
     def build(self):
         outward = 1 if self.side is GuideStopSide.REAR else -1
         stop = self._plate(outward)
-        stop = self._alignment_lips(stop, outward)
+        stop = self._end_lip(stop, outward)
         # Existing triangular screw positions, drilled from the outer face.
         for x, z in ((-8, -13), (34, -13), (-8, -26)):
             stop = stop + CountersinkHole(
@@ -98,7 +97,7 @@ class MFTWoodGuideStop:
 
     def _plate(self, outward):
         # Front elevation: upright left, arm right below the guide.
-        # Keep the right face of the upright at X=0.
+        # Keep the right face of the upright at X=0 and the arm flush at Z=0.
         radius = GUIDE_STOP_CORNER_RADIUS_MM
         arm_length = GUIDE_STOP_LENGTH_MM-GUIDE_STOP_HEAD_WIDTH_MM
         with Sketch("T stop outline", plane=Plane.XZ) as outline:
@@ -117,18 +116,15 @@ class MFTWoodGuideStop:
         return plate.chamfer(GUIDE_STOP_CHAMFER_MM,
                              edges=Edges.from_profile("upright_top", sides="both"))
 
-    def _alignment_lips(self, stop, outward):
-        # Two short registration surfaces on the wooden side:
-        # top lip underside at Z=0; end lip right face at board start.
+    def _end_lip(self, stop, outward):
+        # Register against the board end without covering its top surface.
         lip_width = GUIDE_STOP_LIP_DEPTH_MM+GUIDE_JOIN_OVERLAP_MM
         lip_y = outward*(GUIDE_JOIN_OVERLAP_MM-GUIDE_STOP_LIP_DEPTH_MM)/2
-        top = Box(GUIDE_STOP_TOP_LIP_LENGTH_MM, lip_width,
-                  GUIDE_STOP_ARM_TOP_MM, anchor=BOTTOM).move(x=20, y=lip_y)
         end = Box(GUIDE_STOP_END_LIP_WIDTH_MM, lip_width, 14,
                   anchor=BOTTOM).move(
                       x=-GUIDE_STOP_HEAD_WIDTH_MM+GUIDE_STOP_END_LIP_WIDTH_MM/2,
                       y=lip_y, z=GUIDE_STOP_ARM_BOTTOM_MM)
-        return stop + top + end
+        return stop + end
 
 
 @component
