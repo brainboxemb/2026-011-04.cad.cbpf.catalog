@@ -23,7 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #577 / Change 0219: build a standalone screw-free guide rail square on a review branch. Inspect two oblique dovetails, the sliding jaw and the existing Festool channel before physical fit review. Keep the owner disabled on permanent lanes.
+- #577 / Change 0220: build a standalone screw-free guide rail square on a review branch. Inspect two oblique dovetails, the sliding jaw and the existing Festool channel before physical fit review. Keep the owner disabled on permanent lanes.
 
 - #559: the fixed worktop, HUB75 panel, installed MFT stock and BusPrint input changes (0212, 0214, 0216, 0217) are accepted on MAIN. The general product parameter audit is parked at maintainer request. Preserve useful user adjustments; do not change another model without a concrete product requirement. BusPrint input selection remains individually reviewable.
 

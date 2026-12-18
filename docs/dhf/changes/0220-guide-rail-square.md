@@ -1,8 +1,8 @@
-# Change 0219 — Clamp a guide rail square without screws
+# Change 0220 — Clamp a guide rail square without screws
 
 | Field | Value |
 | --- | --- |
-| Status | Prototype; candidate CAD verification passed, visual and physical review pending |
+| Status | Prototype revision 2; maintainer rejected the first visual design; new geometry pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Two parallel oblique dovetails with constant section |
 | Issue | [#577](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/577) |
@@ -74,3 +74,18 @@ The four review targets and independent analytical expectations are committed in
 ## Candidate results
 
 [Run 50349810809](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50349810809) at `72987fdcbaecd76ed9e6befe37e6f4151b22dd15` passed 354 build-module tests and all four full CAD targets. Both assemblies passed the two placement changes and both edited reopens, including independent interference checks. Both printable parts were exported as STL. CAD build and verification took 3.96 s; total build pipeline 19.50 s. All four pose edits returned the zero counters tracked by CBPF #494, but the measured motion and restored state passed. Request independent TEST publication for visual review. Physical fit and retention remain open.
+
+## Revision 2 — visual review correction
+
+The maintainer rejected the raised male tracks on the base, the oversized dovetail flare and the small upper jaw. The reference photographs show female grooves in the white base and male keys under the grey plate. The rail locator should be a rectangular block, not a close-fitting T profile. Renumber this unmerged change to 0220 because parallel PR #581 also reserved 0219. Retain the first candidate evidence as historical, not acceptance of revision 2.
+
+| Requirement | Revised acceptance |
+| --- | --- |
+| R1 | Base 190 × 90 × 12 mm; straight workpiece datum at Y=0, 2 mm vertical corner bevels. |
+| R2 | Two female through grooves in the base, with male keys on the jaw underside. Constant section at 3° to the rail. Male nominal mouth 12 mm, head 18 mm, depth 5 mm; flank clearance 0.3 mm horizontally and floor clearance 0.3 mm. |
+| R3 | Keep 20 mm travel and 1.047 mm lateral opening; both jaw positions remain within the base footprint in Y. |
+| R4 | Replace captive T-key with an 8 × 60 mm rectangular locator extending 4 mm into the existing slot. No vertical capture is claimed. Closed jaw contacts rail edge and locator contacts opposite slot wall. |
+| R5 | Larger 86 × 64 × 12 mm upper jaw with 2 mm corner bevels, two separately printable parts; all four CAD targets must pass existing full checks. |
+| R6 | Preserve rail reuse and S159 pin. No change to existing permanent models. |
+
+Recalculate independent bounds and volumes for all changed parts and both poses before running CI. Inspect source and section; review the new TEST presentation. Physical fit, lifting resistance and friction remain open.

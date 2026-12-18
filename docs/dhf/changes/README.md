@@ -260,4 +260,4 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Expose only useful BusPrint document inputs | [0217-busprint-product-inputs.md](0217-busprint-product-inputs.md) |
 | Reuse linked STEP comparisons after independent profile checks | [0218-profile-aware-reference-reuse.md](0218-profile-aware-reference-reuse.md) |
 
-| Clamp a guide rail square without screws | [0219-guide-rail-square.md](0219-guide-rail-square.md) |
+| Clamp a guide rail square without screws | [0220-guide-rail-square.md](0220-guide-rail-square.md) |
