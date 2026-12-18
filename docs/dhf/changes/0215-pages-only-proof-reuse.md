@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; measured promotion cost and dependency boundary reviewed |
+| Status | Implemented on candidate branch; full CI pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Extend the existing conservative input comparison, not the promotion pipeline |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |

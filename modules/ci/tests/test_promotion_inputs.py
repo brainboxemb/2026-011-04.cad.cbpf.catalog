@@ -56,6 +56,106 @@ class PromotionInputTests(unittest.TestCase):
         self.write("build.yml", "branch: docs/report")
         self.assertTrue(unchanged_cad_inputs(self.repo, self.base, self.commit()))
 
+    def pages_fixture(self, *, impact="self", watch="", imports="models/**/cbpf"):
+        self.write("ci.yml", f"""schema: 1
+branches: {{stable: main, development: dev, experimental: exp}}
+generated: {{build_branch: build}}
+dependencies:
+  forge: {{repository: brainboxemb/lib.py.cad.cbpf, version: '{"a".repeat(40)}', snapshot: step0159}}
+  solidcraft: {{image: ghcr.io/brainboxemb/cad-solidcraft:v0.3.14, version: '0.61.0'}}
+execution: {{import_paths: ['{imports}']}}
+roots: {{modules: modules, models: models, output: build}}
+""")
+        self.write("modules/pages/ci.yml", f"""schema: 1
+id: pages
+kind: python
+impact: {impact}
+watch: [site/**]
+""")
+        self.write("models/example/ci.yml", "schema: 1\nid: example\nbuilder: forge\n"
+                   "source: cbpf/model.py\n" + watch)
+        paths = (
+            "modules/pages/src/cad_model_pages/scope_git.py",
+            "modules/pages/src/cad_model_pages/scope_lifecycle.py",
+            "modules/pages/src/cad_model_pages/scope_publish.py",
+            "modules/pages/tests/test_scope_git.py",
+            "modules/pages/tests/test_scope_publish.py",
+            "site/content/architecture.md", "docs/ci.md", "docs/notes/plan.md",
+        )
+        for path in paths:
+            self.write(path, "old")
+        return self.commit(), paths
+
+    def test_actual_564_path_classes_can_reuse_full_proof(self):
+        base, paths = self.pages_fixture()
+        for path in paths:
+            self.write(path, "new")
+        self.write("build.yml", "branch: issue/pages")
+        self.write("docs/dhf/changes/0213-atomic-test-publication.md", "report")
+        self.write("docs/dhf/changes/README.md", "index")
+        target = self.commit()
+        self.assertTrue(unchanged_cad_inputs(self.repo, base, target))
+        # Classification must be based on the exact target tree.
+        self.git("checkout", "--detach", base)
+        self.assertFalse(unchanged_cad_inputs(self.repo, base, target))
+        self.git("checkout", "--detach", target)
+        self.assertTrue(unchanged_cad_inputs(self.repo, base, target))
+        self.write("models/example/cbpf/model.py", "dirty")
+        self.assertFalse(unchanged_cad_inputs(self.repo, base, target))
+
+    def test_pages_edits_respect_declared_cad_watches_and_module_impact(self):
+        cases = (
+            {"watch": "watch: [modules/pages/**]\n"},
+            {"impact": "full"},
+            {"imports": "modules/pages/src"},
+        )
+        for options in cases:
+            with self.subTest(options=options):
+                self.git("reset", "--hard", self.base)
+                base, paths = self.pages_fixture(**options)
+                self.write(paths[0], "new")
+                self.assertFalse(unchanged_cad_inputs(self.repo, base, self.commit()))
+
+    def test_pages_reuse_requires_current_configuration_and_ownership(self):
+        base, paths = self.pages_fixture()
+        (self.repo / "modules/pages/ci.yml").unlink()
+        base = self.commit()
+        self.write(paths[0], "new")
+        self.assertFalse(unchanged_cad_inputs(self.repo, base, self.commit()))
+
+    def test_pages_scope_does_not_exclude_new_deleted_or_other_inputs(self):
+        base, paths = self.pages_fixture()
+        for path in (
+            "modules/pages/src/cad_model_pages/new_writer.py",
+            "modules/pages/tests/test_new_writer.py",
+            "site/content/new.md",
+            "site/static/new.js",
+            "modules/pages/ci.yml",
+            ".github/workflows/pages-publish.yml",
+            "models/example/cbpf/model.py",
+            "modules/build/src/build.py",
+        ):
+            with self.subTest(path=path):
+                self.git("reset", "--hard", base)
+                self.write(paths[0], "new")
+                self.write(path, "new")
+                self.assertFalse(unchanged_cad_inputs(self.repo, base, self.commit()))
+        self.git("reset", "--hard", base)
+        (self.repo / paths[0]).unlink()
+        self.assertFalse(unchanged_cad_inputs(self.repo, base, self.commit()))
+
+    def test_pages_executable_or_symlink_change_is_not_reusable(self):
+        base, paths = self.pages_fixture()
+        self.git("update-index", "--chmod=+x", paths[0])
+        self.git("commit", "-qm", "executable")
+        self.assertFalse(unchanged_cad_inputs(self.repo, base, self.git("rev-parse", "HEAD")))
+        self.git("reset", "--hard", base)
+        blob = self.git("rev-parse", base + ":" + paths[0])
+        self.git("update-index", "--force-remove", paths[0])
+        self.git("update-index", "--add", "--cacheinfo", "120000", blob, paths[0])
+        self.git("commit", "-qm", "symlink")
+        self.assertFalse(unchanged_cad_inputs(self.repo, base, self.git("rev-parse", "HEAD")))
+
     def test_other_inputs_are_not_excluded(self):
         for path in (
             "models/example/cbpf/model.py",
