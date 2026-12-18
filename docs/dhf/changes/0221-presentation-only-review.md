@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; implementation and acceptance pending |
+| Status | Implemented; candidate software tests passed; live proof and permanent acceptance pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Reuse the existing successful TEST artifact; keep one selection policy |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10); reproduced by [review #579](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/579) |
@@ -71,3 +71,9 @@ The repository mounts source files for CAD execution. External file dependencies
 - [ ] Candidate tests and permanent acceptance.
 - [ ] Observe a live text-only TEST reuse after integration.
 - [ ] Camera-only generation remains a separate architecture task.
+
+## Candidate checkpoint
+
+[PR #582](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/582) at `70a42aafe872b8edefeb99e632ae444fcb28f4a5` passed [CI 50366978445](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50366978445). Build, CI and Pages software suites passed (354, 231 and 145 tests). The first two runs failed in the new Git fixture: unsupported example toolchain names, then an unanchored generated-output ignore pattern. Corrected the fixtures without weakening any production checks.
+
+Before integration, exercise the existing TEST route with the accepted Star Knob owner. First request the normal build and software tests; then edit only its product text. Compare the original artifact, current CI log and published receipt. Restore the product text and test selection before merging the infrastructure. This is an isolated review, not a catalog geometry or product change.
