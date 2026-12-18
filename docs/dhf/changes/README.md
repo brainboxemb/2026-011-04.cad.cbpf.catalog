@@ -242,3 +242,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Retrieve build ancestry without unrelated CAD blobs | [0208-pages-build-proof-filter.md](0208-pages-build-proof-filter.md) |
 
 | Retrieve the current generated tree for ordinary CAD publication | [0209-build-writer-tip-checkout.md](0209-build-writer-tip-checkout.md) |
+
+| Fetch only the scopes required by ordinary CAD publication | [0210-build-writer-scope-checkout.md](0210-build-writer-scope-checkout.md) |
