@@ -7,62 +7,6 @@
       "params": {}
     },
     {
-      "command": "parameters.add",
-      "params": {
-        "name": "width_mm",
-        "expression": 805.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "depth_mm",
-        "expression": 555.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "thickness_mm",
-        "expression": 18.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "corner_chamfer_mm",
-        "expression": 20.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "hole_pitch_mm",
-        "expression": 76.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "hole_diameter_mm",
-        "expression": 20.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "hole_chamfer_mm",
-        "expression": 1.0,
-        "unit": "mm"
-      }
-    },
-    {
       "command": "component.create",
       "params": {
         "name": "SimpleMFT",
@@ -73,14 +17,14 @@
     {
       "command": "solid.box",
       "params": {
-        "length": "width_mm",
-        "width": "depth_mm",
-        "height": "thickness_mm",
+        "length": 805.0,
+        "width": 555.0,
+        "height": 18.0,
         "operation": "new",
-        "center": [
-          0.0,
-          0.0,
-          "(-(-(thickness_mm * 0.5)))"
+        "corner": [
+          -402.5,
+          -277.5,
+          0.0
         ],
         "body_name": "Box"
       }
@@ -120,7 +64,7 @@
           }
         ],
         "tangent_chain": false,
-        "distance": "corner_chamfer_mm"
+        "distance": 20.0
       }
     },
     {
@@ -138,8 +82,8 @@
         "name": "ConstructionPlane1",
         "base": {
           "origin": [
-            "(-4 * hole_pitch_mm)",
-            "(-3 * hole_pitch_mm)",
+            -304.0,
+            -228.0,
             0.0
           ],
           "x_dir": [
@@ -172,20 +116,20 @@
             0
           ],
           [
-            "(hole_diameter_mm / 2)",
+            10.0,
             0
           ],
           [
-            "(hole_diameter_mm / 2)",
-            "(thickness_mm - hole_chamfer_mm)"
+            10.0,
+            17
           ],
           [
-            "((hole_diameter_mm / 2) + hole_chamfer_mm)",
-            "((thickness_mm - hole_chamfer_mm) + hole_chamfer_mm)"
+            11.0,
+            18
           ],
           [
-            "(((hole_diameter_mm / 2) + hole_chamfer_mm) + (-((hole_diameter_mm / 2) + hole_chamfer_mm)))",
-            "((thickness_mm - hole_chamfer_mm) + hole_chamfer_mm)"
+            0.0,
+            18
           ]
         ],
         "closed": true
@@ -201,8 +145,8 @@
         "sketch": 6,
         "axis": {
           "origin": [
-            "(-4 * hole_pitch_mm)",
-            "(-3 * hole_pitch_mm)",
+            -304.0,
+            -228.0,
             0.0
           ],
           "dir": [
@@ -230,14 +174,14 @@
         "alignment": "right",
         "reversed": false,
         "count1": 9,
-        "spacing1": "hole_pitch_mm",
+        "spacing1": 76,
         "dir1": [
           1.0,
           0.0,
           0.0
         ],
         "count2": 7,
-        "spacing2": "hole_pitch_mm",
+        "spacing2": 76,
         "dir2": [
           0.0,
           1.0,
@@ -297,20 +241,21 @@
         "command": "sketch.slot.center_to_center",
         "params": {
           "p0": [
-            "hole_pitch_mm",
-            "hole_pitch_mm"
+            76,
+            76
           ],
           "p1": [
-            "(56.5685424949238 mm + hole_pitch_mm)",
-            "(56.5685424949238 mm + hole_pitch_mm)"
+            132.5685424949238,
+            132.5685424949238
           ],
           "width": 24.0,
           "connect": false
         },
         "dimensions": {
-          "width": 24.0
+          "width": 24.0,
+          "length": 80.0
         },
-        "locate": false
+        "locate": true
       }
     },
     {
@@ -388,7 +333,7 @@
           }
         ],
         "tangent_chain": false,
-        "distance": "hole_chamfer_mm"
+        "distance": 1.0
       }
     },
     {
@@ -403,7 +348,7 @@
         "alignment": "right",
         "reversed": false,
         "count1": 2,
-        "spacing1": "((2.8284271247461903 * hole_pitch_mm) - 80 mm)",
+        "spacing1": 134.96046148071045,
         "dir1": [
           0.7071067811865475,
           0.7071067811865475,
