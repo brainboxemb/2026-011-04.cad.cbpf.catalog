@@ -1,69 +1,68 @@
 """A screw-free square for the non-cutting edge of a Festool guide rail."""
-from math import cos, radians, sin
+from math import cos, radians, sin, tan
 
 from cbpf import *
 from component import GuideRail, GuideRailProfile
 from materials import ALUMINIUM
 
 # X across the rail, Y along the rail, Z up.
-# Workpiece starts at Y=0, with its top at Z=0.
-# Top view (not to scale):
-#               workpiece
-#  Y=0  -----------------------------  square datum
-#       |  /  /   |       rail      |
-#       | /  /    |       +Y ^      |
-#       | sliding |      T-key      |
-#       +---------+-----------------+
-#            -> +X        cutting edge farther right
-#
-# The jaw travels along the inclined axes, not along its contact face.
+# Workpiece begins at Y=0, with its top at Z=0.
+# Section across the two guides (not to scale):
+#     +-----------------------+  grey jaw
+#     |    / \       / \      |
+#     +---/   \-----/   \-----+  jaw underside
+#   +----/_____\---/_____\---------+  white base, top Z=0
+#   |                              |
+#   +------------------------------+
+# Two downward male keys run in open-ended female slots.
 GUIDE_ANGLE_DEG = 3
-GUIDE_LENGTH_MM = 76
-GUIDE_CENTER_Y_MM = -40
+GUIDE_CENTER_Y_MM = -45
 GUIDE_STATIONS_X_MM = (-65, -27)
-GUIDE_ROOT_WIDTH_MM = 6
-GUIDE_HEAD_WIDTH_MM = 18
-GUIDE_ROOT_Z_MM = -1
-GUIDE_TOP_Z_MM = 5
-FLANK_CLEARANCE_MM = 0.5
-GUIDE_TOP_CLEARANCE_MM = 0.3
+GUIDE_MOUTH_WIDTH_MM = 12
+GUIDE_DEPTH_MM = 5
+GUIDE_FLANK_SLOPE = 0.6
+GUIDE_TOOL_EXTENSION_MM = 1
+FLANK_CLEARANCE_MM = 0.3
+GUIDE_FLOOR_CLEARANCE_MM = 0.3
 JAW_BOTTOM_CLEARANCE_MM = 0.25
+
 RAIL_SHIFT_X_MM = 0.25
-BASE_LEFT_X_MM = -85
+BASE_LEFT_X_MM = -90
 BASE_RIGHT_X_MM = 100
-BASE_LENGTH_MM = 80
-BASE_THICKNESS_MM = 8
-JAW_WIDTH_MM = 80
-JAW_LENGTH_MM = 48
-JAW_THICKNESS_MM = 10
-EDGE_CHAMFER_MM = 1
+BASE_LENGTH_MM = 90
+BASE_THICKNESS_MM = 12
+JAW_WIDTH_MM = 86
+JAW_LENGTH_MM = 64
+JAW_THICKNESS_MM = 12
+JAW_CENTER_Y_MM = -35
+JAW_KEY_LENGTH_MM = 60
+EDGE_CHAMFER_MM = 2
 
-# Measured Festool underside slot, catalog section X=50.063..62.303.
-# The fixed tongue touches its left wall when the jaw closes.
-TONGUE_LEFT_X_MM = 50.063 + RAIL_SHIFT_X_MM
-TONGUE_HEAD_WIDTH_MM = 11.6
-TONGUE_STEM_CENTER_X_MM = 56.43
-TONGUE_STEM_WIDTH_MM = 7.5
-TONGUE_SHOULDER_Z_MM = 2.2
-TONGUE_TOP_Z_MM = 5.5
-TONGUE_LENGTH_MM = 60
+# The rectangular locator bears on the left lip of the rail slot.
+# Catalog section opening X=51.969..60.397, before the rail shift.
+LOCATOR_LEFT_X_MM = 51.969 + RAIL_SHIFT_X_MM
+LOCATOR_WIDTH_MM = 8
+LOCATOR_LENGTH_MM = 60
+LOCATOR_HEIGHT_MM = 4
 
 
-def _dovetail_prism(name, station_x_mm, length_mm, clearance_mm=0,
-                    top_clearance_mm=0):
-    """Extrude a straight 45-degree dovetail on an oblique vertical plane."""
-    # Section is constant along the track; the angle belongs to the plane.
-    root_half_mm = GUIDE_ROOT_WIDTH_MM / 2 + clearance_mm
-    head_half_mm = GUIDE_HEAD_WIDTH_MM / 2 + clearance_mm + top_clearance_mm
+def _dovetail_prism(name, station_x_mm, center_y_mm, length_mm,
+                    clearance_mm=0, floor_clearance_mm=0):
+    """Extrude a constant downward-widening section along the guide axis."""
+    depth_mm = GUIDE_DEPTH_MM + floor_clearance_mm
+    half_mouth_mm = GUIDE_MOUTH_WIDTH_MM / 2 + clearance_mm
+    half_head_mm = half_mouth_mm + depth_mm * GUIDE_FLANK_SLOPE
+    half_top_mm = half_mouth_mm - GUIDE_TOOL_EXTENSION_MM * GUIDE_FLANK_SLOPE
+    # Both the socket tool and the mating key share this oblique plane.
     plane = Plane.XZ.rotate(z=-GUIDE_ANGLE_DEG).move(
-        x=station_x_mm, y=GUIDE_CENTER_Y_MM,
+        x=station_x_mm, y=center_y_mm,
     )
     with Sketch(name, plane=plane) as section:
         Path2D([
-            Start(-root_half_mm, GUIDE_ROOT_Z_MM),
-            Right(2 * root_half_mm),
-            LineTo(head_half_mm, GUIDE_TOP_Z_MM + top_clearance_mm),
-            Left(2 * head_half_mm),
+            Start(-half_head_mm, -depth_mm),
+            Right(2 * half_head_mm),
+            LineTo(half_top_mm, GUIDE_TOOL_EXTENSION_MM),
+            Left(2 * half_top_mm),
             Close(),
         ])
     return section.extrude(length_mm, dir=Direction.BOTH)
@@ -71,15 +70,14 @@ def _dovetail_prism(name, station_x_mm, length_mm, clearance_mm=0,
 
 @component
 class GuideRailSquareBase:
-    """Horizontal square with two fixed tracks and an underside rail key."""
+    """White base with recessed guides and a rectangular rail locator."""
 
     def build(self):
         base = self._build_square_plate()
-        base = self._add_dovetail_tracks(base)
-        return self._add_rail_key(base)
+        base = self._cut_dovetail_slots(base)
+        return self._add_rail_locator(base)
 
     def _build_square_plate(self):
-        # The front face at Y=0 is the workpiece datum, below the rail.
         return Box(
             BASE_RIGHT_X_MM - BASE_LEFT_X_MM, BASE_LENGTH_MM,
             BASE_THICKNESS_MM, anchor=Anchor.BOTTOM,
@@ -88,53 +86,56 @@ class GuideRailSquareBase:
             y=-BASE_LENGTH_MM / 2, z=-BASE_THICKNESS_MM,
         )
 
-    def _add_dovetail_tracks(self, base):
+    def _cut_dovetail_slots(self, base):
         for station_x_mm in GUIDE_STATIONS_X_MM:
-            track = _dovetail_prism(
-                "Constant section track", station_x_mm, GUIDE_LENGTH_MM,
+            socket = _dovetail_prism(
+                "Through dovetail groove", station_x_mm, GUIDE_CENTER_Y_MM,
+                BASE_LENGTH_MM + 10,
+                clearance_mm=FLANK_CLEARANCE_MM,
+                floor_clearance_mm=GUIDE_FLOOR_CLEARANCE_MM,
             )
-            base = base + track
+            base = base - socket
         return base
 
-    def _add_rail_key(self, base):
-        # T-section slides into the open end of the aluminium rail slot.
-        stem_left = TONGUE_STEM_CENTER_X_MM - TONGUE_STEM_WIDTH_MM / 2
-        head_right = TONGUE_LEFT_X_MM + TONGUE_HEAD_WIDTH_MM
-        with Sketch("Rail slot key", plane=Plane.XZ.move(y=GUIDE_CENTER_Y_MM)) as section:
-            Path2D([
-                Start(stem_left, -1),
-                Right(TONGUE_STEM_WIDTH_MM),
-                Up(TONGUE_SHOULDER_Z_MM + 1),
-                LineTo(head_right, TONGUE_SHOULDER_Z_MM),
-                Up(TONGUE_TOP_Z_MM - TONGUE_SHOULDER_Z_MM),
-                Left(TONGUE_HEAD_WIDTH_MM),
-                Down(TONGUE_TOP_Z_MM - TONGUE_SHOULDER_Z_MM),
-                LineTo(stem_left, TONGUE_SHOULDER_Z_MM),
-                Close(),
-            ])
-        return base + section.extrude(TONGUE_LENGTH_MM, dir=Direction.BOTH)
+    def _add_rail_locator(self, base):
+        # A plain block is sufficient for lateral location; it does not hook
+        # under the aluminium lips or prevent vertical separation.
+        locator = Box(
+            LOCATOR_WIDTH_MM, LOCATOR_LENGTH_MM, LOCATOR_HEIGHT_MM + 1,
+            anchor=Anchor.BOTTOM,
+        ).at(
+            x=LOCATOR_LEFT_X_MM + LOCATOR_WIDTH_MM / 2,
+            y=GUIDE_CENTER_Y_MM, z=-1,
+        )
+        return base + locator
 
 
 @component
 class GuideRailSquareJaw:
-    """Sliding jaw with two matching open-ended dovetail sockets."""
+    """Wide sliding jaw with two male dovetails underneath."""
 
     def build(self):
-        # Keep the contact face parallel to Y, irrespective of track angle.
         jaw = Box(
             JAW_WIDTH_MM, JAW_LENGTH_MM, JAW_THICKNESS_MM,
             anchor=Anchor.BOTTOM,
         ).chamfer(EDGE_CHAMFER_MM, edges=Edges.VERTICAL).at(
             x=RAIL_SHIFT_X_MM - JAW_WIDTH_MM / 2,
-            y=GUIDE_CENTER_Y_MM, z=JAW_BOTTOM_CLEARANCE_MM,
+            y=JAW_CENTER_Y_MM, z=JAW_BOTTOM_CLEARANCE_MM,
+        )
+        return self._add_dovetail_keys(jaw)
+
+    def _add_dovetail_keys(self, jaw):
+        # Move the shorter keys along the same axes as the through grooves.
+        offset_x_mm = (
+            (JAW_CENTER_Y_MM - GUIDE_CENTER_Y_MM)
+            * tan(radians(GUIDE_ANGLE_DEG))
         )
         for station_x_mm in GUIDE_STATIONS_X_MM:
-            socket = _dovetail_prism(
-                "Through dovetail socket", station_x_mm, GUIDE_LENGTH_MM,
-                clearance_mm=FLANK_CLEARANCE_MM,
-                top_clearance_mm=GUIDE_TOP_CLEARANCE_MM,
+            key = _dovetail_prism(
+                "Downward dovetail key", station_x_mm + offset_x_mm,
+                JAW_CENTER_Y_MM, JAW_KEY_LENGTH_MM,
             )
-            jaw = jaw - socket
+            jaw = jaw + key
         return jaw
 
 
@@ -146,7 +147,6 @@ class GuideRailSquare:
 
     def build(self):
         GuideRailSquareBase.with_appearance("#ECEAE2").instance(name="Square Base")
-        # A positive opening distance moves the jaw backwards along both guides.
         angle = radians(GUIDE_ANGLE_DEG)
         GuideRailSquareJaw.with_appearance("#515861").instance(
             name="Sliding Jaw",
