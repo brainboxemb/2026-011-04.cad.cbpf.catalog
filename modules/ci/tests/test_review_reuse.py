@@ -36,7 +36,7 @@ class ReviewReuseTests(unittest.TestCase):
         self.git("config", "user.email", "test@example.invalid")
         self.git("config", "user.name", "Test")
         self.git("config", "core.filemode", "true")
-        self.write(".gitignore", "build/\n")
+        self.write(".gitignore", "/build/\n")
         self.write("ci.yml", """schema: 1
 branches: {stable: main, development: dev, experimental: exp}
 generated: {build_branch: build}
