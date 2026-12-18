@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Prototype revision 2; maintainer rejected the first visual design; new geometry pending |
+| Status | Prototype revision 3; rounded guides and equal plate lengths under review |
 | Author | ChatGPT, at maintainer request |
 | Decision | Two parallel oblique dovetails with constant section |
 | Issue | [#577](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/577) |
@@ -89,3 +89,18 @@ The maintainer rejected the raised male tracks on the base, the oversized doveta
 | R6 | Preserve rail reuse and S159 pin. No change to existing permanent models. |
 
 Recalculate independent bounds and volumes for all changed parts and both poses before running CI. Inspect source and section; review the new TEST presentation. Physical fit, lifting resistance and friction remain open.
+
+## Revision 3 — rounded dovetails and equal plate lengths
+
+The maintainer rejected the plain trapezoidal section and requested the finish used on the acrylic clamp. Use its straight neck and rounded transitions, without copying its longitudinal taper. Both plates must have the same Y length and align at both ends in the nominal closed position. Extend the plain rectangular rail locator along the entire base length.
+
+| Requirement | Revised acceptance |
+| --- | --- |
+| R1 | Base 190 × 90 × 12 mm; jaw upper block 86 × 90 × 12 mm. Both Y bounds -90..0 in the closed pose. |
+| R2 | Two recessed female grooves, matched male keys with 12 mm straight neck to Z=-1, 0.6:1 flanks to Z=-5, R0.6 shoulder and R0.8 foot. Rounded R0.5 groove entrances, 0.35 mm horizontal clearance and 0.4 mm floor clearance. Constant section at 3° to the rail. |
+| R3 | Keep 20 mm stroke and 1.047 mm lateral displacement. Open jaw extends beyond the base end; this is intentional. Keys remain engaged. |
+| R4 | Rectangular locator 8 × 90 × 4 mm above the base, flush with both ends. Align the existing rail end with the base end. No vertical capture claimed. |
+| R5 | Recalculate independent rounded section areas, volumes and bounds; all four full CAD checks, both edited reopens per assembly and independent interference checks must pass. |
+| R6 | Preserve source reuse, separate print targets and S159 pin. No change to existing permanent models. |
+
+Revision 2 passed 354 software tests and four CAD targets in run 50352059814 (CAD 4.91 s); visual rejection supersedes that geometry. Revision 3 remains a prototype pending visual and physical review.
