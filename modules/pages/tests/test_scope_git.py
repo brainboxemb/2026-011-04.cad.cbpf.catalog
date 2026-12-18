@@ -75,6 +75,13 @@ class ScopeGitTests(unittest.TestCase):
             (folder / "index.html").write_text(f"old review {review}")
             (folder / "old.txt").write_text("stale")
         self.commit(self.pages, "initial pages", "gh-pages")
+        self.prs = {502: self.review(502, "issue/review")}
+
+    def review(self, number, branch, state="open"):
+        return {"number": number, "state": state, "title": f"Model {number}",
+                "head": {"ref": branch, "sha": self.sha,
+                         "repo": {"full_name": "owner/catalog"}},
+                "base": {"ref": "dev", "repo": {"full_name": "owner/catalog"}}}
 
     def package(self, scope):
         site = self.root / ("site-" + scope)
@@ -88,10 +95,13 @@ class ScopeGitTests(unittest.TestCase):
             "renderer_commit": self.sha, "build_commit": self.build_sha,
             "plan_source_sha": self.sha, "plan_sha256": self.plans[scope],
         }))
+        index_options = ({"repository": "owner/catalog", "get_review": self.prs.__getitem__}
+                         if scope == "test" else {})
         return dict(origin=self.origin.as_uri(), site=site, expected=expected,
                     manifest=make_package(site, expected),
                     source_ref="issue/review" if scope == "test" else scope,
-                    run={"workflow": 1, "id": 20, "number": 20, "attempt": 1, "artifact": 30})
+                    run={"workflow": 1, "id": 20, "number": 20, "attempt": 1, "artifact": 30},
+                    **index_options)
 
     def pages_sha(self):
         return self.git(self.origin, "rev-parse", "refs/heads/gh-pages")
@@ -237,9 +247,92 @@ class ScopeGitTests(unittest.TestCase):
                     if scope == "test" else scope + "/index.html")
             self.assertEqual(self.show(path), "new " + scope)
         self.assertEqual(self.show("test/pr-501/index.html"), "old review 501")
-        self.assertEqual(self.show("test/index.html"), "old test")
+        self.assertIn("Model 502", self.show("test/index.html"))
         self.assertNotIn("test/pr-502/old.txt", self.tree())
         self.assertIn(".nojekyll", self.tree())
+
+    def own_sibling_review(self, state="open"):
+        identity = {"scope": "test", "review": 501, "source": self.sha,
+                    "renderer": self.sha, "build": None, "plan_sha256": "b" * 64}
+        (self.pages / "test/pr-501/publication-receipt.json").write_text(json.dumps({
+            "schema": 1, "identity": identity, "source_ref": "issue/501",
+            "run": {"id": 17, "attempt": 1}}))
+        self.prs[501] = self.review(501, "issue/501", state)
+        return self.commit(self.pages, "receipt-owned sibling review", "gh-pages")
+
+    def test_preview_index_and_retirement_use_one_commit(self):
+        before = self.own_sibling_review("closed")
+        args = self.package("test")
+        with patch("cad_model_pages.scope_git._push", wraps=_push) as push:
+            commit = publish_scope(**args)
+            self.assertEqual(publish_scope(**args), commit)
+        push.assert_called_once()
+        self.assertEqual(self.git(self.origin, "rev-parse", commit + "^"), before)
+        self.assertEqual(self.show("test/pr-502/index.html"), "new test")
+        self.assertNotIn("test/pr-501/", self.tree())
+        index = json.loads(self.show("test/reviews.json"))["reviews"]
+        self.assertEqual([(row["number"], row["status"]) for row in index],
+                         [(502, "current")])
+        self.assertEqual(self.show("index.html"), "old main")
+        self.assertEqual(self.show("dev/index.html"), "old dev")
+        self.assertEqual(self.show("exp/index.html"), "old exp")
+
+    def test_invalid_review_metadata_refuses_both_updates(self):
+        from cad_model_pages.scope_index import ReviewIndexError
+        before = self.own_sibling_review()
+        self.prs[501]["base"]["ref"] = "main"
+        args = self.package("test")
+        with self.assertRaises(ReviewIndexError):
+            publish_scope(**args)
+        self.assertEqual(self.pages_sha(), before)
+
+    def test_closed_target_review_refuses_both_updates(self):
+        before = self.pages_sha()
+        args = self.package("test")
+        self.prs[502]["state"] = "closed"
+        with self.assertRaisesRegex(ScopePublishError, "closed TEST review"):
+            publish_scope(**args)
+        self.assertEqual(self.pages_sha(), before)
+
+    def test_reopened_sibling_is_retained_on_atomic_retry(self):
+        self.own_sibling_review("closed")
+        args = self.package("test")
+        reads = 0
+
+        def get_review(number):
+            nonlocal reads
+            if number == 501:
+                reads += 1
+                if reads == 2:
+                    self.prs[501]["state"] = "open"
+            return self.prs[number]
+
+        args["get_review"] = get_review
+        with patch("cad_model_pages.scope_git._push", wraps=_push) as push:
+            publish_scope(**args)
+        push.assert_called_once()
+        self.assertGreaterEqual(reads, 4)
+        self.assertEqual(self.show("test/pr-501/index.html"), "old review 501")
+        self.assertIn("Model 501", self.show("test/index.html"))
+
+    def test_test_publication_retries_competing_dev_push(self):
+        test = self.package("test")
+        dev = self.package("dev")
+        calls = 0
+
+        def race(repo):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                publish_scope(**dev)
+            return _push(repo)
+
+        with patch("cad_model_pages.scope_git._push", side_effect=race):
+            publish_scope(**test)
+        self.assertGreaterEqual(calls, 3)
+        self.assertEqual(self.show("dev/index.html"), "new dev")
+        self.assertEqual(self.show("test/pr-502/index.html"), "new test")
+        self.assertIn("Model 502", self.show("test/index.html"))
 
     def test_self_contained_review_without_durable_test_scope(self):
         args = self.package("test")

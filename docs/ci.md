@@ -27,7 +27,7 @@ The YAML files bootstrap the existing module that owns the policy. Keep GitHub e
 | pages.yml / render | MAIN, DEV or EXP dispatch; exact lane renderer and matching build plan | Static package; read-only | pages |
 | pages.yml / notify-publisher | Successful permanent render | Exact run, attempt and renderer dispatch to MAIN; actions write only | GitHub event transport |
 | pages-independent-candidate.yml / render | DEV Pages PR; exact candidate and DEV scope | Read-only diagnostic static package | pages |
-| pages-publish.yml / publish | Authorized producer completion or explicit exact-run dispatch on MAIN | One validated scope in gh-pages; contents write | pages |
+| pages-publish.yml / publish | Authorized producer completion or explicit exact-run dispatch on MAIN | One validated scope in gh-pages (TEST includes its index); contents write | pages |
 | pages-publish.yml / reconcile | MAIN schedule, review event or authorized dispatch | TEST index and receipt-owned cleanup; contents write | pages |
 | test-publication.yml / notify | Same-repository PR lifecycle event | Read-only notification; no candidate checkout | GitHub event transport |
 | release-preview.yml / preview | Explicit owner request on MAIN; model and version | Validated candidate ZIP; read-only | ci, build release |
@@ -285,7 +285,9 @@ Visit /test/ and select the PR title. Each /test/pr-N/ is independently
 published. The index links the PR and exact CI attempt, and marks a preview
 stale if its source differs from the current head. Closing or merging the
 PR removes its receipt-owned preview and entry, whether its source branch
-still exists or not. Lifecycle events request index reconciliation;
+still exists or not. A TEST package and its index are staged in one Git
+transaction, with the same receipt-owned cleanup and freshness checks.
+Lifecycle events request index reconciliation;
 a periodic sweep repairs missed events. The publisher preserves unrelated
 directories and fails closed on incomplete metadata. The superseded rolling
 TEST website and durable build scope were retired on 2026-12-16 after live

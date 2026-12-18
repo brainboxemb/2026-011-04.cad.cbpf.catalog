@@ -14,6 +14,7 @@ import tempfile
 from time import perf_counter
 
 from .scope_package import RECEIPT, destination_parts, replace_scope, verify_package
+from .scope_index import reconcile_test
 
 
 class ScopePublishError(RuntimeError):
@@ -163,6 +164,56 @@ def _verify_index(repo: Path, base: str, manifest: dict, expected: dict) -> None
             raise ScopePublishError(f"Git staging changed package bytes: {path}")
 
 
+_INDEX_FILES = {"test/index.html", "test/reviews.json"}
+
+
+def _state(pr):
+    """Only fields that determine the published index or deletion decision."""
+    head, base = pr.get("head") or {}, pr.get("base") or {}
+    return (pr.get("number"), pr.get("state"), pr.get("title"),
+            head.get("ref"), head.get("sha"), (head.get("repo") or {}).get("full_name"),
+            base.get("ref"), (base.get("repo") or {}).get("full_name"))
+
+
+def _stage_test_index(repo: Path, repository: str, get_review):
+    """Stage only receipt-owned retirement and the two TEST index files.
+
+    Compare against the current index, which may already contain an
+    independently verified incoming review package.
+    """
+    before = _entries(_git(repo, "ls-files", "--stage", "-z").stdout, index=True)
+    observed = {}
+
+    def record(number):
+        pr = get_review(number)
+        observed[number] = _state(pr)
+        return pr
+
+    retired = reconcile_test(root=repo, repository=repository, get_review=record)
+    _git(repo, "add", "--all", "--force", "--", "test")
+    after = _entries(_git(repo, "ls-files", "--stage", "-z").stdout, index=True)
+    removed_prefixes = tuple(f"test/pr-{number}/" for number in retired)
+    for path in set(before) | set(after):
+        if before.get(path) == after.get(path):
+            continue
+        if path in _INDEX_FILES:
+            continue
+        if path.startswith(removed_prefixes) and path not in after:
+            continue
+        raise ScopePublishError(f"index reconciliation changed unrelated file: {path}")
+    algorithm = _value(repo, "rev-parse", "--show-object-format")
+    for path in _INDEX_FILES:
+        mode, blob = after.get(path, (None, None))
+        if mode not in {"100644", "100755"} or blob != _blob(repo / path, algorithm):
+            raise ScopePublishError(f"staged index differs from generated file: {path}")
+    return retired, observed
+
+
+def _test_index_current(get_review, observed):
+    return all(_state(get_review(number)) == state
+               for number, state in observed.items())
+
+
 def _receipt(expected: dict, source_ref: str, manifest: dict, run: dict) -> dict:
     keys = {"workflow", "id", "number", "attempt", "artifact"}
     if (not isinstance(run, dict) or set(run) != keys
@@ -212,7 +263,8 @@ def _push(repo: Path):
 
 
 def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
-                  source_ref: str, run: dict, max_attempts: int = 3, require_current=None) -> str:
+                  source_ref: str, run: dict, max_attempts: int = 3, require_current=None,
+                  repository: str | None = None, get_review=None) -> str:
     """Stage a complete scope, preserve sibling Git blobs and retry races.
 
     Origin, source_ref and expected identity come from the trusted caller,
@@ -220,6 +272,11 @@ def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
     """
     verify_package(site, manifest, expected)
     receipt = _receipt(expected, source_ref, manifest, run)
+    is_test = expected["scope"] == "test"
+    if is_test and (not repository or get_review is None):
+        raise ScopePublishError("TEST publication requires current PR metadata")
+    if not is_test and (repository is not None or get_review is not None):
+        raise ScopePublishError("TEST index is not part of a permanent publication")
     if type(max_attempts) is not int or not 1 <= max_attempts <= 5:
         raise ScopePublishError("invalid attempt limit")
     with tempfile.TemporaryDirectory(prefix="pages-git-publish-") as tmp:
@@ -245,6 +302,11 @@ def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
                                     encoding="utf-8")
             _git(repo, "add", "--all", "--force", "--", ".")
             _verify_index(repo, base, manifest, expected)
+            observed = {}
+            if is_test:
+                retired, observed = _stage_test_index(repo, repository, get_review)
+                if expected["review"] in retired:
+                    raise ScopePublishError("cannot publish a closed TEST review")
             unchanged = _git(repo, "diff", "--cached", "--quiet", check=False)
             if unchanged.returncode not in (0, 1):
                 raise ScopePublishError("cannot inspect staged scope")
@@ -258,6 +320,8 @@ def publish_scope(*, origin: str, site: Path, manifest: dict, expected: dict,
             _fresh(repo, expected, source_ref)
             if require_current is not None:
                 require_current()
+            if is_test and not _test_index_current(get_review, observed):
+                continue
             if _fetch(repo, "gh-pages", "pages", tip_only=True) != base:
                 continue
             if unchanged.returncode == 0:

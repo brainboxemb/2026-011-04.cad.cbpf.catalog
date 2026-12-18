@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #561 / Change 0213: combine TEST package and index publication in one verified Git commit. Retain independent lifecycle cleanup. Verify candidate while the preceding acceptance package remains stable.
+
 - #559 / Change 0212: audit product editability. Fixed MFT worktop pilot retains nominal geometry and reference proof without artificial parameter edits. Preserve useful Wood Display adjustments; review each remaining owner's actual product requirements before changing contracts.
 
 - #10 / Change 0211: refresh the existing baseline and full scheduling weights from exact S159 evidence for all 82 cases. Keep three workers and all verification; compare actual balance and pipeline times at candidate and permanent gates.
