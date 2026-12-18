@@ -86,9 +86,596 @@
       }
     },
     {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane1",
+        "base": {
+          "origin": [
+            -82.0,
+            -70.0,
+            0.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess",
+        "plane": 6
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -5.0,
+            -5
+          ],
+          [
+            5.0,
+            -5
+          ],
+          [
+            5.5,
+            -0.5
+          ],
+          [
+            6.0,
+            0
+          ],
+          [
+            6.0,
+            1
+          ],
+          [
+            -6.0,
+            1
+          ],
+          [
+            -6.0,
+            0
+          ],
+          [
+            -5.5,
+            -0.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 7
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 7,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 8.0
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body1"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 9
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 5,
+        "spacing1": 15,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine1"
+        ]
+      }
+    },
+    {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane2",
+        "base": {
+          "origin": [
+            -46.0,
+            -70.0,
+            0.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess (2)",
+        "plane": 11
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -5.0,
+            -5
+          ],
+          [
+            5.0,
+            -5
+          ],
+          [
+            5.5,
+            -0.5
+          ],
+          [
+            6.0,
+            0
+          ],
+          [
+            6.0,
+            1
+          ],
+          [
+            -6.0,
+            1
+          ],
+          [
+            -6.0,
+            0
+          ],
+          [
+            -5.5,
+            -0.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 12
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 12,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 12.0
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 14
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 5,
+        "spacing1": 15,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine2"
+        ]
+      }
+    },
+    {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane3",
+        "base": {
+          "origin": [
+            16.0,
+            -70.0,
+            0.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess (3)",
+        "plane": 16
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -5.0,
+            -5
+          ],
+          [
+            5.0,
+            -5
+          ],
+          [
+            5.5,
+            -0.5
+          ],
+          [
+            6.0,
+            0
+          ],
+          [
+            6.0,
+            1
+          ],
+          [
+            -6.0,
+            1
+          ],
+          [
+            -6.0,
+            0
+          ],
+          [
+            -5.5,
+            -0.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 17
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 17,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 60.0
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 19
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 5,
+        "spacing1": 15,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine3"
+        ]
+      }
+    },
+    {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane4",
+        "base": {
+          "origin": [
+            80.5,
+            -70.0,
+            0.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess (4)",
+        "plane": 21
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -5.0,
+            -5
+          ],
+          [
+            5.0,
+            -5
+          ],
+          [
+            5.5,
+            -0.5
+          ],
+          [
+            6.0,
+            0
+          ],
+          [
+            6.0,
+            1
+          ],
+          [
+            -6.0,
+            1
+          ],
+          [
+            -6.0,
+            0
+          ],
+          [
+            -5.5,
+            -0.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 22
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 22,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 31.0
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 24
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 5,
+        "spacing1": 15,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine4"
+        ]
+      }
+    },
+    {
       "command": "construct.plane.at_angle",
       "params": {
-        "name": "ConstructionPlane1_1",
+        "name": "ConstructionPlane5_1",
         "base": {
           "origin": [
             -65.0,
@@ -125,7 +712,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Through dovetail groove",
-        "plane": 6
+        "plane": 26
       }
     },
     {
@@ -271,13 +858,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 7
+        "sketch": 27
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 7,
+        "sketch": 27,
         "direction": "symmetric",
         "operation": "new",
         "distance": 90.0
@@ -289,7 +876,7 @@
         "operation": "cut",
         "target": "Box",
         "tools": [
-          "Body1"
+          "Body5"
         ],
         "keep_tools": false
       }
@@ -297,7 +884,7 @@
     {
       "command": "construct.plane.at_angle",
       "params": {
-        "name": "ConstructionPlane2_1",
+        "name": "ConstructionPlane6_1",
         "base": {
           "origin": [
             -27.0,
@@ -343,7 +930,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Through dovetail groove (2)",
-        "plane": 10
+        "plane": 30
       }
     },
     {
@@ -489,13 +1076,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 11
+        "sketch": 31
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 11,
+        "sketch": 31,
         "direction": "symmetric",
         "operation": "new",
         "distance": 90.0
@@ -507,7 +1094,7 @@
         "operation": "cut",
         "target": "Box",
         "tools": [
-          "Body2"
+          "Body6"
         ],
         "keep_tools": false
       }
@@ -583,7 +1170,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 14,
+        "sketch": 34,
         "direction": "positive",
         "operation": "new",
         "distance": 3.1
@@ -595,7 +1182,7 @@
         "operation": "join",
         "target": "Box",
         "tools": [
-          "Body3"
+          "Body7"
         ],
         "keep_tools": false
       }
@@ -741,10 +1328,10 @@
       "params": {
         "sections": [
           {
-            "sketch": 17
+            "sketch": 37
           },
           {
-            "sketch": 18
+            "sketch": 38
           }
         ],
         "operation": "join",
@@ -824,7 +1411,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 20,
+        "sketch": 40,
         "direction": "positive",
         "operation": "new",
         "distance": 3.5439999999999996
@@ -836,7 +1423,7 @@
         "operation": "join",
         "target": "Box",
         "tools": [
-          "Body4"
+          "Body8"
         ],
         "keep_tools": false
       }
