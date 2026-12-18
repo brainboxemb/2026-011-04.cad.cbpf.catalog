@@ -36,12 +36,18 @@ JAW_CENTER_Y_MM = GUIDE_CENTER_Y_MM
 JAW_KEY_LENGTH_MM = JAW_LENGTH_MM - 6
 EDGE_CHAMFER_MM = 1
 
-# The rectangular locator bears on the left lip of the rail slot.
-# Catalog section opening X=51.969..60.397, before the rail shift.
-LOCATOR_LEFT_X_MM = 51.969 + RAIL_SHIFT_X_MM
-LOCATOR_WIDTH_MM = 8
+# Fixed Festool section: loaded inner wall at X=50.063, lip at X=51.969.
+# The locator grows towards the inner wall above the lip, at 45 degrees
+# to the build plate. All coordinates include the rail occurrence shift.
+LOCATOR_LEFT_X_MM = 50.063 + RAIL_SHIFT_X_MM
+LOCATOR_NECK_LEFT_X_MM = 51.969 + 0.25 + RAIL_SHIFT_X_MM
+LOCATOR_RIGHT_X_MM = 59.969 + RAIL_SHIFT_X_MM
 LOCATOR_LENGTH_MM = BASE_LENGTH_MM
-LOCATOR_HEIGHT_MM = 4
+LOCATOR_HEIGHT_MM = 7.8
+LOCATOR_RAMP_START_MM = 2.1
+LOCATOR_RAMP_END_MM = (
+    LOCATOR_RAMP_START_MM + LOCATOR_NECK_LEFT_X_MM - LOCATOR_LEFT_X_MM
+)
 
 
 def _dovetail_prism(name, station_x_mm, length_mm,
@@ -94,7 +100,7 @@ def _dovetail_prism(name, station_x_mm, length_mm,
 
 @component
 class GuideRailSquareBase:
-    """White base with recessed guides and a rectangular rail locator."""
+    """White base with recessed guides and a support-friendly rail locator."""
 
     def build(self):
         base = self._build_square_plate()
@@ -123,16 +129,40 @@ class GuideRailSquareBase:
         return base
 
     def _add_rail_locator(self, base):
-        # A plain block is sufficient for lateral location; it does not hook
-        # under the aluminium lips or prevent vertical separation.
-        locator = Box(
-            LOCATOR_WIDTH_MM, LOCATOR_LENGTH_MM, LOCATOR_HEIGHT_MM + 1,
-            anchor=Anchor.BOTTOM,
-        ).chamfer(EDGE_CHAMFER_MM, edges=Edges.VERTICAL).at(
-            x=LOCATOR_LEFT_X_MM + LOCATOR_WIDTH_MM / 2,
-            y=GUIDE_CENTER_Y_MM, z=-1,
+        # Print with the base flat on the bed: no horizontal undercut.
+        # The 45-degree transition clears the lip and reaches the inner wall.
+        foot = self._locator_section(
+            "Locator neck", LOCATOR_NECK_LEFT_X_MM, -1,
         )
-        return base + locator
+        base = base + foot.extrude(LOCATOR_RAMP_START_MM + 1)
+        ramp_start = self._locator_section(
+            "Locator ramp start", LOCATOR_NECK_LEFT_X_MM, LOCATOR_RAMP_START_MM,
+        )
+        ramp_end = self._locator_section(
+            "Locator ramp end", LOCATOR_LEFT_X_MM, LOCATOR_RAMP_END_MM,
+        )
+        base = base + Loft([ramp_start, ramp_end])
+        bearing = self._locator_section(
+            "Locator bearing face", LOCATOR_LEFT_X_MM, LOCATOR_RAMP_END_MM,
+        )
+        return base + bearing.extrude(LOCATOR_HEIGHT_MM - LOCATOR_RAMP_END_MM)
+
+    def _locator_section(self, name, left_mm, z_mm):
+        right_mm = LOCATOR_RIGHT_X_MM
+        rear_mm = -LOCATOR_LENGTH_MM
+        c = EDGE_CHAMFER_MM
+        with Sketch(name, plane=Plane.XY, offset=z_mm) as section:
+            Polygon2D([
+                (left_mm + c, rear_mm),
+                (right_mm - c, rear_mm),
+                (right_mm, rear_mm + c),
+                (right_mm, -c),
+                (right_mm - c, 0),
+                (left_mm + c, 0),
+                (left_mm, -c),
+                (left_mm, rear_mm + c),
+            ])
+        return section
 
 
 @component
