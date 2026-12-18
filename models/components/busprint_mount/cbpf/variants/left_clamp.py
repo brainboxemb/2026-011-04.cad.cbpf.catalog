@@ -1,4 +1,9 @@
-"""WIP: left clamp with recessed identification."""
+"""Left clamp with adjustable identification lettering."""
+from cbpf import Parameter
 from busprint_clamp import BusPrintLeftClamp
 
-model = BusPrintLeftClamp().with_appearance("#FFA500")
+label_size_mm = Parameter("label_size_mm", 5)
+engraving_depth_mm = Parameter("engraving_depth_mm", 0.6)
+BusPrintLeftClamp(
+    label_size_mm=label_size_mm, engraving_depth_mm=engraving_depth_mm,
+).with_appearance("#FFA500")
