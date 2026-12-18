@@ -8,6 +8,7 @@ from models.components.guide_rail.cbpf.profiles import FESTOOL_WIDTH_MM
 # Assembly layout: XY centered on the perforated worktop; underside Z=0.
 WORKTOP_WIDTH_MM = 805
 WORKTOP_DEPTH_MM = 555
+WORKTOP_THICKNESS_MM = 18
 DOG_PITCH_MM = 76
 SUPPORT_LENGTH_MM = 1000
 
