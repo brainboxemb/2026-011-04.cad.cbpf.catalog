@@ -8,6 +8,7 @@ PROJECTION_MM = 12
 GUIDE_STOP_LENGTH_MM = 60
 GUIDE_STOP_HEAD_WIDTH_MM = 16
 GUIDE_STOP_PLATE_MM = 8
+GUIDE_STOP_HEAD_DEPTH_MM = 16
 GUIDE_STOP_DROP_MM = 34
 GUIDE_STOP_ARM_BOTTOM_MM = -20
 GUIDE_STOP_ARM_TOP_MM = 0
@@ -85,7 +86,7 @@ class MFTWoodGuideStop:
 
     def build(self):
         outward = 1 if self.side is GuideStopSide.REAR else -1
-        stop = self._plate(outward)
+        stop = self._plate(outward) + self._upright()
         stop = self._end_lip(stop, outward)
         # Existing triangular screw positions, drilled from the outer face.
         for x, z in ((-8, -13), (34, -13), (-8, -26)):
@@ -108,13 +109,26 @@ class MFTWoodGuideStop:
                 Right(arm_length),
                 Up(GUIDE_STOP_ARM_TOP_MM-GUIDE_STOP_ARM_BOTTOM_MM, radius=radius),
                 Left(arm_length, radius=radius),
-                Up(self.projection_mm-GUIDE_STOP_ARM_TOP_MM),
+                Up(GUIDE_JOIN_OVERLAP_MM),
+                Left(GUIDE_STOP_HEAD_WIDTH_MM),
+                Close(),
+            ])
+        return outline.extrude(-outward*GUIDE_STOP_PLATE_MM)
+
+    def _upright(self):
+        # The upper head straddles the mounting plane: 8 mm over the
+        # wood, 8 mm outside. Its underside is at wood height.
+        with Sketch("Upright over wood", plane=Plane.XZ) as outline:
+            Path2D([
+                Start(-GUIDE_STOP_HEAD_WIDTH_MM, 0),
+                Right(GUIDE_STOP_HEAD_WIDTH_MM),
+                Up(self.projection_mm),
                 Left(GUIDE_STOP_HEAD_WIDTH_MM, name="upright_top"),
                 Close(),
             ])
-        plate = outline.extrude(-outward*GUIDE_STOP_PLATE_MM)
-        return plate.chamfer(GUIDE_STOP_CHAMFER_MM,
-                             edges=Edges.from_profile("upright_top", sides="both"))
+        head = outline.extrude(GUIDE_STOP_HEAD_DEPTH_MM, dir=Direction.BOTH)
+        return head.chamfer(GUIDE_STOP_CHAMFER_MM,
+                            edges=Edges.from_profile("upright_top", sides="both"))
 
     def _end_lip(self, stop, outward):
         # Register against the board end without covering its top surface.
