@@ -1,31 +1,34 @@
 # Guide Rail Square — Verification specification
 
-The square has a white printed base with two recessed dovetail grooves and a grey printed jaw with two downward male keys. The aluminium reference rail is not a printable part. The two tracks are inclined by 3° to the rail axis. A simple rectangular locator bears on one lip of the underside rail slot. The moving jaw closes on the non-cutting edge.
+The square has a white printed base with two rounded dovetail grooves and a grey printed jaw with two matching downward keys. Both plates are 90 mm long and align at both ends in the nominal closed pose. The two constant-section guides run at 3° to the rail. A rectangular locator spans the entire base length and bears on one lip of the existing underside rail slot. The jaw closes on the non-cutting edge.
 
 ## Design checks
 
 | Check | Expected value | Method and limit |
 | --- | --- | --- |
 | Base envelope | 190 × 90 × 16 mm; workpiece datum at Y=0 | CAD bounds ±0.01 mm; datum perpendicular to rail |
-| Base grooves | Two through grooves, stations 38 mm apart in X at Y=-45; mouth 12.6 mm at Z=0, floor width 18.96 mm at Z=-5.3 | Inspect end sections, dimensions ±0.01 mm, angle 3° ±0.1° |
-| Base volume | 191949.22054 mm³ | CAD solid ±0.05 mm³ against calculation below |
-| Jaw envelope | 86 × 64 × 17.25 mm overall; upper block 12 mm thick | CAD bounds ±0.01 mm |
-| Jaw keys | 60 mm long, constant nominal width 18 mm at bottom, 12 mm at Z=0 | Inspect section; horizontal clearance 0.3 mm per side; floor clearance 0.3 mm |
-| Jaw volume | 75307.50000 mm³ | CAD solid ±0.05 mm³ against calculation below |
+| Base grooves | Two through grooves, stations 38 mm apart in X at Y=-45; 12.7 mm straight neck, theoretical floor width 17.98 mm at Z=-5.4 | Inspect end sections; dimensions ±0.01 mm, angle 3° ±0.1° |
+| Rounded section | R0.6 shoulders, R0.8 feet, R0.5 socket entrance | Inspect profile transitions; nominal design radii |
+| Base volume | 193672.63287 mm³ | CAD solid ±0.05 mm³ against calculation below |
+| Jaw envelope | 86 × 90 × 17.25 mm overall; upper block 12 mm thick | CAD bounds ±0.01 mm |
+| Jaw keys | 84 mm long; 12 mm straight neck to Z=-1, 16.8 mm theoretical foot at Z=-5 | Inspect section; horizontal clearance 0.35 mm per side; floor clearance 0.4 mm |
+| Jaw volume | 104828.81576 mm³ | CAD solid ±0.05 mm³ against calculation below |
 | Jaw opening | 20 mm along guide; X -1.046719 mm, Y -19.972591 mm | CAD edited occurrence origin and bounds ±0.01 mm |
-| Rail locator | 8 × 60 mm rectangular block; height 4 mm above base | Compare against 8.428 mm opening of catalog slot; no hook or vertical capture |
+| Rail locator | 8 × 90 mm rectangular block; height 4 mm above base, aligned with both ends | Compare against 8.428 mm opening of catalog slot; no hook or vertical capture |
 | Assembly | Three separate closed solids, two printable parts, nominal zero lateral gap | Inspect closed and open models; require no positive-volume interference |
 | Persistence | Save and reopen nominal and edited states | Existing CAD verification; same dimensions, placement and solid count |
 
-The expectation files specify independent dimensions, volumes and the assembly edit. Inspect the oblique guides in the top, exploded and individual part views. Physical tests are separate from CAD checks.
-
 ## Independent calculation
 
-Base: start with a 190 × 90 × 12 mm plate. Four 2 mm vertical corner chamfers remove 96 mm³. Two through grooves remove a trapezoid each, with widths 12.6 and 18.96 mm over 5.3 mm depth, and effective length 90/cos(3°). Add the rectangular locator volume 8 × 60 × 4 mm³.
+For a polygon corner with turn magnitude t in radians, rounding by radius r changes area by r²(tan(t/2) - t/2). Subtract at convex feet and add at concave shoulders. Here the shoulder turn is atan(0.6) and the foot turn is pi/2 + atan(0.6). The combined correction for both shoulders and feet is -0.9046681211 mm².
 
-Jaw: start with an 86 × 64 × 12 mm block. Four 2 mm corner chamfers remove 96 mm³. Each downward key adds a trapezoid with widths 18 and 11.7 mm over 5.25 mm, extruded for 60 mm. The portion within the jaw is already included in the block volume.
+The key section below the upper plate is 12 × 5.25 + 0.6 × 4² plus the rounding correction = 71.6953318789 mm². The groove section is 12.7 × 5.4 + 0.6 × 4.4² plus the rounding correction and two entrance reliefs of 0.5² × (1 - pi/4) = 79.3986327972 mm².
 
-Rail: the existing 600 mm Festool reference contract specifies 268064.22 mm³. The 300 mm context has half that volume. Its section is unchanged.
+Base: 190 × 90 × 12 minus 96 mm³ of corner chamfers, minus two grooves each of section area above times 90/cos(3°), plus 8 × 90 × 4 for the locator.
+
+Jaw: 86 × 90 × 12 minus 96 mm³ of corner chamfers, plus two 84 mm keys of section area above. The keys stop slightly short of each plate end to keep the skewed keys within the nominal upper plate.
+
+Rail: half the existing 600 mm Festool reference volume of 268064.22 mm³. Its section is unchanged.
 
 ## Physical verification before use
 

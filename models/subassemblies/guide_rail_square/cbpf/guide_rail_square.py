@@ -1,5 +1,5 @@
 """A screw-free square for the non-cutting edge of a Festool guide rail."""
-from math import cos, radians, sin, tan
+from math import cos, radians, sin, sqrt
 
 from cbpf import *
 from component import GuideRail, GuideRailProfile
@@ -7,23 +7,21 @@ from materials import ALUMINIUM
 
 # X across the rail, Y along the rail, Z up.
 # Workpiece begins at Y=0, with its top at Z=0.
-# Section across the two guides (not to scale):
-#     +-----------------------+  grey jaw
-#     |    / \       / \      |
-#     +---/   \-----/   \-----+  jaw underside
-#   +----/_____\---/_____\---------+  white base, top Z=0
-#   |                              |
-#   +------------------------------+
 # Two downward male keys run in open-ended female slots.
+# The straight neck and rounded shoulders follow the acrylic clamp design.
 GUIDE_ANGLE_DEG = 3
 GUIDE_CENTER_Y_MM = -45
 GUIDE_STATIONS_X_MM = (-65, -27)
 GUIDE_MOUTH_WIDTH_MM = 12
 GUIDE_DEPTH_MM = 5
+GUIDE_NECK_DEPTH_MM = 1
 GUIDE_FLANK_SLOPE = 0.6
+GUIDE_SHOULDER_RADIUS_MM = 0.6
+GUIDE_FOOT_RADIUS_MM = 0.8
+GUIDE_ENTRY_RADIUS_MM = 0.5
 GUIDE_TOOL_EXTENSION_MM = 1
-FLANK_CLEARANCE_MM = 0.3
-GUIDE_FLOOR_CLEARANCE_MM = 0.3
+FLANK_CLEARANCE_MM = 0.35
+GUIDE_FLOOR_CLEARANCE_MM = 0.4
 JAW_BOTTOM_CLEARANCE_MM = 0.25
 
 RAIL_SHIFT_X_MM = 0.25
@@ -32,39 +30,65 @@ BASE_RIGHT_X_MM = 100
 BASE_LENGTH_MM = 90
 BASE_THICKNESS_MM = 12
 JAW_WIDTH_MM = 86
-JAW_LENGTH_MM = 64
+JAW_LENGTH_MM = BASE_LENGTH_MM
 JAW_THICKNESS_MM = 12
-JAW_CENTER_Y_MM = -35
-JAW_KEY_LENGTH_MM = 60
+JAW_CENTER_Y_MM = GUIDE_CENTER_Y_MM
+JAW_KEY_LENGTH_MM = JAW_LENGTH_MM - 6
 EDGE_CHAMFER_MM = 2
 
 # The rectangular locator bears on the left lip of the rail slot.
 # Catalog section opening X=51.969..60.397, before the rail shift.
 LOCATOR_LEFT_X_MM = 51.969 + RAIL_SHIFT_X_MM
 LOCATOR_WIDTH_MM = 8
-LOCATOR_LENGTH_MM = 60
+LOCATOR_LENGTH_MM = BASE_LENGTH_MM
 LOCATOR_HEIGHT_MM = 4
 
 
-def _dovetail_prism(name, station_x_mm, center_y_mm, length_mm,
-                    clearance_mm=0, floor_clearance_mm=0):
-    """Extrude a constant downward-widening section along the guide axis."""
+def _dovetail_prism(name, station_x_mm, length_mm,
+                    clearance_mm=0, floor_clearance_mm=0, entry_radius_mm=0):
+    """Constant section with straight neck, rounded shoulders and foot."""
     depth_mm = GUIDE_DEPTH_MM + floor_clearance_mm
-    half_mouth_mm = GUIDE_MOUTH_WIDTH_MM / 2 + clearance_mm
-    half_head_mm = half_mouth_mm + depth_mm * GUIDE_FLANK_SLOPE
-    half_top_mm = half_mouth_mm - GUIDE_TOOL_EXTENSION_MM * GUIDE_FLANK_SLOPE
-    # Both the socket tool and the mating key share this oblique plane.
+    neck_half_mm = GUIDE_MOUTH_WIDTH_MM / 2 + clearance_mm
+    foot_half_mm = neck_half_mm + (
+        depth_mm - GUIDE_NECK_DEPTH_MM
+    ) * GUIDE_FLANK_SLOPE
     plane = Plane.XZ.rotate(z=-GUIDE_ANGLE_DEG).move(
-        x=station_x_mm, y=center_y_mm,
+        x=station_x_mm, y=GUIDE_CENTER_Y_MM,
     )
-    with Sketch(name, plane=plane) as section:
-        Path2D([
-            Start(-half_head_mm, -depth_mm),
-            Right(2 * half_head_mm),
-            LineTo(half_top_mm, GUIDE_TOOL_EXTENSION_MM),
-            Left(2 * half_top_mm),
-            Close(),
+    outline = [
+        Start(-foot_half_mm, -depth_mm, radius=GUIDE_FOOT_RADIUS_MM),
+        Right(2 * foot_half_mm),
+        LineTo(neck_half_mm, -GUIDE_NECK_DEPTH_MM,
+               radius=GUIDE_FOOT_RADIUS_MM),
+    ]
+    if entry_radius_mm:
+        # Quarter-circle relief tangent to the top face and straight neck.
+        outer_mm = neck_half_mm + entry_radius_mm
+        diagonal_mm = entry_radius_mm / sqrt(2)
+        outline.extend([
+            LineTo(neck_half_mm, -entry_radius_mm,
+                   radius=GUIDE_SHOULDER_RADIUS_MM),
+            ArcTo(through=(outer_mm - diagonal_mm,
+                           -entry_radius_mm + diagonal_mm),
+                  end=(outer_mm, 0)),
+            Up(GUIDE_TOOL_EXTENSION_MM),
+            Left(2 * outer_mm),
+            Down(GUIDE_TOOL_EXTENSION_MM),
+            ArcTo(through=(-outer_mm + diagonal_mm,
+                           -entry_radius_mm + diagonal_mm),
+                  end=(-neck_half_mm, -entry_radius_mm)),
+            LineTo(-neck_half_mm, -GUIDE_NECK_DEPTH_MM),
         ])
+    else:
+        outline.extend([
+            LineTo(neck_half_mm, GUIDE_TOOL_EXTENSION_MM,
+                   radius=GUIDE_SHOULDER_RADIUS_MM),
+            Left(2 * neck_half_mm),
+            LineTo(-neck_half_mm, -GUIDE_NECK_DEPTH_MM),
+        ])
+    outline.append(Close(radius=GUIDE_SHOULDER_RADIUS_MM))
+    with Sketch(name, plane=plane) as section:
+        Path2D(outline)
     return section.extrude(length_mm, dir=Direction.BOTH)
 
 
@@ -89,10 +113,11 @@ class GuideRailSquareBase:
     def _cut_dovetail_slots(self, base):
         for station_x_mm in GUIDE_STATIONS_X_MM:
             socket = _dovetail_prism(
-                "Through dovetail groove", station_x_mm, GUIDE_CENTER_Y_MM,
+                "Through dovetail groove", station_x_mm,
                 BASE_LENGTH_MM + 10,
                 clearance_mm=FLANK_CLEARANCE_MM,
                 floor_clearance_mm=GUIDE_FLOOR_CLEARANCE_MM,
+                entry_radius_mm=GUIDE_ENTRY_RADIUS_MM,
             )
             base = base - socket
         return base
@@ -125,15 +150,10 @@ class GuideRailSquareJaw:
         return self._add_dovetail_keys(jaw)
 
     def _add_dovetail_keys(self, jaw):
-        # Move the shorter keys along the same axes as the through grooves.
-        offset_x_mm = (
-            (JAW_CENTER_Y_MM - GUIDE_CENTER_Y_MM)
-            * tan(radians(GUIDE_ANGLE_DEG))
-        )
+        # Leave 3 mm nominal end relief on both sides of the oblique keys.
         for station_x_mm in GUIDE_STATIONS_X_MM:
             key = _dovetail_prism(
-                "Downward dovetail key", station_x_mm + offset_x_mm,
-                JAW_CENTER_Y_MM, JAW_KEY_LENGTH_MM,
+                "Downward dovetail key", station_x_mm, JAW_KEY_LENGTH_MM,
             )
             jaw = jaw + key
         return jaw
@@ -157,4 +177,4 @@ class GuideRailSquare:
         GuideRail.with_material(ALUMINIUM).instance(
             name="Festool Guide Rail", profile=GuideRailProfile.FESTOOL,
             length_mm=300,
-        ).at(x=RAIL_SHIFT_X_MM, y=75)
+        ).at(x=RAIL_SHIFT_X_MM, y=150 - BASE_LENGTH_MM)
