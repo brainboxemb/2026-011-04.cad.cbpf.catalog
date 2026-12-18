@@ -14,12 +14,12 @@
       "command": "solid.box",
       "params": {
         "length": 190.0,
-        "width": 90.0,
+        "width": 80.0,
         "height": 12.0,
         "operation": "new",
         "corner": [
           -95.0,
-          -45.0,
+          -40.0,
           0.0
         ],
         "body_name": "Box"
@@ -60,7 +60,7 @@
           }
         ],
         "tangent_chain": false,
-        "distance": 2.0
+        "distance": 1.0
       }
     },
     {
@@ -71,7 +71,7 @@
         ],
         "translate": [
           5.0,
-          -45.0,
+          -40.0,
           -12.0
         ]
       }
@@ -92,7 +92,7 @@
         "base": {
           "origin": [
             -65.0,
-            -45.0,
+            -40.0,
             0.0
           ],
           "x_dir": [
@@ -109,7 +109,7 @@
         "axis": {
           "origin": [
             -65.0,
-            -45.0,
+            -40.0,
             0.0
           ],
           "dir": [
@@ -280,7 +280,7 @@
         "sketch": 7,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 100.0
+        "distance": 90.0
       }
     },
     {
@@ -301,7 +301,7 @@
         "base": {
           "origin": [
             -27.0,
-            -45.0,
+            -40.0,
             0.0
           ],
           "x_dir": [
@@ -318,7 +318,7 @@
         "axis": {
           "origin": [
             -27.0,
-            -45.0,
+            -40.0,
             0.0
           ],
           "dir": [
@@ -498,7 +498,7 @@
         "sketch": 11,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 100.0
+        "distance": 90.0
       }
     },
     {
@@ -516,17 +516,77 @@
       "command": "solid.box",
       "params": {
         "length": 8.0,
-        "width": 90.0,
+        "width": 80.0,
         "height": 5.0,
-        "operation": "join",
+        "operation": "new",
         "corner": [
-          52.219,
-          -90.0,
-          -1.0
+          -4.0,
+          -40.0,
+          0.0
         ],
-        "targets": [
-          "Box"
+        "body_name": "Box8"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box8"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box8"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box8",
+        "edges": [
+          {
+            "body": "Box8",
+            "index": 4
+          },
+          {
+            "body": "Box8",
+            "index": 6
+          },
+          {
+            "body": "Box8",
+            "index": 8
+          },
+          {
+            "body": "Box8",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box8"
+        ],
+        "translate": [
+          56.219,
+          -40.0,
+          -1.0
         ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Box",
+        "tools": [
+          "Box8"
+        ],
+        "keep_tools": false
       }
     },
     {
