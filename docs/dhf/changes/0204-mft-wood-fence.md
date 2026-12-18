@@ -175,3 +175,38 @@ The installed view shows the horizontal arm and registration lip 3 mm above the 
 Set the horizontal arm top to Z=0 relative to the wood top. Remove the over-wood top lip entirely; retain the end-registration lip below the top, the 8 mm plate, four R2 corners, two 1 mm upright chamfers and existing three countersunk screw centers. The upright retains its 25 mm projection and X=321.9 mm guide datum. Do not cut a recess into the wood or move the boards.
 
 The arm remains 20 mm high, with its bottom at Z=-20. The independent volume is reduced by 44 × 3 × 8 + 16 × 3 × 3 = 1200 mm³, to 14107.688642225 mm³. Retain the overall envelope, seating face and end lip. The horizontal arm has an upward planar face at the wood top, extending from local X=0 to X=42 before the outer R2 corner, with area 336 mm². Verify this face and the unchanged guide overlap and complete interference at the three stock heights. The nine full candidate targets and TEST publication remain required. Actual screw fit, guide loading and saw passage remain physical checks.
+
+
+## Fourteenth owner correction — extend only the upright over the wood
+
+The previous correction made the horizontal arm flush in Z, but the
+upright remains entirely outside the board in Y. The owner wants the
+upright itself to extend inward over the board. Keep the arm flat and
+do not restore its top lip.
+
+Use an 8 mm inward extension as the provisional design dimension.
+Above the wood top, the upright is 16 mm thick in Y (8 mm outside,
+8 mm inside). It remains 16 mm wide in X and 25 mm high above the wood.
+Below the wood top, keep the original 8 mm mounting plate and the
+3 mm end registration lip. Retain the three screw centers, R2 lower
+outline corners and 1 mm top chamfers. The two handed parts use the
+same symmetric upper head.
+
+| ID | Requirement | Independent verification |
+| --- | --- | --- |
+| R20 | The upright extends 8 mm inwards in Y, only above Z=0. | Both part envelopes 60 × 16 × 59 mm; downward planar face 16 × 8 mm at Z=0; check installed face position over wood. |
+| R21 | The horizontal arm remains at wood height. | Retain the 336 mm² upward face at Z=0 and the mounting face and screw contracts. |
+| R22 | The guide datum and board positions do not move. | Retain exact X=321.9 mm contact and the existing assembly and interference checks at 6, 18 and 22 mm stock. |
+
+The expected volume increases by 16 × 8 × 25 = 3200 mm³ to
+17307.688642225 mm³. The same two top bevels remove the same volume.
+The inward underside has 128 mm² nominal area, of which 112 mm²
+lies above the board (14 mm X overlap). This is not a loaded-contact
+or physical saw-clearance proof.
+
+Source: pinned CBPF step0159. Use the existing XZ outline and a separate
+symmetric XZ extrusion for the upper head, with a named top edge and
+the existing profile chamfer. The lower plate joins into the head by
+1 mm on the outside of the board. No new parameter or library change
+is needed for the inward extension. Run all nine candidate targets
+and update TEST. Do not integrate permanently before visual review.
