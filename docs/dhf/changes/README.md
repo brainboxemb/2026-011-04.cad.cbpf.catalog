@@ -256,3 +256,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Reuse complete CAD evidence for isolated Pages edits | [0215-pages-only-proof-reuse.md](0215-pages-only-proof-reuse.md) |
 
 | Keep the installed MFT worktop thickness fixed | [0216-fixed-mft-assembly-stock.md](0216-fixed-mft-assembly-stock.md) |
+
+| Expose only useful BusPrint document inputs | [0217-busprint-product-inputs.md](0217-busprint-product-inputs.md) |

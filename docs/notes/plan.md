@@ -23,9 +23,9 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #559: fixed worktop pilot (0212) accepted on MAIN. Fixed HUB75 panel (0214) accepted on DEV and MAIN. Fixed MFT assembly stock (0216) passed the full 23-case family candidate and merged to DEV; complete permanent checks and MAIN promotion. Review BusPrint interface choices against original delivery #467. Preserve useful Wood Display adjustments.
+- #559: fixed worktop pilot (0212) accepted on MAIN. Fixed HUB75 panel (0214) accepted on DEV and MAIN. Fixed MFT assembly stock (0216) accepted on MAIN. BusPrint input selection (0217) passed seven full cases and permanent DEV; complete promotion #573. Review remaining undeclared saved tables and owner-specific fabrication choices. Preserve useful Wood Display adjustments.
 
-- #10: investigate measured CAD operation costs. Change 0211 is accepted on DEV and MAIN; retain its current 82-case weights until further comparable evidence justifies a refresh. Change 0215 is accepted on DEV and MAIN; measure a subsequent eligible Pages-only or engineering-documentation promotion.
+- #10: investigate measured CAD operation costs. Change 0211 is accepted on DEV and MAIN; retain its current 82-case weights until further comparable evidence justifies a refresh. Change 0215 is accepted on DEV and MAIN; measure a subsequent eligible Pages-only or engineering-documentation promotion. Change 0218 candidate #574 tests profile-aware linked reference reuse; retain all geometry and tolerances and inspect actual bracket proof counts.
 
 - #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.
 

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Candidate passed; merged to DEV, permanent gates pending |
+| Status | Accepted on DEV and MAIN |
 | Author | ChatGPT, at maintainer request |
 | Decision | Keep the installed 18 mm stock fixed; retain the guide length input |
 | Issue | [#559](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/559) |
@@ -99,7 +99,7 @@ if the installed model no longer meets its nominal or guide-edit contract.
 ## Open questions
 
 - [x] Candidate results.
-- [ ] Permanent DEV and MAIN results.
+- [x] Permanent DEV and MAIN results.
 - [ ] Actual performance observations on comparable runners.
 
 ## Candidate checkpoint
@@ -125,4 +125,27 @@ The two samples have different runner and batch conditions. The
 observed reduction is not a controlled estimate. Candidate CAD batch
 time was 59.28 s and pipeline time 75.73 s. After Change 0215 MAIN
 deployment passed, the normal merge policy integrated DEV at
-`5ffc953154c9cc9e3127ad21d4793918cb28b354`. Permanent checks remain open.
+`5ffc953154c9cc9e3127ad21d4793918cb28b354`. Permanent checks subsequently passed.
+
+## Permanent acceptance
+
+Exact DEV `5ffc953154c9cc9e3127ad21d4793918cb28b354`: ordinary
+run [50295310352](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295310352)
+and independent full affected run [50295340667](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295340667)
+both passed 23/23, with CAD batch 56.93 s and 57.28 s respectively.
+Independent full assembly elapsed 56.77 s. DEV build
+`6f19b924b297e03d298b85ad47a91c4ef746078c` was rendered, written and
+deployed in runs 50295631394, 50295787085 and 50295868949.
+
+Promotion [#571](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/571) passed all 760 software
+tests and 82/82 full cases, run 50324830381 (CAD 309.52 s, pipeline 325.90 s;
+assembly 75.78 s, two edits). MAIN `47af6a1f84396c162bfcd008b7788ee2b938bfff`
+passed permanent run 50326351746, all 760 tests and 82 baseline cases,
+CAD 139.26 s, pipeline 156.58 s. Build
+`4b953cda2ae786f8a84e09e740f2f0bb4984a387` retains full promotion
+qualification and unchanged DEV/EXP siblings. Renderer 50327247421,
+writer 50327434100 and deployment 50327533315 passed; Pages
+`a993c52a3bf9507a681cf2e650669c4bb9c0ae49` receipt exact,
+DEV/EXP/TEST unchanged. Performance observations are not controlled
+same-runner measurements. Physical fit and the separate wooden fence
+review remain outside this acceptance.

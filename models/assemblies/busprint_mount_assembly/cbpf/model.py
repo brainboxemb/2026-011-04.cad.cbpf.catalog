@@ -240,20 +240,21 @@ class BusPrintMountAssembly:
                 ).at(x=x, y=y, z=self._clamp_top + self.washer_height_mm)
 
 
-model = BusPrintMountAssembly()
+installed = BusPrintMountAssembly()
 
 # The original exploded mode lifts the parts by 12.5, 37.5 and 62.5 mm.
 # Hardware uses the same fixed presentation offsets as the source.
 moves = [
-    (model.child("Base"), (0, 0, 12.5)),
-    (model.child("PCB reference"), (0, 0, 37.5)),
-    (model.child("Left RJ45 reference"), (0, 0, 37.5)),
-    (model.child("Right RJ45 reference"), (0, 0, 37.5)),
-    (model.child("Left clamp"), (0, 0, 62.5)),
-    (model.child("Right clamp"), (0, 0, 62.5)),
+    (installed.child("Base"), (0, 0, 12.5)),
+    (installed.child("PCB reference"), (0, 0, 37.5)),
+    (installed.child("Left RJ45 reference"), (0, 0, 37.5)),
+    (installed.child("Right RJ45 reference"), (0, 0, 37.5)),
+    (installed.child("Left clamp"), (0, 0, 62.5)),
+    (installed.child("Right clamp"), (0, 0, 62.5)),
 ]
 for side in ("Left", "Right"):
     for station in ("PCB", "Front", "Back"):
-        moves.append((model.child(f"{side} {station} washer"), (0, 0, 100)))
-        moves.append((model.child(f"{side} {station} screw"), (0, 0, 150)))
-model.with_exploded_view("Exploded", moves=moves).show_assembled()
+        moves.append((installed.child(f"{side} {station} washer"), (0, 0, 100)))
+        moves.append((installed.child(f"{side} {station} screw"), (0, 0, 150)))
+installed.with_exploded_view("Exploded", moves=moves)
+model = installed.show_assembled()
