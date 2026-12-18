@@ -268,7 +268,7 @@ def validate_bundle(repo, bundle, expected, project, *, namespace=None):
             required.append("parameter-verification.json")
         groups = inventory[model_id][4]
         if model_checks:
-            _validate_model_checks(scope, _read_json(model_dir / "model-checks.json"), groups)
+            _validate_model_checks(scope, _read_json(model_dir / "model-checks.json"), groups, contract)
             required.append("model-checks.json")
         elif (groups is not None or scope.get("model_checks") is not False
               or scope.get("model_test_selection") != "not_requested"
@@ -285,7 +285,7 @@ def validate_bundle(repo, bundle, expected, project, *, namespace=None):
     require_completed_build(bundle, plan)
 
 
-def _validate_model_checks(scope, report, groups):
+def _validate_model_checks(scope, report, groups, contract):
     """Match the complete selected test inventory to the actual passed results."""
     if scope.get("model_checks") is not True:
         raise ValueError("Promotion model checks missing")
@@ -309,11 +309,39 @@ def _validate_model_checks(scope, report, groups):
     if (not isinstance(tests, list) or len(tests) != len(names)
             or any(not isinstance(test, dict) or not isinstance(test.get("name"), str)
                    or test.get("status") != "passed" or not isinstance(test.get("edits"), list)
-                   or not test["edits"] for test in tests)):
+                   or not _has_model_observation(test, execution, contract) for test in tests)):
         raise ValueError("Incomplete or unsuccessful promotion model test results")
     actual = [test["name"] for test in tests]
     if (actual != names if execution == "independent" else sorted(actual) != sorted(names)):
         raise ValueError("Promotion model test result inventory mismatch")
+
+
+def _has_model_observation(test, execution, contract):
+    """Retain edit witnesses; permit explicit nominal witnesses for fixed models."""
+    nominal = test.get("nominal", [])
+    if not isinstance(nominal, list):
+        return False
+    if nominal:
+        if execution != "independent" or contract.get("parameters") != {}:
+            return False
+        for observation in nominal:
+            if not isinstance(observation, dict):
+                return False
+            table = observation.get("parameters")
+            geometry = observation.get("geometry")
+            if (not isinstance(table, dict) or table.get("user") != {}
+                    or not isinstance(table.get("all"), dict)
+                    or set(contract.get("forbidden_parameters", [])) & set(table["all"])
+                    or not isinstance(geometry, list) or not geometry
+                    or type(observation.get("body_count")) is not int
+                    or observation["body_count"] != len(geometry)
+                    or len(geometry) != len(contract["bodies"])
+                    or not all(isinstance(body, dict) and body.get("closed") is True
+                               and isinstance(body.get("name"), str)
+                               for body in geometry)
+                    or not isinstance(observation.get("checks"), list)):
+                return False
+    return bool(test["edits"] or nominal)
 
 
 def stage_bundle(repo, project, expected):

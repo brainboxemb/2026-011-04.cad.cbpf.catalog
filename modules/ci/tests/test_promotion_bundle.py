@@ -105,6 +105,24 @@ class PromotionBundleTests(unittest.TestCase):
         validate_bundle(self.root, bundle, self.expected, self.project)
         self.assertTrue((bundle / "models/box/reference-comparison.json").is_file())
 
+    def test_fixed_nominal_evidence_is_accepted_but_malformed_evidence_is_not(self):
+        observation = {"parameters": {"user": {}, "all": {}},
+                       "geometry": self.measurements, "body_count": 1, "checks": []}
+        rows = [{"name": name, "status": "passed", "edits": [],
+                 "nominal": [observation]} for name in self.names]
+        self.write(self.model / "model-checks.json", {**self.model_report, "tests": rows})
+        stage_bundle(self.root, self.project, self.expected)
+        bundle = self.output / BUNDLE
+        validate_bundle(self.root, bundle, self.expected, self.project)
+        path = bundle / "models/box/model-checks.json"
+        for malformed in ({"geometry": []}, {"body_count": 2},
+                          {"parameters": {"user": {"width": {}}, "all": {}}},
+                          {"checks": None}):
+            broken = {**rows[1], "nominal": [{**observation, **malformed}]}
+            self.write(path, {**self.model_report, "tests": [rows[0], broken]})
+            with self.subTest(malformed=malformed), self.assertRaises(ValueError):
+                validate_bundle(self.root, bundle, self.expected, self.project)
+
     def test_reuse_requires_exact_successful_host_completion(self):
         stage_bundle(self.root, self.project, self.expected)
         bundle = self.output / BUNDLE

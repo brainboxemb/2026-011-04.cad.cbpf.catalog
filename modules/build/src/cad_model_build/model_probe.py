@@ -161,6 +161,30 @@ class NativeModelProbe:
         self.saved, self.engine, self.backend = saved, engine, backend
         self.contract, self.labels = contract, labels
         self.edits = []
+        self.nominal_observations = []
+
+    def nominal(self):
+        """Observe the reopened saved geometry of an explicitly fixed product."""
+        if self.contract.get("parameters") != {}:
+            raise RuntimeError("Nominal model checks require a fixed parameter contract")
+        with phase("verify_document_reset_open"):
+            reset_document(self.engine, self.backend)
+            query(self.backend, "doc.open", {"path": str(self.saved.resolve())})
+        table = _parameter_table(self.backend)
+        verify_table(table, {}, self.contract.get("forbidden_parameters", []))
+        measured = [asdict(body) for body in self.engine.measure()]
+        observation = {"parameters": table, "geometry": measured,
+                       "body_count": len(measured), "checks": []}
+        if self.labels is None:
+            state = single_body(measured, self.backend, self.contract["tolerance_mm"])
+            state.observations = observation["checks"]
+        else:
+            mass = query(self.backend, "assembly.mass_properties", {"every_placement": True})
+            state = AssemblyState(measured, mass, self.labels, self.backend,
+                                  self.contract["tolerance_mm"])
+            state.set_observations(observation["checks"])
+        self.nominal_observations.append(observation)
+        return state
 
     def edit(self, name, value):
         """One independent native edit, starting from the saved baseline."""
@@ -264,23 +288,28 @@ def verify_model_checks(*, saved: Path, batch, contract: dict,
     try:
         for name, test in tests:
             start = len(probe.edits)
+            nominal_start = len(probe.nominal_observations)
             row = {"name": name, "status": "failed"}
             report["tests"].append(row)
             try:
                 test(probe)
-                if len(probe.edits) == start:
-                    raise RuntimeError("Each focused test must make at least one native edit")
+                if (len(probe.edits) == start
+                        and len(probe.nominal_observations) == nominal_start):
+                    raise RuntimeError("Each focused test must make at least one native edit or nominal observation")
                 row["status"] = "passed"
             except Exception as exc:
                 row["error"] = {"type": type(exc).__name__, "message": str(exc)}
                 raise
             finally:
                 row["edits"] = probe.edits[start:]
+                if len(probe.nominal_observations) > nominal_start:
+                    row["nominal"] = probe.nominal_observations[nominal_start:]
         report["status"] = "passed"
     finally:
         evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         for row in report["tests"]:
-            print(f"  {row['name']}: {row['status']} ({len(row['edits'])} edits)", flush=True)
+            print(f"  {row['name']}: {row['status']} ({len(row['edits'])} edits, "
+                  f"{len(row.get('nominal', []))} nominal observations)", flush=True)
             if "error" in row:
                 print(f"    {row['error']['type']}: {row['error']['message']}", flush=True)
         print(f"Model verification: {report['status']} (details: {evidence.name})", flush=True)
