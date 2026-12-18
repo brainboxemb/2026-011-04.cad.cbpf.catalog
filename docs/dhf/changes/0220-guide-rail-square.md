@@ -138,3 +138,14 @@ The catalog description lists construction details without explaining how to use
 | R3. Publish through the existing TEST review. | Check the selected model's CI and the exact-source publication receipt before claiming the new text is live. |
 
 Scope: the existing model.yml only. Retain the current review branch, selection and acceptance gates. No other catalog owner changes. Revert the metadata change if the reader-facing wording is rejected. Physical performance and third-party provenance remain open; the source video link is not yet known.
+
+## Revision 9 — make the underside visible in the catalog
+
+The maintainer cannot see the revised rib arrangement in the current preview. The current base image is viewed from above. CI 50363208269 passed and the TEST receipt identifies source 727e9f68dcd4a7cfb8c15d976d83012135b7ff38. The published STEP contains pocket roof geometry at Z=-7 mm and underside edges at Z=-12 mm. Add a dedicated underside view of the base to the existing model page so the reader can inspect the ribs without downloading a CAD file.
+
+| Requirement | Verification |
+| --- | --- |
+| R1. Show the underside of the base. | Generate a snapshot with negative camera pitch; expose it on the base page with the caption "Ribs on the underside". Verify the generated image and publication receipt. |
+| R2. Keep geometry and checks unchanged. | Only snapshot configuration, presentation metadata and this record may change. Existing four CAD targets must pass. |
+
+Use the existing TEST workflow. No additional model or publication mechanism. Rollback by reverting the view metadata and snapshot configuration. The physical print and stiffness tests remain open.
