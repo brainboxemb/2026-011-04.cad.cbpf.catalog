@@ -36,33 +36,9 @@
                                         "source": {
                                           "geometry": {
                                             "type": "box",
-                                            "length": {
-                                              "type": "parameter",
-                                              "name": "width_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 805.0
-                                              }
-                                            },
-                                            "width": {
-                                              "type": "parameter",
-                                              "name": "depth_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 555.0
-                                              }
-                                            },
-                                            "height": {
-                                              "type": "parameter",
-                                              "name": "thickness_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 18.0
-                                              }
-                                            }
+                                            "length": 805.0,
+                                            "width": 555.0,
+                                            "height": 18.0
                                           },
                                           "position": [
                                             0.0,
@@ -71,15 +47,7 @@
                                           ],
                                           "anchor": "bottom"
                                         },
-                                        "size": {
-                                          "type": "parameter",
-                                          "name": "corner_chamfer_mm",
-                                          "unit": "mm",
-                                          "expression": {
-                                            "type": "literal",
-                                            "value": 20.0
-                                          }
-                                        },
+                                        "size": 20.0,
                                         "edges": {
                                           "kind": "vertical",
                                           "faces": [],
@@ -102,40 +70,8 @@
                                             "type": "construction_plane",
                                             "base": "XZ",
                                             "origin": [
-                                              {
-                                                "type": "binary",
-                                                "operator": "*",
-                                                "left": {
-                                                  "type": "literal",
-                                                  "value": -4.0
-                                                },
-                                                "right": {
-                                                  "type": "parameter",
-                                                  "name": "hole_pitch_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 76.0
-                                                  }
-                                                }
-                                              },
-                                              {
-                                                "type": "binary",
-                                                "operator": "*",
-                                                "left": {
-                                                  "type": "literal",
-                                                  "value": -3.0
-                                                },
-                                                "right": {
-                                                  "type": "parameter",
-                                                  "name": "hole_pitch_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 76.0
-                                                  }
-                                                }
-                                              },
+                                              -304.0,
+                                              -228.0,
                                               0.0
                                             ],
                                             "rotations": []
@@ -153,245 +89,29 @@
                                                 },
                                                 {
                                                   "point": [
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "/",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "hole_diameter_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 20.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 2.0
-                                                      }
-                                                    },
+                                                    10.0,
                                                     0
                                                   ],
                                                   "name": "vertex2"
                                                 },
                                                 {
                                                   "point": [
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "/",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "hole_diameter_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 20.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 2.0
-                                                      }
-                                                    },
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "thickness_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 18.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "hole_chamfer_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 1.0
-                                                        }
-                                                      }
-                                                    }
+                                                    10.0,
+                                                    17
                                                   ],
                                                   "name": "vertex3"
                                                 },
                                                 {
                                                   "point": [
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "/",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "hole_diameter_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 20.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 2.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "hole_chamfer_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 1.0
-                                                        }
-                                                      }
-                                                    },
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "thickness_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 18.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "hole_chamfer_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 1.0
-                                                          }
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "hole_chamfer_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 1.0
-                                                        }
-                                                      }
-                                                    }
+                                                    11.0,
+                                                    18
                                                   ],
                                                   "name": "vertex4"
                                                 },
                                                 {
                                                   "point": [
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "/",
-                                                          "left": {
-                                                            "type": "parameter",
-                                                            "name": "hole_diameter_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 20.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 2.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "hole_chamfer_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 1.0
-                                                          }
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "negate",
-                                                        "operand": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "/",
-                                                            "left": {
-                                                              "type": "parameter",
-                                                              "name": "hole_diameter_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 20.0
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 2.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "parameter",
-                                                            "name": "hole_chamfer_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 1.0
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    },
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "thickness_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 18.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "hole_chamfer_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 1.0
-                                                          }
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "hole_chamfer_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 1.0
-                                                        }
-                                                      }
-                                                    }
+                                                    0.0,
+                                                    18
                                                   ],
                                                   "name": "vertex5"
                                                 }
@@ -427,40 +147,8 @@
                                         },
                                         "axis": {
                                           "origin": [
-                                            {
-                                              "type": "binary",
-                                              "operator": "*",
-                                              "left": {
-                                                "type": "literal",
-                                                "value": -4.0
-                                              },
-                                              "right": {
-                                                "type": "parameter",
-                                                "name": "hole_pitch_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 76.0
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "type": "binary",
-                                              "operator": "*",
-                                              "left": {
-                                                "type": "literal",
-                                                "value": -3.0
-                                              },
-                                              "right": {
-                                                "type": "parameter",
-                                                "name": "hole_pitch_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 76.0
-                                                }
-                                              }
-                                            },
+                                            -304.0,
+                                            -228.0,
                                             0.0
                                           ],
                                           "direction": [
@@ -491,24 +179,8 @@
                                   7
                                 ],
                                 "spacing": [
-                                  {
-                                    "type": "parameter",
-                                    "name": "hole_pitch_mm",
-                                    "unit": "mm",
-                                    "expression": {
-                                      "type": "literal",
-                                      "value": 76.0
-                                    }
-                                  },
-                                  {
-                                    "type": "parameter",
-                                    "name": "hole_pitch_mm",
-                                    "unit": "mm",
-                                    "expression": {
-                                      "type": "literal",
-                                      "value": 76.0
-                                    }
-                                  }
+                                  76,
+                                  76
                                 ],
                                 "direction": [
                                   1.0,
@@ -630,33 +302,9 @@
                                                 "source": {
                                                   "geometry": {
                                                     "type": "box",
-                                                    "length": {
-                                                      "type": "parameter",
-                                                      "name": "width_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 805.0
-                                                      }
-                                                    },
-                                                    "width": {
-                                                      "type": "parameter",
-                                                      "name": "depth_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 555.0
-                                                      }
-                                                    },
-                                                    "height": {
-                                                      "type": "parameter",
-                                                      "name": "thickness_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
-                                                        "type": "literal",
-                                                        "value": 18.0
-                                                      }
-                                                    }
+                                                    "length": 805.0,
+                                                    "width": 555.0,
+                                                    "height": 18.0
                                                   },
                                                   "position": [
                                                     0.0,
@@ -665,15 +313,7 @@
                                                   ],
                                                   "anchor": "bottom"
                                                 },
-                                                "size": {
-                                                  "type": "parameter",
-                                                  "name": "corner_chamfer_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 20.0
-                                                  }
-                                                },
+                                                "size": 20.0,
                                                 "edges": {
                                                   "kind": "vertical",
                                                   "faces": [],
@@ -696,40 +336,8 @@
                                                     "type": "construction_plane",
                                                     "base": "XZ",
                                                     "origin": [
-                                                      {
-                                                        "type": "binary",
-                                                        "operator": "*",
-                                                        "left": {
-                                                          "type": "literal",
-                                                          "value": -4.0
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "hole_pitch_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 76.0
-                                                          }
-                                                        }
-                                                      },
-                                                      {
-                                                        "type": "binary",
-                                                        "operator": "*",
-                                                        "left": {
-                                                          "type": "literal",
-                                                          "value": -3.0
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "hole_pitch_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 76.0
-                                                          }
-                                                        }
-                                                      },
+                                                      -304.0,
+                                                      -228.0,
                                                       0.0
                                                     ],
                                                     "rotations": []
@@ -747,245 +355,29 @@
                                                         },
                                                         {
                                                           "point": [
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "/",
-                                                              "left": {
-                                                                "type": "parameter",
-                                                                "name": "hole_diameter_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 20.0
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 2.0
-                                                              }
-                                                            },
+                                                            10.0,
                                                             0
                                                           ],
                                                           "name": "vertex2"
                                                         },
                                                         {
                                                           "point": [
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "/",
-                                                              "left": {
-                                                                "type": "parameter",
-                                                                "name": "hole_diameter_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 20.0
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 2.0
-                                                              }
-                                                            },
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "-",
-                                                              "left": {
-                                                                "type": "parameter",
-                                                                "name": "thickness_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 18.0
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "hole_chamfer_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 1.0
-                                                                }
-                                                              }
-                                                            }
+                                                            10.0,
+                                                            17
                                                           ],
                                                           "name": "vertex3"
                                                         },
                                                         {
                                                           "point": [
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "/",
-                                                                "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "hole_diameter_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 20.0
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "literal",
-                                                                  "value": 2.0
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "hole_chamfer_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 1.0
-                                                                }
-                                                              }
-                                                            },
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "-",
-                                                                "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "thickness_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 18.0
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "parameter",
-                                                                  "name": "hole_chamfer_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 1.0
-                                                                  }
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "hole_chamfer_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 1.0
-                                                                }
-                                                              }
-                                                            }
+                                                            11.0,
+                                                            18
                                                           ],
                                                           "name": "vertex4"
                                                         },
                                                         {
                                                           "point": [
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "+",
-                                                                "left": {
-                                                                  "type": "binary",
-                                                                  "operator": "/",
-                                                                  "left": {
-                                                                    "type": "parameter",
-                                                                    "name": "hole_diameter_mm",
-                                                                    "unit": "mm",
-                                                                    "expression": {
-                                                                      "type": "literal",
-                                                                      "value": 20.0
-                                                                    }
-                                                                  },
-                                                                  "right": {
-                                                                    "type": "literal",
-                                                                    "value": 2.0
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "parameter",
-                                                                  "name": "hole_chamfer_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 1.0
-                                                                  }
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "negate",
-                                                                "operand": {
-                                                                  "type": "binary",
-                                                                  "operator": "+",
-                                                                  "left": {
-                                                                    "type": "binary",
-                                                                    "operator": "/",
-                                                                    "left": {
-                                                                      "type": "parameter",
-                                                                      "name": "hole_diameter_mm",
-                                                                      "unit": "mm",
-                                                                      "expression": {
-                                                                        "type": "literal",
-                                                                        "value": 20.0
-                                                                      }
-                                                                    },
-                                                                    "right": {
-                                                                      "type": "literal",
-                                                                      "value": 2.0
-                                                                    }
-                                                                  },
-                                                                  "right": {
-                                                                    "type": "parameter",
-                                                                    "name": "hole_chamfer_mm",
-                                                                    "unit": "mm",
-                                                                    "expression": {
-                                                                      "type": "literal",
-                                                                      "value": 1.0
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            },
-                                                            {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "-",
-                                                                "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "thickness_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 18.0
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "parameter",
-                                                                  "name": "hole_chamfer_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 1.0
-                                                                  }
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "parameter",
-                                                                "name": "hole_chamfer_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 1.0
-                                                                }
-                                                              }
-                                                            }
+                                                            0.0,
+                                                            18
                                                           ],
                                                           "name": "vertex5"
                                                         }
@@ -1021,40 +413,8 @@
                                                 },
                                                 "axis": {
                                                   "origin": [
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "*",
-                                                      "left": {
-                                                        "type": "literal",
-                                                        "value": -4.0
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "hole_pitch_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 76.0
-                                                        }
-                                                      }
-                                                    },
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "*",
-                                                      "left": {
-                                                        "type": "literal",
-                                                        "value": -3.0
-                                                      },
-                                                      "right": {
-                                                        "type": "parameter",
-                                                        "name": "hole_pitch_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 76.0
-                                                        }
-                                                      }
-                                                    },
+                                                    -304.0,
+                                                    -228.0,
                                                     0.0
                                                   ],
                                                   "direction": [
@@ -1085,24 +445,8 @@
                                           7
                                         ],
                                         "spacing": [
-                                          {
-                                            "type": "parameter",
-                                            "name": "hole_pitch_mm",
-                                            "unit": "mm",
-                                            "expression": {
-                                              "type": "literal",
-                                              "value": 76.0
-                                            }
-                                          },
-                                          {
-                                            "type": "parameter",
-                                            "name": "hole_pitch_mm",
-                                            "unit": "mm",
-                                            "expression": {
-                                              "type": "literal",
-                                              "value": 76.0
-                                            }
-                                          }
+                                          76,
+                                          76
                                         ],
                                         "direction": [
                                           1.0,
@@ -1218,24 +562,8 @@
                                       ],
                                       "width": 24.0,
                                       "position": [
-                                        {
-                                          "type": "parameter",
-                                          "name": "hole_pitch_mm",
-                                          "unit": "mm",
-                                          "expression": {
-                                            "type": "literal",
-                                            "value": 76.0
-                                          }
-                                        },
-                                        {
-                                          "type": "parameter",
-                                          "name": "hole_pitch_mm",
-                                          "unit": "mm",
-                                          "expression": {
-                                            "type": "literal",
-                                            "value": 76.0
-                                          }
-                                        }
+                                        76,
+                                        76
                                       ]
                                     }
                                   ]
@@ -1258,15 +586,7 @@
                           ],
                           "feature": "Clamp slot"
                         },
-                        "size": {
-                          "type": "parameter",
-                          "name": "hole_chamfer_mm",
-                          "unit": "mm",
-                          "expression": {
-                            "type": "literal",
-                            "value": 1.0
-                          }
-                        },
+                        "size": 1.0,
                         "edges": {
                           "kind": "operation",
                           "faces": [
@@ -1289,31 +609,7 @@
                       2
                     ],
                     "spacing": [
-                      {
-                        "type": "binary",
-                        "operator": "-",
-                        "left": {
-                          "type": "binary",
-                          "operator": "*",
-                          "left": {
-                            "type": "literal",
-                            "value": 2.8284271247461903
-                          },
-                          "right": {
-                            "type": "parameter",
-                            "name": "hole_pitch_mm",
-                            "unit": "mm",
-                            "expression": {
-                              "type": "literal",
-                              "value": 76.0
-                            }
-                          }
-                        },
-                        "right": {
-                          "type": "literal",
-                          "value": 80.0
-                        }
-                      }
+                      134.96046148071045
                     ],
                     "direction": [
                       0.7071067811865475,
@@ -1372,71 +668,6 @@
         "name": "MDF",
         "density_g_cm3": 0.7,
         "color": "#C8A46A"
-      }
-    }
-  ],
-  "parameters": [
-    {
-      "type": "parameter",
-      "name": "width_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 805.0
-      }
-    },
-    {
-      "type": "parameter",
-      "name": "depth_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 555.0
-      }
-    },
-    {
-      "type": "parameter",
-      "name": "thickness_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 18.0
-      }
-    },
-    {
-      "type": "parameter",
-      "name": "corner_chamfer_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 20.0
-      }
-    },
-    {
-      "type": "parameter",
-      "name": "hole_pitch_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 76.0
-      }
-    },
-    {
-      "type": "parameter",
-      "name": "hole_diameter_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 20.0
-      }
-    },
-    {
-      "type": "parameter",
-      "name": "hole_chamfer_mm",
-      "unit": "mm",
-      "expression": {
-        "type": "literal",
-        "value": 1.0
       }
     }
   ]
