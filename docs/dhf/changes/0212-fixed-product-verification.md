@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; full CI pending |
+| Status | Fixed worktop pilot accepted on DEV and MAIN; wider audit remains open |
 | Author | ChatGPT, at maintainer request |
 | Decision | Make the fixed MFT worktop a pilot |
 | Issue | [#559](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/559) |
@@ -102,10 +102,58 @@ until reviewed with the maintainer's practical requirements.
 
 ## Open questions
 
-- [ ] Candidate results and exact nominal evidence.
+- [x] Candidate results and exact nominal evidence.
 - [ ] Remaining owner-by-owner parameter classification.
 - [ ] Review complete MFT root parameters and Wood V1/V2 details before altering those contracts.
 
 ## Implementation checkpoint
 
 Both worktop entrypoints collect the reusable fixed component without selected-root binding. Their contracts explicitly require an empty user parameter table. The standalone model uses one nominal test for the independent board geometry, material and historical boundary proof. The existing probe and promotion validator record and check nominal evidence for fixed products only. Added focused regression and malformed-evidence controls; existing editable-product tests remain unchanged. Candidate and permanent results are pending.
+
+## Permanent acceptance
+
+| Gate | Exact run | Result |
+| --- | --- | --- |
+| Full candidate #560 | 50252934510 | 350 build tests, 220 CI tests, 82 CAD cases |
+| Ordinary DEV | 50277840800 | 749 software tests, 82 baseline CAD cases |
+| Independent full DEV | 50277865689 | 749 software tests, 82 full CAD cases |
+| Promotion #563 | 50280395121 | 749 software tests, 82 baseline CAD cases, exact full proof retained |
+| Permanent MAIN | 50283791143 | 749 software tests, 82 baseline CAD cases |
+| MAIN website | 50284441572 / 50284587033 / 50284653475 | Renderer, writer and deployment passed |
+
+DEV source `38bc46e18e8f2ceb599feea11ed5aa7be1a9458a` and MAIN source
+`c0c353e5e56b5676605fec5fa498a8c9ff11bf13` have identical source trees.
+The retained full bundle in build
+`4d0cb27a2b6cdd4761568139d68184d8afb49ab2` names the actual DEV source
+and promotion #563. MAIN did not rerun or relabel that full proof.
+
+| Full verification sample | Standalone worktop | Assembly worktop export | Standalone edits |
+| --- | ---: | ---: | ---: |
+| 50242487602, before | 70.70 s | See run | 8 |
+| 50251706605, after scheduling only | 45.74 s | 7.12 s | 8 |
+| 50252934510, fixed candidate | 10.97 s | 9.55 s | 0 |
+| 50277865689, fixed permanent DEV | 7.74 s | 6.47 s | 0 |
+
+The fixed worktop now reopens with an empty user parameter table.
+Its independent nominal geometry, openings, material and historical
+boundary proof pass. The model check uses a nominal observation rather
+than an artificial edit. The complete MFT assembly retains its four
+edit transactions; its dimensions and consumers were not changed.
+The candidate and permanent runs pass the unchanged geometry limits.
+The 89.1% observed reduction compared with the first sample is not a
+controlled attribution. The intermediate sample demonstrates substantial
+runner variation even before the fixed model change.
+
+### Wider product audit
+
+Issue #559 records all 82 source-matched parameter contracts and the
+owner-by-owner findings. Purchased HUB75 Detailed is the next clear
+fixed-product candidate. BusPrint requires a family review separating
+measured PCB geometry from useful manufacturing inputs. Wood Display
+material thickness and cabinet and side-panel depth remain useful.
+Seven cases lack an explicit table; inspect the saved documents before
+claiming they have no editable inputs.
+
+No additional contract change is included in this acceptance.
+The earlier edited-state evidence remains in Git. Neither the worktop
+CAD checks nor this infrastructure change establishes physical saw safety.

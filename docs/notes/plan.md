@@ -23,11 +23,11 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #561 / Change 0213: combine TEST package and index publication in one verified Git commit. Retain independent lifecycle cleanup. Verify candidate while the preceding acceptance package remains stable.
+- #561 / Change 0213: DEV accepted; complete MAIN promotion #564 and measure one live TEST package/index publication. Retain independent lifecycle cleanup.
 
-- #559 / Change 0212: audit product editability. Fixed MFT worktop pilot retains nominal geometry and reference proof without artificial parameter edits. Preserve useful Wood Display adjustments; review each remaining owner's actual product requirements before changing contracts.
+- #559: continue the product editability audit after the fixed worktop pilot (0212), accepted on DEV and MAIN. Review purchased HUB75 Detailed next, then specific MFT and BusPrint components. Preserve useful Wood Display adjustments.
 
-- #10 / Change 0211: refresh the existing baseline and full scheduling weights from exact S159 evidence for all 82 cases. Keep three workers and all verification; compare actual balance and pipeline times at candidate and permanent gates.
+- #10: investigate measured CAD operation costs. Change 0211 is accepted on DEV and MAIN; retain its current 82-case weights until further comparable evidence justifies a refresh.
 
 - #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.
 

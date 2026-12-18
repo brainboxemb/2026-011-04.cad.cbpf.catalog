@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; focused Pages tests pending |
+| Status | Accepted on DEV; MAIN promotion and production TEST measurement open |
 | Author | ChatGPT, at maintainer request |
 | Decision | One staged Git transaction for a TEST package and index |
 | Issue | [#561](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/561) |
@@ -92,5 +92,26 @@ do not change the lifecycle triggers in this change.
 
 ## Open questions
 
-- [ ] Candidate real Git tests.
+- [x] Candidate real Git tests.
 - [ ] Permanent acceptance and measured TEST deployment effect.
+
+## DEV acceptance checkpoint
+
+Candidate #562 passed 143 Pages tests in 50278678821, including real
+Git tests for atomic publication, idempotence, a closed target, invalid
+metadata, a reopened sibling and a competing DEV push. Independent
+Pages checks also passed.
+
+The merge workflow integrated DEV at
+`40635ab4f41e68a708b2d28a8f512575d16dc8c8`.
+Ordinary DEV 50284888764 and independent selected verification
+50284944926 each passed 143 Pages tests. Neither selected CAD models,
+because the changed module has self-only impact. The earlier complete
+CAD evidence remains associated with its original source.
+DEV renderer 50284983609, trusted writer 50285102521 and deployment
+50285164003 passed. The published DEV receipt distinguishes renderer
+`40635ab4f41e68a708b2d28a8f512575d16dc8c8` from CAD source
+`38bc46e18e8f2ceb599feea11ed5aa7be1a9458a`.
+
+MAIN promotion #564 is open. The live TEST measurement remains open;
+DEV acceptance does not activate the trusted MAIN writer.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; full candidate and permanent gates open |
+| Status | Accepted on DEV and MAIN; retain the measured scheduling data |
 | Author | ChatGPT, at maintainer request |
 | Decision | Update the existing data file, not the scheduler |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
@@ -115,9 +115,54 @@ source integration; do not lower verification requirements.
 
 ## Open questions
 
-- [ ] Candidate results and complete scheduling coverage.
-- [ ] Permanent DEV and MAIN acceptance and actual timing.
+- [x] Candidate results and complete scheduling coverage.
+- [x] Permanent DEV and MAIN acceptance and actual timing.
 
 ## Implementation checkpoint
 
 Committed weight blob `a4fda4131ad3360b2d251adb7c0572e1f262525e` matches the locally executed existing refresh tool exactly. Both profiles have 82 positive finite values and no fallback cases. No executable source or model changes. The branch requests all models, full verification and build-module tests, following Change 0131. Candidate CI is pending.
+
+## Permanent acceptance
+
+The full candidate #558 passed 347 build tests and all 82 CAD cases in
+[50249901001](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50249901001).
+The merge workflow integrated DEV at
+`7590a396d82e98548ee1abc05e690a269634ece5`.
+All 82 cases have measured hints in both profiles.
+
+| Run | CAD build and verification | Total build pipeline | Worker times (s) |
+| --- | ---: | ---: | --- |
+| 50242431319, before, baseline DEV | 153.03 s | 169.99 s | 122.31 / 152.77 / 121.28 |
+| 50242487602, before, full DEV | 469.11 s | 486.04 s | 432.53 / 396.82 / 468.69 |
+| 50249901001, candidate full | 397.86 s | 420.13 s | See run |
+| 50251670598, baseline DEV | 136.68 s | 154.53 s | 136.36 / 127.04 / 126.76 |
+| 50251706605, full DEV | 307.16 s | 321.48 s | 286.54 / 278.64 / 306.91 |
+| 50277865689, full DEV after 0212 | 291.00 s | 311.28 s | 230.91 / 265.93 / 290.71 |
+| 50280395121, combined promotion | 173.86 s | 185.42 s | See run |
+| 50283791143, permanent MAIN | 136.84 s | 150.73 s | 136.49 / 126.30 / 124.91 |
+
+The first full DEV sample after refreshing hints was 34.5% shorter
+than the preceding full run. Worker spread fell from 71.87 s to
+28.27 s. The machines and workload contention can differ; the
+measurements do not isolate the effect of scheduling.
+
+Promotion #563 combined this change with the fixed worktop pilot
+(0212). The exact full evidence for DEV
+`38bc46e18e8f2ceb599feea11ed5aa7be1a9458a` is retained in
+MAIN build `4d0cb27a2b6cdd4761568139d68184d8afb49ab2`.
+MAIN source `c0c353e5e56b5676605fec5fa498a8c9ff11bf13`
+passed 749 software tests and all 82 baseline cases.
+Renderer 50284441572, trusted publication 50284587033 and deployment
+50284653475 passed. MAIN's build commit preserved DEV and EXP tree
+identities; the website commit
+`15610a9c5077c0ab72e7d60557c04d5cd69d18dd` preserved DEV, EXP and TEST.
+
+### Decision
+
+Retain the 82-case measured file. A later scheduling replay using
+three full profiles gave mixed results when only the fixed worktop
+weights were updated. A complete refresh was also inconsistent on
+held-out runs. Do not refresh after every minor model change.
+The existing partition algorithm and three workers are unchanged.
+Issue #10 remains open for measured operation costs, not for another
+unjustified scheduler redesign.
