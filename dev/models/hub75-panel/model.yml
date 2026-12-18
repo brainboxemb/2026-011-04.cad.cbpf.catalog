@@ -9,7 +9,7 @@ title: HUB75 Panel
 tagline: Detailed panel and simple clearance model
 description: >
   Choose a detailed panel for mounting and connector layout, or a rectangular clearance envelope for cabinet design. Both represent the same purchased panel.
-parameters: Detailed — eleven editable dimensions; Basic — fixed envelope
+parameters: Fixed measured hardware in both variants
 stages: []
 
 variants:
@@ -23,7 +23,7 @@ variants:
       envelopes, one power envelope and four orientation marks are ordinary bodies
       owned directly by the same panel component. Connectors are mechanical envelopes,
       not electrical models.
-    parameters: Eleven editable housing dimensions; source-derived detail stations
+    parameters: Fixed measured housing and mounting dimensions
     source_files:
       - cbpf/hub75_panel.py
     stages:
@@ -31,7 +31,7 @@ variants:
       - Add mounting supports, bores, trims and locator pins
       - Place two data connectors and one power connector
       - Add four white orientation marks
-      - Verify native ownership, source poses, saved edits and interference
+      - Verify body ownership, component pose, saved geometry and interference
   hub75-panel-basic:
     title: HUB75 Panel — Basic envelope
     tagline: Lightweight fixed panel envelope for cabinet layout
@@ -43,7 +43,7 @@ variants:
       mounting holes, locator pins, and connector details. It is not a
       printable design or a physical weight prediction. Its original display
       color is preserved without assigning a physical material.
-    parameters: Fixed measured envelope; no editable native parameters
+    parameters: Fixed measured envelope; no editable dimensions
     source_files:
       - cbpf/hub75_panel.py
     stages:
