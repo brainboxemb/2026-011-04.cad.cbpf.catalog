@@ -74,7 +74,7 @@ def test_output(repo: Path, branch: str) -> dict[str, str]:
     if plan["exists"] != "true":
         raise ValueError("Requested rolling test candidate was not built")
     if plan["source_ref"] != branch:
-        raise ValueError("Rolling test candidate does not match the checked-out branch")
+        raise ValueError("Rolling test candidate does not match the checked-out source branch")
     scope = repo / project.output_root / "test"
     if (scope / REUSE).is_file():
         original = json.loads((scope / "build-plan.json").read_text(encoding="utf-8"))

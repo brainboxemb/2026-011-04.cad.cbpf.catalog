@@ -289,6 +289,8 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn("CBPF snapshot", page)
         self.assertIn("TEST review", page)
         self.assertIn("Preview from an earlier source", page)
+        self.assertIn("Reused CAD preview: only presentation changed.", page)
+        self.assertIn("Original CAD build and verification", page)
         self.assertIn("No model preview has been generated", page)
         self.assertIn('index $forge "qualification_ref"', page)
 

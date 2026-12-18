@@ -110,13 +110,32 @@ class SelectionTests(unittest.TestCase):
     def test_changed_model_selects_only_that_model(self):
         result = changed_selection(
             branch="dev",
-            paths=("models/box/model.yml",),
+            paths=("models/box/cbpf/model.py",),
             modules=MODULES,
             models=MODELS,
         )
         self.assertEqual(result.modules, ())
         self.assertEqual(result.models, ("box",))
 
+
+    def test_model_presentation_is_not_a_cad_input_unless_explicitly_watched(self):
+        repo = Path(__file__).resolve().parents[3]
+        project = load_project(repo)
+        pages = next(item for item in discover_modules(repo, project) if item.id == "pages")
+        for path in ("models/box/model.yml", "models/box/page.md"):
+            with self.subTest(path=path):
+                direct = changed_selection(
+                    branch="dev", paths=(path,), modules=(*MODULES, pages), models=MODELS,
+                )
+                self.assertEqual(direct.modules, ("pages",))
+                self.assertEqual(direct.models, ())
+                watched = tuple(replace(model, watch=(*model.watch, path))
+                                if model.id == "box" else model for model in MODELS)
+                direct = changed_selection(
+                    branch="dev", paths=(path,), modules=(*MODULES, pages), models=watched,
+                )
+                self.assertEqual(expand_model_dependents(direct, watched).models,
+                                 ("box", "screen", "case"))
 
     def test_owner_local_verification_does_not_expand_to_consumers(self):
         for path in ("models/box/verify/model.expected.yml",
