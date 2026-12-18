@@ -126,3 +126,15 @@ The maintainer approved straight parallel trapezoidal ribs, printed upwards from
 Maintainer correction: the recesses belong on the underside, not the top. Full-width uninterrupted ribs are optional. Mirror the revision 6 recess section through the mid-plane Z=-6 mm, retaining the existing 12 mm envelope and 7 mm upper web. Keep the four existing X spans and the longitudinal lands below the dovetails and locator; otherwise the groove floors would have only 1.6 mm of material beneath them. The workpiece datum, exterior corner bevels and upper contact surfaces remain unchanged. The existing R1 root, 0.5 mm crest bevel and 15 mm pitch remain. No geometry change to the jaw, locator or dovetails. Remove the same analytical volume as revision 6, with no intersection with the functional cuts. CAD verification must pass the existing four full targets and pose/reopen checks.
 
 Print in the existing base-down orientation on the rib crests. The underside pockets are open to the build plate and require approximately 10 mm roof bridging; their rounded corners reduce the final free span. Check bridge settings and preview in the actual slicer rather than claiming support-free printing. Mechanical comparison with the previous base is still pending. Revision 6 passed CAD and review package CI 50360836342 but its top-side rib arrangement was rejected.
+
+## Revision 8 — explain the product to the reader
+
+The catalog description lists construction details without explaining how to use the square. Replace it with a short introduction to the tool, how it fits on the rail and how it helps position the rail at 90 degrees. Keep technical dimensions and checks in the existing verification specification. State that the design has not yet been tested in print and that the rail still needs its usual clamps.
+
+| Requirement | Verification |
+| --- | --- |
+| R1. Explain purpose and use in plain English, without construction detail. | Read the main description and variant captions as a new user. They must identify the product, its operation and the development limitation. |
+| R2. Change presentation only. | Compare the source and verification files against revision 7; geometry, parameters and checks must remain unchanged. |
+| R3. Publish through the existing TEST review. | Check the selected model's CI and the exact-source publication receipt before claiming the new text is live. |
+
+Scope: the existing model.yml only. Retain the current review branch, selection and acceptance gates. No other catalog owner changes. Revert the metadata change if the reader-facing wording is rejected. Physical performance and third-party provenance remain open; the source video link is not yet known.
