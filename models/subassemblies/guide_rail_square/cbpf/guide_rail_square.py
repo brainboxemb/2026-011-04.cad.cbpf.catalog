@@ -36,7 +36,7 @@ JAW_CENTER_Y_MM = GUIDE_CENTER_Y_MM
 JAW_KEY_LENGTH_MM = JAW_LENGTH_MM - 6
 EDGE_CHAMFER_MM = 1
 
-# Upward-open recesses leave a continuous floor and transverse ribs.
+# Underside recesses leave a continuous upper web and transverse ribs.
 RIB_HEIGHT_MM = 5
 RIB_FOOT_WIDTH_MM = 5
 RIB_CREST_WIDTH_MM = 3
@@ -129,25 +129,27 @@ class GuideRailSquareBase:
         )
 
     def _cut_rib_recesses(self, base):
-        # The base remains flat on the print bed. Pocket walls narrow
-        # towards their floor; the remaining ribs grow straight upwards.
-        # Keep the working faces of the dovetails and locator uninterrupted.
+        # Recesses open towards the print bed. Preserve the upper web
+        # and full-thickness lands below the dovetails and locator.
+        # The pocket roofs require short bridges in base-down orientation.
         foot_half = (RIB_PITCH_MM - RIB_FOOT_WIDTH_MM) / 2
         top_half = (RIB_PITCH_MM - RIB_CREST_WIDTH_MM) / 2
         shoulder_half = top_half - RIB_TOP_CHAMFER_MM
         first_y = -BASE_LENGTH_MM / 2 - (RIB_RECESS_COUNT - 1) * RIB_PITCH_MM / 2
         for left_mm, right_mm in RIB_RECESS_SPANS_MM:
             plane = Plane.YZ.move(x=(left_mm + right_mm) / 2, y=first_y)
-            with Sketch("Rounded rib recess", plane=plane) as section:
+            with Sketch("Rounded underside rib recess", plane=plane) as section:
                 Polygon2D([
-                    (-foot_half, -RIB_HEIGHT_MM, RIB_ROOT_RADIUS_MM),
-                    (foot_half, -RIB_HEIGHT_MM, RIB_ROOT_RADIUS_MM),
-                    (shoulder_half, -RIB_TOP_CHAMFER_MM),
-                    (top_half, 0),
-                    (top_half, 1),
-                    (-top_half, 1),
-                    (-top_half, 0),
-                    (-shoulder_half, -RIB_TOP_CHAMFER_MM),
+                    (-foot_half, -BASE_THICKNESS_MM + RIB_HEIGHT_MM,
+                     RIB_ROOT_RADIUS_MM),
+                    (foot_half, -BASE_THICKNESS_MM + RIB_HEIGHT_MM,
+                     RIB_ROOT_RADIUS_MM),
+                    (shoulder_half, -BASE_THICKNESS_MM + RIB_TOP_CHAMFER_MM),
+                    (top_half, -BASE_THICKNESS_MM),
+                    (top_half, -BASE_THICKNESS_MM - 1),
+                    (-top_half, -BASE_THICKNESS_MM - 1),
+                    (-top_half, -BASE_THICKNESS_MM),
+                    (-shoulder_half, -BASE_THICKNESS_MM + RIB_TOP_CHAMFER_MM),
                 ])
             recess = section.extrude(right_mm - left_mm, dir=Direction.BOTH)
             base = base - recess
