@@ -64,3 +64,9 @@ Print clearance and friction are untested. Do not rely on the square to restrain
 ## Implementation checkpoint
 
 The four review targets and independent analytical expectations are committed in PR #579. The candidate branch includes the latest DEV documentation acceptance update; its CAD pin and existing geometry are unchanged. Public API records for construction planes, Sketch, Path2D, finite extrusion, Box, chamfer, occurrence placement and assembly views were reviewed at S159. The new geometry has not yet been executed by SolidCraft. The physical T-channel fit is unverified.
+
+## Candidate diagnostics
+
+- Run 50349273383 stopped before CAD: project import directories were not in catalog order. Corrected the descriptor without changing source geometry.
+- Run 50349436728 built both printed parts and verified their independent nominal geometry. The closed assembly passed nominal geometry and the edited pose checks before the edit counter gate rejected a zero recompute/restore response. The open variant was not started. The existing tracked issue [CBPF #494](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/494) describes this telemetry discrepancy. Use the existing explicit exception only for these two placement edits; the verifier still requires measured physical change, complete geometry, pose and interference checks, and edited reopen. No tolerance or generic test change.
+- Independent 2D section calculation against the measured catalog rail finds zero overlap for the fixed T-key and closed jaw, and 0.5 mm horizontal clearance per dovetail flank. This calculation is not a physical fit test.
