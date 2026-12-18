@@ -23,9 +23,7 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #561 / Change 0213: DEV accepted; complete MAIN promotion #564 and measure one live TEST package/index publication. Retain independent lifecycle cleanup.
-
-- #559: continue the product editability audit after the fixed worktop pilot (0212), accepted on DEV and MAIN. Review purchased HUB75 Detailed next, then specific MFT and BusPrint components. Preserve useful Wood Display adjustments.
+- #559: fixed worktop pilot (0212) accepted on MAIN. Fixed HUB75 panel (0214) accepted on DEV; complete MAIN promotion #567. Review specific MFT and BusPrint components next. Preserve useful Wood Display adjustments.
 
 - #10: investigate measured CAD operation costs. Change 0211 is accepted on DEV and MAIN; retain its current 82-case weights until further comparable evidence justifies a refresh.
 

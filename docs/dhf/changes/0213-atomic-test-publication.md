@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Accepted on DEV; MAIN promotion and production TEST measurement open |
+| Status | Accepted on DEV and MAIN; atomic TEST publication demonstrated |
 | Author | ChatGPT, at maintainer request |
 | Decision | One staged Git transaction for a TEST package and index |
 | Issue | [#561](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/561) |
@@ -93,7 +93,7 @@ do not change the lifecycle triggers in this change.
 ## Open questions
 
 - [x] Candidate real Git tests.
-- [ ] Permanent acceptance and measured TEST deployment effect.
+- [x] Permanent acceptance and measured TEST deployment effect.
 
 ## DEV acceptance checkpoint
 
@@ -113,5 +113,53 @@ DEV renderer 50284983609, trusted writer 50285102521 and deployment
 `40635ab4f41e68a708b2d28a8f512575d16dc8c8` from CAD source
 `38bc46e18e8f2ceb599feea11ed5aa7be1a9458a`.
 
-MAIN promotion #564 is open. The live TEST measurement remains open;
-DEV acceptance does not activate the trusted MAIN writer.
+MAIN promotion #564 and the live TEST measurement are now accepted. See the evidence below.
+
+## Permanent MAIN acceptance
+
+Promotion #564 ran all 755 software tests and all 82 full CAD cases.
+Run 50286960681 took 300.39 s for CAD and 314.37 s for the pipeline.
+The current conservative proof reuse rule did not allow the Pages-only
+diff. No CAD acceptance requirement was removed. The merge workflow
+integrated source `7746a6e7bda0a392f1be9338bc57b9246633d267`.
+Permanent MAIN 50288079020 passed all 82 baseline cases in 175.79 s
+(CAD), 187.97 s (pipeline), and retained the exact full proof.
+Build `a62b715cd96cc46a00fda738709429fcc2888f8d` preserves DEV and EXP.
+Renderer 50288853109, writer 50288960225 and deployment 50289016036
+passed; the website receipt names the correct source and build.
+
+## Live TEST acceptance
+
+Refresh the existing MFT review #537 without changing any of its 25
+model-local files. Review source
+`425baea1ffaf15ea088d27a2ac6797f5817665d5` passed all nine cases
+in 50289403647 (30.66 s CAD, 45.04 s pipeline).
+The trusted MAIN writer 50289611173 installed the package and both
+index files in the single commit
+`0ff0c577c75284e2374600fe9e908cc5343a5975`.
+Its direct parent is `b3672a3c89d5e9fe5d023f5a822980cf7578168b`.
+All permanent website tree entries have identical object IDs.
+The index and receipt both name the exact current source and artifact
+17223701476. The publish job passed; its reconcile job was skipped.
+Deployment 50289683877 passed.
+
+| Measurement | Previous MFT review | Current MFT review |
+| --- | ---: | ---: |
+| Package and index commits after CAD | 2 | 1 |
+| Deployments triggered by those commits | 2 | 1 |
+| CAD build pipeline | 45.73 s | 45.04 s |
+| Trusted publication command | about 19.55 s | 16.81 s |
+| Workflow creation to final TEST deployment | 179 s | 139 s |
+
+The 40 s observed end-to-end difference includes runner scheduling,
+transfer and deployment differences. It is not a controlled estimate
+of the change's individual effect.
+
+The independent lifecycle notification still marks an old preview
+stale when the PR head changes. In this sample it published only the
+two index files in `b3672a3c89d5e9fe5d023f5a822980cf7578168b`,
+with deployment 50289497495 before the new package. This is expected
+and not the redundant post-package reconciliation eliminated by 0213.
+Retain stale preview visibility and closure/periodic cleanup.
+There was no additional index-only commit after the package.
+Physical MFT fit and review acceptance remain open.
