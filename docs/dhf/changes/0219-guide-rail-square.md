@@ -60,3 +60,7 @@ Print clearance and friction are untested. Do not rely on the square to restrain
 - [ ] Maintainer: confirm actual rail channel dimensions and physical clamping.
 - [ ] Verify print tolerances and retention against sliding and lift.
 - [ ] Confirm third-party design provenance before any production release.
+
+## Implementation checkpoint
+
+The four review targets and independent analytical expectations are committed in PR #579. The candidate branch includes the latest DEV documentation acceptance update; its CAD pin and existing geometry are unchanged. Public API records for construction planes, Sketch, Path2D, finite extrusion, Box, chamfer, occurrence placement and assembly views were reviewed at S159. The new geometry has not yet been executed by SolidCraft. The physical T-channel fit is unverified.
