@@ -73,6 +73,19 @@ class ScopePublishTests(unittest.TestCase):
             self.assertEqual(self.run_package(), self.identity)
             publish.assert_not_called()
 
+    def test_live_test_package_passes_index_metadata_to_single_writer(self):
+        with (patch("cad_model_pages.scope_publish._require_trusted_checkout"),
+              patch("cad_model_pages.scope_publish.publish_scope", return_value="commit") as publish,
+              patch("cad_model_pages.scope_publish.sync_test_index") as reconcile):
+            result = publish_run(repository="owner/catalog", run_id=11, attempt=2,
+                                 renderer=self.sha, execute=True, get=self.get,
+                                 download=self.download)
+        self.assertEqual(result, "commit")
+        publish.assert_called_once()
+        reconcile.assert_not_called()
+        self.assertEqual(publish.call_args.kwargs["repository"], "owner/catalog")
+        self.assertEqual(publish.call_args.kwargs["get_review"](502), self.pr)
+
     def test_pr_closed_during_download_is_refused(self):
         def closed(path, *, output):
             self.download(path, output=output)

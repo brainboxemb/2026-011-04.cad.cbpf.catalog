@@ -247,4 +247,10 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Refresh CAD scheduling hints for all 82 S159 cases | [0211-refresh-s159-scheduling-weights.md](0211-refresh-s159-scheduling-weights.md) |
 
+| Verify fixed products without artificial parameter edits | [0212-fixed-product-verification.md](0212-fixed-product-verification.md) |
+
+| Publish the TEST preview and index together | [0213-atomic-test-publication.md](0213-atomic-test-publication.md) |
+
+| Keep purchased HUB75 panel dimensions fixed | [0214-fixed-hub75-panel.md](0214-fixed-hub75-panel.md) |
+
 | Fit wooden fences to the MFT edges | [0204-mft-wood-fence.md](0204-mft-wood-fence.md) |
