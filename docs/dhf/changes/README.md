@@ -244,3 +244,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Retrieve the current generated tree for ordinary CAD publication | [0209-build-writer-tip-checkout.md](0209-build-writer-tip-checkout.md) |
 
 | Fetch only the scopes required by ordinary CAD publication | [0210-build-writer-scope-checkout.md](0210-build-writer-scope-checkout.md) |
+
+| Refresh CAD scheduling hints for all 82 S159 cases | [0211-refresh-s159-scheduling-weights.md](0211-refresh-s159-scheduling-weights.md) |
