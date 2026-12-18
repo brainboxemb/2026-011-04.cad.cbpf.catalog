@@ -6,32 +6,37 @@ section: subassemblies
 group: mft
 priority: 45
 title: Guide Rail Square
-tagline: Screw-free sliding jaw for a Festool rail
+tagline: Align a Festool guide rail at 90 degrees
 description: >
-  A removable square locates the guide rail against a workpiece edge. Two straight dovetails run at 3 degrees to the rail, so the sliding jaw closes sideways as it moves. Parallel transverse ribs on the underside define the printed base structure. Rounded female grooves in the base receive two downward keys on the equal-length sliding jaw. A full-length locator uses a 45-degree transition to bear against the inner wall of the rail channel. Print fit and retention are untested; use the normal rail clamps when cutting.
+  A guide rail square for making square cuts with a Festool guide rail.
+  Slide it onto the end of the rail and push the sliding jaw to grip the rail
+  without screws or tools. Place the square against the edge of the workpiece
+  to align the rail at 90 degrees.
+  This design is still in development and has not been tested in print.
+  Use the usual rail clamps when cutting.
 source_files: [cbpf/guide_rail_square.py]
 parameters: Jaw travel (mm)
 variants:
   guide-rail-square:
     title: Guide Rail Square
-    tagline: Closed nominal fit
+    tagline: Ready to align the rail
     extra_views:
       title: Fit review
       items:
         - kind: build
           src: top.png
           alt: Top view of rail square
-          caption: Square workpiece datum and oblique guide axes
+          caption: The square aligns the rail with the workpiece edge
         - kind: build
           src: exploded.png
           alt: Exploded rail square
           caption: Base, sliding jaw and reference rail
   guide-rail-square-open:
     title: Guide Rail Square (Open)
-    tagline: Jaw moved 20 mm along the tracks
+    tagline: Jaw open for fitting or removal
   guide-rail-square-base:
     title: Guide Rail Square Base
-    tagline: Recessed grooves and inner-wall rail locator
+    tagline: Reinforced base that fits into the rail
   guide-rail-square-jaw:
     title: Guide Rail Square Sliding Jaw
-    tagline: Two downward dovetail keys
+    tagline: Sliding jaw that grips the rail
