@@ -114,14 +114,15 @@ def publish_run(*, repository: str, run_id: int, attempt: int, renderer: str,
             print(f"Verified authorized {request['scope']} package {artifact}; no writes",
                   flush=True)
             return identity
+        index_options = {}
+        if request["scope"] == "test":
+            index_options = {"repository": repository,
+                             "get_review": lambda n: get(f"{prefix}/pulls/{n}")}
         commit = publish_scope(origin=f"https://github.com/{repository}",
                                site=package / "site", manifest=manifest, expected=identity,
                                source_ref=request["source_ref"], run=request["run"],
-                               require_current=require_current)
+                               require_current=require_current, **index_options)
         print(f"Published {request['scope']} at {commit}", flush=True)
-        if request["scope"] == "test":
-            sync_test_index(origin=f"https://github.com/{repository}", repository=repository,
-                            get_review=lambda n: get(f"{prefix}/pulls/{n}"))
         return commit
 
 
