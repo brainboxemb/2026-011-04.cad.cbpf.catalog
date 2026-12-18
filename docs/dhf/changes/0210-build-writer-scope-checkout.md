@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; local Git feasibility established |
+| Status | Implemented on candidate branch; CI and permanent acceptance open |
 | Author | ChatGPT, at maintainer request |
 | Decision | Trial selective checkout within the existing publisher |
 | Issue | [#554](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/554) |
@@ -75,3 +75,7 @@ Sparse checkout must never cause unselected tracked files to be staged as deleti
 - [ ] Candidate real Git tests and existing build tests.
 - [ ] Permanent DEV and MAIN behavior, including actual GitHub filtering and benefit.
 - [ ] Whether any further optimization is justified after production measurement.
+
+## Implementation checkpoint
+
+The existing worktree helper now uses a dedicated local remote alias, rejects an alias that points to a different URL, and requests blob:none at depth 1. It materializes the required scope in a sparse linked worktree and retains ordinary push to origin. Three additional real Git tests cover alias collision, unsupported filter and filtered rolling TEST; the existing retired-object and concurrency checks now exercise filtering. Actual candidate results are pending.
