@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Reserved; implementation and verification pending |
+| Status | Implemented on candidate branch; verification pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | A public CAD target can have its own release, independent of source ownership |
 | Issue | [#578](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/578) |
