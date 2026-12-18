@@ -1,0 +1,37 @@
+status: wip
+maturity: low
+license: CC-BY-NC-SA-4.0
+purpose: [example]
+section: subassemblies
+group: mft
+priority: 45
+title: Guide Rail Square
+tagline: Screw-free sliding jaw for a Festool rail
+description: >
+  A removable square locates the guide rail against a workpiece edge. Two straight dovetails run at 3 degrees to the rail, so the sliding jaw closes sideways as it moves. The underside T-key engages the existing rail channel. Print fit and retention are untested; use the normal rail clamps when cutting.
+source_files: [cbpf/guide_rail_square.py]
+parameters: Jaw travel (mm)
+variants:
+  guide-rail-square:
+    title: Guide Rail Square
+    tagline: Closed nominal fit
+    extra_views:
+      title: Fit review
+      items:
+        - kind: build
+          src: top.png
+          alt: Top view of rail square
+          caption: Square workpiece datum and oblique guide axes
+        - kind: build
+          src: exploded.png
+          alt: Exploded rail square
+          caption: Base, sliding jaw and reference rail
+  guide-rail-square-open:
+    title: Guide Rail Square (Open)
+    tagline: Jaw moved 20 mm along the tracks
+  guide-rail-square-base:
+    title: Guide Rail Square Base
+    tagline: Fixed tracks and rail channel key
+  guide-rail-square-jaw:
+    title: Guide Rail Square Sliding Jaw
+    tagline: Two matching through sockets
