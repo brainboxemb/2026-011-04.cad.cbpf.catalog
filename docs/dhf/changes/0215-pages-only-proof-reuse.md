@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; full CI pending |
+| Status | Accepted on DEV and MAIN; live prior-source reuse measurement open |
 | Author | ChatGPT, at maintainer request |
 | Decision | Extend the existing conservative input comparison, not the promotion pipeline |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
@@ -112,5 +112,43 @@ merge process if the new path classes are not isolated.
 
 ## Open questions
 
-- [ ] Full candidate and permanent acceptance.
-- [ ] Actual eligible Pages-only promotion and elapsed time.
+- [x] Full candidate acceptance.
+- [x] Permanent DEV and MAIN acceptance.
+- [ ] Observe a naturally occurring eligible Pages-only promotion; no synthetic benchmark requested.
+
+## Candidate checkpoint
+
+PR #568 at `7e2acb13cd614a3dbf9f6cdd8cd84320ab1c5755` passed full CI
+50291066212: 760 software tests, including five new real-Git test
+methods, and all 82 full CAD cases. CAD elapsed time was 373.28 s and
+total pipeline time 388.73 s. Independent Pages 50291066134 passed.
+The normal merge-policy workflow integrated DEV
+`e1dc94999715b57d8dfcfbb730d3e076df344ecb` after the preceding MAIN
+promotion and deployment had passed. These times qualify the infrastructure implementation, not a measured
+saving from a subsequent Pages-only promotion.
+
+## Permanent acceptance
+
+| Gate | Run | Software tests | CAD cases | CAD time | Pipeline |
+| --- | --- | ---: | --- | ---: | ---: |
+| Ordinary DEV | 50292540507 | 760 | 82 baseline | 108.86 s | 123.27 s |
+| Independent DEV | 50292564477 | 760 | 82 full | 252.86 s | 268.67 s |
+| Promotion #569 | 50293587480 | 760 | 82 baseline | 119.38 s | 131.35 s |
+| Permanent MAIN | 50294247258 | 760 | 82 baseline | 133.52 s | 150.28 s |
+
+DEV build `9fd90d7bf49440f1aec450386c68edb0d3f8ace6`, renderer
+50293067863, writer 50293252062 and deployment 50293359233 passed.
+Promotion reused the exact independent full DEV receipt. The merge
+workflow integrated MAIN at `6b0b681fa064364f7f96224531fd2ce58c1c0bf6`.
+Permanent build `3cfc35d79484bb8b92929d6a0220ef4f18706573` is a direct
+child of the DEV build. Both DEV and EXP tree identities are unchanged.
+The retained qualification origin identifies run 50292564477, attempt 1,
+and its original source. Renderer 50294929180, trusted writer 50295040466
+and deployment 50295108733 passed. The MAIN receipt at
+`b6d714bac1863bc99c988747dae919211ce47864` matches the source and build.
+DEV, EXP and TEST website tree identities are unchanged.
+
+This promotion exercised exact full-proof reuse, not the new permitted
+prior-source Pages path. The real Git candidate tests establish its
+positive and negative input comparison behavior. Live prior-source
+reuse and its performance remain to be demonstrated.

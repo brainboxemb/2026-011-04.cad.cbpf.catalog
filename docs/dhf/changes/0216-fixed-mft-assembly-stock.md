@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; full family verification pending |
+| Status | Accepted on DEV and MAIN |
 | Author | ChatGPT, at maintainer request |
 | Decision | Keep the installed 18 mm stock fixed; retain the guide length input |
 | Issue | [#559](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/559) |
@@ -41,7 +41,7 @@ two transactions in run 50242487602) are not a prediction of the savings.
 | R3 | At guide length 820 mm, only the guide length and its two Y bounds must change. Restore 800 mm and retain every current guide-state inspection. |
 | R4 | Retain the immutable historical STEP comparisons, all worktop rim/profile checks, saved nominal reopening and stored exploded view. |
 | R5 | Do not remove any separate part or subassembly input or independent verification contract. |
-| R6 | Pass all 20 MFT family cases in full candidate verification and the normal permanent DEV and MAIN gates. |
+| R6 | Pass all 23 MFT family cases in full candidate verification and the normal permanent DEV and MAIN gates. |
 
 ## Out of scope
 
@@ -75,8 +75,8 @@ parameter drives the interchangeable guide's extent along Y, centered at Y=0.
 | R2 | Unchanged nominal assembly block and saved document | All 24 closed bodies; original 0.01 mm, 0.05 mm³ and 1e-8 frame limits; no unintended overlaps |
 | R3 | Existing edited placement, worktop, rail, bracket, support, fence and interference checks | Guide Y range -410..410 and -400..400 after restore; all other envelopes unchanged |
 | R4 | Existing independent worktop, pinned STEP and stored view checks | Same holes, slots, surfaces, historical profile witnesses and 24 displayed transforms; original limits |
-| R5 | Diff plus full family test | No child source or child expectation changes; all 19 other cases pass |
-| R6 | Explicit work-branch request for the MFT owner and Pages tests, full verification; automatic DEV selection; complete promotion | All 20 family cases pass; normal 82-case MAIN gate remains |
+| R5 | Diff plus full family test | No child source or child expectation changes; all 22 other cases pass |
+| R6 | Explicit work-branch request for the MFT owner and Pages tests, full verification; automatic DEV selection; complete promotion | All 23 family cases pass; normal 82-case MAIN gate remains |
 
 ## Rollout
 
@@ -84,7 +84,7 @@ parameter drives the interchangeable guide's extent along Y, centered at Y=0.
 2. Keep the 18 mm stock constant in the installed root only.
 3. Update the independent parameter interface and guide edit sequence.
 4. Keep all geometry checks at both guide states and retain historical results in Git.
-5. Verify the complete 20-case family on this branch. Integrate only after the
+5. Verify the complete 23-case family on this branch. Integrate only after the
    preceding Change 0215 promotion and permanent publication pass.
 
 ## Risks and rollback
@@ -98,5 +98,54 @@ if the installed model no longer meets its nominal or guide-edit contract.
 
 ## Open questions
 
-- [ ] Candidate and permanent results.
+- [x] Candidate results.
+- [x] Permanent DEV and MAIN results.
 - [ ] Actual performance observations on comparable runners.
+
+## Candidate checkpoint
+
+The initial planning count was 20 variants. The actual owner inventory
+contains 23: the complete assembly, five subassemblies and 17 parts.
+No case was excluded. PR #570 at `c12c1eca785f121dc5fc628c457b3023d8ed229c`
+passed 143 Pages tests and all 23 full CAD cases in run 50294053786.
+The complete assembly passed its two guide-length edit states, all
+nominal checks, the historical STEP profiles and stored exploded view.
+The nominal assembly YAML block is byte-identical to the earlier one.
+The other 22 variant sources and contracts are unchanged.
+
+| Full assembly observation | #567, 50290006536 | #570, 50294053786 |
+| --- | ---: | ---: |
+| Model elapsed | 128.85 s | 58.75 s |
+| Guide edit to 820 mm | 0.49 s | 0.58 s |
+| Guide restore to 800 mm | 0.52 s | 0.22 s |
+| Thickness edit to 20 mm | 16.26 s | Not applicable |
+| Thickness restore to 18 mm | 14.18 s | Not applicable |
+
+The two samples have different runner and batch conditions. The
+observed reduction is not a controlled estimate. Candidate CAD batch
+time was 59.28 s and pipeline time 75.73 s. After Change 0215 MAIN
+deployment passed, the normal merge policy integrated DEV at
+`5ffc953154c9cc9e3127ad21d4793918cb28b354`. Permanent checks subsequently passed.
+
+## Permanent acceptance
+
+Exact DEV `5ffc953154c9cc9e3127ad21d4793918cb28b354`: ordinary
+run [50295310352](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295310352)
+and independent full affected run [50295340667](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295340667)
+both passed 23/23, with CAD batch 56.93 s and 57.28 s respectively.
+Independent full assembly elapsed 56.77 s. DEV build
+`6f19b924b297e03d298b85ad47a91c4ef746078c` was rendered, written and
+deployed in runs 50295631394, 50295787085 and 50295868949.
+
+Promotion [#571](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/571) passed all 760 software
+tests and 82/82 full cases, run 50324830381 (CAD 309.52 s, pipeline 325.90 s;
+assembly 75.78 s, two edits). MAIN `47af6a1f84396c162bfcd008b7788ee2b938bfff`
+passed permanent run 50326351746, all 760 tests and 82 baseline cases,
+CAD 139.26 s, pipeline 156.58 s. Build
+`4b953cda2ae786f8a84e09e740f2f0bb4984a387` retains full promotion
+qualification and unchanged DEV/EXP siblings. Renderer 50327247421,
+writer 50327434100 and deployment 50327533315 passed; Pages
+`a993c52a3bf9507a681cf2e650669c4bb9c0ae49` receipt exact,
+DEV/EXP/TEST unchanged. Performance observations are not controlled
+same-runner measurements. Physical fit and the separate wooden fence
+review remain outside this acceptance.

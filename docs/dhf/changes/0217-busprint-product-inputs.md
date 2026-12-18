@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; full family verification pending |
+| Status | Accepted on DEV and MAIN; individual input choices remain reviewable |
 | Author | ChatGPT, at maintainer request |
 | Decision | Fix the purchased board interface in the saved documents; retain selected fabrication inputs |
 | Issues | [#559](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/559), original delivery [#467](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/467) |
@@ -116,6 +116,37 @@ open. Revert through the normal merge process if the candidate fails.
 
 ## Open questions
 
-- [ ] Candidate results for the proposed saved inputs.
-- [ ] Permanent acceptance and measured cost.
+- [x] Candidate results for the proposed saved inputs.
+- [x] Permanent acceptance and measured cost.
 - [ ] Owner review of any additional saved fabrication inputs that are needed.
+
+## Candidate and DEV acceptance
+
+Candidate [#572](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/572) at
+`16447707ac7a74e85afda088ff2d5eefc2129f9a`, run
+50326083605, passed 143 Pages tests and all seven full CAD cases.
+CAD 12.79 s, pipeline 30.66 s. Fourteen real edit/restore transactions
+replace the earlier eighteen. All seven nominal YAML geometry blocks
+are byte-identical; reusable geometry factories and defaults unchanged.
+No independent tolerances were changed.
+
+Exact DEV `7ac95eb2da60f73fba0681dadd5f3b335e7935e3` ordinary run
+50327888896 passed seven baseline cases and 143 Pages tests
+(pipeline 20.35 s); independent full affected run 50327963407 passed
+seven full cases and 143 Pages tests (pipeline 25.04 s).
+Build `8031a006c6120e33f48cb1125f750741e7367d7f`, renderer
+50328155003, writer 50328319383, deployment 50328395856 all passed.
+Exact DEV receipt at Pages `22cf9f9846962a9497552748d1b9dfc18ad20326`.
+## MAIN acceptance
+
+Promotion #573, run 50328663381, passed 760 software tests and all
+82 full CAD cases (244.36 s CAD, 259.98 s pipeline). MAIN source
+`bf16ba5060e3e0044789b5d3d56f5a64f78db484` passed permanent build
+50329955761: 760 software tests and 82 baseline CAD cases (120.13 s
+CAD, 132.58 s pipeline). Renderer 50330734210 and trusted publication
+50330863631 passed. These are separate workloads, not a controlled
+performance comparison.
+
+The maintainer has not individually approved the selected saved inputs.
+Preserve the accepted geometry and reusable factories. Do not extend
+this parameter reduction to other products without a concrete request.
