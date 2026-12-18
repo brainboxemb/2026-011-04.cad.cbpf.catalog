@@ -61,7 +61,7 @@ class PromotionInputTests(unittest.TestCase):
 branches: {{stable: main, development: dev, experimental: exp}}
 generated: {{build_branch: build}}
 dependencies:
-  forge: {{repository: brainboxemb/lib.py.cad.cbpf, version: '{"a".repeat(40)}', snapshot: step0159}}
+  forge: {{repository: brainboxemb/lib.py.cad.cbpf, version: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', snapshot: step0159}}
   solidcraft: {{image: ghcr.io/brainboxemb/cad-solidcraft:v0.3.14, version: '0.61.0'}}
 execution: {{import_paths: ['{imports}']}}
 roots: {{modules: modules, models: models, output: build}}
