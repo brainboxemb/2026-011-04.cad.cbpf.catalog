@@ -210,3 +210,28 @@ the existing profile chamfer. The lower plate joins into the head by
 1 mm on the outside of the board. No new parameter or library change
 is needed for the inward extension. Run all nine candidate targets
 and update TEST. Do not integrate permanently before visual review.
+
+
+## Fifteenth owner correction — finish the exposed corners and edges
+
+The inward upright is now present, but its vertical corners and the
+mounting plate rim remain sharp. Finish both handed parts consistently.
+Keep the mounting and locating faces flat; do not chamfer away their
+functional contact areas.
+
+| ID | Requirement | Independent verification |
+| --- | --- | --- |
+| R23 | Round the lower arm root with R2 and bevel the exposed outer mounting plate rim by 1 mm. | Retain the 60 × 16 × 59 mm envelope and 294 mm² flush arm land. |
+| R24 | Bevel all four vertical head corners and the complete top rim by 1 mm. | Top land 195.656854249 mm²; inward underside 127 mm² at wood height. |
+| R25 | Break the exposed end lip rim by 0.5 mm. | Retain the planar registration face and a closed solid. |
+| R26 | Retain all mounting and guide datums and three countersunk holes. | Existing independent hole, placement and interference contracts at 6, 18 and 22 mm stock. |
+
+Use the pinned public Path2D, Box, chamfer, Edges.from_faces and
+Edges.VERTICAL operations. The 1 mm and 0.5 mm edge breaks are chosen
+for this prototype; the owner has not specified a finishing dimension.
+A separate local CadQuery/OCP reconstruction reproduces the previous
+volume 17307.688642225 mm³ before the finishing operations, and predicts
+17163.596793233 mm³ for the finished part. This is independent geometry
+evidence, not a SolidCraft build result. Retain the 0.05 mm³ limit.
+The exact candidate must pass all nine full checks and be published
+to TEST before visual review. Physical fit and saw clearance remain open.
