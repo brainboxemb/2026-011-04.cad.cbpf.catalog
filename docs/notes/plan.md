@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #577 / Change 0219: build a standalone screw-free guide rail square on a review branch. Inspect two oblique dovetails, the sliding jaw and the existing Festool channel before physical fit review. Keep the owner disabled on permanent lanes.
+
 - #561 / Change 0213: combine TEST package and index publication in one verified Git commit. Retain independent lifecycle cleanup. Verify candidate while the preceding acceptance package remains stable.
 
 - #559 / Change 0212: audit product editability. Fixed MFT worktop pilot retains nominal geometry and reference proof without artificial parameter edits. Preserve useful Wood Display adjustments; review each remaining owner's actual product requirements before changing contracts.
