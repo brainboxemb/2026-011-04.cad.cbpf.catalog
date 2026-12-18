@@ -36,6 +36,17 @@ JAW_CENTER_Y_MM = GUIDE_CENTER_Y_MM
 JAW_KEY_LENGTH_MM = JAW_LENGTH_MM - 6
 EDGE_CHAMFER_MM = 1
 
+# Upward-open recesses leave a continuous floor and transverse ribs.
+RIB_HEIGHT_MM = 5
+RIB_FOOT_WIDTH_MM = 5
+RIB_CREST_WIDTH_MM = 3
+RIB_ROOT_RADIUS_MM = 1
+RIB_TOP_CHAMFER_MM = 0.5
+RIB_PITCH_MM = 15
+RIB_RECESS_COUNT = 5
+# Preserve full-length lands for both dovetails and the rail locator.
+RIB_RECESS_SPANS_MM = ((-86, -78), (-52, -40), (-14, 46), (65, 96))
+
 # Fixed Festool section: loaded inner wall at X=50.063, lip at X=51.969.
 # The locator grows towards the inner wall above the lip, at 45 degrees
 # to the build plate. All coordinates include the rail occurrence shift.
@@ -104,6 +115,7 @@ class GuideRailSquareBase:
 
     def build(self):
         base = self._build_square_plate()
+        base = self._cut_rib_recesses(base)
         base = self._cut_dovetail_slots(base)
         return self._add_rail_locator(base)
 
@@ -115,6 +127,35 @@ class GuideRailSquareBase:
             x=(BASE_LEFT_X_MM + BASE_RIGHT_X_MM) / 2,
             y=-BASE_LENGTH_MM / 2, z=-BASE_THICKNESS_MM,
         )
+
+    def _cut_rib_recesses(self, base):
+        # The base remains flat on the print bed. Pocket walls narrow
+        # towards their floor; the remaining ribs grow straight upwards.
+        # Keep the working faces of the dovetails and locator uninterrupted.
+        foot_half = (RIB_PITCH_MM - RIB_FOOT_WIDTH_MM) / 2
+        top_half = (RIB_PITCH_MM - RIB_CREST_WIDTH_MM) / 2
+        shoulder_half = top_half - RIB_TOP_CHAMFER_MM
+        first_y = -BASE_LENGTH_MM / 2 - (RIB_RECESS_COUNT - 1) * RIB_PITCH_MM / 2
+        for left_mm, right_mm in RIB_RECESS_SPANS_MM:
+            plane = Plane.YZ.move(x=(left_mm + right_mm) / 2, y=first_y)
+            with Sketch("Rounded rib recess", plane=plane) as section:
+                Polygon2D([
+                    (-foot_half, -RIB_HEIGHT_MM, RIB_ROOT_RADIUS_MM),
+                    (foot_half, -RIB_HEIGHT_MM, RIB_ROOT_RADIUS_MM),
+                    (shoulder_half, -RIB_TOP_CHAMFER_MM),
+                    (top_half, 0),
+                    (top_half, 1),
+                    (-top_half, 1),
+                    (-top_half, 0),
+                    (-shoulder_half, -RIB_TOP_CHAMFER_MM),
+                ])
+            recess = section.extrude(right_mm - left_mm, dir=Direction.BOTH)
+            base = base - recess
+            base = base.linear_pattern(
+                recess, count=RIB_RECESS_COUNT,
+                spacing=RIB_PITCH_MM, direction=Axis.Y,
+            )
+        return base
 
     def _cut_dovetail_slots(self, base):
         for station_x_mm in GUIDE_STATIONS_X_MM:
