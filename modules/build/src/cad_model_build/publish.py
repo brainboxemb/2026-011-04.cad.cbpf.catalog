@@ -272,20 +272,39 @@ def _merge_plan(
     return result
 
 
-def _prepare_worktree(repo: Path, branch: str, target: Path) -> bool:
-    """Materialize the current generated tree; do not retrieve retired blobs.
+def _writer_remote(repo: Path) -> str:
+    """Keep the writer's lazy blob retrieval separate from ordinary origin fetches."""
+    alias = "cad-build-writer"
+    origin = _run(["git", "remote", "get-url", "origin"], cwd=repo).stdout.strip()
+    remotes = _run(["git", "remote"], cwd=repo).stdout.splitlines()
+    if alias not in remotes:
+        _run(["git", "remote", "add", alias, origin], cwd=repo)
+    urls = _run(["git", "remote", "get-url", "--all", alias], cwd=repo).stdout.splitlines()
+    if urls != [origin]:
+        raise PublishError("build writer remote does not match origin")
+    return alias
 
-    This is the ordinary writer, not the historical MAIN reuse proof.
-    A plus refspec refreshes only the local tracking ref when shallow history
-    cannot prove a fast-forward. The actual publication push is never forced.
+
+def _prepare_worktree(
+    repo: Path, branch: str, target: Path, scopes: tuple[str, ...],
+) -> bool:
+    """Fetch the current tip and materialize only the requested build scopes.
+
+    Keep the local promisor remote available for missing blobs. Its filter
+    must not change ordinary origin fetches or the historical MAIN proof.
+    A plus refspec refreshes only the local tracking ref; push is never forced.
     """
+    if not scopes or any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", scope)
+                         for scope in scopes):
+        raise PublishError("invalid build writer scope")
+    alias = _writer_remote(repo)
     started = perf_counter()
-    tracking = f"refs/remotes/origin/{branch}"
+    tracking = f"refs/remotes/{alias}/{branch}"
     fetch = _run(
         [
             "git", "fetch", "--depth=1", "--no-tags",
-            "--no-recurse-submodules", "--refmap=", "origin",
-            f"+refs/heads/{branch}:{tracking}",
+            "--no-recurse-submodules", "--refmap=", "--filter=blob:none",
+            alias, f"+refs/heads/{branch}:{tracking}",
         ],
         cwd=repo,
         check=False,
@@ -293,15 +312,20 @@ def _prepare_worktree(repo: Path, branch: str, target: Path) -> bool:
     exists = fetch.returncode == 0
     if not exists and _remote_sha(repo, branch) is not None:
         raise PublishError(f"could not fetch existing generated branch {branch!r}")
-    mode = "current tip" if exists else "confirmed absent"
+    if "filtering not recognized" in fetch.stderr.lower():
+        print("Build Git server ignored the requested blob filter", flush=True)
+    mode = "current tip (blob:none requested)" if exists else "confirmed absent"
     print(f"Build Git fetch: {branch}; {mode}; "
           f"{perf_counter() - started:.2f} s", flush=True)
     started = perf_counter()
     if exists:
         _run(
-            ["git", "worktree", "add", "--detach", str(target), tracking],
+            ["git", "worktree", "add", "--detach", "--no-checkout",
+             str(target), tracking],
             cwd=repo,
         )
+        _run(["git", "sparse-checkout", "set", "--cone", "--", *scopes], cwd=target)
+        _run(["git", "reset", "--hard", "HEAD"], cwd=target)
     else:
         _run(["git", "worktree", "add", "--detach", str(target), "HEAD"], cwd=repo)
         _run(["git", "switch", "--orphan", branch], cwd=target)
@@ -315,17 +339,14 @@ def _prepare_worktree(repo: Path, branch: str, target: Path) -> bool:
     _run(["git", "config", "user.name", "github-actions[bot]"], cwd=target)
     _run(
         [
-            "git",
-            "config",
-            "user.email",
+            "git", "config", "user.email",
             "41898282+github-actions[bot]@users.noreply.github.com",
         ],
         cwd=target,
     )
-    print(f"Build Git worktree: {branch}; {perf_counter() - started:.2f} s",
-          flush=True)
+    print(f"Build Git worktree: {branch}; scopes: {', '.join(scopes)}; "
+          f"{perf_counter() - started:.2f} s", flush=True)
     return exists
-
 
 def _copy_model(candidate_scope: Path, published_scope: Path, model_id: str) -> None:
     source = candidate_scope / "models" / model_id
@@ -781,7 +802,9 @@ def publish(
         with tempfile.TemporaryDirectory(prefix="cad-build-publish-") as tmp:
             worktree = Path(tmp) / "build-branch"
             try:
-                _prepare_worktree(publication_repo, project.build_branch, worktree)
+                scopes = ((project.development_branch, namespace)
+                          if namespace == "test" else (namespace,))
+                _prepare_worktree(publication_repo, project.build_branch, worktree, scopes)
                 if namespace == "test":
                     if not _review_replaces(worktree, candidate_plan, review_run):
                         require_fresh_inputs()

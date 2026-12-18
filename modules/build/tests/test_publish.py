@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+import io
 import json
 import os
 import sys
@@ -539,14 +541,25 @@ class LocalGitPublicationTests(unittest.TestCase):
         retired.unlink()
         self.git(self.seed, "add", "-A")
         self.git(self.seed, "commit", "-m", "remove old CAD artifact")
+        for scope in ("main", "exp", "test"):
+            (self.seed / scope / "unrelated.bin").write_bytes(scope.encode() * 10000)
+        self.git(self.seed, "add", ".")
+        self.git(self.seed, "commit", "-m", "unrelated current scope blobs")
         tip = self.git(self.seed, "rev-parse", "HEAD")
+        unrelated = [
+            self.git(self.seed, "rev-parse", f"HEAD:{scope}/unrelated.bin")
+            for scope in ("main", "exp", "test")
+        ]
         self.git(self.seed, "push", "origin", "build")
+        self.git(self.remote, "config", "uploadpack.allowFilter", "true")
+        self.git(self.remote, "config", "uploadpack.allowAnySHA1InWant", "true")
         self.git(self.repo, "remote", "set-url", "origin", self.remote.as_uri())
         before = self.trees()
+        source = (self.repo / "ci.yml").read_bytes()
         self.materialize(self.repo / "build/dev", "dev", "dev", ("a",), "candidate")
         commit = publish(repo=self.repo, namespace="dev", source_ref="dev",
                          source_sha=self.sha)
-        for object_id in (old + "^{commit}", blob):
+        for object_id in (old + "^{commit}", blob, *unrelated):
             result = subprocess.run(
                 ["git", "--no-lazy-fetch", "-C", str(self.repo),
                  "cat-file", "-e", object_id], capture_output=True)
@@ -558,6 +571,73 @@ class LocalGitPublicationTests(unittest.TestCase):
         after = self.trees()
         for scope in ("main", "exp", "test"):
             self.assertEqual(before[scope], after[scope])
+        self.assertEqual((self.repo / "ci.yml").read_bytes(), source)
+        self.assertEqual(self.git(self.repo, "config", "--get",
+                                  "remote.cad-build-writer.partialclonefilter"), "blob:none")
+        self.assertEqual(subprocess.run(
+            ["git", "config", "--get", "remote.origin.partialclonefilter"],
+            cwd=self.repo, capture_output=True).returncode, 1)
+        # Ordinary origin fetch must still retrieve a newly introduced source blob.
+        self.git(self.publisher, "config", "user.name", "Local Test")
+        self.git(self.publisher, "config", "user.email", "test@example.invalid")
+        (self.publisher / "source-note.txt").write_text("new source blob")
+        self.git(self.publisher, "add", "source-note.txt")
+        self.git(self.publisher, "commit", "-m", "source advances")
+        self.git(self.publisher, "push", "origin", "HEAD:refs/heads/dev")
+        self.git(self.repo, "fetch", "--depth=1", "--no-tags", "origin", "refs/heads/dev")
+        new_blob = self.git(self.repo, "rev-parse", "FETCH_HEAD:source-note.txt")
+        self.git(self.repo, "--no-lazy-fetch", "cat-file", "-e", new_blob)
+        self.assertEqual(self.git(self.repo, "rev-parse", "HEAD"), self.sha)
+
+    def test_writer_refuses_conflicting_promisor_remote(self):
+        self.git(self.repo, "remote", "add", "cad-build-writer", str(self.seed))
+        before = self.trees()
+        self.materialize(self.repo / "build/dev", "dev", "dev", ("a",), "candidate")
+        with self.assertRaisesRegex(PublishError, "remote does not match origin"):
+            publish(repo=self.repo, namespace="dev", source_ref="dev", source_sha=self.sha)
+        self.assertEqual(self.trees(), before)
+
+    def test_writer_logs_unsupported_filter_and_preserves_siblings(self):
+        self.git(self.remote, "config", "uploadpack.allowFilter", "false")
+        self.git(self.repo, "remote", "set-url", "origin", self.remote.as_uri())
+        before = self.trees()
+        self.materialize(self.repo / "build/dev", "dev", "dev", ("a",), "candidate")
+        output = io.StringIO()
+        with redirect_stdout(output):
+            publish(repo=self.repo, namespace="dev", source_ref="dev", source_sha=self.sha)
+        self.assertIn("server ignored the requested blob filter", output.getvalue())
+        self.assertIn("scopes: dev", output.getvalue())
+        self.assertEqual(self.show("dev/models/a/model.sc"), "candidate-a")
+        self.assertEqual(self.show("dev/models/b/model.sc"), "old-b")
+        for scope in ("main", "exp", "test"):
+            self.assertEqual(self.trees()[scope], before[scope])
+
+    def test_filtered_rolling_review_materializes_dev_and_test_only(self):
+        for scope in ("main", "exp"):
+            (self.seed / scope / "unrelated.bin").write_bytes(scope.encode() * 10000)
+        self.git(self.seed, "add", ".")
+        self.git(self.seed, "commit", "-m", "unrelated current scope blobs")
+        self.git(self.seed, "push", "origin", "build")
+        self.git(self.remote, "config", "uploadpack.allowFilter", "true")
+        self.git(self.remote, "config", "uploadpack.allowAnySHA1InWant", "true")
+        for checkout in (self.repo, self.publisher):
+            self.git(checkout, "remote", "set-url", "origin", self.remote.as_uri())
+        unrelated = [self.git(self.seed, "rev-parse", f"HEAD:{scope}/unrelated.bin")
+                     for scope in ("main", "exp")]
+        before = self.trees()
+        self.materialize(self.repo / "build/test", "test", "topic", ("a",), "candidate")
+        publish(repo=self.repo, namespace="test", source_ref="topic", source_sha=self.sha,
+                full=True, publisher_repo=self.publisher,
+                review_run={"id": 101, "number": 1, "attempt": 1})
+        for object_id in unrelated:
+            result = subprocess.run(
+                ["git", "--no-lazy-fetch", "-C", str(self.publisher),
+                 "cat-file", "-e", object_id], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.show("test/models/a/model.sc"), "candidate-a")
+        self.assertEqual(self.show("test/models/b/model.sc"), "old-b")
+        for scope in ("main", "dev", "exp"):
+            self.assertEqual(self.trees()[scope], before[scope])
 
     def test_confirmed_absent_build_branch_initializes_orphan(self):
         self.git(self.seed, "push", "origin", ":build")
@@ -1002,6 +1082,9 @@ class LocalGitPublicationTests(unittest.TestCase):
 
     def test_non_fast_forward_retry_preserves_concurrent_sibling_update(self):
         from cad_model_build import publish as publisher
+        self.git(self.remote, "config", "uploadpack.allowFilter", "true")
+        self.git(self.remote, "config", "uploadpack.allowAnySHA1InWant", "true")
+        self.git(self.repo, "remote", "set-url", "origin", self.remote.as_uri())
         self.materialize(self.repo / "build/dev", "dev", "dev", ("a",), "candidate")
         original_run = publisher._run
         pushes = []
