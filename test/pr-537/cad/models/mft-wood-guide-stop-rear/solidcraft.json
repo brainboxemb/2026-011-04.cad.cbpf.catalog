@@ -85,11 +85,11 @@
           ],
           [
             0,
-            "(projection_mm - 0 mm)"
+            1
           ],
           [
             -16,
-            "(projection_mm - 0 mm)"
+            1
           ]
         ],
         "closed": true
@@ -147,51 +147,123 @@
       }
     },
     {
+      "command": "sketch.create",
+      "params": {
+        "name": "Upright over wood",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -16,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "projection_mm"
+          ],
+          [
+            -16,
+            "projection_mm"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 16.0
+      }
+    },
+    {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 3
+        "sketch": 5
       }
     },
     {
       "command": "model.edges",
       "params": {
-        "body": "Body1"
+        "body": "Body2"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body1"
+        "body": "Body2"
       }
     },
     {
       "command": "model.edges",
       "params": {
-        "body": "Body1"
+        "body": "Body2"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body1"
+        "body": "Body2"
       }
     },
     {
       "command": "solid.chamfer",
       "params": {
-        "body": "Body1",
+        "body": "Body2",
         "edges": [
           {
-            "body": "Body1",
-            "index": 35
+            "body": "Body2",
+            "index": 5
           },
           {
-            "body": "Body1",
-            "index": 10
+            "body": "Body2",
+            "index": 3
           }
         ],
         "tangent_chain": false,
         "distance": 1.0
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
       }
     },
     {
