@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented; candidate software tests passed; live proof and permanent acceptance pending |
+| Status | Implemented; live TEST reuse and publication passed; permanent acceptance pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Reuse the existing successful TEST artifact; keep one selection policy |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10); reproduced by [review #579](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/579) |
@@ -78,6 +78,10 @@ The repository mounts source files for CAD execution. External file dependencies
 
 Before integration, exercise the existing TEST route with the accepted Star Knob owner. First request the normal build and software tests; then edit only its product text. Compare the original artifact, current CI log and published receipt. Restore the product text and test selection before merging the infrastructure. This is an isolated review, not a catalog geometry or product change.
 
-Two live description-only trials ([50367844138](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50367844138), [50368693954](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50368693954)) both skipped software tests and CAD and successfully uploaded the retained candidate. Pages initially failed because history logging polluted GITHUB_OUTPUT, then because the original run ID was rendered without the integer conversion used for the current run. Corrected both boundaries without relaxing proof validation. Restored the original Star Knob description. A final same-review trial must confirm the complete publication path.
+Two live description-only trials ([50367844138](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50367844138), [50368693954](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50368693954)) both skipped software tests and CAD and successfully uploaded the retained candidate. Pages initially failed because history logging polluted GITHUB_OUTPUT, then because the original run ID was rendered without the integer conversion used for the current run. Corrected both boundaries without relaxing proof validation. Restored the original Star Knob description. The final same-review report-only trial below confirms the complete publication path.
 
 Final diagnostic baseline [50369089289](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50369089289) passed with both Star Knob variants and the corrected renderer. This report-only edit exercises retained CAD output through the exact existing TEST renderer and publisher without altering product metadata.
+
+## Live proof
+
+[CI 50369446144](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50369446144) succeeded in 41 s, versus 91 s for the preceding normal candidate [50369089289](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50369089289). The log explicitly records no software tests or CAD build executed. The trusted publisher [50369576191](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50369576191) succeeded. The published TEST receipt binds renderer `a8046eddb06480318d624f872f701ec34c5342f7` to run 50369446144. Both public variants have preview `reused`, successful original verification and original CAD source `fd961570c1ead765e9e8453ae5c2b69a26c06c1b` (run 50369089289). The preceding baseline publication was refused after the review head advanced, as expected by the existing authorization boundary. The original Star Knob metadata is restored; only the diagnostic work request needs restoration in this final checkpoint. The final focused software suite and permanent integration remain separate acceptance steps. Camera-only rendering and further task selection are outside this change.
