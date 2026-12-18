@@ -641,7 +641,7 @@ def verify(
             if namespace != "test" or review.get("source_sha") != plan["source_sha"]:
                 raise PagesVerificationError("Invalid TEST review identity")
             preview = review.get("preview")
-            if preview not in {"current", "stale", "unavailable"}:
+            if preview not in {"current", "reused", "stale", "unavailable"}:
                 raise PagesVerificationError("Invalid TEST preview status")
             if ("TEST review" not in html or f"Build: {review['build_status']}" not in html
                     or f"Verification: {review['verification_status']}" not in html):
@@ -659,6 +659,18 @@ def verify(
             if preview == "stale" and ("Preview from an earlier source" not in html
                     or not row.get("built_source_sha")):
                 raise PagesVerificationError(f"{variant_id}: stale preview has no provenance")
+            if preview == "reused":
+                origin = review.get("reused_from") or {}
+                original_run = origin.get("run") or {}
+                if (origin.get("source_sha") != row.get("built_source_sha")
+                        or origin.get("source_sha") == plan["source_sha"]
+                        or review.get("build_status") != "passed"
+                        or review.get("verification_status") != "passed"
+                        or any(type(original_run.get(key)) is not int or original_run[key] < 1
+                               for key in ("id", "number", "attempt"))
+                        or "Reused CAD preview: only presentation changed." not in html
+                        or f"/actions/runs/{original_run['id']}/attempts/{original_run['attempt']}" not in html):
+                    raise PagesVerificationError(f"{variant_id}: reused preview has no original proof")
             if preview == "unavailable":
                 if (row.get("commands") is not None or any(row["native"].values())
                         or row.get("drawings") or row.get("snapshots")
