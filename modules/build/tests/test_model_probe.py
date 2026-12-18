@@ -64,6 +64,7 @@ class ModelProbeTests(unittest.TestCase):
                 "def test_individual(model): raise AssertionError('not selected')\n"
                 "def test_combined(model): model.edits.append({'changes': {'a': 3}})\n")
             probe_class.return_value.edits = []
+            probe_class.return_value.nominal_observations = []
             batch = Mock()
             batch.session.return_value = (Mock(), Mock())
             evidence = root / "model-checks.json"
@@ -95,6 +96,7 @@ class ModelProbeTests(unittest.TestCase):
                 "def test_individual(model): model.edits.append({'a': 1})\n"
                 "def test_regression_combined(model): model.edits.append({'a': 2})\n")
             probe_class.return_value.edits = []
+            probe_class.return_value.nominal_observations = []
             batch = Mock()
             batch.session.return_value = (Mock(), Mock())
             evidence = root / "model-checks.json"
@@ -299,6 +301,66 @@ class ModelProbeTests(unittest.TestCase):
         verify.side_effect = RuntimeError("blocked through bore")
         with self.assertRaisesRegex(RuntimeError, "blocked through bore"):
             body.require_cylindrical_walls(walls)
+
+    @patch("cad_model_build.model_probe._parameter_table")
+    @patch("cad_model_build.model_probe.query")
+    @patch("cad_model_build.model_probe.reset_document")
+    def test_fixed_nominal_observation_records_saved_geometry(self, reset, query, table):
+        table.return_value = {"user": {}, "all": {}}
+        engine = Mock()
+        engine.measure.return_value = self.measured
+        probe = NativeModelProbe(Path("model.sc"), engine, object(),
+                                 {"parameters": {}, "tolerance_mm": 1e-4}, None)
+        with patch("cad_model_build.model_probe.asdict", side_effect=lambda row: row):
+            state = probe.nominal()
+        reset.assert_called_once()
+        self.assertEqual([call.args[1] for call in query.call_args_list], ["doc.open"])
+        self.assertEqual(state.size, (2, 3, 4))
+        self.assertEqual(probe.edits, [])
+        self.assertEqual(probe.nominal_observations[0]["geometry"], self.measured)
+        self.assertIs(state.observations, probe.nominal_observations[0]["checks"])
+
+    @patch("cad_model_build.model_probe._parameter_table")
+    @patch("cad_model_build.model_probe.query")
+    @patch("cad_model_build.model_probe.reset_document")
+    def test_fixed_nominal_assembly_and_unexpected_parameter(self, reset, query, table):
+        table.return_value = {"user": {}, "all": {}}
+        query.side_effect = [{}, self.mass, {}]
+        engine = Mock()
+        engine.measure.return_value = self.measured
+        probe = NativeModelProbe(Path("model.sc"), engine, object(),
+                                 {"parameters": {}, "tolerance_mm": 1e-4}, self.labels)
+        with patch("cad_model_build.model_probe.asdict", side_effect=lambda row: row):
+            state = probe.nominal()
+        self.assertEqual(state.part("Board").size, (2, 3, 4))
+        self.assertEqual(probe.edits, [])
+        table.return_value = {"user": {"width": {"value": 2}}, "all": {}}
+        with self.assertRaisesRegex(RuntimeError, "Expected user parameters"):
+            probe.nominal()
+        probe.contract["parameters"] = {"width": {"value": 2}}
+        with self.assertRaisesRegex(RuntimeError, "fixed parameter contract"):
+            probe.nominal()
+
+    @patch("cad_model_build.model_probe.NativeModelProbe")
+    def test_fixed_nominal_runner_retains_named_test_evidence(self, probe_class):
+        probe = probe_class.return_value
+        probe.edits = []
+        probe.nominal_observations = []
+        def check(model):
+            model.nominal_observations.append({"geometry": self.measured})
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence = Path(tmp) / "model-checks.json"
+            batch = Mock()
+            batch.session.return_value = (Mock(), Mock())
+            verify_model_checks(saved=Path(tmp) / "model.sc", batch=batch,
+                                contract={"parameters": {}, "bodies": [{}]},
+                                assembly_before=None, evidence=evidence,
+                                tests=[("test_nominal", check)], test_selection="all",
+                                verification="full")
+            report = json.loads(evidence.read_text())
+            self.assertEqual(report["status"], "passed")
+            self.assertEqual(report["tests"][0]["edits"], [])
+            self.assertEqual(report["tests"][0]["nominal"][0]["geometry"], self.measured)
 
     @patch("cad_model_build.model_probe._parameter_table")
     @patch("cad_model_build.model_probe.query")

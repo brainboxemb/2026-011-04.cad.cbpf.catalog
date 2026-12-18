@@ -23,7 +23,9 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #554 / Change 0210: trial a filtered shallow fetch and sparse checkout in the existing build writer. Preserve all scope trees and historical proof; measure actual DEV and MAIN effect before acceptance.
+- #559 / Change 0212: audit product editability. Fixed MFT worktop pilot retains nominal geometry and reference proof without artificial parameter edits. Preserve useful Wood Display adjustments; review each remaining owner's actual product requirements before changing contracts.
+
+- #10 / Change 0211: refresh the existing baseline and full scheduling weights from exact S159 evidence for all 82 cases. Keep three workers and all verification; compare actual balance and pipeline times at candidate and permanent gates.
 
 - #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.
 

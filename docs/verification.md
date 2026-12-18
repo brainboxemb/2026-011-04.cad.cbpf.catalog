@@ -100,6 +100,15 @@ execution and promotion gates remain in force; any narrower recurring
 qualification selection must first be designed and demonstrated to provide
 sufficient evidence, including affected-consumer coverage.
 
+A fixed product has an explicit empty `parameters: {}` contract. Its
+model-specific Python checks may use `model.nominal()` to reopen and observe
+the saved nominal document without a parameter edit. This returns the same
+body or assembly observation type as an edit. The parameter table and geometry
+are retained in the named test evidence; an empty test is still an error.
+Existing editable products continue to use their declared edit checks.
+Use a real user need, not the availability of the CAD API, to justify exposing
+a dimension in the saved document.
+
 A better test framework is welcome if it measurably improves readability,
 maintenance, capability or execution cost while preserving the applicable
 requirements. Prefer improvements to the existing runner where appropriate,
@@ -249,6 +258,7 @@ document, changes parameters and returns the measured geometry.
 
 | Method | What it does |
 | --- | --- |
+| `model.nominal()` | Reopens and observes the saved nominal geometry of a fixed product (empty parameter map). |
 | `model.edit(name, value)` | Opens the nominal document and changes one parameter. Returns the measured body or assembly. |
 | `model.edit_sequence(changes)` | Opens the nominal document once, applies each change in turn and returns the measured geometry after each change. Earlier changes remain in the document. |
 | `state.part(label)` | Returns the measured body of a labelled single-body placement; rejects multi-body placements. |
