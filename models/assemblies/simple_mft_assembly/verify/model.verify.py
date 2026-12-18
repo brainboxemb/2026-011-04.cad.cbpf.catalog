@@ -1,4 +1,4 @@
-"""Native assembly edits, source comparison and fit of the current installed dog."""
+"""Guide-length edits, source comparison and fit of the installed MFT."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -26,18 +26,11 @@ REFERENCE = {
 
 
 def test_native_assembly_edits(model: NativeModelProbe) -> None:
-    """Verify all root edits and the original reference with explicit design deltas."""
-    # Both original root settings remain native; no recompile of model source.
-    changes = (("guide_rail_length_mm", 820), ("guide_rail_length_mm", 800),
-               ("worktop_thickness_mm", 20), ("worktop_thickness_mm", 18))
-    length = model.contract["parameters"]["guide_rail_length_mm"]["value"]
-    thickness = model.contract["parameters"]["worktop_thickness_mm"]["value"]
-    for (name, value), state in zip(changes, model.edit_sequence(changes), strict=True):
-        if name == "guide_rail_length_mm":
-            length = value
-        else:
-            thickness = value
-        _check_edited_placements(state, model.contract, length, thickness)
+    """Verify the guide adjustment and the original reference."""
+    changes = (("guide_rail_length_mm", 820), ("guide_rail_length_mm", 800))
+    thickness = 18  # Independent installed MDF stock dimension.
+    for (_, length), state in zip(changes, model.edit_sequence(changes), strict=True):
+        _check_edited_placements(state, model.contract, length)
         _check_work_surface(state, length, thickness)
         _check_support_rails(state)
         _check_left_corners(state)
@@ -163,11 +156,9 @@ def _check_exploded_view(model):
     })
 
 
-def _check_edited_placements(state, contract, length, thickness):
-    """Check all twenty-four physical frames and envelopes in the actual edited state."""
-    # The nominal YAML is an independent world-space design contract. Only
-    # guide length and the worktop upper datum change in this edit sequence.
-    thickness_delta = thickness - contract["parameters"]["worktop_thickness_mm"]["value"]
+def _check_edited_placements(state, contract, length):
+    """Check all twenty-four physical frames and envelopes after each guide edit."""
+    # Only the guide changes length. All other nominal envelopes stay fixed.
     nominal_guide = contract["parameters"]["guide_rail_length_mm"]["value"]
     length_delta = length - nominal_guide
     tolerance = contract["tolerance_mm"]
@@ -177,14 +168,6 @@ def _check_edited_placements(state, contract, length, thickness):
         minimum = list(expected["minimum"])
         maximum = list(expected["maximum"])
         origin = list(expected["frame"]["origin"])
-        if label in ("Worktop", "Right extension"):
-            maximum[2] += thickness_delta
-        elif label in ("Guide rail", "Bench dog", "Fence rail", "Fence cap", "Fence stop", "Fence stop nut", "Fence stop screw"):
-            minimum[2] += thickness_delta
-            maximum[2] += thickness_delta
-            origin[2] += thickness_delta
-        if label.startswith("Fence saddle ") or label == "Low fence back support":
-            maximum[2] += thickness_delta
         if label == "Guide rail":
             minimum[1] -= length_delta / 2
             maximum[1] += length_delta / 2
@@ -205,7 +188,7 @@ def _check_edited_placements(state, contract, length, thickness):
 
 
 def _check_work_surface(state, length, thickness):
-    """Verify the changed stock and guide volumes, plus the installed dog."""
+    """Verify fixed stock, the changed guide volume and the installed dog."""
     guide, board = state.part("Guide rail"), state.part("Worktop")
     extension, dog = state.part("Right extension"), state.part("Bench dog")
     near(guide.size[1], length)
@@ -215,7 +198,7 @@ def _check_work_surface(state, length, thickness):
     # Worktop geometry is independently checked here. The full assembly
     # material inventory is already checked at nominal and baseline reopen;
     # a standalone material assertion cannot inspect one of twenty-four bodies.
-    check_board(board, {**NOMINAL, "thickness_mm": thickness})
+    check_board(board, NOMINAL)
     near(extension.maximum[2], thickness)
     near(extension.volume, 195 * 555 * thickness, 0.05)
     near(dog.origin[2], thickness)
@@ -342,7 +325,7 @@ def _check_low_fence_back_support(state, thickness):
     near(fence.maximum[0]-part.maximum[0], 5)
     near(guide.maximum[0]-part.maximum[0], 10)
     near(guide.minimum[2]-part.maximum[2], 2.5)
-    near(part.volume, 59289.03958466885+1200*(thickness-18), 0.05)
+    near(part.volume, 59289.03958466885, 0.05)
     part.require_bores([
         {"axis": "y", "point_mm": [x, 0, -13.5], "radius_mm": 4.25}
         for x in (-25,25)
@@ -408,7 +391,7 @@ def _check_fence(state, thickness):
     # slot and central nut relief in the 14.5 mm locating ridge.
     for part, origin_x in zip(saddles, (-290,-40,210), strict=True):
         near(part.origin[0], origin_x)
-        near(part.volume, 49251.00916045553 + (thickness-18)*711.36, 0.05)
+        near(part.volume, 49251.00916045553, 0.05)
         near(part.size[0], 50)
         near(part.maximum[1], 297.5)
         near(part.maximum[2], thickness+23)

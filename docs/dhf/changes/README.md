@@ -254,3 +254,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Keep purchased HUB75 panel dimensions fixed | [0214-fixed-hub75-panel.md](0214-fixed-hub75-panel.md) |
 
 | Reuse complete CAD evidence for isolated Pages edits | [0215-pages-only-proof-reuse.md](0215-pages-only-proof-reuse.md) |
+
+| Keep the installed MFT worktop thickness fixed | [0216-fixed-mft-assembly-stock.md](0216-fixed-mft-assembly-stock.md) |

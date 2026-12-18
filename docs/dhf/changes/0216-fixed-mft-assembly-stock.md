@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; separate candidate during Change 0215 promotion |
+| Status | Implemented on candidate branch; full family verification pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Keep the installed 18 mm stock fixed; retain the guide length input |
 | Issue | [#559](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/559) |
@@ -53,7 +53,8 @@ standalone work-surface or fence subassembly documents.
 ## Source design
 
 Read the exact S159 model-authoring guide and public assembly decorator and
-Parameter contracts, including their executable examples. Selected root public
+Parameter contracts, including their executable examples. The occurrence at
+and named exploded-view contracts were also reviewed. Selected root public
 numeric class fields publish as independent inputs; imported fixed dimensions
 do not. The root assembly already delegates stock-dependent construction to
 its work-surface and fence assemblies. Pass one fixed shared dimension from
