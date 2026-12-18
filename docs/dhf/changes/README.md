@@ -235,8 +235,6 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Remove obsolete MFT owner directories | [0201-retire-mft-owner-stubs.md](0201-retire-mft-owner-stubs.md) |
 
-| Fit wooden fences to the MFT edges | [0204-mft-wood-fence.md](0204-mft-wood-fence.md) |
-
 | Align workflow ownership, checkout and documentation | [0205-workflow-architecture-audit.md](0205-workflow-architecture-audit.md) |
 
 | Fetch only the current Pages tree for trusted writes | [0207-pages-writer-tip-checkout.md](0207-pages-writer-tip-checkout.md) |
@@ -244,3 +242,9 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Retrieve build ancestry without unrelated CAD blobs | [0208-pages-build-proof-filter.md](0208-pages-build-proof-filter.md) |
 
 | Retrieve the current generated tree for ordinary CAD publication | [0209-build-writer-tip-checkout.md](0209-build-writer-tip-checkout.md) |
+
+| Fetch only the scopes required by ordinary CAD publication | [0210-build-writer-scope-checkout.md](0210-build-writer-scope-checkout.md) |
+
+| Refresh CAD scheduling hints for all 82 S159 cases | [0211-refresh-s159-scheduling-weights.md](0211-refresh-s159-scheduling-weights.md) |
+
+| Fit wooden fences to the MFT edges | [0204-mft-wood-fence.md](0204-mft-wood-fence.md) |
