@@ -534,69 +534,80 @@
       }
     },
     {
-      "command": "solid.box",
+      "command": "sketch.create",
       "params": {
-        "length": 8.0,
-        "width": 80.0,
-        "height": 5.0,
+        "name": "Locator neck",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            -1.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            53.469,
+            -80
+          ],
+          [
+            59.219,
+            -80
+          ],
+          [
+            60.219,
+            -79
+          ],
+          [
+            60.219,
+            -1
+          ],
+          [
+            59.219,
+            0
+          ],
+          [
+            53.469,
+            0
+          ],
+          [
+            52.469,
+            -1
+          ],
+          [
+            52.469,
+            -79
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 16,
+        "direction": "positive",
         "operation": "new",
-        "corner": [
-          -4.0,
-          -40.0,
-          0.0
-        ],
-        "body_name": "Box8"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "Box8"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Box8"
-      }
-    },
-    {
-      "command": "solid.chamfer",
-      "params": {
-        "body": "Box8",
-        "edges": [
-          {
-            "body": "Box8",
-            "index": 4
-          },
-          {
-            "body": "Box8",
-            "index": 6
-          },
-          {
-            "body": "Box8",
-            "index": 8
-          },
-          {
-            "body": "Box8",
-            "index": 10
-          }
-        ],
-        "tangent_chain": false,
-        "distance": 1.0
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Box8"
-        ],
-        "translate": [
-          56.219,
-          -40.0,
-          -1.0
-        ]
+        "distance": 3.1
       }
     },
     {
@@ -605,7 +616,248 @@
         "operation": "join",
         "target": "Box",
         "tools": [
-          "Box8"
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Locator ramp start",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            2.1
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            53.469,
+            -80
+          ],
+          [
+            59.219,
+            -80
+          ],
+          [
+            60.219,
+            -79
+          ],
+          [
+            60.219,
+            -1
+          ],
+          [
+            59.219,
+            0
+          ],
+          [
+            53.469,
+            0
+          ],
+          [
+            52.469,
+            -1
+          ],
+          [
+            52.469,
+            -79
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Locator ramp end",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            4.256
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            51.313,
+            -80
+          ],
+          [
+            59.219,
+            -80
+          ],
+          [
+            60.219,
+            -79
+          ],
+          [
+            60.219,
+            -1
+          ],
+          [
+            59.219,
+            0
+          ],
+          [
+            51.313,
+            0
+          ],
+          [
+            50.313,
+            -1
+          ],
+          [
+            50.313,
+            -79
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.loft",
+      "params": {
+        "sections": [
+          {
+            "sketch": 19
+          },
+          {
+            "sketch": 20
+          }
+        ],
+        "operation": "join",
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Locator bearing face",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            4.256
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            51.313,
+            -80
+          ],
+          [
+            59.219,
+            -80
+          ],
+          [
+            60.219,
+            -79
+          ],
+          [
+            60.219,
+            -1
+          ],
+          [
+            59.219,
+            0
+          ],
+          [
+            51.313,
+            0
+          ],
+          [
+            50.313,
+            -1
+          ],
+          [
+            50.313,
+            -79
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 22,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 3.5439999999999996
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Box",
+        "tools": [
+          "Body4"
         ],
         "keep_tools": false
       }
@@ -651,34 +903,34 @@
     {
       "command": "model.edges",
       "params": {
-        "body": "Body3"
+        "body": "Body5"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body3"
+        "body": "Body5"
       }
     },
     {
       "command": "solid.chamfer",
       "params": {
-        "body": "Body3",
+        "body": "Body5",
         "edges": [
           {
-            "body": "Body3",
+            "body": "Body5",
             "index": 4
           },
           {
-            "body": "Body3",
+            "body": "Body5",
             "index": 6
           },
           {
-            "body": "Body3",
+            "body": "Body5",
             "index": 8
           },
           {
-            "body": "Body3",
+            "body": "Body5",
             "index": 10
           }
         ],
@@ -690,7 +942,7 @@
       "command": "solid.move",
       "params": {
         "bodies": [
-          "Body3"
+          "Body5"
         ],
         "translate": [
           -42.75,
@@ -748,7 +1000,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Downward dovetail key",
-        "plane": 25
+        "plane": 30
       }
     },
     {
@@ -822,13 +1074,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 26
+        "sketch": 31
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 26,
+        "sketch": 31,
         "direction": "symmetric",
         "operation": "new",
         "distance": 74.0
@@ -838,9 +1090,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body3",
+        "target": "Body5",
         "tools": [
-          "Body4"
+          "Body6"
         ],
         "keep_tools": false
       }
@@ -894,7 +1146,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Downward dovetail key (2)",
-        "plane": 29
+        "plane": 34
       }
     },
     {
@@ -968,13 +1220,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 30
+        "sketch": 35
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 30,
+        "sketch": 35,
         "direction": "symmetric",
         "operation": "new",
         "distance": 74.0
@@ -984,9 +1236,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body3",
+        "target": "Body5",
         "tools": [
-          "Body5"
+          "Body7"
         ],
         "keep_tools": false
       }
@@ -995,7 +1247,7 @@
       "command": "appearance.assign",
       "params": {
         "bodies": [
-          "Body3"
+          "Body5"
         ],
         "color": "#515861"
       }
@@ -1298,7 +1550,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 35,
+        "sketch": 40,
         "direction": "symmetric",
         "operation": "new",
         "distance": 300.0
@@ -1320,7 +1572,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body6"
+          "Body8"
         ],
         "material": "Aluminium"
       }
@@ -1340,7 +1592,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 21,
+        "occurrence": 26,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1375,7 +1627,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 34,
+        "occurrence": 39,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
