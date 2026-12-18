@@ -9,7 +9,7 @@
   {{ end }}
   {{ $visible := slice }}
   {{ range $releases }}
-    {{ if or (not .scope) (and (eq .scope "target") $variant (eq .source_owner $owner) (index .variants $variant)) (and (eq .scope "family") (or (not $variant) (eq $variant $owner))) }}
+    {{ if or (and (not .scope) (eq .release_id $owner)) (and (eq .scope "target") $variant (eq .source_owner $owner) (index .variants $variant)) (and (eq .scope "family") (eq .source_owner $owner) (or (not $variant) (eq $variant $owner))) }}
       {{ $visible = $visible | append . }}
     {{ end }}
   {{ end }}

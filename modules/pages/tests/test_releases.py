@@ -55,6 +55,65 @@ class ReleaseIndexTests(unittest.TestCase):
         (root / "manifest.json").write_text(json.dumps(manifest))
         return root
 
+    def target_package(self, target, version, owner):
+        root = self.package(target, version, {target: ["sc", "step", "stl"]})
+        path = root / "manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest.update(release_scope="target", source_owner=owner,
+                        source_owners=[owner], release_target=target)
+        path.write_text(json.dumps(manifest))
+        return root
+
+    def test_independent_target_index_checks_scope_identity(self):
+        left = self.target_package("box-left", "1.0.0", "box")
+        self.target_package("box-right", "2.0.0", "box")
+        index = index_commit(self.repo, self.commit())
+        self.assertEqual(set(index["owners"]), {"box-left", "box-right"})
+        self.assertEqual(index["owners"]["box-left"][0]["source_owner"], "box")
+        self.assertEqual(set(index["owners"]["box-left"][0]["variants"]), {"box-left"})
+        path = left / "manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest["release_target"] = "box-right"
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(PagesVerificationError, "selection manifest"):
+            index_commit(self.repo, self.commit())
+
+    @unittest.skipUnless(shutil.which("hugo"), "Hugo not installed")
+    def test_hugo_shows_independent_part_releases_only_on_matching_target(self):
+        self.target_package("box-left", "1.0.0", "box")
+        self.target_package("box-right", "2.0.0", "box")
+        root = self.package("box", "3.0.0", {"box-left": ["sc", "step"],
+                                            "box-right": ["sc", "step"]})
+        manifest = json.loads((root / "manifest.json").read_text())
+        manifest.update(release_scope="family", source_owner="box", source_owners=["box"])
+        (root / "manifest.json").write_text(json.dumps(manifest))
+        sha = self.commit()
+        site = self.root / "hugo"
+        (site / "layouts/partials/cad").mkdir(parents=True)
+        (site / "data/cad").mkdir(parents=True)
+        (site / "hugo.toml").write_text('[params]\ncadSourceRepository = "owner/catalog"\n')
+        (site / "data/cad/release_index.json").write_text(json.dumps(index_commit(self.repo, sha)))
+        shutil.copyfile(SITE / "layouts/partials/cad/model-releases.html",
+                        site / "layouts/partials/cad/model-releases.html")
+        (site / "layouts/home.html").write_text(
+            '<div id="left">{{ partial "cad/model-releases.html" (dict "owner" "box" "variant" "box-left") }}</div>'
+            '<div id="right">{{ partial "cad/model-releases.html" (dict "owner" "box" "variant" "box-right") }}</div>'
+            '<div id="family">{{ partial "cad/model-releases.html" (dict "owner" "box" "variant" "") }}</div>')
+        subprocess.run(["hugo", "--source", str(site)], check=True, capture_output=True)
+        page = (site / "public/index.html").read_text()
+        left, right, family = page.split('<div id="left">')[1].split('<div id="right">')[0], \
+                              page.split('<div id="right">')[1].split('<div id="family">')[0], \
+                              page.split('<div id="family">')[1]
+        self.assertIn("Version 1.0.0", left)
+        self.assertNotIn("Version 2.0.0", left)
+        self.assertNotIn("Family package", left)
+        self.assertIn("Version 2.0.0", right)
+        self.assertNotIn("Version 1.0.0", right)
+        self.assertNotIn("Family package", right)
+        self.assertIn("Family package 3.0.0", family)
+        self.assertNotIn("Version 1.0.0", family)
+        self.assertNotIn("Version 2.0.0", family)
+
     def test_absent_release_ref_is_empty_but_remote_failure_is_not(self):
         self.assertEqual(read_release_index(self.repo), {"commit": None, "owners": {}})
         self.git("remote", "set-url", "origin", str(self.root / "missing"))

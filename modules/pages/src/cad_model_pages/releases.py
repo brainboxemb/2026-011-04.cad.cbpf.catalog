@@ -113,6 +113,7 @@ def index_commit(repo: Path, sha: str) -> dict:
             downloads[variant] = links
         owners.setdefault(owner, []).append({
             "version": version, "path": f"models/{owner}/{version}",
+            "release_id": owner,
             "source_commit": manifest["source_commit"], "variants": downloads,
             **({"scope": scope, "source_owner": source_owner} if scope else {}),
         })
