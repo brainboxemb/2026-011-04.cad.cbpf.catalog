@@ -114,6 +114,14 @@
     {
       "command": "sketch.fillet",
       "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
         "a": "l3",
         "b": "l4",
         "radius": 2.0
@@ -147,108 +155,180 @@
       }
     },
     {
-      "command": "sketch.create",
-      "params": {
-        "name": "Upright over wood",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            -16,
-            0
-          ],
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            "projection_mm"
-          ],
-          [
-            -16,
-            "projection_mm"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 5,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": 16.0
-      }
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 5
-      }
-    },
-    {
       "command": "model.edges",
       "params": {
-        "body": "Body2"
+        "body": "Body1"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body2"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "Body2"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body2"
+        "body": "Body1"
       }
     },
     {
       "command": "solid.chamfer",
       "params": {
-        "body": "Body2",
+        "body": "Body1",
         "edges": [
           {
-            "body": "Body2",
-            "index": 5
+            "body": "Body1",
+            "index": 14
           },
           {
-            "body": "Body2",
-            "index": 3
+            "body": "Body1",
+            "index": 16
+          },
+          {
+            "body": "Body1",
+            "index": 18
+          },
+          {
+            "body": "Body1",
+            "index": 20
+          },
+          {
+            "body": "Body1",
+            "index": 22
+          },
+          {
+            "body": "Body1",
+            "index": 25
+          },
+          {
+            "body": "Body1",
+            "index": 26
+          },
+          {
+            "body": "Body1",
+            "index": 27
+          },
+          {
+            "body": "Body1",
+            "index": 28
+          },
+          {
+            "body": "Body1",
+            "index": 29
+          },
+          {
+            "body": "Body1",
+            "index": 30
+          },
+          {
+            "body": "Body1",
+            "index": 31
+          },
+          {
+            "body": "Body1",
+            "index": 32
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 16.0,
+        "width": 16.0,
+        "height": "projection_mm",
+        "operation": "new",
+        "center": [
+          -8.0,
+          0.0,
+          "(-(-(projection_mm * 0.5)))"
+        ],
+        "body_name": "Box3"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box3",
+        "edges": [
+          {
+            "body": "Box3",
+            "index": 4
+          },
+          {
+            "body": "Box3",
+            "index": 6
+          },
+          {
+            "body": "Box3",
+            "index": 8
+          },
+          {
+            "body": "Box3",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box3",
+        "edges": [
+          {
+            "body": "Box3",
+            "index": 1
+          },
+          {
+            "body": "Box3",
+            "index": 13
+          },
+          {
+            "body": "Box3",
+            "index": 14
+          },
+          {
+            "body": "Box3",
+            "index": 15
+          },
+          {
+            "body": "Box3",
+            "index": 16
+          },
+          {
+            "body": "Box3",
+            "index": 17
+          },
+          {
+            "body": "Box3",
+            "index": 18
+          },
+          {
+            "body": "Box3",
+            "index": 19
           }
         ],
         "tangent_chain": false,
@@ -261,7 +341,7 @@
         "operation": "join",
         "target": "Body1",
         "tools": [
-          "Body2"
+          "Box3"
         ],
         "keep_tools": false
       }
@@ -272,15 +352,62 @@
         "length": 2.0,
         "width": 4.0,
         "height": 14.0,
-        "operation": "join",
+        "operation": "new",
         "corner": [
           -16.0,
           -3.0,
           -20.0
         ],
-        "targets": [
-          "Body1"
-        ]
+        "body_name": "Box7"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box7"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box7"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box7",
+        "edges": [
+          {
+            "body": "Box7",
+            "index": 1
+          },
+          {
+            "body": "Box7",
+            "index": 8
+          },
+          {
+            "body": "Box7",
+            "index": 9
+          },
+          {
+            "body": "Box7",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.5
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Box7"
+        ],
+        "keep_tools": false
       }
     },
     {

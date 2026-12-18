@@ -497,6 +497,14 @@
     {
       "command": "sketch.fillet",
       "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
         "a": "l3",
         "b": "l4",
         "radius": 2.0
@@ -530,108 +538,180 @@
       }
     },
     {
-      "command": "sketch.create",
-      "params": {
-        "name": "Upright over wood",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            -16,
-            0
-          ],
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            25
-          ],
-          [
-            -16,
-            25
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 27,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": 16.0
-      }
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 27
-      }
-    },
-    {
       "command": "model.edges",
       "params": {
-        "body": "Body4"
+        "body": "Body3"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body4"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "Body4"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body4"
+        "body": "Body3"
       }
     },
     {
       "command": "solid.chamfer",
       "params": {
-        "body": "Body4",
+        "body": "Body3",
         "edges": [
           {
-            "body": "Body4",
-            "index": 5
+            "body": "Body3",
+            "index": 14
           },
           {
-            "body": "Body4",
-            "index": 3
+            "body": "Body3",
+            "index": 16
+          },
+          {
+            "body": "Body3",
+            "index": 18
+          },
+          {
+            "body": "Body3",
+            "index": 20
+          },
+          {
+            "body": "Body3",
+            "index": 22
+          },
+          {
+            "body": "Body3",
+            "index": 25
+          },
+          {
+            "body": "Body3",
+            "index": 26
+          },
+          {
+            "body": "Body3",
+            "index": 27
+          },
+          {
+            "body": "Body3",
+            "index": 28
+          },
+          {
+            "body": "Body3",
+            "index": 29
+          },
+          {
+            "body": "Body3",
+            "index": 30
+          },
+          {
+            "body": "Body3",
+            "index": 31
+          },
+          {
+            "body": "Body3",
+            "index": 32
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 16.0,
+        "width": 16.0,
+        "height": 25.0,
+        "operation": "new",
+        "corner": [
+          -16.0,
+          -8.0,
+          0.0
+        ],
+        "body_name": "Box3"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box3",
+        "edges": [
+          {
+            "body": "Box3",
+            "index": 4
+          },
+          {
+            "body": "Box3",
+            "index": 6
+          },
+          {
+            "body": "Box3",
+            "index": 8
+          },
+          {
+            "body": "Box3",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box3",
+        "edges": [
+          {
+            "body": "Box3",
+            "index": 1
+          },
+          {
+            "body": "Box3",
+            "index": 13
+          },
+          {
+            "body": "Box3",
+            "index": 14
+          },
+          {
+            "body": "Box3",
+            "index": 15
+          },
+          {
+            "body": "Box3",
+            "index": 16
+          },
+          {
+            "body": "Box3",
+            "index": 17
+          },
+          {
+            "body": "Box3",
+            "index": 18
+          },
+          {
+            "body": "Box3",
+            "index": 19
           }
         ],
         "tangent_chain": false,
@@ -644,7 +724,7 @@
         "operation": "join",
         "target": "Body3",
         "tools": [
-          "Body4"
+          "Box3"
         ],
         "keep_tools": false
       }
@@ -655,15 +735,62 @@
         "length": 2.0,
         "width": 4.0,
         "height": 14.0,
-        "operation": "join",
+        "operation": "new",
         "corner": [
           -16.0,
           -3.0,
           -20.0
         ],
-        "targets": [
-          "Body3"
-        ]
+        "body_name": "Box7"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box7"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box7"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box7",
+        "edges": [
+          {
+            "body": "Box7",
+            "index": 1
+          },
+          {
+            "body": "Box7",
+            "index": 8
+          },
+          {
+            "body": "Box7",
+            "index": 9
+          },
+          {
+            "body": "Box7",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.5
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body3",
+        "tools": [
+          "Box7"
+        ],
+        "keep_tools": false
       }
     },
     {
@@ -786,7 +913,7 @@
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body5"
+          "Body4"
         ],
         "position": [
           -76.60000000000002,
@@ -808,7 +935,7 @@
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body5"
+          "Body4"
         ],
         "position": [
           66.60000000000002,
@@ -840,7 +967,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body5"
+          "Body4"
         ],
         "material": "Wood (reference)"
       }
@@ -951,6 +1078,14 @@
     {
       "command": "sketch.fillet",
       "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
         "a": "l3",
         "b": "l4",
         "radius": 2.0
@@ -971,130 +1106,193 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 42
+        "sketch": 45
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 42,
+        "sketch": 45,
         "direction": "positive",
         "operation": "new",
         "distance": 8
       }
     },
     {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Upright over wood (2)",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            -16,
-            0
-          ],
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            25
-          ],
-          [
-            -16,
-            25
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 44,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": 16.0
-      }
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 44
-      }
-    },
-    {
       "command": "model.edges",
       "params": {
-        "body": "Body7"
+        "body": "Body5"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body7"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "Body7"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body7"
+        "body": "Body5"
       }
     },
     {
       "command": "solid.chamfer",
       "params": {
-        "body": "Body7",
+        "body": "Body5",
         "edges": [
           {
-            "body": "Body7",
+            "body": "Body5",
+            "index": 0
+          },
+          {
+            "body": "Body5",
+            "index": 1
+          },
+          {
+            "body": "Body5",
+            "index": 2
+          },
+          {
+            "body": "Body5",
+            "index": 3
+          },
+          {
+            "body": "Body5",
+            "index": 4
+          },
+          {
+            "body": "Body5",
             "index": 5
           },
           {
-            "body": "Body7",
-            "index": 3
+            "body": "Body5",
+            "index": 6
+          },
+          {
+            "body": "Body5",
+            "index": 7
+          },
+          {
+            "body": "Body5",
+            "index": 8
+          },
+          {
+            "body": "Body5",
+            "index": 9
+          },
+          {
+            "body": "Body5",
+            "index": 10
+          },
+          {
+            "body": "Body5",
+            "index": 11
+          },
+          {
+            "body": "Body5",
+            "index": 12
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 16.0,
+        "width": 16.0,
+        "height": 25.0,
+        "operation": "new",
+        "corner": [
+          -16.0,
+          -8.0,
+          0.0
+        ],
+        "body_name": "Box3"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box3",
+        "edges": [
+          {
+            "body": "Box3",
+            "index": 4
+          },
+          {
+            "body": "Box3",
+            "index": 6
+          },
+          {
+            "body": "Box3",
+            "index": 8
+          },
+          {
+            "body": "Box3",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box3"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box3",
+        "edges": [
+          {
+            "body": "Box3",
+            "index": 1
+          },
+          {
+            "body": "Box3",
+            "index": 13
+          },
+          {
+            "body": "Box3",
+            "index": 14
+          },
+          {
+            "body": "Box3",
+            "index": 15
+          },
+          {
+            "body": "Box3",
+            "index": 16
+          },
+          {
+            "body": "Box3",
+            "index": 17
+          },
+          {
+            "body": "Box3",
+            "index": 18
+          },
+          {
+            "body": "Box3",
+            "index": 19
           }
         ],
         "tangent_chain": false,
@@ -1105,9 +1303,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body6",
+        "target": "Body5",
         "tools": [
-          "Body7"
+          "Box3"
         ],
         "keep_tools": false
       }
@@ -1118,22 +1316,69 @@
         "length": 2.0,
         "width": 4.0,
         "height": 14.0,
-        "operation": "join",
+        "operation": "new",
         "corner": [
           -16.0,
           -1.0,
           -20.0
         ],
-        "targets": [
-          "Body6"
-        ]
+        "body_name": "Box7"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box7"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box7"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box7",
+        "edges": [
+          {
+            "body": "Box7",
+            "index": 3
+          },
+          {
+            "body": "Box7",
+            "index": 4
+          },
+          {
+            "body": "Box7",
+            "index": 5
+          },
+          {
+            "body": "Box7",
+            "index": 6
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.5
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body5",
+        "tools": [
+          "Box7"
+        ],
+        "keep_tools": false
       }
     },
     {
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body6"
+          "Body5"
         ],
         "position": [
           -8.0,
@@ -1155,7 +1400,7 @@
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body6"
+          "Body5"
         ],
         "position": [
           34.0,
@@ -1177,7 +1422,7 @@
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body6"
+          "Body5"
         ],
         "position": [
           -8.0,
@@ -1209,7 +1454,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body6"
+          "Body5"
         ],
         "material": "PETG guide stop prototype"
       }
@@ -1233,7 +1478,7 @@
       "command": "component.create",
       "params": {
         "name": "MFTWoodFenceStop",
-        "parent": 52,
+        "parent": 58,
         "activate": true
       }
     },
@@ -1265,7 +1510,7 @@
           -1.0
         ],
         "targets": [
-          "Body8"
+          "Body6"
         ]
       }
     },
@@ -1282,7 +1527,7 @@
         "axis": "Y",
         "operation": "cut",
         "targets": [
-          "Body8"
+          "Body6"
         ]
       }
     },
@@ -1302,7 +1547,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body8"
+          "Body6"
         ],
         "material": "PETG stop prototype"
       }
@@ -1310,14 +1555,14 @@
     {
       "command": "component.activate",
       "params": {
-        "component": 52
+        "component": 58
       }
     },
     {
       "command": "component.create",
       "params": {
         "name": "MFTWoodStopScrew",
-        "parent": 52,
+        "parent": 58,
         "activate": true
       }
     },
@@ -1375,7 +1620,7 @@
     {
       "command": "component.activate",
       "params": {
-        "component": 52
+        "component": 58
       }
     },
     {
@@ -1571,7 +1816,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 63,
+        "occurrence": 69,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1605,7 +1850,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 64,
+        "occurrence": 70,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1639,7 +1884,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 65,
+        "occurrence": 71,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1673,7 +1918,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 66,
+        "occurrence": 72,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1741,7 +1986,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 67,
+        "occurrence": 73,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1775,7 +2020,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 68,
+        "occurrence": 74,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1809,7 +2054,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 69,
+        "occurrence": 75,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1843,7 +2088,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 70,
+        "occurrence": 76,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1912,7 +2157,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 36,
+        "occurrence": 39,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1946,7 +2191,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 71,
+        "occurrence": 77,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -1980,7 +2225,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 72,
+        "occurrence": 78,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2014,7 +2259,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 73,
+        "occurrence": 79,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2048,7 +2293,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 74,
+        "occurrence": 80,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2082,7 +2327,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 41,
+        "occurrence": 44,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -2117,7 +2362,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 55,
+        "occurrence": 61,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2151,7 +2396,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 60,
+        "occurrence": 66,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2185,7 +2430,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 53,
+        "occurrence": 59,
         "capture": true,
         "move_grounded": true,
         "matrix": [
