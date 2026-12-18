@@ -166,3 +166,12 @@ The review branch is synchronized with DEV `817d6e96973021e77a83c81b9f8e920e36db
 The exact published review 6fa2c7fad7c9185bd857a75a51de05f442cdbba2 passed all nine full variants (50126391876). Actual front and rear mounting detail PNGs were reviewed. The current guide-side T silhouette is retained. The modeled upright overlaps the Festool side face vertically by 10.5, 7 and 3 mm at 6, 18 and 22 mm stock; at 6 mm the upright projects 8.5 mm above the guide. The two upright screw centers lie 6 mm from the low board end; the nominal 8+18 mm thickness stack requires a screw shorter than the stack with compatible head and pilot-hole proof. These are geometric review dimensions, not physical clearance, strength or safe-operation qualification. No screw length or further geometry was selected.
 
 DEV advanced to b4827a5838438a17915ad7d0708a1cd228eb3164 (Change 0209), causing an index/plan conflict. Synchronize the temporary review branch with exact DEV and preserve all 25 model-local blobs and the focused work request byte-for-byte. No geometry change or permanent model integration; keep the draft review open.
+
+
+## Thirteenth owner correction — keep the horizontal arm flush
+
+The installed view shows the horizontal arm and registration lip 3 mm above the low wood. The owner wants this surface flat for the guide and workpiece. Only the upright guide stop may project above the wood.
+
+Set the horizontal arm top to Z=0 relative to the wood top. Remove the over-wood top lip entirely; retain the end-registration lip below the top, the 8 mm plate, four R2 corners, two 1 mm upright chamfers and existing three countersunk screw centers. The upright retains its 25 mm projection and X=321.9 mm guide datum. Do not cut a recess into the wood or move the boards.
+
+The arm remains 20 mm high, with its bottom at Z=-20. The independent volume is reduced by 44 × 3 × 8 + 16 × 3 × 3 = 1200 mm³, to 14107.688642225 mm³. Retain the overall envelope, seating face and end lip. The horizontal arm has an upward planar face at the wood top, extending from local X=0 to X=42 before the outer R2 corner, with area 336 mm². Verify this face and the unchanged guide overlap and complete interference at the three stock heights. The nine full candidate targets and TEST publication remain required. Actual screw fit, guide loading and saw passage remain physical checks.
