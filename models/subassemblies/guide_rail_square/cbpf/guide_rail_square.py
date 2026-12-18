@@ -10,7 +10,6 @@ from materials import ALUMINIUM
 # Two downward male keys run in open-ended female slots.
 # The straight neck and rounded shoulders follow the acrylic clamp design.
 GUIDE_ANGLE_DEG = 3
-GUIDE_CENTER_Y_MM = -45
 GUIDE_STATIONS_X_MM = (-65, -27)
 GUIDE_MOUTH_WIDTH_MM = 12
 GUIDE_DEPTH_MM = 5
@@ -27,14 +26,15 @@ JAW_BOTTOM_CLEARANCE_MM = 0.25
 RAIL_SHIFT_X_MM = 0.25
 BASE_LEFT_X_MM = -90
 BASE_RIGHT_X_MM = 100
-BASE_LENGTH_MM = 90
+BASE_LENGTH_MM = 80
+GUIDE_CENTER_Y_MM = -BASE_LENGTH_MM / 2
 BASE_THICKNESS_MM = 12
 JAW_WIDTH_MM = 86
 JAW_LENGTH_MM = BASE_LENGTH_MM
 JAW_THICKNESS_MM = 12
 JAW_CENTER_Y_MM = GUIDE_CENTER_Y_MM
 JAW_KEY_LENGTH_MM = JAW_LENGTH_MM - 6
-EDGE_CHAMFER_MM = 2
+EDGE_CHAMFER_MM = 1
 
 # The rectangular locator bears on the left lip of the rail slot.
 # Catalog section opening X=51.969..60.397, before the rail shift.
@@ -128,7 +128,7 @@ class GuideRailSquareBase:
         locator = Box(
             LOCATOR_WIDTH_MM, LOCATOR_LENGTH_MM, LOCATOR_HEIGHT_MM + 1,
             anchor=Anchor.BOTTOM,
-        ).at(
+        ).chamfer(EDGE_CHAMFER_MM, edges=Edges.VERTICAL).at(
             x=LOCATOR_LEFT_X_MM + LOCATOR_WIDTH_MM / 2,
             y=GUIDE_CENTER_Y_MM, z=-1,
         )
