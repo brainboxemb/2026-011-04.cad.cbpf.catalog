@@ -104,11 +104,14 @@ The workflow uses straightforward module commands, not inline programs.
 
 After this workflow reaches MAIN, the repository owner can open **Actions →
 Prepare CAD model release → Run workflow**, select branch `main`, and enter
-the model owner ID and intended numeric version (for example
-`simple-mft-assembly` and `1.0.0`). Download the ZIP from the completed
-run's artifacts. This is a preview, not a production release: the ZIP
-uses version `1.0.0-exp.1` and includes the source, public CAD files,
-component files, verification evidence and manifest.
+the public target ID and intended numeric version (for example
+`mft-rail-corner-bracket` and `1.0.0`). Keep selection set to `target`
+to release just that part. Download the ZIP from the completed run.
+The preview uses version `1.0.0-exp.1`. It includes the selected target's
+CAD files, required generated inputs, source closure and full evidence.
+Choose `family` explicitly with an owner ID to prepare the existing
+complete family package instead. Family contents are not individually
+versioned releases.
 
 The workflow automatically selects the exact current MAIN source and its
 matching generated MAIN scope. If MAIN changes or the generated scope
@@ -124,7 +127,7 @@ The workflow has read-only repository permissions. It never writes
 
 ## Publish a model release
 
-After the production workflow reaches MAIN, open **Actions → Release CAD model → Run workflow** on branch `main`. Enter the model owner ID and numeric version, and select the confirmation checkbox. The read-only job validates the exact MAIN source and generated files. The separate write job rechecks the same pair and appends the immutable package to `release/models/<owner>/<version>/`. The first accepted request creates the generated branch. The run summary links to the exact release commit. An identical request is a no-op; a changed package at an existing version is refused.
+After the production workflow reaches MAIN, open **Actions → Release CAD model → Run workflow** on branch `main`. Enter the same target or family ID, selection and numeric version, and select the confirmation checkbox. The read-only job validates the exact MAIN source and generated files. The separate write job rechecks the same pair and appends the immutable package to `release/models/<release-id>/<version>/`. The first accepted request creates the generated branch. The run summary links to the exact release commit. An identical request is a no-op; a changed package at an existing version is refused. When an owner ID also identifies a public target, family and target packages cannot use that same ID and version with different contents.
 
 The repository owner must choose the model and version. Do not release a model on an ordinary build or promotion. The model and software license scopes are described in [LICENSE.md](../LICENSE.md). Existing packages are never modified to apply a later license notice.
 

@@ -12,7 +12,7 @@ from .release_preview import resolve_main, require_unchanged
 
 
 def publish_selected_release(*, repo: Path, expected_main: str, expected_build: str,
-                             owner_id: str, version: str) -> str:
+                             owner_id: str, version: str, selection: str = "family") -> str:
     """Publish an explicitly selected exact stable pair after full validation.
 
     This function is not an authorization interface. The trusted MAIN workflow
@@ -27,7 +27,7 @@ def publish_selected_release(*, repo: Path, expected_main: str, expected_build: 
         package = assemble_main_release(
             repo=repo, source_sha=source, build_sha=build,
             owner_id=owner_id, version=version, output=Path(tmp).resolve(),
-            channel="stable",
+            channel="stable", selection=selection,
         )
         return append_release(
             repo=repo, package=package,
@@ -36,7 +36,7 @@ def publish_selected_release(*, repo: Path, expected_main: str, expected_build: 
 
 
 def prepare_selected_release(*, repo: Path, expected_main: str,
-                             owner_id: str, version: str) -> dict:
+                             owner_id: str, version: str, selection: str = "family") -> dict:
     """Validate a stable package without publishing or writing a Git ref."""
     require_version(version, "stable")
     repo = repo.resolve()
@@ -45,18 +45,19 @@ def prepare_selected_release(*, repo: Path, expected_main: str,
         assemble_main_release(
             repo=repo, source_sha=source, build_sha=build,
             owner_id=owner_id, version=version, output=Path(tmp).resolve(),
-            channel="stable",
+            channel="stable", selection=selection,
         )
         require_unchanged(repo, source, tree)
     return {"source_sha": source, "build_sha": build, "owner": owner_id,
-            "version": version}
+            "version": version, "selection": selection}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--expected-main", required=True)
-    parser.add_argument("--owner", required=True)
+    parser.add_argument("--owner", required=True, help="Release target or family ID")
+    parser.add_argument("--selection", choices=("target", "family"), default="family")
     parser.add_argument("--version", required=True)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--prepare", action="store_true")
@@ -64,7 +65,7 @@ def main(argv=None):
     parser.add_argument("--expected-build")
     args = parser.parse_args(argv)
     common = dict(repo=args.repo, expected_main=args.expected_main,
-                  owner_id=args.owner, version=args.version)
+                  owner_id=args.owner, version=args.version, selection=args.selection)
     if args.prepare:
         if args.expected_build is not None:
             parser.error("--expected-build is only accepted with --publish")
