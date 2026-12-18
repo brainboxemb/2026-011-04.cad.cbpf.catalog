@@ -14,16 +14,15 @@ import mft_dimensions as d
 class SimpleMFTAssembly:
     """Install the mechanical groups at the worktop underside datum."""
 
-    worktop_thickness_mm = 18
     guide_rail_length_mm = 800
 
     def build(self):
         MFTWorkSurfaceAssembly.instance(
-            name="Work surface", worktop_thickness_mm=self.worktop_thickness_mm,
+            name="Work surface", worktop_thickness_mm=d.WORKTOP_THICKNESS_MM,
         ).at()
         MFTSupportFrameAssembly.instance(name="Support frame").at()
         MFTFenceAssembly.instance(
-            name="Fence", worktop_thickness_mm=self.worktop_thickness_mm,
+            name="Fence", worktop_thickness_mm=d.WORKTOP_THICKNESS_MM,
         ).at(x=d.FENCE_START_X_MM, y=d.FENCE_EDGE_Y_MM)
         self._guide()
         self._bench_dog()
@@ -35,14 +34,14 @@ class SimpleMFTAssembly:
             profile=GuideRailProfile.FESTOOL,
             length_mm=self.guide_rail_length_mm,
         ).at(x=d.GUIDE_CENTER_X_MM - d.FESTOOL_WIDTH_MM / 2,
-             z=self.worktop_thickness_mm+d.GUIDE_FENCE_LIFT_MM)
+             z=d.WORKTOP_THICKNESS_MM + d.GUIDE_FENCE_LIFT_MM)
 
     def _bench_dog(self):
         """Seat the installed dog at grid column +4, row -3."""
         # Nominal installed fit, not a simulation of elastic deformation.
         FlexBenchDog.instance(name="Bench dog", installed=1).at(
             x=4 * d.DOG_PITCH_MM, y=-3 * d.DOG_PITCH_MM,
-            z=self.worktop_thickness_mm,
+            z=d.WORKTOP_THICKNESS_MM,
         )
 
 
