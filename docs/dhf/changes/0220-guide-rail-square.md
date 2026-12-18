@@ -104,3 +104,7 @@ The maintainer rejected the plain trapezoidal section and requested the finish u
 | R6 | Preserve source reuse, separate print targets and S159 pin. No change to existing permanent models. |
 
 Revision 2 passed 354 software tests and four CAD targets in run 50352059814 (CAD 4.91 s); visual rejection supersedes that geometry. Revision 3 remains a prototype pending visual and physical review.
+
+## Revision 4 — 80 mm length and XY corner finish
+
+The maintainer requests 80 mm equal plate length and small chamfers on the plan-view corners, including the locator. Keep the 190/86 mm widths, thicknesses, rounded dovetail section, 3° guide direction and 20 mm stroke unchanged. Reduce both plates and the full-length rectangular locator from 90 to 80 mm. Use a uniform 1 mm chamfer on their four vertical corner edges; the middle rail contact and workpiece datum remain straight. The locator retains its full 80 mm nominal bounding length. The oblique keys retain their 3 mm nominal end relief, becoming 74 mm long. Do not modify the rounded cross-section of the dovetails or bevel their functional flanks. Recompute the independent nominal and edited bounds and analytical volumes; require the existing four full CAD checks and TEST publication. Revision 3 CAD and review package passed in run 50354775457. Physical fit and retention remain open.
