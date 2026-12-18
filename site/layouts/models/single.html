@@ -142,7 +142,7 @@
         {{ else if eq (index . "preview") "reused" }}
           <p>Reused CAD preview: only presentation changed. The CAD build and verification passed at source <code>{{ index $build "built_source_sha" }}</code>; they were not repeated.</p>
           {{ with index . "reused_from" }}
-            {{ with index . "run" }}<p><a href="https://github.com/{{ $repo }}/actions/runs/{{ index . "id" }}/attempts/{{ index . "attempt" }}">Original CAD build and verification</a></p>{{ end }}
+            {{ with index . "run" }}<p><a href="https://github.com/{{ $repo }}/actions/runs/{{ int (index . "id") }}/attempts/{{ int (index . "attempt") }}">Original CAD build and verification</a></p>{{ end }}
           {{ end }}
         {{ else if eq (index . "preview") "unavailable" }}
           <p>No model preview has been generated for this variant.</p>

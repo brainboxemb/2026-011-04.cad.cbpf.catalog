@@ -64,6 +64,7 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn("blob/%s/%s/", page)
         self.assertIn("site.Params.buildRef", page)
         self.assertIn("View STL on GitHub", page)
+        self.assertIn('/actions/runs/{{ int (index . "id") }}/attempts/{{ int (index . "attempt") }}">Original CAD build and verification', page)
         self.assertIn("cad-drawings-panel", page)
         self.assertIn("Drawing sheet", page)
         self.assertIn("Download PDF", page)
