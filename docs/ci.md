@@ -55,8 +55,13 @@ on publication and never runs Pages. DEV builds can be superseded, but
 qualifications of different immutable SHAs remain independent. MAIN promotion
 can reuse complete independent DEV evidence. Exact-source evidence has
 priority. An earlier ancestor is eligible only when Git proves that changes
-are confined to numbered change reports, their Markdown index or the ignored
-work request in root `build.yml`. The promotion receipt identifies the new
+are confined to numbered change reports, their Markdown index, the ignored
+work request in root `build.yml`, or isolated modifications of existing Pages
+Python sources/tests, site content Markdown and the CI manual/live plan.
+For the latter, the current clean target tree and normal dependency selection
+must show no affected CAD owners and only Pages (or documentation). Added,
+deleted, executable or symlinked Pages paths, workflow/configuration changes
+and unfamiliar inputs remain ineligible. The promotion receipt identifies the new
 source; the retained full plan and results keep their original source.
 The same check is repeated before MAIN publication. The full archive is staged
 outside the CAD build scope and installed only after the stable baseline succeeds.
@@ -203,7 +208,8 @@ replay, use the historical checkout and its own runner instead.
 
 Qualification reuse requires a completed full verification scope and the
 complete selected Python test inventory. The model check report must contain
-a passed result and at least one SolidCraft parameter edit for each selected test. Explicit
+a passed result and either a real SolidCraft parameter edit or, for a fixed
+product, an explicit saved nominal observation for each selected test. Explicit
 test groups must match the checked-out owner configuration and build plan.
 A missing or inconsistent report falls back to fresh full verification.
 A shared assembly report may list results in SolidCraft parameter-edit order.
