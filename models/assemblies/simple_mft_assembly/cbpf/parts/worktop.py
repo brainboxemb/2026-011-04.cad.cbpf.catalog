@@ -2,4 +2,4 @@
 from simple_mft import SimpleMFT
 from mft_materials import MDF
 
-model = SimpleMFT.with_material(MDF)(width_mm=805, depth_mm=555, thickness_mm=18, hole_pitch_mm=76)
+SimpleMFT.with_material(MDF)(width_mm=805, depth_mm=555, thickness_mm=18, hole_pitch_mm=76)
