@@ -259,3 +259,4 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Expose only useful BusPrint document inputs | [0217-busprint-product-inputs.md](0217-busprint-product-inputs.md) |
 | Reuse linked STEP comparisons after independent profile checks | [0218-profile-aware-reference-reuse.md](0218-profile-aware-reference-reuse.md) |
+| Release a selected CAD part independently | [0219-individual-target-release.md](0219-individual-target-release.md) |

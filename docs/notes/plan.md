@@ -23,6 +23,8 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
+- #578 / Change 0219: allow independent release of an existing public CAD target, including an assembly-local part. Preserve source ownership, exact proof and explicit complete family packaging. No new CAD design or general optimization.
+
 - #559: the fixed worktop, HUB75 panel, installed MFT stock and BusPrint input changes (0212, 0214, 0216, 0217) are accepted on MAIN. The general product parameter audit is parked at maintainer request. Preserve useful user adjustments; do not change another model without a concrete product requirement. BusPrint input selection remains individually reviewable.
 
 - #10: Changes 0211, 0215 and 0218 are accepted on MAIN. Further performance work and scheduling changes are parked unless a specific release-blocking defect is demonstrated. Do not initiate additional qualification solely to measure speed.
