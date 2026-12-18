@@ -13,7 +13,8 @@ import re
 import subprocess
 import tempfile
 
-from .release import GitSnapshot, ReleaseError, _git, file_inventory, require_version
+from .release import (GitSnapshot, ReleaseError, _git, file_inventory, require_version,
+                      validate_release_selection)
 
 
 RELEASE_BRANCH = "release"
@@ -65,6 +66,7 @@ def _package_identity(manifest: dict) -> tuple[str, str]:
     if not isinstance(version, str):
         raise ReleaseError("invalid stable release version")
     require_version(version, "stable")
+    validate_release_selection(manifest)
     return owner, version
 
 

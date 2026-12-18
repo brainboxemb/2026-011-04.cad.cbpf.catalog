@@ -6,9 +6,15 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: Model owner ID
+        description: Public CAD target ID (or owner ID for a family package)
         required: true
         type: string
+      selection:
+        description: Release one target or the complete model family
+        required: true
+        type: choice
+        options: [target, family]
+        default: target
       version:
         description: Stable version (major.minor.patch)
         required: true
@@ -54,6 +60,7 @@ jobs:
         env:
           PYTHONPATH: modules/ci/src:modules/build/src
           MODEL_OWNER: ${{ inputs.model }}
+          RELEASE_SELECTION: ${{ inputs.selection }}
           RELEASE_VERSION: ${{ inputs.version }}
           MAIN_SHA: ${{ github.sha }}
         run: python -m cad_model_ci.release_workflow preflight
@@ -88,6 +95,7 @@ jobs:
         env:
           PYTHONPATH: modules/ci/src:modules/build/src
           MODEL_OWNER: ${{ inputs.model }}
+          RELEASE_SELECTION: ${{ inputs.selection }}
           RELEASE_VERSION: ${{ inputs.version }}
           MAIN_SHA: ${{ github.sha }}
           SELECTED_SOURCE: ${{ needs.preflight.outputs.source }}
@@ -122,6 +130,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: modules/ci/src:modules/build/src
           MODEL_OWNER: ${{ inputs.model }}
+          RELEASE_SELECTION: ${{ inputs.selection }}
           RELEASE_VERSION: ${{ inputs.version }}
           MAIN_SHA: ${{ github.sha }}
           EXPECTED_RELEASE: ${{ needs.publish.outputs.commit }}

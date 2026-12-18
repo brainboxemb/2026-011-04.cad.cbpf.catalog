@@ -29,17 +29,30 @@ class ReleaseWorkflowTests(unittest.TestCase):
     def test_preflight_validates_identity_and_exports_exact_pair(self):
         with patch("cad_model_ci.release_workflow.prepare_selected_release",
                    return_value={"source_sha": self.main, "build_sha": self.build,
-                                 "owner": "box", "version": "1.0.0"}) as prepare:
+                                 "owner": "box", "version": "1.0.0",
+                                 "selection": "target"}) as prepare:
             run(self.root, "preflight", self.env)
             self.assertEqual((self.root / "output").read_text(),
                              f"source={self.main}\nbuild={self.build}\n")
             prepare.assert_called_once_with(repo=self.root, expected_main=self.main,
-                                            owner_id="box", version="1.0.0")
+                                            owner_id="box", version="1.0.0", selection="target")
             prepare.return_value["source_sha"] = self.release
             with self.assertRaisesRegex(ReleaseError, "selection differs"):
                 run(self.root, "preflight", self.env)
             self.assertEqual((self.root / "output").read_text(),
                              f"source={self.main}\nbuild={self.build}\n")
+
+    def test_explicit_family_selection_is_bound_to_preflight(self):
+        with patch("cad_model_ci.release_workflow.prepare_selected_release",
+                   return_value={"source_sha": self.main, "build_sha": self.build,
+                                 "owner": "box", "version": "1.0.0",
+                                 "selection": "family"}) as prepare:
+            run(self.root, "preflight", {**self.env, "RELEASE_SELECTION": "family"})
+            self.assertEqual(prepare.call_args.kwargs["selection"], "family")
+            with self.assertRaisesRegex(ReleaseError, "selection differs"):
+                run(self.root, "preflight", self.env)
+            with self.assertRaisesRegex(ReleaseError, "invalid release selection"):
+                run(self.root, "preflight", {**self.env, "RELEASE_SELECTION": "anything"})
 
     def test_publish_refuses_moved_source_before_writing(self):
         with patch("cad_model_ci.release_workflow.publish_selected_release") as publish:
@@ -55,7 +68,7 @@ class ReleaseWorkflowTests(unittest.TestCase):
             run(self.root, "publish", self.env)
             publish.assert_called_once_with(repo=self.root, expected_main=self.main,
                                             owner_id="box", version="1.0.0",
-                                            expected_build=self.build)
+                                            expected_build=self.build, selection="target")
             self.assertEqual((self.root / "output").read_text(), f"commit={self.release}\n")
             self.assertIn(f"/tree/{self.release}/models/box/1.0.0",
                           (self.root / "summary").read_text())

@@ -159,6 +159,32 @@ def file_inventory(root: Path, *, include_manifest=True) -> dict:
     }
 
 
+def validate_release_selection(manifest: dict) -> None:
+    """Check new target/family identity fields while preserving historical manifests."""
+    scope = manifest.get("release_scope")
+    if scope is None:
+        return
+    release_id = manifest.get("owner")
+    source_owner = manifest.get("source_owner")
+    public = manifest.get("public_variants")
+    components = manifest.get("component_variants")
+    owners = manifest.get("source_owners")
+    if (scope not in ("target", "family")
+            or not isinstance(source_owner, str)
+            or not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", source_owner)
+            or not isinstance(owners, list) or source_owner not in owners
+            or not isinstance(public, list) or not public
+            or not isinstance(components, list)
+            or any(not isinstance(item, str) for item in public + components)
+            or len(set(public + components)) != len(public + components)):
+        raise ReleaseError("invalid release selection manifest")
+    if scope == "target":
+        if manifest.get("release_target") != release_id or public != [release_id]:
+            raise ReleaseError("target release must identify exactly one public target")
+    elif source_owner != release_id or "release_target" in manifest:
+        raise ReleaseError("family release must identify its source owner")
+
+
 def verify_package_files(package: Path, source: GitSnapshot, build: GitSnapshot,
                          namespace: str) -> dict:
     """Compare every copied file with its original Git blob and manifest hash."""
@@ -169,6 +195,7 @@ def verify_package_files(package: Path, source: GitSnapshot, build: GitSnapshot,
             or manifest.get("build_commit") != build.revision
             or manifest.get("files") != actual):
         raise ReleaseError("release manifest differs from package inventory")
+    validate_release_selection(manifest)
     if manifest.get("licensing") != package_license_policy(package):
         raise ReleaseError("release license metadata differs from source policy")
     counts = {"source": 0, "build": 0, "evidence": 0}
@@ -279,10 +306,22 @@ def write_package(*, package, source, build, source_repo, project, models, owner
     if licensing is not None:
         rights = ("See source/LICENSE.md and source/LICENSE.policy.json for the scoped "
                   "design and software license terms. Third-party rights remain unchanged.")
+    target = metadata.get("release_scope") == "target"
+    primary = {row["id"] for row in public_rows
+               if (row["id"] == owner_id if target else row["owner"] == owner_id)}
+    selection_text = (
+        "This release contains one selected public CAD target. Other source files "
+        "and generated execution inputs are included only for reproduction. "
+        if target else
+        "This family package includes its public CAD outputs and component exports. "
+        "The included parts are not separately versioned by this package. "
+        if metadata.get("release_scope") == "family" else
+        "Build files are the original public CAD outputs, including component exports. "
+    )
     (package / "README.md").write_text(
         f"# {owner_id} — {version}\n\n{label}\n\n"
-        "The source tree contains the requested owner and all declared component owners. "
-        "Build files are the original public CAD outputs, including component exports. "
+        "The source tree contains the source owner and all declared component owners. "
+        + selection_text +
         "Internal qualification cases are evidence only. "
         "See manifest.json for toolchain, source and verification identities. "
         f"External pinned tools must be retrieved separately. {rights}\n",
@@ -292,8 +331,8 @@ def write_package(*, package, source, build, source_repo, project, models, owner
         "schema": 1, "channel": channel, "owner": owner_id, "version": version,
         "source_commit": source.revision, "build_commit": build.revision,
         "source_owners": sorted(model.id for model in models),
-        "public_variants": sorted(row["id"] for row in public_rows if row["owner"] == owner_id),
-        "component_variants": sorted(row["id"] for row in public_rows if row["owner"] != owner_id),
+        "public_variants": sorted(primary),
+        "component_variants": sorted(row["id"] for row in public_rows if row["id"] not in primary),
         "files": file_inventory(package, include_manifest=False),
         **metadata,
     }
