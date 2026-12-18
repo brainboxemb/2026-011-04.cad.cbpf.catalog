@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; separate candidate during Change 0216 promotion |
+| Status | Implemented on candidate branch; full family verification pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | Fix the purchased board interface in the saved documents; retain selected fabrication inputs |
 | Issues | [#559](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/559), original delivery [#467](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/467) |

@@ -38,4 +38,4 @@ remove 4.003968319 mm³ per end.
 
 The analytic volumes are independent of SolidCraft. The original
 50-segment OpenSCAD mesh volumes differ from exact circular geometry.
-Verify length edits 64→68→64 mm, save/reopen the 68 mm state, and check all moving bore and alignment-mark stations. From below, ray-pick the through marks and the independently calculated diamond and spherical relief depths. Visual review remains required.
+The only saved input is wood drill diameter. Verify 2.3→2.5→2.3 mm, save/reopen the 2.5 mm state, and check the fixed bore stations, 3.8→4.0→3.8 mm underside counterbores, volumes and alignment marks. From below, ray-pick the through marks and the independently calculated diamond and spherical relief depths. Visual review remains required.
