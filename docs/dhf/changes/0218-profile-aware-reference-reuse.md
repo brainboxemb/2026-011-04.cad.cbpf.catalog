@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Accepted on DEV; MAIN promotion #575 pending |
+| Status | Accepted on DEV and MAIN |
 | Author | ChatGPT, at maintainer request |
 | Decision | Allow existing linked-definition reuse only after independent profile coverage is established |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
@@ -69,6 +69,8 @@ through normal change control if those requirements fail.
 | Candidate #574 | 50328918657 | 354 build tests; 82 full cases | 409.45 s | 422.66 s |
 | Ordinary DEV | 50336252621 | 354 build tests; 82 baseline cases | 181.37 s | 195.03 s |
 | Independent DEV | 50336269801 | 354 build tests; 82 full cases | 366.59 s | 385.09 s |
+| Promotion #575 | 50339321394 | 764 software tests; 82 baseline cases with retained full proof | 134.14 s | 150.20 s |
+| Permanent MAIN | 50340349331 | 764 software tests; 82 baseline cases | 174.47 s | 187.07 s |
 
 Candidate source `883f91342dbd9206c9f9be94a5490a2a11b6194e`.
 DEV source `001036468dafdfe8b889c8f97b770cac51ccdce8`.
@@ -84,10 +86,18 @@ operation times on different runners. Overall build time did not show a
 controlled improvement. The full candidate took longer than the previous
 promotion; do not infer a wall-clock saving.
 
+MAIN source `3aed623954df7633bd52737d478df59efd53d81e` passed
+the permanent build. The generated MAIN plan identifies that exact source
+for all 79 public variants. Renderer 50341305177 and trusted publication
+50341506660 passed; website publication commit
+`0613506a12b8a743dc1172d974b0ed79c189ebe0`.
+The promotion retained independent full DEV evidence rather than
+relabeling the baseline run as full.
+
 ## Open questions
 
 - [x] Full candidate and independent DEV gates passed.
-- [ ] MAIN promotion #575, permanent build and publication.
+- [x] MAIN promotion #575, permanent build and publication.
 - [ ] Controlled overall performance improvement not established; no further benchmark requested.
 
 The maintainer has parked further general design and performance optimization.
