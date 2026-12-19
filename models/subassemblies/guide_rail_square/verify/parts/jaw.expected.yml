@@ -4,7 +4,23 @@ tolerance_mm3: 0.05
 unordered_bodies: true
 bodies:
   - closed: true
-    minimum: [-85.75, -80, -5]
-    maximum: [0.25, 0, 12.25]
+    minimum: [-85.907007868729,-80,-5]
+    maximum: [0.092992131271,0,12.25]
     volume_mm3: 88064.40626433211
-parameters: {}
+parameters:
+  width_mm: {unit: mm, value: 80}
+  jaw_width_mm: {unit: mm, value: 86}
+  guide_spacing_mm: {unit: mm, value: 38}
+edits:
+  - changes: {width_mm: 90, jaw_width_mm: 90, guide_spacing_mm: 40}
+    bodies:
+      - closed: true
+        minimum: [-89.907007868729,-90,-5]
+        maximum: [0.092992131271,0,12.25]
+        volume_mm3: 102560.79741074303
+  - changes: {width_mm: 80, jaw_width_mm: 86, guide_spacing_mm: 38}
+    bodies:
+      - closed: true
+        minimum: [-85.907007868729,-80,-5]
+        maximum: [0.092992131271,0,12.25]
+        volume_mm3: 88064.40626433211

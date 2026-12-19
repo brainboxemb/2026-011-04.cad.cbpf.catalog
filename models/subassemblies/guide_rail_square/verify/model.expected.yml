@@ -7,9 +7,9 @@ assembly:
     - label: "Square Base"
       definition: "GuideRailSquareBase"
       closed: true
-      minimum: [-90, -80, -12]
+      minimum: [-85.907007868729,-80,-12]
       maximum: [100, 0, 7.8]
-      volume_mm3: 155902.34348579537
+      volume_mm3: 152765.84421906146
       frame:
         origin: [0, 0, 0]
         x: [1, 0, 0]
@@ -18,8 +18,8 @@ assembly:
     - label: "Sliding Jaw"
       definition: "GuideRailSquareJaw"
       closed: true
-      minimum: [-85.75, -80, -5]
-      maximum: [0.25, 0, 12.25]
+      minimum: [-85.907007868729,-80,-5]
+      maximum: [0.092992131271,0,12.25]
       volume_mm3: 88064.40626433211
       frame:
         origin: [0, 0, 0]
@@ -39,17 +39,45 @@ assembly:
         z: [0, 0, 1]
   contacts: []
 parameters:
+  width_mm: {unit: mm, value: 80}
+  jaw_width_mm: {unit: mm, value: 86}
+  guide_spacing_mm: {unit: mm, value: 38}
+  rail_channel_offset_mm: {unit: mm, value: 50.063}
+  rail_slot_width_mm: {unit: mm, value: 8.428}
+  dovetail_clearance_mm: {unit: mm, value: 0.35}
   slide_travel_mm: {unit: mm, value: 0}
 edits:
+  - name: slide_travel_mm
+    value: -3
+    zero_counter_issue: brainboxemb/lib.py.cad.cbpf#494
+    placement_changes:
+      Sliding Jaw:
+        minimum: [-85.75,-77.004111395736,-5]
+        maximum: [0.25,2.995888604264,12.25]
+        origin: [0.157007868729,2.995888604264,0]
   - name: slide_travel_mm
     value: 20
     zero_counter_issue: brainboxemb/lib.py.cad.cbpf#494
     placement_changes:
       Sliding Jaw:
-        minimum: [-86.79671912485888, -99.97259069509147, -5]
-        maximum: [-0.7967191248588765, -19.972590695091476, 12.25]
-        origin: [-1.0467191248588765, -19.972590695091476, 0]
+        minimum: [-86.953726993588,-99.972590695091,-5]
+        maximum: [-0.953726993588,-19.972590695091,12.25]
+        origin: [-1.046719124859,-19.972590695091,0]
   - name: slide_travel_mm
     value: 0
     zero_counter_issue: brainboxemb/lib.py.cad.cbpf#494
+    placement_changes: {}
+  - changes: {width_mm: 90, jaw_width_mm: 90, guide_spacing_mm: 40}
+    placement_changes:
+      Square Base:
+        minimum: [-89.907007868729,-90,-12]
+        volume_mm3: 174951.1051248873
+      Sliding Jaw:
+        minimum: [-89.907007868729,-90,-5]
+        volume_mm3: 102560.79741074303
+      Reference Guide Rail:
+        minimum: [0.25, -90, 0]
+        maximum: [184.45, 210, 10.5]
+        origin: [0.25, 60, 0]
+  - changes: {width_mm: 80, jaw_width_mm: 86, guide_spacing_mm: 38}
     placement_changes: {}

@@ -4,7 +4,32 @@ tolerance_mm3: 0.05
 unordered_bodies: true
 bodies:
   - closed: true
-    minimum: [-90, -80, -12]
-    maximum: [100, 0, 7.8]
-    volume_mm3: 155902.34348579537
-parameters: {}
+    minimum: [-85.907007868729,-80,-12]
+    maximum: [100,0,7.8]
+    volume_mm3: 152765.84421906146
+parameters:
+  width_mm: {unit: mm, value: 80}
+  jaw_width_mm: {unit: mm, value: 86}
+  guide_spacing_mm: {unit: mm, value: 38}
+  rail_channel_offset_mm: {unit: mm, value: 50.063}
+  rail_slot_width_mm: {unit: mm, value: 8.428}
+  dovetail_clearance_mm: {unit: mm, value: 0.35}
+edits:
+  - changes: {width_mm: 90, jaw_width_mm: 90, guide_spacing_mm: 40}
+    bodies:
+      - closed: true
+        minimum: [-89.907007868729,-90,-12]
+        maximum: [100,0,7.8]
+        volume_mm3: 174951.1051248873
+  - changes: {rail_channel_offset_mm: 51.063, rail_slot_width_mm: 7.928, dovetail_clearance_mm: 0.4}
+    bodies:
+      - closed: true
+        minimum: [-89.907007868729,-90,-12]
+        maximum: [100.5,0,7.8]
+        volume_mm3: 174836.57310938014
+  - changes: {width_mm: 80, jaw_width_mm: 86, guide_spacing_mm: 38, rail_channel_offset_mm: 50.063, rail_slot_width_mm: 8.428, dovetail_clearance_mm: 0.35}
+    bodies:
+      - closed: true
+        minimum: [-85.907007868729,-80,-12]
+        maximum: [100,0,7.8]
+        volume_mm3: 152765.84421906146
