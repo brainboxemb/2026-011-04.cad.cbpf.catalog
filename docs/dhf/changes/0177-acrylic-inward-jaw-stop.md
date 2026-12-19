@@ -1,19 +1,65 @@
 # Change 0177 — Insert the acrylic jaws from inside and retain them
 
 | Field | Value |
+| --- | --- |
+| Status | Accepted WIP on DEV; later parked |
+
+## Objective
+
+Allow jaw insertion from inside while limiting outward withdrawal in the installed vertical clamp.
+
+## Previous situation and problem
+
+Previous jaws could withdraw outwards; inside insertion can use the installed wood as a travel limit.
+
+## Implemented changes
+
+Opened transverse sockets inward, added 1 mm lower stop lips and matching tooth notches; retained vertical bridge and two other variants, original dimensions and limits.
+
+## Verification method
+
+Five independent rounded configurations, sampled inward insertion, full wood/letter envelopes, directional capture and nominal overlap; full three-variant SolidCraft and saved edits.
+
+## Verification results
+
+Independent nominal rail/jaw volumes 3268.769188/2392.886040 mm³; nine sampled jaw and six bridge positions clear, ±0.5 mm X and +1 mm Z directional stops pass. Full 49531276098 passed 3 variants and 17 edits (107.93 s CAD / 122.04 s pipeline). Refreshed exact #487 CI 49533163722 and permanent DEV passed.
+
+## Deviations and limitations
+
+Continuous rounded insertion sweep, combined-motion capture and physical strength/fit unproven; slat end must be accessible. No final letter longitudinal lock.
+
+## Conclusion and acceptance
+
+Accepted via #487 at 953410c87d84f4149cab4e26a4ed48eadb77fa9d, WIP/Low.
+
+## Remaining work
+
+Later 0179 disables ordinary processing; retain source and independent results for future development.
+
+## Evidence
+
+Historical runs: [49531276098](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49531276098), [49533163722](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49533163722), [49533719962](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49533719962), [49533735250](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49533735250).
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/7abf4b3fa3f2c64b70378abcccb0f6e6a5fb5069/docs/dhf/changes/0177-acrylic-inward-jaw-stop.md) preserves all initial and revised requirements, owner decisions, detailed measurements, rejected alternatives and chronology. No historical tests were rerun.
+
+## Original acceptance contract
+
+The following initial conditions are historical, not new implementation instructions. Later accepted decisions supersede these where identified above; the immutable record retains every subsequent condition.
+
+| Field | Value |
 |---|---|
-| Status | WIP design candidate |
+| Status | Original proposal; see review above for actual acceptance |
 | Author | ChatGPT |
 | Decision | Maintainer request, 2026-12-15 |
 | Issue | #455 |
 | Base | DEV `112b9d725ca2e1ce76f32972611d4a018d4d1202` |
 | Dependencies | CBPF S159; Change 0174 vertical X bridge |
 
-## Summary
+### Summary
 
 Open the transverse sockets towards the inside of the frame. Retain each jaw against outward motion with a small lower stop lip. The wood limits inward travel once the assembled clamp is slid over the end of the slat. Keep the existing X bridge and the two other guide variants.
 
-## Problem and behaviour
+### Problem and behaviour
 
 | Current | Proposed |
 |---|---|
@@ -21,7 +67,7 @@ Open the transverse sockets towards the inside of the frame. Retain each jaw aga
 | Jaw insertion from outside | Insert from inside before installing wood |
 | Straight vertical bridge | Unchanged; insert before the jaws |
 
-## Requirements and verification
+### Requirements and verification
 
 | ID | Requirement and independent check |
 |---|---|
@@ -31,25 +77,17 @@ Open the transverse sockets towards the inside of the frame. Retain each jaw aga
 | R4 | Installed ±0.5 mm X motion must overlap wood or stop, respectively, and +1 mm Z motion must overlap the rail by >0.01 mm³. These are directional checks, not combined-motion locking or force proof. |
 | R5 | Retain the existing seven saved edits/reopens and unchanged top and longitudinal side variants. No tolerance changes. |
 
-## Out of scope
+### Out of scope
 
 Production strength, printed fit, final letter longitudinal locking, a solution for a slat without an accessible end.
 
-## Rollout
+### Rollout
 
 1. Check independent rounded geometry and edited states.
 2. Implement the existing public sketch cuts and all-edge fillets.
 3. Run all three owner variants. Inspect exported actual solids and assembly paths.
 4. Publish TEST after the current MFT review permits changing its rolling preview; review before DEV.
 
-## Risks and rollback
+### Risks and rollback
 
 The 1 mm lip is a prototype; its print strength remains unknown. End access is required for assembly. Keep the accepted DEV model unchanged until review. Revert the candidate if all-edge rounding or geometric capture fails.
-
-## Initial independent evidence
-
-Five rounded CadQuery 2.8 configurations (nominal, 6 mm wall, R0.15, 0.16 and 0.32 mm flank clearance) passed closure, zero nominal interference between five printed parts and wood, nine sampled inward jaw positions, six sampled bridge positions, full rectangular wood and letter envelopes, and directional capture at ±0.5 mm X and +1 mm Z. Nominal rail/jaw volumes 3268.769188/2392.886040 mm³. Continuous rounded jaw sweep and actual SolidCraft export evidence are not yet established. The earlier unrounded nominal study bounded the full 10.1 mm sweep. The free end of the wood must be accessible [TO CONFIRM].
-
-## DEV integration checkpoint
-
-The maintainer requested DEV integration on 2026-12-15. All three CAD variants passed full CI 49531276098 at 80244cbb6b3c8a83eba039c2cdd0511ab5e14242, including 17 parameter edits, with 107.93 s CAD build and verification and 122.04 s total pipeline. Refresh the branch on DEV a8d0a3cf6c4eb11a0a254717c63d622cbd709169, which includes the accepted MFT seam supports. Preserve all geometry and verification tolerances. The complete continuous rounded insertion sweep, combined-motion capture and physical fit remain open; the model stays WIP/Low. No MAIN promotion.

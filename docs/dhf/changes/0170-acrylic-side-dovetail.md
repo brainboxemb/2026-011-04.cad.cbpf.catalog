@@ -2,20 +2,66 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft geometry test candidate; not an integration candidate |
+| Status | Accepted WIP comparison variants on DEV; later parked |
+
+## Objective
+
+Compare side guides and a separate vertically inserted bridge against the existing top-guide clamp.
+
+## Previous situation and problem
+
+The top guide interrupted the braced support and required multiple drafted features; side guides change width and insertion direction.
+
+## Implemented changes
+
+Retained the existing top-guide variant and added longitudinal and Vertical Side Dovetail variants. The accepted vertical comparison has two linked hooked rails, a separate X bridge and two linked jaws with three integral deep teeth each; nominal width 70.4 mm, 56 mm rails, 54 mm jaws, 0.2 mm wood and 0.24 mm editable Y flank clearance. Provisional geometry experiments are preserved in the original record.
+
+## Verification method
+
+Independent CadQuery five-state studies with seven valid solids, 21 pair intersections, sampled assembly positions and continuous conservative jaw sweep; selected full SolidCraft verification of all three variants with saved edits and reopens.
+
+## Verification results
+
+Preview 49247429829 passed three nominal cases (23.29 s CAD / 39.13 s pipeline); TEST deployed. Full candidate 49249612500 passed 3/3 cases, 17 edits and 17 reopens (150.52 / 167.24 s), 66 Pages and 163 CI unit tests. Later exact head 49493090141 passed and #476 merged; ordinary and independent DEV passed.
+
+## Deviations and limitations
+
+Compound bridge loft and all-edge fillet experiments failed; later straight vertical bridge is a separate change. Independent sweep proof applies only to the stated geometry/configurations. Physical fit, preload, strength and combined-motion retention remain open. No general performance claim.
+
+## Conclusion and acceptance
+
+Accepted via #476 at 271a881f5d0e4058ebb2a4fa51d7aed7581fcf8d, WIP/Low; later changes 0174/0177 modify the vertical design and 0179 parks the owner.
+
+## Remaining work
+
+Retain historical rejected experiments; verify physical prototype and remaining retention before any production claim.
+
+## Evidence
+
+Historical runs: [49247429829](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49247429829), [49247596151](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49247596151), [49247836644](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49247836644), [49249612500](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49249612500), [49253736291](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49253736291), [49254660570](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49254660570), [49493090141](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49493090141), [49493818551](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49493818551), [49493832979](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49493832979).
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/7abf4b3fa3f2c64b70378abcccb0f6e6a5fb5069/docs/dhf/changes/0170-acrylic-side-dovetail.md) preserves all initial and revised requirements, owner decisions, detailed measurements, rejected alternatives and chronology. No historical tests were rerun.
+
+## Original acceptance contract
+
+The following initial conditions are historical, not new implementation instructions. Later accepted decisions supersede these where identified above; the immutable record retains every subsequent condition.
+
+| Field | Value |
+| --- | --- |
+| Status | Original proposal; see review above for actual acceptance |
 | Author | ChatGPT |
 | Decision | Maintainer requested a second variant on 2026-12-13 |
 | Issue | #455 |
 | Base | DEV 6c92a0cd4047f73980dadda2e08f66db3a7409d5 |
 | Dependencies | Change 0168, CBPF S159 |
 
-## Summary
+### Summary
 Keep the existing transverse top-guide model. Add a second design with one continuous guide entirely outside each side of the wooden slat. Compare the larger side rails and simpler jaw construction before selecting a design.
 
-## Problem
+### Problem
 The top guides interrupt the X-braced support and require multiple drafted features. A side guide can leave the top intact, but increases the overall width and changes the insertion direction.
 
-## Behaviour
+### Behaviour
 | Top guide | Side guide |
 | --- | --- |
 | 66.4 mm assembled width | 80.8 mm assembled width |
@@ -23,7 +69,7 @@ The top guides interrupt the X-braced support and require multiple drafted featu
 | Jaw moves across X | Jaw slides along Y |
 | Draft and feature repetitions | Constant-section extrusions |
 
-## Requirements and verification
+### Requirements and verification
 | ID | Requirement | Method and expected result |
 | --- | --- | --- |
 | R1 | Preserve the first variant. | Its existing ID, independent expectations and six saved edits must remain unchanged after the shared-source move. |
@@ -33,161 +79,14 @@ The top guides interrupt the X-braced support and require multiple drafted featu
 | R5 | Edit rail extension from 4 to 5 mm and restore it. | Frame 9352.532786180556 mm³, each jaw 3164.4 mm³ at 5 mm, correct bounds and both saved reopens. |
 | R6 | Sample longitudinal insertion. | At Y offsets 56,48,40,32,24,16,8,1,0 mm, the moving jaw must not intersect frame, wood, letter or opposite jaw. |
 
-## Out of scope
+### Out of scope
 Automatic selection of a preferred variant, production approval, longitudinal locking, material strength and all-edge rounding.
 
-## Rollout
+### Rollout
 1. Keep this prototype separate while Change 0168 passes catalog-wide checks.
 2. After top-guide acceptance, rebase or transfer the prototype to current DEV with its unique change record.
 3. Review source, run both variants and publish a TEST preview only after the maintainer requests comparison.
 4. Integrate the second variant only when its required checks pass.
 
-## Risks and rollback
+### Risks and rollback
 The rail adds mass and width. A constant-section key needs a separate longitudinal stop or lock. Independent nominal geometry does not prove a continuous collision-free sweep, printed fit or strength. Discard this branch if the design is rejected; it must not block the first variant.
-
-## Open questions
-- [ ] Owner: preferred insertion direction and locking method.
-- [ ] SolidCraft: verify both variants and rail extension edits.
-- [ ] Review duplicated construction methods before accepting the source.
-
-## Independent result
-Local CadQuery 2.8.0 execution reproduced both extension states. Each has five valid single solids, all ten pairwise intersections zero and all nine sampled longitudinal insertion positions free of interference against the frame, wood, letter and opposite jaw. At extension 4 mm the printed volume is 14793.4014587656 mm³ compared with 9207.689071357 mm³ for the three-key top guide (approximately 61% more). The figures are geometric volume, not print time or strength. The source prototype was previously prepared at af752ed16262b7afaef6f75aa899142b9850a8b1. No SolidCraft result for the side variant is claimed.
-
-
-### Compact extension diagnostics
-The same local CadQuery 2.8.0 reference also passed closure, ten pairwise intersections and nine insertion positions at extensions 2 and 3 mm. At 2 mm the assembled width is 76.8 mm, frame 7336.738803935678 mm³, each jaw 2840.4 mm³. At 3 mm the assembled width is 78.8 mm, frame 8008.67013135064 mm³, each jaw 2948.4 mm³. These are diagnostic geometry states only; retain 4 mm as the candidate default and 5 mm as the specified saved edit until rail thickness and locking are reviewed. At 4 mm the nominal material above and below the groove root is 0.6 mm. No mechanical load claim. The top-guide model is unchanged in design but moves to the shared module, so its parameter exposure and six edits must be reverified. The side-specific independent reference is stored under verify/reference. No review PR or publication is started on this branch while the first variant is undergoing full catalog checks.
-
-
-## First SolidCraft comparison candidate
-The top-guide S159 candidate passed all 64 catalog cases and is merged to DEV. The normal MAIN promotion is independent and remains the priority. Transfer the existing prototype to that DEV tree, retaining the exact S159 pin. Source comparison confirms that AcrylicLetterClamp, BaseClamp, ClampJaw, WoodenSlat, AcrylicCharacter and the drafted socket helper are unchanged apart from the module location and removal of the final selected root. The public top ID and all its six expected edits remain unchanged. S159's public Path2D, sketch extrusion, sketch and contour mirror, fillet and assembly contracts were reviewed. Side guide uses a constant section and straight symmetric extrusion, not a Draft feature. No new library capability is assumed. The family description now distinguishes the two alternatives. Run Pages, project inventory and focused full CAD tests of both variants. No TEST request or integration of the side branch until comparison and source review. The nominal 0.6 mm upper/lower groove-root wall is thin and the guide lacks a longitudinal lock; no strength or print-readiness assertion. Duplicated frame operations remain a source-review item before acceptance; do not refactor the proven geometry during the first comparison.
-
-
-## Raised rail comparison
-Initial exact head cd28d69517313e20dee9868710f7ba36fa585176 passed SolidCraft CI 49148859393: both models, top six edits/reopens and side two edits/reopens. CAD 28.67 s, pipeline 42.03 s. Side case 10.86 s. The owner has not chosen a final rail design. Improve the weak 0.6 mm nominal groove-root caps without adding width: raise only the exterior rail 2 mm and move the guide center up 1 mm. This retains 1.6 mm material above and below the groove root (before fillets), keeps the 4 mm width extension and 80.8 mm total assembled width, and preserves the letter support at Z13. The exterior rail reaches Z15. Local CadQuery 2.8.0 reproduced the earlier flat rail and passed independent closure, all ten pair intersections and nine insertion samples for the 2 mm rise at extensions 4 and 5 mm and for a diagnostic 1.5 mm rise at 4 mm. Nominal printed volume is 15365.270008485096 mm³, up 3.87% from the initial side guide. New SolidCraft result pending. The 2 mm rise is a provisional fixed construction dimension, not a new exposed parameter. Do not claim strength or physical fit. Keep no TEST request until the main delivery completes; no merge of this draft.
-Source review caught a shared-datum mistake in the first raised-rail revision: the jaw lip used the raised guide center for its height. Keep the lip tied to the wooden slat and acrylic support instead, matching the independently calculated Z16.2 underside and Z18.2 top. The initial candidate run may be superseded; require the corrected exact-head result.
-
-
-## Shared construction and TEST comparison
-The raised rail candidate 3d6ad8344f97b1cf0a1d892eb3dc01a6d5d3b17b passed both full CAD cases in CI 49149700499, including all six top-guide edits and two side-guide edits, and eight saved reopens. CAD 36.68 s, pipeline 47.91 s. The owner requested continued development. MAIN #475 is integrated and its permanent build passed; the generated MAIN page now includes the top guide. Consolidate only the identical X-brace openings and retaining-pad cuts into shared functions with explicit symbolic dimensions. Keep each variant's distinct stock and dovetail methods local to the component. Top brace station remains pitch/2, side brace station remains its own input. Preserve the existing cut extents and all expected files. Require both variants to pass the same geometry and edit checks after this refactor. Request complete rolling TEST inventory with all module tests and all active models because this adds a new public variant. No change to permanent branches or publication rules. The lock and physical strength remain open; the prototype is for visual comparison.
-
-
-## Rounded jaw comparison and independent retention research
-Exact shared-cut candidate 41259cda8fe4eb26e6912e1380e61dd1610c62ad passed full CI 49150169659, all 65 cases (489.03 s CAD; 500.33 s pipeline) and eight saved edits/reopens across both acrylic variants. The complete rolling TEST artifact published via 49151172004. The independent CAD diagnostics for raised rail widths 4 and 5 mm demonstrated an all-edge R0.2 jaw fillet (2891.225982716869 and 2999.191646422977 mm³; Z minimum 8.944151844011227). Test this simple public fillet on the side jaw only, using the existing assembly radius input; keep all old top-guide expectations and frame geometry. Expose existing top and side snapshot views on the variant pages for comparison. Focused full checks of both variants and Pages/inventory tests, with explicit TEST request; the durable DEV inventory plus both candidate variants describes the complete active set. No integration until this result and review. All-edge frame R0.2 fails independently; R0.1 and selected mouth R0.2 are diagnostic, not accepted replacements. S159's named cut selector does not establish a general symmetric free-sketch cutter rim selection.
-
-Continuous insertion proof: the sharp jaw's constant section swept from Y−56 to Y0 produces a 110 mm extrusion centered at Y−28. At raised widths 2/3/4/5 it intersects neither frame, wood, acrylic nor opposite jaw. The 2 mm raised rail groove root breaches the unraised top, and 3 mm puts the root on the rounded step. Retain 4 mm nominal and 5 mm edit. Measured direct free play is outward X 0.6 mm and inward X/up/down Z 0.2 mm. Two prospective mechanical stops were investigated independently: (a) 48 mm jaw with 3.5 mm fixed end cap and removable diameter 2 mm pin through a 2.1 mm bore; (b) preserve 54 mm jaws, extend only exterior rails by 3 mm at both ends, 62 mm overall length. The latter adds 300.2894311758064 mm³ to the nominal frame, with volume-balanced unions, frame 9876.759439660902 mm³. A fixed end at Y27.5 and removable pin at Y−28.5 leave 0.5 mm axial freedom each way; 0.51 mm motion intersects the appropriate stop. Complete continuous insertion sweep with pins removed is clear. The alternative full-stock join before fillet produced anomalous extra volume and is rejected. Neither locking concept is activated; owner must choose between added length and shorter lip, and physical strength and pin retention are untested. Exact research results are recorded in #476.
-
-## Final all-edge frame experiment
-The all-edge side jaw passed SolidCraft CI 49151444716 at 95ac5dad9d98dad3d1af33597bc279b9b8227eb3; both variants, all eight declared edits and saved reopens, 33.73 s CAD / 49.27 s pipeline. The side frame's earlier attempt at adding rounds to already rounded stock failed in CadQuery. Rebuilding the side frame from sharp stock and sharp X/pad/guide cuts, then applying one final R0.2 fillet, independently succeeds. At rail widths 4 and 5, frame 9568.360122086493 / 10464.291449507655 mm³; jaw reference unchanged from rounded candidate. Independent radius 0.15 mm at width 4 also passes, frame 9572.717879222082, jaw 2892.611621971813 mm³. All accepted configurations: five valid single solids, all ten pair overlaps zero, nine sampled insertions clear. Radius 0.25 mm produces positive frame/wood overlap 0.009314654008704194 mm³; explicitly reject that diagnostic, not a supported arbitrary radius. S159's LineTo/Close radius contract allows None for the unrounded shared opening. Keep top guide's earlier staged R0.2 untouched. Move the side frame fillet to the end and add radius 0.15 → 0.2 edit/reopen to the existing side tests. No tolerance changes. This is a new exact-head SolidCraft candidate; retain last successful TEST until checked.
-
-## Final all-edge side result and comparison presentation
-Exact head 6f04e9adc2a92833ba3c68a0fa546db0386331e4 passed SolidCraft CI 49151732078 (59.15 s CAD / 71.98 s pipeline). Both variants passed, top six edits/reopens and side four edits/reopens including radius 0.15 and restore 0.2. Thus final R0.2 frame and jaw rounding is demonstrated for the side variant, unlike the top guide. Independent continuous-sweep diagnostic for the final rounded jaw at both widths and the 0.15 radius: construct the same profile with longitudinal edges rounded, confirm the fully rounded jaw is contained in it, then extrude the envelope to 110 mm and translate Y−28. All four fixed-part intersection volumes are zero in all three accepted states. Add this to the reference script. Actual comparison images showed the old side view is longitudinal, and the top view cropped the wood ends. The stable content adapter deliberately does not inherit extra_views into variants; the prior root metadata did not render. Declare views within both variants and add an orthogonal end view (yaw 0); increase top distance to 140 to fit the slat. No renderer change. Consolidate current side verification requirements instead of keeping conflicting historical volumes in the model-local specification; earlier results remain in this change record and #476. No CAD construction or expected geometry change in this presentation revision. Run focused full checks and publish TEST again, then inspect actual rendered views and deployment before owner comparison.
-
-## Transverse side-key alternative (owner clarification)
-The maintainer clarified that the side connection was intended to meet in the YZ plane. Retain the successful longitudinal guide as a dovetail exercise, with its existing ID and exact geometry. Add a third WIP variant, Transverse Side Dovetail, for the new interpretation. Preserve the existing top and longitudinal variants and all ten saved-edit checks. The new connection uses three matching trapezoidal YZ sections at Y−20, 0 and +20. The female sockets are blind along X, from X34.2 to 37.2 on the right, and mirrored on the left. The profile is 8 mm wide at Z8.6 and 5.6 mm wide at Z13.4. The corresponding male key spans X34.4 to 37.9 before joining the jaw, with 7.4 mm width at Z8.8 and 5.2 mm at Z13.2. No taper in the insertion direction: the key enters from outside along X. Outward retention still requires a separate solution. The top support stays clear of guides. Use the existing raised rail stock and X/pad construction, keeping 56 mm frame length, 54 mm jaws, 80.8 mm total width and 2 mm lip overlap. The jaw lower edge is Z8, leaving 0.8 mm below the key before rounds. Independent initial Z8.4 trial failed all-edge jaw fillet and is rejected. One final R0.2 on frame and jaw works in the independent geometry with Z8. Verify five closed solids, same wood/letter, linked jaws, zero pairwise intersections, bounds tolerance 0.0001 mm and volume tolerance 0.05 mm³. Nominal frame 10258.579495697182 mm³ and each jaw 2914.124613467679 mm³; extension 5 mm frame 11154.510823111488 mm³ and each jaw 3022.0902771743445 mm³; radius 0.15 at extension 4 frame 10262.533751036704 mm³ and each jaw 2915.413640951632 mm³. Local CadQuery 2.8.0 passed all three states, ten zero pairwise overlaps and eight sampled insertion positions. Require saved edits extension 4→5→4, radius 0.2→0.15→0.2 and actual SolidCraft verification. Use S159 public YZ sketch, linear sketch pattern, directed extrusion, mirrored cut and final fillet. Add only this variant to the existing draft comparison, no permanent merge. The owner has not chosen a final geometry; no physical fit, load or outward locking claim.
-
-
-First exact candidate 42c4f89bed821091365e26d5b8e620a465f6c6bf failed CI 49154250528 during lowering of an applied pattern source. Both existing variants passed all ten edits/reopens. The ordinary detached straight trapezoid join repeat is outside the S159 public pattern boundary; this consumer is linked to CBPF #475. Do not introduce a zero-angle Draft or private command to disguise that limitation. The third variant has exactly three fixed physical connections, not an editable count. Author three ordinary independent single-profile key joins and one detached finite cut with three unpatterned closed contours per side, as documented in the public extrusion contract. No change to geometry or independent values. This is a fixed-count design preview, not acceptance of feature-pattern support. Separately, an independent conservative continuous swept envelope for 0–10 mm X insertion contains the fully rounded jaw in all three checked configurations and has zero overlap with frame, wood, letter or opposite jaw. Add the reproducible sweep to the reference.
-
-## Show all three connections in an exploded view
-The fixed-count transverse candidate b7ca21856107e30ed0040cb365e4f9747f9b3901 passed full focused CI 49154641819: all three CAD cases, 14 parameter edits and 14 saved reopens. CAD 134.66 s; pipeline 146.33 s. TEST publication 49154940394, Pages 49154992521 and deployment 49155067659 passed. All three family cards have green generation dots and WIP/Low. The assembled top and end views were inspected. The new sockets are mostly concealed, making the two side alternatives hard to distinguish visually.
-
-Add a named Exploded presentation to each completed assembly using S159's documented with_exploded_view, child and show_assembled operations. Use fixed visual offsets, not geometry parameters. The transverse and top jaws move outward by 35 mm along X. The longitudinal jaws move 65 mm in opposite Y directions, reflecting the actual insertion axis. Move the acrylic up 32 mm and wood down 20 mm. Keep the default assembled presentation and all physical component placements unchanged. Require all three cases and fourteen saved reopens to pass the same existing requirements. Add an exploded snapshot to each variant page; inspect actual images for separated parts, visible keys and sockets, correct direction and no cropping. No renderer change, new geometry, parameter, tolerance or mechanical acceptance. The displayed exploded configuration is not a collision-free assembly sequence or a mechanical simulation. Preserve the verified prior TEST if generation or visual review fails; no permanent integration requested.
-
-
-## Owner correction — expose the dovetail in the vertical side plane
-The owner rejected the blind side sockets shown in the assembled screenshot. The original top-guide plan profile must be turned into the vertical YZ plane. The male and female faces must interlock visibly, not be covered by an outer jaw wall. Keep the top and longitudinal variants unchanged. Replace the unaccepted third geometry while preserving its variant ID and earlier commits.
-
-| Requirement | Method and expected result |
-|---|---|
-| VZ-01 | Three top-open trapezoidal sockets at Y -20, 0 and +20. The 4 mm side extension spans X33.2–37.2, and the cutters traverse that extension. Female opening at Z15 is 4.8 mm wide; the floor at Z9.2 is 9.44 mm wide. |
-| VZ-02 | Three downward teeth on a single upper retaining lip. Male foot at Z9.4 is 8.8 mm wide, neck at Z15 is 4.32 mm wide. Maintain 0.2 mm nominal clearance at the inner X face and socket floor, 0.24 mm nominal lateral clearance at corresponding elevations. The outside faces are flush at X37.2. No covering vertical jaw wall. |
-| VZ-03 | Retain 56 mm frame, 54 mm jaws, 2 mm letter overlap, Z16.2 lip underside, 60 x 100 x 10 wood and existing acrylic placement. Assembled width falls from 80.8 to 74.4 mm. Use one final R0.2 on frame and jaw. |
-| VZ-04 | All five solids valid, no positive-volume intersections. Independent frame 9853.75038528328 mm³, each jaw 1468.0529150151315 mm³. Retain 0.0001 mm bounds and 0.05 mm³ volume tolerances. |
-| VZ-05 | At width extension 5 mm, frame 10501.905712696544 mm³, each jaw 1701.7103105896058 mm³, total width 76.4 mm. At extension 4 and R0.15, frame 9858.239500205764 mm³, each jaw 1469.550322932635 mm³. Edit and restore both parameters; all four saved reopens. |
-| VZ-06 | Independent continuous insertion envelope for X travel 0–10 mm contains the rounded jaw and has zero overlap with fixed parts. At +1 mm Z movement, the frame blocks the jaw (overlap >0.01 mm³), demonstrating a geometric undercut rather than a straight pin connection. Outward X travel remains unrestrained. |
-| VZ-07 | Both existing variants retain unchanged CAD and expected values. Check assembled side and exploded views of all three after successful TEST publication. No permanent integration requested. |
-
-The independent CadQuery 2.8.0 reference passed all three states, eight sampled insertion positions, the complete conservative envelope, and upward capture (15.318010095741187 / 19.515263074720497 / 15.883539638288914 mm³ at +1 mm). An initial sharp envelope missed small concave shoulder blends, so the final reference includes a 4.4 mm wide, 0.2 mm high collar around Z15; it contains the rounded geometry without overlap. This is not a strength or physical fit test. The actual SolidCraft candidate still needs verification. Author fixed teeth and cuts with documented S159 ordinary extrusions; no unsupported pattern or new library pin. Roll back via the previous draft commit if the new geometry cannot pass. All views are presentation only. The previous exploded candidate e39e5e3eca11bb357e40d79b3e22a839f6d5efa5 passed CI 49155942178, TEST publication 49156144989, Pages 49156198318 and deployment 49156289238.
-
-## Editable horizontal flank clearance
-Keep the nominal exposed YZ geometry, 74.4 mm width, fixed tooth count and R0.2 unchanged. Expose `dovetail_side_clearance_mm` only on the transverse assembly, default 0.24 mm, and pass it to the linked jaw. The neck and foot widths derive from this input; the socket and X/Z clearances remain fixed. This is not normal-to-flank clearance or a claim about a printed fit.
-
-| Requirement | Method and expected result |
-|---|---|
-| VZ-08 | At 4 mm rail extension and R0.2, edit 0.24→0.16→0.32→0.24 mm; save and reopen after each edit. At 0.16/0.32 mm each jaw volume is 1480.456115/1455.649715 mm³. Frame, acrylic, wood, bounds, linked jaws and existing tolerances remain unchanged. Preserve all earlier edits. |
-| VZ-09 | Independent assembly reference for both new clearance states: five valid single solids, all ten pair intersections zero, eight insertion samples against all fixed parts, continuous envelope containment and zero envelope overlap. At +1 mm Z, frame/jaw overlap >0.01 mm³. |
-
-Executed independent CadQuery 2.8.0 checks for 0.16, 0.24 and 0.32 mm at the nominal rail extension and radius passed all of VZ-09. Upward capture overlaps are 23.545052, 15.318010 and 7.367714 mm³ respectively. The 0.40 mm diagnostic does not meet the +1 mm capture witness and is not included in the edit cases. S159's model authoring guide, assembly and parameter records, Path2D, extrusion and fillet contracts and parameter/assembly examples were reviewed. Pass the symbolic parent input directly to the jaw; no new API or control flow. Run the existing full focused three-variant CAD, CI and Pages tests, now with 17 saved edits. Actual SolidCraft result pending. The existing owner-requested TEST comparison may publish the candidate through its normal policy. No integration or physical fit approval. Revert this draft change if the existing checks fail.
-
-## Owner correction — continuous flush side and acrylic retention
-The owner rejected the isolated tooth necks and ineffective lateral retention. Lower the third variant's exterior rail from Z15 to Z13.5. The continuous jaw starts at Z13.7 (0.2 mm above the rail), has an inside wall at X30.2 and a 2 mm overlapping lip with underside Z16.2. Keep the outside plane X37.2 flush with the frame and the three YZ dovetails exposed below the horizontal seam. The full-height tapered tooth avoids the short neck transition that failed the independent R0.2 jaw fillet. The nominal female mouth/floor widths become 4.8/8.24 mm; male width at the rail top/foot 4.32/7.6 mm. Only the transverse variant uses the lower rail; the shared stock helper retains its existing default for the longitudinal variant.
-
-| Requirement | Method and expected result |
-|---|---|
-| VZ-10 | The nominal frame reaches Z13.5, both jaw bottoms above the rail at Z13.7, and outer faces flush at X ±37.2. Preserve 56/54 mm lengths, acrylic datum and overall width 74.4 mm. |
-| VZ-11 | Five valid single solids and all ten zero overlaps at all five edited states. Frame/jaw volumes at nominal: 9500.549590/2223.909715 mm³; at extension 5: 10060.264917/2542.727378; at R0.15: 9504.794055/2225.183504; at clearance 0.16/0.32: jaw 2231.752915/2216.066515. Existing tolerances unchanged. |
-| VZ-12 | Independent eight X insertion samples and conservative continuous envelope clear all fixed components. At +1 mm jaw Z displacement, frame intersection >0.01 mm³. Acrylic at ±1 mm X and +1 mm Z must intersect corresponding fixed jaws by >0.01 mm³. |
-| VZ-13 | Verify all three CAD cases and seventeen saved edits/reopens. Inspect TEST side and exploded views. Keep previous two variants and nominal flank clearance unchanged. |
-
-Executed independent CadQuery 2.8.0 five-state checks passed. Nominal jaw upward capture 10.060180 mm³, acrylic lateral capture 56.668862 mm³ each side and upward capture 49.242525 mm³ per jaw. At clearance 0.16/0.32, upward jaw capture 15.575091/4.784904 mm³. The alternate rail rise 1 mm also passed nominal checks, but reduces the acrylic side-wall overlap to 1.8 mm rather than 2.3 mm. The original 0.2 mm short straight neck failed all-edge R0.2 in the continuous jaw; a straight tapered profile succeeded. No force or printed fit claim. The clearance-only revision 4ad00350 passed actual CI 49159421417 but is superseded by this geometry. The model uses the same documented S159 profile, extrusion, addition, parameter and fillet operations. Actual corrected SolidCraft verification and TEST visual review are pending. No permanent integration. If the new geometry fails, retain prior draft evidence and investigate; do not lower verification limits.
-
-## Owner correction — remove the lower exterior shoulder
-The top rail and jaw shared the same outer plane, but the rail projected 4 mm beyond each lower hook. Remove this shoulder. Use a straight 5 mm outer side wall, independent of the existing 3 mm roof and hook thickness. Cut the sockets 4 mm deep into that wall, retaining nominal 1 mm backing and the previous 3.8 mm tooth depth. Replace the transverse-only rail extension input with `side_wall_mm`. The external plane is X ±35.2 mm at both the hooks and upper jaw; total width 70.4 mm, down from 74.4 mm. Keep 0.2 mm seams, R0.2, the acrylic side walls and 2 mm lip overlap; keep both other variants unchanged.
-
-| Requirement | Method and expected result |
-|---|---|
-| VZ-14 | Straight full-height exterior, including lower hook, rail and jaw. Nominal outer planes X ±35.2 mm; at wall 6 mm X ±36.2 mm. Inspect generated end view and retain rounded edges. |
-| VZ-15 | At wall 5/6 mm, radius 0.2/0.15 mm, and flank clearance 0.16/0.24/0.32 mm in the five specified configurations, retain five valid solids, ten zero overlaps, eight insertion samples, conservative continuous sweep, and direct jaw/letter capture. Nominal frame/jaw 8865.608329/1737.978387 mm³; wall 6: 9751.723656/2056.796051; R0.15: 8869.743958/1739.222133; flank .16/.32 jaw 1745.821587/1730.135187. Existing tolerances unchanged. |
-| VZ-16 | Repeat full three-model SolidCraft checks with 17 saved edits/reopens and inspect exact TEST artifacts. No permanent integration. |
-
-Executed independent CadQuery 2.8.0 five-state tests passed, including containment and clearance of the complete insertion sweep. Nominal +1 mm jaw capture volume 10.060181 mm³. Nominal trials also passed at side walls 3 mm with 2 or 2.5 mm socket, 4 mm with 3 mm socket, and 7 mm with 4 mm socket; a 3 mm through-wall socket failed the final fillet. The selected 5 mm wall preserves the previous tooth depth without the external step. The previous screw-location research does not transfer to the narrower wall. Actual SolidCraft and visual review pending; no physical fit or strength claim.
-
-## Owner correction — extend vertical dovetails to half the slat height
-The full-height straight exterior candidate c0429a1e passed CI 49233682108 (all three CAD cases and 17 edits/reopens), TEST publication 49234151725, Pages 49234240078 and deployment 49234366363. The owner requests that the upper jaw tails reach down to about halfway through the slat height and that the middle element be made separate. This change addresses the deeper tails only; the precise separate-middle joint is a distinct follow-up. Keep both prior variants unchanged.
-
-The male foot is now at Z=wood_thickness_mm/2 (Z5 nominal), female floor 0.2 mm lower (Z4.8). Preserve the 0.4 flank slope, 4 mm X socket depth, 1 mm backing and 70.4 mm width. The female opening remains 4.8 mm at Z13.5 and broadens to 11.76 mm at Z4.8. The male foot is 11.12 mm wide at Z5. Lower the relief between the hooks to Z3.2, leaving 1.6 mm nominal material below each socket. This increases the continuous side wall height and may alter snap-fit stiffness; physical fitting is required. The shared relief helper retains its existing default for the other two variants.
-
-| Requirement | Method and expected result |
-|---|---|
-| VZ-17 | Foot reaches half the wood height; full-height outside faces remain flush, lip still overlaps the letter by 2 mm. No geometry change to other variants. |
-| VZ-18 | Retain five valid solids, ten zero overlaps, all eight insertion positions, conservative continuous sweep, acrylic X/Z and jaw Z capture at all five declared parameter states. Nominal frame/jaw 9357.876380/2206.806540 mm³; wall 6: 10283.991708/2649.176203; R0.15: 9361.894796/2208.343169; clearance .16/.32 jaw 2222.675340/2190.937740. Bounds and tolerances updated only for the intentional geometry, never relaxed. |
-| VZ-19 | All three full CAD cases, seventeen parameter edits/reopens and generated visual inspection. No integration. |
-
-Executed independent CadQuery 2.8.0 five-state tests passed, including containment and zero overlap of the full conservative insertion envelope. At nominal geometry, +1 mm jaw-Z interference increases from about 10.06 to 25.483147 mm³. This is a geometric witness, not a strength measurement. Relief height trials at Z2.5 and Z3.4 failed final R0.2, while Z2.3/2.7/3.2/3.6/3.8/4/4.2 succeeded in the frame-only check. Selected Z3.2 for 1.6 mm floor web and verified all five assembly states. Actual SolidCraft and visual review pending. Retain the current full CI policy until a separately reviewed preview policy exists; see #10. No screw lock carried over into the new geometry.
-
-### Deep-tail candidate correction
-Actual SolidCraft CI 49235079771 failed during initial generation of the transverse variant with the all-edge fillet corner-construction error. The other two cases and their ten saved edits passed. Logs do not identify the exact failing feature. The initial relief ended precisely at the Z3.2 transition into the vertical wood-grip land; this is a plausible corner issue, not a confirmed kernel diagnosis. Move the relief to Z3.8 (interior of the straight grip land), retaining the nominal R0.2 on all edges and every geometry/verification requirement. The deliberate floor web dimension becomes 1.0 mm; physical strength and snap-fit stiffness require later verification. Independent CadQuery 2.8.0 complete five-state checks, insertion envelope and capture witnesses passed again. New frame volumes: 9108.236205 mm³ nominal, 9986.351533 at wall 6, 9112.272148 at R0.15; jaws unchanged. No tolerance or fillet-radius reduction. Require actual SolidCraft verification before publication.
-
-## Removable center double dovetail
-Interpret the requested separate middle as one removable center key on each side. The two outer tails stay integral to each jaw. The center key has a lower dovetail fitting the existing frame socket, a waist at Z13.6 and an inverted upper dovetail fitting a new outward-facing jaw socket. All three outside faces and the key top remain flush. The inside wall and acrylic lip remain continuous behind the key. Mount the jaws along X first, then insert the keys along X. No hardware or claim of retention against outward X movement.
-
-Independent CadQuery 2.8.0 complete five-state checks passed: seven valid solids, 21 zero pair overlaps, eight jaw and key insertion positions, conservative continuous envelopes for both, and jaw/frame, jaw/key, key/frame and acrylic capture witnesses. At nominal geometry the frame/jaw/key volumes are 9108.236205/1835.677556/356.165710 mm³; wall 6: 9986.351533/2181.832559/450.103049; R0.15: 9112.272148/1837.105791/356.642160; flank .16/.32 jaw 1846.256756/1825.098357, key 364.185816/348.145604. The initial sharp key sweep missed 0.005424 mm³ at the rounded concave waist. The corrected conservative collar contains the entire key and has zero overlap with fixed parts in all five states. At +1 mm nominal jaw-Z displacement, frame intersection 16.988765 and key intersection 3.820756 mm³. Neither value measures load or retention force. The center key has no outward lock and its backing remains only 1 mm nominal. Actual SolidCraft verification and visual review pending.
-
-Use the existing explicit baseline build profile for the initial design preview only, retaining the exact same nominal geometry limits and all seventeen declared edit/reopen tests in the expectations. The full profile remains mandatory before accepting this design. No CI implementation, dependency or permanent branch changes; #10 tracks performance. Do not treat a green nominal preview as full acceptance.
-
-## Owner correction — separate the X bridge, not the middle side key
-The owner clarified on 2026-12-14 that the middle piece is the X-shaped connector spanning the wooden slat between the two side rails. The earlier removable center-key preview 2247f054 misunderstood this request and is superseded. Restore all three integral YZ tails in each jaw from the verified deep-tail source 2c4a91f2. Split the dark frame into two linked side rails and one separate bridge. Provisional joint choice: four plan (XY) dovetails in the 3 mm top deck, two at Y±10 per side, entering along Z. The bridge's nominal neck starts at X±23.8, ends at X±28.8, and widens from 6 to 9 mm. Nominal Y flank and X tip clearances are 0.2 mm, with 0.2 mm seam at the rail's inner edge. The original 70.4 mm width, deep YZ teeth at Z5 and 2 mm letter overlap remain unchanged. Assembly sequence: rails onto wood from the sides, bridge from above, acrylic, then retaining jaws from the sides. No additional center keys. Both other model variants unchanged.
-
-Actual independent CadQuery 2.8.0 study: five configurations, seven valid single solids and 21 zero-volume pair intersections each. Six sampled right-rail insertion positions relative to wood, six bridge insertion positions relative to rails and wood, six jaw insertion positions relative to installed fixed parts, all zero overlap. At +1 mm rail X displacement, nominal bridge/rail interference 3.935536 mm³; +1 mm bridge Z displacement intersects nominal acrylic by 290.572274 mm³. Nominal jaw/frame +1 mm Z witness 25.483147 mm³; letter +1 mm X/Z witnesses 56.668862/49.242525 mm³. Nominal rail/bridge/jaw volumes 3414.084915/2231.298010/2206.806540 mm³; wall 6 rail 3853.142579, jaw 2649.176203; R0.15 rail/bridge/jaw 3415.687980/2233.503351/2208.343169; flank .16/.32 jaw 2222.675340/2190.937740. The initial union of narrow tails introduced tiny shoulder faces and failed the bridge R0.2 fillet; replacing with a single continuous profile preserved R0.2 and passed the independent five-state checks. Sampled checks are not a physical force/retention proof. The reference additionally retains the conservative jaw insertion sweep assertion for execution; it was not rerun in this local split-bridge study. Actual SolidCraft preview and full saved edits are pending; baseline design preview only. Physical fit, bridge load capacity, longitudinal letter retention and outward jaw lock remain open.
-
-## Owner correction — side-oriented printing and reinforced lower web
-The owner intends to print the side pieces on their X-facing side, so a thin blind-pocket backing is unnecessary. Open the vertical dovetail sockets to the inner wood-facing plane, extend the male profiles to the full 5 mm wall thickness, and move material to the lower web. Keep X30.2 (0.2 mm nominal clearance to wood), Z5 foot, Z4.8 socket floor, 70.4 mm assembled width, separate X bridge and R0.2. Lower the relief from Z3.8 to Z1.8 for a 3.0 mm web. Omit the shallow inner grip ramp on this variant only: it intersects the through-socket transition and the all-edge fillet failed with it in the independent study. This changes contact/preload behavior; verify physical fitting separately. No strength or support-free printing claim.
-
-Pinned S159 model authoring guide and Path2D, sketch extrusion and fillet API records reviewed; existing component ownership and finite cut operations unchanged. The full-depth male profile meets the inside jaw wall without a tiny shoulder (4.6–4.9 mm tooth depths failed the independent final fillet, 5 mm succeeded). The independent CadQuery 2.8.0 nominal, wall 6 and R0.15 full assembly states passed all 21 pair intersections, eight assembly samples, conservative continuous jaw sweep and capture. Nominal jaw/frame +1 mm Z intersection 33.876114 mm³. At clearance 0.16 the 21 nominal intersections and eight samples were clear, but the conservative sweep overestimates overlap with the rail by 0.0025708 mm³; this is unresolved, do not relax TD-05. At clearance 0.32 the individual jaw volume and nominal rail/jaw overlap/capture were checked, but the full assembly sweep was not completed in this session. Frame/jaw volume at nominal 3580.831163/2446.095401 mm³; wall 6 4099.887008/2888.465065; R0.15 3583.105303/2447.629682; flank 0.16/0.32 each jaw 2466.975401/2425.215401. Preserve all seven declared saved-edit expectations and all original tolerance and insertion criteria. Actual SolidCraft baseline design preview pending; full acceptance and physical print checks remain open. No integration. The two previous variants are unchanged.
-
-## Through-socket verification follow-up
-The nominal preview d3b4a551 passed all three CAD cases (CI 49247429829, CAD 23.29 s, pipeline 39.13 s), with edit sequences explicitly deferred. TEST publication 49247596151, Pages 49247696579 and deployment 49247836644 succeeded. The generated images at build 3daa2e5f were inspected: the three sockets are through-cut, lower web is reinforced, and the separate bridge and straight exterior are retained.
-
-The previous coarse continuous sweep failed at 0.16 mm clearance because a uniform section extended the full tooth silhouette into the first approximately 0.007 mm at the rounded wood-facing rail edge. Eighteen additional near-home sampled translations were clear. Refine the independent verification envelope without changing the model or any tolerance: section the actual independently rounded jaw at X30.25 and at the middle of the wall, extrude the first section over X30.2–30.25 and the second from X30.25 to the outer face, and include a conservative lip box. Prove containment of the initial jaw in that union before extending all three prisms by 10 mm. This establishes containment over the complete translation interval; the extended union must still have zero intersection with all fixed parts. The separate CadQuery 2.8.0 study passed all five declared configurations, with zero uncovered jaw volume, zero envelope overlap, seven valid solids, 21 zero pair overlaps each, eight sampled rail/bridge/jaw assembly positions, and positive direct capture witnesses. At clearance 0.16/0.24/0.32 the +1 mm jaw-Z interference volumes are 51.585288/33.876114/16.566784 mm³. Nominal acrylic X capture is 61.755878 mm³ each side and upward capture 49.242525 mm³ per jaw. The other edited states retain the previous volume expectations. This is a geometric result, not a physical strength or fit claim. Full actual SolidCraft verification is now requested for the unchanged geometry, all seventeen parameter edits/reopens and all existing limits retained. No merge or physical approval.
-
-## Owner correction — compound bridge dovetails
-The owner requests a second dovetail profile along Z at the four bridge-to-rail joints. Keep the existing XY widening, but widen the upper YZ section by 0.45 mm per flank and move the upper end 1.2 mm inward across the 3 mm thickness. The rails close 0.4 mm in X per 1 mm bridge descent. This is a compound XY/YZ taper with an inclined XZ path, not two opposed XZ flanks. Keep five printed parts, straight exterior, through-cut outer tails, 3 mm web, 0.2 mm nominal wood gap and R0.2. No hardware. The original source e8a5bfbf passed full CI 49249612500 and deployment 49250418831, and remains the last fully verified design.
-
-Use the pinned S159 public two-section Loft operation for the bridge and socket tools. The section contours retain symbolic dimensions and existing linked occurrences. Read the model authoring guide, Loft, Path2D and fillet API records and Loft example. The exact independently rounded CadQuery 2.8.0 nominal and 6 mm wall configurations pass seven valid solids, 21 zero pair overlaps, eight sampled simultaneous rail/bridge positions, eight jaw positions, the proven continuous jaw sweep and the prior direct letter/jaw capture witnesses. At nominal, +1 mm rail X interference is 2.399332 mm³ and +1 mm bridge Z interference with the rail is 5.876273 mm³, before installing acrylic. Bridge lift also intersects acrylic by 287.539289 mm³. Nominal rail/bridge volumes 3616.527220/2072.229679 mm³; wall 6 rail 4135.583066 mm³. R0.15 independently generated valid rail/bridge geometry with volumes 3618.832813/2074.643773 mm³; remaining full independent assembly checks are not yet completed. No geometry/tolerance reduction. Updated independent expectations, sampled path and direct capture test. Full bridge-path continuity, strength, physical fit and actual SolidCraft loft/fillet behavior remain open. Request nominal baseline preview only; restore full verification and complete all five independent checks before acceptance. No merge.
-
-### Compound bridge fillet failure and planar crossing trial
-The first loft candidate 05501471 passed the full independent CadQuery assembly checks for all five specified states, including continuous jaw insertion. Actual SolidCraft preview 49253736291 failed. Downloaded exact artifact 16735091096 and inspected the transverse session: the side rail has already been loft-cut and rounded, bridge loft feature 22 succeeds, model.faces reports eight spline faces at the central diagonal transition, then request 76 (all 84 bridge edges, R0.2) returns SMLib fillet result is not a closed solid. This isolates the failure to the bridge, not a particular edge or proven root cause. The other two catalog cases pass. Do not remove the required fillet.
-
-Keep the same lower outline, double-dovetail ends, rail geometry, crossing tips and assembly path. Adjust only the upper diagonal-to-straight transition positions to keep the diagonals parallel between sections. This makes the intended central loft walls planar, instead of twisted ruled surfaces. Independent nominal and R0.15 full assembly checks pass, including all 21 pair intersections, eight sampled simultaneous rail/bridge positions and continuous jaw sweep. Bridge volumes 2045.680090 / 2048.031846 mm³; nominal bridge bounds, end capture (2.399332 mm³ X / 5.876273 mm³ Z at 1 mm motion), rail/jaw dimensions and all prior tolerances remain unchanged. Remaining edited states and exact SolidCraft preview pending. This is a geometric simplification, not a claim that SolidCraft has fixed the original failure. No permanent integration.
-
-All five independent planar-crossing configurations now pass the full assembly checks and continuous jaw sweep. Preview 49254660570 failed before SolidCraft construction because the frontend evaluated a length-times-length intermediate in the new diagonal expressions. Form the dimensionless ratios first and multiply the lengths by them. This is algebraically identical, with no numerical or geometry change. Retry the nominal preview. The earlier SolidCraft fillet failure remains unresolved until the corrected source executes.
