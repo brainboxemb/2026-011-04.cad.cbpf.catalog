@@ -289,7 +289,7 @@ flowchart LR
     E -- No --> K
 ```
 
-The existing post-merge path removes exact integrated heads. The scheduled
+The existing post-merge path and accepted DEV/EXP dispatches remove exact integrated heads. Both write jobs share one repository-wide queue; audit remains independent. The scheduled
 and authorized default-branch sweep also retires exact closed unmerged PR
 heads, preserving each original commit under an archive tag in the same
 atomic Git push. No-PR and advanced/reused heads require an explicit owner

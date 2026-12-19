@@ -86,6 +86,16 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(sweep(client, config=CONFIG), ("docs/done", "issue/rejected"))
         self.assertIn("issue/done", client.heads)
 
+    def test_integrated_only_sweep_retains_unmerged_work(self):
+        client = FakeClient()
+        self.assertEqual(sweep(client, config=CONFIG, archive_rejected=False),
+                         ("docs/done", "issue/done"))
+        self.assertIn("issue/rejected", client.heads)
+        self.assertFalse(client.archived)
+        self.assertEqual(sweep(client, config=CONFIG, archive_rejected=False), ())
+        self.assertEqual(sweep(client, config=CONFIG), ("issue/rejected",))
+        self.assertEqual(sweep(client, config=CONFIG), ())
+
     def test_open_base_is_protected(self):
         client = FakeClient()
         client.open_base.add("issue/rejected")

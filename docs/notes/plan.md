@@ -144,7 +144,7 @@ Unmerged historical PRs and issues are linked in #1.
 
 ## Independent Pages publication
 
-- #517 / Changes 0196 and 0226: the original exact-merged cleanup is accepted. Change 0226 adds recoverable retirement of closed PR branches and owner-selected no-PR or advanced heads. Complete DEV and MAIN acceptance before live retirement; verify branch counts and archived commits.
+- #517 / Changes 0196 and 0226: the original exact-merged cleanup is accepted. Change 0226 adds recoverable retirement of closed PR branches and owner-selected no-PR or advanced heads. Change 0226 is accepted on MAIN: 80 to 10 branches, all 69 archived commits verified. Change 0227 fixes overlapping writers and the skipped DEV integration dispatch. Verify the corrected MAIN sweep before closing #517.
 
 ## CI follow-up (#10)
 

@@ -76,14 +76,14 @@ def _archive_if_inactive(client, *, branch: str, sha: str,
     return client.archive_branch(branch, sha)
 
 
-def sweep(client, *, config: CleanupConfig, report=None) -> tuple[str, ...]:
+def sweep(client, *, config: CleanupConfig, report=None, archive_rejected: bool = True) -> tuple[str, ...]:
     """Remove integrated heads and archive exact rejected heads; keep others."""
     removed, failures = [], []
     for row in inventory(client, config=config):
         if report is not None:
             report(row)
         branch, sha = row["branch"], row["sha"]
-        if row["status"] != "integrated" and not row["archive_eligible"]:
+        if row["status"] != "integrated" and not (archive_rejected and row["archive_eligible"]):
             continue
         try:
             if row["status"] == "integrated":

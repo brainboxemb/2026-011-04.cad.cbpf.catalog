@@ -22,6 +22,9 @@ permissions:
 jobs:
   post_merge:
     if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
+    concurrency:
+      group: branch-cleanup-writer
+      queue: max
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -56,10 +59,14 @@ jobs:
           --base "$BASE_REF" --head-repository "$HEAD_REPOSITORY" --merged
 
   sweep:
+    concurrency:
+      group: branch-cleanup-writer
+      queue: max
     if: >-
       github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' && inputs.mode != 'audit' &&
-       github.ref_name == github.event.repository.default_branch) ||
+       (github.ref_name == github.event.repository.default_branch ||
+        github.ref_name == 'dev' || github.ref_name == 'exp')) ||
       (github.event_name == 'issue_comment' &&
        (github.event.comment.body == '/cleanup-branches' ||
         startsWith(github.event.comment.body, '/retire-branches')) &&
@@ -86,7 +93,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: modules/branch-cleanup/src
-          CLEANUP_COMMAND: ${{ github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/retire-branches') && 'retire' || 'sweep' }}
+          CLEANUP_COMMAND: ${{ github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/retire-branches') && 'retire' || (github.event_name == 'workflow_dispatch' && github.ref_name != github.event.repository.default_branch && 'sweep-integrated') || 'sweep' }}
         run: >-
           python -m cad_model_branch_cleanup
           --repository "${{ github.repository }}" "$CLEANUP_COMMAND"
