@@ -10,7 +10,7 @@
       "command": "parameters.add",
       "params": {
         "name": "length_mm",
-        "expression": 675.4,
+        "expression": 800.0,
         "unit": "mm"
       }
     },
@@ -35,12 +35,12 @@
       "params": {
         "length": "length_mm",
         "width": 18.0,
-        "height": "((27 mm + worktop_thickness_mm) + 12 mm)",
+        "height": "((27 mm + worktop_thickness_mm) + 20 mm)",
         "operation": "new",
         "center": [
           0.0,
           0.0,
-          "(-27 mm + (-(-(((27 mm + worktop_thickness_mm) + 12 mm) * 0.5))))"
+          "(-27 mm + (-(-(((27 mm + worktop_thickness_mm) + 20 mm) * 0.5))))"
         ],
         "body_name": "Box"
       }
@@ -52,7 +52,7 @@
           "Box"
         ],
         "position": [
-          "(((-length_mm) / 2) + 92.5 mm)",
+          "(((-length_mm) / 2) + 130 mm)",
           9.0,
           -13.5
         ],
@@ -96,7 +96,7 @@
           "Box"
         ],
         "position": [
-          "((length_mm / 2) - 92.5 mm)",
+          "((length_mm / 2) - 100 mm)",
           9.0,
           -13.5
         ],
@@ -109,6 +109,45 @@
         "type": "countersink",
         "cs_diameter": 16.0,
         "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 16.0,
+        "height": 2.0,
+        "base": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder5"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder5"
+        ],
+        "translate": [
+          "(((-length_mm) / 2) + 37 mm)",
+          -9.0,
+          -13.5
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Cylinder5"
+        ],
+        "keep_tools": false
       }
     },
     {

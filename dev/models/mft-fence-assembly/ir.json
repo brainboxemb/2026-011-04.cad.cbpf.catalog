@@ -11,8 +11,9 @@
           "objects": [
             {
               "geometry": {
-                "type": "hole",
-                "source": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
                   "geometry": {
                     "type": "hole",
                     "source": {
@@ -20,46 +21,73 @@
                         "type": "hole",
                         "source": {
                           "geometry": {
-                            "type": "box",
-                            "length": 675.4,
-                            "width": 18.0,
-                            "height": {
-                              "type": "binary",
-                              "operator": "+",
-                              "left": {
-                                "type": "binary",
-                                "operator": "+",
-                                "left": {
-                                  "type": "literal",
-                                  "value": 27.0
-                                },
-                                "right": {
-                                  "type": "parameter",
-                                  "name": "worktop_thickness_mm",
-                                  "unit": "mm",
-                                  "expression": {
+                            "type": "hole",
+                            "source": {
+                              "geometry": {
+                                "type": "box",
+                                "length": 800.0,
+                                "width": 18.0,
+                                "height": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "literal",
+                                      "value": 27.0
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "worktop_thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 18.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
                                     "type": "literal",
-                                    "value": 18.0
+                                    "value": 20.0
                                   }
                                 }
                               },
-                              "right": {
-                                "type": "literal",
-                                "value": 12.0
-                              }
+                              "position": [
+                                0.0,
+                                0.0,
+                                -27.0
+                              ],
+                              "anchor": "bottom"
+                            },
+                            "diameter": 8.5,
+                            "depth": "through_all",
+                            "entry": [
+                              -270.0,
+                              9.0,
+                              -13.5
+                            ],
+                            "direction": [
+                              0.0,
+                              -1.0,
+                              0.0
+                            ],
+                            "options": {
+                              "type": "countersink",
+                              "diameter": 16.0,
+                              "angle": 90.0
                             }
                           },
                           "position": [
                             0.0,
                             0.0,
-                            -27.0
-                          ],
-                          "anchor": "bottom"
+                            0.0
+                          ]
                         },
                         "diameter": 8.5,
                         "depth": "through_all",
                         "entry": [
-                          -245.2,
+                          0.0,
                           9.0,
                           -13.5
                         ],
@@ -83,7 +111,7 @@
                     "diameter": 8.5,
                     "depth": "through_all",
                     "entry": [
-                      0.0,
+                      300.0,
                       9.0,
                       -13.5
                     ],
@@ -104,22 +132,18 @@
                     0.0
                   ]
                 },
-                "diameter": 8.5,
-                "depth": "through_all",
-                "entry": [
-                  245.2,
-                  9.0,
-                  -13.5
-                ],
-                "direction": [
-                  0.0,
-                  -1.0,
-                  0.0
-                ],
-                "options": {
-                  "type": "countersink",
-                  "diameter": 16.0,
-                  "angle": 90.0
+                "right": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": 16.0,
+                    "height": 2.0,
+                    "axis": "Y"
+                  },
+                  "position": [
+                    -363.0,
+                    -9.0,
+                    -13.5
+                  ]
                 }
               },
               "position": [
@@ -141,7 +165,7 @@
           "target": 0,
           "operation": "at",
           "xyz": [
-            -32.30000000000001,
+            -19.5,
             286.5,
             0
           ],
@@ -234,7 +258,7 @@
           "target": 2,
           "operation": "at",
           "xyz": [
-            -277.5,
+            -289.5,
             286.5,
             0
           ],
@@ -298,7 +322,7 @@
           "target": 4,
           "operation": "at",
           "xyz": [
-            -277.5,
+            -289.5,
             286.5,
             0
           ],
@@ -319,7 +343,7 @@
           "target": 6,
           "operation": "at",
           "xyz": [
-            -32.30000000000001,
+            -19.5,
             286.5,
             0
           ],
@@ -340,7 +364,7 @@
           "target": 8,
           "operation": "at",
           "xyz": [
-            -32.30000000000001,
+            -19.5,
             286.5,
             0
           ],
@@ -361,7 +385,7 @@
           "target": 10,
           "operation": "at",
           "xyz": [
-            212.89999999999998,
+            280.5,
             286.5,
             0
           ],
@@ -382,7 +406,7 @@
           "target": 12,
           "operation": "at",
           "xyz": [
-            212.89999999999998,
+            280.5,
             286.5,
             0
           ],
@@ -405,7 +429,7 @@
                     "source": {
                       "geometry": {
                         "type": "box",
-                        "length": 193.20000000000005,
+                        "length": 200.0,
                         "width": 18.0,
                         "height": {
                           "type": "binary",
@@ -443,7 +467,7 @@
                     "diameter": 8.5,
                     "depth": "through_all",
                     "entry": [
-                      -66.60000000000002,
+                      -35.0,
                       9.0,
                       -13.5
                     ],
@@ -467,7 +491,7 @@
                 "diameter": 8.5,
                 "depth": "through_all",
                 "entry": [
-                  76.60000000000002,
+                  80.0,
                   9.0,
                   -13.5
                 ],
@@ -501,7 +525,7 @@
           "target": 14,
           "operation": "at",
           "xyz": [
-            404.5,
+            515.3,
             286.5,
             0
           ],
@@ -522,7 +546,7 @@
           "target": 16,
           "operation": "at",
           "xyz": [
-            337.9,
+            480.29999999999995,
             286.5,
             0
           ],
@@ -543,7 +567,7 @@
           "target": 18,
           "operation": "at",
           "xyz": [
-            337.9,
+            480.29999999999995,
             286.5,
             0
           ],
@@ -564,7 +588,7 @@
           "target": 20,
           "operation": "at",
           "xyz": [
-            481.1,
+            595.3,
             286.5,
             0
           ],
@@ -585,7 +609,7 @@
           "target": 22,
           "operation": "at",
           "xyz": [
-            481.1,
+            595.3,
             286.5,
             0
           ],
@@ -633,7 +657,7 @@
                                               "vertices": [
                                                 {
                                                   "point": [
-                                                    -16,
+                                                    -23,
                                                     -34
                                                   ],
                                                   "name": "vertex1",
@@ -687,7 +711,7 @@
                                                 },
                                                 {
                                                   "point": [
-                                                    -16,
+                                                    -23,
                                                     1
                                                   ],
                                                   "name": "vertex8"
@@ -769,12 +793,12 @@
                                         "source": {
                                           "geometry": {
                                             "type": "box",
-                                            "length": 16.0,
+                                            "length": 23.0,
                                             "width": 16.0,
                                             "height": 25.0
                                           },
                                           "position": [
-                                            -8.0,
+                                            -11.5,
                                             0.0,
                                             0.0
                                           ],
@@ -827,7 +851,7 @@
                                     "height": 14.0
                                   },
                                   "position": [
-                                    -15.0,
+                                    -22.0,
                                     -1.0,
                                     -20.0
                                   ],
@@ -940,7 +964,7 @@
           "target": 24,
           "operation": "at",
           "xyz": [
-            321.9,
+            436.3,
             295.5,
             {
               "type": "parameter",
@@ -966,7 +990,7 @@
                     "source": {
                       "geometry": {
                         "type": "box",
-                        "length": 193.20000000000005,
+                        "length": 200.0,
                         "width": 18.0,
                         "height": {
                           "type": "binary",
@@ -1004,7 +1028,7 @@
                     "diameter": 8.5,
                     "depth": "through_all",
                     "entry": [
-                      -76.60000000000002,
+                      -80.0,
                       9.0,
                       -13.5
                     ],
@@ -1028,7 +1052,7 @@
                 "diameter": 8.5,
                 "depth": "through_all",
                 "entry": [
-                  66.60000000000002,
+                  35.0,
                   9.0,
                   -13.5
                 ],
@@ -1062,7 +1086,7 @@
           "target": 26,
           "operation": "at",
           "xyz": [
-            404.5,
+            515.3,
             -286.5,
             0
           ],
@@ -1083,7 +1107,7 @@
           "target": 28,
           "operation": "at",
           "xyz": [
-            481.1,
+            595.3,
             -286.5,
             0
           ],
@@ -1104,7 +1128,7 @@
           "target": 30,
           "operation": "at",
           "xyz": [
-            481.1,
+            595.3,
             -286.5,
             0
           ],
@@ -1125,7 +1149,7 @@
           "target": 32,
           "operation": "at",
           "xyz": [
-            337.9,
+            480.29999999999995,
             -286.5,
             0
           ],
@@ -1146,7 +1170,7 @@
           "target": 34,
           "operation": "at",
           "xyz": [
-            337.9,
+            480.29999999999995,
             -286.5,
             0
           ],
@@ -1194,7 +1218,7 @@
                                               "vertices": [
                                                 {
                                                   "point": [
-                                                    -16,
+                                                    -23,
                                                     -34
                                                   ],
                                                   "name": "vertex1",
@@ -1248,7 +1272,7 @@
                                                 },
                                                 {
                                                   "point": [
-                                                    -16,
+                                                    -23,
                                                     1
                                                   ],
                                                   "name": "vertex8"
@@ -1330,12 +1354,12 @@
                                         "source": {
                                           "geometry": {
                                             "type": "box",
-                                            "length": 16.0,
+                                            "length": 23.0,
                                             "width": 16.0,
                                             "height": 25.0
                                           },
                                           "position": [
-                                            -8.0,
+                                            -11.5,
                                             0.0,
                                             0.0
                                           ],
@@ -1388,7 +1412,7 @@
                                     "height": 14.0
                                   },
                                   "position": [
-                                    -15.0,
+                                    -22.0,
                                     1.0,
                                     -20.0
                                   ],
@@ -1501,7 +1525,7 @@
           "target": 36,
           "operation": "at",
           "xyz": [
-            321.9,
+            436.3,
             -295.5,
             {
               "type": "parameter",
@@ -1535,7 +1559,7 @@
                             "type": "box",
                             "length": 40.0,
                             "width": 32.5,
-                            "height": 17.5
+                            "height": 25.5
                           },
                           "position": [
                             0.0,
@@ -1549,7 +1573,7 @@
                             "type": "box",
                             "length": 42.0,
                             "width": 18.5,
-                            "height": 13.5
+                            "height": 21.5
                           },
                           "position": [
                             0.0,
@@ -1575,7 +1599,7 @@
                       "position": [
                         0.0,
                         13.25,
-                        6.0
+                        10.0
                       ]
                     }
                   },
@@ -1621,7 +1645,7 @@
                       "position": [
                         0.0,
                         16.925,
-                        6.0
+                        10.0
                       ]
                     },
                     "right": {
@@ -1634,7 +1658,7 @@
                       "position": [
                         0.0,
                         30.0,
-                        6.0
+                        10.0
                       ]
                     }
                   },
@@ -1671,7 +1695,7 @@
           "target": 38,
           "operation": "at",
           "xyz": [
-            285.4,
+            360.5,
             286.75,
             {
               "type": "parameter",
