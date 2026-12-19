@@ -1836,9 +1836,9 @@
         "name": "ConstructionPlane9",
         "base": {
           "origin": [
-            -44.75,
+            -78.375,
             -70.0,
-            7.25
+            5.25
           ],
           "x_dir": [
             0,
@@ -1884,27 +1884,27 @@
           ],
           [
             3.0,
-            4.5
+            -4.5
           ],
           [
             3.5,
-            5
+            -5
           ],
           [
             3.5,
-            6
+            -6
           ],
           [
             -3.5,
-            6
+            -6
           ],
           [
             -3.5,
-            5
+            -5
           ],
           [
             -3.0,
-            4.5
+            -4.5
           ]
         ],
         "closed": true
@@ -1942,7 +1942,7 @@
         "sketch": 59,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 74.0
+        "distance": 6.75
       }
     },
     {
@@ -1980,14 +1980,14 @@
       }
     },
     {
-      "command": "construct.plane.at_angle",
+      "command": "construct.plane.offset",
       "params": {
-        "name": "ConstructionPlane10_1",
+        "name": "ConstructionPlane10",
         "base": {
           "origin": [
-            -44.75,
-            -40.0,
-            7.25
+            -46.0,
+            -70.0,
+            5.25
           ],
           "x_dir": [
             0,
@@ -2000,19 +2000,7 @@
             1
           ]
         },
-        "axis": {
-          "origin": [
-            -44.75,
-            -40.0,
-            7.25
-          ],
-          "dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "angle": -44.21517539700812
+        "offset": 0
       }
     },
     {
@@ -2027,7 +2015,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Diagonal reinforcing rib (3)",
+        "name": "Rounded rib recess (6)",
         "plane": 63
       }
     },
@@ -2036,15 +2024,7 @@
       "params": {
         "points": [
           [
-            -4.0,
-            -0.5
-          ],
-          [
-            4.0,
-            -0.5
-          ],
-          [
-            4.0,
+            -2.5,
             0
           ],
           [
@@ -2052,28 +2032,28 @@
             0
           ],
           [
-            2.0,
-            4.5
+            3.0,
+            -4.5
           ],
           [
-            1.5,
-            5
+            3.5,
+            -5
           ],
           [
-            -1.5,
-            5
+            3.5,
+            -6
           ],
           [
-            -2.0,
-            4.5
+            -3.5,
+            -6
           ],
           [
-            -2.5,
-            0
+            -3.5,
+            -5
           ],
           [
-            -4.0,
-            0
+            -3.0,
+            -4.5
           ]
         ],
         "closed": true
@@ -2082,16 +2062,16 @@
     {
       "command": "sketch.fillet",
       "params": {
-        "a": "l3",
-        "b": "l4",
+        "a": "l8",
+        "b": "l1",
         "radius": 1.0
       }
     },
     {
       "command": "sketch.fillet",
       "params": {
-        "a": "l8",
-        "b": "l9",
+        "a": "l1",
+        "b": "l2",
         "radius": 1.0
       }
     },
@@ -2111,13 +2091,13 @@
         "sketch": 64,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 103.24727599312246
+        "distance": 18.0
       }
     },
     {
       "command": "solid.combine",
       "params": {
-        "operation": "join",
+        "operation": "cut",
         "target": "Body11",
         "tools": [
           "Body13"
@@ -2126,14 +2106,37 @@
       }
     },
     {
-      "command": "construct.plane.at_angle",
+      "command": "timeline.inspect",
       "params": {
-        "name": "ConstructionPlane11_1",
+        "feature": 66
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 7,
+        "spacing1": 10,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine12"
+        ]
+      }
+    },
+    {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane11",
         "base": {
           "origin": [
-            -44.75,
-            -40.0,
-            7.25
+            -12.375,
+            -70.0,
+            5.25
           ],
           "x_dir": [
             0,
@@ -2146,19 +2149,7 @@
             1
           ]
         },
-        "axis": {
-          "origin": [
-            -44.75,
-            -40.0,
-            7.25
-          ],
-          "dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "angle": 44.21517539700812
+        "offset": 0
       }
     },
     {
@@ -2173,8 +2164,169 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Diagonal reinforcing rib (4)",
-        "plane": 67
+        "name": "Rounded rib recess (7)",
+        "plane": 68
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -2.5,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            3.0,
+            -4.5
+          ],
+          [
+            3.5,
+            -5
+          ],
+          [
+            3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -5
+          ],
+          [
+            -3.0,
+            -4.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 69
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 69,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 9.25
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body11",
+        "tools": [
+          "Body14"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 71
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 7,
+        "spacing1": 10,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine13"
+        ]
+      }
+    },
+    {
+      "command": "construct.plane.at_angle",
+      "params": {
+        "name": "ConstructionPlane12_1",
+        "base": {
+          "origin": [
+            -46.0,
+            -40.0,
+            5.25
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis": {
+          "origin": [
+            -46.0,
+            -40.0,
+            5.25
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "angle": -75.96375653207353
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Diagonal reinforcing rib (3)",
+        "plane": 73
       }
     },
     {
@@ -2183,11 +2335,11 @@
         "points": [
           [
             -4.0,
-            -0.5
+            0.5
           ],
           [
             4.0,
-            -0.5
+            0.5
           ],
           [
             4.0,
@@ -2199,19 +2351,19 @@
           ],
           [
             2.0,
-            4.5
+            -4.5
           ],
           [
             1.5,
-            5
+            -5
           ],
           [
             -1.5,
-            5
+            -5
           ],
           [
             -2.0,
-            4.5
+            -4.5
           ],
           [
             -2.5,
@@ -2248,16 +2400,16 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 68
+        "sketch": 74
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 68,
+        "sketch": 74,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 103.24727599312246
+        "distance": 74.21590126111789
       }
     },
     {
@@ -2266,7 +2418,7 @@
         "operation": "join",
         "target": "Body11",
         "tools": [
-          "Body14"
+          "Body15"
         ],
         "keep_tools": false
       }
@@ -2274,7 +2426,153 @@
     {
       "command": "construct.plane.at_angle",
       "params": {
-        "name": "ConstructionPlane12_1",
+        "name": "ConstructionPlane13_1",
+        "base": {
+          "origin": [
+            -46.0,
+            -40.0,
+            5.25
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis": {
+          "origin": [
+            -46.0,
+            -40.0,
+            5.25
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "angle": 75.96375653207353
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Diagonal reinforcing rib (4)",
+        "plane": 77
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            2.0,
+            -4.5
+          ],
+          [
+            1.5,
+            -5
+          ],
+          [
+            -1.5,
+            -5
+          ],
+          [
+            -2.0,
+            -4.5
+          ],
+          [
+            -2.5,
+            0
+          ],
+          [
+            -4.0,
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l9",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 78
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 78,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 74.21590126111789
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body11",
+        "tools": [
+          "Body16"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "construct.plane.at_angle",
+      "params": {
+        "name": "ConstructionPlane14_1",
         "base": {
           "origin": [
             -65.0,
@@ -2311,7 +2609,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Downward dovetail key",
-        "plane": 71
+        "plane": 81
       }
     },
     {
@@ -2385,13 +2683,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 72
+        "sketch": 82
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 72,
+        "sketch": 82,
         "direction": "symmetric",
         "operation": "new",
         "distance": 74.0
@@ -2403,7 +2701,7 @@
         "operation": "join",
         "target": "Body11",
         "tools": [
-          "Body15"
+          "Body17"
         ],
         "keep_tools": false
       }
@@ -2411,7 +2709,7 @@
     {
       "command": "construct.plane.at_angle",
       "params": {
-        "name": "ConstructionPlane13_1",
+        "name": "ConstructionPlane15_1",
         "base": {
           "origin": [
             -27.0,
@@ -2457,7 +2755,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Downward dovetail key (2)",
-        "plane": 75
+        "plane": 85
       }
     },
     {
@@ -2531,13 +2829,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 76
+        "sketch": 86
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 76,
+        "sketch": 86,
         "direction": "symmetric",
         "operation": "new",
         "distance": 74.0
@@ -2549,7 +2847,7 @@
         "operation": "join",
         "target": "Body11",
         "tools": [
-          "Body16"
+          "Body18"
         ],
         "keep_tools": false
       }
@@ -2861,7 +3159,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 81,
+        "sketch": 91,
         "direction": "symmetric",
         "operation": "new",
         "distance": 300.0
@@ -2883,7 +3181,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body17"
+          "Body19"
         ],
         "material": "Aluminium"
       }
@@ -2938,7 +3236,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 80,
+        "occurrence": 90,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -3030,7 +3328,7 @@
             ]
           },
           {
-            "occurrence": 80,
+            "occurrence": 90,
             "translate": [
               0,
               0,
