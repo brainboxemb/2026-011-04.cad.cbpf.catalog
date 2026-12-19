@@ -1,5 +1,5 @@
 """A screw-free square for the non-cutting edge of a Festool guide rail."""
-from math import cos, radians, sin, sqrt
+from math import atan2, cos, degrees, radians, sin, sqrt
 
 from cbpf import *
 from component import GuideRail, GuideRailProfile
@@ -36,16 +36,24 @@ JAW_CENTER_Y_MM = GUIDE_CENTER_Y_MM
 JAW_KEY_LENGTH_MM = JAW_LENGTH_MM - 6
 EDGE_CHAMFER_MM = 1
 
-# Underside recesses leave a continuous upper web and transverse ribs.
+# Recesses leave a continuous web with transverse and diagonal ribs.
 RIB_HEIGHT_MM = 5
 RIB_FOOT_WIDTH_MM = 5
 RIB_CREST_WIDTH_MM = 3
 RIB_ROOT_RADIUS_MM = 1
 RIB_TOP_CHAMFER_MM = 0.5
-RIB_PITCH_MM = 15
-RIB_RECESS_COUNT = 5
+RIB_PITCH_MM = 10
+RIB_RECESS_COUNT = 7
+RIB_END_INSET_MM = 4
+RIB_JOIN_MM = 0.5
+JAW_GRIP_WALL_MM = 8
 # Preserve full-length lands for both dovetails and the rail locator.
-RIB_RECESS_SPANS_MM = ((-86, -78), (-52, -40), (-14, 46), (65, 96))
+BASE_RIB_SPANS_MM = ((-86, -78), (-52, -40), (-14, 46), (65, 96))
+BASE_CROSS_SPAN_MM = BASE_RIB_SPANS_MM[2]
+JAW_RIB_SPAN_MM = (
+    RAIL_SHIFT_X_MM - JAW_WIDTH_MM + RIB_END_INSET_MM,
+    RAIL_SHIFT_X_MM - JAW_GRIP_WALL_MM,
+)
 
 # Fixed Festool section: loaded inner wall at X=50.063, lip at X=51.969.
 # The locator grows towards the inner wall above the lip, at 45 degrees
@@ -109,13 +117,83 @@ def _dovetail_prism(name, station_x_mm, length_mm,
     return section.extrude(length_mm, dir=Direction.BOTH)
 
 
+def _reinforce_plate(plate, face_z_mm, outward, recess_spans, cross_span):
+    """Leave a continuous web, closely spaced transverse ribs and an X brace.
+
+    Outward is -1 for the base underside and +1 for the jaw top.
+    Both use the same cross-section; functional faces remain intact.
+    """
+    web_z_mm = face_z_mm - outward * RIB_HEIGHT_MM
+    foot_half = (RIB_PITCH_MM - RIB_FOOT_WIDTH_MM) / 2
+    crest_half = (RIB_PITCH_MM - RIB_CREST_WIDTH_MM) / 2
+    shoulder_half = crest_half - RIB_TOP_CHAMFER_MM
+    first_y = GUIDE_CENTER_Y_MM - (RIB_RECESS_COUNT - 1) * RIB_PITCH_MM / 2
+    for left_mm, right_mm in recess_spans:
+        plane = Plane.YZ.move(x=(left_mm + right_mm) / 2,
+                              y=first_y, z=web_z_mm)
+        with Sketch("Rounded rib recess", plane=plane) as section:
+            Polygon2D([
+                (-foot_half, 0, RIB_ROOT_RADIUS_MM),
+                (foot_half, 0, RIB_ROOT_RADIUS_MM),
+                (shoulder_half, outward * (RIB_HEIGHT_MM - RIB_TOP_CHAMFER_MM)),
+                (crest_half, outward * RIB_HEIGHT_MM),
+                (crest_half, outward * (RIB_HEIGHT_MM + 1)),
+                (-crest_half, outward * (RIB_HEIGHT_MM + 1)),
+                (-crest_half, outward * RIB_HEIGHT_MM),
+                (-shoulder_half, outward * (RIB_HEIGHT_MM - RIB_TOP_CHAMFER_MM)),
+            ])
+        recess = section.extrude(right_mm - left_mm, dir=Direction.BOTH)
+        plate = plate - recess
+        plate = plate.linear_pattern(
+            recess, count=RIB_RECESS_COUNT,
+            spacing=RIB_PITCH_MM, direction=Axis.Y,
+        )
+    return _add_cross_ribs(plate, web_z_mm, outward, cross_span)
+
+
+def _add_cross_ribs(plate, web_z_mm, outward, span):
+    """Join two constant-section tapered ribs into the web and end walls."""
+    left_mm, right_mm = span
+    run_x_mm = right_mm - left_mm
+    run_y_mm = BASE_LENGTH_MM - 2 * RIB_END_INSET_MM
+    angle_deg = degrees(atan2(run_y_mm, run_x_mm))
+    length_mm = sqrt(run_x_mm ** 2 + run_y_mm ** 2)
+    foot_half = RIB_FOOT_WIDTH_MM / 2
+    crest_half = RIB_CREST_WIDTH_MM / 2
+    shoulder_half = crest_half + RIB_TOP_CHAMFER_MM
+    flange_half = foot_half + RIB_ROOT_RADIUS_MM + RIB_JOIN_MM
+
+    # The small flange overlaps the web, so the R1 transitions are
+    # concave root fillets rather than rounded unsupported rib feet.
+    for angle in (-angle_deg, angle_deg):
+        plane = Plane.YZ.rotate(z=angle).move(
+            x=(left_mm + right_mm) / 2, y=GUIDE_CENTER_Y_MM, z=web_z_mm,
+        )
+        with Sketch("Diagonal reinforcing rib", plane=plane) as section:
+            Polygon2D([
+                (-flange_half, -outward * RIB_JOIN_MM),
+                (flange_half, -outward * RIB_JOIN_MM),
+                (flange_half, 0),
+                (foot_half, 0, RIB_ROOT_RADIUS_MM),
+                (shoulder_half, outward * (RIB_HEIGHT_MM - RIB_TOP_CHAMFER_MM)),
+                (crest_half, outward * RIB_HEIGHT_MM),
+                (-crest_half, outward * RIB_HEIGHT_MM),
+                (-shoulder_half, outward * (RIB_HEIGHT_MM - RIB_TOP_CHAMFER_MM)),
+                (-foot_half, 0, RIB_ROOT_RADIUS_MM),
+                (-flange_half, 0),
+            ])
+        plate = plate + section.extrude(length_mm, dir=Direction.BOTH)
+    return plate
+
+
 @component
 class GuideRailSquareBase:
     """White base with recessed guides and a support-friendly rail locator."""
 
     def build(self):
         base = self._build_square_plate()
-        base = self._cut_rib_recesses(base)
+        base = _reinforce_plate(base, -BASE_THICKNESS_MM, -1,
+                                BASE_RIB_SPANS_MM, BASE_CROSS_SPAN_MM)
         base = self._cut_dovetail_slots(base)
         return self._add_rail_locator(base)
 
@@ -127,37 +205,6 @@ class GuideRailSquareBase:
             x=(BASE_LEFT_X_MM + BASE_RIGHT_X_MM) / 2,
             y=-BASE_LENGTH_MM / 2, z=-BASE_THICKNESS_MM,
         )
-
-    def _cut_rib_recesses(self, base):
-        # Recesses open towards the print bed. Preserve the upper web
-        # and full-thickness lands below the dovetails and locator.
-        # The pocket roofs require short bridges in base-down orientation.
-        foot_half = (RIB_PITCH_MM - RIB_FOOT_WIDTH_MM) / 2
-        top_half = (RIB_PITCH_MM - RIB_CREST_WIDTH_MM) / 2
-        shoulder_half = top_half - RIB_TOP_CHAMFER_MM
-        first_y = -BASE_LENGTH_MM / 2 - (RIB_RECESS_COUNT - 1) * RIB_PITCH_MM / 2
-        for left_mm, right_mm in RIB_RECESS_SPANS_MM:
-            plane = Plane.YZ.move(x=(left_mm + right_mm) / 2, y=first_y)
-            with Sketch("Rounded underside rib recess", plane=plane) as section:
-                Polygon2D([
-                    (-foot_half, -BASE_THICKNESS_MM + RIB_HEIGHT_MM,
-                     RIB_ROOT_RADIUS_MM),
-                    (foot_half, -BASE_THICKNESS_MM + RIB_HEIGHT_MM,
-                     RIB_ROOT_RADIUS_MM),
-                    (shoulder_half, -BASE_THICKNESS_MM + RIB_TOP_CHAMFER_MM),
-                    (top_half, -BASE_THICKNESS_MM),
-                    (top_half, -BASE_THICKNESS_MM - 1),
-                    (-top_half, -BASE_THICKNESS_MM - 1),
-                    (-top_half, -BASE_THICKNESS_MM),
-                    (-shoulder_half, -BASE_THICKNESS_MM + RIB_TOP_CHAMFER_MM),
-                ])
-            recess = section.extrude(right_mm - left_mm, dir=Direction.BOTH)
-            base = base - recess
-            base = base.linear_pattern(
-                recess, count=RIB_RECESS_COUNT,
-                spacing=RIB_PITCH_MM, direction=Axis.Y,
-            )
-        return base
 
     def _cut_dovetail_slots(self, base):
         for station_x_mm in GUIDE_STATIONS_X_MM:
@@ -220,6 +267,8 @@ class GuideRailSquareJaw:
             x=RAIL_SHIFT_X_MM - JAW_WIDTH_MM / 2,
             y=JAW_CENTER_Y_MM, z=JAW_BOTTOM_CLEARANCE_MM,
         )
+        jaw = _reinforce_plate(jaw, JAW_BOTTOM_CLEARANCE_MM + JAW_THICKNESS_MM,
+                               1, (JAW_RIB_SPAN_MM,), JAW_RIB_SPAN_MM)
         return self._add_dovetail_keys(jaw)
 
     def _add_dovetail_keys(self, jaw):
