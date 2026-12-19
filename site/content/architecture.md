@@ -46,7 +46,7 @@ flowchart TD
 | Pages | [Permanent renderer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_render.py), [TEST renderer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_review.py), [trusted static publisher](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_publish.py) | [Scope rendering](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_scope_render.py), [TEST preparation](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_scope_review.py), [workflow boundaries](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_site_contract.py) |
 | TEST lifecycle | [Build preview evidence](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/src/cad_model_build/test_preview.py) and [trusted TEST index](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_index.py) | [Review producer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_scope_review.py); [publisher and index tests](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/dev/modules/pages/tests) |
 | Merge policy | [Authorize, merge and dispatch](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/src/cad_model_merge_policy/__main__.py), [branch policy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/src/cad_model_merge_policy/policy.py) | [Policy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/tests/test_policy.py) |
-| Branch cleanup | [Remove eligible merged branches](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/src/cad_model_branch_cleanup/service.py) | [Service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_service.py) |
+| Branch cleanup | [Retire inactive working branches](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/src/cad_model_branch_cleanup/service.py) | [Service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_service.py) |
 
 CI depends on build, not the reverse. Pages consumes generated artifacts, not the CAD engine. The build adapter can capture additional images of named model configurations in the existing modeling session. It restores the original row before continuing; it does not create another model variant. Workflow YAML declares triggers, permissions, checkout, module invocations and artifact transport. Tested Python modules own selection, identity validation, provenance, assembly and publication policy. Workflow and module changes must update this architecture and the CI manual together.
 
@@ -280,12 +280,27 @@ Code: [permanent renderer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.c
 
 ```mermaid
 flowchart LR
-    A["Merged PR or scheduled / authorized sweep"] --> B{"Exact integrated head and no open PR?"}
-    B -- Yes --> C["Delete with Git lease"]
-    B -- No --> D["Leave branch unchanged"]
+    A["Merged PR or scheduled / authorized sweep"] --> B{"Active or protected?"}
+    B -- Yes --> K["Keep"]
+    B -- No --> C{"Exact integrated head?"}
+    C -- Yes --> D["Delete with Git lease"]
+    C -- No --> E{"Exact closed PR or explicit retirement?"}
+    E -- Yes --> F["Atomically archive tag and delete branch"]
+    E -- No --> K
 ```
 
-Input: merged PR or scheduled/authorized sweep and paginated branch inventory. Post-merge uses the exact accepted merge revision; sweep and audit use the event revision. Confirm exact integrated head, no open PR and branch policy before lease-protected deletion. Closed-unmerged, advanced/reused and no-PR branches are reported and retained. Never delete permanent, generated or unmerged branches. API failure is reported rather than treated as success. Code: [workflow](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/branch-cleanup.yml), [service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/src/cad_model_branch_cleanup/service.py); tests: [policy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_policy.py), [service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_service.py).
+The existing post-merge path removes exact integrated heads. The scheduled
+and authorized default-branch sweep also retires exact closed unmerged PR
+heads, preserving each original commit under an archive tag in the same
+atomic Git push. No-PR and advanced/reused heads require an explicit owner
+request with their exact SHA. Branches used by an open PR as head or base,
+permanent/generated branches and unknown prefixes are retained. The audit
+is read-only. Report failures and continue other eligible items; never
+report an unsuccessful deletion as success. Archive tags are not product
+releases. See the [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md)
+for retirement and recovery commands. Code: [service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/src/cad_model_branch_cleanup/service.py);
+tests: [service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_service.py)
+and [Git lease](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_github.py).
 
 ### 3.7 Isolated EXP execution
 

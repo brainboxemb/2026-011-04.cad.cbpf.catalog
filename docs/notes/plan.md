@@ -144,7 +144,7 @@ Unmerged historical PRs and issues are linked in #1.
 
 ## Independent Pages publication
 
-- #517 / Change 0196: safe automatic source-branch cleanup is accepted. Decide separately whether to retire the two no-PR strict DEV ancestors and how to retain or dispose of the divergent historical branches. Do not delete these under the current policy.
+- #517 / Changes 0196 and 0226: the original exact-merged cleanup is accepted. Change 0226 adds recoverable retirement of closed PR branches and owner-selected no-PR or advanced heads. Complete DEV and MAIN acceptance before live retirement; verify branch counts and archived commits.
 
 ## CI follow-up (#10)
 
