@@ -1,5 +1,11 @@
 # Model verification
 
+Begin each model specification with a short description of the physical product.
+State what is checked, the independently expected result, the method and the
+pass/fail limit. Make it understandable without reading the test code. Keep
+benchmarking, framework research and historical test outcomes in DHF; link
+rather than duplicate them. Do not retain redirect-only verification files.
+
 This guide explains how to write and run tests for a CAD model.
 Start with the [verification strategy](verification-strategy.md)
 to choose a suitable inspection method. Test the designed part or assembly,
