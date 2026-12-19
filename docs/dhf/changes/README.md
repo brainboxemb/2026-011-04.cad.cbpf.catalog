@@ -244,6 +244,7 @@ The live [repository plan](../../notes/plan.md) tracks remaining work. Closed im
 
 | Remove obsolete MFT owner directories | [0201-retire-mft-owner-stubs.md](0201-retire-mft-owner-stubs.md) |
 
+| Fit wooden fences to the MFT edges | [0204-mft-wood-fence.md](0204-mft-wood-fence.md) |
 | Align workflow ownership, checkout and documentation | [0205-workflow-architecture-audit.md](0205-workflow-architecture-audit.md) |
 
 | Fetch only the current Pages tree for trusted writes | [0207-pages-writer-tip-checkout.md](0207-pages-writer-tip-checkout.md) |
@@ -270,6 +271,7 @@ The live [repository plan](../../notes/plan.md) tracks remaining work. Closed im
 | Reuse linked STEP comparisons after independent profile checks | [0218-profile-aware-reference-reuse.md](0218-profile-aware-reference-reuse.md) |
 
 | Self-clamping guide rail square | [0220-guide-rail-square.md](0220-guide-rail-square.md) |
+
 | Render model descriptions without repeating CAD work | [0221-presentation-only-review.md](0221-presentation-only-review.md) |
 
 | Show named configurations in model images | [0222-configuration-snapshots.md](0222-configuration-snapshots.md) |
