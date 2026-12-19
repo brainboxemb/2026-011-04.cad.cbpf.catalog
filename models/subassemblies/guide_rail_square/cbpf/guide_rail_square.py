@@ -33,7 +33,9 @@ JAW_WIDTH_MM = 86
 JAW_LENGTH_MM = BASE_LENGTH_MM
 JAW_THICKNESS_MM = 12
 JAW_CENTER_Y_MM = GUIDE_CENTER_Y_MM
-JAW_KEY_LENGTH_MM = JAW_LENGTH_MM - 6
+JAW_KEY_END_INSET_MM = 3
+JAW_KEY_LENGTH_MM = JAW_LENGTH_MM - 2 * JAW_KEY_END_INSET_MM
+JAW_KEY_LEAD_IN_MM = 1.5
 EDGE_CHAMFER_MM = 1
 
 # Recesses leave a continuous web with transverse and diagonal ribs.
@@ -279,13 +281,31 @@ class GuideRailSquareJaw:
         return self._add_dovetail_keys(jaw)
 
     def _add_dovetail_keys(self, jaw):
-        # Leave 3 mm nominal end relief on both sides of the oblique keys.
         for station_x_mm in GUIDE_STATIONS_X_MM:
             key = _dovetail_prism(
-                "Downward dovetail key", station_x_mm, JAW_KEY_LENGTH_MM,
+                "Downward dovetail key", station_x_mm, JAW_LENGTH_MM + 10,
             )
+            key = key & self._key_end_envelope(station_x_mm)
             jaw = jaw + key
         return jaw
+
+    def _key_end_envelope(self, station_x_mm):
+        # End faces parallel to the jaw edges, independent of the guide angle.
+        rear_mm = -JAW_LENGTH_MM + JAW_KEY_END_INSET_MM
+        front_mm = rear_mm + JAW_KEY_LENGTH_MM
+        foot_mm = -GUIDE_DEPTH_MM
+        lead_mm = JAW_KEY_LEAD_IN_MM
+        with Sketch("Square ends with insertion bevels",
+                    plane=Plane.YZ.move(x=station_x_mm)) as section:
+            Polygon2D([
+                (rear_mm, foot_mm + lead_mm),
+                (rear_mm + lead_mm, foot_mm),
+                (front_mm - lead_mm, foot_mm),
+                (front_mm, foot_mm + lead_mm),
+                (front_mm, GUIDE_TOOL_EXTENSION_MM + 1),
+                (rear_mm, GUIDE_TOOL_EXTENSION_MM + 1),
+            ])
+        return section.extrude(JAW_WIDTH_MM, dir=Direction.BOTH)
 
 
 @assembly
