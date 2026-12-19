@@ -66,54 +66,6 @@ variants:
           distance: 750
           fov: 0
     
-      - name: fence-overview.png
-        camera:
-          target: [-55, 180, 15]
-          yaw: 2.35
-          pitch: 0.65
-          distance: 1000
-          fov: 0
-      - name: fence-saddle-underneath.png
-        camera:
-          target: [-40, 285, 0]
-          yaw: 1.65
-          pitch: -0.42
-          distance: 220
-          fov: 0
-    
-      - name: fence-top-clamp.png
-        camera:
-          target: [-40, 270, 28]
-          yaw: 2.15
-          pitch: 0.65
-          distance: 160
-          fov: 0
-    
-      - name: fence-stop-clamp.png
-        camera:
-          target: [-100, 256, 37]
-          yaw: -0.75
-          pitch: 0.55
-          distance: 115
-          fov: 0
-    
-      - name: fence-rib-detail.png
-        camera:
-          target: [-40, 288, 7]
-          yaw: 1.65
-          pitch: 0.20
-          distance: 145
-          fov: 0
-    
-      - name: fence-guide-detail.png
-        exploded_view: Assembly review
-        camera:
-          target: [-40, 530, -25]
-          yaw: -1.50
-          pitch: 0.20
-          distance: 180
-          fov: 0
-    
       - name: left-rail-joint.png
         camera:
           target: [-393, 0, -13.5]
@@ -136,29 +88,26 @@ variants:
           pitch: 0.3
           distance: 180
           fov: 0
-    
-      - name: fence-cap-detail.png
+      - name: rear-detail.png
         camera:
-          target: [410, 264, 26]
-          yaw: 2.9
-          pitch: -0.12
-          distance: 340
+          target: [305, 290, 25]
+          yaw: 2.35
+          pitch: 0.40
+          distance: 220
           fov: 0
-      - name: fence-cap-exploded.png
-        exploded_view: Assembly review
+      - name: guide-detail.png
         camera:
-          target: [376.1, 574, 218]
-          yaw: 2.7
-          pitch: 0.4
-          distance: 330
+          target: [330, 295, 23]
+          yaw: 2.35
+          pitch: 0.55
+          distance: 440
           fov: 0
-    
-      - name: low-fence-back-support.png
+      - name: front-guide-detail.png
         camera:
-          target: [446.1, 280, 5]
-          yaw: 2.9
-          pitch: 0.15
-          distance: 225
+          target: [330, -295, 17]
+          yaw: 0.79
+          pitch: 0.18
+          distance: 220
           fov: 0
   - id: mft-work-surface-assembly
     source: cbpf/subassemblies/work_surface.py
@@ -176,16 +125,6 @@ variants:
     snapshot:
       camera:
         target: [97.5, 0, -13.5]
-        yaw: -0.75
-        pitch: 0.55
-        distance: 1250
-        fov: 0
-  - id: mft-fence-assembly
-    source: cbpf/subassemblies/fence.py
-    artifacts: []
-    snapshot:
-      camera:
-        target: [500, -8, 12]
         yaw: -0.75
         pitch: 0.55
         distance: 1250
@@ -215,32 +154,6 @@ variants:
           yaw: 2.35
           pitch: 0.18
           distance: 230
-          fov: 0
-  - id: mft-fence-stop-assembly
-    source: cbpf/subassemblies/fence_stop.py
-    artifacts: []
-    snapshot:
-      camera:
-        target: [0, -1, 16]
-        yaw: -0.75
-        pitch: 0.55
-        distance: 100
-        fov: 0
-    snapshots:
-      - name: exploded.png
-        exploded_view: Stop assembly
-        camera:
-          target: [0, -1, 22]
-          yaw: -0.75
-          pitch: 0.45
-          distance: 135
-          fov: 0
-      - name: underside.png
-        camera:
-          target: [0, 0, 14]
-          yaw: 2.25
-          pitch: -0.55
-          distance: 100
           fov: 0
   - id: mft-rail-corner-bracket
     source: cbpf/parts/rail_corner_bracket.py
@@ -325,76 +238,6 @@ variants:
         pitch: 0.55
         distance: 192
         fov: 0
-  - id: mft-fence-saddle
-    source: cbpf/parts/fence_saddle.py
-    artifacts: [stl]
-    snapshot:
-      camera:
-        target: [-8,5.75,25]
-        yaw: -0.75
-        pitch: 0.55
-        distance: 105.60000000000001
-        fov: 0
-  - id: mft-fence-back-support
-    source: cbpf/parts/fence_back_support.py
-    artifacts: [stl]
-    snapshot:
-      camera:
-        target: [0,-0.5,7.25]
-        yaw: -0.75
-        pitch: 0.55
-        distance: 160
-        fov: 0
-  - id: mft-fence-cap
-    source: cbpf/parts/fence_cap.py
-    artifacts: [stl]
-    snapshot:
-      camera:
-        target: [0,125,3.225]
-        yaw: -0.75
-        pitch: 0.55
-        distance: 400
-        fov: 0
-  - id: mft-fence-stop
-    source: cbpf/parts/fence_stop.py
-    artifacts: [stl]
-    snapshot:
-      camera:
-        target: [0,1.75,12]
-        yaw: -0.75
-        pitch: 0.55
-        distance: 96
-        fov: 0
-  - id: mft-fence-stop-nut
-    source: cbpf/parts/fence_stop_nut.py
-    artifacts: [stl]
-    snapshot:
-      camera:
-        target: [0,10.5,13.149999999999999]
-        yaw: -0.75
-        pitch: 0.55
-        distance: 50
-        fov: 0
-  - id: mft-fence-stop-screw
-    source: cbpf/parts/fence_stop_screw.py
-    artifacts: [stl]
-    snapshot:
-      camera:
-        target: [0,10.5,20]
-        yaw: -0.75
-        pitch: 0.55
-        distance: 50
-        fov: 0
-  - id: mft-modified-fence-rail
-    source: cbpf/parts/modified_fence_rail.py
-    artifacts: [stl]
-    snapshot:
-      camera:
-        target: [0,500,9]
-        yaw: -0.75
-        pitch: 0.55
-        distance: 1600
-        fov: 0
   - id: mft-worktop-805
     source: cbpf/parts/worktop.py
     artifacts: [stl]
@@ -445,3 +288,42 @@ variants:
         pitch: 0.55
         distance: 64
         fov: 0
+  - id: mft-fence-assembly
+    source: cbpf/subassemblies/fence.py
+    artifacts: []
+    snapshots:
+      - name: front-mount-detail.png
+        camera:
+          target: [335, -295, 10]
+          yaw: 0.35
+          pitch: 0.15
+          distance: 155
+          fov: 0
+      - name: rear-mount-detail.png
+        camera:
+          target: [335, 295, 10]
+          yaw: 2.35
+          pitch: 0.15
+          distance: 155
+          fov: 0
+  - id: mft-fence-stop-assembly
+    source: cbpf/subassemblies/fence_stop.py
+    artifacts: []
+  - id: mft-wood-rear-strip
+    source: cbpf/parts/rear_strip.py
+    artifacts: []
+  - id: mft-wood-front-strip
+    source: cbpf/parts/front_strip.py
+    artifacts: []
+  - id: mft-fence-stop
+    source: cbpf/parts/fence_stop.py
+    artifacts: [stl]
+  - id: mft-fence-stop-screw
+    source: cbpf/parts/fence_stop_screw.py
+    artifacts: []
+  - id: mft-wood-guide-stop-rear
+    source: cbpf/parts/guide_stop_rear.py
+    artifacts: [stl]
+  - id: mft-wood-guide-stop-front
+    source: cbpf/parts/guide_stop_front.py
+    artifacts: [stl]
