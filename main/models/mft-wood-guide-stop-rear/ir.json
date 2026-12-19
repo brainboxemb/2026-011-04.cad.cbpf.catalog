@@ -1,0 +1,363 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "MFTWoodGuideStop",
+      "objects": [
+        {
+          "geometry": {
+            "type": "hole",
+            "source": {
+              "geometry": {
+                "type": "hole",
+                "source": {
+                  "geometry": {
+                    "type": "hole",
+                    "source": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "join",
+                        "left": {
+                          "geometry": {
+                            "type": "boolean",
+                            "operation": "join",
+                            "left": {
+                              "geometry": {
+                                "type": "edge_modifier",
+                                "kind": "chamfer",
+                                "source": {
+                                  "geometry": {
+                                    "type": "extrude",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "T stop outline",
+                                      "plane": "XZ",
+                                      "entities": [
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                -16,
+                                                -34
+                                              ],
+                                              "name": "vertex1",
+                                              "radius": 2.0
+                                            },
+                                            {
+                                              "point": [
+                                                0,
+                                                -34
+                                              ],
+                                              "name": "vertex2",
+                                              "radius": 2.0
+                                            },
+                                            {
+                                              "point": [
+                                                0,
+                                                -20
+                                              ],
+                                              "name": "vertex3",
+                                              "radius": 2.0
+                                            },
+                                            {
+                                              "point": [
+                                                44,
+                                                -20
+                                              ],
+                                              "name": "vertex4",
+                                              "radius": 2.0
+                                            },
+                                            {
+                                              "point": [
+                                                44,
+                                                0
+                                              ],
+                                              "name": "vertex5",
+                                              "radius": 2.0
+                                            },
+                                            {
+                                              "point": [
+                                                0,
+                                                0
+                                              ],
+                                              "name": "vertex6"
+                                            },
+                                            {
+                                              "point": [
+                                                0,
+                                                1
+                                              ],
+                                              "name": "vertex7"
+                                            },
+                                            {
+                                              "point": [
+                                                -16,
+                                                1
+                                              ],
+                                              "name": "vertex8"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line5"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line6"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line7"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line8"
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "distance": -8,
+                                    "direction": null
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "size": 1.0,
+                                "edges": {
+                                  "kind": "faces",
+                                  "faces": [
+                                    "back"
+                                  ],
+                                  "points": []
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "right": {
+                              "geometry": {
+                                "type": "edge_modifier",
+                                "kind": "chamfer",
+                                "source": {
+                                  "geometry": {
+                                    "type": "edge_modifier",
+                                    "kind": "chamfer",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "box",
+                                        "length": 16.0,
+                                        "width": 16.0,
+                                        "height": {
+                                          "type": "parameter",
+                                          "name": "projection_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 25.0
+                                          }
+                                        }
+                                      },
+                                      "position": [
+                                        -8.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "anchor": "bottom"
+                                    },
+                                    "size": 1.0,
+                                    "edges": {
+                                      "kind": "vertical",
+                                      "faces": [],
+                                      "points": []
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "size": 1.0,
+                                "edges": {
+                                  "kind": "faces",
+                                  "faces": [
+                                    "top"
+                                  ],
+                                  "points": []
+                                }
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "edge_modifier",
+                            "kind": "chamfer",
+                            "source": {
+                              "geometry": {
+                                "type": "box",
+                                "length": 2.0,
+                                "width": 4.0,
+                                "height": 14.0
+                              },
+                              "position": [
+                                -15.0,
+                                -1.0,
+                                -20.0
+                              ],
+                              "anchor": "bottom"
+                            },
+                            "size": 0.5,
+                            "edges": {
+                              "kind": "faces",
+                              "faces": [
+                                "front"
+                              ],
+                              "points": []
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "diameter": 4.5,
+                    "depth": "through_all",
+                    "entry": [
+                      -8.0,
+                      8.0,
+                      -13.0
+                    ],
+                    "direction": [
+                      0.0,
+                      -1.0,
+                      0.0
+                    ],
+                    "options": {
+                      "type": "countersink",
+                      "diameter": 9.0,
+                      "angle": 90.0
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "diameter": 4.5,
+                "depth": "through_all",
+                "entry": [
+                  34.0,
+                  8.0,
+                  -13.0
+                ],
+                "direction": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ],
+                "options": {
+                  "type": "countersink",
+                  "diameter": 9.0,
+                  "angle": 90.0
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "diameter": 4.5,
+            "depth": "through_all",
+            "entry": [
+              -8.0,
+              8.0,
+              -26.0
+            ],
+            "direction": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "options": {
+              "type": "countersink",
+              "diameter": 9.0,
+              "angle": 90.0
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "name": "PETG guide stop prototype",
+        "density_g_cm3": 1.27,
+        "color": "#287CBA"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "projection_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 25.0
+      }
+    }
+  ]
+}

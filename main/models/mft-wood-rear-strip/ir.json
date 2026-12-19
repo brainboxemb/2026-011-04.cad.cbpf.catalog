@@ -1,0 +1,214 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "MFTWoodFenceStrip",
+      "objects": [
+        {
+          "geometry": {
+            "type": "hole",
+            "source": {
+              "geometry": {
+                "type": "hole",
+                "source": {
+                  "geometry": {
+                    "type": "hole",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": {
+                          "type": "parameter",
+                          "name": "length_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 675.4
+                          }
+                        },
+                        "width": 18.0,
+                        "height": {
+                          "type": "binary",
+                          "operator": "+",
+                          "left": {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "literal",
+                              "value": 27.0
+                            },
+                            "right": {
+                              "type": "parameter",
+                              "name": "worktop_thickness_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 18.0
+                              }
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 12.0
+                          }
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        -27.0
+                      ],
+                      "anchor": "bottom"
+                    },
+                    "diameter": 8.5,
+                    "depth": "through_all",
+                    "entry": [
+                      {
+                        "type": "binary",
+                        "operator": "+",
+                        "left": {
+                          "type": "binary",
+                          "operator": "/",
+                          "left": {
+                            "type": "negate",
+                            "operand": {
+                              "type": "parameter",
+                              "name": "length_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 675.4
+                              }
+                            }
+                          },
+                          "right": {
+                            "type": "literal",
+                            "value": 2.0
+                          }
+                        },
+                        "right": {
+                          "type": "literal",
+                          "value": 92.5
+                        }
+                      },
+                      9.0,
+                      -13.5
+                    ],
+                    "direction": [
+                      0.0,
+                      -1.0,
+                      0.0
+                    ],
+                    "options": {
+                      "type": "countersink",
+                      "diameter": 16.0,
+                      "angle": 90.0
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "diameter": 8.5,
+                "depth": "through_all",
+                "entry": [
+                  0.0,
+                  9.0,
+                  -13.5
+                ],
+                "direction": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ],
+                "options": {
+                  "type": "countersink",
+                  "diameter": 16.0,
+                  "angle": 90.0
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "diameter": 8.5,
+            "depth": "through_all",
+            "entry": [
+              {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "length_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 675.4
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                },
+                "right": {
+                  "type": "literal",
+                  "value": 92.5
+                }
+              },
+              9.0,
+              -13.5
+            ],
+            "direction": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "options": {
+              "type": "countersink",
+              "diameter": 16.0,
+              "angle": 90.0
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "name": "Wood (reference)",
+        "density_g_cm3": 0.65,
+        "color": "#C8985A"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 675.4
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "worktop_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 18.0
+      }
+    }
+  ]
+}
