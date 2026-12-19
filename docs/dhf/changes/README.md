@@ -272,3 +272,5 @@ The live [repository plan](../../notes/plan.md) tracks remaining work. Closed im
 | Render model descriptions without repeating CAD work | [0221-presentation-only-review.md](0221-presentation-only-review.md) |
 
 | Show named configurations in model images | [0222-configuration-snapshots.md](0222-configuration-snapshots.md) |
+
+| Audit CI and publication ownership before simplification | [0223-ci-architecture-boundary-audit.md](0223-ci-architecture-boundary-audit.md) |
