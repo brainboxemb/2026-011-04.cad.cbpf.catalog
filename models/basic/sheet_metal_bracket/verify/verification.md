@@ -206,6 +206,6 @@ The tests use unrounded calculations. The retained nominal volume in the
 Python tests differs from the YAML reference by approximately
 0.00000000146 mm³, far below the unchanged 0.05 mm³ tolerance.
 
-See the [original reference evidence](REFERENCE.md) and
+See the [original reference evidence](../reference/README.md) and
 [historical qualification](../../../../docs/dhf/history/design/models/basic/sheet_metal_bracket/qualification.md)
 for the provenance of the existing checks.
