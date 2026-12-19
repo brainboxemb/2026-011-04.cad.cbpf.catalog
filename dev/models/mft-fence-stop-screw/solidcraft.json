@@ -9,7 +9,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "MFTFenceStopScrew",
+        "name": "MFTWoodStopScrew",
         "parent": 0,
         "activate": true
       }
@@ -17,14 +17,14 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 8.0,
-        "height": 16.0,
+        "diameter": 5.2,
+        "height": 16.35,
         "base": [
           0.0,
-          10.5,
-          8.0
+          8.75,
+          6.0
         ],
-        "axis": "Z",
+        "axis": "Y",
         "operation": "new",
         "body_name": "Cylinder"
       }
@@ -32,14 +32,14 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 24.0,
-        "height": 8.0,
+        "diameter": 22.0,
+        "height": 10.0,
         "base": [
           0.0,
-          10.5,
-          24.0
+          25.0,
+          6.0
         ],
-        "axis": "Z",
+        "axis": "Y",
         "operation": "join",
         "targets": [
           "Cylinder"
@@ -53,7 +53,7 @@
     {
       "command": "material.create",
       "params": {
-        "name": "Galvanized steel",
+        "name": "Steel hardware (reference)",
         "density_g_cm3": 7.85,
         "color": "#9EA6AA"
       }
@@ -64,13 +64,43 @@
         "bodies": [
           "Cylinder"
         ],
-        "material": "Galvanized steel"
+        "material": "Steel hardware (reference)"
       }
     },
     {
       "command": "component.activate",
       "params": {
         "component": 0
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    },
+    {
+      "command": "assembly.mass_properties",
+      "params": {
+        "every_placement": true
+      }
+    },
+    {
+      "command": "material.inspect",
+      "params": {
+        "material": "Steel hardware (reference)"
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "Cylinder"
       }
     }
   ]

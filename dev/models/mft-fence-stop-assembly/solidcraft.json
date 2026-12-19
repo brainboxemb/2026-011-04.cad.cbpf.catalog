@@ -13,7 +13,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "MFTFenceStopAssembly",
+        "name": "MFTWoodStopAssembly",
         "parent": 0,
         "activate": true,
         "grounded": false
@@ -22,432 +22,58 @@
     {
       "command": "component.create",
       "params": {
-        "name": "MFTFenceStop",
+        "name": "MFTWoodFenceStop",
         "parent": 1,
         "activate": true
       }
     },
     {
-      "command": "document.inspect",
+      "command": "solid.box",
       "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Front lip stop section",
-        "plane": "YZ"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            -20,
-            0
-          ],
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            18.0
-          ],
-          [
-            16.5,
-            18.0
-          ],
-          [
-            16.5,
-            23.2
-          ],
-          [
-            15.7,
-            24.0
-          ],
-          [
-            -19.2,
-            24.0
-          ],
-          [
-            -20.0,
-            23.2
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 5,
-        "direction": "symmetric",
+        "length": 40.0,
+        "width": 32.5,
+        "height": 17.5,
         "operation": "new",
-        "distance": 60.0
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Left deep guide",
-        "plane": {
-          "origin": [
-            -30.0,
-            0,
-            0
-          ],
-          "x_dir": [
-            0,
-            1,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            6.4,
-            18.0
-          ],
-          [
-            14.5,
-            18.0
-          ],
-          [
-            14.5,
-            11.3
-          ],
-          [
-            13.7,
-            10.5
-          ],
-          [
-            7.199999999999999,
-            10.5
-          ],
-          [
-            6.4,
-            11.3
-          ]
+        "corner": [
+          -20.0,
+          -15.25,
+          0.0
         ],
-        "closed": true
+        "body_name": "Box"
       }
     },
     {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
+      "command": "solid.box",
       "params": {
-        "sketch": 7,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 23.3
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body1",
-        "tools": [
-          "Body2"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Right deep guide",
-        "plane": {
-          "origin": [
-            6.699999999999999,
-            0,
-            0
-          ],
-          "x_dir": [
-            0,
-            1,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            6.4,
-            18.0
-          ],
-          [
-            14.5,
-            18.0
-          ],
-          [
-            14.5,
-            11.3
-          ],
-          [
-            13.7,
-            10.5
-          ],
-          [
-            7.199999999999999,
-            10.5
-          ],
-          [
-            6.4,
-            11.3
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 10,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 23.3
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body1",
-        "tools": [
-          "Body3"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "M8 stop screw clearance",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            18.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          0,
-          10.5
-        ],
-        "diameter": 8.5
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 13,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 6
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
+        "length": 42.0,
+        "width": 18.5,
+        "height": 13.5,
         "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body4"
+        "corner": [
+          -21.0,
+          -9.25,
+          -1.0
         ],
-        "keep_tools": false
+        "targets": [
+          "Box"
+        ]
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "Left stop cap bevel",
-        "plane": {
-          "origin": [
-            0,
-            18.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            -29.2,
-            24.0
-          ],
-          [
-            -30.0,
-            23.2
-          ],
-          [
-            -30.0,
-            24.0
-          ]
+        "diameter": 5.2,
+        "height": 9.0,
+        "base": [
+          0.0,
+          8.75,
+          6.0
         ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 16,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 39
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
+        "axis": "Y",
         "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body5"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Right stop cap bevel",
-        "plane": {
-          "origin": [
-            0,
-            18.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            29.2,
-            24.0
-          ],
-          [
-            30.0,
-            23.2
-          ],
-          [
-            30.0,
-            24.0
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 19,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 39
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body6"
-        ],
-        "keep_tools": false
+        "targets": [
+          "Box"
+        ]
       }
     },
     {
@@ -466,7 +92,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body1"
+          "Box"
         ],
         "material": "PETG stop prototype"
       }
@@ -480,124 +106,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "MFTFenceStopNut",
-        "parent": 1,
-        "activate": true
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 13.0,
-        "width": 13.0,
-        "height": 6.5,
-        "operation": "new",
-        "corner": [
-          -6.5,
-          4.0,
-          9.899999999999999
-        ],
-        "body_name": "Box"
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "M8 thread envelope",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            9.899999999999999
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          0,
-          10.5
-        ],
-        "diameter": 8.2
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 25,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 6.5
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Box",
-        "tools": [
-          "Body7"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "material.list",
-      "params": {}
-    },
-    {
-      "command": "material.create",
-      "params": {
-        "name": "Galvanized steel",
-        "density_g_cm3": 7.85,
-        "color": "#9EA6AA"
-      }
-    },
-    {
-      "command": "material.assign",
-      "params": {
-        "bodies": [
-          "Box"
-        ],
-        "material": "Galvanized steel"
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 1
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "MFTFenceStopScrew",
+        "name": "MFTWoodStopScrew",
         "parent": 1,
         "activate": true
       }
@@ -605,14 +114,14 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 8.0,
-        "height": 16.0,
+        "diameter": 5.2,
+        "height": 16.35,
         "base": [
           0.0,
-          10.5,
-          8.0
+          8.75,
+          6.0
         ],
-        "axis": "Z",
+        "axis": "Y",
         "operation": "new",
         "body_name": "Cylinder"
       }
@@ -620,14 +129,14 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 24.0,
-        "height": 8.0,
+        "diameter": 22.0,
+        "height": 10.0,
         "base": [
           0.0,
-          10.5,
-          24.0
+          25.0,
+          6.0
         ],
-        "axis": "Z",
+        "axis": "Y",
         "operation": "join",
         "targets": [
           "Cylinder"
@@ -639,9 +148,11 @@
       "params": {}
     },
     {
-      "command": "material.inspect",
+      "command": "material.create",
       "params": {
-        "material": "Galvanized steel"
+        "name": "Steel hardware (reference)",
+        "density_g_cm3": 7.85,
+        "color": "#9EA6AA"
       }
     },
     {
@@ -650,7 +161,7 @@
         "bodies": [
           "Cylinder"
         ],
-        "material": "Galvanized steel"
+        "material": "Steel hardware (reference)"
       }
     },
     {
@@ -702,7 +213,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 23,
+        "occurrence": 9,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -731,70 +242,6 @@
             1
           ]
         ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 29,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "explode.create",
-      "params": {
-        "name": "Stop assembly",
-        "moves": [
-          {
-            "occurrence": 23,
-            "translate": [
-              0,
-              0,
-              -18
-            ]
-          },
-          {
-            "occurrence": 29,
-            "translate": [
-              0,
-              0,
-              22
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "command": "explode.show",
-      "params": {
-        "view": null
       }
     },
     {
@@ -811,24 +258,6 @@
       "command": "inspect.interference",
       "params": {
         "budget_s": 120
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body1"
-      }
-    },
-    {
-      "command": "appearance.list",
-      "params": {
-        "body": "Body1"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Box"
       }
     },
     {
