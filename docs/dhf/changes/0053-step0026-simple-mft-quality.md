@@ -2,18 +2,56 @@
 
 Step0026, #281.
 
-## Objective and acceptance
+| Field | Value |
+| --- | --- |
+| Status | Accepted on DEV (historical scope) |
+
+## Objective
+
+Describe worktop machining by physical methods and correct the historical finished opening count.
+
+## Previous situation and problem
+
+Earlier documentation counted 59 round holes even though eight circles formed parts of slots; material ownership and sequence unclear.
+
+## Implemented changes
+
+Separated dog-hole and clamp-slot cutting methods, retained native pattern/mirror/cut order and chamfer. Standalone entrypoint selects typed MDF; removed legacy material/appearance constructor fields. Corrected illustrative SVG, not independent STEP.
+
+## Verification method
+
+Ran worktop and consuming MFT assembly with all eleven existing edits, independent reference and geometry checks.
+
+## Verification results
+
+Both owners passed in 68.83 s CAD / 80.24 s pipeline. Historical design 63 sketch circles, 59 selected for initial cut, eight absorbed by slots: 51 finished round holes and eight slots. No changed independent geometry or tolerance.
+
+## Deviations and limitations
+
+Assembly dominated worker. A stray branch was created while reading an issue; no commits written. Different runners/selections prevent causal timing comparison. Hole count applies to historical revision, not later design.
+
+## Conclusion and acceptance
+
+Accepted on DEV at `631267fdff9088356113b7b964041877ad74a020` through [PR #282](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/282). Source clarity improved; no performance gain demonstrated.
+
+## Remaining work
+
+Review actual assembly and shared interfaces; retain independent evidence for later worktop designs.
+
+## Evidence
+
+Historical runs: [48311180989](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48311180989), [48311597123](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48311597123), [48311615283](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48311615283). See the [accepted delivery review](../history/reviews/step0026-simple-mft-quality.md) for the detailed gate table.
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/67e34ea8a984a54153b3db7a776258fb3e160a9c/docs/dhf/changes/0053-step0026-simple-mft-quality.md) preserves the complete original decisions, requirements and evidence. Results above are drawn from that record and the accepted delivery review. No historical tests were rerun.
+
+## Original acceptance contract
+
+The following historical scope and requirements are retained; they are not new implementation instructions.
+
+### Objective and acceptance
 
 Separate the actual worktop geometry into readable construction methods and select presentation in the standalone entrypoint. Correct the misleading 59 finished-hole count: 63 sketch circles, 59 selected for the initial cut, eight absorbed by slots, leaving 51 circular holes. Correct the illustrative SVG, not the independent STEP. Retain all six dimensions, exact topology, native pattern and mirror operations, seven worktop edits and the actual Simple MFT assembly consumer. Preserve independent expectations and tolerances, no pin or activation changes.
 
-## Checkpoints
+### Checkpoints
 
 Source review, full exact-head qualification of worktop and assembly, policy merge, permanent checks and retrospective.
-
-## Status
-
-Reserved on DEV b3a9e79248265ebf7735140c37b8d25f8fe53fbf, accepted S128.
-
-Candidate separates the two cutting methods; retains the actual native operation order and selects typed MDF in the standalone consumer, as the assembly already does. Legacy material/appearance constructor fields removed; callers use public presentation interface. Illustrative SVG corrected from 59 to 51 circles; independent STEP and YAML and edit checks unchanged. Full qualification pending.
-
-Accepted on DEV through PR #282. Exact full head 618c646a6070b535703764776508f2218f3ccd4a passed 48311180989; merged DEV 631267fdff9088356113b7b964041877ad74a020 has identical tree. Permanent primary 48311597123, qualification 48311615283 and cleanup 48311601484 passed. See [final review](../history/reviews/step0026-simple-mft-quality.md).
