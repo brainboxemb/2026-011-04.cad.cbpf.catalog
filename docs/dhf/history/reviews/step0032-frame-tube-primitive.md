@@ -1,13 +1,40 @@
 # Step0032 — Frame tube primitive review
 
-Accepted retention decision on DEV, 2026-12-09; #299, Change 0059, PR #300.
+## Objective
 
-The public Tube(d=10, wall=1, h=length_mm, axis=Axis.X) passes the
-independent annular geometry and three native length edits. Its native
-cylinder and shell do more geometry work than the existing two-circle
-sketch and single extrusion. Retain the current clear construction;
-do not change source solely to shorten it. [CBPF #793](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/793)
-tracks more efficient public Tube lowering or shell optimization.
+Evaluate whether the public Tube primitive is a better construction for the purchased 10 mm frame tube.
+
+## Previous situation and problem
+
+The existing two-circle sketch and extrusion were simple and verified. Tube offered a shorter source expression but used cylinder and shell operations.
+
+## Implemented changes
+
+Built a Tube candidate with the same 10 mm diameter, 1 mm wall and symbolic length, then retained the original annular extrusion after comparing results.
+
+## Verification method
+
+Ran three independent length edits and the existing annular geometry checks on the historical, candidate and final retained construction.
+
+## Verification results
+
+Historical annular: 1.19 s CAD / 15.11 s pipeline, parameter changes 0.04 s. Tube: 2.56 / 14.80 s, changes 0.71 s. Final annular: 1.25 / 14.87 s, changes 0.04 s. All passed.
+
+## Deviations and limitations
+
+Runner CPU models differed. The observed edit-time difference is a reason for caution, not a controlled slowdown factor. No failed geometry test or new physical reference. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted the decision to retain the annular extrusion on DEV on 9 December 2026. The Tube candidate was not adopted.
+
+## Remaining work
+
+Track more efficient Tube lowering or shell implementation in CBPF #793. Do not change a clear model solely to reduce source line count.
+
+## Evidence
+
+Accepted retention decision on DEV, 2026-12-09; #299, Change 0059, PR #300.
 
 | Gate | Exact revision / run | CAD seconds | Pipeline seconds | Three parameter edits seconds |
 | --- | --- | ---: | ---: | ---: |
@@ -15,21 +42,4 @@ tracks more efficient public Tube lowering or shell optimization.
 | Tube candidate | 8687efab / 48329162206 | 2.56 | 14.80 | 0.71 |
 | Final annular | f38636be / [48329617996](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48329617996) | 1.25 | 14.87 | 0.04 |
 
-All three runs passed. Candidate host EPYC 7763; annular hosts EPYC
-9V74. Not a controlled comparison, no causal slowdown multiplier
-claimed. The observed edit-cost signal warrants retaining the simple
-existing geometry, not increasing consumer qualification scope.
-No geometry, public parameter, command expectation, tolerance, source
-blob or reference changed. No assembly expansion necessary.
-
-Exact final f38636bec937d39c71f7a7fcb14a8212b572e0c6 and merged
-DEV baca75091c512bb97b365b3adec694ae7eca31bb share tree abe84e68a09426ecbff26c2976254790cb30a237.
-Permanent primary 48329873816, qualification 48329893258 and cleanup
-48329877813 passed. S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17,
-SolidCraft 0.57.0.
-
-Issue opened 14:51:15 UTC; candidate PR 14:52:13, candidate run
-completed 14:52:50, final run complete 14:54:56, merged 14:55:40.
-No failed test. Active labor not independently measured.
-No publication or activation. Next: review clamp source structure
-and semantic finishing, while curved-slot #791 remains parked.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0032-frame-tube-primitive.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.
