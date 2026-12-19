@@ -23,13 +23,13 @@ readable source ownership/documentation, and independent efficient verification.
 
 Current development priorities:
 
-- #577 / Change 0222: show open and closed configurations of the guide rail square on one assembly page. Extend the existing snapshot adapter and verify restoration before permanent integration.
-
 - #577 / Change 0220: build a standalone screw-free guide rail square on a review branch. Inspect two oblique dovetails, the sliding jaw and the existing Festool channel before physical fit review. Keep the owner disabled on permanent lanes.
 
 - #559: the fixed worktop, HUB75 panel, installed MFT stock and BusPrint input changes (0212, 0214, 0216, 0217) are accepted on MAIN. The general product parameter audit is parked at maintainer request. Preserve useful user adjustments; do not change another model without a concrete product requirement. BusPrint input selection remains individually reviewable.
 
 - #10 / Change 0221: correct presentation-only selection and TEST evidence reuse. Review #579 demonstrated unnecessary software tests and CAD work for a product description edit. Keep the existing publisher and permanent verification gates; validate exact-source reuse before acceptance. Other performance work stays parked.
+
+- #577 / Change 0222: show open and closed configurations of the guide rail square on one assembly page. Extend the existing snapshot adapter and verify restoration before permanent integration.
 
 - #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.
 
