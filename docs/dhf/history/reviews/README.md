@@ -76,3 +76,4 @@ The original records remain available at immutable Git revisions. The retrospect
 ## Corrective delivery follow-up
 
 - [Change 0224 — Wooden MFT fence and Guide Rail Square](change0224-mft-fence-and-guide-rail-square.md) — review of the integrated correction and its exact DEV evidence; no new milestone or snapshot assigned retrospectively.
+- [Changes 0228–0229 — Documentation consolidation](change0228-0229-documentation-cleanup.md) — accepted documentation ownership and model link checks; no new milestone.
