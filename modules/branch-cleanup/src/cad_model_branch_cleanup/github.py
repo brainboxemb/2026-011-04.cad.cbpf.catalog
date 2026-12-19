@@ -29,6 +29,42 @@ def delete_with_lease(repo: Path, branch: str, expected_sha: str) -> None:
                           f"{result.stderr.strip()} {result.stdout.strip()}")
 
 
+def archive_with_lease(repo: Path, branch: str, expected_sha: str) -> str:
+    """Keep the original commit under a tag and remove the branch atomically."""
+    head = f"refs/heads/{branch}"
+    tag = f"archive/branches/{branch}/{expected_sha}"
+    archive = f"refs/tags/{tag}"
+    if (not re.fullmatch(r"[0-9a-f]{40}", expected_sha)
+            or any(subprocess.run(["git", "check-ref-format", ref], cwd=repo,
+                                  capture_output=True).returncode
+                   for ref in (head, archive))):
+        raise GitHubError("invalid branch archive identity")
+
+    def git(*args: str) -> str:
+        result = subprocess.run(
+            ["git", "-c", "core.hooksPath=/dev/null", *args],
+            cwd=repo, capture_output=True, text=True)
+        if result.returncode:
+            raise GitHubError(f"branch archive refused for {branch}: "
+                              f"{result.stderr.strip()} {result.stdout.strip()}")
+        return result.stdout.strip()
+
+    # The runner has a shallow checkout. Retrieve only the candidate tip.
+    git("fetch", "--no-tags", "--depth=1", "origin", head)
+    if git("rev-parse", "FETCH_HEAD") != expected_sha:
+        raise GitHubError(f"branch moved during archive fetch: {branch}")
+    # Never overwrite a historical archive. A recreated branch with an
+    # already existing archive is left for review rather than silently removed.
+    if git("ls-remote", "--refs", "origin", archive):
+        raise GitHubError(f"archive already exists: {tag}")
+    # Both ref changes must succeed, or neither may take effect.
+    git("push", "--porcelain", "--atomic",
+        f"--force-with-lease={head}:{expected_sha}",
+        f"--force-with-lease={archive}:", "origin",
+        f"{expected_sha}:{archive}", f":{head}")
+    return tag
+
+
 class GitHubClient:
     def __init__(self, repository: str, token: str, root: Path | None = None):
         self.repository = repository
@@ -105,9 +141,27 @@ class GitHubClient:
             seen.add(number)
         return rows
 
-    def delete_branch(self, branch: str, expected_sha: str) -> None:
+    def has_open_base_pr(self, branch: str) -> bool:
+        """A temporary branch can also be the target of an open PR."""
+        base = parse.quote(branch, safe="")
+        rows = list(self._pages(f"pulls?state=open&base={base}"))
+        for row in rows:
+            if (row.get("state") != "open"
+                    or (row.get("base") or {}).get("ref") != branch
+                    or ((row.get("base") or {}).get("repo") or {}).get("full_name") != self.repository):
+                raise GitHubError("invalid open base pull request inventory")
+        return bool(rows)
+
+    def _check_origin(self) -> None:
         origin = subprocess.check_output(
             ["git", "remote", "get-url", "origin"], cwd=self.root, text=True).strip()
         if origin.removesuffix(".git") != f"https://github.com/{self.repository}":
             raise GitHubError("cleanup checkout has unexpected origin")
+
+    def delete_branch(self, branch: str, expected_sha: str) -> None:
+        self._check_origin()
         delete_with_lease(self.root, branch, expected_sha)
+
+    def archive_branch(self, branch: str, expected_sha: str) -> str:
+        self._check_origin()
+        return archive_with_lease(self.root, branch, expected_sha)
