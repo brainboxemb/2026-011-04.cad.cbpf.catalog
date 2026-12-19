@@ -45,11 +45,11 @@ Current development priorities:
 
 - #455 / Change 0170: retain top and longitudinal side guides; add a transverse YZ-profile side guide for comparison on TEST. Verify all three variants; no permanent integration requested.
 
-- #455 / Step0047 / Change 0168: publish the verified top-guide Acrylic Letter Clamp as WIP/Low. Pin latest accepted S159, run all catalog cases and module tests, then ordinary and independent DEV checks and normal MAIN promotion. The side-guide alternative, physical fit and final rounds remain separate open work.
+- #455 / Step0047 / Change 0168: accepted historical WIP delivery on DEV and MAIN; see [review](../dhf/history/reviews/step0047-acrylic-letter-clamp.md). Subsequently parked (0179/0180). Actual fit, final rounds, side-guide alternatives and retention remain open; no activation without an owner decision.
 
-- #468 / Change 0169: restore the failed DEV title checks using readable Bus Print titles only. Verify DEV and #472 promotion before publishing the accepted classification and generation indicators.
+- #468 / Change 0169: Bus Print title repair accepted on DEV in #474 and MAIN promotion #472. Retain the readable-title checks. The publication repair is part of the [Step0048 review](../dhf/history/reviews/step0048-busprint-mount.md).
 
-- #467 / Step0048 / Change 0166: all seven BusPrint variants passed geometry and edited-state checks in draft #470. Review provisional DejaVu Sans Bold lettering, runtime #54, original reference collisions and the 0.1 mm clamp-seat difference. Preserve the approved symmetric drill-template crop and original source. No TEST publication or integration requested.
+- #467 / Step0048 / Change 0166: seven-target WIP source accepted in #470; permanent title checks recovered in #474 and promotion #472. See [review](../dhf/history/reviews/step0048-busprint-mount.md). Review provisional DejaVu Sans Bold lettering, runtime #54, original reference collisions and 0.1 mm clamp-seat difference. Preserve the approved symmetric crop and original source; product parameter changes are separate (0217).
 
 - #468 / Change 0167: remove Built and TEST badges from model cards; retain Family for multi-variant models. Show CAD generation as green, red or grey, separate from verification and design classification. Use regular MAIN renderer promotion.
 
@@ -57,17 +57,17 @@ Current development priorities:
 
 - #133 / Change 0163: complete the approved ten-class Stepdown refactor, keeping geometry, parameters, references and all existing checks unchanged. Full affected-owner and dependent assembly checks before DEV integration.
 
-- #437 / Step0046 / Change 0148: deliver the owner-accepted Star Knob Standard and Luxury through #464, superseding #438. The independent volume reference remains unchanged; the Luxury-only acceptance limit reflects the approved small blend difference. Retain the upstream capability requests independently.
+- #437 / Step0046 / Change 0148: owner-accepted Standard and Luxury delivered via #464 on DEV; see [review](../dhf/history/reviews/step0046-star-knob.md). The Luxury-only limit reflects the approved small blend difference. Retain the independent volume reference, upstream capability requests and unproved Luxury saved edits.
 
 - #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
 
 - #444 / Changes 0151 and 0158: installed through #445 and #450. Two Star Knob reviews published automatically using one selected CAD model. The second adds an orthographic side view without changing geometry. Actual end-to-end times 134 s and 130 s; no manual publication and no other CAD builds. Keep the 60 s target open as a performance goal, not a correctness waiver.
 
-- #439 / i005 / Change 0149: the owner-only route was superseded by Change 0158 on MAIN. The Star Knob review route is demonstrated on MAIN; defer additional MAIN build reuse and general infrastructure expansion. Measure publication overhead separately if requested.
+- #439 / i005 / Changes 0149–0158: accepted on MAIN; see [review](../dhf/history/reviews/i005-test-publication.md). The manual route was superseded by automatic publication. The 60 s goal was missed; additional MAIN build reuse remains deferred. Measure equivalent review delivery overhead under #10.
 
 - #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.
 
-- #415 / Step0045: reference holes (#419) and mounting seats (#424) accepted on DEV with permanent checks. Locator diagnostic #425 passed all 25 cases and same-host ABBA #427 showed no material slowdown; Change 0144 transfers only exact proven locator sources/count witnesses. Complete normal DEV acceptance and final review.
+- #415 / Step0045: closed after reference holes, mounting seats and locators were accepted on DEV (#419/#424/#428). See [review](../dhf/history/reviews/step0045-coupler-revolved-profiles.md). Same-host locator results did not establish a durable speedup; retain the independent consumer checks.
 
 - #420 / Changes 0138 and 0142: corner chamfer first and updated presentation accepted on DEV (#423/#426). Generated trace selects four edges, warning null; published DEV page matches construction. Desktop confirmation remains open.
 

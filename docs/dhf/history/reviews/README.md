@@ -16,8 +16,11 @@ The retrospective correction reads the original records and distinguishes
 later observations from original acceptance. It does not rerun or certify
 all historical CI evidence. The inventory at the correction base contains
 50 reports (44 functional, 6 infrastructure including the i003 follow-up).
-Steps 0045 onward and i005 are absent at that base; do not infer acceptance
-or invent missing reports.
+The correction has now reconstructed the missing i005 and Steps 0045–0048
+from accepted Change records and exact integration evidence. The two historical
+Step0044 uses are kept separately by Change number (0071 and 0135); no original
+identifier was reassigned. The index contains 56 reports (49 functional records
+and 7 infrastructure records, including the i003 follow-up).
 
 ## Review index
 
@@ -26,6 +29,7 @@ or invent missing reports.
 - [i003 — Independent verification plan and regression](i003-independent-verification.md)
 - [i003 follow-up — Explicit model test selection](i003-explicit-model-tests-follow-up.md)
 - [i004 — CI, build and Pages integration](i004-ci-build-pages.md)
+- [i005 — Activate automatic one-model TEST publication](i005-test-publication.md)
 - [i006 — Exact workflow checkout and independent publication](i006-workflow-architecture.md)
 - [step0001 — CBPF S128 dependency update](step0001-s128.md)
 - [step0002 — Temporary full S128 catalog test](step0002-s128-catalog.md)
@@ -70,4 +74,9 @@ or invent missing reports.
 - [step0041 — HUB75 Panel source quality](step0041-hub75-panel-source-quality.md)
 - [step0042 — Wall Hook rounded window](step0042-wall-hook-rounded-window.md)
 - [step0043 — Hinge axis source](step0043-hinge-axis-source.md)
-- [step0044 — Simple MFT revolved dog-hole lead-in](step0044-mft-revolve-lead-in.md)
+- [step0044 — Flex Bench Dog rounded cross (Change 0071)](step0044-flex-rounded-cross.md)
+- [step0044 — Simple MFT revolved dog-hole lead-in (Change 0135)](step0044-mft-revolve-lead-in.md)
+- [step0045 — HUB75 coupler revolved profiles](step0045-coupler-revolved-profiles.md)
+- [step0046 — Star Knob Standard and Luxury](step0046-star-knob.md)
+- [step0047 — Acrylic Letter Clamp WIP delivery](step0047-acrylic-letter-clamp.md)
+- [step0048 — BusPrint mount and drill template](step0048-busprint-mount.md)
