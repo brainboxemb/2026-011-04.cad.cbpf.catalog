@@ -20,7 +20,7 @@ implement or verify the change.
 6. Review the document against the checklist before requesting review.
 
 Write the initial change record before implementation. Update its status
-and evidence during delivery. Keep the final delivery review separate.
+and evidence during delivery. Keep the final delivery review separate. Current guidance belongs in DHF architecture, not in a change record; dated investigation and accepted delivery evidence belong in DHF history. Notes is the open plan. Do not create parallel documentation trees.
 
 ## 2. Required structure for a proposed change
 
@@ -166,3 +166,5 @@ missing instrumentation or unavailable elapsed time as unknown, not zero.
 Compare equivalent before/after inventories and profiles where relevant.
 Keep the complete table in the review, and link the exact run as evidence.
 This requirement changes reporting, not the verification or execution policy.
+
+Use these timing labels consistently: **CAD build and verification time**, **total build pipeline time**, and **CI job time**. Name individual operations (parameter-change time, STEP comparison time, drawing export time). Never describe an inclusive CAD batch as kernel-only calculation or sum overlapping worker durations. Historical machine-readable labels remain unchanged.
