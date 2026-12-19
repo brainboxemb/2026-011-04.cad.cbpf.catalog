@@ -59,7 +59,7 @@ spacing/tolerances, transfer evidence and exceptions are in the model-local
 ## Retrieve and regenerate
 
 Pin the runtime in the disposable historical checkout as described in the
-[manual](../../../../docs/manual.md), retaining the original exact Forge
+[manual](../../../../docs/dhf/architecture/manual.md), retaining the original exact Forge
 DEV pin and snapshot. Do not rely on the image tag alone.
 
 Retrieve any exact archived asset by Git blob in this repository. For example

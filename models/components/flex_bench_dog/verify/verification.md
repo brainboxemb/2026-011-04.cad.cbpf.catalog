@@ -30,7 +30,7 @@ and deep strokes.
 | Component | Role | Defined in |
 | --- | --- | --- |
 | CBPF / SolidCraft | Build, measure, edit and reopen | [Root ci.yml](../../../../ci.yml) |
-| Runner | CAD checks and comparison | [Verification guide](../../../../docs/verification.md) |
+| Runner | CAD checks and comparison | [Verification guide](../../../../docs/dhf/architecture/verification.md) |
 | Independent expectations | Nominal dimensions, volume, parameters and command counts | [model.expected.yml](model.expected.yml) |
 | Behaviour checks | Dimension changes, Installed rule and logo | [model.verify.py](model.verify.py) |
 | Reference | Independent CadQuery 2.8.0 reconstruction | [Reference files](../reference/README.md) |
