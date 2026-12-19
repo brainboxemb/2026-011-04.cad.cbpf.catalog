@@ -135,8 +135,10 @@ def _export_snapshot(output_root: Path, row: dict, batch) -> None:
         target = output_root / extra["path"]
         camera = extra.get("camera")
         exploded_view = extra.get("exploded_view")
+        selector = ({"configuration": extra["configuration"]}
+                    if "configuration" in extra else {})
         with phase("snapshot"):
-            if not batch.snapshot(target, camera, exploded_view=exploded_view):
+            if not batch.snapshot(target, camera, exploded_view=exploded_view, **selector):
                 _snapshot(saved, target, camera, runner=batch.run_snapshot_cli)
         required.append(target)
     for artifact in required:

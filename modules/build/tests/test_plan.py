@@ -178,7 +178,8 @@ class BuildPlanTests(unittest.TestCase):
                 variants=(ModelVariant("box", Path("cbpf/model.py")),),
                 artifacts=("stl",),
                 snapshots=(SnapshotSpec("top.png", {"pitch": 1}),
-                           SnapshotSpec("exploded.png", {}, exploded_view="Assembly review")),
+                           SnapshotSpec("exploded.png", {}, exploded_view="Assembly review"),
+                           SnapshotSpec("open.png", configuration="Open")),
             )
             project = replace(self.project(), forge=ForgePin(
                 "brainboxemb/lib.py.cad.cbpf", "a" * 40, "step0121"))
@@ -192,7 +193,8 @@ class BuildPlanTests(unittest.TestCase):
             actual = qualification["models"][0]
             self.assertEqual(actual, {**expected,
                 "native": {**expected["native"], "png": None},
-                "snapshots": [expected["snapshots"][1]]})
+                "snapshots": expected["snapshots"][1:]})
+            self.assertEqual(actual["snapshots"][1]["configuration"], "Open")
             self.assertEqual(actual["verification"], "full")
             for changes in ({"namespace": "main"}, {"verification": "baseline"},
                             {"project": replace(self.project(), forge=ForgePin(

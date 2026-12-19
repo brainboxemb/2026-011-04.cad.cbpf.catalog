@@ -43,6 +43,7 @@ class SnapshotSpec:
     name: str
     camera: dict[str, object] | None = None
     exploded_view: str | None = None
+    configuration: str | None = None
 
 
 @dataclass(frozen=True)
@@ -157,7 +158,7 @@ def _snapshots(data: dict[str, Any], path: Path) -> tuple[SnapshotSpec, ...]:
     for index, item in enumerate(raw):
         if (
             not isinstance(item, dict)
-            or set(item) - {"name", "camera", "exploded_view"}
+            or set(item) - {"name", "camera", "exploded_view", "configuration"}
         ):
             raise BuildConfigError(f"snapshots[{index}] is invalid: {path}")
         name = item.get("name")
@@ -173,6 +174,13 @@ def _snapshots(data: dict[str, Any], path: Path) -> tuple[SnapshotSpec, ...]:
                     f"snapshots[{index}].exploded_view must be non-empty text: {path}"
                 )
             exploded_view = exploded_view.strip()
+        configuration = item.get("configuration")
+        if configuration is not None:
+            if not isinstance(configuration, str) or not configuration.strip():
+                raise BuildConfigError(f"snapshots[{index}].configuration must be non-empty text: {path}")
+            if exploded_view is not None:
+                raise BuildConfigError(f"snapshots[{index}] cannot select both configuration and exploded_view: {path}")
+            configuration = configuration.strip()
         result.append(
             SnapshotSpec(
                 name=name,
@@ -182,6 +190,7 @@ def _snapshots(data: dict[str, Any], path: Path) -> tuple[SnapshotSpec, ...]:
                     path,
                 ),
                 exploded_view=exploded_view,
+                configuration=configuration,
             )
         )
     return tuple(result)
