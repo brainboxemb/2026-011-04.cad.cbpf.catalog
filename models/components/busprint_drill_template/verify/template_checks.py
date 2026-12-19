@@ -1,8 +1,8 @@
-"""Independent drill-template length and alignment-mark checks."""
+"""Independent drilling diameter and alignment-mark checks."""
 from __future__ import annotations
 
 from dataclasses import asdict
-from math import copysign, isclose, sqrt
+from math import isclose, pi, sqrt
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING
@@ -15,12 +15,12 @@ if TYPE_CHECKING:
 
 
 def exercise(model: NativeModelProbe) -> None:
-    """Check length edits, underside reliefs, saved edited state and restoration."""
-    for length, body in zip((68, 64), model.edit_sequence((
-        ("pcb_length_mm", 68), ("pcb_length_mm", 64),
+    """Verify the wood bore and counterbore edit, saved state and restore."""
+    for diameter, body in zip((2.5, 2.3), model.edit_sequence((
+        ("drill_bit_mm", 2.5), ("drill_bit_mm", 2.3),
     )), strict=True):
-        _check(model, body, length)
-        if length == 68:
+        _check(model, body, diameter)
+        if diameter == 2.5:
             with TemporaryDirectory(prefix="busprint-tool-", dir=model.saved.parent) as tmp:
                 path = Path(tmp) / "edited.sc"
                 model.engine.save(path)
@@ -31,37 +31,42 @@ def exercise(model: NativeModelProbe) -> None:
                     model.backend, body.tolerance,
                 )
                 assert reopened.body["name"] == body.body["name"]
-                _check(model, reopened, length)
+                _check(model, reopened, diameter)
                 model.edits[-1]["checks"].append({
-                    "kind": "edited_reopen", "pcb_length_mm": length,
+                    "kind": "edited_reopen", "drill_bit_mm": diameter,
                     "volume_mm3": reopened.volume, "checks": reopened.observations,
                 })
 
 
-def _check(model: NativeModelProbe, body: Body, length: float) -> None:
+def _check(model: NativeModelProbe, body: Body, diameter: float) -> None:
     nominal = model.contract["bodies"][0]
-    delta = (length - 64) / 2
-    minimum, maximum = list(nominal["minimum"]), list(nominal["maximum"])
+    minimum, maximum = nominal["minimum"], nominal["maximum"]
     sides = []
     if minimum[0] == -41:
-        minimum[0] -= delta
         sides.append(-1)
     if maximum[0] == 41:
-        maximum[0] += delta
         sides.append(1)
     for actual, expected in ((body.minimum, minimum), (body.maximum, maximum)):
         assert all(isclose(a, e, rel_tol=0, abs_tol=body.tolerance)
                    for a, e in zip(actual, expected, strict=True))
-    # Only the length of the plate changes: 25 mm wide and 2 mm thick.
-    volume = nominal["volume_mm3"] + len(sides) * delta * 25 * 2
+    # Two wood bores per end, each with a 9.5 mm narrow section and
+    # a 0.5 mm counterbore 1.5 mm wider. The PCB bores do not change.
+    removed = pi / 4 * (
+        9.5 * (diameter**2 - 2.3**2)
+        + 0.5 * ((diameter + 1.5)**2 - 3.8**2)
+    )
+    volume = nominal["volume_mm3"] - 2 * len(sides) * removed
     assert isclose(body.volume, volume, rel_tol=0,
                    abs_tol=model.contract["tolerance_mm3"])
     walls = []
     for wall in model.contract["cylindrical_walls"]:
-        x, y = wall["center_mm"]
-        walls.append({**wall, "center_mm": [x + copysign(delta, x), y]})
+        x, _ = wall["center_mm"]
+        if abs(x) == 35.5:
+            radius = diameter / 2 if wall["z_interval_mm"][0] == 0.5 else (diameter + 1.5) / 2
+            wall = {**wall, "radius_mm": radius}
+        walls.append(wall)
     body.require_cylindrical_walls(walls)
-    _check_marks(body, length, sides)
+    _check_marks(body, 64, sides)
 
 
 def _check_marks(body: Body, length: float, sides: list[int]) -> None:

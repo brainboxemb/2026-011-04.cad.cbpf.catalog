@@ -1,9 +1,12 @@
 """Exact TEST preview results, independent of model verification."""
 
 import json
+import re
 from pathlib import Path, PurePosixPath
 
-from .plan import plan_digest, require_build_report
+from .config import load_project, read_models
+from .input_changes import review_presentation_changes
+from .plan import plan_digest, require_build_report, resolve_plan
 
 
 MANIFEST = "test-preview-results.json"
@@ -82,3 +85,54 @@ def require_test_review(scope: Path, plan: dict) -> dict:
     if (report["status"] == "passed") != passed:
         raise ValueError("TEST results disagree with host build status")
     return expected["models"]
+
+
+REUSE = "review-reuse.json"
+
+
+def require_reused_review(repo: Path, scope: Path, plan: dict, target: str) -> tuple[dict, dict]:
+    """Validate original completed evidence against the current presentation source.
+
+    Never rewrite the source or completion report of the earlier CAD build.
+    """
+    origin = _read(scope / REUSE)
+    if (set(origin) != {"source_sha", "review", "run"}
+            or origin["source_sha"] != plan.get("source_sha")
+            or not re.fullmatch(r"[0-9a-f]{40}", str(origin["source_sha"]))
+            or type(origin["review"]) is not int or origin["review"] < 1
+            or not isinstance(origin["run"], dict)
+            or set(origin["run"]) != {"id", "number", "attempt"}
+            or any(type(value) is not int or value < 1
+                   for value in origin["run"].values())
+            or "review_run" in plan or "review_reuse" in plan):
+        raise ValueError("Invalid original TEST reuse identity")
+    project = load_project(repo)
+    models = read_models(repo, project.models_root)
+    if (project.models_root != Path("models") or project.modules_root != Path("modules")
+            or project.import_paths != ("models/**/cbpf",)
+            or review_presentation_changes(repo, origin["source_sha"], target, models) is None):
+        raise ValueError("TEST reuse requires unchanged CAD and software inputs")
+    results = require_test_review(scope, plan)
+    if not results or any(item["build_status"] != "passed"
+                          or item["verification_status"] != "passed"
+                          for item in results.values()):
+        raise ValueError("TEST reuse requires a complete successful original build")
+    owners = tuple(sorted({row["owner"] for row in plan["models"]}))
+    expected = resolve_plan(
+        repo=repo, project=project, models=models, selected_ids=owners,
+        namespace="test", source_ref=plan["source_ref"],
+        source_base_ref=project.development_branch, verification=plan["verification"],
+    )
+    # Drawing exports add their measured paths after execution. They remain
+    # covered by the original completion report and artifact presence checks.
+    def inputs(value):
+        return {
+            **value,
+            "source_sha": target,
+            "models": [{**row, "built_source_sha": target, "drawings": []}
+                       for row in value["models"]],
+        }
+    if (any(row.get("built_source_sha") != origin["source_sha"] for row in plan["models"])
+            or inputs(plan) != inputs(expected)):
+        raise ValueError("Original TEST plan differs from the current CAD request")
+    return results, origin

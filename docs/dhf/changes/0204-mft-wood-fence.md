@@ -235,3 +235,36 @@ volume 17307.688642225 mm³ before the finishing operations, and predicts
 evidence, not a SolidCraft build result. Retain the 0.05 mm³ limit.
 The exact candidate must pass all nine full checks and be published
 to TEST before visual review. Physical fit and saw clearance remain open.
+
+## Current candidate review — 2026-12-19
+
+The current design uses three plain wooden boards and two handed printed
+T-stops. Both horizontal arms end at the top of the wood. Each upright
+extends 8 mm over the board and 25 mm above it. The finished stops keep
+three countersunk holes, an end registration lip and the original guide
+datum. The R2 outline and exposed chamfers follow requirements R23–R26.
+The earlier alternative support shapes and board lengths are superseded.
+
+The actual full CAD run [50289403647](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50289403647)
+at `425baea1ffaf15ea088d27a2ac6797f5817665d5` passed all nine targets in 30.66 s CAD build and verification
+time (45.04 s total build pipeline). The installed-model check passed at
+6, 22 and 18 mm stock, including the flush arm land, the underside and
+top of each upright, and complete assembly interference checks. The TEST
+publication receipt identifies this exact source and renderer, run
+50289403647, attempt 1, Pages artifact 17223701476.
+
+Source review: the existing named plate, upright and end-lip methods
+express the physical construction and retain semantic chamfer selections.
+The CBPF S159 model-authoring guide and public extrusion, Box, chamfer,
+Edges and CountersinkHole contracts were checked. Retain the already
+verified fixed hole-entry positions at this pin; no construction or
+parameter change is needed for the requested finishing revision.
+
+The review branch is synchronized with DEV `c66f595fa91bb17d93b1a72c14cd8ab6c5e706f1` because the historical
+documentation integration advanced the base. Preserve the entire MFT owner
+tree `2452a509ce5792d1e72d5279cc1a240a630aca5a` and the selected work
+request byte-for-byte. The existing accepted Simple MFT owner is unchanged.
+Recheck all nine selected targets and publication on the synchronized
+revision. No permanent integration or physical fit approval is implied.
+The current rendered images still require owner acceptance. Actual screw
+fit, saw passage, guide alignment under load and strength are not established.

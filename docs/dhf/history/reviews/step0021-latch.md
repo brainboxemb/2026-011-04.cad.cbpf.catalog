@@ -1,23 +1,40 @@
 # Step0021 — Latch verification specification
 
+## Objective
+
+Describe the fixed latch assembly and its independent body, sheet and reference checks.
+
+## Previous situation and problem
+
+The product has fixed geometry, not an editable dimensional model. The verification needed to describe its physical groups and actual sheet development evidence.
+
+## Implemented changes
+
+Documented Base (3 bodies), Handle (2) and Bail (3), with independent world bounds, volumes, frames, material and nominal reopen. Retained the original eight-body production STEP.
+
+## Verification method
+
+Checked all eight bodies, three physical groups and four sheet definitions at baseline and reopen; compared the original STEP.
+
+## Verification results
+
+The full candidate passed in 10.56 s CAD / 25.32 s pipeline (33 s job). Model creation took 5.08 s and reference comparison 2.65 s.
+
+## Deviations and limitations
+
+Handle and Bail have developed-feature counts, not a complete independent cutout coordinate proof. No joint motion, load, fatigue, physical fit or adjustable-input claim. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for the fixed source-pose product. No artificial edit or extra model root was introduced.
+
+## Remaining work
+
+Use separate design requirements for motion, fatigue or strength. Keep Markdown-only CI overhead under #259 rather than modifying latch geometry for performance.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09. Issue #266, Change 0048, PR #267.
-
-## Result
-
-The fixed latch product retains eight closed bodies in three functional
-groups, Base (3), Handle (2) and Bail (3). The specification identifies
-each body's independent world bounds, volume, group frame, material,
-sheet development and the saved nominal reopen. The four sheet
-definition bodies are checked at baseline and reopen; the handle and
-bail have count checks, not complete independent developed cutout
-coordinate checks. The eight-body independent production STEP is unchanged.
-
-All four retained reference blobs match and all 15 relative links
-in the updated documents resolve. The README no longer points to
-retired artificial part or linked-instance test roots. CAD, expected YAML,
-tolerances, reference bytes, dependency and process flags are unchanged.
-
-## Acceptance
 
 | Gate | Exact revision / run | Result | CAD build and verification | Total pipeline | CI job |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -27,22 +44,4 @@ tolerances, reference bytes, dependency and process flags are unchanged.
 | DEV qualification | [48288116949](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48288116949) | Passed | — | — | — |
 | Branch cleanup | [48288104213](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48288104213) | Passed | — | — | — |
 
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-Exact full head cc803999f6d82f9ee0e1171da03ae6e744c811ae and merged DEV
-c7c7052c3e30087a3b64bba79619c4d2b09ea1b8 have identical Git tree
-56d5a961828500e82513e0332504dbf4efe64735.
-
-## Work review and limits
-
-Issue opened 11:03:55 UTC, draft PR 11:05:51, full passed 11:06:31,
-merged 11:07:05; all permanent gates passed by 11:07:53.
-Elapsed 3 min 58 s including CI; active labor not measured separately.
-No failed qualification or repeat run. EPYC 9V74, one worker:
-model creation 5.08 s, reference comparison phase 2.65 s.
-No performance improvement claimed. Markdown-only CI overhead
-remains tracked by #259.
-
-The latch is fixed geometry without editable inputs, moving joints,
-load, physical fit or fatigue proof. No artificial edit or extra
-qualification roots introduced. Process remains disabled and
-publication frozen. Next owner: Latch Hook.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0021-latch.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

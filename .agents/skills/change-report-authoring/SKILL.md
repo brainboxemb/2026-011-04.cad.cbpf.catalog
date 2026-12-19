@@ -22,7 +22,7 @@ implement or verify the change.
 Write the initial change record before implementation. Update its status
 and evidence during delivery. Keep the final delivery review separate.
 
-## 2. Required structure
+## 2. Required structure for a proposed change
 
 | Section | Question | Rule |
 | --- | --- | --- |
@@ -117,3 +117,32 @@ substitute for a readable report.
 Follow the existing development policy and change index. This skill adds
 a writing and review requirement. It does not replace change control,
 independent verification or the merge rules.
+
+## 7. Final engineering review
+
+A completed change record and every delivery review must answer the following
+questions in this order (closely related sections may be combined):
+
+1. Objective — what outcome was required?
+2. Previous situation — how did the product or process work before?
+3. Problem — what was insufficient, and why did it matter?
+4. Implemented changes — what actually changed?
+5. Verification method — what was checked, against which independent expectation?
+6. Verification results — what was observed, with measured comparisons where applicable?
+7. Deviations and limitations — what failed, was repeated, was not measured or remains unproved?
+8. Conclusion and acceptance — was the objective met, and what was integrated or accepted?
+9. Remaining work — what concrete work or decision is outstanding?
+10. Evidence — exact revisions, CI runs and references supporting the conclusions.
+
+Write for an engineer reading the document six months later. Explain the
+functional outcome before referring to hashes, receipts or implementation
+checkpoints. Move those identifiers to the evidence section. Update stale
+status and open questions after integration. Do not copy a running log into
+the final review. Never invent missing historical measurements; link the
+original record for detail that is not needed in the main narrative.
+
+For performance claims, identify the measured operation, inventory, profile,
+start/end boundary and runner conditions. Distinguish a reduction in work
+from a speedup of equivalent work. A green test or an accepted local change
+does not establish a system-wide performance improvement. The reviewer must
+check the original evidence before accepting a conclusion.

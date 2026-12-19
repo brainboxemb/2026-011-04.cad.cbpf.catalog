@@ -303,6 +303,7 @@ def _verify_multi_reference(engine, backend, candidates, contract, report, *,
     report["pairs"] = list(rows.values())
     failures = []
     groups = []
+    audit = None
     correction_key = None
     if reuse and "source_correction" in contract:
         correction_key = _correction_reuse_guard(candidates, references, pairs, contract, report)
@@ -317,21 +318,8 @@ def _verify_multi_reference(engine, backend, candidates, contract, report, *,
                 query(backend, "assembly.mass_properties", {"every_placement": True}),
             )
             report["occurrence_audit"] = audit
-            if (reuse and audit["all_groups_eligible_for_review"]
-                    and ("matching_error" not in report or correction_key)):
-                proposed = audit["groups"]
-                if correction_key:
-                    correction_groups = [g for g in proposed
-                        if any((member["candidate"], member["reference"]) == correction_key
-                               for member in g["members"])]
-                    if (len(correction_groups) == 1
-                            and correction_groups[0]["member_count"] == 1):
-                        groups = proposed
-                    else:
-                        report["correction_reuse_guard"]["status"] = "fallback-non-singleton"
-                elif "source_correction" not in contract:
-                    groups = proposed
         except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+            audit = None
             report["occurrence_audit"] = {
                 "status": "unsupported", "error": f"{type(exc).__name__}: {exc}"}
 
@@ -344,6 +332,28 @@ def _verify_multi_reference(engine, backend, candidates, contract, report, *,
         )
     if correction_key in profile_keys:
         raise RuntimeError("Historical correction must remain a direct comparison")
+
+    # A fully proved profile group needs no representative STEP comparison.
+    # Preserve the global one-to-one guard, even for profile-covered groups.
+    if (reuse and audit is not None
+            and ("matching_error" not in report or correction_key)
+            and all(g["one_to_one"] and (
+                g["eligible_for_review"] or all(
+                    (m["candidate"], m["reference"]) in profile_keys
+                    for m in g["members"]))
+                for g in audit["groups"])):
+        proposed = audit["groups"]
+        if correction_key:
+            correction_groups = [g for g in proposed
+                if any((member["candidate"], member["reference"]) == correction_key
+                       for member in g["members"])]
+            if (len(correction_groups) == 1
+                    and correction_groups[0]["member_count"] == 1):
+                groups = proposed
+            else:
+                report["correction_reuse_guard"]["status"] = "fallback-non-singleton"
+        elif "source_correction" not in contract:
+            groups = proposed
 
     correction = contract.get("source_correction")
     profile_correction = correction is not None and "profiles" in correction

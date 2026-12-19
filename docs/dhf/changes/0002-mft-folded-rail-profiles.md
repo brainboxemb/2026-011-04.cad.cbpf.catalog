@@ -1,6 +1,52 @@
 # Issue #10 — Direct folded rail profile verification
 
-## Design and verification change
+| Field | Value |
+| --- | --- |
+| Status | Accepted on DEV |
+
+## Objective
+
+Verify the three actual folded MFT rails directly against independent section and opening geometry.
+
+## Previous situation and problem
+
+S121 prior three sampled comparisons consumed 27.14 s; the historical 519 mm left rail has a known 17-opening discrepancy.
+
+## Implemented changes
+
+Defined finished C-section 27×18 mm, 1.25 mm wall, 15 mm opening, R1.25 inner radius, and independent through-opening drawing. Proved native split-cylinder and separated end-cap topology as explicit representations. Retained 40/40/21 current openings, distinct historical four-opening rail and 17-opening delta.
+
+## Verification method
+
+Check all faces and edges, independent line/arc/circle geometry and axial seams, closure, volume, placement and every historical/native pair. Require actual native equal-volume displaced-hole mutation rejection and original edits.
+
+## Verification results
+
+Raw runs 47890147498 and 47890584071 failed closed: 158 faces/436 edges versus logical 122/340. Nine end regions per end and half-cylinder splits explained the complete extra inventory. Exact #121 CI 47891225636 and permanent DEV 47891692223/47891712335 passed. Subsequent 0007 evidence records zero sampled calls in Simple MFT.
+
+## Deviations and limitations
+
+Unexpected raw topology was not ignored; no tolerance relaxation or fallback. Final isolated phase time and mutation output not separately recovered here. No claim of arbitrary seam/split acceptance.
+
+## Conclusion and acceptance
+
+Accepted #121 at 5a62fd01fa4dd8637769510d2073d289e6cb43af.
+
+## Remaining work
+
+Reuse independent section under component ownership where applicable (0007); preserve complete topology proof.
+
+## Evidence
+
+Historical runs: [47884948464](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47884948464), [47890147498](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47890147498), [47890584071](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47890584071), [47891225636](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47891225636), [47891692223](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47891692223), [47891712335](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47891712335).
+
+The [original byte-identical inventory record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/c3e95a6ad453bf5a9f3161b463570ffb0b4f93b3/docs/dhf/changes/0002-mft-folded-rail-profiles.md) is preserved in the immutable Git tree. Its historical scope, exact numbers, acceptance conditions and chronology remain available without modification. The current canonical file is a retrospective engineering review. Integration and historical CI metadata were checked; no historical tests were rerun.
+
+## Original acceptance contract
+
+The following historical conditions are not new implementation instructions. See the immutable original for its complete wording and recorded results.
+
+### Design and verification change
 
 The three remaining Simple MFT comparisons are the two identical 1000 mm
 rails and the 519 mm left rail with a known historical pattern discrepancy.
@@ -18,7 +64,7 @@ No modeled geometry, historical reference bytes, edit sequence or
 tolerances are changed. Seam-free versus fully exposed circular seams
 are explicit representation alternatives, not ignored edges.
 
-## Acceptance
+### Acceptance
 
 - Full targeted Simple MFT assembly qualification on the S121 pin.
 - Verify all three physical occurrences and both sides of each pair.
@@ -28,16 +74,3 @@ are explicit representation alternatives, not ignored edges.
   expected volume discrepancy; no sampled compare calls for this assembly.
 - Record native measured time and compare-call counts; do not merge on a
   failed or incomplete qualification. No fallback to a weaker test.
-
-## Raw sheet topology diagnostic
-
-Runs 47890147498 and 47890584071 failed closed on the native upper rail:
-model.faces/model.edges expose 158 faces and 436 edges rather than the
-logical 122/340 reported by inspect.compare. Raw evidence confirms 70
-planes, 88 cylinders, nine separate end regions per end (five straight
-sections and four annular quadrants), and two half-cylinders per round
-opening. This exactly explains +16 planes, +20 cylinders, +16 cap seam
-edges and +80 round seam/half-arc edges. Verify each partition against
-independent physical section/holes; accept only an independently proved
-complete topology, never drop actual edges. Arbitrary split azimuth is a
-representation detail; hole center/radius/area/depth remain independent.

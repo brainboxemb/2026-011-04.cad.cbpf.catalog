@@ -2,7 +2,16 @@
 
 Read the mandatory [change-report authoring skill](../../../.agents/skills/change-report-authoring/SKILL.md) before writing or reviewing a change record.
 
-Every substantive change starts with a uniquely numbered NNNN-topic.md record: objective, scope and non-scope, requirements/design impact, dependencies, ordered implementation and verification checkpoints, SMART acceptance criteria, status and actual evidence. Link PRs and issues. Never reuse numbers. New records are prospective; 0001–0013 are retrospective inventory IDs, assigned alphabetically, not historical sequence. Original records are byte-identical; legacy paths link here.
+Every substantive change starts with a uniquely numbered NNNN-topic.md record: objective, scope and non-scope, requirements/design impact, dependencies, ordered implementation and verification checkpoints, SMART acceptance criteria, status and actual evidence. Link PRs and issues. Never reuse numbers. New records are prospective; 0001–0013 are retrospective inventory IDs, assigned alphabetically, not historical sequence. The initial inventory preserved the original records byte-identically. The current canonical records are retrospective engineering reviews; the [immutable original inventory](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/c3e95a6ad453bf5a9f3161b463570ffb0b4f93b3/docs/dhf/changes) retains the original 0001–0013 files byte-for-byte, and each review links its original blob. Legacy paths still link to the canonical records.
+
+
+## Retrospective inventory check — 19 December 2026
+
+The DEV snapshot at `cd0f04c96a33e927369214d13a12b5cd29143f0e` contains 206 numbered Change files. Comparing the complete file inventory with the merged documentation PR file lists (#585 and #588–#605) gives 206 unique corrected files, zero missing and zero extra entries. Every numbered DEV file has one local link in this index; all 206 links resolve to files in the DEV tree. The separate immutable EXP record 0116 is not counted as a DEV file. Reserved numbers and branch-only proposals are not treated as missing DEV documents.
+
+The [delivery review index](../history/reviews/README.md) contains 56 reviewed or reconstructed records after #606. The historical identifier Step0044 occurs twice; both records remain distinct through their original Change numbers. This check establishes documentation inventory coverage, not an independent rerun or audit of every historic CAD result. Original requirements and detailed evidence remain accessible through the immutable links in the reviews; where an appendix is not repeated, the original record remains authoritative.
+
+The live [repository plan](../../notes/plan.md) tracks remaining work. Closed implementation tasks must not be presented as pending solely because the original proposal is retained.
 
 | Original record | Canonical record |
 | --- | --- |
@@ -235,6 +244,7 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Remove obsolete MFT owner directories | [0201-retire-mft-owner-stubs.md](0201-retire-mft-owner-stubs.md) |
 
+| Fit wooden fences to the MFT edges | [0204-mft-wood-fence.md](0204-mft-wood-fence.md) |
 | Align workflow ownership, checkout and documentation | [0205-workflow-architecture-audit.md](0205-workflow-architecture-audit.md) |
 
 | Fetch only the current Pages tree for trusted writes | [0207-pages-writer-tip-checkout.md](0207-pages-writer-tip-checkout.md) |
@@ -253,4 +263,13 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 
 | Keep purchased HUB75 panel dimensions fixed | [0214-fixed-hub75-panel.md](0214-fixed-hub75-panel.md) |
 
-| Fit wooden fences to the MFT edges | [0204-mft-wood-fence.md](0204-mft-wood-fence.md) |
+| Reuse complete CAD evidence for isolated Pages edits | [0215-pages-only-proof-reuse.md](0215-pages-only-proof-reuse.md) |
+
+| Keep the installed MFT worktop thickness fixed | [0216-fixed-mft-assembly-stock.md](0216-fixed-mft-assembly-stock.md) |
+
+| Expose only useful BusPrint document inputs | [0217-busprint-product-inputs.md](0217-busprint-product-inputs.md) |
+| Reuse linked STEP comparisons after independent profile checks | [0218-profile-aware-reference-reuse.md](0218-profile-aware-reference-reuse.md) |
+
+| Render model descriptions without repeating CAD work | [0221-presentation-only-review.md](0221-presentation-only-review.md) |
+
+| Show named configurations in model images | [0222-configuration-snapshots.md](0222-configuration-snapshots.md) |

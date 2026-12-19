@@ -2,31 +2,56 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Read-only preview candidate tested; permanent DEV acceptance pending |
+| Status | Accepted on DEV and MAIN; real read-only preview demonstrated |
 | Author | ChatGPT, at maintainer request |
 | Decision | Provide a manual preview with automatic source and build selection before enabling production publication |
 | Issue | [#492 — Model releases](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) |
 | Base revision | `36534a11a1b74cb759e7bf50c002f5ee58b8b7fa` |
 | Dependencies | Changes 0181 and 0182; permanent DEV runs 49580938010 and 49580967516 passed |
 
-## Summary
+## Objective
 
-The repository owner will enter a model ID and intended release version. A read-only workflow will select the accepted MAIN source and its matching generated files. It will deliver a complete candidate ZIP without changing any repository branch. Production publication remains disabled.
+Let the owner prepare a versioned downloadable release preview without manually selecting source and build commit hashes.
 
-## Problem
+## Previous situation and problem
 
-The existing command requires two long commit hashes. A user can select the wrong build, or an unrelated DEV build can advance the shared build branch without changing MAIN output.
+The package command required two long commit identifiers. Unrelated generated scopes could advance the shared build branch, making its current tip an unreliable identifier for the actual MAIN build.
 
-## Behaviour
+## Implemented changes
 
-| Current | Intended |
-| --- | --- |
-| Manual source and build hashes | Resolve current MAIN and the last commit that changed its generated scope |
-| Experimental version only | Enter intended numeric release version; preview uses the corresponding experimental suffix |
-| Files in a local directory | Deterministic ZIP for download |
-| Generated branches could pass the merge classifier | Reject generated branches as source or target |
+The manual MAIN-only read-only workflow resolves the accepted source and the latest commit changing the MAIN generated scope. It validates the exact pair, rechecks freshness after assembly and creates a deterministic preview ZIP. Merge policy excludes all four generated branches from source integration.
 
-## Requirements
+## Verification method
+
+Use real Git history to distinguish sibling changes from a changed MAIN scope, test stale inputs and conflicting ZIPs, inspect owner-only workflow permissions, and verify all generated-branch merge refusals. Run the real read-only MFT preview twice and independently check archive hashes.
+
+## Verification results
+
+The real diagnostic resolved source `288b801ad4ec0bdd48eabb28bc004b646cd51992` and canonical build `3a1a4f735dbe491e9f5e40893fd81e92d9b191e8` despite later unrelated generated commits. Two previews produced identical ZIPs: 339 files, 5,808,886 bytes. Every manifest SHA-256 was checked against the ZIP. Final candidate CI passed 543 software tests. Permanent DEV ordinary and independent gates passed.
+
+## Deviations and limitations
+
+The first module run was superseded by a documentation update, not a reported test failure. The ZIP is a preview, not a production release. The selector rejects older reused MAIN output until its equivalence is supported. No rights determination follows from successful packaging.
+
+## Conclusion and acceptance
+
+Integrated through [#498](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/498) at DEV `3f23873a845a83d130fb90a878dfe6b93f8e7840`, included in MAIN [#513](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/513). Automatic selection and deterministic archive construction were demonstrated.
+
+## Remaining work
+
+Use the preview for a separately authorized actual version. Keep production writes and administrative branch protection separate.
+
+## Evidence
+
+Candidate [49591528105](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49591528105), final [49591780892](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49591780892), diagnostics [49591407362](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49591407362) and [49591528007](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49591528007), artifact 16903243620. Permanent [49591981367](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49591981367) and [49592001201](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49592001201).
+
+[Issue #492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) records the release work and historical acceptance reports. The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/921e7881c6377beb29d04d199b2a27bcfdbd0de0/docs/dhf/changes/0183-manual-release-preview.md) preserves the full chronology, original open questions and detailed evidence. Selected integration PRs and MAIN ancestry were checked during this retrospective; historical test results and timings are taken from the retained reports and issue records. No historical tests were rerun.
+
+## Original acceptance contract
+
+The original requirements, verification methods and delivery controls below are retained as the historical contract, not as a current work log.
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -37,11 +62,11 @@ The existing command requires two long commit hashes. A user can select the wron
 | R5 | Explicitly exclude build, gh-pages, release and release-exp from source integration. |
 | R6 | Do not create a release branch, write a Git ref, or change ordinary CI, model sources or dependency pins. |
 
-## Out of scope
+### Out of scope
 
 Production write permission, licensing decisions, branch protection administration and website integration. Reused older MAIN source output is rejected until its separate equivalence path is supported.
 
-## Verification
+### Verification
 
 | Check | Covers | Method | Expected result |
 | --- | --- | --- | --- |
@@ -51,7 +76,7 @@ Production write permission, licensing decisions, branch protection administrati
 | Merge routes | R5 | Exercise all generated branch names as head and base | Every combination rejected |
 | Real fixture | R2–R4, R6 | Read-only diagnostic of accepted MAIN using automatic resolution | Valid downloadable candidate, original refs unchanged |
 
-## Rollout
+### Rollout
 
 1. Reserve change and select build, CI and merge-policy module tests.
 2. Implement the preview and merge exclusions on a DEV-based candidate.
@@ -59,20 +84,6 @@ Production write permission, licensing decisions, branch protection administrati
 4. Require the normal DEV integration and permanent qualification. The existing CI module impact requires catalog checks after merge.
 5. Enable production publication only in a separate accepted change.
 
-## Risks and rollback
+### Risks and rollback
 
 If MAIN has advanced without a matching build, fail rather than fall back to older output. If a candidate is not valid, no release ref is affected. Revert the candidate through normal source integration if needed.
-
-## Open questions
-
-- [ ] Owner to confirm production release rights and branch protection.
-- [ ] Decide whether a release ZIP is stored in Git, GitHub Releases or a separate distribution location.
-- [ ] Support the existing verified report-only MAIN reuse path before relying on it for releases.
-
-## Evidence
-
-Change 0182 passed the ordinary DEV build (49580938010) and independent catalog qualification (49580967516). Change 0183 adds seven preview-specific tests plus a generated-branch merge refusal test. [CI 49591528105](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49591528105) passed 337 build, 183 CI and 23 merge-policy tests (543 total). The initial module run was superseded by the documentation update; no test failure was reported.
-
-[Diagnostic 49591407362](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49591407362) successfully resolved current MAIN `288b801ad4ec0bdd48eabb28bc004b646cd51992` and canonical generated MAIN commit `3a1a4f735dbe491e9f5e40893fd81e92d9b191e8`. The current shared build tip had advanced through unrelated scopes. Two preview calls produced the same ZIP, containing 339 files and 5,808,886 bytes. The diagnostic independently checked every manifest SHA-256 against the ZIP entries. Artifact 16903538314 retains the candidate; it is not a permanent release. Remove the one-off diagnostic before integration. The manual workflow itself is not live on MAIN until promotion.
-
-The repository is public and the GitHub repository license field is unset. Do not infer publication rights or assign a license. The separate production publication decision remains open.

@@ -49,4 +49,4 @@ Generate the exploded snapshot from that named view, not a duplicate
 assembly. The default saved document remains assembled.
 
 The original source uses translucent PCB and wood colors; the selected
-public API has opaque RGB appearances only. Verify saved PCB length edits 64→68→64 mm, check every physical placement and reference collision, and confirm the named view's moves and displayed bounds without changing physical transforms. Save/reopen the edited state. Visual review remains open.
+public API has opaque RGB appearances only. The saved installed reference has no editable inputs. Independently reopen it, check every physical placement and reference collision, and confirm the named view's moves and displayed bounds without changing physical transforms. Factory dimensions remain configurable when generating from Python. Visual review remains open.

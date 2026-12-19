@@ -1,4 +1,4 @@
-"""Printable BusPrint mounting base, first review checkpoint."""
+"""Fixed BusPrint mounting base."""
 from busprint_mount import BusPrintBase
 
-model = BusPrintBase().with_appearance("#1E90FF")
+BusPrintBase().with_appearance("#1E90FF")

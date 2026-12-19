@@ -1,4 +1,6 @@
-"""Left end drilling template."""
+"""Left drilling template for the fixed mounting interface."""
+from cbpf import Parameter
 from busprint_drill_template import BusPrintDrillTemplate, TemplatePart
 
-model = BusPrintDrillTemplate(part=TemplatePart.LEFT).with_appearance("#DC143C")
+drill_bit_mm = Parameter("drill_bit_mm", 2.3)
+BusPrintDrillTemplate(part=TemplatePart.LEFT, drill_bit_mm=drill_bit_mm).with_appearance("#DC143C")

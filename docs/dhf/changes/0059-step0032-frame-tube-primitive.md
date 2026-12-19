@@ -2,14 +2,60 @@
 
 Step0032, #299, #133 A07. Reserved on DEV e2e22238bfedd619803c812f200556a0eb9c2cc4; S128.
 
+| Field | Value |
+| --- | --- |
+| Status | Accepted on DEV (historical scope) |
+
 ## Objective
+
+Evaluate public Tube construction for the purchased round frame tube.
+
+## Previous situation and problem
+
+Existing two circles and one extrusion were clear; Tube offered shorter authoring but introduced cylinder and shell.
+
+## Implemented changes
+
+Built standalone Tube candidate with same 10 mm diameter, 1 mm wall, centered X-axis and one symbolic length. Changed only intentional command witness; restored original source and YAML byte-for-byte after review.
+
+## Verification method
+
+Ran original annular, Tube and restored annular with same three length edits and independent bore, volume, bounds and material checks.
+
+## Verification results
+
+All passed. Historical annular 1.19 s CAD / 15.11 s pipeline, edit time 0.04 s; Tube 2.56 / 14.80 s, edits 0.71 s; restored annular 1.25 / 14.87 s, edits 0.04 s.
+
+## Deviations and limitations
+
+Different runner CPU models prevent controlled slowdown factor. Observed edit cost and already simple source justify caution, not a causal benchmark. No consumer expansion because no production geometry change.
+
+## Conclusion and acceptance
+
+Retention decision accepted through [PR #300](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/300). Tube candidate was not adopted; existing extrusion remains.
+
+## Remaining work
+
+Track efficient Tube lowering or shell optimization under CBPF #793; adopt only with equivalent evidence.
+
+## Evidence
+
+Historical runs: [48278998894](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48278998894), [48329162206](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48329162206), [48329617996](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48329617996). See the [accepted delivery review](../history/reviews/step0032-frame-tube-primitive.md) for the detailed gate table.
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/b2437a0fca83d9dcddab47ef646480becc3dd70a/docs/dhf/changes/0059-step0032-frame-tube-primitive.md) preserves the complete original decisions, requirements and evidence. Results above are drawn from that record and the accepted delivery review. No historical tests were rerun.
+
+## Original acceptance contract
+
+The following historical scope and requirements are retained; they are not new implementation instructions.
+
+### Objective
 
 Assess the public Tube helper for the purchased round HUB75 frame tube.
 The existing two concentric circles extruded once are clear and efficient;
 the alternative explicitly expresses a hollow round section, but uses
 a native cylinder and shell.
 
-## Acceptance
+### Acceptance
 
 - Preserve nominal 360 mm length, centered X-axis, outer R5, inner R4,
   open bore, aluminium and exactly one editable length. Retain all
@@ -23,13 +69,7 @@ a native cylinder and shell.
   contracts. If rejected, retain existing one-extrusion source and
   document the rationale. No pin, process flag or publication change.
 
-## Checkpoints
+### Checkpoints
 
 Reserve; standalone candidate; review geometry and performance;
 actual consumer qualification if accepted; integration and retrospective.
-
-Candidate A: direct Tube with one editable length and fixed 10 × 1 mm stock. Replace only the intentional command-count assertion; retain all independent geometry and edit checks. Full standalone gate first.
-
-Candidate A passed exact full 48329162206: one case, three edits, exact bore and material. CAD 2.56 s, pipeline 14.80 s, parameter changes 0.71 s. Prior accepted annular extrusion 48278998894: CAD 1.19 s, pipeline 15.11 s, parameter changes 0.04 s. Different EPYC CPUs (7763 versus 9V74) preclude causal benchmark claims. The current single extrusion is already simple and avoids shell recomputation; do not adopt Tube merely to shorten authoring. [CBPF #793](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/793) tracks efficient round Tube lowering or shell optimization and controlled qualification. Restore source and expected YAML byte-for-byte, repeat narrow full owner gate on current branch to confirm final state and gather current annular timing. No consumer expansion because no model change.
-
-Final restored annular run 48329617996 passed all three edits: CAD 1.25 s, pipeline 14.87 s, edits 0.04 s, EPYC 9V74. Accepted retention via #300, permanent gates green. See [final review](../history/reviews/step0032-frame-tube-primitive.md).
