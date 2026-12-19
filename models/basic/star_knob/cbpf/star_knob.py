@@ -90,9 +90,9 @@ class StarKnob:
         with Sketch("Outer profile", plane=Plane.XZ) as profile:
             Path2D([
                 Start(0, 0),
-                Right(stem_r),
-                Up(shoulder_z),
-                Right(head_r - stem_r),
+                Right(stem_r, name="bottom"),
+                Up(shoulder_z, name="stem"),
+                Right(head_r - stem_r, name="shoulder"),
                 Up(self.head_rim_height_mm),
                 ArcTo(through=(head_r / 2, mid_z),
                       end=(0, self.overall_height_mm)),
@@ -153,16 +153,13 @@ class StarKnob:
 
     def _finish_lower_edges(self, knob):
         """Round the shoulder and bevel the outer bottom edge."""
-        stem_r = self.stem_diameter_mm / 2
-        shoulder_z = self._shoulder_height()
-        # CBPF #968 / #972: replace fixed picks with bottom or named edges.
-        # Chamfer before drilling so the bore rim is never selected.
+        # Select the two original rings before drilling the bore.
         knob = knob.fillet(
             self.shoulder_fillet_mm,
-            edges=[(num(stem_r), 0, num(shoulder_z))],
+            edges=Edges.between("stem", "shoulder"),
         )
         return knob.chamfer(
-            self.bottom_chamfer_mm, edges=[(num(stem_r), 0, 0)],
+            self.bottom_chamfer_mm, edges=Edges.between("bottom", "stem"),
         )
 
 
