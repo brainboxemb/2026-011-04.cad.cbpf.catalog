@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; verification pending |
+| Status | Accepted on MAIN, 19 December 2026 |
 | Author | ChatGPT, at maintainer request |
 | Decision | A public CAD target can have its own release, independent of source ownership |
 | Issue | [#578](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/578) |
@@ -97,5 +97,9 @@ source-owner dependencies and their qualification evidence.
 ## Open questions
 
 - [x] Retain the existing complete family package as an explicit selection. Do not infer more detailed assembly membership than the existing owner contract.
-- [ ] Candidate implementation, tests and permanent acceptance.
-- [ ] No production model or version has been chosen.
+- [x] Candidate implementation, tests and permanent acceptance.
+- [x] No production model or version was chosen or published; the first real release is a separate owner decision under #492.
+
+## Acceptance
+
+PR #581 integrated on DEV. Candidate 50531747513, permanent DEV 50531974657, and independent full DEV 50532005972 passed. The MAIN promotion #623 and permanent MAIN 50533335675 passed. MAIN rendering, trusted publication and deployment succeeded. The release capability is accepted; no production package was created. See the [final engineering review](../history/reviews/change0219-0223-0225-final-delivery.md) for the exact evidence and measurements.

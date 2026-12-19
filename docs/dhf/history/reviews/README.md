@@ -77,3 +77,4 @@ The original records remain available at immutable Git revisions. The retrospect
 
 - [Change 0224 — Wooden MFT fence and Guide Rail Square](change0224-mft-fence-and-guide-rail-square.md) — review of the integrated correction and its exact DEV evidence; no new milestone or snapshot assigned retrospectively.
 - [Changes 0228–0229 — Documentation consolidation](change0228-0229-documentation-cleanup.md) — accepted documentation ownership and model link checks; no new milestone.
+- [Changes 0219, 0223 and 0225 — Individual part releases, CI audit and MFT dimensions](change0219-0223-0225-final-delivery.md) — final MAIN acceptance and measured delivery evidence; no new milestone.
