@@ -2970,6 +2970,53 @@
       }
     },
     {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "slide_travel_mm"
+        ]
+      }
+    },
+    {
+      "command": "config.table",
+      "params": {}
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Default",
+        "rename": "Closed"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Closed",
+        "values": {
+          "param:slide_travel_mm": "0 mm"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Open",
+        "values": {
+          "param:slide_travel_mm": "20 mm"
+        }
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "Closed"
+      }
+    },
+    {
+      "command": "config.table",
+      "params": {}
+    },
+    {
       "command": "explode.create",
       "params": {
         "name": "Exploded",
