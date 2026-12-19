@@ -1,7 +1,7 @@
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from cad_model_build.runtime import (
     _build_snapshot_one, _native_host_paths, _snapshot, _stl_options, run_snapshot_batch,
@@ -55,13 +55,16 @@ class SnapshotRuntimeTests(unittest.TestCase):
                    "native": {"sc": "models/box/model.sc", "step": "models/box/model.step",
                               "stl": "models/box/model.stl", "png": None},
                    "snapshots": [{"path": "models/box/exploded.png",
-                                  "exploded_view": "Review", "camera": camera}]}
+                                  "exploded_view": "Review", "camera": camera},
+                                 {"path": "models/box/open.png", "configuration": "Open", "camera": camera}]}
             _build_snapshot_one(root, row, batch)
             self.assertEqual(execute.call_args.kwargs["verification"], "full")
             self.assertEqual([call.kwargs["format"] for call in export.call_args_list],
                              ["step", "stl"])
-            batch.snapshot.assert_called_once_with(root / "models/box/exploded.png", camera,
-                                                   exploded_view="Review")
+            self.assertEqual(batch.snapshot.call_args_list, [
+                call(root / "models/box/exploded.png", camera, exploded_view="Review"),
+                call(root / "models/box/open.png", camera, exploded_view=None, configuration="Open"),
+            ])
             snapshot.assert_not_called()
             self.assertFalse((root / "models/box/model.png").exists())
             self.assertTrue((root / "models/box/exploded.png").exists())

@@ -607,6 +607,18 @@ snapshots:
                 {"yaw": -0.5},
             )
 
+    def test_snapshot_can_select_named_configuration(self):
+        from cad_model_build.config import _snapshots
+
+        path = Path("ci.yml")
+        spec, = _snapshots({"snapshots": [{"name": "open.png", "configuration": "Open"}]}, path)
+        self.assertEqual(spec.configuration, "Open")
+        self.assertIsNone(spec.exploded_view)
+        for extra in ({"configuration": ""}, {"configuration": 1},
+                      {"configuration": "Open", "exploded_view": "Review"}):
+            with self.subTest(extra=extra), self.assertRaises(BuildConfigError):
+                _snapshots({"snapshots": [{"name": "open.png", **extra}]}, path)
+
     def test_blank_snapshot_exploded_view_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

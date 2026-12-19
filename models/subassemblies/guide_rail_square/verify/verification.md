@@ -17,8 +17,10 @@ The square has a white printed base with two rounded dovetail grooves and a grey
 | Rail locator | 80 mm long; 7.75 mm neck, 9.906 mm bearing section, 7.8 mm height | 0.25 mm loaded-lip clearance, 0.428 mm opposite lip clearance, 45° ramp from Z=2.1 to 4.256, 0.8 mm roof clearance; inner wall X=50.063 before rail shift |
 | XY corners | Four 1 mm chamfers on each plate and locator | Inspect plan view; preserve straight central contact faces |
 | Reinforcement | Both plates: 5 mm height, 5 mm nominal foot, 3 mm crest, pitch 10 mm, R1 root, 0.5 mm crest bevel | Seven recesses per span, six internal transverse ribs and two end walls, plus crossed diagonal ribs in the base central span and jaw; preserve 7 mm web and all sliding/contact faces |
-| Assembly | Three separate closed solids, two printable parts, nominal zero lateral gap | Inspect closed and open models; require no positive-volume interference |
+| Assembly | Three separate closed solids, two printable parts, nominal zero lateral gap | Inspect the same assembly in both configurations; require no positive-volume interference |
 | Persistence | Save and reopen nominal and edited states | Existing CAD verification; same dimensions, placement and solid count |
+
+The single saved assembly starts in Closed (0 mm). Open selects 20 mm travel. Both positions and the return to nominal are checked by the existing saved-model edit contract. The additional open.png image is captured from the named Open configuration; the renderer restores Closed before continuing.
 
 ## Independent calculation
 

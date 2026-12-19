@@ -158,9 +158,11 @@ def resolve_plan(
                                 if item.exploded_view is not None
                                 else {}
                             ),
+                            **({"configuration": item.configuration}
+                               if item.configuration is not None else {}),
                         }
                         for item in snapshots
-                        if previews or item.exploded_view is not None
+                        if previews or item.exploded_view is not None or item.configuration is not None
                     ],
                     "artifacts": list(artifacts),
                     "artifact_options": (

@@ -263,3 +263,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Clamp a guide rail square without screws | [0220-guide-rail-square.md](0220-guide-rail-square.md) |
 
 | Render model descriptions without repeating CAD work | [0221-presentation-only-review.md](0221-presentation-only-review.md) |
+
+| Show named configurations in model images | [0222-configuration-snapshots.md](0222-configuration-snapshots.md) |
