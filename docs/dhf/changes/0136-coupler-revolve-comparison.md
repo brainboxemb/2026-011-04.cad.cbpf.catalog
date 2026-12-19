@@ -1,22 +1,56 @@
 # Change 0136 — Coupler revolved-profile comparison
 
+| Field | Value |
+| --- | --- |
+| Status | Research completed; closed unmerged |
+
+## Objective
+
+Compare equivalent rear tapered-hole constructions at actual coupler scale.
+
+## Previous situation and problem
+
+Stacked cylindrical and conical cuts may be more expensive than one dimension-driven radial cut; earlier S139 observations were not an equivalent baseline.
+
+## Implemented changes
+
+Stage A selected ten ordinary and ten temporary patterned standalone cases plus five display frames. Stage B replaced only rear reference-hole sources with positioned XY revolved cuts about Y, retaining exact patterns, plain controls and all independent geometry.
+
+## Verification method
+
+Ran identical full 25-case inventory, original reference/edit checks and intentional command witness changes with the same toolchain; measured actual per-case durations and host identity.
+
+## Verification results
+
+Both stages passed 309 build tests and 25 cases. CAD 165.50→122.43 s; pipeline 177.01→138.24 s. Patterned Center 38.23→24.15 s; Edge 24.90→17.15 s; Corner L 11.95→7.53 s, R 16.09→10.75 s; patterned frame rail 52.79→39.73 s, receiver 30.21→27.38 s.
+
+## Deviations and limitations
+
+Baseline EPYC 7763 and candidate EPYC 9V74 differ. No controlled causal speedup. Initial B commit conflicted with unrelated MFT integration; identical candidate scope recreated on current DEV.
+
+## Conclusion and acceptance
+
+Research [#416](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/416) / [#417](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/417) closed unmerged. Maintainer approved source adoption; normal production transfer in 0137.
+
+## Remaining work
+
+Keep temporary patterned diagnostic cases out of permanent inventory. Mounting seats/locators separate.
+
+## Evidence
+
+Historical runs: [48847777823](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48847777823), [48848776650](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48848776650).
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/3ba41aebe0c90442702320116b93ecaabdafd243/docs/dhf/changes/0136-coupler-revolve-comparison.md) preserves the complete original decisions, requirements, measurements and detailed evidence, including subsequent decisions that superseded the initial proposal. Integration and diagnostic disposition were checked against historical PR and available CI metadata. No historical tests were rerun.
+
+## Original acceptance contract
+
+The following original scope and requirements are retained as historical conditions, not new implementation instructions. Where later maintainer decisions changed the initial contract, the review above identifies that disposition and the original record retains the full chronology.
+
 Issue #415. Independent diagnostic on S139 DEV `a4ba8459b17ab1061321df5b056b274dc8884da1`, CBPF `242fa0f5c08fbdad76bca3350ce2688b62c3aefe`, SolidCraft 0.61.0. Maintainer requested evaluating whether the stacked coaxial coupler features and patterned tapered bores can be faster as revolved profiles. Geometry-equivalent comparison only, not a physical redesign. Keep actual published models and references intact; do not merge this diagnostic.
 
-## Ordered checkpoints
+### Ordered checkpoints
 
 1. Baseline: select the existing ten plain models and the ten retained patterned standalone sources/contracts as internal qualifications (no additional public variants), plus the existing five display-frame cases. Full identical proof. Use the existing scheduling/verification configuration. Record the runner and per-case timings. The full S139 pin candidate 48840328234 is an earlier observation: Center plain 9.15 s, Edge plain 9.91 s, two patterned display assemblies 44.67 / 41.57 s, not a controlled baseline for this reduced scope.
 2. Change only the rear reference bores: one positioned XY radial profile, one subtractive revolve about Y per seed, preserve straight and tapered blind section, rear depth and the existing four Center / three Edge / two Corner rectangular patterns, their count, pitch, lanes, reversal and handedness. Source contracts: S139 features.revolve, features.shape-rectangular-pattern and primitives2d.path; the positioned revolve test proves saved placement edits. Compare the same 25-case full scope and preserve original references and edit tolerances. Adjust only explicit expected command counts for replaced operations. Require one closed body per standalone part and exact geometry/reference equivalence. Retain the plain cases as unchanged negative controls.
 3. Separately assess the three coaxial mounting Hole operations (front tube seat, screw passage, rear relief) and two stacked locator cylinders. Use exact stepped radial profiles, preserve different locator overlap for Center versus Edge/Corner. Do not mix with the tapered-hole experiment when comparing timing. Retain other cylinders, markings, lofts and placement.
 4. Record measured per-case and phase durations, command counts, actual runner identity, complete reference/parameter verification and any errors. Claim a speedup only with sufficient comparable evidence. If further acceptance is justified, transfer only the winning construction to a fresh DEV-based change and independently qualify actual consumers. No new public API or framework.
-
-## Status
-
-Baseline selection adds ten retained patterned sources as internal qualifications only. Full 25-case comparison scope requested. No modeling source or expectations changed. Candidate comparison pending baseline.
-
-Stage B candidate: replace only the rear tapered bore source with a positioned XY section and one direct revolve cut per row. Center reuses the same helper as Edge and Corner; retain its distinct uncapped station count and existing lane geometry. Existing Center / Edge / Corner command expectations intentionally change 4 / 3 / 2 cone cuts to zero and revolve cuts to 4 / 3 / 2; Center cylinder count 8 to 4. All other expectations and reference bytes remain unchanged. Candidate comparison pending.
-
-Stage A baseline: exact `3c05190d17ef84e31eb3a629d332c42fedc4c88c`, #416 run 48847777823 passed all 25 cases and 309 build tests, CAD 165.50 s / pipeline 177.01 s. Artifacts 16556348379 and 16556283440. Stage B commit 416ac5fae0562ff416cbaba15d385dbd4aa9353f was blocked from PR CI by a merge conflict after MFT #414 changed only unrelated MFT, build request and documentation paths. Transplant the identical candidate coupler sources/expectations/selection to fresh DEV 13b9e35792441980583ccb35f6c6faf907d19339; compare verified unchanged coupler and display-frame inputs, runtime and build modules. No force-push or merging of a diagnostic branch.
-
-## Stage B result — accepted diagnostic
-
-Exact source `c3b1a3b705f9615bb0e4f0bee0cba10dd69a3d58`, run 48848776650: 309 build tests, 25/25 full cases. CAD 122.43 s / pipeline 138.24 s versus 165.50 / 177.01 s. Patterned Center 38.23 → 24.15 s; Edge 24.90 → 17.15; Corner Left 11.95 → 7.53; Right 16.09 → 10.75; patterned rail assembly 52.79 → 39.73; receiver 30.21 → 27.38. Baseline EPYC 7763, candidate EPYC 9V74, so not an isolated speedup. Artifacts 16557429270, 16556434021. The maintainer on 2026-12-11 approved adapting the coupler source. Transfer the qualified rear-bore construction in Change 0137. Stage C mounting seats and locators remain separate investigations; do not merge the diagnostic or add its ten temporary cases permanently.

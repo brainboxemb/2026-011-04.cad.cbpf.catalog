@@ -1,18 +1,38 @@
 # i003 — Independent verification plan and regression
 
-Accepted on DEV on 2026-12-08. Change 0019, controlling issue #172, implementation PR #173. This retrospective is documentation only, not a new numbered change or milestone.
+## Objective
 
-## Scope and result
+Establish an independently specified Bolted Flange pilot and a justified focused regression.
 
-Corrected the i002 process error: existing assertions had been reverse-documented as requirements and the technical pilot pass was mistaken for approval to roll out. Bolted Flange is the sole revised model example. The current plan describes the product, independent numerical expectations, inspection methods, test procedures and acceptance criteria in accessible engineering English. Research and implementation history remain in [Change 0019](../../changes/0019-i003-independent-verification-pilot.md). AGENTS.md and the verification guide now require readable engineering language.
+## Previous situation and problem
 
-- Full model testing includes the nominal state, the original 15 parameter edits and TC-04 (one transaction changing all eight inputs). Routine regression selects the nominal checks and TC-04 only. Unchanged owners without explicit regression tests retain all existing checks, including assembly and reference checks.
-- Existing runner and CI structure retained. Directly changed owners receive full checks; unchanged downstream owners receive regression. Pure dependency-pin updates select regression; missing history, other root configuration changes and shared infrastructure changes retain full qualification. Regression cannot supply a full promotion receipt.
-- All 27 model-owned behavioral entrypoints reviewed; only Bolted Flange opts into reduced regression. No CAD geometry, expected YAML, numeric tolerance, public variant or dependency pin changed. No catalog-wide rollout or MAIN promotion.
+i002 documented existing assertions as if they were independent requirements and rolled the approach out before approval. A technically green pilot did not resolve design acceptance.
 
-## Exact acceptance evidence
+## Implemented changes
 
-Toolchain: CBPF step0121, `84e953381052c73319491a52aea43ddcc3c7234a`; SolidCraft 0.57.0, container v0.3.13.
+Rewrote the pilot plan around independent dimensions, expected results, inspection methods and pass/fail limits. Aligned the instructions and verification guidance; retained separate numerical tolerance discussions.
+
+## Verification method
+
+Reviewed the pilot design contract, ran the selected regression and full verification, and checked permanent DEV acceptance. Exercised selection with Git-history fixtures.
+
+## Verification results
+
+The pilot and reduced regression structure passed the required gates. Only the agreed Bolted Flange scope was accepted. The original evidence records the complete run sequence.
+
+## Deviations and limitations
+
+The maintainer had to repeat the completion request after status reports at 17:22 and 17:24 UTC. Merge-to-permanent qualification elapsed 6m16s; active labor was not measured. This was a continuity failure, not evidence of CAD slowness.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 8 December 2026. The pilot demonstrates the required approach; it does not authorize catalog-wide rollout or a tolerance change.
+
+## Remaining work
+
+Resolve independent numerical design decisions in #174. Obtain explicit agreement before expanding to other models. Complete the integration, permanent gates and issue closure before reporting the delivery finished.
+
+## Evidence
 
 | Gate | Exact revision / run | Result |
 | --- | --- | --- |
@@ -25,24 +45,4 @@ Toolchain: CBPF step0121, `84e953381052c73319491a52aea43ddcc3c7234a`; SolidCraft
 | Permanent DEV build | [48117802480](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48117802480) | Passed 17:26:57 UTC; 420 host tests, 52 variants; native 115.40 s, host 135.41 s |
 | Independent DEV full qualification | [48117821608](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48117821608) | Passed 17:30:14 UTC; 420 host tests, 52 variants, 307 edits, zero failures; native 310.25 s, host 327.32 s; 3 workers, 6 sessions |
 
-Final candidate full artifact 16192923946, verification 16194295339, performance 16192548372. Permanent DEV full qualification artifact 16194432620, catalog qualification artifact 16194501176. Branch cleanup [48117806471](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48117806471) and Pages [48118385520](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48118385520) / deployment [48118594451](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48118594451) also passed. All implementation acceptance evidence is tied to the exact source SHA. Both permanent gates completed before this report was written.
-
-Flange full coverage adds exactly one edit, one face query, one ray RPC and 18 rays over i002; the other 51 variants retained their counts. Full versus regression for Flange is 16 versus 1 edits; standalone regression took 1.77–2.15 s, the multi-model regression control 2.53 s for Flange, final full 6.65 s. Different runner environments and scope prohibit a controlled end-to-end speedup claim.
-
-## Research, errors and decisions
-
-Direct inspection of the published STEP with CadQuery/OCCT independently confirmed nominal geometry. Fifteen locally constructed edited geometries and seven deliberate defects were examined; these are supplementary geometry witnesses, not native edit qualification. A small unintended through hole or pocket could pass the proposed relaxed volume/expected-hole checks without extra boundary evidence. Existing strict limits caught all seven defects. The broader tolerance proposal and additional boundary check are deferred in #174; no approval inferred. Current limits are digital comparison epsilons, not manufacturing tolerances. The supplementary prototype cannot be substituted for native parametric qualification.
-
-The first plan was too much a research report; the maintainer requested a standalone usable plan, clear calculations, preconditions, procedures and readable test docstrings. The corrected document reflects actual implemented evidence, not proposed criteria. Retain the original research in Change 0019. A temporary Python fixture with literal newline escapes caused regression CI [48095812991](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48095812991) to fail before native execution; corrected and requalified. Final review discovered a real rename-selection risk (a moved model path could be hidden by Git rename detection); fixed with real temporary Git history tests and conservative fallback. No change to acceptance limits to make CI green.
-
-## Chronology and process deviations
-
-The 13:51 UTC work request ended without a final response or commit. Work resumed at 14:43:32 UTC for the STEP experiments; subsequent review checkpoint 15:26:10, regression checkpoint 15:49:47. The 16:56:32 UTC resumed review reached full CI at 17:07:10 (10m38s elapsed, including CI). A redundant intermediate documentation push cancelled run 48112683763. Local clone/retrieval failed DNS; exact blobs were obtained through GitHub and checked, with one corrected manual formatting discrepancy. Batch changes before pushing, use actual Git-history tests for selection safety, and distinguish independent design approval from technical success.
-
-Maintainer requested completion at 17:12 UTC. Final document alignment was pushed and qualified in run 48115720023, native completed 17:20:32. The response at 17:22 stopped before integration; a later turn marked the PR ready and requested /merge. At 17:24 the response again stopped with permanent CI pending, despite the request to complete the delivery. The maintainer had to repeat the completion request at 17:31:47. This is a reporting/continuity failure: completion includes integration, both gates, the retrospective and issue closure. Prepare the retrospective inputs during CI, finalize only after actual permanent acceptance, and continue the agreed delivery when the execution session permits; do not report pending CI as the completed task.
-
-Merge to permanent qualification completion took 6m16s elapsed (parallel CI, not active labor). The requested uninterrupted 30-minute active-work blocks cannot be substantiated; active labor was not measured, and the interruptions above are retained rather than counting CI or time between user turns as work. No unattended work claimed.
-
-## Follow-up
-
-i003 is accepted on DEV with the agreed reduced regression structure. #174 tracks the unapproved numerical tolerance/boundary redesign separately. Remote #119 remains parked; no i004, functional step or MAIN promotion started. Further model rollout requires explicit agreement.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/i003-independent-verification.md) retains the exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

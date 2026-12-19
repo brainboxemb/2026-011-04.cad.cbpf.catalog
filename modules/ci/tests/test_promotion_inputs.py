@@ -80,7 +80,7 @@ watch: [site/**]
             "modules/pages/src/cad_model_pages/scope_publish.py",
             "modules/pages/tests/test_scope_git.py",
             "modules/pages/tests/test_scope_publish.py",
-            "site/content/architecture.md", "docs/ci.md", "docs/notes/plan.md",
+            "site/content/architecture.md", "docs/dhf/architecture/ci.md", "docs/notes/plan.md",
         )
         for path in paths:
             self.write(path, "old")
@@ -102,6 +102,18 @@ watch: [site/**]
         self.assertTrue(unchanged_cad_inputs(self.repo, base, target))
         self.write("models/example/cbpf/model.py", "dirty")
         self.assertFalse(unchanged_cad_inputs(self.repo, base, target))
+
+    def test_existing_owner_description_can_reuse_main_evidence(self):
+        self.pages_fixture()
+        config = self.repo / "modules/pages/ci.yml"
+        config.write_text(config.read_text().replace("watch: [site/**]",
+                          "watch: [site/**, models/**/model.yml, models/**/page.md]"))
+        self.write("models/example/model.yml", "description: Old")
+        base = self.commit()
+        self.write("models/example/model.yml", "description: New")
+        self.assertTrue(unchanged_cad_inputs(self.repo, base, self.commit()))
+        self.write("models/example/cbpf/model.py", "changed geometry")
+        self.assertFalse(unchanged_cad_inputs(self.repo, base, self.commit()))
 
     def test_pages_edits_respect_declared_cad_watches_and_module_impact(self):
         cases = (

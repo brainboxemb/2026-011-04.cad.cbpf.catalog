@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft; read-only check |
+| Status | Integrated with Changes 0155–0157 on DEV and MAIN; read-only diagnostic |
 | Author | ChatGPT, at maintainer request |
 | Decision | Check existing CAD output before designing a build skip |
 | Issue | #259 — avoid redundant CI |
@@ -10,24 +10,51 @@
 | Base revision | `e9287043eaaff44443fb58855d03c4f40c74dce7` (Change 0155 candidate) |
 | Dependencies | Changes 0152–0155; build plan and host report |
 
-## Summary
+## Objective
 
-Check whether an existing MAIN build still represents all active models. Require the original completed plan, its successful host report and the complete published model inventory. Compare the old source with the new source using the existing restricted Git check. This change does not skip builds or publish anything.
+Determine whether a complete published MAIN CAD scope still represents the current active model inventory, before permitting any build skip.
 
-## Problem
+## Previous situation and problem
 
-The completed plan proves which cases ran. The public plan describes which model files users can download. Before reusing those files, CI must establish that both plans describe the same complete build, that the required files still exist and that no CAD inputs changed. A successful workflow alone cannot establish this.
+A successful prior workflow does not establish that all published files still exist or that the original build inputs remain valid. Public and executed plans describe different inventories. An inherited incremental row is not evidence that the corresponding model ran in the current build.
 
-## Behaviour
+## Implemented changes
 
-| Current | Intended |
-| --- | --- |
-| The publisher retains both plans after Change 0155. | The build module can check both plans against the current model configuration. |
-| A published scope may contain inherited or incomplete output. | Reuse requires a complete MAIN build, without inherited rows or missing artifacts. |
-| Earlier verification can be used after restricted report changes. | CI can also check whether the prior published MAIN source is an ancestor with unchanged CAD inputs. |
-| MAIN still builds all active owners. | Unchanged; this check does not alter selection. |
+The build module gained a read-only check for a complete MAIN publication. It validates the original completed plan, successful host report, supported verification profile, active owners, public and private cases, source, configured toolchain and execution settings.
 
-## Requirements
+It checks that all declared model artifacts are nonempty regular files within the appropriate directory and rejects links and nested Git metadata. The existing restricted Git comparison proves unchanged CAD inputs between the earlier source and the current MAIN source. Unknown history fails the check. This diagnostic does not change selection or publication.
+
+## Verification method
+
+Create a fixture through the real build-plan resolver and existing publisher. Remove or alter files, plan rows, host digest, toolchain and paths. Compare actual Git histories including report-only and CAD changes. Check that input scope and Git refs remain unchanged.
+
+## Verification results
+
+The candidate passed 317 build tests (8.686 s) and 159 CI tests (2.005 s), with no CAD selected. The combined final candidate with Changes 0155 and 0157 passed 484 software tests; permanent DEV ordinary and independent workflows succeeded.
+
+## Deviations and limitations
+
+The original published MAIN output predated the completed-plan file and was ineligible for the new check. The diagnostic validates plan and artifact consistency; it is not a new independent geometry result. No build was skipped by this change. The configured image tag was not an immutable runtime identity; Change 0157 separately checks the actual image.
+
+## Conclusion and acceptance
+
+The read-only validation was incorporated in #449 on DEV and subsequently included in MAIN promotion #450. The diagnostic is a necessary but insufficient condition for reuse. Binding the generated Git revision and checking freshness are handled by Change 0157.
+
+## Remaining work
+
+Retain the complete-scope requirement and reject unknown inputs. Do not extend the check to mixed incremental DEV output without an independent design and verification contract.
+
+## Evidence
+
+Candidate `b38c9e27e29c5c5a5dbf2ad1c768e72095c7e3a9`: [48974695890](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48974695890). Combined final [48976281200](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48976281200); [#449](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/449) merged `d023339f5948aa2104aa54a7da1cf0d13b706e0b`. Permanent [48976418308](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48976418308) and [48976431922](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48976431922); MAIN inclusion [#450](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/450).
+
+[Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/0fa6017ca7b6de51a35ae99646df92735651ae68/docs/dhf/changes/0156-check-published-main-output.md) preserves the complete historical evidence, initial open questions and chronology. Selected PR and Actions metadata and issue #259 were checked during this retrospective. Detailed timings are retained from the historical reports; no historical tests were rerun. Later MAIN inclusion was checked through promotion #450 and Git ancestry; this does not establish every live reuse case.
+
+## Original acceptance contract
+
+The original requirements, verification methods, rollout and rollback controls follow. They describe the original contract, not current outstanding work.
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -38,11 +65,11 @@ The completed plan proves which cases ran. The public plan describes which model
 | R5 | Check the prior published source against the current checked-out MAIN commit using the existing restricted Git comparison. Do not treat unknown or missing history as unchanged. |
 | R6 | Return a diagnostic result only. Do not modify the generated checkout, verification result, build selection or publication. |
 
-## Out of scope
+### Out of scope
 
 Skipping CAD builds, fetching generated branches during CI, modifying Git refs, changing promotion receipt requirements, recovering historical output and activating TEST publication.
 
-## Verification
+### Verification
 
 | Check | Covers | Method | Expected result |
 | --- | --- | --- | --- |
@@ -51,23 +78,13 @@ Skipping CAD builds, fetching generated branches during CI, modifying Git refs, 
 | Git comparison | R5 | Use real commits and the actual restricted comparison, including report-only, changed CAD and unavailable history. | Only a verified ancestor with permitted changes passes. |
 | Side effects | R6 | Compare the input scope and Git refs before and after the diagnostic. Run the existing CI and build tests. | No output or ref changes; no CAD selected. |
 
-## Rollout
+### Rollout
 
 1. Reserve this change and select CI and build module tests.
 2. Implement the published-scope check in the build module. Use the existing Git comparison in CI.
 3. Exercise the check using real Git commits and the existing publication helper.
 4. Keep the candidate in draft until a later change connects the diagnostic to a verified promotion and handles freshness and concurrent publication.
 
-## Risks and rollback
+### Risks and rollback
 
 Missing proof must reject reuse. This first check deliberately accepts only a complete MAIN build, not a mixed incremental DEV scope. It checks declared files and plan consistency, not a new independent geometry result. A later change must bind the scope to an immutable generated Git revision and recheck freshness before it can affect build selection. Revert through the normal merge process.
-
-## Open questions
-
-- [ ] Define how the trusted workflow obtains and binds the generated revision without copying unnecessary CAD output.
-- [ ] Verify the actual runtime image identity requirement; the current configured image tag is not an immutable digest.
-- [ ] Establish the separate promotion receipt and final freshness checks before enabling a skip.
-
-## Evidence
-
-Candidate `b38c9e27e29c5c5a5dbf2ad1c768e72095c7e3a9`: [CI 48974695890](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48974695890), 317 build tests (8.686 s) and 159 CI tests (2.005 s) passed. No CAD selected. Tests use actual build-plan resolution, the existing publication helper and real Git histories. Existing generated MAIN output predates the new completed-plan file.

@@ -15,4 +15,4 @@ Independent rectangular solid 40×30×10 mm, centered in XY and resting at Z=0. 
 
 Only nominal geometry is declared. There is no parameter-table, behavioral edit, reference STEP or persistence requirement in this contract. Do not infer one from the model source.
 
-[Executable contract](model.expected.yml) owns exact numeric expectations. Numeric tolerances are inherited verification limits, not manufacturing tolerances. See the [verification guide](../../../docs/verification.md).
+[Executable contract](model.expected.yml) owns exact numeric expectations. Numeric tolerances are inherited verification limits, not manufacturing tolerances. See the [verification guide](../../../docs/dhf/architecture/verification.md).

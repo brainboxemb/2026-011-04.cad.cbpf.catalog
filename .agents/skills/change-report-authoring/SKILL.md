@@ -20,9 +20,9 @@ implement or verify the change.
 6. Review the document against the checklist before requesting review.
 
 Write the initial change record before implementation. Update its status
-and evidence during delivery. Keep the final delivery review separate.
+and evidence during delivery. Keep the final delivery review separate. Current guidance belongs in DHF architecture, not in a change record; dated investigation and accepted delivery evidence belong in DHF history. Notes is the open plan. Do not create parallel documentation trees.
 
-## 2. Required structure
+## 2. Required structure for a proposed change
 
 | Section | Question | Rule |
 | --- | --- | --- |
@@ -117,3 +117,54 @@ substitute for a readable report.
 Follow the existing development policy and change index. This skill adds
 a writing and review requirement. It does not replace change control,
 independent verification or the merge rules.
+
+## 7. Final engineering review
+
+A completed change record and every delivery review must answer the following
+questions in this order (closely related sections may be combined):
+
+1. Objective — what outcome was required?
+2. Previous situation — how did the product or process work before?
+3. Problem — what was insufficient, and why did it matter?
+4. Implemented changes — what actually changed?
+5. Verification method — what was checked, against which independent expectation?
+6. Verification results — what was observed, with measured comparisons where applicable?
+7. Deviations and limitations — what failed, was repeated, was not measured or remains unproved?
+8. Conclusion and acceptance — was the objective met, and what was integrated or accepted?
+9. Remaining work — what concrete work or decision is outstanding?
+10. Evidence — exact revisions, CI runs and references supporting the conclusions.
+
+Write for an engineer reading the document six months later. Explain the
+functional outcome before referring to hashes, receipts or implementation
+checkpoints. Move those identifiers to the evidence section. Update stale
+status and open questions after integration. Do not copy a running log into
+the final review. Never invent missing historical measurements; link the
+original record for detail that is not needed in the main narrative.
+
+For performance claims, identify the measured operation, inventory, profile,
+start/end boundary and runner conditions. Distinguish a reduction in work
+from a speedup of equivalent work. A green test or an accepted local change
+does not establish a system-wide performance improvement. The reviewer must
+check the original evidence before accepting a conclusion.
+
+### Build-step timing in every delivery review
+
+The maintainer requires a complete, explained timing breakdown, not just
+a CAD total or a list of workflow identifiers. Record the actual job steps
+from the exact run, in order, including failed, repeated, skipped and
+cancelled steps. Use a table with: stage/job and step, purpose (what work
+it performs and why it was needed), elapsed seconds, result, and evidence.
+Where the build reports nested phase or model timings, include all measured
+phases (dependency and image preparation, setup, model generation, individual
+verification operations, saves/reopens, exports and image generation, report
+and artifact creation). Include publication and deployment jobs separately.
+Record queue/dispatch delays and the full wall-clock interval when available.
+Use a separate row for each actual step; distinguish jobs and child phases
+whose elapsed times overlap, and never sum them into an invalid wall-clock
+total. Explain unexpected work, unchanged files, retries and reuse. Mark
+missing instrumentation or unavailable elapsed time as unknown, not zero.
+Compare equivalent before/after inventories and profiles where relevant.
+Keep the complete table in the review, and link the exact run as evidence.
+This requirement changes reporting, not the verification or execution policy.
+
+Use these timing labels consistently: **CAD build and verification time**, **total build pipeline time**, and **CI job time**. Name individual operations (parameter-change time, STEP comparison time, drawing export time). Never describe an inclusive CAD batch as kernel-only calculation or sum overlapping worker durations. Historical machine-readable labels remain unchanged.

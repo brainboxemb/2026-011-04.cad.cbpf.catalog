@@ -2,36 +2,56 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; updated skill awaiting review |
+| Status | Accepted on DEV and included in MAIN |
 | Author | ChatGPT |
 | Tracking | #441 (writing skill); #442 (implementation pull request) |
 | Decision | Maintainer requested a writing skill on 12 December 2026. |
 | Base (DEV) | `14284b573cf9a4ce51a5efc4de27da65e9d2ea36` |
 | Dependency | Keep this pull request separate from #439, the TEST publication change. |
 
-## Summary
+## Objective
 
-Make change documents readable for engineers who do not know the history.
-Add a mandatory writing skill based on the maintainer's review of Change 0149.
-The skill requires a clear comparison of behaviour, testable requirements and
-a rollback plan.
+Make numbered change documents understandable to engineers who do not know the implementation history.
 
-## Problem
+## Previous situation and problem
 
-The maintainer repeatedly has to ask for clearer engineering English.
-Change 0149 puts several requirements in one paragraph. It does not explain
-the problem or describe how to recover from a failed publication.
+The maintainer repeatedly requested clearer engineering English, explicit problems, testable requirements and recovery instructions. Existing reports mixed decisions, planned checks and execution details.
 
-## Behaviour
+## Implemented changes
 
-| Today | After this change |
-| --- | --- |
-| General writing guidance in AGENTS.md | A dedicated skill with a fixed structure and examples |
-| Requirements and tests may be mixed together | Numbered requirements mapped to verification checks |
-| Missing details may be unclear | Unknown facts marked [TO CONFIRM] |
-| Test scope may be reviewed too late | Check CI selection before implementing a change |
+Add a mandatory repository-local change-report authoring skill, including structure, plain English rules, numbered requirements, test mapping, CI selection review, missing-fact markers, rollback and a self-review checklist. Link it from AGENTS and the change index.
 
-## Requirements
+## Verification method
+
+Review the skill against maintainer feedback, resolve both links, check the worked requirement/test example, inspect the checklist and ensure no production code or model behavior changes.
+
+## Verification results
+
+PR #442 merged to DEV. MAIN #450 subsequently included Changes 0150–0158. The original document contains no measured writing-quality score or final test count. The current repository guidance continues to require the skill; this confirms its presence, not the quality of every historical report.
+
+## Deviations and limitations
+
+Installing guidance does not establish compliance by itself. Subsequent repeated readability problems require retrospective correction and actual review. No CAD performance effect is claimed.
+
+## Conclusion and acceptance
+
+Accepted via [#442](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/442) at DEV `51eb3ab39a7f7f271d74112d10ba0811703ffc89`; MAIN inclusion [#450](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/450). The skill is established as the authoring contract.
+
+## Remaining work
+
+Apply it to each numbered change and final delivery review. Keep the narrative concise and preserve requirements and evidence.
+
+## Evidence
+
+Issue #441; [#442](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/442); [authoring skill](../../../.agents/skills/change-report-authoring/SKILL.md).
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/cdea29ec70d18299150b60c861fcc1f4834fef63/docs/dhf/changes/0150-change-report-authoring.md) preserves the complete initial requirements, verification plan, detailed chronology and evidence. Selected integration PRs and workflow metadata were checked; historical detailed results are retained from their reports. No historical tests were rerun.
+
+## Original acceptance contract
+
+The original scope, requirements and verification expectations below are historical acceptance conditions, not current work instructions. Where a successor superseded a condition, the conclusion above identifies that decision.
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -41,12 +61,12 @@ the problem or describe how to recover from a failed publication.
 | R4 | AGENTS.md and the change index must link to the skill. |
 | R5 | The skill must require a self-review before requesting review. |
 
-## Out of scope
+### Out of scope
 
 No CAD model, test framework, CI workflow or publication policy changes.
 Rewrite Change 0149 separately after the skill is established.
 
-## Verification
+### Verification
 
 | Check | Covers | Method | Expected result |
 | --- | --- | --- | --- |
@@ -57,7 +77,7 @@ Rewrite Change 0149 separately after the skill is established.
 | Self-review | R5 | Read the checklist. | It covers clarity, requirements, evidence, unknowns and rollback. |
 | Scope | R1–R5 | Inspect the changed file list. | Only documentation and the required branch build selection change. |
 
-## Rollout
+### Rollout
 
 1. Update the skill in pull request #442 using the supplied review.
 2. Review the changed Markdown and links.
@@ -65,7 +85,7 @@ Rewrite Change 0149 separately after the skill is established.
    publication promotion is complete.
 4. Apply the accepted skill to Change 0149 in a separate documentation change.
 
-## Risks and rollback
+### Risks and rollback
 
 | Risk | Control |
 | --- | --- |
@@ -74,8 +94,3 @@ Rewrite Change 0149 separately after the skill is established.
 | The documentation change interferes with TEST activation. | Keep the pull requests separate. |
 
 Rollback: revert the documentation change through the normal merge process.
-
-## Open questions
-
-- [ ] Review and accept the updated skill.
-- [ ] Resolve the open technical questions in Change 0149 during its separate rewrite.

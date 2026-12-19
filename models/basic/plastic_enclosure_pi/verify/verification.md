@@ -39,8 +39,8 @@ The earlier production STEP is not the acceptance target.
 | Component | Role | Defined in |
 | --- | --- | --- |
 | SolidCraft / CBPF Forge | Build and measure the CAD model | [Root ci.yml](../../../../ci.yml) |
-| Test runner | `cad_model_build`, Python 3.12 | [Verification guide](../../../../docs/verification.md) |
-| CI | Selects model and mode | [CI description](../../../../docs/ci.md) |
+| Test runner | `cad_model_build`, Python 3.12 | [Verification guide](../../../../docs/dhf/architecture/verification.md) |
+| CI | Selects model and mode | [CI description](../../../../docs/dhf/architecture/ci.md) |
 | Test selection | Model and regression groups | [Model ci.yml](../ci.yml) |
 | Nominal expectations | TC-01 and restored STEP | [model.expected.yml](model.expected.yml) |
 | Parameter change tests | TC-02 and TC-03 | [model.verify.py](model.verify.py) |

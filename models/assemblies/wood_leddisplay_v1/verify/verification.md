@@ -121,3 +121,5 @@ or reopens are requested. Existing native bore inspection is unchanged.
 The full YAML contract remains authoritative for complete nominal,
 changed and restored physical states. Neither the physical acceptance
 criteria nor the existing persistence/reference gates are reduced.
+
+[Original design requirements](../../../../docs/dhf/history/design/models/assemblies/wood_leddisplay_V1/requirements.md) are retained for provenance.

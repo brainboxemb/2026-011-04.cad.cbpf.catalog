@@ -1,21 +1,40 @@
 # Step0027 — Simple MFT assembly source quality
 
+## Objective
+
+Make the MFT assembly construction understandable and ensure the verification actually checks the installed parts after a root edit.
+
+## Previous situation and problem
+
+The original specification overstated the edited placement and interference coverage. Assembly installation also needed named physical groups and datums.
+
+## Implemented changes
+
+Grouped installation into five construction methods, retained eleven bodies and linked definitions, and added checks of every frame, envelope and complete interference after each of four root edits. Later changes added and refined a stored exploded presentation.
+
+## Verification method
+
+Checked independent original profiles, volumes, bores, logo and all four edited states. Compared the source-only and final candidates. Tested stored view selection, displayed placement and restoration separately from physical geometry.
+
+## Verification results
+
+The source-only candidate took 64.17 s CAD / 75.97 s pipeline; the final took 51.97 / 65.41 s. STEP import changed from 6.86 to 5.23 s and interference observations increased from two to six (1.88 to 4.02 s). Both candidates passed their stated contracts. Later presentation runs passed, including one complete 52-case catalog run; that run is not an isolated MFT measurement.
+
+## Deviations and limitations
+
+Two full candidates were necessary because the coverage gap was found after starting the first. Different runners prevent attributing the shorter time to source changes. The first exploded composition was visually incomplete. Individual edited states were not reopened. No physical manufacturing claim. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for the then eleven-body assembly; the later presentation work was accepted separately. The step did not establish a performance improvement.
+
+## Remaining work
+
+Review update, 19 December 2026: the current DEV 24-body assembly took 84.31 s in run 50465242820 (previous comparable run 84.00 s). Model creation took 28.42 s; focused checks 41.28 s, including a historical STEP import of 21.48 s; five interference calls totalled 11.65 s. The sole root edit changes guide length 800→820→800 mm, yet the tests repeat fixed worktop, rail, bracket and fence checks. These are current observations, not the original step's timings. The wooden fence remains in draft PR #537, not DEV. Integrate the intended design through normal gates first, then justify each repeated assembly check and the historical STEP import against independent requirements. Profile construction separately. No speedup or retirement of verification is accepted by this review.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09; #284, Change 0054, PR #285.
-
-## Result
-
-The eleven original physical bodies, poses, material, linked definitions and
-40/40/21 rail openings are preserved. Installation is grouped in five
-private methods with named datums, rail-owned dimensions and explicit
-worktop layout. Guide X=414 is its center, not its origin.
-The old specification overstated edited pose and interference coverage.
-All eleven frames and envelopes and complete interference are now checked
-after each of the same four root edits. All original geometry, independent
-profile/STEP, volume, bore and logo checks remain. No tolerance or reference
-change. Presentation and baseline reopen are checked separately; individual
-edited states are not reopened.
-
-## Qualification
 
 | Gate | Exact revision / run | Result | CAD seconds | Pipeline seconds |
 | --- | --- | --- | ---: | ---: |
@@ -25,39 +44,12 @@ edited states are not reopened.
 | DEV qualification | 48314693016 | Pages tests passed, no automatic CAD owner | — | — |
 | Cleanup | 48314679995 | Passed | — | — |
 
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-Exact qualified head 207d171b34398ba8c6fcb5002d1090e9ae458178 and merged
-DEV 0dcfa839844ee9fa31f2f3d749f5a65d998f7a1d have identical tree c975ecd2d5632de0b10ee7a092f93eb87245166f.
-
-## Performance review
-
 | Operation | Source-only seconds | Final seconds |
 | --- | ---: | ---: |
 | Four native parameter changes | 24.38 | 19.17 |
 | Original STEP import | 6.86 | 5.23 |
 | 32 face observations | 2.84 | 2.23 |
 | Interference (2 / 6 observations) | 1.88 | 4.02 |
-
-Different EPYC runners prevent causal speedup claims. Native parameter
-recomputation dominates; each edit already occurs once. Original STEP
-proof uses independent profiles, not generic sampled comparison.
-No weakened checks. Follow-up #10 owns performance improvements.
-
-## Work review and limits
-
-Request 13:32:19 UTC; first candidate 13:34:46, source-only run completed
-13:36:15; final run completed 13:38:31; merged 13:39:09. No failed run.
-Two full runs because the coverage gap was identified after starting the
-first; review exact tests before launching full qualification next time.
-Retrospective resumed after the maintainer's separate chamfer request.
-Active labor not independently measured. No publication or activation.
-Chamfer design change #286 is parked separately pending generic CBPF
-pattern capability; no worktop geometry change here.
-Next: MFT rail corner subassembly quality and reference delta verification.
-
-## Follow-up — native assembly presentation, 2026-12-10
-
-Changes [0119](../../changes/0119-mft-exploded-view.md), [0120](../../changes/0120-live-exploded-snapshot.md), [0124](../../changes/0124-mft-view-composition.md) and [0125](../../changes/0125-mft-review-projection.md) add and refine a stored named native presentation. The existing public with_exploded_view API binds eleven exact occurrence targets; physical geometry, four parameter edits and independent reference checks remain intact. The saved design opens assembled. Live selection, screenshot and restoration reuse the existing persistent session, avoiding the invalid save/reopen presentation path.
 
 | PR | Exact full run | CAD / pipeline (s) | Permanent full run | CAD / pipeline (s) |
 | --- | --- | ---: | --- | ---: |
@@ -66,4 +58,4 @@ Changes [0119](../../changes/0119-mft-exploded-view.md), [0120](../../changes/01
 | #395 | 48581037223 | 44.59 / 60.27 | 48581491049 | 53.37 / 68.63 |
 | #396 | 48582297251 | 48.87 / 60.26 | 48582771403 | 67.38 / 79.70 |
 
-All listed runs passed. The full catalog run is not an isolated MFT timing. Exact revisions and ordinary/cleanup runs are in the change records. #391's earlier run was superseded by the gallery declaration; no failed CAD run in these changes. First composition and 0124 were technically qualified but visually incomplete. 0125 used the actual image projection to separate the hidden members. Final durable build `8e1d84e1c2e67db73b7c5c3d6768111aa4c68e0a` has the inspected PNG `6590ad7861b45dd2ea692a6835dd5a1bcad77f3e`; the four ordinary PNG and STEP blobs remain identical. All eleven members are identifiable; cross rail partly occluded. Generated Pages route verified, public HTTP not independently checked. No physical disassembly path or manufacturing fit claimed. #45 is closed; template #113 remains separate. Active labor not separately timed. The original source-quality acceptance remains historical; the catalog is now active.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0027-simple-mft-assembly-quality.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

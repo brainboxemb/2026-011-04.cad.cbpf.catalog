@@ -3,7 +3,8 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
+import struct
 
 from cad_model_build.snapshot_batch import SnapshotBatch, export_model, reset_document
 
@@ -147,6 +148,67 @@ class SnapshotBatchTests(unittest.TestCase):
                 "path": str(target.resolve()), "format": "stl", "chord": 0.04})
             with self.assertRaisesRegex(RuntimeError, "mutually exclusive"):
                 export_model(backend, target, format="stl", quality="fine", chord_mm=0.04)
+
+    @patch("cad_model_build.snapshot_batch.query")
+    def test_configuration_capture_restores_and_records_original(self, query):
+        batch = SnapshotBatch(Path("."))
+        backend = Mock()
+        engine = Mock()
+        batch._sessions["build"] = (engine, backend)
+        table = {"active": "Closed", "matches": True,
+                 "rows": [{"name": "Closed"}, {"name": "Open"}]}
+        query.side_effect = [table, {"active": "Open", "matches": True, "errors": []},
+                             {"active": "Closed", "matches": True, "errors": []}]
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "open.png"
+            engine.screenshot.side_effect = lambda path, **kw: path.write_bytes(
+                bytes.fromhex("89504e470d0a1a0a") + bytes(8) + struct.pack(">II", 1280, 800))
+            self.assertTrue(batch.snapshot(target, None, configuration="Open"))
+            self.assertEqual(query.call_args_list, [
+                call(backend, "config.table", {}),
+                call(backend, "config.activate", {"row": "Open"}),
+                call(backend, "config.activate", {"row": "Closed"}),
+            ])
+            self.assertEqual(batch.native_snapshots[0]["configuration"], "Open")
+            self.assertEqual(batch.native_snapshots[0]["original_configuration"], "Closed")
+            self.assertTrue(batch.native_snapshots[0]["configuration_restored"])
+
+    @patch("cad_model_build.snapshot_batch.query")
+    def test_configuration_capture_restores_on_failure(self, query):
+        batch = SnapshotBatch(Path("."))
+        backend, engine = Mock(), Mock()
+        batch._sessions["build"] = (engine, backend)
+        table = {"active": "Closed", "matches": True,
+                 "rows": [{"name": "Closed"}, {"name": "Open"}]}
+        query.side_effect = [table, {"active": "Open", "matches": True, "errors": []},
+                             {"active": "Closed", "matches": True, "errors": []}]
+        engine.screenshot.side_effect = RuntimeError("capture failed")
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(RuntimeError, "capture failed"):
+                batch.snapshot(Path(tmp) / "open.png", None, configuration="Open")
+        self.assertEqual(query.call_args_list[-1], call(backend, "config.activate", {"row": "Closed"}))
+        self.assertEqual(batch.native_snapshots, [])
+
+    @patch("cad_model_build.snapshot_batch.query")
+    def test_configuration_capture_refuses_invalid_state(self, query):
+        batch = SnapshotBatch(Path("."))
+        batch._sessions["build"] = (Mock(), Mock())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "open.png"
+            for table in ({"active": "Closed", "matches": False,
+                           "rows": [{"name": "Closed"}, {"name": "Open"}]},
+                          {"active": "Closed", "matches": True,
+                           "rows": [{"name": "Closed"}]}):
+                query.return_value = table
+                query.reset_mock()
+                with self.assertRaisesRegex(RuntimeError, "matching active configuration"):
+                    batch.snapshot(path, None, configuration="Open")
+                self.assertEqual(query.call_count, 1)
+            with self.assertRaisesRegex(RuntimeError, "supported native camera"):
+                batch.snapshot(path, {"yaw": 0}, configuration="Open")
+            with self.assertRaisesRegex(RuntimeError, "both configuration and exploded"):
+                batch.snapshot(path, None, configuration="Open", exploded_view="Review")
+            self.assertFalse(path.exists())
 
     @patch("cad_model_build.snapshot_batch.subprocess.run")
     def test_presentation_invocations_reported_separately(self, run):

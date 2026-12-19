@@ -33,8 +33,8 @@ defines the geometry and feature sequence. The independent
 | Component | Role | Defined in |
 | --- | --- | --- |
 | SolidCraft / CBPF Forge | Build and measure the folded sheet, inspect its rule and flat pattern | [Root ci.yml](../../../../ci.yml) |
-| Test runner | `cad_model_build`, Python 3.12 | [Verification guide](../../../../docs/verification.md) |
-| CI | Selects model and mode | [CI description](../../../../docs/ci.md) |
+| Test runner | `cad_model_build`, Python 3.12 | [Verification guide](../../../../docs/dhf/architecture/verification.md) |
+| CI | Selects model and mode | [CI description](../../../../docs/dhf/architecture/ci.md) |
 | Test selection | Model and regression groups | [Model ci.yml](../ci.yml) |
 | Nominal expectations | TC-01 and STEP reference | [model.expected.yml](model.expected.yml) |
 | Parameter change tests | TC-02 to TC-11 | [model.verify.py](model.verify.py) |
@@ -206,6 +206,6 @@ The tests use unrounded calculations. The retained nominal volume in the
 Python tests differs from the YAML reference by approximately
 0.00000000146 mm³, far below the unchanged 0.05 mm³ tolerance.
 
-See the [original reference evidence](REFERENCE.md) and
+See the [original reference evidence](../reference/README.md) and
 [historical qualification](../../../../docs/dhf/history/design/models/basic/sheet_metal_bracket/qualification.md)
 for the provenance of the existing checks.

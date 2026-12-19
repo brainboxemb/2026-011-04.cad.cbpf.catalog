@@ -1,12 +1,59 @@
 # Change 0040 — Corner Bracket performance investigation
 
-Issue [#234](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/234), related #10 and rejected #148. The maintainer has requested reconsideration of the Step0014 test cost before continuing with Flex Bench Dog.
+| Field | Value |
+| --- | --- |
+| Status | Accepted on DEV; construction improvement, original reduced-edit proposal rejected |
 
-## Measured problem
+## Objective
 
-Full S128 run 48261375358: 43.12 s CAD build and verification, 65.82 s total build pipeline. Regression 48261086808: 46.31 s / 64.09 s. The same 35 parameter changes execute in both modes. In full, parameter changes consume 81.49 of 96.02 cumulative worker seconds of edited-state checks (84.9%). The three workers overlap. STEP comparison consumes 3.28 s, face inspection 4.84 worker seconds and ray queries 1.64 worker seconds. Wheel preparation and image retrieval together consume 15.69 s. The December 8 S121 35-state run 48022300280 took 27.68 s CAD; the S121 19-state pilot 48022936594 took 28.79 s and did not shorten the Fillet sequence. Different runners and library pins prevent attribution of the slowdown to a particular change.
+Reduce the expensive Corner Bracket verification workload without weakening independent geometry and editable-state coverage.
 
-## Experiment, not acceptance
+## Previous situation and problem
+
+Full S128 Corner Bracket verification took 43.12 s CAD, with 35 parameter changes consuming 81.49 of 96.02 cumulative worker seconds. Grouping edits might reduce work but could hide single-input behavior. The original hole-based construction itself caused extensive recomputation.
+
+## Implemented changes
+
+Investigate grouped edits separately, retaining the approved geometry. Then compare a direct construction using two revolved seat cuts and two one-direction feature patterns instead of 16 individual holes. After explicit owner approval, implement the alternative on a separate acceptance branch. Preserve all 35 original edits and add six direct bolt/head-diameter edits and three edited reopens. Keep full and regression scope equal for this owner. Separate CB-05 editable parameter requirements from construction witnesses.
+
+## Verification method
+
+Compare the original and alternative on the same host with unchanged 35-state geometry and Fillet STEP. Check all 16 cylindrical sections, four cones, bore axes, eight corner checkpoints and command history. Verify both direct Wood LED Display consumers in full. Exercise supplementary diameter/reopen checks and the exact acceptance branch.
+
+## Verification results
+
+| Same-host serial comparison | Original | Alternative |
+| --- | ---: | ---: |
+| Cumulative model time | 75.50 s | 29.74 s |
+| Paired edit-state elapsed sum | 55.55 s | 16.75 s |
+| Recomputed operations | 594 | 246 |
+| Cache restores | 0 | 25 |
+
+All 70 states and two STEP comparisons passed on one Xeon 8370C runner with one worker. Cumulative model time fell 60.6%; reported recomputations fell 58.6%. Separate full consumer run passed 52 edits and 12 edited reopens across V1/V2 (48.20 s CAD, 61.55 s pipeline). Supplementary 41-edit/three-reopen diagnostic passed. Acceptance regression passed three variants, six Python tests, 41 edits and three reopens (16.80 s CAD, 30.15 s pipeline); final full and permanent gates passed.
+
+## Deviations and limitations
+
+Grouped-only diagnostics were closed unmerged; fewer edits cannot establish the omitted intermediate behavior. First alternative run failed the command-history gate because the linear pattern lowers to solid.pattern.rectangular; the expectation was corrected without changing geometric limits. Same-host comparison always ran original first in each pair, so ordering/cache effects remain possible; it is not a three-worker wall-time claim. Automatic hole annotations, machining feature metadata and five nominal-only inputs remain limitations. Permanent qualification selected no affected active owner under the freeze; exact candidate full evidence is the owner proof.
+
+## Conclusion and acceptance
+
+Accepted via [#240](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/240) at DEV `81182fb0660cab4a15ec3de39dbcc522937d5f5c`. The approved construction provides substantial measured local improvement without removing the original edits; diagnostic branches were not merged.
+
+## Remaining work
+
+Retain independent geometry and construction distinction. Reassess annotation or machining requirements separately if needed; do not generalize the local gain to the full catalog.
+
+## Evidence
+
+Original [48261375358](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48261375358), control [48265920374](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48265920374), failed command witness [48269160549](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48269160549), corrected [48269457894](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48269457894), instrumented [48269776151](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48269776151), same-host [48270263317](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48270263317), consumers [48271234147](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48271234147), supplementary [48271738875](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48271738875), acceptance regression [48274724336](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48274724336), full [48274984974](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48274984974), permanent [48275379222](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48275379222) / [48275395729](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48275395729). [Step0014 follow-up](../history/reviews/step0014-corner-bracket.md#follow-up--change-0040-approved-seat-construction); issue #234.
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/4ecdd5420963ead156186dae7ebe1ee5d4af4248/docs/dhf/changes/0040-corner-bracket-performance.md) preserves all original requirements, decisions, chronology, detailed experiments and evidence. Integration PRs and selected metadata were checked; historical detailed results are from the original records and retained reviews. No historical tests were rerun.
+
+## Original acceptance contract
+
+The original scope and expectations below are historical acceptance conditions, not new implementation instructions. Any rejected or superseded proposals are identified in the review above.
+
+### Experiment, not acceptance
 
 - Use current S128/i004 source 1321a7d4eb9f36b74a3676ee290fd1a2d697d653, same three workers and unchanged model and YAML contracts. First run the complete 35-state control. Then on this draft branch only, group the existing requested values into 4 Fillet, 3 Sharp and 4 Chamfer transactions.
 - Check every retained state against independent volume, bounds, all 16 cylindrical sections and four cones, and clear bore axes. Keep all eight corner profile checkpoints (nominal-size, changed corner size where applicable, final envelope), nominal checks and STEP comparison. Keep stock thickness and bolt offset in separate transactions to test their distinct contributions to seat position.
@@ -14,52 +61,11 @@ Full S128 run 48261375358: 43.12 s CAD build and verification, 65.82 s total bui
 - Record exact source, runner CPU, durations, edit and query counts. A practical experiment target is CAD time below 25 s and pipeline below 45 s, not a correctness waiver or an approved permanent performance requirement. Compare like runner classes where possible; hosted runners cannot be guaranteed identical.
 - Examine failure witnesses (position, radius, depth, corner, envelope, cancellation). A green run alone does not demonstrate equivalent intermediate-state coverage. Do not merge the pilot or reduce the permanent qualification until explicit design acceptance. No new framework, CAD geometry, YAML, reference, dependency, activation or publication changes.
 
-## Status
 
-The control passed (48265920374, 49.27 s CAD / 60.56 s pipeline). Grouped-only PR #235 and diagnostics #236, #237 and #239 closed unmerged.
-
-## Separate CAD construction feasibility diagnostic — do not merge
-
-The two-worker profiling run 48268254918 observed 8 to 23 recomputed operations per edit and no cache restores; seat parameters cause 14–16 recomputations, even though only four seats exist. Investigate an alternate direct SolidCraft construction using two exact revolved seat cuts and two linear feature patterns. The radial section is the existing four cylindrical sections and conical frustum, with exact axial endpoints and no overshoot. The sketch plane is XZ at the symbolic lateral offset; the vertical pattern runs in −Z. CBPF S128 explicitly supports unnamed direct revolve cuts and pattern sources (library test_hub75_revolve_native.py). This consumer combination still requires proof.
-
-Use the unchanged 35-state sequence, reference, all geometric expectations, numerical limits and parameter inventory. Change only the diagnostic CAD authoring and explicit command-count witnesses (16 holes → 2 revolves + 2 linear patterns, still zero combine/mirror). This is a different construction method, not approved CB-05 acceptance or an authorization to replace the existing model. Compare independent STEP and every original state; if any check fails, retain failure evidence without weakening geometric limits. Never merge this branch.
-
-First feasibility run [48269160549](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48269160549) passed all 35 geometric edited states and nominal Fillet STEP but failed all three command-count gates: expected solid.pattern.linear (2), observed 0. This was an incorrect diagnostic expectation, not an accepted qualification. Pinned CBPF source [patterns.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/18dfc7c33ce0191dc572619cb4c41fbc374efb17/src/cbpf/backend/solidcraft/translators/patterns.py) explicitly lowers a linear pattern to solid.pattern.rectangular with one direction. Correct only that command name, retain exact count 2 and zero holes/combine/mirror, and rerun. Initial failed run took 18.58 s CAD, 29.65 s pipeline; do not claim this is a successful full qualification.
-
-Corrected full feasibility run [48269457894](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48269457894) passed at `e06f83e25ae04f1d90f0a9c0fb961368717ab6bd`: all 35 edits, 8 profile checkpoints, all nominal geometry/parameter checks, 8 command-count assertions per variant, independent Fillet STEP. CAD build and verification 12.69 s, pipeline 24.72 s, CI job 46 s, Xeon 6975P-C. 35 parameter changes consumed 12.47 worker seconds. The earlier failed command-name run measured 18.58 s CAD on EPYC 7763, the same CPU model as the original 49.27 s control; separate jobs and no controlled same-runner claim. Next log the same per-state recomputation counters as diagnostic #236, without changing the 35-state scope. Then test the revised 14-state grouping with the same alternative construction. Neither experiment is approved production construction or regression scope.
-
-Instrumented full [48269776151](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48269776151) passed at `583df76f34e343a43a49254244d3ac525f07f6f3`: 15.24 s CAD, 29.31 s pipeline, 37 s job on EPYC 9V74. All 35 edited states and geometry checks passed. Original hole-based sequence measured 594 recomputed operations and zero restores (run 48268254918); alternative construction measured 246 recomputed operations and 25 cache restores, a 58.6% reduction in recomputed operations for the identical requested states. By variant: Fillet 206 → 86, Sharp 182 → 74, Chamfer 206 → 86. Counts are SolidCraft response counters; timings are not controlled across those processor/worker configurations. Seat dimension changes generally recompute six operations rather than 14–16; spacing three plus one restore instead of eight. This explains the benefit independently of reducing test states.
-
-Select the clean revised 14-state grouping from `7e5776ecb7e8c8b0a8f5bd22524498d28dd12916` with the alternative construction, using the regression profile on this diagnostic branch. Preserve the already successful 35-state exact-head evidence. This does not implement a permanent full/regression selection policy. The same geometry, command counts and reference contracts remain for this alternative source. Do not merge.
-
-Grouped alternative [48270398905](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48270398905) passed at `cff1531bb3ec00b0a5a1277d157d41ebd64ac408`: 14 states, 8 profile checkpoints, all nominal checks and STEP; 13.23 s CAD, 24.58 s pipeline, 35 s job (EPYC 7763). Full and grouped times are from separate hosted jobs, not an identical-runner comparison. The full alternative already provides the principal gain without reducing edits.
-
-Same-runner serial diagnostic [48270263317](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48270263317), exact revision 2bed0a66b43f3f08b1a18243468c2a744bc52db0: six variants, 70 edit states, two STEP comparisons and all command checks passed on one Xeon 8370C runner with one worker and two persistent SolidCraft processes. Original variant elapsed seconds Fillet 30.77, Chamfer 23.32, Sharp 21.41 (75.50 total). Alternative 12.95, 8.79, 8.00 (29.74 total). 60.6% lower cumulative model time under same-host serial conditions; the exact paired per-state elapsed sums were 55.55 and 16.75 s, with 594 vs 246 recomputed operations and 0 vs 25 restores. Original/alternate are interleaved but original always first per pair, so ordering/warm-cache effects remain possible. This is not a three-worker wall-time claim.
-
-## Consumer feasibility
-
-DEV Wood LED Display V1 and V2 each import CornerBracket as a reusable component and place eight bracket instances with owner-local parameter bindings. A direct revolve/pattern on an isolated part is not proof of component-local assembly support. Select only these two consumer owners in baseline mode on this diagnostic branch; leave their independent assembly YAML, source, pins and activation unchanged. No STEP or edited-state consumer qualification is claimed from baseline; if successful, separately consider full consumer verification before accepting the construction. No catalog-wide build or publication. The existing CB-05 hole history contract is still unapproved for replacement; downstream hole annotations, machining intent, and CAD editing experience remain to be assessed.
-
-Consumer baseline [48270956889](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48270956889) passed at `ab564ce6bb3d60e76da8b6b12ffd43f3fd18e865`: both Wood LED Display assemblies and their existing nominal geometry/assembly contracts, 5.72 s CAD, 18.14 s pipeline, 33 s job. This checks component-local construction in the real assemblies, not just standalone bracket roots. Now run full for these same two affected owners only, including their existing independent STEP and V2 behavior checks; no changes to assembly source, contracts, activation or reference bytes. This remains diagnostic evidence, not acceptance of a changed CB-05 requirement.
-
-Full consumer [48271234147](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48271234147) passed at `154295261bfb105dfc2ab4922746809122ffe0a4`: unchanged Wood LED Display V1 and V2 contracts, 24 + 28 = 52 edits, both independent STEP comparisons and 12 edited assembly save/reopen phases. CAD 48.20 s, pipeline 61.55 s, job 69 s. These are consumer qualification measurements, not directly comparable to isolated Corner Bracket timing. No consumer source or contract changes.
-
-## Supplementary design qualification, not recurring performance benchmark
-
-The existing 35-state test changes clearances but not the direct bolt/head diameter inputs, and does not reopen an edited bracket. Add a diagnostic independent two-edit sequence per variant: bolt diameter 5→5.5, then head diameter 10→10.5, with clearances unchanged. The existing analytic seat-volume formula gives −153.377789336 and −248.845554091 mm³ relative to nominal; all body, seat and cone checks use the same limits and independent formulas. Save/reopen the combined diameter state, verify the full parameter table, body/seat geometry and corner profile. Keep the original 35-state sequence unchanged (41 total changes, three edited reopens). This expands design evidence for the alternative construction; do not make it a permanent recurring suite without design agreement. The other five nominal-only inputs remain outside the established edit domain.
-
-## Approved construction change — 2026-12-09
+### Approved construction change — 2026-12-09
 
 Maintainer approved the revolve/pattern construction at 09:46 UTC. The experiments above remain historical records; #238 is never merged. Accept on a separate branch from DEV 1321a7d4eb9f36b74a3676ee290fd1a2d697d653. This is a follow-up to step0014, not a new functional step.
 
 - CB-05 product requirement remains the exact editable parameter table. The construction witness is now separately identified as one extrusion, two direct revolved cuts and two one-direction patterns, zero Hole/Combine/Mirror and unchanged corner modifiers. No geometry, nominal parameters, independent references or limits change. Automatic hole annotations and machining-feature metadata are not claimed equivalent; the maintainer accepts the construction choice for this model.
 - Retain all original 35 edits. Include the six direct-diameter edits and three edited reopens already demonstrated in [48271738875](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48271738875). Keep full/regression scope equal for Corner Bracket rather than dropping historical intermediate checks. Five inputs remain nominal-only. No generic selector or runner changes.
 - Update model description and the current Verification Specification. Run Corner Bracket regression, then full for Corner Bracket and both direct Wood LED Display consumers on the acceptance branch. Keep three-worker setting, S128 pin, process flags and publication freeze. Verify exact geometry/YAML/reference differences and relative links. Governed integration only after successful gates, then record permanent DEV status and final review.
-
-The grouped-test negative witness and same-host paired benchmark are retained in issue #234 and PRs #237/#239. Supplementary diagnostic 48271738875 passed 41 edits, three edited reopens, all checks and STEP (13.58 s CAD, 27.98 s pipeline). No claim of full edit-domain equivalence or output equivalence for automatic hole annotations.
-
-Acceptance regression [48274724336](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48274724336) passed at `84960c1fa4c02c4a3e44b7787aea128e7e4ba688`: 3 variants, 6 Python tests, 41 edits, 3 edited reopens, Fillet STEP and all command checks. CAD 16.80 s, pipeline 30.15 s, CI job 42 s, EPYC 9V74. All 20 relative links in the current verification specification resolve. All three expected YAML files differ from DEV only in the approved command counts; reference and consumer trees unchanged. Select full for the bracket and both direct assembly consumers at the next acceptance head.
-
-## Acceptance result
-
-Approved implementation merged through PR #240 at 81182fb0660cab4a15ec3de39dbcc522937d5f5c. Exact-head full 48274984974 and regression 48274724336 passed; permanent DEV build 48275379222, qualification 48275395729 and cleanup 48275383483 passed. Qualification selected no affected active CAD owner. See [step0014 follow-up review](../history/reviews/step0014-corner-bracket.md#follow-up--change-0040-approved-seat-construction) for evidence, timings and limitations. All diagnostics closed unmerged. No new milestone.

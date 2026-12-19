@@ -1,79 +1,19 @@
 # Simple MFT assembly
 
-Separate assembly owner for continued Simple MFT system development.
+The assembly combines the reusable perforated MFT worktop with a right-hand
+extension, a steel support frame, a wooden fence and an adjustable stop.
+The saw guide sits on the workpiece.
 
-## Ownership
+- [Product description and current dimensions](page.md)
+- [Assembly entry point](cbpf/model.py)
+- [Independent layout and acceptance requirements](verify/verification.md)
+- [Retained original assembly reference](reference/README.md)
 
-- owner id: `simple-mft-assembly`;
-- catalog section: `advanced`;
-- source: `cbpf/model.py`;
-- depends on `simple-mft`, `guide-rail`, `mounting-rail-m8`, `flex-bench-dog`, `mft-rail-corner-bracket` and `mft-rail-corner-insert`.
+The work surface is 1000 × 555 mm. Two long rails and two equal left cross
+sections form the support frame; the left sections meet at a printed coupler.
+Both left corner brackets use the standard hole pattern. The worktop,
+guide rail, mounting rail and bench dog are reusable component owners.
+MFT-specific frame and fence parts remain local to this assembly.
 
-The perforated worktop geometry remains owned exclusively by
-`models/components/simple_mft`. The plain right-hand extension plank is an
-assembly-local component.
-
-## Current layout
-
-The system is 1000 mm wide overall:
-
-- perforated MFT worktop: 805 × 555 × 18 mm;
-- plain right extension: 195 × 555 × 18 mm;
-- total top: 1000 × 555 mm;
-- two 1000 mm support rails run underneath the complete width;
-- the 800 mm GuideRail is shifted 414 mm toward +X from its original assembly
-  position;
-- one FlexBenchDog is placed in the bottom hole of the rightmost dog-hole
-  column at X=+304 mm, Y=-228 mm.
-
-The extension starts at the MFT right edge (X=+402.5 mm) and ends at
-X=+597.5 mm, 18 mm short of the right ends of the shifted 1000 mm support rails.
-
-The support-rail openings remain outward and their upper edges remain at Z=0,
-so both top sections can rest on the rails.
-
-
-## Support-frame corners
-
-The two long rails start 18 mm to the right of the left work-surface edge. A
-third Mounting Rail M8 runs across the left short side between the inner edges
-of those long rails:
-
-- long-rail start X = -384.5 mm;
-- left cross-rail outer edge X = -402.5 mm;
-- left cross-rail inner edge X = -384.5 mm;
-- cross-rail length = 519 mm;
-- cross-rail opening faces outward toward -X.
-
-The cross rail stops at the inner edges of the long rails rather than
-overlapping their end faces. This keeps the channel ends/openings accessible
-for slide-in hardware while giving the left corners a clean meeting point.
-
-## Materials / presentation
-
-The native component materials are intentionally distinct for visual review:
-
-- MFT and extension plank: MDF, `#C8A46A`;
-- M8 mounting rails: galvanized steel, `#9EA6AA`;
-- GuideRail: aluminium, `#C4C8CB`.
-
-
-## Bench dog
-
-The assembly reuses `models/components/flex_bench_dog` rather than drawing a
-decorative pin. It is inserted in the bottom existing hole of the rightmost
-MFT dog-hole column:
-
-- X = +4 × 76 mm = +304 mm;
-- Y = -3 × 76 mm = -228 mm;
-- worktop surface datum Z = 18 mm.
-
-The dog therefore keeps its own 20 mm insertion depth below the top surface and
-20 mm working height above it.
-
-## Installed corner sets
-
-Two corner brackets and two inserts are installed at the left intersections.
-The upper bracket has independent X-arm bolt centres at 31.5 and 56.5 mm to
-match the final transverse slot and round hole in the 519 mm cross rail.
-Both original C-profile orientations and the original seven bodies remain.
+The generated assembly and separate part targets are defined in [ci.yml](ci.yml).
+Do not use the CAD model as proof of physical blade clearance or loaded strength.

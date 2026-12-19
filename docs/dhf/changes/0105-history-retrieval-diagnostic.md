@@ -1,8 +1,60 @@
 # Change 0105 — Bounded history retrieval diagnostic
 
-Issue #348. Research only; do not merge the diagnostic workflow.
+| Field | Value |
+| --- | --- |
+| Status | Research completed; diagnostic PR closed without integration |
+| Issue | [#348 — Verification reporting](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/348) |
 
-## Objective and boundary
+## Objective
+
+Determine whether bounded concurrent retrieval improves the on-demand history scan without changing its evidence.
+
+## Previous situation and problem
+
+Change 0100's authenticated scan of 30 records took approximately 39.5 s. Distinct workflow records can be downloaded independently, but attempts within a run must retain their exact order and identity.
+
+## Implemented changes
+
+The research extracts the existing per-run retrieval and compares one worker with at most four workers. Attempts within each run stay sequential and downloads use private temporary directories. Ordered results and notes are retained. The diagnostic adds no cache or persistent history.
+
+## Verification method
+
+Freeze one list of 30 completed workflows. On the same runner, measure sequential, concurrent, concurrent, sequential scans without changing artifacts or checks. Require identical ordered records and notes for all four scans. Test missing and failed download fixtures.
+
+## Verification results
+
+| Workers | Retrieval time (s) | Results | Notes |
+| ---: | ---: | ---: | ---: |
+| 1 | 42.619 | 48 | 13 |
+| 4 | 11.450 | 48 | 13 |
+| 4 | 11.206 | 48 | 13 |
+| 1 | 42.148 | 48 | 13 |
+
+All four ordered record and note collections were identical. Mean retrieval time fell from 42.384 to 11.328 s (73.3% lower). The same runner, fixed records and ABBA order make this a meaningful comparison of the measured retrieval operation.
+
+## Deviations and limitations
+
+The 13 unavailable-evidence notes remain; the optimization does not make missing results pass. The ordinary diagnostic CI failed before unit tests because verification: full was present in a test-only request. The independent research job passed. The measurement is not a CAD or whole-CI performance result.
+
+## Conclusion and acceptance
+
+Research [#370](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/370) completed and closed without merge. The measured implementation was subsequently accepted through Change 0106 after correcting the selection error.
+
+## Remaining work
+
+Adopt only the exact measured retrieval and test sources, not the research workflow. Keep automatic refresh and retention separate.
+
+## Evidence
+
+Head `672d6ff3048a3ce15ab1f57ed670b922f9126ce7`, [48523896573](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48523896573), research job 149073465470; ordinary job 149073465684. [Artifact 16391758705](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48523896573/artifacts/16391758705). Result digest `1e993293241f77db7d57047476cd03b349f33242e40413b40b1fd9aac3f91923`.
+
+[Original record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/2aeb608d5e2f4d129ad11cf245ea2f4eb14cf1af/docs/dhf/changes/0105-history-retrieval-diagnostic.md) preserves the complete historical evidence and original wording. Integration PRs and selected CI metadata were checked; detailed timings and historical test counts are taken from the retained reports and [issue #348](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/348). No historical tests were rerun.
+
+## Original acceptance contract
+
+The original scope and acceptance expectations follow. They are retained as the historical contract, not as open implementation work.
+
+### Objective and boundary
 
 Change 0100 measured a 39.5-second authenticated scan of 30 workflow records.
 Investigate whether independent workflow records can be retrieved concurrently
@@ -11,7 +63,7 @@ Keep each run's attempts sequential and its downloads in private temporary
 directories. Use at most four workers and return results in original input
 order. No CAD builds, permanent CI, publication or durable-history design changes.
 
-## Checkpoints and acceptance
+### Checkpoints and acceptance
 
 1. Extract the existing per-run retrieval without changing identity checks,
    artifact selection, validation or unavailable-evidence notes.
@@ -24,31 +76,3 @@ order. No CAD builds, permanent CI, publication or durable-history design change
    numbers, timings and result digest, including failures.
 4. Close the diagnostic without merging. Consider a separate acceptance
    change only if measured improvement and equivalent evidence are demonstrated.
-
-## Status
-
-Completed diagnostic; draft PR #370 closed without merging. Exact head 672d6ff3048a3ce15ab1f57ed670b922f9126ce7, run 48523896573, research job 149073465470 passed.
-
-| Workers | Retrieval time (s) | Recovered variant records | Notes |
-|---:|---:|---:|---:|
-| 1 | 42.619 | 48 | 13 |
-| 4 | 11.450 | 48 | 13 |
-| 4 | 11.206 | 48 | 13 |
-| 1 | 42.148 | 48 | 13 |
-
-Identical 30 completed workflow records on one runner, no added cache.
-All four ordered record and note collections compare equal; digest
-1e993293241f77db7d57047476cd03b349f33242e40413b40b1fd9aac3f91923.
-Mean retrieval time 42.384 to 11.328 seconds (73.3% lower).
-This is history retrieval latency, not CAD build or CI speed.
-[Artifact 16391758705](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48523896573/artifacts/16391758705)
-retains the fixed run/attempt list, results and measurements.
-The 13 unavailable-evidence notes remain visible; no missing evidence was
-converted into a passing result.
-
-The ordinary CI job 149073465684 failed before unit tests because the test-only
-build.yml incorrectly included verification: full. Correct the selection in
-the separate acceptance branch and execute the complete CI module test suite.
-Do not rerun the four successful diagnostic scans merely to correct this
-unrelated configuration error. Change 0106 adopts the measured retrieval code
-without the temporary diagnostic workflow.

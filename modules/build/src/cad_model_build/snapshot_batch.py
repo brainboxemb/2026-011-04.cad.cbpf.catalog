@@ -66,20 +66,32 @@ class SnapshotBatch:
         return self._sessions[role]
 
     def snapshot(self, target: Path, camera: dict | None, *,
-                 exploded_view: str | None = None) -> bool:
+                 exploded_view: str | None = None,
+                 configuration: str | None = None) -> bool:
         """Capture a native PNG, selecting a stored view only for this capture."""
         if exploded_view is not None:
             if not isinstance(exploded_view, str) or not exploded_view.strip():
                 raise RuntimeError("snapshot exploded view must be non-empty text")
             exploded_view = exploded_view.strip()
+        if configuration is not None:
+            if not isinstance(configuration, str) or not configuration.strip():
+                raise RuntimeError("snapshot configuration must be non-empty text")
+            if exploded_view is not None:
+                raise RuntimeError("snapshot cannot select both configuration and exploded view")
+            configuration = configuration.strip()
         if not supports_snapshot_camera(camera):
+            if configuration is not None:
+                raise RuntimeError("configured snapshot requires a supported native camera")
             if exploded_view is not None:
                 raise RuntimeError("exploded snapshot requires a supported native camera")
             return False
         engine, backend = self.session("build")
         target.parent.mkdir(parents=True, exist_ok=True)
         started = perf_counter()
-        if exploded_view is None:
+        if configuration is not None:
+            original_configuration = self._capture_configuration(
+                engine, backend, target, camera, configuration)
+        elif exploded_view is None:
             self._capture_snapshot(engine, backend, target, camera)
         else:
             views = query(backend, "explode.list", {})["views"]
@@ -106,8 +118,32 @@ class SnapshotBatch:
             "elapsed_seconds": perf_counter() - started,
             **({"exploded_view": exploded_view, "view_id": matches[0]["id"],
                 "assembled_restored": True} if exploded_view is not None else {}),
+            **({"configuration": configuration, "original_configuration": original_configuration,
+                "configuration_restored": True} if configuration is not None else {}),
         })
         return True
+
+    def _capture_configuration(self, engine, backend, target, camera, configuration):
+        """Temporarily select a saved configuration row, then restore it."""
+        table = query(backend, "config.table", {})
+        original = table.get("active")
+        rows = [row["name"] for row in table.get("rows", [])]
+        if (table.get("matches") is not True or not isinstance(original, str)
+                or rows.count(original) != 1 or rows.count(configuration) != 1):
+            raise RuntimeError("snapshot requires a matching active configuration and a unique named row")
+
+        def activate(name):
+            result = query(backend, "config.activate", {"row": name})
+            if (result.get("errors") != [] or result.get("active") != name
+                    or result.get("matches") is not True):
+                raise RuntimeError(f"snapshot configuration activation failed: {name}")
+
+        try:
+            activate(configuration)
+            self._capture_snapshot(engine, backend, target, camera)
+        finally:
+            activate(original)
+        return original
 
     @staticmethod
     def _capture_snapshot(engine, backend, target: Path, camera: dict | None) -> None:

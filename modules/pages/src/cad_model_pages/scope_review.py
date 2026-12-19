@@ -64,7 +64,8 @@ def _copy_declared(scope: Path, target: Path, row: dict) -> None:
 
 
 def prepare_review(*, candidate: Path, target: Path, results: dict, run: dict,
-                   baseline: Path | None = None, previous: Path | None = None) -> dict:
+                   baseline: Path | None = None, previous: Path | None = None,
+                   reuse: dict | None = None, renderer: str | None = None) -> dict:
     """Select public candidate variants, preserving prior preview provenance.
 
     A failed build can retain the same review's prior artifacts or an accepted
@@ -77,6 +78,11 @@ def prepare_review(*, candidate: Path, target: Path, results: dict, run: dict,
             or set(run) != {"id", "number", "attempt"}
             or any(type(v) is not int or v < 1 for v in run.values())):
         raise PagesVerificationError("invalid exact TEST candidate identity")
+    if reuse is not None and (not renderer or reuse.get("source_sha") != plan["source_sha"]
+                              or any(result.get("build_status") != "passed"
+                                     or result.get("verification_status") != "passed"
+                                     for result in results.values())):
+        raise PagesVerificationError("invalid reused review evidence")
     selected = _rows(plan)
     if set(results) != set(selected):
         raise PagesVerificationError("review results do not cover the candidate plan")
@@ -100,7 +106,7 @@ def prepare_review(*, candidate: Path, target: Path, results: dict, run: dict,
             continue
         result = results[variant]
         if result.get("build_status") == "passed":
-            preview, origin, item = "current", candidate, _pins(row, plan)
+            preview, origin, item = ("reused" if reuse else "current"), candidate, _pins(row, plan)
         else:
             preview, origin, item = "unavailable", None, {
                 **row, "commands": None, "native": {key: None for key in row["native"]},
@@ -116,13 +122,28 @@ def prepare_review(*, candidate: Path, target: Path, results: dict, run: dict,
         if origin is not None:
             _copy_declared(origin, target, item)
         public.append({**item, "review": {**result, "preview": preview,
-                                         "source_sha": plan["source_sha"]}})
+                                         "source_sha": renderer if reuse else plan["source_sha"],
+                                         **({"reused_from": reuse} if reuse else {})}})
     if not public:
         raise PagesVerificationError("no public model variants in review")
-    output = {**plan, "models": public, "review_run": run}
+    output = {**plan, "models": public, "review_run": run,
+              **({"source_sha": renderer} if reuse else {})}
     (target / "build-plan.json").write_text(json.dumps(
         output, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     return output
+
+
+def _candidate_results(repo, candidate, plan, renderer):
+    from cad_model_build.test_preview import REUSE, require_reused_review, require_test_review
+
+    if git_head(repo) != renderer:
+        raise PagesVerificationError("TEST requires its exact source renderer")
+    if (candidate / REUSE).is_file():
+        restore_source_history(repo, renderer)
+        return require_reused_review(repo, candidate, plan, renderer)
+    if plan.get("source_sha") != renderer:
+        raise PagesVerificationError("TEST requires its exact source renderer")
+    return require_test_review(candidate, plan), None
 
 
 def render_review(*, repo: Path, candidate: Path, destination: Path, review: int,
@@ -131,8 +152,6 @@ def render_review(*, repo: Path, candidate: Path, destination: Path, review: int
                   previous: Path | None = None) -> dict:
     # The candidate build module owns the exact export/verification evidence.
     # This producer runs with read-only credentials, never in the publisher.
-    from cad_model_build.test_preview import require_test_review
-
     repo, candidate, destination = repo.resolve(), candidate.resolve(), destination.resolve()
     if (type(review) is not int or review < 1 or git_head(repo) != renderer
             or destination.exists() or repo.is_relative_to(destination)
@@ -140,9 +159,9 @@ def render_review(*, repo: Path, candidate: Path, destination: Path, review: int
             or candidate.is_relative_to(destination) or destination.is_relative_to(candidate)):
         raise PagesVerificationError("invalid review destination or source")
     plan = _read_plan(candidate)
-    if plan.get("source_sha") != renderer:
-        raise PagesVerificationError("TEST requires its exact source renderer")
-    results = require_test_review(candidate, plan)
+    results, reuse = _candidate_results(repo, candidate, plan, renderer)
+    if reuse is not None and (reuse["review"] != review or reuse["run"]["id"] == run["id"]):
+        raise PagesVerificationError("original CAD belongs to a different TEST review")
     restore_source_history(repo, renderer)
     if previous is not None and (previous / "build-plan.json").is_file():
         receipt = json.loads((previous.parent / RECEIPT).read_text(encoding="utf-8"))
@@ -159,7 +178,7 @@ def render_review(*, repo: Path, candidate: Path, destination: Path, review: int
     with tempfile.TemporaryDirectory(prefix="pages-review-") as tmp:
         staged = Path(tmp) / "test"
         prepare_review(candidate=candidate, target=staged, results=results, run=run,
-                       baseline=baseline, previous=previous)
+                       baseline=baseline, previous=previous, reuse=reuse, renderer=renderer)
         site = destination / "site"
         build(source_root=repo, renderer_root=repo, build_scope=staged, destination=site,
               base_url=base_url.rstrip("/") + f"/test/pr-{review}/", source_ref=renderer,
@@ -188,16 +207,12 @@ def needs_fallback(plan: dict, results: dict) -> bool:
 
 def fallback_main(argv=None):
     """Emit the GitHub output from independently validated candidate evidence."""
-    from cad_model_build.test_preview import require_test_review
-
     parser = argparse.ArgumentParser(description="Determine whether TEST needs earlier CAD files.")
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--renderer", required=True)
     args = parser.parse_args(argv)
     plan = _read_plan(args.candidate)
-    if plan.get("source_sha") != args.renderer or git_head(Path.cwd()) != args.renderer:
-        raise PagesVerificationError("TEST requires its exact source renderer")
-    results = require_test_review(args.candidate, plan)
+    results, _ = _candidate_results(Path.cwd(), args.candidate, plan, args.renderer)
     print("required=" + str(needs_fallback(plan, results)).lower())
     return 0
 

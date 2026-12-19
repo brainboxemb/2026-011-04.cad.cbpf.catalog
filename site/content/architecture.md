@@ -5,8 +5,8 @@ description: "How the catalog discovers, builds, verifies, integrates and publis
 ---
 
 This is the engineering description of the catalog, not a development log.
-For operational commands and reports use the [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md).
-For model requirements use [Model verification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/verification.md).
+For operational commands and reports use the [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md).
+For model requirements use [Model verification](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/verification.md).
 Implementation links point to DEV.
 
 ## 1. Repository ownership
@@ -46,13 +46,13 @@ flowchart TD
 | Pages | [Permanent renderer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_render.py), [TEST renderer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_review.py), [trusted static publisher](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_publish.py) | [Scope rendering](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_scope_render.py), [TEST preparation](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_scope_review.py), [workflow boundaries](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_site_contract.py) |
 | TEST lifecycle | [Build preview evidence](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/src/cad_model_build/test_preview.py) and [trusted TEST index](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_index.py) | [Review producer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/tests/test_scope_review.py); [publisher and index tests](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/dev/modules/pages/tests) |
 | Merge policy | [Authorize, merge and dispatch](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/src/cad_model_merge_policy/__main__.py), [branch policy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/src/cad_model_merge_policy/policy.py) | [Policy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/tests/test_policy.py) |
-| Branch cleanup | [Remove eligible merged branches](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/src/cad_model_branch_cleanup/service.py) | [Service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_service.py) |
+| Branch cleanup | [Retire inactive working branches](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/src/cad_model_branch_cleanup/service.py) | [Service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_service.py) |
 
-CI depends on build, not the reverse. Pages consumes generated artifacts, not the CAD engine. Workflow YAML declares triggers, permissions, checkout, module invocations and artifact transport. Tested Python modules own selection, identity validation, provenance, assembly and publication policy. Workflow and module changes must update this architecture and the CI manual together.
+CI depends on build, not the reverse. Pages consumes generated artifacts, not the CAD engine. The build adapter can capture additional images of named model configurations in the existing modeling session. It restores the original row before continuing; it does not create another model variant. Workflow YAML declares triggers, permissions, checkout, module invocations and artifact transport. Tested Python modules own selection, identity validation, provenance, assembly and publication policy. Workflow and module changes must update this architecture and the CI manual together.
 
-### Configuration differences from SCPF
+### Toolchain configuration
 
-CBPF pins a library commit and snapshot rather than a released SCPF tag. SolidCraft has a pinned image and version. The font allowed-path setting permits container font access; execution.native_workers configures isolated workers; execution.import_paths declares model import roots. None registers model IDs. The explicit experimental branch was removed when ordinary CBPF main/dev lanes replaced former EXP integration in [PR #3](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/3). Change 0114 restores `experimental: exp` and the isolated route without changing the existing main/dev verification policy. The parser default remains compatible with historical source. The historical divergent EXP ref is preserved until controlled reconciliation.
+Root `ci.yml` pins CBPF by immutable commit, SolidCraft by image and version, and the worker and import-path settings. The isolated EXP branch has its own source and request. Configuration is not a model registry.
 
 ### Full and targeted requests
 
@@ -121,7 +121,7 @@ The ordinary DEV build and independent qualification run separately. Each perman
 
 ### Workflow inventory and checkout policy
 
-The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md#workflow-responsibilities) lists every workflow job, its trigger, inputs, outputs, module owner and write authority. The [checkout audit](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/changes/0205-workflow-architecture-audit.md) records measured performance, remaining exceptions and tests. The default is an exact immutable SHA, depth 1, no tags and no persisted credentials for read-only jobs. A job that needs ancestry must retrieve only the required source history; a generated-data checkout must read only its requested scope. Do not fetch unrelated branches merely to resolve one revision.
+The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md#workflow-responsibilities) lists every workflow job, its trigger, inputs, outputs, module owner and write authority. The [checkout audit](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/changes/0205-workflow-architecture-audit.md) records measured performance, remaining exceptions and tests. The default is an exact immutable SHA, depth 1, no tags and no persisted credentials for read-only jobs. A job that needs ancestry must retrieve only the required source history; a generated-data checkout must read only its requested scope. Do not fetch unrelated branches merely to resolve one revision.
 
 | Job type | Source history required | Generated data |
 | --- | --- | --- |
@@ -272,7 +272,7 @@ not hide generated previews; failed builds retain the prior review or
 matching DEV artifact with actual provenance, or show unavailable.
 TEST is independently addressable at /test/pr-N/; navigate by title at
 /test/. Lifecycle cleanup is independent of source branch cleanup.
-See [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md) for ordering and authorization.
+See [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md) for ordering and authorization.
 
 Code: [permanent renderer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_render.py), [review renderer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_review.py), [trusted publisher](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_publish.py), [index](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/pages/src/cad_model_pages/scope_index.py).
 
@@ -280,12 +280,27 @@ Code: [permanent renderer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.c
 
 ```mermaid
 flowchart LR
-    A["Merged PR or scheduled / authorized sweep"] --> B{"Exact integrated head and no open PR?"}
-    B -- Yes --> C["Delete with Git lease"]
-    B -- No --> D["Leave branch unchanged"]
+    A["Merged PR or scheduled / authorized sweep"] --> B{"Active or protected?"}
+    B -- Yes --> K["Keep"]
+    B -- No --> C{"Exact integrated head?"}
+    C -- Yes --> D["Delete with Git lease"]
+    C -- No --> E{"Exact closed PR or explicit retirement?"}
+    E -- Yes --> F["Atomically archive tag and delete branch"]
+    E -- No --> K
 ```
 
-Input: merged PR or scheduled/authorized sweep and paginated branch inventory. Post-merge uses the exact accepted merge revision; sweep and audit use the event revision. Confirm exact integrated head, no open PR and branch policy before lease-protected deletion. Closed-unmerged, advanced/reused and no-PR branches are reported and retained. Never delete permanent, generated or unmerged branches. API failure is reported rather than treated as success. Code: [workflow](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/.github/workflows/branch-cleanup.yml), [service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/src/cad_model_branch_cleanup/service.py); tests: [policy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_policy.py), [service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_service.py).
+The existing post-merge path and accepted DEV/EXP dispatches remove exact integrated heads. Both write jobs share one repository-wide queue; audit remains independent. The scheduled
+and authorized default-branch sweep also retires exact closed unmerged PR
+heads, preserving each original commit under an archive tag in the same
+atomic Git push. No-PR and advanced/reused heads require an explicit owner
+request with their exact SHA. Branches used by an open PR as head or base,
+permanent/generated branches and unknown prefixes are retained. The audit
+is read-only. Report failures and continue other eligible items; never
+report an unsuccessful deletion as success. Archive tags are not product
+releases. See the [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md)
+for retirement and recovery commands. Code: [service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/src/cad_model_branch_cleanup/service.py);
+tests: [service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_service.py)
+and [Git lease](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_github.py).
 
 ### 3.7 Isolated EXP execution
 
@@ -340,7 +355,7 @@ flowchart TD
     G --> I["Request current MAIN Pages renderer"]
 ```
 
-The workflows authorize the owner, declare read/write permissions and connect the jobs. The [release workflow adapter](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/src/cad_model_ci/release_workflow.py) binds the checkout and selected source/build identities and emits Actions outputs. The existing release modules own package validation, immutable Git publication and verified ZIP distribution. A release retry cannot overwrite different package bytes. No release operation builds CAD. The read-only preview has no write permission; stable publication and distribution require explicit confirmation. See the [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md#prepare-a-model-release) for operator commands and the corresponding tests under modules/ci/tests.
+The workflows authorize the owner, declare read/write permissions and connect the jobs. The [release workflow adapter](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/src/cad_model_ci/release_workflow.py) binds the checkout and selected source/build identities and emits Actions outputs. The existing release modules own package validation, immutable Git publication and verified ZIP distribution. A release retry cannot overwrite different package bytes. No release operation builds CAD. The read-only preview has no write permission; stable publication and distribution require explicit confirmation. See the [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md#prepare-a-model-release) for operator commands and the corresponding tests under modules/ci/tests.
 
 ## 4. Selection decisions and verification profiles
 
@@ -368,6 +383,7 @@ This diagram covers changed-path selection after resolving the relevant baseline
 | [Build module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/ci.yml), impact: models | Matching modules and all active owners; shared execution or verification can affect every model. |
 | Other module, self | Matching module tests; explicit extra watches allowed. |
 | Model source/config | Matching active owner plus downstream consumers; geometry can change indirectly. |
+| Owner-local model.yml and page.md | Presentation only, unless a model explicitly declares a dependency on that file. Pages owns the presentation checks. |
 | Owner-local verify/ and recognized sidecars | Owner only; verification inputs are not geometry imports. Unknown owner files and explicit external watches stay conservative. |
 | Root docs and stale build.yml only | No automatic DEV CAD selection. Site changes select Pages tests. |
 
@@ -413,20 +429,10 @@ flowchart LR
     P --> G["Verified gh-pages scope"]
 ```
 
-Generated scopes contain complete public output, not a second registry. Incremental DEV retains unchanged active rows with their actual earlier build source. Qualification-only cases never appear as public rows. Pages uses exact plan source and generated revision with the matching branch's own renderer. Only the trusted MAIN publisher writes static scope files. A website-only change can render existing CAD output without SolidCraft. The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md) explains commands, publication constraints and report interpretation.
+Generated scopes contain complete public output, not a second registry. Incremental DEV retains unchanged active rows with their actual earlier build source. Qualification-only cases never appear as public rows. Pages uses exact plan source and generated revision with the matching branch's own renderer. Only the trusted MAIN publisher writes static scope files. A website-only change can render existing CAD output without SolidCraft. An isolated TEST description edit may reuse the original successful CAD artifact from the same review. The current review page must retain the actual earlier CAD source and run; uncertain evidence falls back to the requested build. The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md) explains commands, publication constraints and report interpretation.
 
 ## 7. Performance and verification rationale
 
-Change 0112 explicitly requested full PR qualification; then its changed CI YAML matched the CI module's impact: full. That selected five software modules and 33 owners (52 cases including three internal cases), even though CAD source and dependency pins were unchanged. Ordinary DEV used baseline and independent qualification selected full. The two jobs overlap.
+Start with the actual selection and verification profile, then inspect the CI job summary, build plan, verification report and performance reports. Compare identical source, toolchain, cases, profile and runner conditions. CAD batch time includes generation, verification and exports; pipeline time also includes runtime preparation. Complete CI includes setup, tests, evidence and any publication work. Parallel job and worker times overlap.
 
-| Measured scope | Result |
-| --- | --- |
-| [0112 exact PR](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48538804288) | 52 full cases; CAD build and verification 324.56 s, total pipeline 338.96 s. |
-| [0112 ordinary DEV](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48540003569) | 52 baseline cases; CAD build and verification 132.60 s, pipeline 143.19 s, complete workflow 191 s. |
-| [0111 independent full](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48537826475) | 52 full cases; CAD build and verification 421.23 s, pipeline 431.92 s. |
-
-Different runners and profiles prevent a controlled comparison. CAD batch time includes generation, verification and exports, not just kernel computation. Pipeline also includes runtime preparation and finalization; complete CI includes checkout, setup, software tests, evidence upload and possible publication.
-
-**Design trade-off:** conservative full impact protects against unrecognized shared selection and verification changes. It is too broad for pure dispatch edits; current code cannot distinguish all such risks. A narrower policy requires equivalent selection and fail-closed proof in tests and controlled measurements. Do not remove independent checks merely to meet a timing target.
-
-For a slow run, start with actual selection and profile, then the CI job summary, qualification-selection.json (independent jobs), build-plan.json, verification-report.md, performance.json and host-performance.json. Compare actual source, attempt, profile and cases. This document does not change the selection policy.
+Conservative impact selection protects shared verification requirements. Narrow it only when tests establish equivalent coverage and fail-closed behavior. Do not remove independent checks to reach a timing target. Historical performance evidence belongs in [DHF delivery reviews](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/dev/docs/dhf/history/reviews) and the [open performance issue](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10).

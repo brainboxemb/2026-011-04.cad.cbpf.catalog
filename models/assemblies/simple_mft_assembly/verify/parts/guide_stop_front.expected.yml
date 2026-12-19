@@ -1,0 +1,45 @@
+# Independent flat T silhouette and three side bores.
+tolerance_mm: 0.01
+tolerance_mm3: 0.05
+bodies:
+  - closed: true
+    minimum: [-16, -8, -34]
+    maximum: [44, 8, 25]
+    volume_mm3: 17163.596793233
+parameters:
+  projection_mm:
+    unit: "mm"
+    value: 25
+cylindrical_walls:
+  - axis: "y"
+    center_mm: [-8, -13]
+    radius_mm: 2.25
+    axial_interval_mm: [-5.75, 0]
+    through: true
+  - axis: "y"
+    center_mm: [34, -13]
+    radius_mm: 2.25
+    axial_interval_mm: [-5.75, 0]
+    through: true
+  - axis: "y"
+    center_mm: [-8, -26]
+    radius_mm: 2.25
+    axial_interval_mm: [-5.75, 0]
+    through: true
+conical_faces:
+  - apex_mm: [-8, -3.5, -13]
+    axis: [0, -1, 0]
+    half_angle_deg: 45
+    area_mm2: 67.476284623
+  - apex_mm: [34, -3.5, -13]
+    axis: [0, -1, 0]
+    half_angle_deg: 45
+    area_mm2: 67.476284623
+  - apex_mm: [-8, -3.5, -26]
+    axis: [0, -1, 0]
+    half_angle_deg: 45
+    area_mm2: 67.476284623
+presentation:
+  material: "PETG guide stop prototype"
+  density_g_cm3: 1.27
+  color: "#287CBA"

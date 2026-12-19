@@ -1,4 +1,3 @@
-"""Standalone fence assembly for inspection and export."""
-from mft_fence_assembly import MFTFenceAssembly
+from mft_wood_fence_assembly import MFTWoodFenceAssembly
 
-model = MFTFenceAssembly()
+model = MFTWoodFenceAssembly()

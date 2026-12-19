@@ -2,31 +2,62 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Installed on MAIN (#450); two automatic TEST reviews passed; 60 s target not met |
+| Status | Accepted on MAIN; two live automatic reviews; 60 s target missed |
 | Author | ChatGPT |
 | Decision | Maintainer requested automatic model-to-TEST development on 12 December 2026. |
 | Tracking | #439, #444, #445, #450; Star Knob #438 |
 | Base (DEV) | `d023339f5948aa2104aa54a7da1cf0d13b706e0b` |
 | Dependencies | Change 0151 (separate TEST workflow); existing build publisher and stable Pages renderer |
 
-## Summary
+## Objective
 
-A developer should be able to change one model and view its result on TEST without asking the owner to publish it. A successful CI run with an explicit TEST request will start the existing publisher automatically. The publisher will use the completed model output, not rebuild the catalog. Changes to MAIN promotion are deferred.
+Automatically publish the existing CAD output from a successful explicitly requested one-model DEV review, without manual owner dispatch or source promotion.
 
-## Problem
+## Previous situation and problem
 
-Before this change, the Star Knob PR built its model successfully but TEST required a manual owner dispatch. This interrupts each design iteration. The CAD build itself is already fast (the initial run took 14.41 s for the build pipeline).
+Star Knob could build quickly but required a manual TEST dispatch at each iteration. Earlier Pages/deployment alone took about 75 s, so the complete 60 s goal was not yet demonstrated.
 
-## Behaviour
+## Implemented changes
 
-| Today | Intended |
-| --- | --- |
-| Developer requests TEST in build.yml; CI uploads output. | Unchanged. |
-| Owner enters PR number, run, attempt and source SHA manually. | A completed successful CI run supplies these automatically. |
-| TEST publishes existing model output and starts Pages. | Unchanged; no extra CAD build. |
-| Failed or ordinary CI runs do not publish. | Unchanged. |
+Trigger the trusted MAIN publisher from successful same-repository CI completion with an explicit TEST artifact. Reuse exact run/attempt/PR/source and existing staging, ordering and scope checks. No candidate code executes in the writer, no second CAD build runs and ordinary/no-artifact CI is a no-op. Use branch-scoped concurrency. The historical rolling TEST site remains shared.
 
-## Requirements
+## Verification method
+
+Test trigger, invalid and missing artifact refusal, trusted code and sibling scope preservation. After one authorized MAIN installation, publish two consecutive Star Knob output revisions and inspect source, files, model count and deployment timing.
+
+## Verification results
+
+| Measurement | First review | Second review |
+| --- | ---: | ---: |
+| CAD build and verification | 1.01 s | 1.12 s |
+| Total build pipeline | 14.51 s | 13.30 s |
+| End-to-end | 134 s | 130 s |
+
+Both automatic deployments passed, each selecting only Star Knob. The second explicitly selected no software modules and added a 30,640-byte side image. TEST contained 52 public variants, with the other 51 directory identities matching DEV. MAIN, DEV and EXP trees matched their preceding generated commits. Final installation passed permanent MAIN 54/54 cases.
+
+## Deviations and limitations
+
+The 60 s target was missed by 74/70 s. The first end-to-end boundary starts at rerun update and the second at CI creation; these are not controlled equivalent measurements. CAD itself was roughly one second; the remainder is pipeline, workflow and publication overhead. The second revision adds a view, not changed physical geometry. No live ordinary no-artifact no-op was documented; the path has fixture tests. Generated HTML and deployment were checked, but independent public HTTP was unavailable.
+
+## Conclusion and acceptance
+
+Accepted via [#445](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/445) and MAIN [#450](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/450) at `59ae63141ead422b84b43157ddbee24fda987111`. Two automatic one-model reviews were demonstrated without a second CAD build. Functional delivery succeeded; performance goal did not.
+
+## Remaining work
+
+Measure publication components separately and address the dominant overhead rather than optimizing the one-second CAD operation. Later independent TEST reviews supersede this shared rolling layout.
+
+## Evidence
+
+Candidate [48979276117](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48979276117), final [48979615901](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48979615901). MAIN [48980950886](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48980950886), Pages [48981204753](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48981204753), deployment [48981269027](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48981269027). First source `bf511b53be7cd3342b1a90062191c01874e083ab`, CI [48961996130](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48961996130) attempt 2, artifact 16619134418, publication [48981025762](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48981025762), Pages [48981080228](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48981080228), deployment [48981146712](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48981146712), build `a36a3fc883fa8dd7f273d7b40728fe809a2ebac2`. Second source `4ec2736713414fae84fa6413854eec0f4598fc3a`, CI [48981404628](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48981404628) attempt 1, artifact 16619885741, publication [48981459404](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48981459404), Pages [48981515425](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48981515425), deployment [48981573924](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48981573924), build `5e968bb8a6301b5a393f75af657e94e696acb87d`. Issues #439 and #444.
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/cdea29ec70d18299150b60c861fcc1f4834fef63/docs/dhf/changes/0158-automatic-test-publication.md) preserves the complete initial requirements, verification plan, detailed chronology and evidence. Selected integration PRs and workflow metadata were checked; historical detailed results are retained from their reports. No historical tests were rerun.
+
+## Original acceptance contract
+
+The original scope, requirements and verification expectations below are historical acceptance conditions, not current work instructions. Where a successor superseded a condition, the conclusion above identifies that decision.
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -38,11 +69,11 @@ Before this change, the Star Knob PR built its model successfully but TEST requi
 | R6 | The development cycle must not require a DEV or MAIN merge for each model edit, nor a second CAD build. |
 | R7 | Demonstrate two consecutive Star Knob revisions on TEST; record the actual end-to-end time and selected model count. Target 60 s for a simple model, not an acceptance waiver. |
 
-## Out of scope
+### Out of scope
 
 No additional CAD pipeline, new test framework, model changes, MAIN optimization, change to model acceptance, or automatic source merges. Existing MAIN activation still follows the merge policy and requires authorization.
 
-## Verification
+### Verification
 
 | Check | Covers | Method | Expected result |
 | --- | --- | --- | --- |
@@ -51,58 +82,7 @@ No additional CAD pipeline, new test framework, model changes, MAIN optimization
 | Artifact and scope | R3–R5 | Run the existing staging and local Git publisher tests. | Missing or unsafe files rejected; MAIN, DEV and EXP remain unchanged. |
 | Real review | R1, R5–R7 | After authorized installation on MAIN, rerun Star Knob CI and then repeat after one design revision. Inspect TEST provenance, model count and Pages result. | Correct revision appears after each successful one-model build; no second CAD build; record elapsed time. |
 
-The first implemented candidate (`fd3fc6d7002be24e17e9a1272e98854d3707aa29`)
-passed CI run 48979276117 (547 tests discovered, one skipped, zero CAD models).
-The five TEST publication tests took 0.152 s; read-only Pages run 48979276067
-passed. These tests do not establish that the default-branch workflow has run.
-
-Existing Pages publication and deployment are separate from CAD. In prior
-DEV runs 48976652130 and 48976726369 they took 51 s and 26 s respectively
-(approximately 75 s from Pages start to live deployment). The 60 s target is
-therefore not demonstrated; measure the live TEST path before changing Pages.
-
-## Live results — 12 December 2026
-
-The trusted workflow is installed at MAIN `59ae63141ead422b84b43157ddbee24fda987111`
-through #450. DEV #445 and all required promotion checks passed. Permanent
-MAIN CI 48980950886 passed 54/54; Pages 48981204753 and deployment 48981269027
-passed.
-
-| Review | First: original blank | Second: add side view |
-| --- | --- | --- |
-| Source | `bf511b53be7cd3342b1a90062191c01874e083ab` | `4ec2736713414fae84fa6413854eec0f4598fc3a` |
-| CI run and attempt | 48961996130, 2 | 48981404628, 1 |
-| Artifact | 16619134418 | 16619885741 |
-| Automatic TEST run | 48981025762 | 48981459404 |
-| Generated commit | `a36a3fc883fa8dd7f273d7b40728fe809a2ebac2` | `5e968bb8a6301b5a393f75af657e94e696acb87d` |
-| Pages run | 48981080228 | 48981515425 |
-| Deployment | 48981146712 | 48981573924 |
-| CAD build and verification | 1.01 s | 1.12 s |
-| Build pipeline | 14.51 s | 13.30 s |
-| End-to-end | 134 s from rerun update to deployment completion | 130 s from CI creation to deployment completion |
-
-Both builds selected only Star Knob. The second explicitly selected no
-software modules. Its added 30,640-byte side.png appears in the published
-HTML with the new source SHA and caption. The physical geometry, parameters
-and verification limits remained unchanged. This demonstrates a changed
-model output, not a second geometry design stage. The initial stale draft
-branch conflicted with DEV; reconciling its model-only changes with current
-DEV restored automatic CI without changing permanent source.
-
-For each TEST generated commit, compare the MAIN, DEV and EXP subtree object
-IDs with its parent: all three match. The second TEST scope contains 52
-public variants; the other 51 model directory object IDs match DEV exactly.
-GitHub Pages deployment reports success for both revisions; the generated
-HTML and provenance were checked directly. A separate public HTTP request
-was unavailable in this session.
-
-R1, R4–R6: demonstrated by the live runs and existing workflow tests.
-R3: tested by the existing refusal tests. R2: the no-artifact path is covered
-by unit tests; record a live ordinary CI no-op separately. R7: two source
-revisions published; the 60 s performance target is missed. Do not claim
-that TEST renders incrementally or that concurrent reviews are separate sites.
-
-## Rollout
+### Rollout
 
 1. Reserve this change and adapt the existing draft #445.
 2. Run the existing publication, CI, build and Pages module tests without selecting CAD models.
@@ -110,13 +90,6 @@ that TEST renders incrementally or that concurrent reviews are separate sites.
 4. Promote the trusted workflow through the authorized MAIN process once.
 5. Exercise Star Knob #438 twice, without subsequent source promotions.
 
-## Risks and rollback
+### Risks and rollback
 
 A workflow completion trigger can be privileged. Keep candidate checkout read-only, run only MAIN policy, require exact current PR and artifact identity, and retain all existing staging and publication guards. A duplicate or missing artifact must not change TEST. Use a separate concurrency group per source branch so an ordinary CI run cannot displace another branch's queued TEST review. The existing publisher still checks the global review order on each Git write. Revert the trigger and policy through the normal source integration procedure if live publication fails; do not rewrite generated MAIN or DEV output.
-
-## Open questions
-
-- [x] Measure actual TEST and Pages publication duration.
-- [x] Confirm two live model output revisions with exact source and run provenance.
-- [ ] Record a live ordinary CI no-op without a TEST artifact.
-- [ ] Decide whether further publication speed work is justified. No CAD optimization is indicated by these measurements.

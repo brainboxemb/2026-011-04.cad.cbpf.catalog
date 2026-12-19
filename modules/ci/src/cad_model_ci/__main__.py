@@ -19,6 +19,7 @@ from .promotion import (retain_dev_qualification, retain_full_dev_candidate, ret
                         reusable_dev_qualification, reusable_main_output,
                         reusable_promotion, write_receipt)
 from .runner import execute
+from .review_reuse import reuse_review
 from .selection import changed_selection, expand_model_dependents
 
 
@@ -275,6 +276,9 @@ def main(argv=None) -> None:
         print(json.dumps(evidence, indent=2), flush=True)
 
     namespace = _output_namespace(project, branch, selection)
+    if not args.qualification and namespace == "test" and reuse_review(
+            repo, project, branch, selection, modules, models, selected_models):
+        return
     output = project.output_root / namespace if "build" in selection.tasks and selected_models else "none"
     print(f"Tasks: {', '.join(selection.tasks)}; output: {output}", flush=True)
     print("Software tests: " + (", ".join(item.id for item in selected_modules)
