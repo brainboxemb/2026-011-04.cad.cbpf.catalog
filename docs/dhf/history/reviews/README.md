@@ -5,7 +5,7 @@ One final review per accepted functional step or infrastructure package. Record 
 ## Review standard
 
 Every review follows the ten questions in the [final engineering review
-standard](../../../.agents/skills/change-report-authoring/SKILL.md#7-final-engineering-review).
+standard](../../../../.agents/skills/change-report-authoring/SKILL.md#7-final-engineering-review).
 Explain the objective, previous situation, problem, implemented changes,
 verification method, measured results, deviations, conclusion and acceptance,
 remaining work, and evidence. Related sections may be combined. Keep the
