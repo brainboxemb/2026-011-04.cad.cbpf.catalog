@@ -1,6 +1,6 @@
 # Guide Rail Square — Verification specification
 
-The square has a white printed base with two rounded dovetail grooves and a grey printed jaw with two matching downward keys. Both plates are 80 mm long and align at both ends in the nominal closed pose. The two constant-section guides run at 3° to the rail. A support-friendly locator spans the entire base length and bears against the inner vertical wall of the existing underside rail slot. The jaw closes on the non-cutting edge.
+The square has a white printed base with two rounded dovetail grooves and a grey printed jaw with two matching downward keys. Both plates are 80 mm long and align at both ends in the nominal closed pose. The two constant-section guides run at 3° to the rail. A support-friendly locator spans the entire base length and bears against the inner vertical wall of the existing underside rail slot. The jaw closes on the non-cutting edge. The assembly uses the existing Festool CAD profile as a dimensional reference for Festool/Makita-style rails; neither brand's physical fit has been verified.
 
 ## Design checks
 
