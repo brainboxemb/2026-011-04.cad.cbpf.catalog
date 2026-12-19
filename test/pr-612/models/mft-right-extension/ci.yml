@@ -1,0 +1,329 @@
+schema: 1
+id: simple-mft-assembly
+builder: forge
+process: true
+dependencies:
+  - simple-mft
+  - guide-rail
+  - mounting-rail-m8
+  - flex-bench-dog
+watch:
+  - models/components/simple_mft/verify/model.expected.yml
+  - models/components/simple_mft/verify/historical-worktop.yml
+  - models/components/simple_mft/verify/worktop_geometry.py
+  - models/components/mounting_rail_m8/verify/folded_rail_profile.py
+execution_dependencies: []
+variants:
+  - id: simple-mft-assembly
+    source: cbpf/model.py
+    artifacts: []
+    snapshot:
+      camera:
+        target: [90, 0, 0]
+        yaw: -0.65
+        pitch: 0.55
+        distance: 1250
+        fov: 0
+    
+    snapshots:
+      - name: exploded.png
+        exploded_view: Assembly review
+        camera:
+          target: [40, 0, 150]
+          yaw: -0.75
+          pitch: 0.35
+          distance: 2050
+          fov: 0
+    
+      - name: support-rails-top.png
+        camera:
+          target: [97.5, 0, 0]
+          yaw: 0
+          pitch: 1.50
+          distance: 1250
+          fov: 0
+      - name: support-rails-right.png
+        camera:
+          target: [500, 0, -5]
+          yaw: 1.5708
+          pitch: 0
+          distance: 720
+          fov: 0
+    
+      - name: support-corners-underneath.png
+        camera:
+          target: [-350, 0, -13.5]
+          yaw: -0.75
+          pitch: -0.55
+          distance: 750
+          fov: 0
+    
+      - name: seam-supports-underneath.png
+        camera:
+          target: [402.5, 0, -15]
+          yaw: -0.75
+          pitch: -0.65
+          distance: 750
+          fov: 0
+    
+      - name: left-rail-joint.png
+        camera:
+          target: [-393, 0, -13.5]
+          yaw: 1.5708
+          pitch: 0
+          distance: 260
+          fov: 0
+      - name: left-rail-joint-inside.png
+        camera:
+          target: [-382, 0, -16.5]
+          yaw: -1.5708
+          pitch: -0.5
+          distance: 180
+          fov: 0
+      - name: left-rail-coupler-exploded.png
+        exploded_view: Assembly review
+        camera:
+          target: [-631, 0, -66.5]
+          yaw: 1.2
+          pitch: 0.3
+          distance: 180
+          fov: 0
+      - name: rear-detail.png
+        camera:
+          target: [380, 290, 30]
+          yaw: 2.35
+          pitch: 0.40
+          distance: 220
+          fov: 0
+      - name: guide-detail.png
+        camera:
+          target: [435, 295, 23]
+          yaw: 2.35
+          pitch: 0.55
+          distance: 440
+          fov: 0
+      - name: front-guide-detail.png
+        camera:
+          target: [435, -295, 17]
+          yaw: 0.79
+          pitch: 0.18
+          distance: 220
+          fov: 0
+  - id: mft-work-surface-assembly
+    source: cbpf/subassemblies/work_surface.py
+    artifacts: []
+    snapshot:
+      camera:
+        target: [97.5, 0, 9]
+        yaw: -0.75
+        pitch: 0.55
+        distance: 1250
+        fov: 0
+  - id: mft-support-frame-assembly
+    source: cbpf/subassemblies/support_frame.py
+    artifacts: []
+    snapshot:
+      camera:
+        target: [97.5, 0, -13.5]
+        yaw: -0.75
+        pitch: 0.55
+        distance: 1250
+        fov: 0
+  - id: mft-rail-corner-assembly
+    source: cbpf/subassemblies/rail_corner.py
+    artifacts: []
+    snapshot:
+      camera:
+        target: [45, 45, -13.5]
+        yaw: -0.78
+        pitch: 0.45
+        distance: 245
+        fov: 0
+    
+    snapshots:
+      - name: top.png
+        camera:
+          target: [45, 45, -5]
+          yaw: 0
+          pitch: 1.48
+          distance: 245
+          fov: 0
+      - name: outside.png
+        camera:
+          target: [20, 20, -13.5]
+          yaw: 2.35
+          pitch: 0.18
+          distance: 230
+          fov: 0
+  - id: mft-rail-corner-bracket
+    source: cbpf/parts/rail_corner_bracket.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [28, 28, 19.5]
+        yaw: -0.78
+        pitch: 0.42
+        distance: 165
+        fov: 0
+    
+    snapshots:
+      - name: underside.png
+        camera:
+          target: [25, 25, 15]
+          yaw: -0.78
+          pitch: -0.55
+          distance: 165
+          fov: 0
+  - id: mft-rail-corner-insert
+    source: cbpf/parts/rail_corner_insert.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [-9, -9, 13.3]
+        yaw: -0.78
+        pitch: 0.40
+        distance: 90
+        fov: 0
+    
+    snapshots:
+      - name: top.png
+        camera:
+          target: [-9, -9, 13.3]
+          yaw: 0
+          pitch: 1.48
+          distance: 85
+          fov: 0
+      - name: underside.png
+        camera:
+          target: [-9, -9, 9.8]
+          yaw: -0.78
+          pitch: -0.50
+          distance: 90
+          fov: 0
+  - id: mft-rail-support-bracket
+    source: cbpf/parts/rail_support_bracket.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [37.5, 8, 16.5]
+        yaw: 2.2
+        pitch: 0.42
+        distance: 155
+        fov: 0
+    snapshots:
+      - name: underside.png
+        camera:
+          target: [37.5, 8, 15]
+          yaw: 2.2
+          pitch: -0.55
+          distance: 155
+          fov: 0
+  - id: mft-right-extension
+    source: cbpf/parts/right_extension.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [0,0,9]
+        yaw: -0.75
+        pitch: 0.55
+        distance: 888
+        fov: 0
+  - id: mft-rail-straight-coupler
+    source: cbpf/parts/rail_straight_coupler.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [-6.5,0,16.5]
+        yaw: -0.75
+        pitch: 0.55
+        distance: 192
+        fov: 0
+  - id: mft-worktop-805
+    source: cbpf/parts/worktop.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [0,0,9]
+        yaw: -0.75
+        pitch: 0.55
+        distance: 1288
+        fov: 0
+  - id: mft-support-rail-1000
+    source: cbpf/parts/support_rail_1000.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [0,500,9]
+        yaw: -0.75
+        pitch: 0.55
+        distance: 1600
+        fov: 0
+  - id: mft-cross-rail-259-5
+    source: cbpf/parts/cross_rail.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [0,129.75,9]
+        yaw: -0.75
+        pitch: 0.55
+        distance: 415.20000000000005
+        fov: 0
+  - id: mft-guide-rail-800
+    source: cbpf/parts/guide_rail.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [92.1,0,5.25]
+        yaw: -0.75
+        pitch: 0.55
+        distance: 1280
+        fov: 0
+  - id: mft-bench-dog-installed
+    source: cbpf/parts/bench_dog_installed.py
+    artifacts: [stl]
+    snapshot:
+      camera:
+        target: [0,0,0]
+        yaw: -0.75
+        pitch: 0.55
+        distance: 64
+        fov: 0
+  - id: mft-fence-assembly
+    source: cbpf/subassemblies/fence.py
+    artifacts: []
+    snapshots:
+      - name: front-mount-detail.png
+        camera:
+          target: [335, -295, 10]
+          yaw: 0.35
+          pitch: 0.15
+          distance: 155
+          fov: 0
+      - name: rear-mount-detail.png
+        camera:
+          target: [335, 295, 10]
+          yaw: 2.35
+          pitch: 0.15
+          distance: 155
+          fov: 0
+  - id: mft-fence-stop-assembly
+    source: cbpf/subassemblies/fence_stop.py
+    artifacts: []
+  - id: mft-wood-rear-strip
+    source: cbpf/parts/rear_strip.py
+    artifacts: []
+  - id: mft-wood-front-strip
+    source: cbpf/parts/front_strip.py
+    artifacts: []
+  - id: mft-fence-stop
+    source: cbpf/parts/fence_stop.py
+    artifacts: [stl]
+  - id: mft-fence-stop-screw
+    source: cbpf/parts/fence_stop_screw.py
+    artifacts: []
+  - id: mft-wood-guide-stop-rear
+    source: cbpf/parts/guide_stop_rear.py
+    artifacts: [stl]
+  - id: mft-wood-guide-stop-front
+    source: cbpf/parts/guide_stop_front.py
+    artifacts: [stl]
