@@ -40,6 +40,7 @@ Check the actual Git tree for ownership, the numbered change index, local file r
 | [0229 ordinary DEV](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50515525464) | 791 | 84/84 | 127.36 | 140.39 | 231 |
 | [0229 independent full DEV](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50515545310) | 791 | 84/84 | 349.66 | 365.54 | 436 |
 | [0229 MAIN candidate](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50516467385) | 791 | 84/84 | 209.03 | 222.49 | 317 |
+| [0229 permanent MAIN](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50517147228) | 791 | 84/84 | 184.42 | 198.52 | 323 |
 
 Ordinary DEV CAD elapsed decreased by 12.6%; full DEV increased by 14.3% on separate shared runners. Seven scheduling hints remained missing, and worker 3 was the critical full worker in 0229. These observations are not evidence of a causal performance change. No performance optimization was part of this delivery. Both MAIN promotion candidates reused the original independent DEV evidence, not a new independent full run. The permanent checks selected the full inventory because the shared CI module changed.
 
@@ -53,11 +54,11 @@ Ordinary DEV CAD elapsed decreased by 12.6%; full DEV increased by 14.3% on sepa
 
 ## Conclusion and acceptance
 
-Change 0228 is accepted on MAIN and published. Change 0229 is accepted on DEV with ordinary and full independent verification and exact DEV publication. MAIN promotion #620 passed the candidate and merged at `1aa19f04a4dc91f467ee91661abfe588ce02e55c`; permanent MAIN verification and publication remain pending.
+Both changes are accepted on MAIN and published. Change 0229 passed ordinary and independent full DEV verification, the MAIN promotion candidate and the permanent MAIN build. The MAIN site was rendered and published from the exact accepted source; the retained receipt confirms the source, renderer and generated build. No CAD acceptance requirement was changed.
 
 ## Remaining work
 
-Complete the exact Change 0229 MAIN gate and publication. Continue the existing engineering backlog separately. No additional documentation architecture or cleanup milestone is required.
+No remaining delivery work for Changes 0228 and 0229. Continue the existing engineering backlog separately. No additional documentation architecture or cleanup milestone is required.
 
 ## Evidence
 
@@ -65,6 +66,7 @@ Complete the exact Change 0229 MAIN gate and publication. Continue the existing 
 - [Change 0229](../../changes/0229-model-documentation-cleanup.md), [DEV PR #619](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/619), [MAIN PR #620](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/620).
 - Pre-cleanup source: `2ca360f851de7b5ed39226dc66d00d81ae472ac2`; 0228 DEV: `cb81c1e8c97f588560c657d264c3910e989c7af5`; 0228 MAIN: `df2b3f8cb97b5360ea2f45b3a94c0701b07d8849`; 0229 DEV: `941d81bda8695070c358f1f436c1fe7e2b131783`.
 - [Verified MAIN receipt](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/a1b7eda6eb96d3b33fffff27547ebffe95fdbd34/publication-receipt.json), [verified DEV receipt](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/a1b7eda6eb96d3b33fffff27547ebffe95fdbd34/dev/publication-receipt.json), [deployment](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50516065149).
+- Change 0229 MAIN: source `1aa19f04a4dc91f467ee91661abfe588ce02e55c`; [permanent CI](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50517147228), [renderer](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50517697235), [trusted publisher](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50517779943), [exact publication receipt](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/c74e61cf6de4fd67c0be743f5f5a4511e7a1780a/publication-receipt.json). The receipt identifies MAIN source and renderer as the accepted source, build `0fe93fc856fd00de831961ccf7de1bd4b642a245`, and renderer run 50517697235.
 - Detailed original per-job and step tables: [0228 DEV](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/617#issuecomment-7871185437), [0228 MAIN](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/618#issuecomment-7871379438), [0229 candidate](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/619#issuecomment-7871222225), [0229 permanent DEV](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/619#issuecomment-7871361441).
 
 The detailed timing tables are retained in the linked PR reviews, not repeated in current technical manuals. The original CI summaries retain model-level timings, counters and exact nested operation measurements; unavailable instrumentation is not estimated.
@@ -896,6 +898,77 @@ The tables below retain the original measured job and step intervals from the PR
 
 </details>
 
+
+<details>
+<summary>Change 0229 — permanent MAIN verification and publication</summary>
+
+### [Permanent MAIN CI 50517147228](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50517147228) — success; 323 s
+
+| Job / step | Purpose | Elapsed (s) | Result |
+|---|---|---:|---|
+| **build** | Job elapsed | 314 | success |
+| ↳ Set up job | Prepare the runner | 1 | success |
+| ↳ Check out source | Retrieve the exact accepted source | 1 | success |
+| ↳ Set up Python | Prepare Python | 0 | success |
+| ↳ Resolve exact source and evidence layout | Identify the source and retained evidence | 0 | success |
+| ↳ Install CI runtime dependencies | Install CI dependencies | 1 | success |
+| ↳ Require exact permanent source | Reject an unexpected source revision | 2 | success |
+| ↳ Run selected project items | Execute six software suites and the complete CAD inventory | 286 | success |
+| ↳ Summarize CAD verification and performance | Record verification and measured performance | 0 | success |
+| ↳ Upload current performance evidence | Retain performance artifacts | 2 | success |
+| ↳ Retain stable publication verification decision | Record successful permanent verification | 2 | success |
+| ↳ Publish build scope | Publish generated CAD artifacts | 13 | success |
+| ↳ Dispatch Pages | Start the separate site renderer | 2 | success |
+| ↳ Post Set up Python | Release action resources | 0 | success |
+| ↳ Post Check out source | Release action resources | 0 | success |
+| ↳ Complete job | Finalize the runner | 0 | success |
+| **catalog-qualification** | Job elapsed | — | skipped |
+| **pages-review** | Job elapsed | — | skipped |
+| **ci** | Job elapsed | — | skipped |
+| **schedule-qualification** | Job elapsed | — | skipped |
+
+### [MAIN site rendering 50517697235](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50517697235) — success; 48 s
+
+| Job / step | Purpose | Elapsed (s) | Result |
+|---|---|---:|---|
+| **pages-render** | Job elapsed | 30 | success |
+| ↳ Set up job | Prepare the runner | 1 | success |
+| ↳ Check out exact lane renderer | Retrieve the accepted rendering source | 1 | success |
+| ↳ Check out only matching durable CAD scope | Retrieve generated CAD artifacts for the accepted source | 15 | success |
+| ↳ Run actions/setup-python@v7 | Prepare Python | 0 | success |
+| ↳ Run python -m pip install PyYAML==6.0.2 | Install renderer dependency | 1 | success |
+| ↳ Run peaceiris/actions-hugo@v3 | Install Hugo | 1 | success |
+| ↳ Render independent static scope | Build the MAIN static website | 6 | success |
+| ↳ Upload static Pages package | Retain the static site package | 1 | success |
+| ↳ Post Run actions/setup-python@v7 | Release action resources | 0 | success |
+| ↳ Post Check out only matching durable CAD scope | Release action resources | 1 | success |
+| ↳ Post Check out exact lane renderer | Release action resources | 0 | success |
+| ↳ Complete job | Finalize the runner | 0 | success |
+| **pages** | Job elapsed | — | skipped |
+| **Request trusted publication** | Job elapsed | 3 | success |
+| ↳ Set up job | Prepare the runner | 1 | success |
+| ↳ Send exact completed-run request to MAIN | Request publication of the exact renderer package | 1 | success |
+| ↳ Complete job | Finalize the runner | 0 | success |
+
+### [Trusted MAIN publication 50517779943](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50517779943) — success; 27 s
+
+| Job / step | Purpose | Elapsed (s) | Result |
+|---|---|---:|---|
+| **publish** | Job elapsed | 17 | success |
+| ↳ Set up job | Prepare the runner | 1 | success |
+| ↳ Check out exact trusted publisher | Retrieve the trusted publisher | 1 | success |
+| ↳ Run actions/setup-python@v7 | Prepare Python | 0 | success |
+| ↳ Configure Git for the trusted writer | Prepare authenticated publication | 1 | success |
+| ↳ Validate and publish authorized static scope | Validate exact scope and update the generated branch | 13 | success |
+| ↳ Post Run actions/setup-python@v7 | Release action resources | 0 | success |
+| ↳ Post Check out exact trusted publisher | Release action resources | 0 | success |
+| ↳ Complete job | Finalize the runner | 0 | success |
+| **reconcile** | Job elapsed | — | skipped |
+
+The six software suites reported 22, 358, 237, 23, 145 and 6 tests, respectively (791 total). The MAIN build used the baseline profile; independent full verification was already completed on DEV. Workflow time includes dispatch and runner overhead. The 286 s selected-items step includes software testing and the CAD pipeline; it is not CAD-only time.
+
+</details>
+
 ## Measured CAD pipeline phases and model totals
 
 The phase and worker tables are extracted from the actual run summaries. Runtime preparation overlaps image and wheel preparation. Each model total includes its selected checks and exports; it is not kernel-only time. The linked verification reports retain individual parameter-change and comparison evidence. No uninstrumented subphase is estimated.
@@ -1660,5 +1733,184 @@ The phase and worker tables are extracted from the actual run summaries. Runtime
 | hub75-panel-basic | 0.54 | 0 | 0 | 0 | 1 |
 | mft-right-extension | 0.47 | 0 | 0 | 0 | 0 |
 | mft-fence-stop-screw | 0.42 | 0 | 0 | 0 | 0 |
+
+</details>
+
+<details>
+<summary>Run 50517147228 — permanent MAIN pipeline, worker and model timings</summary>
+
+Total build pipeline time: **198.52 s**; status: **passed**.
+
+| Build pipeline phase | Seconds |
+|---|---:|
+| prepare_runtime | 11.64 |
+| docker_pull | 10.14 |
+| forge_wheel | 11.64 |
+| docker_inspect | 0.05 |
+| docker_run | 186.87 |
+| finalize_plan | 0.01 |
+
+Runtime preparation is wall time; wheel, image pull and inspection are included and may overlap.
+
+Local runtime image: `sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`.
+
+Repository digests: `ghcr.io/brainboxemb/cad-solidcraft@sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`
+
+CAD build and verification time: **184.42 s**; status: **passed**; workers: **3**; SolidCraft process starts: **3**; variants: **84**.
+
+Source: `1aa19f04a4dc91f467ee91661abfe588ce02e55c`
+
+Scheduling weights: **77/84** variants covered.
+
+Missing scheduling hints: `guide-rail-square`, `guide-rail-square-base`, `guide-rail-square-jaw`, `mft-wood-front-strip`, `mft-wood-guide-stop-front`, `mft-wood-guide-stop-rear`, `mft-wood-rear-strip`
+
+| Worker | Variants | Estimated s | Actual s | Result |
+|---|---:|---:|---:|---|
+| 1 | 27 | 132.42 | 169.22 | passed |
+| 2 | 31 | 132.54 | 184.01 | passed |
+| 3 | 26 | 132.20 | 168.41 | passed |
+
+| Model | Seconds | Edits | Ray RPCs | Rays | Face RPCs |
+|---|---:|---:|---:|---:|---:|
+| simple-mft-assembly | 50.78 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-qualification-patterned | 35.93 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | 32.80 | 0 | 0 | 0 | 0 |
+| star-knob-luxury | 24.69 | 0 | 1 | 1 | 1 |
+| hub75-display-frame-2panel-tube-dovetail | 23.01 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube | 22.17 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel | 19.64 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v2-detailed | 15.56 | 0 | 0 | 0 | 11 |
+| wood-leddisplay-v1-detailed | 15.37 | 0 | 0 | 0 | 8 |
+| guide-rail-square | 14.20 | 0 | 0 | 0 | 0 |
+| mft-fence-assembly | 13.40 | 0 | 0 | 0 | 0 |
+| mft-support-frame-assembly | 12.98 | 0 | 0 | 0 | 0 |
+| hub75-screen | 11.68 | 0 | 0 | 0 | 0 |
+| latch | 11.17 | 0 | 0 | 0 | 0 |
+| hub75-screen-2panel | 10.50 | 0 | 0 | 0 | 0 |
+| mft-guide-rail-800 | 10.31 | 0 | 0 | 0 | 0 |
+| hub75-panel | 9.79 | 0 | 1 | 6 | 1 |
+| mft-work-surface-assembly | 9.11 | 0 | 0 | 0 | 0 |
+| wall-hook | 8.82 | 0 | 1 | 4 | 1 |
+| simple-mft | 8.46 | 0 | 1 | 92 | 1 |
+| hub75-frame-coupler-edge-tube-receiver | 7.87 | 0 | 0 | 0 | 0 |
+| guide-rail-square-base | 7.58 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-assembly | 6.50 | 0 | 0 | 0 | 0 |
+| mft-worktop-805 | 5.55 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-right | 5.28 | 0 | 1 | 12 | 1 |
+| guide-rail-square-jaw | 5.18 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge-tube | 5.15 | 0 | 0 | 0 | 0 |
+| busprint-mount-assembly | 5.04 | 0 | 0 | 0 | 0 |
+| mft-support-rail-1000 | 4.75 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v1 | 4.19 | 0 | 0 | 0 | 8 |
+| star-knob | 4.00 | 0 | 1 | 1 | 1 |
+| corner-bracket-chamfer | 4.00 | 0 | 1 | 8 | 1 |
+| mft-rail-corner-bracket | 3.83 | 0 | 1 | 10 | 1 |
+| hub75-frame-coupler-corner-right-tube | 3.21 | 0 | 0 | 0 | 0 |
+| busprint-mount | 3.12 | 0 | 1 | 12 | 1 |
+| wood-leddisplay-v2 | 3.10 | 0 | 0 | 0 | 11 |
+| hub75-frame-coupler-edge | 3.04 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-center | 3.02 | 0 | 0 | 0 | 0 |
+| busprint-drill-template | 3.00 | 0 | 1 | 24 | 1 |
+| busprint-mount-right-clamp | 2.83 | 0 | 1 | 6 | 1 |
+| hub75-tube-clamp | 2.70 | 0 | 1 | 2 | 1 |
+| plastic-enclosure-pi | 2.69 | 0 | 0 | 0 | 0 |
+| corner-bracket | 2.65 | 0 | 1 | 8 | 1 |
+| mounting-rail-m8 | 2.65 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8-short-length-driven-qualification | 2.51 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right-tube-receiver | 2.50 | 0 | 0 | 0 | 0 |
+| corner-bracket-sharp | 2.46 | 0 | 1 | 8 | 1 |
+| mft-wood-guide-stop-front | 2.42 | 0 | 1 | 6 | 1 |
+| mft-cross-rail-259-5 | 2.38 | 0 | 0 | 0 | 0 |
+| bolted-flange | 2.32 | 0 | 1 | 14 | 1 |
+| hub75-frame-coupler-corner-left-tube | 2.25 | 0 | 0 | 0 | 0 |
+| guide-rail-makita | 2.21 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left-tube-receiver | 2.14 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-left | 2.12 | 0 | 1 | 12 | 1 |
+| benchdog-clamp | 2.12 | 0 | 0 | 0 | 0 |
+| flex-bench-dog | 2.09 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right | 2.08 | 0 | 0 | 0 | 0 |
+| bracket | 2.02 | 0 | 1 | 4 | 1 |
+| mft-rail-support-bracket | 1.96 | 0 | 0 | 0 | 0 |
+| hub75-tube-clamp-male | 1.90 | 0 | 1 | 2 | 1 |
+| hub75-frame-coupler-corner-left | 1.68 | 0 | 0 | 0 | 0 |
+| busprint-mount-left-clamp | 1.60 | 0 | 1 | 6 | 1 |
+| mft-wood-guide-stop-rear | 1.49 | 0 | 1 | 6 | 1 |
+| mft-bench-dog-installed | 1.48 | 0 | 0 | 0 | 0 |
+| mft-rail-straight-coupler | 1.48 | 0 | 0 | 0 | 0 |
+| sheet-metal-bracket | 1.45 | 0 | 0 | 0 | 0 |
+| guide-rail | 1.40 | 0 | 0 | 0 | 0 |
+| hinge | 1.33 | 0 | 0 | 0 | 0 |
+| csg-cube | 1.31 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-insert | 1.04 | 0 | 0 | 0 | 1 |
+| plastic-enclosure | 1.02 | 0 | 0 | 0 | 1 |
+| vent-plate | 1.00 | 0 | 0 | 0 | 1 |
+| sample-plate | 0.99 | 0 | 1 | 6 | 1 |
+| latch-hook | 0.97 | 0 | 0 | 0 | 1 |
+| plate | 0.89 | 0 | 1 | 8 | 1 |
+| mft-fence-stop-assembly | 0.79 | 0 | 0 | 0 | 0 |
+| mft-wood-rear-strip | 0.78 | 0 | 0 | 0 | 0 |
+| mft-fence-stop | 0.74 | 0 | 0 | 0 | 0 |
+| simple-box | 0.70 | 0 | 0 | 0 | 0 |
+| mft-wood-front-strip | 0.62 | 0 | 0 | 0 | 0 |
+| hub75-frame-tube-10mm | 0.57 | 0 | 1 | 2 | 1 |
+| hub75-panel-basic | 0.51 | 0 | 0 | 0 | 1 |
+| mft-fence-stop-screw | 0.38 | 0 | 0 | 0 | 0 |
+| mft-right-extension | 0.33 | 0 | 0 | 0 | 0 |
+
+Recorded model phases (inclusive worker seconds; not additive wall time).
+
+| Model phase | Calls | Failures | Total seconds |
+|---|---:|---:|---:|
+| execute_model | 84 | 0 | 299.15 |
+| snapshot | 202 | 0 | 71.92 |
+| measure_save | 84 | 0 | 51.98 |
+| export_stl | 36 | 0 | 24.65 |
+| drawing_artifacts | 4 | 0 | 12.85 |
+| baseline_parameter_verification | 81 | 0 | 8.48 |
+| load_model | 84 | 0 | 7.75 |
+| build_document_reset | 84 | 0 | 1.88 |
+| export_step | 84 | 0 | 0.92 |
+| joint_baseline | 1 | 0 | 0.00 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Direct SolidCraft RPC | Calls | Total seconds |
+|---|---:|---:|
+| inspect.interference | 23 | 32.98 |
+| file.export | 120 | 25.56 |
+| model.faces | 67 | 8.53 |
+| file.new | 84 | 1.26 |
+| view.pick | 24 | 0.67 |
+| appearance.list | 375 | 0.52 |
+| parameters.list | 246 | 0.42 |
+| document.revision | 168 | 0.29 |
+| component.list | 108 | 0.14 |
+| assembly.mass_properties | 45 | 0.12 |
+| document.inspect | 84 | 0.08 |
+| config.activate | 4 | 0.04 |
+| explode.show | 24 | 0.02 |
+| material.inspect | 22 | 0.02 |
+| explode.list | 12 | 0.01 |
+| sheet.flat_pattern | 4 | 0.01 |
+| config.table | 2 | 0.00 |
+| joint.inspect | 1 | 0.00 |
+
+CPU: AMD EPYC 7763 64-Core Processor; affinity: 4; CPU limit: max 100000.
+
+
+# CAD build verification report
+
+Recorded: 2026-12-19T17:30:52+00:00
+Source: `main` / `1aa19f04a4dc91f467ee91661abfe588ce02e55c`
+CBPF: `4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f` (step0159)
+SolidCraft: 0.61.0
+Build result: **passed**
+Total build pipeline: 198.52 s
+CAD build and verification: 184.42 s
+
+GitHub Actions run 50517147228, attempt 1.
+
+This report covers only the selected variants in this attempt. A previous run or an unselected model is not current qualification. Phase and RPC durations are inclusive and can overlap.
+
 
 </details>
