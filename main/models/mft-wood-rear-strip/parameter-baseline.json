@@ -3,18 +3,19 @@
     "user": {
       "length_mm": {
         "comment": "",
-        "display_value": 675.4,
+        "display_value": 800.0,
         "error": null,
-        "expression": "675.4",
+        "expression": "800",
         "favorite": false,
         "name": "length_mm",
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d1"
+          "d1",
+          "d15"
         ],
         "uses": [],
-        "value": 675.4
+        "value": 800.0
       },
       "worktop_thickness_mm": {
         "comment": "",
@@ -35,18 +36,19 @@
     "all": {
       "length_mm": {
         "comment": "",
-        "display_value": 675.4,
+        "display_value": 800.0,
         "error": null,
-        "expression": "675.4",
+        "expression": "800",
         "favorite": false,
         "name": "length_mm",
         "source": "user",
         "unit": "mm",
         "used_by": [
-          "d1"
+          "d1",
+          "d15"
         ],
         "uses": [],
-        "value": 675.4
+        "value": 800.0
       },
       "worktop_thickness_mm": {
         "comment": "",
@@ -65,7 +67,7 @@
       },
       "d1": {
         "comment": "",
-        "display_value": 675.4,
+        "display_value": 800.0,
         "error": null,
         "expression": "length_mm",
         "favorite": false,
@@ -78,7 +80,7 @@
         "uses": [
           "length_mm"
         ],
-        "value": 675.4
+        "value": 800.0
       },
       "d2": {
         "comment": "",
@@ -97,9 +99,9 @@
       },
       "d3": {
         "comment": "",
-        "display_value": 57.0,
+        "display_value": 65.0,
         "error": null,
-        "expression": "((27 mm + worktop_thickness_mm) + 12 mm)",
+        "expression": "((27 mm + worktop_thickness_mm) + 20 mm)",
         "favorite": false,
         "feature": "Box1",
         "input": "Height",
@@ -110,7 +112,7 @@
         "uses": [
           "worktop_thickness_mm"
         ],
-        "value": 57.0
+        "value": 65.0
       },
       "d4": {
         "comment": "",
@@ -246,6 +248,83 @@
         "used_by": [],
         "uses": [],
         "value": 90.0
+      },
+      "d13": {
+        "comment": "",
+        "display_value": 8.0,
+        "error": null,
+        "expression": "(16 mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Radius",
+        "name": "d13",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 8.0
+      },
+      "d14": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Height",
+        "name": "d14",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 2.0
+      },
+      "d15": {
+        "comment": "",
+        "display_value": -363.0,
+        "error": null,
+        "expression": "(((-length_mm) / 2) + 37 mm)",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "X distance",
+        "name": "d15",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "length_mm"
+        ],
+        "value": -363.0
+      },
+      "d16": {
+        "comment": "",
+        "display_value": -9.0,
+        "error": null,
+        "expression": "-9",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Y distance",
+        "name": "d16",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": -9.0
+      },
+      "d17": {
+        "comment": "",
+        "display_value": -13.5,
+        "error": null,
+        "expression": "-13.5",
+        "favorite": false,
+        "feature": "Move1",
+        "input": "Z distance",
+        "name": "d17",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": -13.5
       }
     }
   },
@@ -253,10 +332,10 @@
     "body": {
       "closed": true,
       "density_g_cm3": 0.65,
-      "mass_kg": 0.44795869390681603,
+      "mass_kg": 0.6058037436524267,
       "material": "Wood (reference)",
       "name": "Box",
-      "volume_mm3": 689167.2213951016
+      "volume_mm3": 932005.7594652718
     },
     "definition": {
       "appearance": {

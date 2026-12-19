@@ -7,8 +7,9 @@
       "objects": [
         {
           "geometry": {
-            "type": "hole",
-            "source": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
               "geometry": {
                 "type": "hole",
                 "source": {
@@ -16,81 +17,108 @@
                     "type": "hole",
                     "source": {
                       "geometry": {
-                        "type": "box",
-                        "length": {
-                          "type": "parameter",
-                          "name": "length_mm",
-                          "unit": "mm",
-                          "expression": {
-                            "type": "literal",
-                            "value": 675.4
-                          }
-                        },
-                        "width": 18.0,
-                        "height": {
-                          "type": "binary",
-                          "operator": "+",
-                          "left": {
-                            "type": "binary",
-                            "operator": "+",
-                            "left": {
-                              "type": "literal",
-                              "value": 27.0
-                            },
-                            "right": {
-                              "type": "parameter",
-                              "name": "worktop_thickness_mm",
-                              "unit": "mm",
-                              "expression": {
-                                "type": "literal",
-                                "value": 18.0
-                              }
-                            }
-                          },
-                          "right": {
-                            "type": "literal",
-                            "value": 12.0
-                          }
-                        }
-                      },
-                      "position": [
-                        0.0,
-                        0.0,
-                        -27.0
-                      ],
-                      "anchor": "bottom"
-                    },
-                    "diameter": 8.5,
-                    "depth": "through_all",
-                    "entry": [
-                      {
-                        "type": "binary",
-                        "operator": "+",
-                        "left": {
-                          "type": "binary",
-                          "operator": "/",
-                          "left": {
-                            "type": "negate",
-                            "operand": {
+                        "type": "hole",
+                        "source": {
+                          "geometry": {
+                            "type": "box",
+                            "length": {
                               "type": "parameter",
                               "name": "length_mm",
                               "unit": "mm",
                               "expression": {
                                 "type": "literal",
-                                "value": 675.4
+                                "value": 800.0
+                              }
+                            },
+                            "width": 18.0,
+                            "height": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "literal",
+                                  "value": 27.0
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "worktop_thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 18.0
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 20.0
                               }
                             }
                           },
-                          "right": {
-                            "type": "literal",
-                            "value": 2.0
-                          }
+                          "position": [
+                            0.0,
+                            0.0,
+                            -27.0
+                          ],
+                          "anchor": "bottom"
                         },
-                        "right": {
-                          "type": "literal",
-                          "value": 92.5
+                        "diameter": 8.5,
+                        "depth": "through_all",
+                        "entry": [
+                          {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "binary",
+                              "operator": "/",
+                              "left": {
+                                "type": "negate",
+                                "operand": {
+                                  "type": "parameter",
+                                  "name": "length_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 800.0
+                                  }
+                                }
+                              },
+                              "right": {
+                                "type": "literal",
+                                "value": 2.0
+                              }
+                            },
+                            "right": {
+                              "type": "literal",
+                              "value": 130.0
+                            }
+                          },
+                          9.0,
+                          -13.5
+                        ],
+                        "direction": [
+                          0.0,
+                          -1.0,
+                          0.0
+                        ],
+                        "options": {
+                          "type": "countersink",
+                          "diameter": 16.0,
+                          "angle": 90.0
                         }
                       },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "diameter": 8.5,
+                    "depth": "through_all",
+                    "entry": [
+                      0.0,
                       9.0,
                       -13.5
                     ],
@@ -114,7 +142,31 @@
                 "diameter": 8.5,
                 "depth": "through_all",
                 "entry": [
-                  0.0,
+                  {
+                    "type": "binary",
+                    "operator": "-",
+                    "left": {
+                      "type": "binary",
+                      "operator": "/",
+                      "left": {
+                        "type": "parameter",
+                        "name": "length_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 800.0
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "right": {
+                      "type": "literal",
+                      "value": 100.0
+                    }
+                  },
                   9.0,
                   -13.5
                 ],
@@ -135,46 +187,60 @@
                 0.0
               ]
             },
-            "diameter": 8.5,
-            "depth": "through_all",
-            "entry": [
-              {
-                "type": "binary",
-                "operator": "-",
-                "left": {
-                  "type": "binary",
-                  "operator": "/",
-                  "left": {
-                    "type": "parameter",
-                    "name": "length_mm",
-                    "unit": "mm",
-                    "expression": {
+            "right": {
+              "geometry": {
+                "type": "body_move",
+                "source": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": 16.0,
+                    "height": 2.0,
+                    "axis": "Y"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "offset": [
+                  {
+                    "type": "binary",
+                    "operator": "+",
+                    "left": {
+                      "type": "binary",
+                      "operator": "/",
+                      "left": {
+                        "type": "negate",
+                        "operand": {
+                          "type": "parameter",
+                          "name": "length_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 800.0
+                          }
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "right": {
                       "type": "literal",
-                      "value": 675.4
+                      "value": 37.0
                     }
                   },
-                  "right": {
-                    "type": "literal",
-                    "value": 2.0
-                  }
-                },
-                "right": {
-                  "type": "literal",
-                  "value": 92.5
-                }
+                  -9.0,
+                  -13.5
+                ]
               },
-              9.0,
-              -13.5
-            ],
-            "direction": [
-              0.0,
-              -1.0,
-              0.0
-            ],
-            "options": {
-              "type": "countersink",
-              "diameter": 16.0,
-              "angle": 90.0
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
             }
           },
           "position": [
@@ -198,7 +264,7 @@
       "unit": "mm",
       "expression": {
         "type": "literal",
-        "value": 675.4
+        "value": 800.0
       }
     },
     {
