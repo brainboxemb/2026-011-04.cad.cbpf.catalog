@@ -1,9 +1,9 @@
-# Independent geometry reference
+# Historical S107 migration checkpoints
 
 `production-reference.step` is the unchanged production CAD build's
 `build:dev/models/sheet-metal-bracket/model.step` Git blob
 `c6323c6ebe53cfcdc5f5af10e0578235ab646326`. It predates the S106 port.
-The original supplied SolidCraft JSON and SC are retained in ../reference.
+The original supplied SolidCraft JSON and SC are retained in the model owner's reference directory.
 The fixed edge picks, sheet rule and feature sequence are copied from that
 source, not reverse-engineered from the new candidate.
 
@@ -13,7 +13,7 @@ for final qualification, timing and review.
 
 Transferred from the historical diagnostic PR brainboxemb/2026-011-02.cad.solidcraft#497 at d05b06c2117a5ab3949d1f23ddc40b308e4357a4. Current S107 CBPF pin is retained. The source change is namespace-only; independent reference and parked status remain unchanged.
 
-## Current S107 evidence
+## Recorded S107 evidence
 
 Reconciled branch e048702c, focused full run 47660380857: all ten native
 input parameters, three edit/restore pairs, closed baseline and unchanged
