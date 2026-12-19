@@ -276,4 +276,6 @@ The live [repository plan](../../notes/plan.md) tracks remaining work. Closed im
 
 | Show named configurations in model images | [0222-configuration-snapshots.md](0222-configuration-snapshots.md) |
 
+| Retire inactive working branches without losing commits | [0226-retire-inactive-branches.md](0226-retire-inactive-branches.md) |
+
 | Integrate the wooden MFT fence and activate Guide Rail Square | [0224-integrate-mft-fence-and-activate-square.md](0224-integrate-mft-fence-and-activate-square.md) |

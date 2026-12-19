@@ -218,9 +218,12 @@ Temporary branches use only configured prefixes from root `ci.yml`.
 
 After a successful same-repository short-lived PR is merged into `dev` or `exp`, its
 exact integrated source head may be removed by `modules/branch-cleanup` if no
-open PR uses it. The scheduled sweep and audit classify closed-unmerged,
-advanced/reused and no-PR branches without deleting them. Use the exact Git
-lease; never delete unmerged work solely because a PR closed.
+open PR uses it as head or base. The scheduled sweep also retires an exact
+closed, unmerged same-repository PR head by atomically creating an archive tag
+and deleting its working branch with an exact Git lease. Advanced/reused and
+no-PR heads require an explicit owner retirement request with branch and full
+SHA. Preserve their original commits in the same archive namespace. Never
+remove an active or unarchived unmerged head.
 
 `main`, `dev` and `exp` are never cleanup candidates.
 

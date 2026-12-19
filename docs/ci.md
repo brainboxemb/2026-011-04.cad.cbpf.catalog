@@ -39,8 +39,40 @@ The YAML files bootstrap the existing module that owns the policy. Keep GitHub e
 | release-distribution.yml / refresh-pages | Successful distribution | MAIN renderer dispatch; actions write | GitHub event transport |
 | merge-policy.yml / merge | Maintainer merge command | Authorized merge and exact CI dispatch; contents/PR/actions write | merge-policy |
 | branch-cleanup.yml / post_merge | Merged PR event | Lease-protected deletion of eligible temporary branch; contents write | branch-cleanup |
-| branch-cleanup.yml / sweep | Schedule or authorized sweep | Eligible integrated temporary branches only; contents write | branch-cleanup |
+| branch-cleanup.yml / sweep | Schedule or authorized sweep | Delete exact integrated heads; archive exact closed unmerged heads; explicit owner retirement; contents write | branch-cleanup |
 | branch-cleanup.yml / audit | Explicit audit | Inventory report; read-only | branch-cleanup |
+
+### Retire temporary branches
+
+Comment `/cleanup-branches` as repository owner to run the default-branch
+sweep. It deletes exact merged heads and archives exact closed unmerged PR
+heads. The scheduled sweep uses the same policy. Use the Branch cleanup
+workflow's audit mode for a read-only inventory.
+
+A branch without a PR, or a head changed since its PR closed, is not
+automatically retired. After inspecting it, the repository owner can post
+one comment containing exact branch names and full current commit SHAs:
+
+```text
+/retire-branches
+issue/example 0123456789abcdef0123456789abcdef01234567
+```
+
+All unmerged retirements use one atomic Git push: create
+`archive/branches/<branch>/<SHA>` and delete the exact branch. A moved head,
+open PR using the branch as head or base, protected branch, or existing
+conflicting archive prevents removal. Reports identify each result. The
+archive tag is not a release. To resume an archived experiment:
+
+```sh
+git fetch origin tag archive/branches/issue/example/0123456789abcdef0123456789abcdef01234567
+git switch -c issue/example archive/branches/issue/example/0123456789abcdef0123456789abcdef01234567
+```
+
+Do not overwrite or delete archive tags during ordinary cleanup. A recreated
+branch with an existing archive is retained for explicit review. Workflows
+cannot atomically lock PR metadata with Git ref updates; do not reopen or
+create a PR for a branch while it is being retired.
 
 ### Git checkout and source proof
 
