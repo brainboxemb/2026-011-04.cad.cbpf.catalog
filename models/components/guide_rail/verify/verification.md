@@ -20,7 +20,7 @@ then a return to 600 mm.
 | Component | Role | Defined in |
 | --- | --- | --- |
 | SolidCraft / CBPF | Build, measure, save, reopen and edit | [Root ci.yml](../../../../ci.yml) |
-| Runner | CAD checks | [Verification guide](../../../../docs/verification.md) |
+| Runner | CAD checks | [Verification guide](../../../../docs/dhf/architecture/verification.md) |
 | Expected results | Independent nominal measurements and material | [Festool YAML](festool.expected.yml), [Makita YAML](makita.expected.yml) |
 | Tests | Length changes | [Festool test](festool.verify.py), [Makita test](makita.verify.py), [shared calculation](verification.py) |
 | Profile coordinates | Pinned historical source polygons | [Festool](../scpf/profiles/festool.py), [Makita](../scpf/profiles/makita.py) |

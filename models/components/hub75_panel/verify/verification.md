@@ -70,6 +70,6 @@ grouped-bore optimization is not accepted; see the technical history.
 ## References
 
 - [Reference provenance](../reference/README.md)
-- [Verification guide](../../../../docs/verification.md)
+- [Verification guide](../../../../docs/dhf/architecture/verification.md)
 - [Historical panel qualification](../../../../docs/dhf/history/design/models/components/hub75_panel/verification.md)
 - [Historical Detailed qualification](../../../../docs/dhf/history/design/models/components/hub75_panel/detailed/verification.md)

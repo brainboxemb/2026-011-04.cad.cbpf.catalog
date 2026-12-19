@@ -1,4 +1,6 @@
-# Model verification redesign (#394)
+# Historical model verification redesign (#394)
+
+Dated development study, not the current contract. See the [verification guide](../architecture/verification.md).
 
 Normal development needs independent design assertions, not a full platform
 serialization qualification on every model build.
