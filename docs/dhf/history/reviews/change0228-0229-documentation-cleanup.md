@@ -863,3 +863,443 @@ The tables below retain the original measured job and step intervals from the PR
 | **reconcile** | Job elapsed | — | skipped |
 
 </details>
+
+## Measured CAD pipeline phases and model totals
+
+The phase and worker tables are extracted from the actual run summaries. Runtime preparation overlaps image and wheel preparation. Each model total includes its selected checks and exports; it is not kernel-only time. The linked verification reports retain individual parameter-change and comparison evidence. No uninstrumented subphase is estimated.
+
+<details>
+<summary>Run 50514061091 — actual pipeline, worker and model timings</summary>
+
+[Original run](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50514061091)
+
+| Build pipeline phase | Seconds |
+|---|---:|
+| prepare_runtime | 10.16 |
+| docker_pull | 9.59 |
+| forge_wheel | 10.16 |
+| docker_inspect | 0.04 |
+| docker_run | 151.20 |
+| finalize_plan | 0.01 |
+
+| Worker | Variants | Estimated s | Actual s | Result |
+|---|---:|---:|---:|---|
+| 1 | 27 | 132.42 | 127.76 | passed |
+| 2 | 31 | 132.54 | 145.45 | passed |
+| 3 | 26 | 132.20 | 131.00 | passed |
+
+| Model | Seconds | Edits | Ray RPCs | Rays | Face RPCs |
+|---|---:|---:|---:|---:|---:|
+| simple-mft-assembly | 35.74 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-qualification-patterned | 30.24 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | 26.86 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail | 17.84 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube | 17.44 | 0 | 0 | 0 | 0 |
+| star-knob-luxury | 17.03 | 0 | 1 | 1 | 1 |
+| hub75-display-frame-2panel | 15.09 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v2-detailed | 12.50 | 0 | 0 | 0 | 11 |
+| wood-leddisplay-v1-detailed | 11.41 | 0 | 0 | 0 | 8 |
+| guide-rail-square | 10.77 | 0 | 0 | 0 | 0 |
+| mft-support-frame-assembly | 10.03 | 0 | 0 | 0 | 0 |
+| mft-fence-assembly | 9.22 | 0 | 0 | 0 | 0 |
+| hub75-screen | 9.14 | 0 | 0 | 0 | 0 |
+| latch | 8.94 | 0 | 0 | 0 | 0 |
+| hub75-screen-2panel | 8.60 | 0 | 0 | 0 | 0 |
+| hub75-panel | 8.16 | 0 | 1 | 6 | 1 |
+| mft-guide-rail-800 | 7.70 | 0 | 0 | 0 | 0 |
+| mft-work-surface-assembly | 6.86 | 0 | 0 | 0 | 0 |
+| simple-mft | 6.52 | 0 | 1 | 92 | 1 |
+| guide-rail-square-base | 6.40 | 0 | 0 | 0 | 0 |
+| wall-hook | 6.14 | 0 | 1 | 4 | 1 |
+| hub75-frame-coupler-edge-tube-receiver | 5.35 | 0 | 0 | 0 | 0 |
+| mft-worktop-805 | 4.73 | 0 | 0 | 0 | 0 |
+| mft-support-rail-1000 | 4.30 | 0 | 0 | 0 | 0 |
+| guide-rail-square-jaw | 4.25 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge-tube | 3.91 | 0 | 0 | 0 | 0 |
+| busprint-mount-assembly | 3.75 | 0 | 0 | 0 | 0 |
+| star-knob | 3.71 | 0 | 1 | 1 | 1 |
+| busprint-drill-template-right | 3.61 | 0 | 1 | 12 | 1 |
+| wood-leddisplay-v1 | 3.49 | 0 | 0 | 0 | 8 |
+| mft-rail-corner-assembly | 3.25 | 0 | 0 | 0 | 0 |
+| guide-rail-makita | 3.00 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-bracket | 2.87 | 0 | 1 | 10 | 1 |
+| wood-leddisplay-v2 | 2.62 | 0 | 0 | 0 | 11 |
+| hub75-frame-coupler-center | 2.60 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge | 2.55 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-left | 2.51 | 0 | 1 | 12 | 1 |
+| hub75-frame-coupler-corner-right-tube | 2.48 | 0 | 0 | 0 | 0 |
+| mft-cross-rail-259-5 | 2.48 | 0 | 0 | 0 | 0 |
+| busprint-drill-template | 2.43 | 0 | 1 | 24 | 1 |
+| busprint-mount | 2.35 | 0 | 1 | 12 | 1 |
+| hub75-tube-clamp | 2.22 | 0 | 1 | 2 | 1 |
+| busprint-mount-right-clamp | 2.12 | 0 | 1 | 6 | 1 |
+| corner-bracket-chamfer | 2.10 | 0 | 1 | 8 | 1 |
+| plastic-enclosure-pi | 2.01 | 0 | 0 | 0 | 0 |
+| corner-bracket | 1.98 | 0 | 1 | 8 | 1 |
+| mounting-rail-m8 | 1.90 | 0 | 0 | 0 | 0 |
+| benchdog-clamp | 1.88 | 0 | 0 | 0 | 0 |
+| mft-wood-guide-stop-front | 1.87 | 0 | 1 | 6 | 1 |
+| flex-bench-dog | 1.86 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8-short-length-driven-qualification | 1.86 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right | 1.82 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right-tube-receiver | 1.80 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left-tube | 1.77 | 0 | 0 | 0 | 0 |
+| corner-bracket-sharp | 1.76 | 0 | 1 | 8 | 1 |
+| mft-rail-support-bracket | 1.71 | 0 | 0 | 0 | 0 |
+| hub75-tube-clamp-male | 1.61 | 0 | 1 | 2 | 1 |
+| hub75-frame-coupler-corner-left-tube-receiver | 1.50 | 0 | 0 | 0 | 0 |
+| bracket | 1.50 | 0 | 1 | 4 | 1 |
+| hinge | 1.46 | 0 | 0 | 0 | 0 |
+| bolted-flange | 1.40 | 0 | 1 | 14 | 1 |
+| hub75-frame-coupler-corner-left | 1.37 | 0 | 0 | 0 | 0 |
+| busprint-mount-left-clamp | 1.30 | 0 | 1 | 6 | 1 |
+| mft-wood-guide-stop-rear | 1.28 | 0 | 1 | 6 | 1 |
+| mft-bench-dog-installed | 1.21 | 0 | 0 | 0 | 0 |
+| sheet-metal-bracket | 1.20 | 0 | 0 | 0 | 0 |
+| guide-rail | 1.17 | 0 | 0 | 0 | 0 |
+| csg-cube | 1.16 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-insert | 0.94 | 0 | 0 | 0 | 1 |
+| latch-hook | 0.85 | 0 | 0 | 0 | 1 |
+| mft-rail-straight-coupler | 0.84 | 0 | 0 | 0 | 0 |
+| plastic-enclosure | 0.79 | 0 | 0 | 0 | 1 |
+| mft-fence-stop | 0.78 | 0 | 0 | 0 | 0 |
+| sample-plate | 0.72 | 0 | 1 | 6 | 1 |
+| plate | 0.68 | 0 | 1 | 8 | 1 |
+| vent-plate | 0.65 | 0 | 0 | 0 | 1 |
+| mft-wood-rear-strip | 0.64 | 0 | 0 | 0 | 0 |
+| mft-fence-stop-assembly | 0.61 | 0 | 0 | 0 | 0 |
+| simple-box | 0.61 | 0 | 0 | 0 | 0 |
+| hub75-frame-tube-10mm | 0.60 | 0 | 1 | 2 | 1 |
+| mft-wood-front-strip | 0.54 | 0 | 0 | 0 | 0 |
+| mft-fence-stop-screw | 0.38 | 0 | 0 | 0 | 0 |
+| mft-right-extension | 0.35 | 0 | 0 | 0 | 0 |
+| hub75-panel-basic | 0.34 | 0 | 0 | 0 | 1 |
+
+</details>
+
+<details>
+<summary>Run 50514098341 — actual pipeline, worker and model timings</summary>
+
+[Original run](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50514098341)
+
+| Build pipeline phase | Seconds |
+|---|---:|
+| prepare_runtime | 7.57 |
+| docker_pull | 6.74 |
+| forge_wheel | 7.57 |
+| docker_inspect | 0.03 |
+| docker_run | 308.58 |
+| finalize_plan | 0.00 |
+
+| Worker | Variants | Estimated s | Actual s | Result |
+|---|---:|---:|---:|---|
+| 1 | 26 | 432.32 | 232.25 | passed |
+| 2 | 28 | 432.60 | 264.57 | passed |
+| 3 | 30 | 432.34 | 305.49 | passed |
+
+| Model | Seconds | Edits | Ray RPCs | Rays | Face RPCs |
+|---|---:|---:|---:|---:|---:|
+| simple-mft-assembly | 66.42 | 5 | 3 | 195 | 39 |
+| wood-leddisplay-v1-detailed | 58.06 | 24 | 0 | 0 | 80 |
+| guide-rail-square | 37.19 | 5 | 0 | 0 | 0 |
+| wood-leddisplay-v2-detailed | 34.30 | 28 | 0 | 0 | 211 |
+| mft-rail-corner-assembly | 33.59 | 3 | 0 | 0 | 13 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | 27.15 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-qualification-patterned | 27.13 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v2 | 25.28 | 28 | 0 | 0 | 248 |
+| hub75-display-frame-2panel-tube | 22.25 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8 | 20.42 | 28 | 0 | 0 | 34 |
+| wood-leddisplay-v1 | 20.38 | 24 | 0 | 0 | 111 |
+| hub75-display-frame-2panel-tube-dovetail | 18.04 | 0 | 0 | 0 | 0 |
+| star-knob-luxury | 17.42 | 0 | 1 | 1 | 1 |
+| wall-hook | 16.94 | 11 | 11 | 44 | 13 |
+| plastic-enclosure-pi | 16.72 | 7 | 0 | 0 | 0 |
+| guide-rail-square-base | 15.45 | 3 | 0 | 0 | 0 |
+| corner-bracket | 15.02 | 14 | 20 | 140 | 16 |
+| mft-fence-assembly | 13.95 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel | 12.63 | 0 | 0 | 0 | 0 |
+| plastic-enclosure | 12.02 | 9 | 0 | 0 | 19 |
+| mft-support-frame-assembly | 11.61 | 0 | 0 | 0 | 0 |
+| star-knob | 11.61 | 12 | 13 | 13 | 25 |
+| latch | 10.84 | 0 | 0 | 0 | 0 |
+| hub75-screen-2panel | 10.60 | 0 | 0 | 0 | 0 |
+| corner-bracket-chamfer | 10.44 | 14 | 20 | 140 | 16 |
+| mft-rail-corner-bracket | 10.19 | 9 | 10 | 100 | 19 |
+| simple-mft | 9.68 | 0 | 2 | 184 | 5 |
+| corner-bracket-sharp | 9.42 | 13 | 18 | 129 | 15 |
+| hub75-frame-coupler-edge-tube-receiver | 9.01 | 3 | 0 | 0 | 0 |
+| sheet-metal-bracket | 8.99 | 20 | 0 | 0 | 1 |
+| hub75-screen | 8.91 | 0 | 0 | 0 | 0 |
+| hub75-panel | 8.72 | 0 | 2 | 12 | 2 |
+| benchdog-clamp | 8.66 | 8 | 0 | 0 | 2 |
+| flex-bench-dog | 7.96 | 15 | 12 | 116 | 0 |
+| mft-rail-support-bracket | 7.95 | 14 | 0 | 0 | 0 |
+| busprint-mount-assembly | 7.70 | 0 | 0 | 0 | 0 |
+| guide-rail-square-jaw | 7.49 | 2 | 0 | 0 | 0 |
+| mft-guide-rail-800 | 7.28 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge-tube | 7.04 | 0 | 0 | 0 | 0 |
+| mft-worktop-805 | 6.68 | 0 | 0 | 0 | 0 |
+| sample-plate | 6.33 | 5 | 6 | 36 | 6 |
+| hub75-frame-coupler-edge | 6.04 | 3 | 0 | 0 | 0 |
+| mft-work-surface-assembly | 5.57 | 0 | 0 | 0 | 0 |
+| bolted-flange | 4.99 | 16 | 17 | 266 | 17 |
+| busprint-drill-template-right | 4.67 | 2 | 7 | 72 | 4 |
+| busprint-mount-right-clamp | 4.57 | 4 | 11 | 46 | 6 |
+| hub75-frame-coupler-corner-right-tube-receiver | 4.41 | 3 | 0 | 0 | 0 |
+| busprint-drill-template | 4.38 | 2 | 7 | 144 | 4 |
+| hub75-frame-coupler-center | 3.98 | 3 | 0 | 0 | 0 |
+| hub75-tube-clamp | 3.93 | 4 | 5 | 10 | 5 |
+| mft-support-rail-1000 | 3.48 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-left | 3.41 | 2 | 7 | 72 | 4 |
+| hub75-frame-coupler-corner-left-tube-receiver | 3.38 | 3 | 0 | 0 | 0 |
+| vent-plate | 3.22 | 16 | 0 | 0 | 33 |
+| hub75-frame-coupler-corner-right-tube | 3.20 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left | 3.19 | 3 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right | 3.17 | 3 | 0 | 0 | 0 |
+| mft-rail-corner-insert | 3.10 | 8 | 0 | 0 | 17 |
+| mounting-rail-m8-short-length-driven-qualification | 3.05 | 2 | 0 | 0 | 5 |
+| mft-wood-guide-stop-front | 2.87 | 0 | 1 | 6 | 1 |
+| guide-rail-makita | 2.71 | 3 | 0 | 0 | 3 |
+| hub75-frame-coupler-corner-left-tube | 2.65 | 0 | 0 | 0 | 0 |
+| hub75-tube-clamp-male | 2.21 | 4 | 5 | 10 | 5 |
+| mft-cross-rail-259-5 | 2.09 | 0 | 0 | 0 | 0 |
+| bracket | 2.02 | 9 | 10 | 40 | 10 |
+| plate | 1.98 | 10 | 11 | 88 | 11 |
+| csg-cube | 1.88 | 2 | 0 | 0 | 0 |
+| busprint-mount-left-clamp | 1.56 | 4 | 11 | 46 | 6 |
+| mft-wood-guide-stop-rear | 1.48 | 0 | 1 | 6 | 1 |
+| guide-rail | 1.47 | 3 | 0 | 0 | 3 |
+| hinge | 1.39 | 0 | 0 | 0 | 0 |
+| mft-bench-dog-installed | 1.34 | 0 | 0 | 0 | 0 |
+| busprint-mount | 1.27 | 0 | 2 | 24 | 2 |
+| latch-hook | 0.93 | 0 | 0 | 0 | 1 |
+| mft-fence-stop-assembly | 0.78 | 0 | 0 | 0 | 0 |
+| mft-wood-front-strip | 0.74 | 0 | 0 | 0 | 0 |
+| mft-fence-stop | 0.58 | 0 | 0 | 0 | 0 |
+| mft-wood-rear-strip | 0.56 | 0 | 0 | 0 | 0 |
+| hub75-frame-tube-10mm | 0.51 | 3 | 4 | 8 | 4 |
+| mft-fence-stop-screw | 0.49 | 0 | 0 | 0 | 0 |
+| mft-rail-straight-coupler | 0.40 | 0 | 0 | 0 | 0 |
+| mft-right-extension | 0.23 | 0 | 0 | 0 | 0 |
+| simple-box | 0.22 | 0 | 0 | 0 | 0 |
+| hub75-panel-basic | 0.17 | 0 | 0 | 0 | 1 |
+
+</details>
+
+<details>
+<summary>Run 50514838307 — actual pipeline, worker and model timings</summary>
+
+[Original run](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50514838307)
+
+| Build pipeline phase | Seconds |
+|---|---:|
+| prepare_runtime | 8.66 |
+| docker_pull | 7.50 |
+| forge_wheel | 8.66 |
+| docker_inspect | 0.03 |
+| docker_run | 121.37 |
+| finalize_plan | 0.01 |
+
+| Worker | Variants | Estimated s | Actual s | Result |
+|---|---:|---:|---:|---|
+| 1 | 27 | 132.42 | 103.88 | passed |
+| 2 | 31 | 132.54 | 115.62 | passed |
+| 3 | 26 | 132.20 | 102.88 | passed |
+
+| Model | Seconds | Edits | Ray RPCs | Rays | Face RPCs |
+|---|---:|---:|---:|---:|---:|
+| simple-mft-assembly | 29.66 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-qualification-patterned | 22.50 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | 20.78 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube | 14.12 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail | 13.87 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel | 12.06 | 0 | 0 | 0 | 0 |
+| star-knob-luxury | 11.72 | 0 | 1 | 1 | 1 |
+| wood-leddisplay-v1-detailed | 10.58 | 0 | 0 | 0 | 8 |
+| wood-leddisplay-v2-detailed | 10.18 | 0 | 0 | 0 | 11 |
+| guide-rail-square | 8.99 | 0 | 0 | 0 | 0 |
+| hub75-screen | 8.54 | 0 | 0 | 0 | 0 |
+| mft-support-frame-assembly | 7.97 | 0 | 0 | 0 | 0 |
+| mft-fence-assembly | 7.89 | 0 | 0 | 0 | 0 |
+| hub75-screen-2panel | 7.08 | 0 | 0 | 0 | 0 |
+| latch | 6.89 | 0 | 0 | 0 | 0 |
+| hub75-panel | 6.49 | 0 | 1 | 6 | 1 |
+| simple-mft | 5.71 | 0 | 1 | 92 | 1 |
+| mft-work-surface-assembly | 5.19 | 0 | 0 | 0 | 0 |
+| guide-rail-square-base | 4.75 | 0 | 0 | 0 | 0 |
+| mft-guide-rail-800 | 4.73 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge-tube-receiver | 4.31 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v1 | 3.94 | 0 | 0 | 0 | 8 |
+| hub75-frame-coupler-edge-tube | 3.82 | 0 | 0 | 0 | 0 |
+| wall-hook | 3.81 | 0 | 1 | 4 | 1 |
+| mft-worktop-805 | 3.55 | 0 | 0 | 0 | 0 |
+| guide-rail-square-jaw | 3.44 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-right | 2.98 | 0 | 1 | 12 | 1 |
+| busprint-mount-assembly | 2.91 | 0 | 0 | 0 | 0 |
+| mft-support-rail-1000 | 2.84 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-assembly | 2.59 | 0 | 0 | 0 | 0 |
+| star-knob | 2.41 | 0 | 1 | 1 | 1 |
+| hub75-frame-coupler-edge | 2.40 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-center | 2.39 | 0 | 0 | 0 | 0 |
+| guide-rail-makita | 2.30 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-bracket | 2.15 | 0 | 1 | 10 | 1 |
+| hub75-tube-clamp | 2.14 | 0 | 1 | 2 | 1 |
+| wood-leddisplay-v2 | 2.12 | 0 | 0 | 0 | 11 |
+| corner-bracket | 2.00 | 0 | 1 | 8 | 1 |
+| busprint-drill-template-left | 2.00 | 0 | 1 | 12 | 1 |
+| hub75-frame-coupler-corner-right-tube | 1.98 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8 | 1.86 | 0 | 0 | 0 | 0 |
+| mft-cross-rail-259-5 | 1.69 | 0 | 0 | 0 | 0 |
+| corner-bracket-chamfer | 1.69 | 0 | 1 | 8 | 1 |
+| benchdog-clamp | 1.65 | 0 | 0 | 0 | 0 |
+| corner-bracket-sharp | 1.64 | 0 | 1 | 8 | 1 |
+| flex-bench-dog | 1.58 | 0 | 0 | 0 | 0 |
+| busprint-mount | 1.56 | 0 | 1 | 12 | 1 |
+| busprint-mount-right-clamp | 1.56 | 0 | 1 | 6 | 1 |
+| hub75-frame-coupler-corner-right | 1.55 | 0 | 0 | 0 | 0 |
+| hub75-tube-clamp-male | 1.52 | 0 | 1 | 2 | 1 |
+| mft-wood-guide-stop-front | 1.51 | 0 | 1 | 6 | 1 |
+| mounting-rail-m8-short-length-driven-qualification | 1.50 | 0 | 0 | 0 | 0 |
+| busprint-drill-template | 1.47 | 0 | 1 | 24 | 1 |
+| hub75-frame-coupler-corner-left-tube | 1.41 | 0 | 0 | 0 | 0 |
+| mft-rail-support-bracket | 1.41 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right-tube-receiver | 1.40 | 0 | 0 | 0 | 0 |
+| plastic-enclosure-pi | 1.39 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left | 1.38 | 0 | 0 | 0 | 0 |
+| hinge | 1.29 | 0 | 0 | 0 | 0 |
+| bracket | 1.29 | 0 | 1 | 4 | 1 |
+| hub75-frame-coupler-corner-left-tube-receiver | 1.27 | 0 | 0 | 0 | 0 |
+| busprint-mount-left-clamp | 1.16 | 0 | 1 | 6 | 1 |
+| bolted-flange | 1.14 | 0 | 1 | 14 | 1 |
+| mft-bench-dog-installed | 1.09 | 0 | 0 | 0 | 0 |
+| mft-wood-guide-stop-rear | 1.00 | 0 | 1 | 6 | 1 |
+| csg-cube | 0.93 | 0 | 0 | 0 | 0 |
+| sheet-metal-bracket | 0.88 | 0 | 0 | 0 | 0 |
+| mft-wood-rear-strip | 0.87 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-insert | 0.71 | 0 | 0 | 0 | 1 |
+| latch-hook | 0.68 | 0 | 0 | 0 | 1 |
+| plastic-enclosure | 0.68 | 0 | 0 | 0 | 1 |
+| guide-rail | 0.66 | 0 | 0 | 0 | 0 |
+| sample-plate | 0.62 | 0 | 1 | 6 | 1 |
+| vent-plate | 0.53 | 0 | 0 | 0 | 1 |
+| mft-wood-front-strip | 0.43 | 0 | 0 | 0 | 0 |
+| mft-rail-straight-coupler | 0.43 | 0 | 0 | 0 | 0 |
+| hub75-frame-tube-10mm | 0.42 | 0 | 1 | 2 | 1 |
+| simple-box | 0.41 | 0 | 0 | 0 | 0 |
+| plate | 0.40 | 0 | 1 | 8 | 1 |
+| hub75-panel-basic | 0.40 | 0 | 0 | 0 | 1 |
+| mft-fence-stop-assembly | 0.39 | 0 | 0 | 0 | 0 |
+| mft-fence-stop | 0.38 | 0 | 0 | 0 | 0 |
+| mft-right-extension | 0.30 | 0 | 0 | 0 | 0 |
+| mft-fence-stop-screw | 0.26 | 0 | 0 | 0 | 0 |
+
+</details>
+
+<details>
+<summary>Run 50515271625 — actual pipeline, worker and model timings</summary>
+
+[Original run](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50515271625)
+
+| Build pipeline phase | Seconds |
+|---|---:|
+| prepare_runtime | 9.42 |
+| docker_pull | 8.21 |
+| forge_wheel | 9.42 |
+| docker_inspect | 0.05 |
+| docker_run | 188.45 |
+| finalize_plan | 0.01 |
+
+| Worker | Variants | Estimated s | Actual s | Result |
+|---|---:|---:|---:|---|
+| 1 | 27 | 132.42 | 168.72 | passed |
+| 2 | 31 | 132.54 | 185.29 | passed |
+| 3 | 26 | 132.20 | 166.63 | passed |
+
+| Model | Seconds | Edits | Ray RPCs | Rays | Face RPCs |
+|---|---:|---:|---:|---:|---:|
+| simple-mft-assembly | 47.86 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-qualification-patterned | 36.83 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | 32.90 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube | 23.41 | 0 | 0 | 0 | 0 |
+| star-knob-luxury | 23.12 | 0 | 1 | 1 | 1 |
+| hub75-display-frame-2panel-tube-dovetail | 22.44 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel | 19.28 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v1-detailed | 16.25 | 0 | 0 | 0 | 8 |
+| wood-leddisplay-v2-detailed | 15.00 | 0 | 0 | 0 | 11 |
+| guide-rail-square | 14.16 | 0 | 0 | 0 | 0 |
+| mft-fence-assembly | 14.05 | 0 | 0 | 0 | 0 |
+| mft-support-frame-assembly | 13.17 | 0 | 0 | 0 | 0 |
+| hub75-screen | 12.01 | 0 | 0 | 0 | 0 |
+| latch | 11.18 | 0 | 0 | 0 | 0 |
+| hub75-screen-2panel | 10.78 | 0 | 0 | 0 | 0 |
+| hub75-panel | 9.60 | 0 | 1 | 6 | 1 |
+| mft-work-surface-assembly | 9.15 | 0 | 0 | 0 | 0 |
+| simple-mft | 9.02 | 0 | 1 | 92 | 1 |
+| mft-guide-rail-800 | 8.62 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge-tube-receiver | 8.07 | 0 | 0 | 0 | 0 |
+| guide-rail-square-base | 7.38 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v1 | 6.63 | 0 | 0 | 0 | 8 |
+| mft-worktop-805 | 5.51 | 0 | 0 | 0 | 0 |
+| mft-support-rail-1000 | 5.23 | 0 | 0 | 0 | 0 |
+| guide-rail-square-jaw | 5.16 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge-tube | 5.03 | 0 | 0 | 0 | 0 |
+| wall-hook | 4.89 | 0 | 1 | 4 | 1 |
+| busprint-mount-assembly | 4.51 | 0 | 0 | 0 | 0 |
+| busprint-mount-right-clamp | 4.50 | 0 | 1 | 6 | 1 |
+| guide-rail-makita | 4.15 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge | 4.10 | 0 | 0 | 0 | 0 |
+| star-knob | 4.03 | 0 | 1 | 1 | 1 |
+| mft-rail-corner-assembly | 3.85 | 0 | 0 | 0 | 0 |
+| flex-bench-dog | 3.75 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-bracket | 3.69 | 0 | 1 | 10 | 1 |
+| busprint-mount | 3.62 | 0 | 1 | 12 | 1 |
+| busprint-drill-template-left | 3.51 | 0 | 1 | 12 | 1 |
+| busprint-drill-template-right | 3.41 | 0 | 1 | 12 | 1 |
+| corner-bracket-chamfer | 3.40 | 0 | 1 | 8 | 1 |
+| busprint-drill-template | 3.25 | 0 | 1 | 24 | 1 |
+| wood-leddisplay-v2 | 3.06 | 0 | 0 | 0 | 11 |
+| hub75-frame-coupler-center | 2.87 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right-tube | 2.80 | 0 | 0 | 0 | 0 |
+| corner-bracket | 2.78 | 0 | 1 | 8 | 1 |
+| hub75-tube-clamp | 2.68 | 0 | 1 | 2 | 1 |
+| mft-wood-guide-stop-front | 2.66 | 0 | 1 | 6 | 1 |
+| plastic-enclosure-pi | 2.65 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8-short-length-driven-qualification | 2.64 | 0 | 0 | 0 | 0 |
+| benchdog-clamp | 2.52 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8 | 2.52 | 0 | 0 | 0 | 0 |
+| mft-cross-rail-259-5 | 2.41 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left-tube | 2.33 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right-tube-receiver | 2.31 | 0 | 0 | 0 | 0 |
+| corner-bracket-sharp | 2.28 | 0 | 1 | 8 | 1 |
+| busprint-mount-left-clamp | 2.19 | 0 | 1 | 6 | 1 |
+| hub75-frame-coupler-corner-left-tube-receiver | 2.19 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right | 2.17 | 0 | 0 | 0 | 0 |
+| hub75-tube-clamp-male | 2.17 | 0 | 1 | 2 | 1 |
+| bolted-flange | 2.07 | 0 | 1 | 14 | 1 |
+| mft-rail-support-bracket | 1.95 | 0 | 0 | 0 | 0 |
+| bracket | 1.88 | 0 | 1 | 4 | 1 |
+| mft-bench-dog-installed | 1.87 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left | 1.71 | 0 | 0 | 0 | 0 |
+| hinge | 1.69 | 0 | 0 | 0 | 0 |
+| mft-wood-guide-stop-rear | 1.47 | 0 | 1 | 6 | 1 |
+| sheet-metal-bracket | 1.37 | 0 | 0 | 0 | 0 |
+| csg-cube | 1.36 | 0 | 0 | 0 | 0 |
+| guide-rail | 1.34 | 0 | 0 | 0 | 0 |
+| mft-wood-rear-strip | 1.25 | 0 | 0 | 0 | 0 |
+| plastic-enclosure | 1.08 | 0 | 0 | 0 | 1 |
+| mft-rail-corner-insert | 1.03 | 0 | 0 | 0 | 1 |
+| sample-plate | 0.96 | 0 | 1 | 6 | 1 |
+| latch-hook | 0.90 | 0 | 0 | 0 | 1 |
+| plate | 0.82 | 0 | 1 | 8 | 1 |
+| mft-fence-stop | 0.79 | 0 | 0 | 0 | 0 |
+| vent-plate | 0.74 | 0 | 0 | 0 | 1 |
+| mft-rail-straight-coupler | 0.69 | 0 | 0 | 0 | 0 |
+| mft-wood-front-strip | 0.62 | 0 | 0 | 0 | 0 |
+| simple-box | 0.58 | 0 | 0 | 0 | 0 |
+| hub75-frame-tube-10mm | 0.57 | 0 | 1 | 2 | 1 |
+| mft-fence-stop-assembly | 0.49 | 0 | 0 | 0 | 0 |
+| hub75-panel-basic | 0.46 | 0 | 0 | 0 | 1 |
+| mft-fence-stop-screw | 0.43 | 0 | 0 | 0 | 0 |
+| mft-right-extension | 0.42 | 0 | 0 | 0 | 0 |
+
+</details>
