@@ -2,7 +2,7 @@
 
 Read the mandatory [change-report authoring skill](../../../.agents/skills/change-report-authoring/SKILL.md) before writing or reviewing a change record.
 
-Every substantive change starts with a uniquely numbered NNNN-topic.md record: objective, scope and non-scope, requirements/design impact, dependencies, ordered implementation and verification checkpoints, SMART acceptance criteria, status and actual evidence. Link PRs and issues. Never reuse numbers. New records are prospective; 0001–0013 are retrospective inventory IDs, assigned alphabetically, not historical sequence. The initial inventory preserved the original records byte-identically. The current canonical records are retrospective engineering reviews; the [immutable original inventory](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/c3e95a6ad453bf5a9f3161b463570ffb0b4f93b3/docs/dhf/changes) retains the original 0001–0013 files byte-for-byte, and each review links its original blob. Legacy paths still link to the canonical records.
+Every substantive change starts with a uniquely numbered NNNN-topic.md record: objective, scope and non-scope, requirements/design impact, dependencies, ordered implementation and verification checkpoints, SMART acceptance criteria, status and actual evidence. Link PRs and issues. Never reuse numbers. New records are prospective; 0001–0013 are retrospective inventory IDs, assigned alphabetically, not historical sequence. The initial inventory preserved the original records byte-identically. The current canonical records are retrospective engineering reviews; the [immutable original inventory](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/c3e95a6ad453bf5a9f3161b463570ffb0b4f93b3/docs/dhf/changes) retains the original 0001–0013 files byte-for-byte, and each review links its original blob. Legacy paths have been retired; the canonical records and immutable original inventory retain the history.
 
 
 ## Retrospective inventory check — 19 December 2026
@@ -276,8 +276,11 @@ The live [repository plan](../../notes/plan.md) tracks remaining work. Closed im
 
 | Show named configurations in model images | [0222-configuration-snapshots.md](0222-configuration-snapshots.md) |
 
-| Retire inactive working branches without losing commits | [0226-retire-inactive-branches.md](0226-retire-inactive-branches.md) |
 
 | Integrate the wooden MFT fence and activate Guide Rail Square | [0224-integrate-mft-fence-and-activate-square.md](0224-integrate-mft-fence-and-activate-square.md) |
 
+| Retire inactive working branches without losing commits | [0226-retire-inactive-branches.md](0226-retire-inactive-branches.md) |
+
 | Serialize branch cleanup writers | [0227-serialize-branch-cleanup.md](0227-serialize-branch-cleanup.md) |
+
+| Consolidate documentation ownership | [0228-documentation-ownership.md](0228-documentation-ownership.md) |

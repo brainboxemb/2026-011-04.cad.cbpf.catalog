@@ -42,7 +42,7 @@ requirement, not as a substitute for complete 3D parity. Its RPC is faster
 than screenshot generation, but neither result establishes catalog-wide
 speedup. See the [native plate diagnostic](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/47922042964/job/146987372170).
 Publication-only model previews are not design assertions; the independent
-DEV qualification omits redundant previews as described in [CI](../../ci.md).
+DEV qualification omits redundant previews as described in [CI](../architecture/ci.md).
 
 The native benchmark includes RPC and response decoding, not building the
 part, executing assertions or local mask sampling. The prior deliberate

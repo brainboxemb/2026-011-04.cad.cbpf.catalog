@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed |
+| Status | Implemented; candidate checks pending |
 | Decision | Maintainer, 19 December 2026: only DHF and Notes under docs; keep documentation useful, current and correctly located |
 | Base | `2ca360f851de7b5ed39226dc66d00d81ae472ac2` |
 | Dependency | Existing development policy and documentation authoring skills |
@@ -49,3 +49,9 @@ Older external links to redirected paths will need the canonical path or an immu
 - [ ] Inventory and link check.
 - [ ] Review against current repository contracts and actual workflows.
 - [ ] Candidate and permanent DEV checks.
+
+## Implementation record
+
+The 13 legacy redirects already pointed to canonical numbered changes; remove them rather than create another directory. Move the dated authoring audit, migration history and verification redesign to DHF history. The old handoff and plan redirect are available in the [immutable pre-change tree](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/2ca360f851de7b5ed39226dc66d00d81ae472ac2/docs). Move the three current manuals into DHF architecture. Shorten agent guidance from 548 to 118 lines and keep the mandatory model-authoring and change-report skills. Reduce the live plan to open tasks and restart conditions. Move historical comparative measurements out of current verification guidance. Adjust the existing promotion-input allowlist and test to the exact relocated CI manual path; no broader documentation exemption. Add a structural check and local current-guide link/index checks in the existing CI test suite.
+
+The previous cleanup is accepted on MAIN (#616): ordinary build 50512252433 and repeat cleanup 50512253910 succeeded. The latter found only four active temporary PR heads. Remove this completed activity from the open plan.
