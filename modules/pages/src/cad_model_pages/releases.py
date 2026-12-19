@@ -91,6 +91,18 @@ def index_commit(repo: Path, sha: str) -> dict:
                 or len(set(variants)) != len(variants)
                 or not any(p.startswith("source/") for p in paths)):
             raise PagesVerificationError("release manifest differs from its tree")
+        scope = manifest.get("release_scope")
+        source_owner = manifest.get("source_owner")
+        if scope is not None:
+            if (scope not in ("target", "family")
+                    or not isinstance(source_owner, str) or not _OWNER.fullmatch(source_owner)
+                    or not isinstance(manifest.get("source_owners"), list)
+                    or source_owner not in manifest["source_owners"]
+                    or (scope == "target" and
+                        (manifest.get("release_target") != owner or variants != [owner]))
+                    or (scope == "family" and
+                        (source_owner != owner or "release_target" in manifest))):
+                raise PagesVerificationError("invalid release selection manifest")
         downloads = {}
         for variant in variants:
             prefix = f"build/models/{variant}/"
@@ -101,7 +113,9 @@ def index_commit(repo: Path, sha: str) -> dict:
             downloads[variant] = links
         owners.setdefault(owner, []).append({
             "version": version, "path": f"models/{owner}/{version}",
+            "release_id": owner,
             "source_commit": manifest["source_commit"], "variants": downloads,
+            **({"scope": scope, "source_owner": source_owner} if scope else {}),
         })
     for releases in owners.values():
         releases.sort(key=lambda item: tuple(map(int, item["version"].split("."))), reverse=True)

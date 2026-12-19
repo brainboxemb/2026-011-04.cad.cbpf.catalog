@@ -103,7 +103,7 @@ def write_zip(package: Path, destination: Path) -> Path:
     return destination
 
 
-def prepare_preview(*, repo, expected_main, owner_id, version, output):
+def prepare_preview(*, repo, expected_main, owner_id, version, output, selection="family"):
     """Resolve, validate and archive an experimental candidate for a stable version."""
     if not re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", version):
         raise ReleaseError("version must be numeric major.minor.patch")
@@ -118,7 +118,8 @@ def prepare_preview(*, repo, expected_main, owner_id, version, output):
     with tempfile.TemporaryDirectory(prefix=".release-preview-", dir=output) as tmp:
         package = assemble_main_release(repo=repo, source_sha=source_sha,
                                         build_sha=build_sha, owner_id=owner_id,
-                                        version=candidate_version, output=Path(tmp))
+                                        version=candidate_version, output=Path(tmp),
+                                        selection=selection)
         require_unchanged(repo, source_sha, tree)
         destination = output / f"{owner_id}-{candidate_version}.zip"
         return write_zip(package, destination)
@@ -128,12 +129,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--expected-main", required=True)
-    parser.add_argument("--owner", required=True)
+    parser.add_argument("--owner", required=True, help="Release target or family ID")
+    parser.add_argument("--selection", choices=("target", "family"), default="family")
     parser.add_argument("--version", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     print(prepare_preview(repo=args.repo, expected_main=args.expected_main,
-                          owner_id=args.owner, version=args.version, output=args.output))
+                          owner_id=args.owner, version=args.version, output=args.output,
+                          selection=args.selection))
     return 0
 
 

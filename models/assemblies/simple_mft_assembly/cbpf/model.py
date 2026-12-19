@@ -29,12 +29,12 @@ class SimpleMFTAssembly:
         self._bench_dog()
 
     def _guide(self):
-        """Center the guide at X=414; the workpiece defines its height."""
+        """Locate the guide at the nominal cut datum and workpiece height."""
         GuideRail.with_material(ALUMINIUM).instance(
             name="Guide rail",
             profile=GuideRailProfile.FESTOOL,
             length_mm=self.guide_rail_length_mm,
-        ).at(x=d.GUIDE_CENTER_X_MM - d.FESTOOL_WIDTH_MM / 2,
+        ).at(x=d.GUIDE_LEFT_X_MM,
              z=d.WORKTOP_THICKNESS_MM + self.workpiece_thickness_mm)
 
     def _bench_dog(self):

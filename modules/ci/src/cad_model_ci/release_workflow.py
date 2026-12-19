@@ -58,7 +58,8 @@ def _preflight(repo, env, common):
     source = _require_sha(selection["source_sha"])
     build = _require_sha(selection["build_sha"])
     if (source != common["expected_main"] or selection["owner"] != common["owner_id"]
-            or selection["version"] != common["version"]):
+            or selection["version"] != common["version"]
+            or selection["selection"] != common["selection"]):
         raise ReleaseError("release selection differs from the requested identity")
     _append(env["GITHUB_OUTPUT"], f"source={source}\nbuild={build}\n")
 
@@ -105,7 +106,11 @@ def run(repo: Path, command: str, env) -> None:
     if not _OWNER.fullmatch(owner) or not _REPOSITORY.fullmatch(env["GITHUB_REPOSITORY"]):
         raise ReleaseError("invalid release workflow model or repository identity")
     require_version(version, "stable")
-    common = dict(repo=repo, expected_main=main, owner_id=owner, version=version)
+    selection = env.get("RELEASE_SELECTION", "target")
+    if selection not in ("target", "family"):
+        raise ReleaseError("invalid release selection")
+    common = dict(repo=repo, expected_main=main, owner_id=owner, version=version,
+                  selection=selection)
     if command == "preview":
         print(prepare_preview(**common, output=Path(env["RUNNER_TEMP"]) / "release-preview"))
     elif command == "preflight":

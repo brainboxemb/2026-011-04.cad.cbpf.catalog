@@ -12,22 +12,22 @@ Fence, Guide rail and Bench dog. Work surface contains two boards; Support
 frame contains eleven rail and bracket parts. Fence contains three boards, fourteen mounting hardware occurrences, two handed guide stops and the two-part Adjustable stop.
 Check the parent definitions of all leaves and the occurrence paths through
 the fence and stop. All world positions, linked parts and dimensions below
-remain unchanged.
+follow the updated layout below.
 
 ## Layout and acceptance
 
 | Component | Nominal position or dimensions |
 | --- | --- |
 | Worktop / extension | 805 × 555 × 18 mm / 195 × 555 × 18 mm; extension from X=402.5 to 597.5 mm |
-| Guide | 800 × 184.2 × 10.5 mm; center X=414 mm, bottom Z=18 + workpiece thickness (36 mm nominal) |
+| Guide | 800 × 184.2 × 10.5 mm; left edge X=436.3 mm, right edge X=620.5 mm, bottom Z=18 + workpiece thickness (36 mm nominal) |
 | Long rails | 1000 mm; start X=−384.5 mm, Y=±259.5 mm, center Z=−13.5 mm |
 | Left cross rails | Two 259.5 mm sections; starts at (−384.5, ±259.5, −13.5) mm, meeting at Y=0 |
 | Left coupler | PETG, 120 × 23 × 33 mm; foot datum (−384.5, 0, −33) mm |
 | Brackets / inserts | Both left rail intersections; bottom Z=−33 / −26.8 mm |
 | Seam supports | X=365.5..440.5, Y=±259.5 rail web, Z=−33..0; rail stations 762.5 and 812.5 |
-| Rear wooden fence | 675.4 × 18 × 57 mm, X=-370..305.4 mm |
-| Two low boards | 193.2 × 18 × 45 mm, X=307.9..501.1 mm, top Z=18 |
-| Guide stops | 60 × 16 × 59 mm; right datum X=321.9 mm, upright 25 mm above wood |
+| Rear wooden fence | 800 × 18 × 65 mm, X=-419.5..380.5 mm |
+| Two low boards | 200 × 18 × 45 mm, X=415.3..615.3 mm, top Z=18 |
+| Guide stops | 67 × 16 × 59 mm; right datum X=436.3 mm, upright 25 mm above wood |
 | Bench dog | Grid column +4, row −3 at (304, −228, 18) mm |
 
 All four support-rail openings face outward. Each pair of long rails,
@@ -41,13 +41,13 @@ about Z to follow the rail intersection.
 | MA-02 | Guide length 800 → 820 → 800 mm. Only the guide Y extent changes. Its bottom remains at Z=36 mm; the installed dog stays at Z=18 mm; both boards retain their nominal thickness and volume; the worktop retains its 46 full cones, 16 half-cones, 16 sloping slot sides, cylindrical bores and slot throats. | Two saved parameters (guide_rail_length_mm and workpiece_thickness_mm); two guide-length edit transactions, independent geometry and full placement and clearance checks; no regeneration from Python. |
 | MA-03 | Long rails 1000 mm each, 40 complete openings each; two left rails of 259.5 mm, ten complete openings each. All rail Z bounds −27..0 mm. | Independent physical station enumeration, local cylindrical axes, analytical folded section area minus cut area × 1.25 mm, at each guide-length edit. |
 | MA-04 | Both corner brackets have bore stations 12.5/62.5 mm on each arm. Screw access R7 and screw bore R2.75 at (20,20) mm in each bracket local frame. | Check bracket bore axes, independent bracket volume 58804.356597 mm³ each and installation datums at each guide-length edit; check both round-hole stations. |
-| MA-05 | Original seven-body STEP retained; worktop, extension, guide and two long rails match their independent profiles (guide compared at its original and raised heights) except the approved five restored central worktop stations and top lead-ins on all 54 openings. Retain the former one-piece left rail as a historical profile observation. Installed dog has current approved logo and installed volume 11654.439532946024 mm³. | Pinned STEP and exact independent profile observations on current and reference geometry, analytical worktop layout, bevel and rail opening deltas and eleven logo rays. Reference profile checks use their existing 0.05 mm / mm³ acceptance. |
+| MA-05 | Original seven-body STEP retained; worktop, extension, guide and two long rails match their independent profiles (guide compared at its original and explicitly shifted/raised pose) except the approved five restored central worktop stations and top lead-ins on all 54 openings. Retain the former one-piece left rail as a historical profile observation. Installed dog has current approved logo and installed volume 11654.439532946024 mm³. | Pinned STEP and exact independent profile observations on current and reference geometry, analytical worktop layout, bevel and rail opening deltas and eleven logo rays. Reference profile checks use their existing 0.05 mm / mm³ acceptance. |
 | MA-07 | Two linked seam supports span the transition at X=402.5. | Check both physical frames, two M8 bore axes, two optional wood screw axes, independent volume and zero unintended overlap at each guide-length edit. |
 | MA-08 | Three wooden boards, seven M8 bolt/nut pairs, two lateral T-stops and M6 adjustable stop. | Independent closed-solid placement, volume and interference contracts at nominal and all five root edits. Each T-stop has three Ø4.5 mm through holes with Ø9 mm countersinks; see [wooden fence verification](wooden_fence.md). |
 | MA-09 | Left coupler supports both rails from below and seats against both outer back webs, with four peaked clearance holes. | Check bounds, analytical volume, 6 mm foot, 5 mm wall, rail underside and back-web datums, and 8.5/6.6 mm arc axes at each edit. |
-| MA-11 | Workpiece thickness 18 → 6 → 22 → 18 mm changes guide height only. | Check all 36 occurrence frames and envelopes, guide bottom Z=18+stock, stop and guide lateral datums, 294 mm² flush arm land, 127 mm² underside and 195.656854249 mm² top land, complete interference. |
-| MA-12 | Both handed stops and separate wooden parts retain Change 0204 geometry. | Independent standalone nominal envelopes and volumes, full fence assembly contract and stock-height check. The former steel cap and hook requirements are superseded, not relaxed. |
-| MA-06 | Stored Assembly review view separates all thirty-six occurrences without changing physical placements, volumes or BOM. | On the reopened document after restoring the nominal guide length, select the stored view, compare each displayed body envelope with the assembled envelope plus its exact offset, and verify physical transforms and BOM remain unchanged. Restore assembled in a finally block; verify original envelopes and complete interference. |
+| MA-11 | Workpiece thickness 18 → 6 → 22 → 18 mm changes guide height only. | Check all 36 occurrence frames and envelopes, guide bottom Z=18+stock, stop and guide lateral datums, 294 mm² flush arm land, 183 mm² underside and 293.656854249 mm² top land, complete interference. |
+| MA-12 | Both handed stops and separate wooden parts meet the updated Change 0225 geometry. | Independent standalone nominal envelopes and volumes, full fence assembly contract and stock-height check. The former steel cap and hook requirements are superseded, not relaxed. |
+| MA-06 | Stored Assembly review view separates all thirty-six occurrences without changing physical placements, volumes or BOM. | On the reopened document after restoring the nominal guide length, select the stored view, compare each displayed body envelope with the assembled envelope plus its exact offset, and verify physical transforms and BOM follow the updated layout below. Restore assembled in a finally block; verify original envelopes and complete interference. |
 
 The full independent [nominal YAML](model.expected.yml) gives the exact
 body envelopes, volumes, materials and poses. Materials and appearance
@@ -102,7 +102,7 @@ fit test. No physical motion of the installed dog is simulated.
 
 ## Current fence mounting and stop
 
-See [wooden fence verification](wooden_fence.md) for the independently specified finished guide stops. The straight boards attach to the steel rails, and the guide sits at the workpiece height rather than on the stops. The adjustable stop clamps the raised rear board with an M6 screw. The horizontal T-stop arms are flush with the low boards; only the upright projects above them. Actual screw length, fastening strength, guide support and physical blade clearance remain open.
+See [wooden fence verification](wooden_fence.md) for the independently specified finished guide stops. The straight boards attach to the steel rails, and the guide sits at the workpiece height rather than on the stops. The rear board has a Ø16 mm, 1 mm deep recess on the inner face, 37 mm from the left end and 13.5 mm above its bottom, to clear the existing corner insert. The board remains 800 × 18 × 65 mm; the independent volume removes π × 8² × 1 mm³. The adjustable stop clamps the 20 mm raised rear board with an M6 screw. The right face of a fully supported leftmost 40 mm stop lies at X=-379.5 mm, giving 1000 mm to the nominal cut datum X=620.5 mm. The cut datum is 5 mm beyond the steel rail ends and 5.2 mm beyond the low boards. These are geometric datums, not a measured blade path. The horizontal T-stop arms are flush with the low boards; only the upright projects above them. Actual screw length, fastening strength, guide support and physical blade clearance remain open.
 
 The previous steel fence, cap, saddles and M8 stop are superseded by Change 0224. Their complete design requirements and evidence remain at [the original revision](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/f7933e2e8fd523768b0aafe89740f2a3379dbe14/models/assemblies/simple_mft_assembly/verify/verification.md).
 
@@ -134,4 +134,4 @@ They are not current design requirements.
 
 ## Standalone targets
 
-The family contains the complete MFT, five subassemblies and sixteen part targets. Each has an independent nominal contract. The retained corner, insert, support and corner assembly checks and their immutable references remain unchanged. The new wooden boards, stop block, M6 screw and handed guide stops use the independent contracts transferred from Change 0204. The installed dog and purchased hardware are reference geometry. The complete assembly follows MA-01–MA-12 above.
+The family contains the complete MFT, five subassemblies and sixteen part targets. Each has an independent nominal contract. The retained corner, insert, support and corner assembly checks and their immutable references follow the updated layout below. The new wooden boards, stop block, M6 screw and handed guide stops use independent contracts from Changes 0204 and 0225. The installed dog and purchased hardware are reference geometry. The complete assembly follows MA-01–MA-12 above.

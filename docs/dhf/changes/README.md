@@ -220,11 +220,13 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0216](0216-fixed-mft-assembly-stock.md) | Keep the installed MFT worktop thickness fixed |
 | [0217](0217-busprint-product-inputs.md) | Expose only useful BusPrint document inputs |
 | [0218](0218-profile-aware-reference-reuse.md) | Reuse linked STEP comparisons after independent profile checks |
+| [0219](0219-individual-target-release.md) | Release a selected CAD part independently |
 | [0220](0220-guide-rail-square.md) | Self-clamping guide rail square |
 | [0221](0221-presentation-only-review.md) | Render model descriptions without repeating CAD work |
 | [0222](0222-configuration-snapshots.md) | Show named configurations in model images |
 | [0223](0223-ci-architecture-boundary-audit.md) | Audit CI and publication ownership before simplification |
 | [0224](0224-integrate-mft-fence-and-activate-square.md) | Integrate the wooden MFT fence and activate Guide Rail Square |
+| [0225](0225-mft-one-metre-cutting-range.md) | Practical timber dimensions and nominal one-metre cutting range |
 | [0226](0226-retire-inactive-branches.md) | Retire inactive working branches without losing commits |
 | [0227](0227-serialize-branch-cleanup.md) | Serialize branch cleanup writers |
 | [0228](0228-documentation-ownership.md) | Consolidate documentation ownership |

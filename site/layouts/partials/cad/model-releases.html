@@ -3,8 +3,17 @@
 {{ $index := hugo.Data.cad.release_index }}
 {{ with $index }}
   {{ $commit := .commit }}
-  {{ $releases := index .owners $owner }}
-  {{ with $releases }}
+  {{ $releases := index .owners $owner | default (slice) }}
+  {{ if and $variant (ne $variant $owner) }}
+    {{ $releases = $releases | append (index .owners $variant | default (slice)) }}
+  {{ end }}
+  {{ $visible := slice }}
+  {{ range $releases }}
+    {{ if or (and (not .scope) (eq .release_id $owner)) (and (eq .scope "target") $variant (eq .source_owner $owner) (index .variants $variant)) (and (eq .scope "family") (eq .source_owner $owner) (or (not $variant) (eq $variant $owner))) }}
+      {{ $visible = $visible | append . }}
+    {{ end }}
+  {{ end }}
+  {{ with $visible }}
     <section class="cad-panel cad-model-releases" data-cad-release-owner="{{ $owner }}">
       <h2 class="cad-section-title">Releases</h2>
       <p>Published model versions are independent of the current development files.</p>
@@ -13,7 +22,7 @@
         {{ $base := printf "https://github.com/%s" site.Params.cadSourceRepository }}
         {{ $tree := printf "%s/tree/%s/%s" $base $commit .path }}
         <div class="cad-section">
-          <h3 class="cad-section-subtitle">Version {{ .version }}</h3>
+          <h3 class="cad-section-subtitle">{{ if eq .scope "family" }}Family package {{ else }}Version {{ end }}{{ .version }}</h3>
           <div class="cad-links">
             <a href="{{ $tree }}">Release package</a>
             <a href="{{ $tree }}/source">Source</a>

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft audit; no implementation accepted |
+| Status | Architecture audit completed for review; implementation remains separate |
 | Author | ChatGPT, at maintainer request |
 | Decision | Inspect the existing architecture before changing it |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
@@ -16,7 +16,7 @@ The existing catalog uses one CAD pipeline and separate publication scopes. Some
 
 ## Objective and scope
 
-This is the read-only architecture review in the agreed delivery order: historical documentation, MFT, Guide Rail Square, architecture review, simplification, then performance measurement. The two prototype PRs are ready for review, not integrated. Their physical acceptance and permanent activation are separate decisions. This record makes no change to their geometry, preview availability, or activation.
+This is the read-only architecture review in the agreed delivery order: historical documentation, MFT, Guide Rail Square, architecture review, simplification, then performance measurement. At the original audit revision, the two prototype PRs were ready for review. The MFT and Guide Rail Square have since been integrated and verified; physical acceptance remains a separate decision. This record makes no change to their geometry, preview availability, or activation.
 
 Review the current workflow entrypoints, module ownership, input selection and publication handoffs. Record evidence of redundancy before proposing removal. Do not change implementation, dependency pins, verification limits, release granularity or worker scheduling in this audit. Preserve the existing work on independent part releases (#581).
 
@@ -102,6 +102,16 @@ Evidence: [modules/ci/src/cad_model_ci/workflow.py](https://github.com/brainboxe
 
 Disposition: the old fallback is a candidate for retirement after verifying the supported branch and recovery contracts. The all-lane bootstrap rule needs separate evaluation, not automatic deletion. Never merge EXP into DEV or MAIN.
 
+### A6 — Report-only work-branch selection falls back to full inventory
+
+The work-branch selector loads the root build request for the current branch. If that request does not match the branch, it returns the full inventory. It does not first classify an exact report-only PR delta. Permanent DEV selection is a separate path and already supports empty impact.
+
+Observed in [#621 candidate CI](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50527381736): five root Markdown paths, 791 software tests, 84 baseline CAD cases, 144.49 s CAD build and verification, 161.84 s total build pipeline. This is actual candidate work, not the presentation-only message emitted inside a unit-test fixture. The permanent DEV checks passed separately. The same issue was previously observed in #610. Track the correction in #259.
+
+Use the existing regular-file ancestry comparison and selection rules; do not extend the promotion proof exemption to arbitrary root Markdown or reuse a TEST result to authorize a merge. Prove the exact base and candidate source, the changed paths and modes, and absence of watched inputs. If history or classification is uncertain, retain full selection. A mixed report and code/model change, executable or symlink change, toolchain change, and a branch with an explicit request must retain their current applicable checks.
+
+Evidence: [work-branch selection](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/d3d992f93f2fd101c9ad546c3300b5feda89a26d/modules/ci/src/cad_model_ci/__main__.py), [input comparison](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/d3d992f93f2fd101c9ad546c3300b5feda89a26d/modules/build/src/cad_model_build/input_changes.py), [permanent impact selection](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/d3d992f93f2fd101c9ad546c3300b5feda89a26d/modules/ci/src/cad_model_ci/selection.py).
+
 ## 3. Boundaries that must not be collapsed
 
 Ordinary DEV creates publishable CAD output; independent DEV verification maintains its own qualified ancestor chain and retains immutable proof without publishing. Their overlapping CAD operations are not sufficient evidence that the two jobs are redundant. PR verification, MAIN promotion, stable reuse, release confirmation, generated output and trusted website writes likewise serve distinct purposes. Separate read-only candidate rendering from the writer that can modify gh-pages.
@@ -132,13 +142,24 @@ Out of scope: model edits, parameter or tolerance changes, changing release gran
 
 Rollback: use the normal source integration policy. Stop if publication identity, current preview, independent proof or existing refusal behavior changes. Do not compensate by relaxing model tolerances or skipping verification.
 
-## 6. Status and remaining audit work
+## 6. Audit conclusion and implementation boundaries
 
-First-pass static findings above are backed by actual source and recorded runs. No production code, verification policy or generated tree was changed. A complete source-reference scan and unique-test comparison have not been completed: a broad connector scan exceeded its per-call limit, so deletion candidates remain provisional. Continue in bounded source groups. No new benchmark was executed. External callers and the exact implementation design for impact separation are **[TO CONFIRM]** before simplification.
+The initial source findings were rechecked against the current DEV workflow and module entrypoints at `d3d992f93f2fd101c9ad546c3300b5feda89a26d`. All ten tracked workflow files were inspected, together with the relevant current publication and selection modules, their configuration and focused tests. No active workflow invokes the old TEST Python package or whole-site Pages writer. The live TEST lifecycle workflow remains necessary. The current CI module still watches the old TEST package configuration; removal therefore requires updating selection tests and ownership, not just deleting files.
 
-The product review gates remain separate; this audit does not approve their permanent activation or manufacture.
+| Finding | Audit disposition | Required before implementation acceptance |
+| --- | --- | --- |
+| A1 | Retire the earlier TEST Python policy, not the notifier | Move the three live lifecycle tests; update CI/Pages watch ownership and negative selection tests; compare exact attempt/artifact, authorization and preview-plan refusals. |
+| A2 | Retire the whole-site writer after equivalent safeguards are proved | The active writer stages into a clean temporary checkout and protects sibling scopes. The scope renderer rejects a dirty generated plan. A direct dirty renderer working-tree refusal is not established by the current renderer tests; retain or add that safeguard before deletion. |
+| A3 | Consolidate equivalent read-only rendering | Preserve release/license tests, exact candidate scope and artifact, TEST deferral and MAIN preview; prove these on the single retained route. |
+| A4 | Improve impact ownership after removing obsolete routes | Keep shared model inventory, downstream expansion, independent full verification and conservative unknown-input selection. |
+| A5 | Retire only the pre-cutover route when recovery policy permits | Current MAIN has the publisher. Keep valid permanent-scope checks and separately decide the all-lane bootstrap behavior. |
+| A6 | Correct report-only PR selection in #259 | Prove report-only positive case and mixed, unsafe, missing-history and explicit-request negative cases on the actual PR path. Do not remove permanent acceptance gates. |
 
-## 7. First test-purpose comparison
+The old missing-sibling test protects the entire-site contract; the replacement contract instead explicitly preserves siblings and checks the exact staged index. The old dirty-renderer safeguard concerns the rendering input, not a downloaded package; exact commit identity alone is not proof of clean source bytes. Current scope authorization and package tests cover the changed producer/artifact boundary. Existing selection tests still assert ownership by the old TEST module, and workflow tests still exercise the pre-cutover dispatch fallback. These are concrete prerequisites, not authorization to delete them.
+
+The audit is complete as a decision record for the next bounded implementation. It does not claim exhaustive third-party CLI caller discovery, assertion-by-assertion equivalence or measured performance improvement. The broad connector search did not return reliable code matches; direct reads established the workflow and relevant module paths only. Confirm remaining local/external callers and the identified safeguards in the implementation changes. No production source, test, generated artifact, dependency pin or verification limit was changed.
+
+## 7. Supporting test-purpose comparison
 
 The earlier TEST package's two test files have different purposes. Three tests in `test_policy.py` exercise the old completed-run resolver, old artifact and staging path. Current `scope_auth` tests cover exact run, current authorized review, artifact origin, producer job and absent or ambiguous package. Current `scope_review` calls the Build-owned `require_test_review` / `require_reused_review` functions. These are the active contracts against which the old assertions must be compared.
 
