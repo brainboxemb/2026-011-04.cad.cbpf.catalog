@@ -270,6 +270,8 @@ The live [repository plan](../../notes/plan.md) tracks remaining work. Closed im
 | Expose only useful BusPrint document inputs | [0217-busprint-product-inputs.md](0217-busprint-product-inputs.md) |
 | Reuse linked STEP comparisons after independent profile checks | [0218-profile-aware-reference-reuse.md](0218-profile-aware-reference-reuse.md) |
 
+| Self-clamping guide rail square | [0220-guide-rail-square.md](0220-guide-rail-square.md) |
+
 | Render model descriptions without repeating CAD work | [0221-presentation-only-review.md](0221-presentation-only-review.md) |
 
 | Show named configurations in model images | [0222-configuration-snapshots.md](0222-configuration-snapshots.md) |
