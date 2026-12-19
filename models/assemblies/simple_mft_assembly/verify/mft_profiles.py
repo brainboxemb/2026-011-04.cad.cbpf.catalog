@@ -35,12 +35,12 @@ def profiles():
 
 
 def verify_known_profile(backend, candidate, reference, expected_profiles, used,
-                         *, guide_lift_mm=0):
+                         *, guide_lift_mm=0, guide_shift_mm=0):
     actual, original = asdict(candidate), asdict(reference)
     actual_profiles = dict(expected_profiles)
-    if guide_lift_mm:
+    if guide_lift_mm or guide_shift_mm:
         actual_profiles["festool-guide"] = guide_expectation(
-            "festool", 800, x=321.9, z=18+guide_lift_mm)
+            "festool", 800, x=321.9+guide_shift_mm, z=18+guide_lift_mm)
     matches = [name for name, expected in actual_profiles.items()
                if matches_profile_bounds(actual, expected)]
     if not matches:

@@ -4,9 +4,9 @@ from enum import Enum
 from cbpf import *
 
 STRIP_THICKNESS_MM = 18
-PROJECTION_MM = 12
-GUIDE_STOP_LENGTH_MM = 60
-GUIDE_STOP_HEAD_WIDTH_MM = 16
+PROJECTION_MM = 20
+GUIDE_STOP_LENGTH_MM = 67
+GUIDE_STOP_HEAD_WIDTH_MM = 23
 GUIDE_STOP_PLATE_MM = 8
 GUIDE_STOP_HEAD_DEPTH_MM = 16
 GUIDE_STOP_DROP_MM = 34
@@ -20,7 +20,7 @@ GUIDE_STOP_END_LIP_WIDTH_MM = 2
 GUIDE_SCREW_DIAMETER_MM = 4.5
 GUIDE_SCREW_HEAD_MM = 9
 GUIDE_JOIN_OVERLAP_MM = 1
-LOW_BOARD_FIRST_BOLT_OFFSET_MM = 30
+LOW_BOARD_FIRST_BOLT_OFFSET_MM = 65
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
 M8_CLEARANCE_MM = 8.5
@@ -32,7 +32,7 @@ REAR_WALL_MM = 8
 STOP_CLEARANCE_MM = 0.5
 TOP_CLEARANCE_MM = 0.5
 CAP_MM = 5
-SCREW_AXIS_Z_MM = 6
+SCREW_AXIS_Z_MM = PROJECTION_MM / 2
 PILOT_DIAMETER_MM = 5.2
 
 
@@ -51,7 +51,7 @@ class GuideStopSide(Enum):
 class MFTWoodFenceStrip:
     """Straight-cut rectangular board with countersunk M8 holes."""
 
-    length_mm = 675.4
+    length_mm = 800
     worktop_thickness_mm = 18
     style = WoodStripStyle.FENCE
 
@@ -71,7 +71,7 @@ class MFTWoodFenceStrip:
 def mounting_stations(length_mm, style):
     """Keep the M8 nuts away from the existing corner and seam brackets."""
     if style is WoodStripStyle.FENCE:
-        return (-length_mm/2+92.5, 0, length_mm/2-92.5)
+        return (-length_mm/2+130, 0, length_mm/2-100)
     stations = (-length_mm/2+LOW_BOARD_FIRST_BOLT_OFFSET_MM, length_mm/2-20)
     if style is WoodStripStyle.BEARING_FRONT:
         return (-stations[1], -stations[0])
