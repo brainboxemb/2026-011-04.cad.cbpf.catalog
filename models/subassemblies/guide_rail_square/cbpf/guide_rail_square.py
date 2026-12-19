@@ -47,7 +47,7 @@ BASE_THICKNESS_MM = 12
 JAW_THICKNESS_MM = 12
 JAW_KEY_END_INSET_MM = 3
 JAW_KEY_LEAD_IN_MM = 1.5
-JAW_KEY_SIDE_CHAMFER_MM = 0.3
+JAW_KEY_SIDE_CHAMFER_MM = 0.25
 EDGE_CHAMFER_MM = 1
 
 # Recesses leave a continuous web with transverse and diagonal ribs.

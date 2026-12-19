@@ -285,3 +285,9 @@ publication (run 50468739093). All unrelated DEV files, the focused
 work request, reference rail, source credit and parked activation remain
 unchanged. No MFT integration or infrastructure work belongs to this
 change.
+
+### SolidCraft verification correction
+
+Run [50491769529](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50491769529) accepted the unchanged base, but the assembly and jaw failed during generation. SolidCraft reported a maximum fitting tangent-chain chamfer of 0.2887 mm at the nominal end-side transition. The independent 0.3 mm construction did not predict this backend limit. No CAD acceptance is claimed for that candidate.
+
+Use a 0.25 mm side chamfer, below the reported limit, with the same four selected vertical edges per key and the same tangent chain. The independent reconstruction was repeated at both widths. It produced closed valid keys, no added material and four local removal regions per key. Removal below the jaw is 0.5266620212187 mm³ per key at 80 mm width and 0.5261392962793 mm³ at 90 mm. The affected Y interval is approximately 0.250 mm at each end. Independent final jaw volumes are 88063.35294028967 and 102559.74513215047 mm³. Retain the 0.05 mm³ limit, all unchanged base, placement, sizing and reopen checks, and existing 1.5 mm lower lead-in. Only the provisional side-break dimension changes; no library change or extra mechanism. Verify the exact new candidate and its images before acceptance.
