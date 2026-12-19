@@ -9,6 +9,7 @@ import unittest
 import io
 from contextlib import redirect_stdout
 from unittest.mock import patch
+from types import SimpleNamespace
 
 from cad_model_build.config import load_project
 from cad_model_build.plan import plan_digest, resolve_plan
@@ -16,7 +17,7 @@ from cad_model_build.publish import _with_built_toolchain, PublishError
 from cad_model_build.release import GitSnapshot, ReleaseError, verify_package_files
 from cad_model_ci.items import discover_models, discover_modules
 from cad_model_ci.promotion import receipt
-from cad_model_ci.release import assemble_main_release
+from cad_model_ci.release import assemble_main_release, _release_owner
 from cad_model_ci.release_preview import prepare_preview
 from cad_model_ci.release_distribution import archive_package
 from cad_model_ci.release_publish import main as release_main, prepare_selected_release, publish_selected_release
@@ -78,6 +79,13 @@ class MainAssemblyReleaseTests(unittest.TestCase):
                 config += "artifacts: [stl]\n"
             if name == "assembly":
                 config += "watch: [models/basic/part/cbpf/model.py]\n"
+                config = config.replace("source: cbpf/model.py\n", "")
+                (owner / "cbpf/bracket.py").write_text("# A local assembly part\n")
+                (owner / "cbpf/insert.py").write_text("# Another local assembly part\n")
+                config += ("variants:\n"
+                           "  - {id: assembly, source: cbpf/model.py}\n"
+                           "  - {id: assembly-bracket, source: cbpf/bracket.py, artifacts: [stl]}\n"
+                           "  - {id: assembly-insert, source: cbpf/insert.py, artifacts: [stl]}\n")
             (owner / "ci.yml").write_text(config)
         module = self.repo / "modules/build"
         module.mkdir(parents=True)
@@ -176,7 +184,8 @@ class MainAssemblyReleaseTests(unittest.TestCase):
         package = self.assemble()
         manifest = json.loads((package / "manifest.json").read_text())
         self.assertEqual(manifest["source_owners"], ["assembly", "part", "rail"])
-        self.assertEqual(manifest["public_variants"], ["assembly"])
+        self.assertEqual(manifest["public_variants"],
+                         ["assembly", "assembly-bracket", "assembly-insert"])
         self.assertEqual(manifest["component_variants"], ["part", "rail"])
         self.assertEqual(manifest["internal_qualification_cases"], ["rail-private"])
         self.assertEqual(manifest["execution_dependencies"]["part"], ["rail"])
@@ -195,6 +204,67 @@ class MainAssemblyReleaseTests(unittest.TestCase):
         self.assertEqual(self.assemble(), package)
         self.assertEqual(self.git("show-ref"), refs)
         self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_independent_local_parts_keep_exact_source_without_sibling_outputs(self):
+        for target in ("assembly-bracket", "assembly-insert"):
+            with self.subTest(target=target):
+                package = self.assemble(owner_id=target, selection="target")
+                manifest = json.loads((package / "manifest.json").read_text())
+                self.assertEqual(package.parent.name, target)
+                self.assertEqual(manifest["owner"], target)
+                self.assertEqual(manifest["release_target"], target)
+                self.assertEqual(manifest["source_owner"], "assembly")
+                self.assertEqual(manifest["release_scope"], "target")
+                self.assertEqual(manifest["public_variants"], [target])
+                self.assertEqual(manifest["component_variants"], [])
+                self.assertEqual(manifest["source_owners"], ["assembly", "part", "rail"])
+                self.assertEqual({p.name for p in (package / "build/models").iterdir()}, {target})
+                self.assertTrue((package / "build/models" / target / "model.stl").is_file())
+                self.assertTrue((package / "source/models/basic/assembly/cbpf/model.py").is_file())
+                self.assertTrue((package / "evidence/qualification/models" /
+                                 target / "measurements.json").is_file())
+                self.assertEqual(self.assemble(owner_id=target, selection="target"), package)
+
+    def test_target_keeps_declared_generated_execution_inputs(self):
+        package = self.assemble(owner_id="part", selection="target")
+        manifest = json.loads((package / "manifest.json").read_text())
+        self.assertEqual(manifest["public_variants"], ["part"])
+        self.assertEqual(manifest["component_variants"], ["rail"])
+        self.assertFalse((package / "build/models/rail-private").exists())
+
+    def test_target_selector_refuses_unknown_private_and_parked(self):
+        public = SimpleNamespace(id="part", qualification_only=False)
+        private = SimpleNamespace(id="private", qualification_only=True)
+        owner = SimpleNamespace(id="family", process=True, variants=[public, private])
+        parked = SimpleNamespace(id="parked", process=False,
+                                 variants=[SimpleNamespace(id="parked-part", qualification_only=False)])
+        self.assertIs(_release_owner([owner, parked], "part", "target"), owner)
+        for key in ("family", "private", "parked-part", "unknown"):
+            with self.subTest(key=key), self.assertRaises(ReleaseError):
+                _release_owner([owner, parked], key, "target")
+        with self.assertRaises(ReleaseError):
+            _release_owner([owner, parked], "part", "invalid")
+
+    def test_two_sibling_releases_have_independent_versions_and_archives(self):
+        self.release_remote()
+        before = self.remote_refs()
+        first = self.publish_selected(owner_id="assembly-bracket", selection="target")
+        second = self.publish_selected(owner_id="assembly-insert", selection="target")
+        self.assertNotEqual(first, second)
+        after = self.remote_refs()
+        self.assertEqual(after.pop("refs/heads/release"), second)
+        self.assertEqual(after, before)
+        self.assertEqual(self.publish_selected(owner_id="assembly-bracket",
+                                              selection="target"), second)
+        for target, commit in (("assembly-bracket", first), ("assembly-insert", second)):
+            original, archive = archive_package(self.repo, target, "1.0.0", self.output)
+            self.assertEqual(original, commit)
+            self.assertEqual(archive.name, f"{target}-1.0.0.zip")
+            with ZipFile(archive) as result:
+                manifest = json.loads(result.read("manifest.json"))
+                self.assertEqual(manifest["public_variants"], [target])
+                self.assertEqual({p.split("/")[2] for p in result.namelist()
+                                  if p.startswith("build/models/")}, {target})
 
     def test_license_policy_is_copied_and_matches_exact_source(self):
         package = self.assemble()
@@ -286,7 +356,8 @@ class MainAssemblyReleaseTests(unittest.TestCase):
         selection = prepare_selected_release(**args)
         self.assertEqual(selection, {"source_sha": self.source,
                                      "build_sha": self.build,
-                                     "owner": "assembly", "version": "1.0.0"})
+                                     "owner": "assembly", "version": "1.0.0",
+                                     "selection": "family"})
         self.assertEqual(self.remote_refs(), before)
         cli = ["--repo", str(self.repo), "--expected-main", self.source,
                "--owner", "assembly", "--version", "1.0.0"]

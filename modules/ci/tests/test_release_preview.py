@@ -148,7 +148,7 @@ class PreviewWorkflowTests(unittest.TestCase):
     def test_preview_workflow_is_manual_owner_only_and_read_only(self):
         workflow = yaml.safe_load(Path(".github/workflows/release-preview.yml").read_text())
         self.assertEqual(set(workflow[True]), {"workflow_dispatch"})
-        self.assertEqual(set(workflow[True]["workflow_dispatch"]["inputs"]), {"model", "version"})
+        self.assertEqual(set(workflow[True]["workflow_dispatch"]["inputs"]), {"model", "version", "selection"})
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         self.assertEqual(set(workflow["jobs"]), {"preview"})
         job = workflow["jobs"]["preview"]
@@ -168,7 +168,9 @@ class PreviewWorkflowTests(unittest.TestCase):
         workflow = yaml.safe_load(Path(".github/workflows/release-model.yml").read_text())
         self.assertEqual(set(workflow[True]), {"workflow_dispatch"})
         inputs = workflow[True]["workflow_dispatch"]["inputs"]
-        self.assertEqual(set(inputs), {"model", "version", "confirm"})
+        self.assertEqual(set(inputs), {"model", "version", "confirm", "selection"})
+        self.assertEqual(inputs["selection"]["options"], ["target", "family"])
+        self.assertEqual(inputs["selection"]["default"], "target")
         self.assertEqual(inputs["confirm"]["type"], "boolean")
         self.assertFalse(inputs["confirm"]["default"])
         self.assertEqual(workflow["permissions"], {"contents": "read"})

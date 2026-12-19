@@ -220,6 +220,7 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0216](0216-fixed-mft-assembly-stock.md) | Keep the installed MFT worktop thickness fixed |
 | [0217](0217-busprint-product-inputs.md) | Expose only useful BusPrint document inputs |
 | [0218](0218-profile-aware-reference-reuse.md) | Reuse linked STEP comparisons after independent profile checks |
+| [0219](0219-individual-target-release.md) | Release a selected CAD part independently |
 | [0220](0220-guide-rail-square.md) | Self-clamping guide rail square |
 | [0221](0221-presentation-only-review.md) | Render model descriptions without repeating CAD work |
 | [0222](0222-configuration-snapshots.md) | Show named configurations in model images |

@@ -336,6 +336,13 @@ Implementation: [CI selection](https://github.com/brainboxemb/2026-011-04.cad.cb
 
 ### 3.8 Model release — preview, publication and distribution
 
+Release identity is the selected public target ID by default, not its source
+owner. A target package contains that target's original CAD output and any
+declared generated execution inputs. Source dependencies and full proof remain
+owner-based. An explicit family selection retains the complete family package
+without assigning separate versions to its parts. Package IDs and versions
+remain immutable; Pages shows individual releases on the matching target.
+
 ```mermaid
 flowchart TD
     A["Owner request on MAIN"] --> B["Exact MAIN and selected generated revision"]
