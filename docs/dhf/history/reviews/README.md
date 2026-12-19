@@ -1,6 +1,18 @@
 # Accepted delivery reviews
 
-One final review per accepted functional step (stepNNNN-topic.md) or infrastructure package (iNNN-topic.md). Write it only after required permanent acceptance; promotion and Pages are included when in scope. Report scope, evidence, exact revisions, chronology, measured and unknown durations, errors, decisions, rejected work and improvements. Working checkpoints remain in the issue/PR. The review is documentation-only; it is not a new step or snapshot.
+One final review per accepted functional step or infrastructure package. Record the result after the required permanent checks have passed. A green build establishes only the checks actually executed.
+
+## Review standard
+
+1. **Outcome and judgement:** explain the original problem, what changed, and whether the intended outcome was demonstrated. Separate a technical pass from design approval and performance success.
+2. **Evidence:** link the exact revision and CI run. State the actual model inventory and profile. Distinguish an explicit candidate test from a permanent gate that did not select that model.
+3. **Performance:** separate CAD build and verification, total build pipeline, CI job, publication and elapsed delivery times. State before/after scope and runner differences. Do not sum overlapping operations or infer active labor from workflow timestamps. Mark missing measurements as unknown.
+4. **Problems and corrective action:** identify actual failures, repeated work, avoided work and remaining risks. State a concrete follow-up and its acceptance evidence; do not describe an intention as a completed improvement.
+5. **Historical integrity:** preserve original requirements, exact run references, decisions and rejected experiments. Date later assessments explicitly. Do not change the original acceptance boundary or create a new step for a retrospective.
+
+The review correction dated 2026-12-19 reads the existing historical records and distinguishes their findings from later observations. It does not rerun or retrospectively certify all historical CI evidence. The open performance issue is [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10). The recorded goals in the development plan are below 90 s baseline and 240 s full CAD verification; they are not met by the latest full run. See i006 and step0027 for the current measured regression and MFT diagnosis. Review inventory at the correction base: 50 reports (44 functional, 6 infrastructure including the i003 follow-up). Steps 0045 onward and i005 are not present in this directory at that base; do not infer acceptance or invent missing reports.
+
+## Review index
 
 - [i001 — Catalog stabilization](i001-stabilization.md)
 - [i002 — Engineering quality and verification documentation](i002-engineering-quality.md)
