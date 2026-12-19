@@ -80,3 +80,7 @@ and 7 infrastructure records, including the i003 follow-up).
 - [step0046 — Star Knob Standard and Luxury](step0046-star-knob.md)
 - [step0047 — Acrylic Letter Clamp WIP delivery](step0047-acrylic-letter-clamp.md)
 - [step0048 — BusPrint mount and drill template](step0048-busprint-mount.md)
+
+## Corrective delivery follow-up
+
+- [Change 0224 — Wooden MFT fence and Guide Rail Square](change0224-mft-fence-and-guide-rail-square.md) — review of the integrated correction and its exact DEV evidence; no new milestone or snapshot assigned retrospectively.
