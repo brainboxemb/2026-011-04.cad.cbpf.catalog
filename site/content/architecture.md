@@ -361,6 +361,7 @@ This diagram covers changed-path selection after resolving the relevant baseline
 | [Build module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/ci.yml), impact: models | Matching modules and all active owners; shared execution or verification can affect every model. |
 | Other module, self | Matching module tests; explicit extra watches allowed. |
 | Model source/config | Matching active owner plus downstream consumers; geometry can change indirectly. |
+| Owner-local model.yml and page.md | Presentation only, unless a model explicitly declares a dependency on that file. Pages owns the presentation checks. |
 | Owner-local verify/ and recognized sidecars | Owner only; verification inputs are not geometry imports. Unknown owner files and explicit external watches stay conservative. |
 | Root docs and stale build.yml only | No automatic DEV CAD selection. Site changes select Pages tests. |
 
@@ -406,7 +407,7 @@ flowchart LR
     P --> G["Verified gh-pages scope"]
 ```
 
-Generated scopes contain complete public output, not a second registry. Incremental DEV retains unchanged active rows with their actual earlier build source. Qualification-only cases never appear as public rows. Pages uses exact plan source and generated revision with the matching branch's own renderer. Only the trusted MAIN publisher writes static scope files. A website-only change can render existing CAD output without SolidCraft. The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md) explains commands, publication constraints and report interpretation.
+Generated scopes contain complete public output, not a second registry. Incremental DEV retains unchanged active rows with their actual earlier build source. Qualification-only cases never appear as public rows. Pages uses exact plan source and generated revision with the matching branch's own renderer. Only the trusted MAIN publisher writes static scope files. A website-only change can render existing CAD output without SolidCraft. An isolated TEST description edit may reuse the original successful CAD artifact from the same review. The current review page must retain the actual earlier CAD source and run; uncertain evidence falls back to the requested build. The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md) explains commands, publication constraints and report interpretation.
 
 ## 7. Performance and verification rationale
 

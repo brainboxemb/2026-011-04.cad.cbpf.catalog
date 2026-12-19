@@ -1,3 +1,5 @@
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 import tempfile
 import subprocess
@@ -97,7 +99,11 @@ class ModelHistoryTests(unittest.TestCase):
             git(shallow, "fetch", "--depth=1", "--no-tags", "origin", renderer)
             git(shallow, "checkout", "--detach", renderer)
             self.assertEqual(git(shallow, "rev-parse", "--is-shallow-repository"), "true")
-            restore_source_history(shallow, renderer)
+            stdout, stderr = StringIO(), StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                restore_source_history(shallow, renderer)
+            self.assertEqual(stdout.getvalue(), "")
+            self.assertIn(f"Exact renderer ancestry: {renderer}", stderr.getvalue())
             self.assertEqual(git_lastmod(shallow, "box"), expected)
             self.assertEqual(git_head(shallow), renderer)
             self.assertEqual(git(shallow, "rev-parse", "--is-shallow-repository"), "false")

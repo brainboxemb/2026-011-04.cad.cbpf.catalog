@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 import re
 import subprocess
+import sys
 from time import perf_counter
 
 
@@ -65,7 +66,7 @@ def restore_source_history(repo: Path, renderer: str) -> None:
     if git_head(repo) != renderer:
         raise ModelHistoryError("renderer moved while restoring history")
     print(f"Exact renderer ancestry: {renderer}; {perf_counter()-started:.2f} s",
-          flush=True)
+          file=sys.stderr, flush=True)
 
 
 def git_lastmod(repo: Path, model_root: str) -> str:
