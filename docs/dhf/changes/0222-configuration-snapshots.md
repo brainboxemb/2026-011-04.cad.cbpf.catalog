@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed |
+| Status | Implemented; live TEST passed; permanent acceptance pending |
 | Author | ChatGPT, at maintainer request |
 | Decision | One assembly, several named configurations and images |
 | Issue | [#577](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/577), [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
@@ -60,3 +60,7 @@ Capturing the wrong active row would misrepresent the product. Require an initia
 - [ ] Live verification of configured position activation, capture and restoration.
 - [ ] Permanent acceptance of the infrastructure.
 - [ ] Camera-only regeneration remains separate.
+
+## Candidate results
+
+[PR #584](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/584) passed all 358 build module tests in run [50459745728](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50459745728). The first run failed because the mocked PNG signature contained literal escape characters; the fixture was corrected without changing production validation. The guide rail square integration trial [50459786638](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50459786638) passed 358 software tests and all three full CAD targets, including the two saved-model parameter edits and reopen checks. The exact TEST publication receipt identifies source 567699dfa94f8ce9419baeb8763126dacce3be73 and the same run. Its published plan contains one assembly, two parts and the declared Open configuration snapshot. The former four-target run took 21.41 s CAD / 38.22 s pipeline; the new three-target run took 19.75 s CAD / 33.80 s pipeline. Runner variation and different assembly capture work prevent attribution of the entire difference to the eliminated target. No geometry changes were made. Permanent integration and visual inspection remain open.
