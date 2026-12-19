@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Installed on MAIN; first live publication pending |
+| Status | Installed on MAIN; manual route superseded before live review |
 | Author | ChatGPT |
 | Tracking | [#439 (TEST activation)](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/439) |
 | Decision | Bonne requested activation on 12 December 2026. Recorded in issue #439; the original request is in the project conversation. |
@@ -10,35 +10,49 @@
 | Dependency | [#436 (MFT promotion)](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/436), completed before integration |
 | Integration | [#440 (DEV)](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/440), [#443 (MAIN)](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/443) |
 
-## Summary
+## Objective
 
-Enable TEST publication so an engineer can review an unfinished CAD model
-before merging its pull request (PR). The workflow reuses CAD files from
-a successful CI run. It updates the TEST website without rebuilding the
-models. Only the repository owner can request publication.
+Allow an engineer to inspect a selected unfinished DEV model on TEST without rebuilding CAD or merging its source.
 
-## Problem
+## Previous situation and problem
 
-The publication workflow already exists, but it was disabled. A successful
-model build produced downloadable files but could not update the TEST website.
-For example, the Star Knob is being developed one construction step at a time.
-The engineer needs to inspect each step without publishing it on DEV or MAIN.
+The existing publication workflow was disabled. Successful model builds produced artifacts but could not update the TEST site. Requiring DEV or MAIN merges for every design iteration was inappropriate.
 
-## Behaviour
+## Implemented changes
 
-| Before this change | After this change |
-| --- | --- |
-| CI produces a TEST artifact but cannot publish it. | The owner can publish an artifact from a successful PR run. |
-| TEST contains older published model output. | TEST contains the current DEV models plus the selected PR models. |
-| No user can start or rerun TEST publication. | Only the repository owner can do so from MAIN. |
-| PR verification does not publish. | Unchanged; publication requires a separate manual request. |
-| Pages builds the website from published files. | Unchanged; TEST publication requests Pages after a successful write. |
+Enable a separate owner-only manual MAIN dispatch of the existing trusted artifact publisher. It validates the exact current open DEV PR, successful run, attempt, source and artifact; stages regular files and overlays selected models on DEV in the historical rolling TEST scope. It rejects older reviews and preserves other scopes. Pages starts only after successful publication.
 
-Each new TEST publication replaces the previous review. The workflow retains
-the existing DEV models. It rejects older CI runs that would overwrite a newer
-review. MAIN, DEV and EXP remain separate output scopes.
+## Verification method
 
-## Requirements
+Use existing workflow and local Git tests for actor identity, PR/run/artifact validation, unsafe files, stale sources, review ordering, sibling scope preservation and Pages trigger. Verify normal permanent DEV, MAIN and Pages. The original live manual check was planned separately.
+
+## Verification results
+
+PR #440 passed 534 software tests and read-only Pages. Ordinary and independent DEV checks passed 54 cases each (121.38 s and 257.30 s total build pipeline). MAIN promotion, ordinary CI, Pages and deployment passed with 51 public variants. No actual manual TEST review was performed in this delivery.
+
+## Deviations and limitations
+
+The publication-only workflow edit triggered full catalog checks under the existing shared impact policy. This is unnecessary work, not a justification for skipping gates. The manual route was superseded by Changes 0151/0158 before the planned live manual review. Historical rolling TEST was later replaced by independent reviews.
+
+## Conclusion and acceptance
+
+Installed via [#440](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/440) and MAIN [#443](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/443) at `e44dfef2d9e7398a1840abab584f92ed1b49c87b`. Tests establish policy behavior, not a live manual publication. Two automatic live reviews were demonstrated later under 0158.
+
+## Remaining work
+
+Use the accepted successor rather than the historical manual command. The first-review design and original safeguards are retained for traceability.
+
+## Evidence
+
+Candidate [48961949628](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48961949628), Pages [48961949626](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48961949626). DEV [48963067979](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48963067979), [48963077077](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48963077077). Promotion [48964669330](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48964669330), [48964669337](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48964669337). MAIN [48965296057](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965296057), [48965514612](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965514612), [48965585081](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965585081). Issue #439.
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/cdea29ec70d18299150b60c861fcc1f4834fef63/docs/dhf/changes/0149-activate-test-publication.md) preserves the complete initial requirements, verification plan, detailed chronology and evidence. Selected integration PRs and workflow metadata were checked; historical detailed results are retained from their reports. No historical tests were rerun.
+
+## Original acceptance contract
+
+The original scope, requirements and verification expectations below are historical acceptance conditions, not current work instructions. Where a successor superseded a condition, the conclusion above identifies that decision.
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -61,13 +75,13 @@ For R8, the publisher orders reviews by CI run number and attempt. It also
 checks the run ID. Repeating the same attempt is a no-op only if its source
 and build plan match the recorded review.
 
-## Out of scope
+### Out of scope
 
 No changes to CAD geometry, toolchain versions, model acceptance criteria
 or the permanent build policy. No changes to EXP. No automatic publication
 from a PR. No new CAD build pipeline.
 
-## Verification
+### Verification
 
 The following checks use existing unit tests and local Git repositories.
 They do not require a second CAD build.
@@ -87,26 +101,7 @@ Test sources are in `modules/ci/tests/test_workflow.py`,
 `modules/ci/tests/test_workflows.py` and `modules/build/tests/test_publish.py`
 at the implementation commit of PR #440.
 
-### Results
-
-| Stage | Result | Evidence |
-| --- | --- | --- |
-| PR #440 | 534 software tests passed; read-only Pages check passed. | [CI 48961949628](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48961949628), [Pages 48961949626](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48961949626) |
-| Permanent DEV | Ordinary and independent CAD checks passed. | [CI 48963067979](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48963067979), [independent check 48963077077](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48963077077) |
-| Promotion #443 | CI and Pages passed. | [CI 48964669330](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48964669330), [Pages 48964669337](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48964669337) |
-| Permanent MAIN | CI, Pages and deployment passed; 51 public model variants. | [CI 48965296057](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965296057), [Pages 48965514612](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965514612), [deployment 48965585081](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965585081) |
-| Live TEST review | Not yet executed. | Owner dispatch required. |
-
-The full DEV checks were unnecessary for a publication-only change.
-The existing CI module treats every edit to its workflow as full catalog
-impact. It ran 54 CAD cases twice. The ordinary pipeline took 121.38 s;
-the independent check took 257.30 s. Issue #444 and draft PR #445 address
-this inefficiency separately. The existing required gates were not skipped.
-
-The automated tests prove the checked conditions and local Git behavior.
-They do not prove that the owner has successfully published a live TEST review.
-
-## Rollout
+### Rollout
 
 1. Complete MFT promotion #436.
 2. Integrate PR #440 with the repository's `/merge` command.
@@ -115,53 +110,7 @@ They do not prove that the owner has successfully published a live TEST review.
 5. The owner selects the first TEST review from the MAIN CI workflow.
 6. Verify the live TEST output and record the results.
 
-Steps 1–4 are complete. MAIN is
-`e44dfef2d9e7398a1840abab584f92ed1b49c87b`.
-
-### First live TEST review
-
-The Star Knob is still an unfinished model in draft PR #438.
-Its initial radial profile is 22 mm, giving a 44 mm diameter.
-The candidate model's `ci.yml` sets `process: true` so it can appear on TEST.
-The PR is not merged into DEV or MAIN.
-
-| Input | Value |
-| --- | --- |
-| Pull request | [#438](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/438) |
-| Source commit | `bf511b53be7cd3342b1a90062191c01874e083ab` |
-| Successful CI run | [48961996130](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48961996130) |
-| Attempt | 1 |
-| Artifact ID | 16611362528 |
-
-The repository owner runs the following command using their GitHub account:
-
-```bash
-gh workflow run ci.yml --ref main \
-  -f mode=publish-test \
-  -f review_pr=438 \
-  -f review_run=48961996130 \
-  -f review_attempt=1 \
-  -f source_sha=bf511b53be7cd3342b1a90062191c01874e083ab
-```
-
-The artifact must still be available and the PR head must remain unchanged.
-If either changes, use the new exact successful run instead.
-
-| Live check | Expected result |
-| --- | --- |
-| Published model count | 52 public variants: 51 existing DEV variants and Star Knob. |
-| Source and run | TEST plan records the selected commit, run, attempt and plan digest. |
-| Model files | STEP, STL and SolidCraft document links point to the recorded generated commit; files exist and are nonempty. An engineer opens the SolidCraft document to confirm it loads. |
-| Website | The Star Knob page displays the selected source and correct initial profile. Pages records the exact source and generated build revision. |
-| No second CAD build | Publication run downloads the selected artifact and does not start a CAD build. |
-| Other scopes | Compare the Git tree IDs of `main/`, `dev/` and `exp/` on the generated `build` branch immediately before and after the TEST write. All three must match. |
-
-The generated build commit before live publication was
-`4998136bffa5741c269feccd7546e508fc7156c1` when checked on 12 December.
-Recheck its scope trees immediately before dispatch; do not assume the branch
-has remained unchanged.
-
-## Risks and rollback
+### Risks and rollback
 
 | Risk | Control and recovery |
 | --- | --- |
@@ -176,11 +125,3 @@ To disable TEST publication, revert the activation through the normal DEV
 and MAIN merge process. Existing published TEST content remains until a new
 approved review replaces it. There is no verified automated procedure for
 restoring an older generated TEST snapshot. Do not force-push the build branch.
-
-## Open questions
-
-- [ ] The repository owner starts the first live TEST review.
-- [ ] Verify the model downloads, source and all three unchanged output scopes.
-- [ ] Confirm a recovery procedure if an older generated TEST snapshot must
-  be restored exactly, rather than replaced by a new review.
-- [ ] Complete the final delivery review after live acceptance.
