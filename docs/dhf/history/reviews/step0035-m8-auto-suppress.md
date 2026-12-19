@@ -1,13 +1,40 @@
 # Step0035 — M8 automatic pattern suppression
 
-Accepted on DEV on 2026-12-09; #305, Change 0062, PR #306.
+## Objective
 
-The reusable rail now uses the public linear sketch pattern with
-auto_suppress=True on the exclusive transverse cut. The initial length must
-accommodate the pattern (default 250 mm); the short entry explicitly sets
-50 mm afterward. Direct initial 50 mm construction is not a requirement.
-CBPF #803 was withdrawn after maintainer correction; no library change.
-The README and verification specification describe the same contract.
+Use the public automatic suppression mechanism for the short rail's transverse opening pattern.
+
+## Previous situation and problem
+
+The existing source used an explicit suppression switch. Direct construction at a length too short for the initial pattern was incorrectly treated as a requirement.
+
+## Implemented changes
+
+Enabled auto_suppress on the exclusive transverse sketch pattern. Retained a valid initial length of 250 mm and changed the short variant to 50 mm afterward. Updated the contract to reflect the agreed behavior.
+
+## Verification method
+
+Verified the standard and short rail, linked corner and consuming MFT with the existing independent opening, bend, volume and edit/reopen checks.
+
+## Verification results
+
+The final candidate passed in 66.20 s CAD / 80.19 s pipeline. The 50 mm rail had one round opening, one longitudinal slot, no transverse opening, four bends and volume 3951.400313430594 mm³ within existing limits. Standard and short rails passed 28 and two edits; linked corner three and Simple MFT four.
+
+## Deviations and limitations
+
+Repeated full qualification followed documentation updates and conflicts with a concurrently accepted clamp change. The original CBPF #803 request misinterpreted the agreed positive initial count and was withdrawn. Direct initial 50 mm construction was not demonstrated. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for automatic suppression under the stated initialization contract. No upstream change was required.
+
+## Remaining work
+
+Check public API semantics before opening a capability issue. Complete overlapping integrations before editing shared work requests and change indices. Keep the independent geometry and suppression identity checks.
+
+## Evidence
+
+Accepted on DEV on 2026-12-09; #305, Change 0062, PR #306.
 
 | Gate | Exact revision / run | Result |
 | --- | --- | --- |
@@ -18,23 +45,4 @@ The README and verification specification describe the same contract.
 | DEV impacted | 48340071108 | Passed; no model owners selected |
 | Cleanup | 48340054599 | Passed |
 
-Exact final head 41c6865415576c69b90c1e17f90a8097928816bd and
-DEV 619b93da2760d1a5ad6986e3aa0aba02d1db8f2d share tree
-e8ae7ef06518095cb43b970f58fc274a9d3eed47.
-CBPF S128 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-
-Final CAD build and verification 66.20 s, pipeline 80.19 s. Standalone
-28+2 edits, linked corner 3 edits (150→85→175→150, including suppressed
-reopen), Simple MFT 4 edits. The actual 50 mm folded rail has one round,
-one longitudinal and zero transverse openings, four bends, volume
-3951.400313430594 mm³ within existing limits. Independent checks and
-reference bytes unchanged. No activation or publication.
-
-The experiment PR opened 15:15:46 UTC; final CI checkout 15:39:53 and CAD
-finished 15:41:15; accepted squash 15:44:00. Elapsed events, not measured
-active labor. Repeated full qualification followed documentation updates
-and concurrent clamp acceptance/review conflicts on build.yml and the
-change index. Avoid that overlap by completing one integration before
-starting another affecting shared selection files. The initial issue #803
-misread the agreed S127 contract; the corrected acceptance intentionally
-requires positive initial count. No unsupported direct initialization claim.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0035-m8-auto-suppress.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

@@ -9,33 +9,47 @@
 | Base revision | `f2a8cf53978eebdc6f7997fc7a7e3fd5cce0fd8f` |
 | Dependencies | Existing full DEV evidence and MAIN reuse, Changes 0205 and 0213 |
 
-## Summary
+## Objective
 
-A website-only change currently requires another full CAD build during
-MAIN promotion. Allow earlier complete CAD evidence when Git and the
-existing dependency selection both prove that the edits are isolated
-to Pages and engineering documentation. Retain the promotion baseline
-and all software tests. Keep the existing MAIN output reuse safeguards.
+Avoid repeating full CAD verification for website-only MAIN promotions when complete earlier CAD evidence is still valid.
 
-## Problem
+## Previous situation and problem
 
-Promotion #564 changed three Pages publisher sources, two Pages tests
-and documentation. It changed no CAD model, CAD configuration or build
-module. Both permanent DEV checks selected 143 Pages tests and zero CAD
-cases. The promotion still ran 82 full CAD cases (300.39 s); permanent
-MAIN ran 82 baseline cases (175.79 s). The existing input comparison
-allowed only numbered change reports, their index and the work request.
+Promotion #564 changed three Pages sources, two Pages tests and documentation. Both permanent DEV checks ran 143 Pages tests and no CAD cases, but promotion ran all 82 full cases (300.39 s CAD) because the previous comparison admitted only change reports and the work request.
 
-## Behaviour
+## Implemented changes
 
-| Current | Proposed |
-| --- | --- |
-| Pages edits make earlier full evidence ineligible | A narrowly defined Pages edit may reuse complete earlier full evidence |
-| Full promotion when no exact full DEV evidence exists | Baseline plus validated prior full proof if the existing checks succeed |
-| Ordinary MAIN regenerates unchanged output | Existing complete-output reuse may retain the prior output if all checks succeed |
-| All module tests, exact source and immutable artifacts | Unchanged |
+Extended the existing Git input comparison to a narrow set of existing Pages Python and test files, site Markdown and engineering documentation. The target checkout must be clean; the normal impact selection must identify no CAD owners and only Pages or no module. Additions, deletions, unknown paths and explicit model watches refuse reuse. Existing full evidence, current promotion baseline, all software tests and runtime/output checks remain required.
 
-## Requirements
+## Verification method
+
+Reproduce the exact #564 path set in real Git fixtures. Test valid isolated edits and wrong checkout, dirty source, changed watch, layout, mode, executable or missing evidence. Run the existing promotion tests and all 82 cases for this infrastructure change.
+
+## Verification results
+
+The candidate passed 760 software tests and all 82 full cases (373.28 s CAD / 388.73 s pipeline). Ordinary DEV: 108.86 s CAD baseline. Independent DEV: 252.86 s CAD full. Promotion: 119.38 s CAD baseline. Permanent MAIN: 133.52 s CAD baseline. Both permanent scopes were published with unchanged sibling trees.
+
+## Deviations and limitations
+
+The promotion of this change reused exact full DEV evidence, not the new permitted earlier-source Pages proof. Real Git fixtures demonstrate the new comparison rules, but a live eligible prior-source promotion and its saving were not demonstrated by this record. The mounted repository can be read by model code, so external dependencies must be declared in model watches.
+
+## Conclusion and acceptance
+
+Accepted on DEV and MAIN via #568 and #569 for the tested conservative comparison. A production saving from the new prior-source reuse path remains unproved.
+
+## Remaining work
+
+Observe a naturally occurring eligible Pages-only promotion, verify exact earlier evidence and measure the actual work avoided. Do not introduce a broader exemption or manufacture a model change solely for timing.
+
+## Evidence
+
+Candidate [50291066212](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50291066212); Pages [50291066134](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50291066134). DEV `e1dc94999715b57d8dfcfbb730d3e076df344ecb`; ordinary [50292540507](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50292540507), independent [50292564477](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50292564477). Promotion [50293587480](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50293587480); MAIN `6b0b681fa064364f7f96224531fd2ce58c1c0bf6`, permanent [50294247258](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50294247258); renderer/writer/deploy [50294929180](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50294929180) / [50295040466](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295040466) / [50295108733](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295108733).
+
+[Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0215-pages-only-proof-reuse.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
+
+## Original acceptance contract
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -46,7 +60,8 @@ allowed only numbered change reports, their index and the work request.
 | R5 | Retain complete original full evidence, current promotion baseline, all software tests, the existing runtime and complete-output checks and exact source identities. |
 | R6 | Reproduce the actual #564 changed path set in real Git fixtures and test positive and negative impact decisions. Run the existing full CI and promotion tests before integration. |
 
-## Out of scope
+
+### Out of scope
 
 No new workflow, verification profile, receipt format, artifact
 retention rule or reduction of CAD tolerances. No generic exemption
@@ -55,33 +70,8 @@ No change to the pin or actual-image validation for skipping MAIN CAD.
 No claim of a measured production saving until a later eligible
 Pages-only promotion has been observed.
 
-## Design
 
-The CAD container imports the pinned Forge wheel and build module;
-the catalog imports model source from models/**/cbpf. The Pages module
-has self-only impact and consumes generated artifacts. The reviewed
-build entrypoint, plan, runtime, configuration, publication and
-verification path modules do not import the Pages publisher.
-The reviewed CI entrypoint, discovery, selection, runner and promotion
-modules likewise do not import it. The module test runner executes
-each test suite in its own subprocess.
-
-The full repository is mounted read-only in the CAD container, so
-the Python import path alone is not proof of arbitrary file access.
-Model owners must declare external dependencies in their existing
-watch lists. The new comparison checks those lists using the normal
-selection function. It rejects other source changes and unfamiliar
-layouts. This is a conservative repository contract for trusted
-source, not a sandbox against arbitrary Python.
-
-Use the current Git NUL-delimited raw diff validation. Admit only
-modifications of existing regular files in the exact path classes.
-For these new paths, discover the actual target project and run
-the existing changed_selection function. A clean target tree and
-zero affected CAD owners are additional conditions, not substitutes
-for the original complete evidence validator.
-
-## Verification
+### Verification
 
 | Covers | Method | Expected result |
 | --- | --- | --- |
@@ -91,16 +81,8 @@ for the original complete evidence validator.
 | R5 | Existing complete promotion bundle, prior source, current baseline and actual MAIN image/immutable generated tree tests | Original evidence retained; refusal/fallback behavior unchanged |
 | R6 | Full candidate CI; normal DEV and MAIN acceptance | All software tests and all 82 CAD cases pass for this CI module change |
 
-## Rollout
 
-1. Reserve this record before code changes.
-2. Extend the existing input comparison and its real Git tests.
-3. Check all existing promotion and CI tests.
-4. Keep this candidate separate until #567 completes its exact promotion.
-5. Integrate with full permanent acceptance. Measure the next actual
-   eligible Pages-only promotion without manufacturing a model change.
-
-## Risks and rollback
+### Risks and rollback
 
 A path not known to the input comparison continues to require the
 full gate. A missing, dirty or unexpected configuration cannot
@@ -109,46 +91,3 @@ the repository's declared watch contract; the full primary baseline
 still executes on the target source. Existing proof, runtime and
 generated tree validation remains mandatory. Revert through the normal
 merge process if the new path classes are not isolated.
-
-## Open questions
-
-- [x] Full candidate acceptance.
-- [x] Permanent DEV and MAIN acceptance.
-- [ ] Observe a naturally occurring eligible Pages-only promotion; no synthetic benchmark requested.
-
-## Candidate checkpoint
-
-PR #568 at `7e2acb13cd614a3dbf9f6cdd8cd84320ab1c5755` passed full CI
-50291066212: 760 software tests, including five new real-Git test
-methods, and all 82 full CAD cases. CAD elapsed time was 373.28 s and
-total pipeline time 388.73 s. Independent Pages 50291066134 passed.
-The normal merge-policy workflow integrated DEV
-`e1dc94999715b57d8dfcfbb730d3e076df344ecb` after the preceding MAIN
-promotion and deployment had passed. These times qualify the infrastructure implementation, not a measured
-saving from a subsequent Pages-only promotion.
-
-## Permanent acceptance
-
-| Gate | Run | Software tests | CAD cases | CAD time | Pipeline |
-| --- | --- | ---: | --- | ---: | ---: |
-| Ordinary DEV | 50292540507 | 760 | 82 baseline | 108.86 s | 123.27 s |
-| Independent DEV | 50292564477 | 760 | 82 full | 252.86 s | 268.67 s |
-| Promotion #569 | 50293587480 | 760 | 82 baseline | 119.38 s | 131.35 s |
-| Permanent MAIN | 50294247258 | 760 | 82 baseline | 133.52 s | 150.28 s |
-
-DEV build `9fd90d7bf49440f1aec450386c68edb0d3f8ace6`, renderer
-50293067863, writer 50293252062 and deployment 50293359233 passed.
-Promotion reused the exact independent full DEV receipt. The merge
-workflow integrated MAIN at `6b0b681fa064364f7f96224531fd2ce58c1c0bf6`.
-Permanent build `3cfc35d79484bb8b92929d6a0220ef4f18706573` is a direct
-child of the DEV build. Both DEV and EXP tree identities are unchanged.
-The retained qualification origin identifies run 50292564477, attempt 1,
-and its original source. Renderer 50294929180, trusted writer 50295040466
-and deployment 50295108733 passed. The MAIN receipt at
-`b6d714bac1863bc99c988747dae919211ce47864` matches the source and build.
-DEV, EXP and TEST website tree identities are unchanged.
-
-This promotion exercised exact full-proof reuse, not the new permitted
-prior-source Pages path. The real Git candidate tests establish its
-positive and negative input comparison behavior. Live prior-source
-reuse and its performance remain to be demonstrated.

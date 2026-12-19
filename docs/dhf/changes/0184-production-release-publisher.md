@@ -2,30 +2,56 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Local Git publisher qualified; integration pending; no production workflow enabled |
+| Status | Accepted on DEV and MAIN; append-only local Git publication tested |
 | Author | ChatGPT, at maintainer request |
 | Decision | Transfer the proven EXP publisher to stable model packages and test it with a private local Git remote |
 | Issue | [#492 — Model releases](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) |
 | Base revision | `d4369c723d7df7ede0beef248a27bf36e5fc34a5` |
 | Dependencies | Changes 0181–0183; permanent DEV acceptance of 0183 required before integration |
 
-## Summary
+## Objective
 
-A maintainer will eventually publish a numeric model version from verified MAIN files. The publisher must add the new package to a dedicated Git branch and preserve every existing release. This change tests the Git writer using local remotes only. No live production branch is created.
+Preserve each explicitly selected stable model version on a dedicated append-only release branch.
 
-## Problem
+## Previous situation and problem
 
-The current preview workflow produces an experimental ZIP. The release branch must persist independently of ordinary build output, retain old versions, and resist stale requests and concurrent publication.
+The preview archive was temporary and the EXP publisher targeted an experimental destination. Stable packages need durable history that survives normal builds and concurrent requests.
 
-## Behaviour
+## Implemented changes
 
-| Current | Intended |
-| --- | --- |
-| Preview ZIP only | Stable version package and append-only Git writer |
-| EXP-only publisher | Production destination restricted to `release` |
-| Manual license decision open | No live workflow or redistribution permission implied by code |
+The stable writer validates the numeric version and exact canonical MAIN package, checks freshness, and uses a separate Git index with one explicit non-forced push. An initial commit has no parent; subsequent versions append to the existing release tip. It checks all previous manifests and file hashes, rejects collisions and divergent writes, and makes an identical retry a no-op.
 
-## Requirements
+## Verification method
+
+Use real disposable bare Git remotes for first publication, subsequent version, identical retry, collision, modified old files, wrong destination, stale source/build, mirrored remote and concurrent tip movement. Check that the input checkout and sibling refs do not change.
+
+## Verification results
+
+The original candidate passed 337 build and 191 CI tests, including eight stable publisher tests. Its final CI passed. Shared planning changes caused a merge conflict, so #504 transferred the identical implementation onto the accepted DEV base. Refreshed CI and both permanent DEV gates passed.
+
+## Deviations and limitations
+
+All test writes were to local remotes. The initial #499 was closed without merging; no live production branch was created by this delivery. Repository rulesets were empty at inspection and classic branch protection was inaccessible (403); Git fast-forward protection is not a substitute for administrative access control.
+
+## Conclusion and acceptance
+
+Accepted via [#504](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/504) at DEV `e2918d3359779a3c38b61b4fc4858ed2be3652f2` and included in MAIN [#513](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/513). The tested writer preserves prior versions; the actual production workflow is Change 0186.
+
+## Remaining work
+
+Confirm administrative protection and actual model/version authorization before first production use.
+
+## Evidence
+
+[#499](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/499) candidate `56f54a63c077b170780243f317ca76b40ba1a1fa`: [49592788635](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49592788635), final [49593128900](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49593128900). Refreshed [49628083360](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49628083360); permanent [49628310399](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49628310399) and [49628333994](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49628333994).
+
+[Issue #492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) records the release work and historical acceptance reports. The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/921e7881c6377beb29d04d199b2a27bcfdbd0de0/docs/dhf/changes/0184-production-release-publisher.md) preserves the full chronology, original open questions and detailed evidence. Selected integration PRs and MAIN ancestry were checked during this retrospective; historical test results and timings are taken from the retained reports and issue records. No historical tests were rerun.
+
+## Original acceptance contract
+
+The original requirements, verification methods and delivery controls below are retained as the historical contract, not as a current work log.
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -35,11 +61,11 @@ The current preview workflow produces an experimental ZIP. The release branch mu
 | R4 | Retain all previous package trees. Refuse an existing different version, an unrelated release tree, a mirrored remote or concurrent ref movement. An identical request is a no-op. |
 | R5 | Leave the input checkout and all other remote refs unchanged. |
 
-## Out of scope
+### Out of scope
 
 Live production workflow, production branch creation on GitHub, approval of redistribution rights, ruleset administration, website integration, model and pin changes.
 
-## Verification
+### Verification
 
 | Check | Covers | Method | Expected result |
 | --- | --- | --- | --- |
@@ -48,27 +74,13 @@ Live production workflow, production branch creation on GitHub, approval of redi
 | Negative destinations | R4 | Unrelated release branch, mirror configuration, concurrent change simulation | No publication |
 | PR and DEV | R1–R5 | Existing build and CI module suites; permanent DEV catalog gates | All required checks pass |
 
-## Rollout
+### Rollout
 
 1. Transfer the reviewed EXP Git writer without its experimental request mechanism.
 2. Reuse the MAIN package and automatic identity validators. Test only with local remotes.
 3. Review exact PR and permanent DEV checks before acceptance.
 4. Decide authorization and branch rules before adding a workflow with write permission.
 
-## Risks and rollback
+### Risks and rollback
 
 Production writes are deliberately not wired to Actions. A normal push cannot overwrite a concurrent divergent release commit. Remote branch protection must separately block unauthorized manual writes and deletions. Revert the candidate through the normal source integration path if checks fail.
-
-## Open questions
-
-- [ ] Owner to confirm publication rights, release authorization and branch protection.
-- [ ] Decide whether approval selects a preview or resolves current MAIN again.
-- [ ] Production ZIP distribution and website index.
-
-## Evidence
-
-[PR #499](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/499), candidate `56f54a63c077b170780243f317ca76b40ba1a1fa`: [CI 49592788635](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49592788635) passed 337 build tests and 191 CI tests. Eight stable publisher tests cover a parentless initial release, append-only next version, identical retry, unchanged sibling refs and checkout, stale selected build and version refusal, a MAIN advance after assembly, version collision, unrelated release tree, tampered old file, mirrored origin and concurrent release ref movement. All remote writes in these tests target disposable local bare Git repositories. The internal stable publisher has no CLI entrypoint or Actions trigger.
-
-The writer validates existing release manifests and their file hashes before adding another package. It compares the new Git tree with the complete original tree plus the new package. Normal fast-forward protection rejects concurrent divergent writes. Branch protection remains necessary against unauthorized direct edits, manifest replacement, force-push or deletion; GitHub rulesets were empty and the integration could not read classic branch protection (403). The public repository has no GitHub-detected license. No rights or production authorization are inferred.
-
-The original candidate #499 passed its final PR CI 49593128900. Change 0183 permanent qualification 49592001201 also passed. Concurrent accepted model work #489 advanced DEV and introduced conflicts in shared planning files. Change 0185 (#503) records the approved dual license. This refreshed branch carries the identical tested code onto the new DEV base, preserving both changes. Exact refreshed PR qualification is required. Licensing is no longer a general release blocker; preserve third-party rights.

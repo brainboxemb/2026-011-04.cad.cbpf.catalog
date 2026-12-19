@@ -403,6 +403,8 @@ variants:
     snapshots:
       - name: exploded.png
         exploded_view: Assembly review
+      - name: open.png
+        configuration: Open
   - id: example-part
     source: cbpf/parts/part.py
     artifacts: [stl]
@@ -411,6 +413,12 @@ variants:
 
 This produces separate editable SC, STEP and PNG files for both targets,
 and an STL for the part without applying the assembly's exploded view to it.
+Use `configuration: Open` to capture a named configuration declared by the
+model's `configure()` call. The renderer activates the row, captures the image,
+and restores the original row. The saved model and exports remain in the
+original position. A configuration and exploded view cannot share a snapshot.
+Use a complete explicit camera or the default camera for configured images.
+An open or closed position does not need its own public variant.
 
 ## Distribute a published model release
 

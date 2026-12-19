@@ -5,9 +5,9 @@ Separate assembly owner for continued Simple MFT system development.
 ## Ownership
 
 - owner id: `simple-mft-assembly`;
-- catalog section: `advanced`;
+- catalog section: `assemblies`;
 - source: `cbpf/model.py`;
-- depends on `simple-mft`, `guide-rail`, `mounting-rail-m8`, `flex-bench-dog`, `mft-rail-corner-bracket` and `mft-rail-corner-insert`.
+- depends on `simple-mft`, `guide-rail`, `mounting-rail-m8`, `flex-bench-dog`, assembly-local corner parts.
 
 The perforated worktop geometry remains owned exclusively by
 `models/components/simple_mft`. The plain right-hand extension plank is an
@@ -76,4 +76,8 @@ The dog therefore keeps its own 20 mm insertion depth below the top surface and
 Two corner brackets and two inserts are installed at the left intersections.
 The upper bracket has independent X-arm bolt centres at 31.5 and 56.5 mm to
 match the final transverse slot and round hole in the 519 mm cross rail.
-Both original C-profile orientations and the original seven bodies remain.
+Both original C-profile orientations remain.
+
+## Wooden fence
+
+The approved wooden fence replaces the earlier steel fence, cap and saddles. Three boards bolt to the existing rails; two printed guide stops locate the saw guide laterally. All fence geometry, subassemblies and distinct targets are owned here. See [verification](verify/verification.md) and [the wooden fence requirements](verify/wooden_fence.md).

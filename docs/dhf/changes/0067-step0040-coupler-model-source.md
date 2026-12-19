@@ -1,5 +1,51 @@
 # Change 0067 — Coupler model imports and Corner contour
 
+| Field | Value |
+| --- | --- |
+| Status | Accepted on DEV (historical scope) |
+
+## Objective
+
+Clarify coupler and frame imports and correct invalid parametric corner tangent geometry.
+
+## Previous situation and problem
+
+Historical Small/Large contours inherited negative tangent lengths from the original OpenSCAD/SolidCraft design. Public rounded paths exposed invalid domains. Short imports and physical contour names were also needed.
+
+## Implemented changes
+
+Accepted short imports separately. Following the maintainer's design decision, bounded inner radii by actual arm spans and neighboring outer radii with a provisional 0.25 mm straight tangent margin; retained outer radii. Applied public Path2D radii to Center, Edge and both Corner hands. Edge uses a complete symmetric path rather than a half-profile mirror seam. Independently replayed the corrected original design before updating affected edit expectations. Removed temporary test hooks; retained standalone replay utility.
+
+## Verification method
+
+Ran four plain and four historical patterned size members with independent original-source replays for all 24 edit states. Medium nominal references unchanged. Then ran exact full coupler/frame inventory and reconciled frame imports.
+
+## Verification results
+
+Plain and patterned replay states passed after correcting the Center replay's constrained rectangle coordinates. Import PR #319: 15 cases/21 edits, 102.75 s CAD / 117.95 s pipeline. Radius PR #320: 15/21, 101.18 / 118.40 s. Frame import PR #321: 8/11, 88.33 / 105.55 s. Permanent gates passed.
+
+## Deviations and limitations
+
+Initial radius experiment failed Small on both Corner hands; initial Edge mirrored path failed Small, and a Center independent replay used stale corner coordinates. Those failures were resolved in the accepted discrete states. Continuous ranges and manufacturing fit are unproved. The 0.25 mm margin is an implementation choice recorded in #12, not a public input. Different scopes/runners do not establish a performance trend.
+
+## Conclusion and acceptance
+
+Accepted through [#319](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/319), [#320](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/320), [#321](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/321); final frame import revision `562b0c9bb5ae7b56e29ef4762b31f0d064f31eeb`. The approved radius correction changes affected Small/Large design expectations; it is not merely a geometry-preserving refactor.
+
+## Remaining work
+
+Keep original independent references and corrected replay inputs separate from candidate measurements; settle numeric rail-entry selections independently.
+
+## Evidence
+
+Historical runs: [48347709402](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48347709402), [48347987724](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48347987724), [48352264623](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48352264623), [48352627995](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48352627995), [48353256852](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48353256852), [48353980793](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48353980793), [48354452407](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48354452407), [48362932854](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48362932854), [48363714192](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48363714192), [48363736577](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48363736577). See the [accepted delivery review](../history/reviews/step0040-coupler-model-source.md) for the gate table.
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/8c896090da7876c2401c515df70f167c853807d3/docs/dhf/changes/0067-step0040-coupler-model-source.md) preserves the complete original decisions, requirements, detailed measurements and evidence. Integration status was checked against the historical PRs. Historical results were taken from retained records; no historical tests were rerun.
+
+## Original acceptance contract
+
+The following initial scope and requirements are retained as historical conditions, not new implementation instructions. The review above identifies later accepted or rejected decisions.
+
 Step0040; #318, #133; related #11 and #12. Base DEV ab3d2577, CBPF S128.
 
 Use the existing execution.import_paths (models/**/cbpf), unique reusable
@@ -15,31 +61,3 @@ existing radii. #12 documents negative tangent lengths in Small/Large:
 a radius correction would change the design and needs independent approval.
 Do not merge a failing radius experiment or replace independent references.
 No new generic CAD API, runtime path configuration, activation or publication.
-
-Implemented import and naming candidate using existing configured roots. Corner rounded profile uses descriptive dimensions; existing exact arcs retained for separate radius diagnostic. Full qualification pending.
-
-## Separate diagnostic (not an acceptance candidate)
-
-Exact 6d7f075 / 48347987724 failed both handed Corner variants at Medium → Small: the native Rounded Corner stock sketch would flip. Current candidate uses the historical #12 provisional 0.25 mm straight tangent margin after the neighboring outer radius. Expected inner radii 8.8734375 / 10 / 8.395 mm at Small/Medium/Large. No changed expectations or references. Reconcile with accepted short imports at 8085e671; measure whether legacy geometry still matches. Do not merge this diagnostic.
-
-## Maintainer correction
-
-The invalid tangent domain is a model defect. Correct it using associative cadmath bounds and public native Path2D radii; do not preserve reversed tangent segments for the sake of old Small/Large volume records. The existing Corner candidate now expresses the minimum arm span explicitly, retains the provisional 0.25 mm straight segment and the unchanged outer radius. The retained independent replay has an opt-in corrected-radius mode using its original numeric source expressions and operations; run into a separate output directory, compare corrected design and original Medium, and only then update affected edit expectations. Historical source, STEP and tolerances are unchanged. This replay mode is implemented but not yet executed. Center and Edge require their corresponding native contour/radius corrections in subsequent bounded changes (#12).
-
-## Original OpenSCAD design and remaining models
-
-Read 2026-006-01.cad.HUB75-display-frame at 4c1673680011f374993ca424d66b5b29c062a28e, v1.2/cad/project_components/_lib/coupler_profile.scad, coupler_plus_profile_2d. It defines separate ir/or limits but omits subtracting the neighboring convex radius from the available arm span, just like the retained SolidCraft expressions. The defect is inherited from modeling, not from CBPF. The shared minimum tangent margin is 0.25 mm (proposed in #12), not a public parameter. Center and Edge now use the same geometric principle and native Path2D radius elements, with their own physical span expressions. The Center guide uses the same corrected radius as the base; its genuine non-quarter-circle tangent tip geometry remains explicit. Edge reference replay point check still checks the explicit wedge and clearance arcs; native blank verification replaces its former manual-arc inventory check. No candidate volume is used as an oracle. Existing expected values remain unchanged until the independent corrected-source replay.
-
-One-time focused design qualification: temporarily select the four standard size-edit variants and add model-owned verification hooks for independent original-source replays. Nominal expectations unchanged; no old Small/Large volume assertions are rewritten in this diagnostic. Compare native edits with corrected source measurements; log exact independent values. Restore the complete owner inventory and full verification and remove the temporary hooks before integration. No runtime, workflow or generic test infrastructure change.
-
-Focused run 48352264623 at 2223392e independently replayed all twelve size states. Both Corner hands and Center passed all three geometry edits; Center's old native-command count correctly rejected the new 3 fillets. Edge half-profile with mirror still rejected Small despite a positive tangent span. Use the same complete declarative twelve-corner path as Corner for Edge, with symmetric symbolic coordinates and no mirror seam. No radius or shape change; native operation witnesses are deliberately updated for the construction change. Repeat focused validation before adopting independent measured values.
-
-Focused plain run 48352627995 at 442f66f7 passed all four standard members and 12 native edits, with independent original-source replays for all twelve size states. Medium is unchanged. Before restoring the declared full selection, run the same one-time focused qualification on the four historical patterned standalone size contracts, reusing their retained mark/hole replay. This avoids leaving stale Small/Large expectations behind. No change to public variant inventory will be integrated.
-
-Focused patterned run 48353256852 at a51f616a passed Edge and both Corner variants (nine edits); their independent revised volumes are recorded. Center's independent replay (not the model) initially failed the Small mark-profile count: its original rectangle corners 2 and 4 are solved by horizontal/vertical constraints, while the first replay incorrectly reused their Medium stored coordinates. Reconstruct those two corners from the actual opposite fixed corners and rerun Center alone. Medium independent patterned geometry already matched.
-
-Focused Center patterned run 48353980793 at 1869633c passed 3 native edits; independent corrected Small = 6610.99371798616 mm³. Total one-time corrected-design evidence: four plain and four patterned size members, 24 independent native edits with separately replayed physical geometry. All Medium expectations match. Restored original ci.yml and full 15-case build selection, removed all temporary verification hooks, retained the independent replay as a standalone model-owned utility. Existing fixed numerical tolerances, nominal STEP blobs and publication policy unchanged. Exact final full CI pending.
-
-## Finish the frame import graph
-
-Reuse unique short module names and public CBPF wildcard imports for frame tube, Free clamps and display/mechanical frame. Full prior frame-import candidate 48349269924 passed 8 cases at 48802927. Reconciled with accepted radius correction #320 at 16faa15b; rerun exact combined consumer source. No geometry change.
