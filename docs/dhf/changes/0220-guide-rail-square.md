@@ -196,3 +196,21 @@ The maintainer identified source-style defects and clarified that no Festool rai
 Scope: model-local source, presentation, reference provenance and corresponding occurrence label in the existing verification. No geometry change, new public input, pin change, new framework or permanent activation. Read the shared Python style, AGENTS.md, both mandatory authoring skills, the catalog plan and development policy, and CBPF S159 model-authoring guide. Relevant API: rounded Polygon2D, Path2D, principal plane placement, applied linear pattern, solid intersection, two-section Loft and configuration. The existing profile operations use the public API; no missing capability is established by this review. Keep the exact existing limits. Rollback by reverting the model-local source and metadata changes together. Physical fit and strength remain open.
 
 The source title and channel were confirmed using the public oEmbed response: “3d 90 degree rail guide”, USSA: Woodworking+3D Printing, @ussadesign ([retrieval](https://github.com/brainboxemb/tool.image.downloader.PRV/actions/runs/50465728672)). Credit the channel by name and link on the page and thumbnail caption. The response identifies the video publisher, not necessarily the rights holder. Record the retained thumbnail provenance in reference/README.md.
+
+## Revision 18 — make the useful fitting dimensions editable
+
+The maintainer noted that the saved model only exposes jaw travel. Introduce a small set of shared, associative design inputs. The assembly and both standalone part entry points must use the same defaults and pass the actual parameters to the owning components. Changing a dimension must update dependent geometry, not only an input label or the Python-generated initial shape.
+
+| Input | Default | Design intent |
+| --- | ---: | --- |
+| width_mm | 80 | Common dimension along the rail, from the square datum to the rear edge. |
+| jaw_width_mm | 86 | Width of the jaw across the rail; base overhang and guide centre follow it. |
+| guide_spacing_mm | 38 | Centre-to-centre distance of the two dovetails; both parts share their stations. |
+| rail_channel_offset_mm | 50.063 | Distance from the reference rail edge to the inner bearing wall. |
+| rail_slot_width_mm | 8.428 | Measured slot opening; the locator neck and bearing width follow it. |
+| dovetail_clearance_mm | 0.35 | Horizontal flank clearance per side, applied to the female grooves. |
+| slide_travel_mm | 0 | Existing assembly-only position, with Closed and Open rows. |
+
+Keep the original nominal geometry, plate thicknesses, 3 degree guide angle, rib section and pitch, rail profile, material and existing acceptance limits. Derive recess count using cadmath.floor((width_mm - 20)/10)+1, centre the existing applied feature pattern on the changing width, derive diagonal geometry with cadmath.atan and dimensionless cadmath.sqrt. No Python numeric conversion of user input. Derive the locator lands and base edge from the locator geometry. The rail itself is the fixed nominal reference profile, not a simulator of every rail: changes to its channel inputs require measurement of the actual rail, and its displayed fit is only illustrative at non-reference values. Do not claim arbitrary input combinations are valid. Keep the requested additional end-side chamfer separate from this geometry-preserving parameter refactor.
+
+Verification: preserve nominal bounds and analytical volumes. Assembly and each part must accept actual saved-document edits to width=90, jaw_width=90, guide_spacing=40, then restore nominal. Independent cross-sectional integration, using the existing rounded recess profile and union of finite diagonal strips, gives base 178465.51013605 mm³ and jaw 102560.79741074 mm³ in that state; base bounds [-94,-90,-12] to [100,0,7.8], jaw [-89.75,-90,-5] to [0.25,0,12.25]. Rail origin Y=60, bounds Y=-90..210. Eight recesses per span. In the standalone base also edit offset=51.063, slot width=7.928, clearance=0.40 in that state: expected base volume 178350.97812054 mm³ and right edge X=100.5. Restore all defaults. The unchanged nominal analytic calculation reproduces both original expected volumes. Retain the existing slide travel and reopen checks. Do not accept a parameter declaration without geometry-changing edit evidence. The additional chamfer and physical fit are open.
