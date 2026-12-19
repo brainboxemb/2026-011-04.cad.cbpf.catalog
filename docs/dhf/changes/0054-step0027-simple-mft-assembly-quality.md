@@ -2,7 +2,53 @@
 
 Step0027, #284.
 
+| Field | Value |
+| --- | --- |
+| Status | Accepted on DEV (historical scope) |
+
 ## Objective
+
+Clarify assembly installation and verify actual installed geometry after each root edit.
+
+## Previous situation and problem
+
+Original specification overstated edited placement and interference coverage; physical groups and datums were difficult to follow.
+
+## Implemented changes
+
+Grouped installation into five methods with named datums, rail-owned dimensions and explicit fixed worktop instance dimensions. Preserved eleven bodies and linked definitions. Added complete edited frame, envelope and interference checks to the original four root edits. Clarified 40/40/21 rail openings and historical 17-opening delta.
+
+## Verification method
+
+Checked independent original profiles, volumes, bores, logo, nominal/reopen and four edited states; retained immutable seven-body STEP. Compared source-only and final candidates.
+
+## Verification results
+
+Source-only passed four edits in 64.17 s CAD / 75.97 s pipeline; final passed expanded coverage in 51.97 / 65.41 s. STEP import 6.86 / 5.23 s; interference calls increased from two to six (1.88 / 4.02 s). Exact final tree merged; permanent gates passed with no automatic CAD owner.
+
+## Deviations and limitations
+
+Coverage gap discovered after first run required second full candidate. Different runners and changed test inventory prevent causal performance comparison. Individual edited states were not reopened. No manufacturing or physical fit proof.
+
+## Conclusion and acceptance
+
+Accepted on DEV at `0dcfa839844ee9fa31f2f3d749f5a65d998f7a1d` through [PR #285](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/285). Source and actual edited coverage improved; no controlled speedup.
+
+## Remaining work
+
+Review repeated fixed-component verification and historical STEP cost against independent requirements. Later geometry/presentation and current performance observations belong to separate reviews.
+
+## Evidence
+
+Historical runs: [48313864462](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48313864462), [48314313135](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48314313135), [48314675656](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48314675656), [48314693016](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48314693016). See the [accepted delivery review](../history/reviews/step0027-simple-mft-assembly-quality.md) for the detailed gate table.
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/b2437a0fca83d9dcddab47ef646480becc3dd70a/docs/dhf/changes/0054-step0027-simple-mft-assembly-quality.md) preserves the complete original decisions, requirements and evidence. Results above are drawn from that record and the accepted delivery review. No historical tests were rerun.
+
+## Original acceptance contract
+
+The following historical scope and requirements are retained; they are not new implementation instructions.
+
+### Objective
 
 Make the assembly read as the installation of a work surface, guide, rails,
 corner fittings and bench dog. Name the placement datums, reuse rail-owned
@@ -10,7 +56,7 @@ section dimensions and make the worktop layout explicit at its instance.
 Correct obsolete length-driven rail documentation and review verification
 cost without weakening the physical acceptance.
 
-## Scope and acceptance
+### Scope and acceptance
 
 - Preserve 11 closed bodies, two root inputs, all occurrence names,
   exact nominal and edited poses, material, linked rail/insert definitions,
@@ -25,17 +71,7 @@ cost without weakening the physical acceptance.
 - Review per-operation cost; avoid duplicated verification only when the
   same independent design evidence is preserved.
 
-## Checkpoints
+### Checkpoints
 
 Source and contract review; source/documentation refactor; full qualification;
 policy integration, permanent gates and retrospective.
-
-## Status
-
-Reserved on DEV 604053679c58f45f57b3a60130a3ed37788d0797; accepted S128.
-
-Candidate: source split into five installation methods, shared rail-section constants, explicit fixed worktop instance dimensions and bracket foot dimension. Named support, guide and corner datums preserve accepted poses. Documentation now states 40/40/21 actual openings and the 17-opening historical delta; guide X=414 is its center, not its local origin. Existing independent expectations and tests are unchanged. Full qualification pending.
-
-Verification review: the old specification claimed exact YAML poses and no unintended interference at all four edited states, but the edit probe only checked stable ownership and selected dimensions/bores/volumes. Keep all existing tests and add direct edited-frame and envelope checks using the independent nominal contract, plus complete native interference after each of the four existing transactions. No new parameter transaction or duplicated geometry observation for frame/envelope checks. Refactor the owner test into work surface, rails and corner-fit helpers. Correct the specification to distinguish nominal/reopen material/appearance from edited-state evidence. A second full run is required for this newly identified coverage gap; the first source-only run remains separate evidence rather than a speed benchmark.
-
-Accepted via #285. Final full 48314313135 at 207d171b34398ba8c6fcb5002d1090e9ae458178 passed. Merged DEV 0dcfa839844ee9fa31f2f3d749f5a65d998f7a1d has the identical tree. Permanent primary 48314675656, qualification 48314693016 and cleanup 48314679995 passed. See [final review](../history/reviews/step0027-simple-mft-assembly-quality.md).
