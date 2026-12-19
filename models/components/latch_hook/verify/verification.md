@@ -52,5 +52,5 @@ or use clearance rays. No moving latch assembly or load claim.
 
 - [Independent source and STEP](../reference/README.md)
 - [Design background](../README.md)
-- [Verification guide](../../../../docs/verification.md)
+- [Verification guide](../../../../docs/dhf/architecture/verification.md)
 - [Historical qualification](../../../../docs/dhf/history/design/models/components/latch_hook/qualification.md)

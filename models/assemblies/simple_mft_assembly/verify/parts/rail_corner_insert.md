@@ -31,7 +31,7 @@ body and feature heights, not fixed distances.
 | MI-05 | Both actual assemblies retain the insert placement, body geometry and linked definition behavior. | Existing independent consumer fit, geometry and native edit checks. |
 
 The exact expected values and limits are in
-[model.expected.yml](model.expected.yml).
+[rail_corner_insert.expected.yml](rail_corner_insert.expected.yml).
 
 ## Independent volume calculation
 
@@ -51,8 +51,8 @@ state separately.
 
 ## Reference and limitations
 
-[Original independent STEP](../reference/README.md),
-[historical verification](../../../../docs/dhf/history/design/models/components/mft_rail_corner_insert/verification.md)
-and [verification guide](../../../../docs/verification.md).
+[Original independent STEP](../../reference/parts/rail_corner_insert/README.md),
+[historical verification](../../../../../docs/dhf/history/design/models/components/mft_rail_corner_insert/verification.md)
+and [verification guide](../../../../../docs/dhf/architecture/verification.md).
 The native checks establish the modeled interfaces, not the physical
 clip force, fatigue or manufactured tolerances.

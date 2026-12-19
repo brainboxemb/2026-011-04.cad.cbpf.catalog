@@ -21,6 +21,9 @@ class PolicyTests(unittest.TestCase):
         self.assertFalse(is_temporary("main", CONFIG))
         self.assertFalse(is_temporary("dev", CONFIG))
         self.assertFalse(is_temporary("exp", CONFIG))
+        broad = CleanupConfig("main", "dev", ("b", "gh"))
+        self.assertFalse(is_temporary("build", broad))
+        self.assertFalse(is_temporary("gh-pages", broad))
 
     def test_allowed_prefix_is_temporary(self):
         self.assertTrue(is_temporary("issue/11-cleanup", CONFIG))

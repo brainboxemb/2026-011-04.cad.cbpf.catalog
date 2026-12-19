@@ -1,0 +1,26 @@
+# Independent analytical volumes and bounds; see verification.md.
+tolerance_mm: 0.01
+tolerance_mm3: 0.05
+unordered_bodies: true
+bodies:
+  - closed: true
+    minimum: [-85.907007868729,-80,-5]
+    maximum: [0.092992131271,0,12.25]
+    volume_mm3: 88063.35294028967
+parameters:
+  width_mm: {unit: mm, value: 80}
+  jaw_width_mm: {unit: mm, value: 86}
+  guide_spacing_mm: {unit: mm, value: 38}
+edits:
+  - changes: {width_mm: 90, jaw_width_mm: 90, guide_spacing_mm: 40}
+    bodies:
+      - closed: true
+        minimum: [-89.907007868729,-90,-5]
+        maximum: [0.092992131271,0,12.25]
+        volume_mm3: 102559.74513215047
+  - changes: {width_mm: 80, jaw_width_mm: 86, guide_spacing_mm: 38}
+    bodies:
+      - closed: true
+        minimum: [-85.907007868729,-80,-5]
+        maximum: [0.092992131271,0,12.25]
+        volume_mm3: 88063.35294028967

@@ -138,7 +138,7 @@ suppression, elastic preload or other tube sizes are qualified here.
 ## References
 
 - [Independent reference inventory](../reference/README.md)
-- [Verification guide](../../../../docs/verification.md)
+- [Verification guide](../../../../docs/dhf/architecture/verification.md)
 - [Historical qualification](../../../../docs/dhf/history/design/models/components/hub75_frame_coupler/qualification.md)
 - [Center](../../../../docs/dhf/history/design/models/components/hub75_frame_coupler/center/verification.md) and [STL history](../../../../docs/dhf/history/design/models/components/hub75_frame_coupler/center/stl-verification.md)
 - [Edge](../../../../docs/dhf/history/design/models/components/hub75_frame_coupler/edge/verification.md) and [Corner](../../../../docs/dhf/history/design/models/components/hub75_frame_coupler/corner/verification.md)

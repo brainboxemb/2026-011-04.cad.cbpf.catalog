@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from cad_model_branch_cleanup.github import GitHubClient, GitHubError, delete_with_lease
+from cad_model_branch_cleanup.github import GitHubClient, GitHubError, archive_with_lease, delete_with_lease
 
 
 class InventoryTests(unittest.TestCase):
@@ -53,6 +53,58 @@ class GitLeaseTests(unittest.TestCase):
             self.assertEqual(self.git(remote, "rev-parse", "refs/heads/issue/work"), new)
             delete_with_lease(repo, "issue/work", new)
             self.assertEqual(self.git(remote, "for-each-ref", "refs/heads/issue/work"), "")
+
+    def test_archive_atomic_and_restorable_from_shallow_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            remote, repo, runner = root / "remote.git", root / "repo", root / "runner"
+            self.git(root, "init", "--bare", str(remote))
+            self.git(root, "init", "-b", "main", str(repo))
+            self.git(repo, "config", "user.name", "Test")
+            self.git(repo, "config", "user.email", "test@example.invalid")
+            self.git(repo, "remote", "add", "origin", remote.as_uri())
+            self.git(repo, "commit", "--allow-empty", "-m", "base")
+            base = self.git(repo, "rev-parse", "HEAD")
+            self.git(repo, "push", "origin", "main")
+            self.git(repo, "checkout", "-b", "issue/rejected")
+            (repo / "unique.txt").write_text("unmerged work")
+            self.git(repo, "add", "unique.txt")
+            self.git(repo, "commit", "-m", "unique")
+            old = self.git(repo, "rev-parse", "HEAD")
+            self.git(repo, "push", "origin", "issue/rejected")
+            self.git(root, "clone", "--depth=1", "-b", "main", remote.as_uri(), str(runner))
+            self.git(repo, "commit", "--allow-empty", "-m", "advanced")
+            new = self.git(repo, "rev-parse", "HEAD")
+            self.git(repo, "push", "origin", "issue/rejected")
+            with self.assertRaises(GitHubError):
+                archive_with_lease(runner, "issue/rejected", old)
+            self.assertEqual(self.git(remote, "rev-parse", "refs/heads/issue/rejected"), new)
+            tag = f"archive/branches/issue/rejected/{new}"
+            self.git(repo, "push", "origin", f"{base}:refs/tags/{tag}")
+            with self.assertRaises(GitHubError):
+                archive_with_lease(runner, "issue/rejected", new)
+            self.assertEqual(self.git(remote, "rev-parse", "refs/heads/issue/rejected"), new)
+            self.assertEqual(self.git(remote, "rev-parse", f"refs/tags/{tag}"), base)
+            self.git(repo, "push", "origin", f":refs/tags/{tag}")
+
+            # Move the branch after the archive fetch, before the atomic push.
+            real_run = subprocess.run
+            def race(cmd, **kwargs):
+                if "push" in cmd and "--atomic" in cmd:
+                    self.git(repo, "commit", "--allow-empty", "-m", "race")
+                    self.git(repo, "push", "origin", "issue/rejected")
+                return real_run(cmd, **kwargs)
+            with patch("cad_model_branch_cleanup.github.subprocess.run", side_effect=race):
+                with self.assertRaises(GitHubError):
+                    archive_with_lease(runner, "issue/rejected", new)
+            latest = self.git(repo, "rev-parse", "HEAD")
+            self.assertEqual(self.git(remote, "rev-parse", "refs/heads/issue/rejected"), latest)
+            self.assertEqual(self.git(remote, "for-each-ref", f"refs/tags/{tag}"), "")
+            tag = archive_with_lease(runner, "issue/rejected", latest)
+            self.assertEqual(self.git(remote, "rev-parse", f"refs/tags/{tag}"), latest)
+            self.assertEqual(self.git(remote, "for-each-ref", "refs/heads/issue/rejected"), "")
+            self.assertEqual(self.git(remote, "show", f"{tag}:unique.txt"), "unmerged work")
+            self.assertEqual(self.git(remote, "rev-parse", f"{tag}~3"), base)
 
 
 if __name__ == "__main__":

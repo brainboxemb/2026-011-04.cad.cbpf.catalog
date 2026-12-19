@@ -92,5 +92,5 @@ fatigue, physical fit or fabricated-part tolerance is established.
 
 - [Independent source and STEP](../reference/README.md)
 - [Design background](../README.md)
-- [Verification guide](../../../../docs/verification.md)
+- [Verification guide](../../../../docs/dhf/architecture/verification.md)
 - [Historical qualification](../../../../docs/dhf/history/design/models/components/latch/qualification.md)

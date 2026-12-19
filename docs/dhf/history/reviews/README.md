@@ -12,15 +12,7 @@ remaining work, and evidence. Related sections may be combined. Keep the
 original historical records accessible through immutable Git links. Do not
 substitute commit hashes or execution logs for an explanation.
 
-The retrospective correction reads the original records and distinguishes
-later observations from original acceptance. It does not rerun or certify
-all historical CI evidence. The inventory at the correction base contains
-50 reports (44 functional, 6 infrastructure including the i003 follow-up).
-The correction has now reconstructed the missing i005 and Steps 0045–0048
-from accepted Change records and exact integration evidence. The two historical
-Step0044 uses are kept separately by Change number (0071 and 0135); no original
-identifier was reassigned. The index contains 56 reports (49 functional records
-and 7 infrastructure records, including the i003 follow-up).
+The original records remain available at immutable Git revisions. The retrospective inventory and limitations are recorded in the numbered changes.
 
 ## Review index
 
@@ -80,3 +72,8 @@ and 7 infrastructure records, including the i003 follow-up).
 - [step0046 — Star Knob Standard and Luxury](step0046-star-knob.md)
 - [step0047 — Acrylic Letter Clamp WIP delivery](step0047-acrylic-letter-clamp.md)
 - [step0048 — BusPrint mount and drill template](step0048-busprint-mount.md)
+
+## Corrective delivery follow-up
+
+- [Change 0224 — Wooden MFT fence and Guide Rail Square](change0224-mft-fence-and-guide-rail-square.md) — review of the integrated correction and its exact DEV evidence; no new milestone or snapshot assigned retrospectively.
+- [Changes 0228–0229 — Documentation consolidation](change0228-0229-documentation-cleanup.md) — accepted documentation ownership and model link checks; no new milestone.

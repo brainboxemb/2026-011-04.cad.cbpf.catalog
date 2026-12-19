@@ -18,10 +18,11 @@ class CleanupConfig:
     development: str
     temporary_prefixes: tuple[str, ...]
     experimental: str = "exp"
+    generated: tuple[str, ...] = ("build", "gh-pages")
 
     @property
     def permanent(self) -> frozenset[str]:
-        return frozenset({self.stable, self.development, self.experimental})
+        return frozenset({self.stable, self.development, self.experimental, *self.generated})
 
 
 def load_config(repo: Path) -> CleanupConfig:
@@ -51,9 +52,17 @@ def load_config(repo: Path) -> CleanupConfig:
         or not all(isinstance(value, str) and value for value in prefixes)
     ):
         raise CleanupConfigError(f"temporary_prefixes must be a non-empty list: {path}")
+    generated = data.get("generated", {})
+    if not isinstance(generated, dict):
+        raise CleanupConfigError(f"generated must be a mapping: {path}")
+    generated_names = (generated.get("build_branch", "build"),
+                       generated.get("pages_branch", "gh-pages"))
+    if not all(isinstance(name, str) and name for name in generated_names):
+        raise CleanupConfigError(f"invalid generated branch names: {path}")
     return CleanupConfig(
         stable,
         development,
         tuple(prefixes),
         experimental,
+        generated_names,
     )

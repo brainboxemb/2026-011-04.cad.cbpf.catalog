@@ -1,4 +1,4 @@
-## A compact MFT with a full-width fence
+## A compact MFT with a wooden fence
 
 The aim is to turn the perforated MFT top into a one-metre work surface for positioning and cutting sheet material. The rear fence provides a straight reference edge, and an adjustable stop makes repeated positioning possible.
 
@@ -8,31 +8,21 @@ A 195 mm extension sits alongside the original 805 mm worktop. Two standard stee
 
 The left side uses two identical short rail sections so the standard hole pattern can be retained. A printed coupler supports both sections from below, just like the corner brackets, without obstructing the channel. Two further printed brackets support the joint between the worktop and its extension.
 
-### Fence and sliding stop
+### Wooden fence and sliding stop
 
-The rear fence is made from a standard one-metre M8 rail, resting directly on the MDF. Three printed hooks attach it to the rear support rail. The front lip remains free for a sliding stop, which clamps using an ordinary M8 square nut and thumb screw.
-
-### Low end beneath the saw guide
-
-The last 200 mm of the fence is lowered from 18 mm to 6 mm. A printed PETG cap covers the cut steel edges and continues the reference face at a height of 8 mm. The cap extends 50 mm into the full-height profile and is held with double-sided tape. A wide, short bracket on the outside of the rear rail supports the lowered steel face without covering the cap.
-
-The fence ends just inside the right edge of the saw guide, rather than extending into the intended cutting area. In this concept, that requires a left overhang of approximately 96 mm.
+A 675.4 mm raised rear board and two 193.2 mm low boards bolt to the existing steel rails. The printed sliding stop clamps the rear board using an M6 screw. Two handed T-stops locate the guide laterally at the low boards. The horizontal arms finish flush with the wood; the upright ends extend 25 mm above it. The workpiece sets the guide height.
 
 | Key dimension | Value |
 | --- | ---: |
 | Work surface | 1000 × 555 × 18 mm |
-| Steel rail section | 27 × 18 mm |
-| Rear fence | 1000 mm |
-| Full-height / low section | 800 / 200 mm |
-| Finished low section height | 8 mm |
-| Printed cap | 250 mm, including 50 mm insertion |
+| Rear board | 675.4 × 18 × 57 mm |
+| Low boards | 193.2 × 18 × 45 mm each |
+| Guide stop | 60 × 16 × 59 mm |
 
 ### Prototype status
 
-The guide is shown raised for clearance review. The nominal 5 mm setback from its right edge is not a verified blade clearance. Before cutting, confirm the actual blade path and depth, keep all fasteners outside that envelope, and check workpiece support and resistance of the three hook connections to longitudinal slip. Print fit and fastening strength also remain to be tested.
-
-The detailed parts list, assembly sequence and hardware choices are retained with the model source in `verify/prototype-notes.md`; independent geometry requirements remain in `verify/verification.md`.
+Check real screw length, retention, guide alignment, workpiece support and blade clearance before use. CAD verification is not a physical fit or strength test.
 
 ### Individual models
 
-The complete MFT, corner and stop subassemblies and all distinct parts share this model family. Select a part for its editable SolidCraft, STEP and STL files. Generic worktop, rail, guide and dog definitions are reused at the exact installed sizes. Steel and installed-dog meshes are references, not instructions to print those parts.
+The complete MFT, work surface, support frame, corner, wooden fence, stop and distinct parts share this model family. Select the printed parts for STL files. Purchased hardware, guide and installed dog represent reference geometry.
