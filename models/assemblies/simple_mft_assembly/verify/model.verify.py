@@ -36,12 +36,13 @@ def test_native_assembly_edits(model: NativeModelProbe) -> None:
         _check_left_corners(state)
         _check_seam_supports(state)
         _check_clearance(model)
+    _check_stock_height_preserves_lateral_guide_stops(model)
     _check_hierarchy(model)
     _check_exploded_view(model)
     _check_original_reference(model)
 
 
-def test_stock_height_preserves_lateral_guide_stops(model):
+def _check_stock_height_preserves_lateral_guide_stops(model):
     heights = (6, 22, 18)
     # Independent finished-solid reconstruction, recorded in Change 0204.
     volume = 17163.596793233
@@ -235,7 +236,7 @@ def _check_exploded_view(model):
 
 def _check_edited_placements(state, contract, length, stock=18):
     """Check all physical frames and envelopes after each guide edit."""
-    # Only the guide changes length. All other nominal envelopes stay fixed.
+    # Only the guide changes length or height. All other nominal envelopes stay fixed.
     nominal_guide = contract["parameters"]["guide_rail_length_mm"]["value"]
     length_delta = length - nominal_guide
     tolerance = contract["tolerance_mm"]

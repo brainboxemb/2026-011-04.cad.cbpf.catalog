@@ -28,9 +28,9 @@ Current development priorities:
 
 - #10: Change 0221 is integrated on DEV and MAIN; the live Star Knob review avoided repeated CAD and software tests (91 s to 41 s CI). The complete overall performance objective remains open. Review functional impact selection and equivalent full-catalog benchmarks. The latest full DEV sample (50465242820) took 399.61 s CAD, 413.00 s pipeline and 492 s workflow elapsed; the same revision's baseline took 171.74 s CAD. See Changes 0211, 0218, 0221 and 0222.
 
-- #577 / Changes 0220 and 0222: named configuration images are implemented and accepted on DEV; MAIN promotion of infrastructure remains to be confirmed. Guide Rail Square PR #579 remains a draft review. Its latest three-target CAD build and TEST publication passed; reconcile the DEV conflict, finish the requested end-side chamfers and review code and image composition. Physical fit remains untested; no permanent activation.
+- #577 / Changes 0220, 0222 and 0224: #579 integrated the three-target Guide Rail Square but left it parked. Change 0224 activates the accepted model and checks exact permanent delivery; physical fit remains open.
 
-- #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.
+- #535 / Changes 0204 and 0224: #537 integrated the wooden fence under a temporary parked owner, leaving the old active MFT unchanged. Change 0224 replaces the fence in the established MFT owner, removes the review owner and checks exact permanent delivery. Physical fit and clearance remain open.
 
 - #488 / #501: the MFT concept is published on DEV and MAIN (Changes 0178, 0192–0193). Remaining physical work is fit, fastening, longitudinal fence retention and actual blade clearance. CBPF #413 retains the separate true post-fold trim capability request. No manufacturing approval.
 
