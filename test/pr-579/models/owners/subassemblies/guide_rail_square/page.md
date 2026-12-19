@@ -1,7 +1,5 @@
 ## Design inspiration
 
-The screw-free sliding mechanism was inspired by a YouTube Short showing a similar guide rail square. We used that idea as the starting point for our own parametric CAD implementation, with dimensions, rail fit and reinforcement developed for this project.
+The idea came from a [YouTube Short](https://www.youtube.com/shorts/_HkDPWZQisI) showing a guide rail square that locks into place with a sliding jaw. The same principle is used here, with a new parametric CAD design tailored to the Festool rail and 3D printing.
 
-Design reference: [Original YouTube Short](https://www.youtube.com/shorts/_HkDPWZQisI). The creator has not yet been independently verified. No commercial version or design license for that specific mechanism has been found so far. This is not a confirmation that third-party rights do not exist.
-
-Credit for the original concept belongs to its creator. Our catalog license applies only to contributions for which we hold the necessary rights. The prototype is under review; its source and any applicable third-party rights must be resolved before an accepted release.
+No matching commercial version or explicit design license has been identified. The original concept and video remain credited to their creator; the catalog license covers only our own design contributions. Third-party rights have not been independently cleared.

@@ -6,43 +6,48 @@ section: subassemblies
 group: mft
 priority: 45
 title: Guide Rail Square
-tagline: Align a Festool guide rail at 90 degrees
+tagline: Tool-free alignment for square cuts
 description: >
-  A guide rail square for making square cuts with a Festool guide rail.
-  Slide it onto the end of the rail and push the sliding jaw to grip the rail
-  without screws or tools. Place the square against the edge of the workpiece
-  to align the rail at 90 degrees.
-  This design is still in development and has not been tested in print.
-  Use the usual rail clamps when cutting.
+  Position a Festool guide rail at a right angle to the edge of your workpiece
+  without measuring or marking a 90° line. Slide the square onto the end of
+  the rail and push the jaw into place. It grips the rail without screws or
+  tools. The base and jaw can be 3D printed separately.
+
+  This is an untested prototype. Check the fit and squareness before use,
+  and secure the rail with its usual clamps when cutting.
 source_files: [cbpf/guide_rail_square.py]
 parameters: Jaw travel (mm), with Open and Closed configurations
 variants:
   guide-rail-square:
     title: Guide Rail Square
-    tagline: Ready to align the rail
+    tagline: One square, open and closed positions
     extra_views:
-      title: Fit and design reference
+      title: How it works
       items:
         - kind: asset
           src: youtube-_hkdpwzqisi-w320.webp
           href: https://www.youtube.com/shorts/_HkDPWZQisI
           alt: Thumbnail of the original YouTube Short
-          caption: Original design inspiration — watch on YouTube
+          caption: The original idea — watch the YouTube Short
         - kind: build
           src: top.png
           alt: Top view of rail square
-          caption: The square aligns the rail with the workpiece edge
+          caption: The square provides a 90° reference against the workpiece edge
         - kind: build
           src: exploded.png
           alt: Exploded rail square
-          caption: Base, sliding jaw and reference rail
+          caption: The two printed parts and the guide rail
         - kind: build
           src: open.png
           alt: Guide rail square with the jaw open
-          caption: Open position for fitting or removal
+          caption: Open the jaw to fit or remove the square
   guide-rail-square-base:
     title: Guide Rail Square Base
-    tagline: Reinforced base that fits into the rail
+    tagline: The fixed reference against the workpiece
+    description: >
+      The base fits into the underside channel of the Festool rail and
+      provides the square edge that rests against the workpiece. Its
+      underside is reinforced with ribs.
     extra_views:
       title: Underside
       items:
@@ -52,7 +57,12 @@ variants:
           caption: Ribs on the underside
   guide-rail-square-jaw:
     title: Guide Rail Square Sliding Jaw
-    tagline: Sliding jaw that grips the rail
+    tagline: Tool-free grip on the rail
+    description: >
+      The jaw slides along two slightly angled guides, gripping the rail
+      as it moves into place. The rounded guide profiles and beveled ends
+      are designed for easy fitting. Reinforcement is hidden underneath,
+      leaving a flat upper surface.
     extra_views:
       title: Underside
       items:
