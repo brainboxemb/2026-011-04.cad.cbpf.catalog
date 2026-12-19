@@ -11,6 +11,7 @@ import subprocess
 from .config import load_build, load_project
 from .history import require_exact_history
 from cad_model_build.plan import source_sha
+from cad_model_build.test_preview import REUSE, require_reused_review
 
 
 def permanent_branches(project):
@@ -72,7 +73,13 @@ def test_output(repo: Path, branch: str) -> dict[str, str]:
     plan = rolling_source(repo / project.output_root / "test/build-plan.json", project)
     if plan["exists"] != "true":
         raise ValueError("Requested rolling test candidate was not built")
-    if plan["source_ref"] != branch or plan["source_sha"] != source_sha(repo):
+    if plan["source_ref"] != branch:
+        raise ValueError("Rolling test candidate does not match the checked-out source branch")
+    scope = repo / project.output_root / "test"
+    if (scope / REUSE).is_file():
+        original = json.loads((scope / "build-plan.json").read_text(encoding="utf-8"))
+        require_reused_review(repo, scope, original, source_sha(repo))
+    elif plan["source_sha"] != source_sha(repo):
         raise ValueError("Rolling test candidate does not match the checked-out source")
     return {"enabled": "true"}
 

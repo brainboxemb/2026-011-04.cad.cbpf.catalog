@@ -78,6 +78,29 @@ class ReviewProducerTests(unittest.TestCase):
         self.assertFalse((self.target / "models/new/private.txt").exists())
         self.assertEqual(plan["review_run"], self.run)
 
+    def test_reuse_keeps_original_geometry_source_and_current_review_source(self):
+        args = self.args()
+        for result in args["results"].values():
+            result.update(build_status="passed", verification_status="passed")
+        origin = {"source_sha": "b" * 40, "review": 579,
+                  "run": {"id": 8, "number": 18, "attempt": 1}}
+        plan = prepare_review(**args, reuse=origin, renderer="d" * 40)
+        self.assertEqual(plan["source_sha"], "d" * 40)
+        self.assertEqual(plan["review_run"], self.run)
+        for row in plan["models"]:
+            self.assertEqual(row["built_source_sha"], "b" * 40)
+            self.assertEqual(row["review"]["source_sha"], "d" * 40)
+            self.assertEqual(row["review"]["preview"], "reused")
+            self.assertEqual(row["review"]["reused_from"], origin)
+            self.assertEqual((self.target / row["native"]["sc"]).read_text(), "b" + row["id"])
+        original = json.loads((self.candidate / "build-plan.json").read_text())
+        self.assertEqual(original["source_sha"], "b" * 40)
+        self.assertNotIn("review_run", original)
+
+    def test_reuse_does_not_turn_failed_verification_into_success(self):
+        with self.assertRaises(PagesVerificationError):
+            prepare_review(**self.args(), reuse={"source_sha": "b" * 40}, renderer="d" * 40)
+
     def test_dev_fallback_without_previous(self):
         plan = prepare_review(**{**self.args(), "previous": None})
         old = next(r for r in plan["models"] if r["id"] == "old")
