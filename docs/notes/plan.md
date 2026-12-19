@@ -8,10 +8,9 @@ reviews. Do not start a parked design without the maintainer's decision.
 
 | Work | Next action |
 | --- | --- |
-| [#535](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/535) — Simple MFT | Review PR #612 / Change 0225 (800 mm fence, two 200 mm supports, nominal one-metre cutting range). Complete permanent checks after approval. Physical blade clearance, kerf, hardware and driver fit, plank fastening and screw edge distances, support-free printing, PETG strength/creep and loaded behavior remain open. |
-| [#578](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/578) — release individual targets | Finish PR #581; independently release public parts without changing model ownership. |
-| [#480](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/480) — NRK | Review the unfinished reconstruction in PR #481 against the independent STEP. |
-| [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) — CI and CAD cost | Complete boundary audit #608; measure comparable full/baseline workloads and critical workers. Keep verification requirements. |
+| [#535](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/535) — Simple MFT | Change 0225 / PR #612 integrated and verified on DEV (800 mm fence, two 200 mm supports, nominal one-metre cutting range). Complete MAIN acceptance. Physical blade clearance, kerf, hardware and driver fit, plank fastening and screw edge distances, support-free printing, PETG strength/creep and loaded behavior remain open. |
+| [#578](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/578) — release individual targets | PR #581 integrated on DEV; finish permanent acceptance and MAIN promotion. Release public parts without changing model ownership. No production release without an explicit request. |
+| [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) — CI and CAD cost | Boundary audit #608 records A1–A6; next implement the bounded report-only selection correction (#259) and retire obsolete paths only after equivalent safeguards are proved. Measure comparable workloads; keep verification requirements. |
 
 ## Other open engineering work
 
@@ -35,6 +34,7 @@ reviews. Do not start a parked design without the maintainer's decision.
 
 | Work | Restart condition |
 | --- | --- |
+| #480 NRK / draft PR #481 | Parked at maintainer request; no synchronization or implementation until explicitly resumed. |
 | #559 product inputs | Explicit product requirement; preserve useful cabinet adjustments. |
 | #455 Acrylic Letter Clamp | Owner requests restart; confirm round insertion, retention, fit and strength. |
 | #254 HUB75 bore, #260 Flex Bench Dog roots, #174 Bolted Flange limits | Approved construction or requirement change, then independent geometry checks. |
