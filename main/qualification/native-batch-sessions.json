@@ -34,16 +34,16 @@
       ],
       "estimated_seconds": 432.322,
       "returncode": 0,
-      "python_pid": 9,
-      "elapsed_seconds": 232.25156455900003,
+      "python_pid": 10,
+      "elapsed_seconds": 271.685671146,
       "process_starts": [
         {
           "role": "build",
-          "pid": 35
+          "pid": 14
         },
         {
           "role": "verify",
-          "pid": 106
+          "pid": 35
         }
       ]
     },
@@ -81,16 +81,16 @@
       ],
       "estimated_seconds": 432.598,
       "returncode": 0,
-      "python_pid": 12,
-      "elapsed_seconds": 264.569705843,
+      "python_pid": 11,
+      "elapsed_seconds": 304.76381066199997,
       "process_starts": [
         {
           "role": "build",
-          "pid": 14
+          "pid": 50
         },
         {
           "role": "verify",
-          "pid": 73
+          "pid": 188
         }
       ]
     },
@@ -131,15 +131,15 @@
       "estimated_seconds": 432.339,
       "returncode": 0,
       "python_pid": 13,
-      "elapsed_seconds": 305.492558631,
+      "elapsed_seconds": 349.331291893,
       "process_starts": [
         {
           "role": "build",
-          "pid": 37
+          "pid": 52
         },
         {
           "role": "verify",
-          "pid": 111
+          "pid": 121
         }
       ]
     }
@@ -147,120 +147,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 35,
-      "startup_seconds": 0.019247485999983382,
-      "initialization": [
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-              "protocolVersion": "2025-06-18",
-              "capabilities": {},
-              "clientInfo": {
-                "name": "forge-dev",
-                "version": "0.1.0"
-              }
-            }
-          }
-        },
-        {
-          "response": {
-            "id": 1,
-            "jsonrpc": "2.0",
-            "result": {
-              "capabilities": {
-                "completions": {},
-                "prompts": {
-                  "listChanged": false
-                },
-                "resources": {
-                  "listChanged": true,
-                  "subscribe": true
-                },
-                "tools": {
-                  "listChanged": false
-                }
-              },
-              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-              "protocolVersion": "2025-06-18",
-              "serverInfo": {
-                "name": "solidcraft",
-                "title": "SolidCraft",
-                "version": "0.61.0"
-              }
-            }
-          }
-        },
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "method": "notifications/initialized"
-          }
-        }
-      ]
-    },
-    {
-      "role": "verify",
-      "pid": 106,
-      "startup_seconds": 0.00798095900000817,
-      "initialization": [
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-              "protocolVersion": "2025-06-18",
-              "capabilities": {},
-              "clientInfo": {
-                "name": "forge-dev",
-                "version": "0.1.0"
-              }
-            }
-          }
-        },
-        {
-          "response": {
-            "id": 1,
-            "jsonrpc": "2.0",
-            "result": {
-              "capabilities": {
-                "completions": {},
-                "prompts": {
-                  "listChanged": false
-                },
-                "resources": {
-                  "listChanged": true,
-                  "subscribe": true
-                },
-                "tools": {
-                  "listChanged": false
-                }
-              },
-              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-              "protocolVersion": "2025-06-18",
-              "serverInfo": {
-                "name": "solidcraft",
-                "title": "SolidCraft",
-                "version": "0.61.0"
-              }
-            }
-          }
-        },
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "method": "notifications/initialized"
-          }
-        }
-      ]
-    },
-    {
-      "role": "build",
       "pid": 14,
-      "startup_seconds": 0.005391552999981286,
+      "startup_seconds": 0.006707652000002895,
       "initialization": [
         {
           "request": {
@@ -315,8 +203,8 @@
     },
     {
       "role": "verify",
-      "pid": 73,
-      "startup_seconds": 0.005914510999957656,
+      "pid": 35,
+      "startup_seconds": 0.006039839000010261,
       "initialization": [
         {
           "request": {
@@ -371,8 +259,8 @@
     },
     {
       "role": "build",
-      "pid": 37,
-      "startup_seconds": 0.015061106000018754,
+      "pid": 50,
+      "startup_seconds": 0.008548712999996155,
       "initialization": [
         {
           "request": {
@@ -427,8 +315,120 @@
     },
     {
       "role": "verify",
-      "pid": 111,
-      "startup_seconds": 0.005192931999999928,
+      "pid": 188,
+      "startup_seconds": 0.008160579999994866,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "pid": 52,
+      "startup_seconds": 0.006756467000002431,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "pid": 121,
+      "startup_seconds": 0.00690752900000291,
       "initialization": [
         {
           "request": {
@@ -485,506 +485,506 @@
   "models": [
     {
       "source": "/workspace/models/basic/bolted_flange/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-2",
-      "elapsed_seconds": 4.94295865600003,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-2",
+      "elapsed_seconds": 6.6858765880000135,
       "id": "bolted-flange"
     },
     {
       "source": "/workspace/models/basic/bracket/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-2",
-      "elapsed_seconds": 1.9498839089999933,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-2",
+      "elapsed_seconds": 2.145479222000006,
       "id": "bracket"
     },
     {
       "source": "/workspace/models/basic/csg_cube/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-3",
-      "elapsed_seconds": 1.8837670579999894,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-3",
+      "elapsed_seconds": 2.3601708369999983,
       "id": "csg-cube"
     },
     {
       "source": "/workspace/models/basic/hinge/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-2",
-      "elapsed_seconds": 1.3180739879999805,
+      "document_id": "be0a1848e4134a96597648ff169a5925-2",
+      "elapsed_seconds": 1.1145483720000016,
       "id": "hinge"
     },
     {
       "source": "/workspace/models/basic/plastic_enclosure/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-4",
-      "elapsed_seconds": 12.019323142000019,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-4",
+      "elapsed_seconds": 12.478943818000005,
       "id": "plastic-enclosure"
     },
     {
       "source": "/workspace/models/basic/plastic_enclosure_pi/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-3",
-      "elapsed_seconds": 16.719615696999995,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-3",
+      "elapsed_seconds": 19.524649812999996,
       "id": "plastic-enclosure-pi"
     },
     {
       "source": "/workspace/models/basic/plate/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-3",
-      "elapsed_seconds": 1.9749857759999827,
+      "document_id": "be0a1848e4134a96597648ff169a5925-3",
+      "elapsed_seconds": 2.270359284999998,
       "id": "plate"
     },
     {
       "source": "/workspace/models/basic/sample_plate/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-4",
-      "elapsed_seconds": 6.3343042169999535,
+      "document_id": "be0a1848e4134a96597648ff169a5925-4",
+      "elapsed_seconds": 7.302341836000011,
       "id": "sample-plate"
     },
     {
       "source": "/workspace/models/basic/sheet_metal_bracket/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-5",
-      "elapsed_seconds": 8.988892555000007,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-5",
+      "elapsed_seconds": 10.484617162000006,
       "id": "sheet-metal-bracket"
     },
     {
       "source": "/workspace/models/basic/star_knob/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-5",
-      "elapsed_seconds": 11.606468296999992,
+      "document_id": "be0a1848e4134a96597648ff169a5925-5",
+      "elapsed_seconds": 12.848612677000006,
       "id": "star-knob"
     },
     {
       "source": "/workspace/models/basic/star_knob/cbpf/variants/luxury.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-4",
-      "elapsed_seconds": 17.42096017199998,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-4",
+      "elapsed_seconds": 21.175494535999988,
       "id": "star-knob-luxury"
     },
     {
       "source": "/workspace/models/basic/vent_plate/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-6",
-      "elapsed_seconds": 3.2194824169999947,
+      "document_id": "be0a1848e4134a96597648ff169a5925-6",
+      "elapsed_seconds": 4.015000928000006,
       "id": "vent-plate"
     },
     {
       "source": "/workspace/models/basic/wall_hook/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-6",
-      "elapsed_seconds": 16.935702504999995,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-6",
+      "elapsed_seconds": 18.911696097000004,
       "id": "wall-hook"
     },
     {
       "source": "/workspace/models/components/busprint_mount/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-5",
-      "elapsed_seconds": 1.2720388089999801,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-5",
+      "elapsed_seconds": 1.2555285409999897,
       "id": "busprint-mount"
     },
     {
       "source": "/workspace/models/components/busprint_mount/cbpf/variants/left_clamp.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-7",
-      "elapsed_seconds": 1.555799211999954,
+      "document_id": "be0a1848e4134a96597648ff169a5925-7",
+      "elapsed_seconds": 1.6627976099999984,
       "id": "busprint-mount-left-clamp"
     },
     {
       "source": "/workspace/models/components/busprint_mount/cbpf/variants/right_clamp.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-6",
-      "elapsed_seconds": 4.570757952000008,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-6",
+      "elapsed_seconds": 4.779937089999976,
       "id": "busprint-mount-right-clamp"
     },
     {
       "source": "/workspace/models/components/busprint_drill_template/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-7",
-      "elapsed_seconds": 4.37938465000002,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-7",
+      "elapsed_seconds": 4.9552488909999965,
       "id": "busprint-drill-template"
     },
     {
       "source": "/workspace/models/components/busprint_drill_template/cbpf/variants/left.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-8",
-      "elapsed_seconds": 3.4123197650000066,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-8",
+      "elapsed_seconds": 3.751826233999992,
       "id": "busprint-drill-template-left"
     },
     {
       "source": "/workspace/models/components/busprint_drill_template/cbpf/variants/right.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-8",
-      "elapsed_seconds": 4.672135738000009,
+      "document_id": "be0a1848e4134a96597648ff169a5925-8",
+      "elapsed_seconds": 5.14632139199999,
       "id": "busprint-drill-template-right"
     },
     {
       "source": "/workspace/models/components/corner_bracket/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-9",
-      "elapsed_seconds": 15.018917593000026,
+      "document_id": "be0a1848e4134a96597648ff169a5925-9",
+      "elapsed_seconds": 18.526681115000002,
       "id": "corner-bracket"
     },
     {
       "source": "/workspace/models/components/corner_bracket/cbpf/variants/chamfer.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-9",
-      "elapsed_seconds": 10.440312999000014,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-9",
+      "elapsed_seconds": 12.182254056999994,
       "id": "corner-bracket-chamfer"
     },
     {
       "source": "/workspace/models/components/corner_bracket/cbpf/variants/sharp.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-7",
-      "elapsed_seconds": 9.41627919299998,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-7",
+      "elapsed_seconds": 10.886679745999999,
       "id": "corner-bracket-sharp"
     },
     {
       "source": "/workspace/models/components/flex_bench_dog/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-10",
-      "elapsed_seconds": 7.959530039000015,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-10",
+      "elapsed_seconds": 9.472743934999983,
       "id": "flex-bench-dog"
     },
     {
       "source": "/workspace/models/components/guide_rail/cbpf/festool.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-8",
-      "elapsed_seconds": 1.4686740129999976,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-8",
+      "elapsed_seconds": 1.8610353519999876,
       "id": "guide-rail"
     },
     {
       "source": "/workspace/models/components/guide_rail/cbpf/makita.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-9",
-      "elapsed_seconds": 2.7054951260000166,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-9",
+      "elapsed_seconds": 2.6370751780000035,
       "id": "guide-rail-makita"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/center/variants/plain.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-10",
-      "elapsed_seconds": 3.982280166999999,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-10",
+      "elapsed_seconds": 5.03673888900002,
       "id": "hub75-frame-coupler-center"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/left.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-11",
-      "elapsed_seconds": 3.1919469590000062,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-11",
+      "elapsed_seconds": 3.1823505570000066,
       "id": "hub75-frame-coupler-corner-left"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/left_tube.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-12",
-      "elapsed_seconds": 2.6539598310000088,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-12",
+      "elapsed_seconds": 3.39741848700001,
       "id": "hub75-frame-coupler-corner-left-tube"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/left_tube_receiver.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-10",
-      "elapsed_seconds": 3.379503029000034,
+      "document_id": "be0a1848e4134a96597648ff169a5925-10",
+      "elapsed_seconds": 3.949678132999992,
       "id": "hub75-frame-coupler-corner-left-tube-receiver"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/right.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-11",
-      "elapsed_seconds": 3.174521163999998,
+      "document_id": "be0a1848e4134a96597648ff169a5925-11",
+      "elapsed_seconds": 3.7837859869999875,
       "id": "hub75-frame-coupler-corner-right"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/right_tube.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-12",
-      "elapsed_seconds": 3.1983636440000396,
+      "document_id": "be0a1848e4134a96597648ff169a5925-12",
+      "elapsed_seconds": 3.803114261000019,
       "id": "hub75-frame-coupler-corner-right-tube"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/right_tube_receiver.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-11",
-      "elapsed_seconds": 4.410778409000045,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-11",
+      "elapsed_seconds": 5.658889414000015,
       "id": "hub75-frame-coupler-corner-right-tube-receiver"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/edge/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-13",
-      "elapsed_seconds": 6.036966307,
+      "document_id": "be0a1848e4134a96597648ff169a5925-13",
+      "elapsed_seconds": 7.384584285000017,
       "id": "hub75-frame-coupler-edge"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/edge/tube.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-14",
-      "elapsed_seconds": 7.039233373999991,
+      "document_id": "be0a1848e4134a96597648ff169a5925-14",
+      "elapsed_seconds": 8.00253349899998,
       "id": "hub75-frame-coupler-edge-tube"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/edge/tube_receiver.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-12",
-      "elapsed_seconds": 9.012103892000027,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-12",
+      "elapsed_seconds": 10.040896150000009,
       "id": "hub75-frame-coupler-edge-tube-receiver"
     },
     {
       "source": "/workspace/models/components/hub75_frame_tube/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-15",
-      "elapsed_seconds": 0.5074665770000024,
+      "document_id": "be0a1848e4134a96597648ff169a5925-15",
+      "elapsed_seconds": 0.8836089510000136,
       "id": "hub75-frame-tube-10mm"
     },
     {
       "source": "/workspace/models/components/hub75_panel/cbpf/detailed.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-13",
-      "elapsed_seconds": 8.717804755999964,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-13",
+      "elapsed_seconds": 10.42888301100001,
       "id": "hub75-panel"
     },
     {
       "source": "/workspace/models/components/hub75_panel/cbpf/basic.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-13",
-      "elapsed_seconds": 0.16898753300000635,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-13",
+      "elapsed_seconds": 0.16564764800000376,
       "id": "hub75-panel-basic"
     },
     {
       "source": "/workspace/models/components/hub75_tube_clamp/cbpf/female.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-14",
-      "elapsed_seconds": 3.9267077679999716,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-14",
+      "elapsed_seconds": 3.938638002999994,
       "id": "hub75-tube-clamp"
     },
     {
       "source": "/workspace/models/components/hub75_tube_clamp/cbpf/male.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-15",
-      "elapsed_seconds": 2.213511971999992,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-15",
+      "elapsed_seconds": 2.0674877419999973,
       "id": "hub75-tube-clamp-male"
     },
     {
       "source": "/workspace/models/components/latch/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-14",
-      "elapsed_seconds": 10.840980979999983,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-14",
+      "elapsed_seconds": 12.480441745000007,
       "id": "latch"
     },
     {
       "source": "/workspace/models/components/latch_hook/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-15",
-      "elapsed_seconds": 0.9295790460000148,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-15",
+      "elapsed_seconds": 1.0309421259999851,
       "id": "latch-hook"
     },
     {
       "source": "/workspace/models/components/mounting_rail_m8/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-16",
-      "elapsed_seconds": 20.421663994000028,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-16",
+      "elapsed_seconds": 23.66014439999998,
       "id": "mounting-rail-m8"
     },
     {
       "source": "/workspace/models/components/mounting_rail_m8/cbpf/variants/short.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-17",
-      "elapsed_seconds": 3.051102194000009,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-17",
+      "elapsed_seconds": 3.014465570999988,
       "id": "mounting-rail-m8-short-length-driven-qualification"
     },
     {
       "source": "/workspace/models/components/simple_mft/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-16",
-      "elapsed_seconds": 9.678935006000017,
+      "document_id": "be0a1848e4134a96597648ff169a5925-16",
+      "elapsed_seconds": 10.57534042200001,
       "id": "simple-mft"
     },
     {
       "source": "/workspace/models/subassemblies/benchdog_clamp/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-16",
-      "elapsed_seconds": 8.660924972000032,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-16",
+      "elapsed_seconds": 10.468200100000018,
       "id": "benchdog-clamp"
     },
     {
       "source": "/workspace/models/subassemblies/guide_rail_square/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-18",
-      "elapsed_seconds": 37.193359063,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-18",
+      "elapsed_seconds": 44.39006922299998,
       "id": "guide-rail-square"
     },
     {
       "source": "/workspace/models/subassemblies/guide_rail_square/cbpf/parts/base.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-19",
-      "elapsed_seconds": 15.449371154000005,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-19",
+      "elapsed_seconds": 18.31727456799996,
       "id": "guide-rail-square-base"
     },
     {
       "source": "/workspace/models/subassemblies/guide_rail_square/cbpf/parts/jaw.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-20",
-      "elapsed_seconds": 7.493322810000052,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-20",
+      "elapsed_seconds": 8.708204732000013,
       "id": "guide-rail-square-jaw"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/standard.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-17",
-      "elapsed_seconds": 12.63136531500004,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-17",
+      "elapsed_seconds": 14.132344336000017,
       "id": "hub75-display-frame-2panel"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/rail.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-18",
-      "elapsed_seconds": 22.247384179999983,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-18",
+      "elapsed_seconds": 24.84665061299998,
       "id": "hub75-display-frame-2panel-tube"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/receiver.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-17",
-      "elapsed_seconds": 18.041641314999993,
+      "document_id": "be0a1848e4134a96597648ff169a5925-17",
+      "elapsed_seconds": 20.918468788000013,
       "id": "hub75-display-frame-2panel-tube-dovetail"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/receiver_patterned.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-19",
-      "elapsed_seconds": 27.145101005000015,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-19",
+      "elapsed_seconds": 30.67008517000002,
       "id": "hub75-display-frame-2panel-tube-dovetail-qualification-patterned"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/rail_patterned.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-18",
-      "elapsed_seconds": 27.127647498999977,
+      "document_id": "be0a1848e4134a96597648ff169a5925-18",
+      "elapsed_seconds": 30.575070089000008,
       "id": "hub75-display-frame-2panel-tube-qualification-patterned"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_screen/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-21",
-      "elapsed_seconds": 8.909580759999983,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-21",
+      "elapsed_seconds": 9.668982964000008,
       "id": "hub75-screen"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_screen_2panel/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-22",
-      "elapsed_seconds": 10.597218322999993,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-22",
+      "elapsed_seconds": 11.161652226000001,
       "id": "hub75-screen-2panel"
     },
     {
       "source": "/workspace/models/assemblies/busprint_mount_assembly/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-19",
-      "elapsed_seconds": 7.702416204000031,
+      "document_id": "be0a1848e4134a96597648ff169a5925-19",
+      "elapsed_seconds": 8.15693779,
       "id": "busprint-mount-assembly"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/bench_dog_installed.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-20",
-      "elapsed_seconds": 1.3364260569999828,
+      "document_id": "be0a1848e4134a96597648ff169a5925-20",
+      "elapsed_seconds": 1.8697607109999979,
       "id": "mft-bench-dog-installed"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/cross_rail.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-21",
-      "elapsed_seconds": 2.0895490089999953,
+      "document_id": "be0a1848e4134a96597648ff169a5925-21",
+      "elapsed_seconds": 2.8769508850000136,
       "id": "mft-cross-rail-259-5"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/fence.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-23",
-      "elapsed_seconds": 13.945158565000042,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-23",
+      "elapsed_seconds": 17.33092678899999,
       "id": "mft-fence-assembly"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/fence_stop.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-24",
-      "elapsed_seconds": 0.5768056360000173,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-24",
+      "elapsed_seconds": 0.6365080690000013,
       "id": "mft-fence-stop"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/fence_stop.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-20",
-      "elapsed_seconds": 0.7820768789999875,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-20",
+      "elapsed_seconds": 0.9322698699999705,
       "id": "mft-fence-stop-assembly"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/fence_stop_screw.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-25",
-      "elapsed_seconds": 0.49087000099996203,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-25",
+      "elapsed_seconds": 0.6711038959999769,
       "id": "mft-fence-stop-screw"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/guide_rail.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-21",
-      "elapsed_seconds": 7.282162846000006,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-21",
+      "elapsed_seconds": 7.9367864849999705,
       "id": "mft-guide-rail-800"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/rail_corner.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-26",
-      "elapsed_seconds": 33.59040534499991,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-26",
+      "elapsed_seconds": 38.956969405999985,
       "id": "mft-rail-corner-assembly"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_corner_bracket.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-22",
-      "elapsed_seconds": 10.189718809999988,
+      "document_id": "be0a1848e4134a96597648ff169a5925-22",
+      "elapsed_seconds": 11.706184670999988,
       "id": "mft-rail-corner-bracket"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_corner_insert.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-27",
-      "elapsed_seconds": 3.101342956000053,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-27",
+      "elapsed_seconds": 3.101499108999974,
       "id": "mft-rail-corner-insert"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_straight_coupler.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-22",
-      "elapsed_seconds": 0.39955736299998534,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-22",
+      "elapsed_seconds": 0.4340715829999908,
       "id": "mft-rail-straight-coupler"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_support_bracket.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-23",
-      "elapsed_seconds": 7.952113949000022,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-23",
+      "elapsed_seconds": 9.202411933000008,
       "id": "mft-rail-support-bracket"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/right_extension.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-23",
-      "elapsed_seconds": 0.2300007260000143,
+      "document_id": "be0a1848e4134a96597648ff169a5925-23",
+      "elapsed_seconds": 0.5134344150000061,
       "id": "mft-right-extension"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/support_frame.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-24",
-      "elapsed_seconds": 11.60698906600004,
+      "document_id": "be0a1848e4134a96597648ff169a5925-24",
+      "elapsed_seconds": 12.966949115999967,
       "id": "mft-support-frame-assembly"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/support_rail_1000.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-24",
-      "elapsed_seconds": 3.482774035000034,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-24",
+      "elapsed_seconds": 4.215530391000016,
       "id": "mft-support-rail-1000"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/front_strip.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-25",
-      "elapsed_seconds": 0.7359446839999464,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-25",
+      "elapsed_seconds": 0.6001761090000173,
       "id": "mft-wood-front-strip"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/guide_stop_front.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-25",
-      "elapsed_seconds": 2.8680932729999995,
+      "document_id": "be0a1848e4134a96597648ff169a5925-25",
+      "elapsed_seconds": 3.325836594000009,
       "id": "mft-wood-guide-stop-front"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/guide_stop_rear.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-28",
-      "elapsed_seconds": 1.480113072999984,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-28",
+      "elapsed_seconds": 1.4616610709999804,
       "id": "mft-wood-guide-stop-rear"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rear_strip.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-26",
-      "elapsed_seconds": 0.5561487749999969,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-26",
+      "elapsed_seconds": 0.6066500550000455,
       "id": "mft-wood-rear-strip"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/work_surface.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-26",
-      "elapsed_seconds": 5.573262754000041,
+      "document_id": "be0a1848e4134a96597648ff169a5925-26",
+      "elapsed_seconds": 6.115565602999993,
       "id": "mft-work-surface-assembly"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/worktop.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-29",
-      "elapsed_seconds": 6.6789494700000205,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-29",
+      "elapsed_seconds": 7.807347393999976,
       "id": "mft-worktop-805"
     },
     {
       "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/model.py",
-      "document_id": "abec5207bdfc6005c369c2a7374d8d88-27",
-      "elapsed_seconds": 66.41735195200005,
+      "document_id": "be0a1848e4134a96597648ff169a5925-27",
+      "elapsed_seconds": 80.778669493,
       "id": "simple-mft-assembly"
     },
     {
       "source": "/workspace/models/assemblies/wood_leddisplay_v1/cbpf/model.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-30",
-      "elapsed_seconds": 20.382972598000038,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-30",
+      "elapsed_seconds": 23.563527451000027,
       "id": "wood-leddisplay-v1"
     },
     {
       "source": "/workspace/models/assemblies/wood_leddisplay_v1/cbpf/detailed.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-27",
-      "elapsed_seconds": 58.05617719899999,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-27",
+      "elapsed_seconds": 67.49460131299998,
       "id": "wood-leddisplay-v1-detailed"
     },
     {
       "source": "/workspace/models/assemblies/wood_leddisplay_v2/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-28",
-      "elapsed_seconds": 25.28433476600003,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-28",
+      "elapsed_seconds": 28.589690888999996,
       "id": "wood-leddisplay-v2"
     },
     {
       "source": "/workspace/models/assemblies/wood_leddisplay_v2/cbpf/detailed.py",
-      "document_id": "f9ecd337897a08326a179306021c941d-31",
-      "elapsed_seconds": 34.302047281,
+      "document_id": "b7144acfa343df118a9ea899a6d1aaf5-31",
+      "elapsed_seconds": 37.687857022,
       "id": "wood-leddisplay-v2-detailed"
     },
     {
       "source": "/workspace/models/simple_box/cbpf/model.py",
-      "document_id": "eff2bad69e51d07ec82332fa28a4c06d-29",
-      "elapsed_seconds": 0.22046078200003194,
+      "document_id": "1af81cdac6b0a7e8ba8eaf8b1647af84-29",
+      "elapsed_seconds": 0.28700829600001043,
       "id": "simple-box"
     }
   ],
@@ -1006,7 +1006,7 @@
       "bytes": 82958,
       "git_blob": "5b972f1d1c60db4e6a12362b61d0e380f35a6f71",
       "sha256": "4a4b30f8bec574d58d9c81e9595ea1c543afa1d0333bd1e7fb9431ad60713604",
-      "elapsed_seconds": 0.30499154899996483,
+      "elapsed_seconds": 0.22637273300000516,
       "exploded_view": "Exploded",
       "view_id": 74,
       "assembled_restored": true
@@ -1027,7 +1027,7 @@
       "bytes": 175223,
       "git_blob": "1293b7d89eb793032a6c6c894a27d5db21234150",
       "sha256": "2ffd8175be2ea013c3dc9f621a174877d18eba2c27b8d7af0fbb4db43490de3d",
-      "elapsed_seconds": 0.3929040259999965,
+      "elapsed_seconds": 0.7642320539999901,
       "exploded_view": "Assembly review",
       "view_id": 217,
       "assembled_restored": true
@@ -1048,7 +1048,7 @@
       "bytes": 91690,
       "git_blob": "598cd794dd2270996550bfbcad2597eda2e356af",
       "sha256": "fc1330becd479cf58cc596bc08e700572f91c48734480d8d56eee9de7674bb29",
-      "elapsed_seconds": 0.25446266899996317,
+      "elapsed_seconds": 0.5726031350000085,
       "exploded_view": "Assembly review",
       "view_id": 217,
       "assembled_restored": true
@@ -1069,7 +1069,7 @@
       "bytes": 107625,
       "git_blob": "94cbcf88444af6d807830f7a57f14f8cde26cf57",
       "sha256": "d68bd77f3613b5b9c5706aeaae5d59ab42fc1dc65e747976108b01181b547e06",
-      "elapsed_seconds": 0.16277449799997612,
+      "elapsed_seconds": 0.1562431440000296,
       "exploded_view": "Assembly review",
       "view_id": 130,
       "assembled_restored": true
@@ -1090,7 +1090,7 @@
       "bytes": 122852,
       "git_blob": "aa499af64ff0d04bde7e64e0800bb5dc59a50fa9",
       "sha256": "70c8dca706cb7cb4ee165307a6f733e04928431c142777598835e19445a24aba",
-      "elapsed_seconds": 0.14637449299993932,
+      "elapsed_seconds": 0.14522952199996553,
       "exploded_view": "Assembly review",
       "view_id": 130,
       "assembled_restored": true
@@ -1111,7 +1111,7 @@
       "bytes": 93888,
       "git_blob": "ce72833a4e7cb6151304c8784cf9fcba94f7c86e",
       "sha256": "194c26d422c48da3867b78e3047bc267996a3aef4598c8824562261bf75a657a",
-      "elapsed_seconds": 0.1503192239999862,
+      "elapsed_seconds": 0.25925136199998633,
       "exploded_view": "Assembly review",
       "view_id": 80,
       "assembled_restored": true
@@ -1132,7 +1132,7 @@
       "bytes": 96496,
       "git_blob": "53ecd8423c5b6118cba0389f0bd97695f73632d1",
       "sha256": "1fa4c9ebe3a1464e524f11505500eec04e068b98e115237e830d7e1817460571",
-      "elapsed_seconds": 0.17345628399993984,
+      "elapsed_seconds": 0.17235448200000292,
       "exploded_view": "Assembly review",
       "view_id": 80,
       "assembled_restored": true
@@ -1143,7 +1143,7 @@
       "bytes": 155391,
       "git_blob": "1bc1bc718a4cdef3a351a721173afef9e1d576b1",
       "sha256": "8c15e6735eea4e1b301e44a79346f7414bb33892dbfdc4ae7dd6b14f2c5473a3",
-      "elapsed_seconds": 0.3363386209999817
+      "elapsed_seconds": 0.530456442000002
     },
     {
       "path": "/output/models/guide-rail-makita/model.png",
@@ -1151,7 +1151,7 @@
       "bytes": 125777,
       "git_blob": "326f35e924d096d3723e59aea83ec1c1ae5fb7a8",
       "sha256": "63223ec13a35892e430a3d980bc3d4523ff33326b50310f67549b8c8e8d1e842",
-      "elapsed_seconds": 0.6358423800000423
+      "elapsed_seconds": 0.5752928429999997
     },
     {
       "path": "/output/models/guide-rail-square/top.png",
@@ -1169,7 +1169,7 @@
       "bytes": 27501,
       "git_blob": "4b8dc34f4adac202bc9be8e611a8dfb001c2eba4",
       "sha256": "d7b4fcce7199e62a8ab892a8db4ca478859df3e5ed6460ad2da35e05ed413dfc",
-      "elapsed_seconds": 0.4108649659999628,
+      "elapsed_seconds": 0.43816504900001974,
       "configuration": "Closed",
       "original_configuration": "Ready",
       "configuration_restored": true
@@ -1190,7 +1190,7 @@
       "bytes": 183712,
       "git_blob": "1cd71f64ad64ee370d5d69d3f513371a62ce22cb",
       "sha256": "d6b7d15510ecc9ea7694daf89264f77bd5c2d04cb1b22d9de80265f2419dea81",
-      "elapsed_seconds": 0.39525664100000313,
+      "elapsed_seconds": 0.36850046699998984,
       "exploded_view": "Exploded",
       "view_id": 106,
       "assembled_restored": true
@@ -1211,7 +1211,7 @@
       "bytes": 174632,
       "git_blob": "bccd8c7cebfa5ba5be37b763d30922632704bf94",
       "sha256": "ab06b1a24ea39a940b61243407d50c5d8919ed89f1a3817886a4a651257f2298",
-      "elapsed_seconds": 0.3977433889999702,
+      "elapsed_seconds": 0.4831229179999923,
       "configuration": "Open",
       "original_configuration": "Ready",
       "configuration_restored": true
@@ -1232,7 +1232,7 @@
       "bytes": 86300,
       "git_blob": "3e481c8e6ca92e9c8d8445fecfd067f2b5c818cb",
       "sha256": "95f7602670d834457e385cf7ed950e6733c4d53ac875562dbf5597159d9366f6",
-      "elapsed_seconds": 0.14216650200000913,
+      "elapsed_seconds": 0.14827234799997768,
       "exploded_view": "Assembly review",
       "view_id": 68,
       "assembled_restored": true
@@ -1253,7 +1253,7 @@
       "bytes": 86190,
       "git_blob": "36ec038234e5d27dd8d3a6a25a3634d5ef95c663",
       "sha256": "a270e5136e55da197920e1f9ac2c4d95de8f80f391332c77d6e2aad99a98a9c2",
-      "elapsed_seconds": 0.13257543700001406,
+      "elapsed_seconds": 0.1407158979999963,
       "exploded_view": "Assembly review",
       "view_id": 68,
       "assembled_restored": true
@@ -1274,7 +1274,7 @@
       "bytes": 115050,
       "git_blob": "ae6c78676d00236c297f7f9fdef2f1c999e6cb27",
       "sha256": "d5c652929f81ca75320b8834df05db485ab2a5755cc9a831d6a6050a45256f45",
-      "elapsed_seconds": 0.16598547000000963,
+      "elapsed_seconds": 0.17164667499997677,
       "exploded_view": "Assembly review",
       "view_id": 142,
       "assembled_restored": true
@@ -1295,13 +1295,13 @@
       "bytes": 132980,
       "git_blob": "88371aa485de8e74dbe67bd7067209995971cd2e",
       "sha256": "47bbede163b04534ba530fe5d90a1dd2d44247de7a1568b9c1bc570b3aee71cc",
-      "elapsed_seconds": 0.1612855660000605,
+      "elapsed_seconds": 0.16932550600000695,
       "exploded_view": "Assembly review",
       "view_id": 142,
       "assembled_restored": true
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 305.79356574099995,
+  "elapsed_seconds": 349.659970355,
   "worker_errors": []
 }
