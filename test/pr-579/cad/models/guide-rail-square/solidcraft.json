@@ -2692,7 +2692,94 @@
         "sketch": 82,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 74.0
+        "distance": 90.0
+      }
+    },
+    {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane15",
+        "base": {
+          "origin": [
+            -65.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Square ends with insertion bevels",
+        "plane": 84
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -77,
+            -3.5
+          ],
+          [
+            -75.5,
+            -5
+          ],
+          [
+            -4.5,
+            -5
+          ],
+          [
+            -3,
+            -3.5
+          ],
+          [
+            -3,
+            2
+          ],
+          [
+            -77,
+            2
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 85,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 86.0
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "intersect",
+        "target": "Body17",
+        "tools": [
+          "Body18"
+        ],
+        "keep_tools": false
       }
     },
     {
@@ -2709,7 +2796,7 @@
     {
       "command": "construct.plane.at_angle",
       "params": {
-        "name": "ConstructionPlane15_1",
+        "name": "ConstructionPlane16_1",
         "base": {
           "origin": [
             -27.0,
@@ -2755,7 +2842,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Downward dovetail key (2)",
-        "plane": 85
+        "plane": 89
       }
     },
     {
@@ -2829,16 +2916,112 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 86
+        "sketch": 90
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 86,
+        "sketch": 90,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 74.0
+        "distance": 90.0
+      }
+    },
+    {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane17",
+        "base": {
+          "origin": [
+            -27.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Square ends with insertion bevels (2)",
+        "plane": 92
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -77,
+            -3.5
+          ],
+          [
+            -75.5,
+            -5
+          ],
+          [
+            -4.5,
+            -5
+          ],
+          [
+            -3,
+            -3.5
+          ],
+          [
+            -3,
+            2
+          ],
+          [
+            -77,
+            2
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 93,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 86.0
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "intersect",
+        "target": "Body19",
+        "tools": [
+          "Body20"
+        ],
+        "keep_tools": false
       }
     },
     {
@@ -2847,7 +3030,7 @@
         "operation": "join",
         "target": "Body11",
         "tools": [
-          "Body18"
+          "Body19"
         ],
         "keep_tools": false
       }
@@ -3159,7 +3342,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 91,
+        "sketch": 99,
         "direction": "symmetric",
         "operation": "new",
         "distance": 300.0
@@ -3181,7 +3364,7 @@
       "command": "material.assign",
       "params": {
         "bodies": [
-          "Body19"
+          "Body21"
         ],
         "material": "Aluminium"
       }
@@ -3236,7 +3419,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 90,
+        "occurrence": 98,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -3328,7 +3511,7 @@
             ]
           },
           {
-            "occurrence": 90,
+            "occurrence": 98,
             "translate": [
               0,
               0,
