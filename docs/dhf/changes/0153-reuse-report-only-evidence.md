@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft |
+| Status | Integrated on DEV and MAIN; controlled live saving not established in original delivery |
 | Author | ChatGPT, at maintainer request |
 | Decision | Implement a restricted extension to existing promotion evidence reuse |
 | Issue | #259 — redundant documentation CI |
@@ -10,25 +10,58 @@
 | Base revision | `456fcaca1c3b575eee23511612cd9d7b7e40c120` (Change 0152 candidate) |
 | Dependencies | Change 0152; existing full DEV evidence and stable promotion receipts |
 
-## Summary
+## Objective
 
-A DEV change report can cause the promotion workflow to repeat every full CAD check. Let the workflow use a complete earlier DEV result if Git proves that only change reports and their index or the ignored work request changed. Preserve the actual source revision of every retained result. Keep the existing baseline build and software tests until separate changes can safely reduce them.
+Allow a complete earlier independent DEV result to support a promotion when Git proves that CAD inputs did not change. Retain the original verification evidence without relabeling it.
 
-## Problem
+## Previous situation and problem
 
-The existing workflow already reuses a full independent DEV run at the exact promotion source. It cannot use an earlier result, even if the only differences are Markdown reports. The extra full CAD checks cost several minutes without testing different geometry.
+The existing promotion path could reuse only a full independent run at the exact source. A report-only commit made that evidence ineligible, causing repeated full CAD checks even when the geometry was unchanged.
 
-## Behaviour
+## Implemented changes
 
-| Current | Intended |
+Promotion prefers exact-source evidence, then considers earlier successful independent DEV runs. An earlier source must be an ancestor with changes restricted to regular numbered reports, their Markdown index or the ignored root work request. The workflow validates the original receipt, complete inventory, dependency pins and required model checks. The new promotion receipt identifies the target source separately; original plan and result files remain unchanged.
+
+The retention and stable installation paths repeat the source comparison. Missing or invalid proof falls back to full verification. Existing baseline CAD builds and software tests remain required. Ordinary work-branch checkout stays shallow; the historical implementation requested full history for same-repository promotions.
+
+## Verification method
+
+Use real Git history and complete simulated qualification bundles with mocked GitHub transport. Exercise exact-source preference, incorrect repositories, changed inputs, incomplete bundles and tampered origin. Compare original evidence bytes through retention and installation. Run CI and workflow tests.
+
+## Verification results
+
+| Check | Result |
 | --- | --- |
-| Search successful independent DEV runs for the exact source. | Prefer the exact source, then consider earlier ancestors with permitted changes only. |
-| Check each bundle against the promotion source. | Check each bundle against its original source and prove that its CAD inputs match the promotion source. |
-| PR checkout is shallow. | Only a same-repository DEV-to-MAIN promotion needs full history. |
-| Missing or incomplete full evidence causes a full build. | Same fallback. |
-| All software tests and a baseline CAD build after successful reuse. | Unchanged. |
+| Initial candidate | 154 CI tests in 1.492 s; no CAD selected. |
+| Final candidate #447 | 156 CI tests in 2.182 s; no CAD selected; read-only Pages passed. |
+| Ordinary permanent DEV | 54/54 cases; CAD build and verification 79.53 s; total build pipeline 91.40 s. |
+| Independent permanent DEV | 54/54 cases; CAD build and verification 405.28 s; total build pipeline 415.76 s. |
 
-## Requirements
+The full independent run produced reusable evidence. The two permanent timings represent different verification profiles, not a before/after speed comparison.
+
+## Deviations and limitations
+
+The candidate proved the roundtrip with simulated evidence, not a live documentation-only promotion. Historical checkout samples were 2 s for an ordinary PR, 15 s for permanent DEV and 13 s for independent DEV; runner and revision conditions were not controlled. The original delivery did not demonstrate net savings or measure the cost of the new promotion history retrieval.
+
+## Conclusion and acceptance
+
+Integrated through #447 on DEV; subsequently included in MAIN promotion #450. The restricted reuse mechanism was implemented and its permanent DEV gates passed. No baseline build was removed by this change. Later Changes 0154–0157 address evidence retention and ordinary MAIN output separately.
+
+## Remaining work
+
+Evaluate live eligible promotion timing against equivalent work. Keep the original result identity and full fallback. Later checkout architecture changes must be assessed separately from this historical implementation.
+
+## Evidence
+
+Initial `d2ca27a6c854e4e2b6f66c4454cd3c0c654871c9`: [48971543903](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48971543903), Pages [48971543897](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48971543897). Final `0aa0642af2292c517774293748ff1f651f8f596a`: [48971930436](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48971930436), Pages [48971930482](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48971930482). [#447](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/447) merged `f81f4b6c618740a18435150df9eedfb4cb8795d8`. Permanent [48972062169](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48972062169) and [48972071015](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48972071015); artifact 16616580270. Timing and integration recorded in [issue #259](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/259). MAIN inclusion [#450](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/450).
+
+[Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/0fa6017ca7b6de51a35ae99646df92735651ae68/docs/dhf/changes/0153-reuse-report-only-evidence.md) preserves the complete historical evidence, initial open questions and chronology. Selected PR and Actions metadata and issue #259 were checked during this retrospective. Detailed timings are retained from the historical reports; no historical tests were rerun. Later MAIN inclusion was checked through promotion #450 and Git ancestry; this does not establish every live reuse case.
+
+## Original acceptance contract
+
+The original requirements, verification methods, rollout and rollback controls follow. They describe the original contract, not current outstanding work.
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -40,11 +73,11 @@ The existing workflow already reuses a full independent DEV run at the exact pro
 | R6 | Do not reduce the existing primary baseline build, module tests or MAIN publication build. Never reduce checks when evidence is unavailable. |
 | R7 | Keep ordinary work-branch checkout shallow; obtain history only for a same-repository promotion. |
 
-## Out of scope
+### Out of scope
 
 Skipping baseline CAD builds, changing module impact, general documentation exclusions, TEST publication, changing model requirements or reusing partial evidence.
 
-## Verification
+### Verification
 
 | Check | Covers | Method | Expected result |
 | --- | --- | --- | --- |
@@ -55,7 +88,7 @@ Skipping baseline CAD builds, changing module impact, general documentation excl
 | Existing gates | R6 | Run the CI and existing promotion tests. | Exact reuse and full fallback remain valid; no changes to primary build or publication selection. |
 | Checkout | R7 | Inspect the parsed workflow in the existing workflow tests. | Only same-repository DEV-to-MAIN promotion requests full history. |
 
-## Rollout
+### Rollout
 
 1. Record the successful Change 0152 diagnostic.
 2. Extend the existing promotion module and its tests.
@@ -63,18 +96,6 @@ Skipping baseline CAD builds, changing module impact, general documentation excl
 4. Review the exact candidate and reconcile independent PR #445 if necessary.
 5. Before permanent integration, check the full-impact CI rule and obtain the required DEV evidence. Do not promote solely on this diagnostic.
 
-## Risks and rollback
+### Risks and rollback
 
 Missing history, invalid receipt, changed model input or incomplete artifact must cause the existing full fallback. The allowlist is deliberately small. The work request does not select permanent builds; root `ci.yml` remains a CAD input. Roll back through a normal revert if the new reuse path fails. The current permanent CI policy treats changes to the CI module as full impact.
-
-## Open questions
-
-- [ ] Measure checkout cost and actual reduction in full CAD work on a controlled promotion.
-- [ ] Verify the permanent selection and exact merged evidence before enabling stable publication.
-- [ ] Decide separately how to reuse baseline build outputs and independently tested modules.
-
-## Evidence
-
-Change 0152 diagnostic: 151 CI tests passed in run 48971000236, no CAD selected. Initial Change 0153 candidate `d2ca27a6c854e4e2b6f66c4454cd3c0c654871c9`: [CI 48971543903](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48971543903), 154 tests passed in 1.492 s. The full roundtrip used real Git commits, synthetic complete evidence and mocked GitHub transport; it did not build CAD. [Pages 48971543897](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48971543897) also passed. No live promotion yet.
-
-Observed checkout steps on existing runs: ordinary PR 2 s (48971543903), permanent DEV 15 s (48966328849), independent DEV 13 s (48963077077). These are different runs, not a controlled comparison. The new promotion-only full-history checkout still needs a measured live test.
