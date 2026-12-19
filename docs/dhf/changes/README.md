@@ -279,3 +279,5 @@ The live [repository plan](../../notes/plan.md) tracks remaining work. Closed im
 | Retire inactive working branches without losing commits | [0226-retire-inactive-branches.md](0226-retire-inactive-branches.md) |
 
 | Integrate the wooden MFT fence and activate Guide Rail Square | [0224-integrate-mft-fence-and-activate-square.md](0224-integrate-mft-fence-and-activate-square.md) |
+
+| Serialize branch cleanup writers | [0227-serialize-branch-cleanup.md](0227-serialize-branch-cleanup.md) |
