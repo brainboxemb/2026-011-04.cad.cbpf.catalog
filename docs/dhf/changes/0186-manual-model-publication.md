@@ -2,30 +2,56 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Workflow candidate verified; permanent integration pending |
+| Status | Accepted on DEV and MAIN; live production release not demonstrated |
 | Author | ChatGPT, at maintainer request |
 | Decision | Provide an explicit manual workflow for production model releases |
 | Issue | [#492 — Model releases](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) |
 | Base revision | `e2918d3359779a3c38b61b4fc4858ed2be3652f2` |
 | Dependencies | Changes 0182–0185; permanent DEV acceptance of 0184 required before integration |
 
-## Summary
+## Objective
 
-The repository owner will select a model and a version in GitHub Actions. The workflow will resolve and verify the corresponding MAIN files, then append the package to the release branch. Ordinary builds must never publish a model release.
+Provide a confirmed owner-only workflow to publish an individual stable model version using the verified MAIN package.
 
-## Problem
+## Previous situation and problem
 
-The verified package builder and append-only writer exist, but no production workflow calls them. The owner should not need to enter Git commit identifiers to release a model.
+The package builder and append-only writer existed but had no production entry point. The owner should not have to supply source and build hashes.
 
-## Behaviour
+## Implemented changes
 
-| Current | Intended |
-| --- | --- |
-| Manual preview downloads an experimental ZIP | Preview remains read-only; a separate workflow publishes a stable version |
-| Stable writer has no entry point | Manual owner request with a model, numeric version and explicit confirmation |
-| No production release ref | First authorized release creates it; later requests append versions |
+The manual MAIN workflow checks both actor identities and explicit confirmation. Read-only preflight resolves and verifies the exact source/build pair. A dependent write job repeats package and freshness checks and calls the existing stable writer. It reports the immutable release commit and package location. Ordinary CI and PRs cannot publish releases.
 
-## Requirements
+## Verification method
+
+Inspect workflow triggers, guards, permissions and job dependencies. Test commands against real local Git fixtures and disposable remotes. Verify stale input rejection, failed proof, wrong destination, version collision and identical retries. Exercise the actual accepted MFT inputs without a GitHub write.
+
+## Verification results
+
+Initial CI passed 194 tests; the follow-up passed. The real MAIN diagnostic published Simple MFT 1.0.0 only to a disposable local remote. The package contained nine owners and 414 files including its manifest. Full proof passed validation, the first commit had no parent, identical retry returned the same commit, preflight did not write, and all sibling refs and checkout remained unchanged. Permanent DEV ordinary and independent checks passed.
+
+## Deviations and limitations
+
+The diagnostic used a read-only GitHub token and removed the GitHub origin before pushing. No production release was made. Administrative protection remains unverified. The technical fixture is not authorization to release that product.
+
+## Conclusion and acceptance
+
+Accepted via [#505](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/505) at DEV `c2cd601b64c53f5af1fbe2fc2ffef340c60b35f0` and included in MAIN [#513](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/513). The workflow and local publication path are tested; first live stable publication remains separate.
+
+## Remaining work
+
+Require an explicit owner-selected model/version, provenance review and accepted matching source/build. Changes 0187–0190 add navigation and distribution.
+
+## Evidence
+
+CI [49628695323](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49628695323), [49628806230](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49628806230), diagnostic [49628806414](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49628806414); source `9a1258bdf05388808cf444eee2e3012fa6c37ab4`, build `551ab0dc748f4f8d3f2bb6698cd7046b688fd890`. Permanent [49630390715](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49630390715) / [49630411677](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49630411677).
+
+[Issue #492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/492) records the release work and historical acceptance reports. The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/921e7881c6377beb29d04d199b2a27bcfdbd0de0/docs/dhf/changes/0186-manual-model-publication.md) preserves the full chronology, original open questions and detailed evidence. Selected integration PRs and MAIN ancestry were checked during this retrospective; historical test results and timings are taken from the retained reports and issue records. No historical tests were rerun.
+
+## Original acceptance contract
+
+The original requirements, verification methods and delivery controls below are retained as the historical contract, not as a current work log.
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -36,11 +62,11 @@ The verified package builder and append-only writer exist, but no production wor
 | R5 | The workflow must report the resulting immutable release commit and package location. |
 | R6 | No ordinary CI trigger or PR may invoke publication. No model is released as part of this change. |
 
-## Out of scope
+### Out of scope
 
 Selecting a real model release, branch-protection administration, website release navigation and model-specific attribution. The scoped license notice from Change 0185 applies; it is not a general release blocker.
 
-## Verification
+### Verification
 
 | Check | Covers | Method | Expected result |
 | --- | --- | --- | --- |
@@ -49,7 +75,7 @@ Selecting a real model release, branch-protection administration, website releas
 | Failure cases | R2–R4 | Invalid version, changed MAIN/build, failed proof, wrong destination or duplicate version | Existing remote content preserved; identical retry is a no-op |
 | Integration | R6 | Normal PR and DEV gates | Module tests and required permanent catalog checks pass; no production ref writes |
 
-## Rollout
+### Rollout
 
 1. Reserve change and select CI module tests on a DEV branch.
 2. Add the separate workflow and small command interface over the existing package and publisher.
@@ -57,18 +83,6 @@ Selecting a real model release, branch-protection administration, website releas
 4. Integrate after exact PR tests and the prior permanent DEV gate. Promote only after normal DEV acceptance.
 5. The first actual model/version remains an explicit owner request.
 
-## Risks and rollback
+### Risks and rollback
 
 A newer MAIN source or changed MAIN output must reject an in-flight request. Existing branch protection is still unverified; the workflow is not a substitute for repository-level access control. Revert the workflow through normal source integration to disable further requests. Never delete or rewrite historical packages.
-
-## Open questions
-
-- [ ] Owner to select the first production model/version when the workflow is live.
-- [ ] Add release navigation to the catalog site and durable ZIP downloads.
-- [ ] Confirm administrative protection against force-push and deletion of the release ref.
-
-## Evidence
-
-Change 0185 merged as #503 and passed permanent DEV build 49627844771 and qualification 49627865693. Change 0184 merged as #504 after exact refreshed CI 49628083360 passed. The original #499 was closed because shared planning changes conflicted; its code was preserved. The permanent 0184 gates remain independent.
-
-[PR #505](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/505): CI 49628695323 passed 194 CI tests, including the three new workflow and preflight checks. Follow-up CI 49628806230 passed. [Diagnostic 49628806414](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49628806414) used current MAIN `9a1258bdf05388808cf444eee2e3012fa6c37ab4` and selected canonical build `551ab0dc748f4f8d3f2bb6698cd7046b688fd890`. It published Simple MFT 1.0.0 only to a disposable local bare Git repository. The package contained nine model owners and 414 files, including its manifest. Full qualification evidence passed validation. The first commit had no parents; identical retry returned the same commit, preflight did not write, and all sibling refs and the checkout remained unchanged. The diagnostic used a read-only GitHub token and removed the GitHub origin before any push. The actual production release branch was not created. Remove the diagnostic workflow before integration.
