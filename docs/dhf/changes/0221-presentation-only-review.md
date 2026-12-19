@@ -71,7 +71,7 @@ change reports are eligible in this delivery.
 
 ## Verification results
 
-The final comparison used the two existing Star Knob variants. The normal
+The final comparison used Star Knob Standard (`star-knob`) and Star Knob Luxury (`star-knob-luxury`). The normal
 run built and verified both variants. The second run changed only this
 report, so it could reuse that output. Earlier description-only trials
 also skipped CAD but exposed renderer defects.
@@ -90,9 +90,9 @@ generation. This is not a controlled benchmark of equivalent CAD builds.
 The earlier baseline publication was refused because the review branch had
 advanced, confirming the existing freshness protection.
 
-The final candidate software evidence includes 354 build, 231 CI and
-145 Pages tests. The ordinary and independent DEV gates passed, and the
-MAIN promotion was merged.
+The candidate software evidence includes 354 build, 231 CI and
+145 Pages tests. The restored final candidate passed, as did the ordinary
+and independent DEV gates, MAIN promotion and permanent MAIN CI.
 
 ## Deviations and limitations
 
@@ -104,9 +104,11 @@ were corrected before the final live trial. The Star Knob description and
 temporary diagnostic work request were restored before integration.
 
 The final live comparison is report-only, not a second controlled
-description-only measurement. The permanent gates and the promotion are
-verified; a dedicated post-integration Guide Rail Square text-only trial
-was not established by this record. The original 101-second Guide Rail
+description-only measurement. The permanent DEV and MAIN CI gates passed. The first MAIN Pages renderer
+succeeded, but requesting trusted publication failed with GitHub HTTP 500.
+A current MAIN publication receipt was not independently confirmed in this
+review correction. A dedicated post-integration Guide Rail Square text-only
+trial was not established by this record. The original 101-second Guide Rail
 Square run is a separate observation, not the baseline of the 41-second
 comparison.
 
@@ -121,11 +123,13 @@ repeating previously successful CAD generation or software tests.
 The observed reduction applies to the measured Star Knob review.
 It does not prove that the full catalog meets its performance goals.
 PR #582 was merged into DEV, both permanent DEV gates passed and PR #583
-promoted the change to MAIN.
+promoted the change to MAIN. Permanent MAIN CI passed; the publication
+failure is recorded separately above.
 
 ## Remaining work
 
 - [ ] Verify a dedicated post-integration text-only Guide Rail Square trial.
+- [ ] Verify the final MAIN publication receipt after the failed dispatch.
 - [ ] Measure publication time separately from the CI workflow.
 - [ ] Camera-only rendering remains a separate change.
 - [ ] Review broad module impact selection and full-catalog performance under issue #10.
@@ -135,6 +139,7 @@ promoted the change to MAIN.
 | Evidence | Reference |
 | --- | --- |
 | Original Guide Rail Square problem | [50363208269](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50363208269) |
+| Restored final candidate | [50369790801](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50369790801) |
 | Candidate software tests | [50366978445](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50366978445) |
 | Description-only trials | [50367844138](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50367844138), [50368693954](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50368693954) |
 | Normal Star Knob review | [50369089289](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50369089289) |
@@ -144,6 +149,8 @@ promoted the change to MAIN.
 | Renderer revision | `a8046eddb06480318d624f872f701ec34c5342f7` |
 | Ordinary DEV | [50454671719](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50454671719) |
 | Independent DEV | [50454700646](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50454700646) |
+| Permanent MAIN CI | [50459866696](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50459866696) |
+| MAIN Pages dispatch failure | [50460198324](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50460198324) |
 | MAIN promotion candidate | [50458850594](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50458850594) |
 | Accepted DEV revision | `c6dfeb6dd153526191ac4481a9ba566f8e063e31` |
 | MAIN merge revision | `b450e65022df2a7d46c8e7949464f93fda2f5f6d` |
