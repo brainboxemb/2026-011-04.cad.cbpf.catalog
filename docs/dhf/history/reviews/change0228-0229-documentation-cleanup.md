@@ -864,6 +864,38 @@ The tables below retain the original measured job and step intervals from the PR
 
 </details>
 
+<details>
+<summary>Change 0229 — MAIN promotion candidate</summary>
+
+### [CI 620/merge 50516467385](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50516467385) — success, 317 s
+
+| Job / step | Purpose | Seconds | Result |
+| --- | --- | ---: | --- |
+| **ci** | Job elapsed | 309 | success |
+| ↳ Set up job | Prepare runner/runtime | 1 | success |
+| ↳ Check out source | Retrieve exact revision | 2 | success |
+| ↳ Set up Python | Prepare runner/runtime | 0 | success |
+| ↳ Resolve exact source and evidence layout | Resolve source and scope | 0 | success |
+| ↳ Install CI runtime dependencies | Prepare runner/runtime | 2 | success |
+| ↳ Retrieve exact promotion ancestry | Resolve source and scope | 0 | success |
+| ↳ Run selected project items | Execute selected software/CAD checks | 294 | success |
+| ↳ Retain complete full development candidate evidence | Transport or retain evidence | — | skipped |
+| ↳ Retain successful stable promotion receipt | Transport or retain evidence | 2 | success |
+| ↳ Summarize CAD verification and performance | Check required contract | 0 | success |
+| ↳ Upload current performance evidence | Transport or retain evidence | 3 | success |
+| ↳ Retain current PR verification evidence | Transport or retain evidence | 3 | success |
+| ↳ Detect rolling test output | Resolve source and scope | — | skipped |
+| ↳ Upload TEST CAD candidate | Transport or retain evidence | — | skipped |
+| ↳ Post Set up Python | Prepare runner/runtime | 1 | success |
+| ↳ Post Check out source | Retrieve exact revision | 0 | success |
+| ↳ Complete job | Finalize runner | 0 | success |
+| **catalog-qualification** | Job elapsed | — | skipped |
+| **schedule-qualification** | Job elapsed | — | skipped |
+| **build** | Job elapsed | — | skipped |
+| **pages-review** | Job elapsed | — | skipped |
+
+</details>
+
 ## Measured CAD pipeline phases and model totals
 
 The phase and worker tables are extracted from the actual run summaries. Runtime preparation overlaps image and wheel preparation. Each model total includes its selected checks and exports; it is not kernel-only time. The linked verification reports retain individual parameter-change and comparison evidence. No uninstrumented subphase is estimated.
