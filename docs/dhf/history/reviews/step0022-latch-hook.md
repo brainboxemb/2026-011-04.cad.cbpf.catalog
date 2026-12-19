@@ -1,20 +1,40 @@
 # Step0022 — Latch Hook verification specification
 
+## Objective
+
+Activate the existing fixed Latch Hook verification and describe its actual hole and presentation checks.
+
+## Previous situation and problem
+
+The saved verification did not execute those checks because the fixed product had no declared parameter table.
+
+## Implemented changes
+
+Declared an empty parameter table, without adding user inputs. Retained the 2 mm keeper geometry, expected values, material, tolerance and STEP.
+
+## Verification method
+
+Ran nominal geometry, saved reopen, existing hole and presentation assertions and independent STEP.
+
+## Verification results
+
+The full owner check passed with zero edits in 1.25 s CAD / 13.90 s pipeline. The model source and independent geometry were unchanged.
+
+## Deviations and limitations
+
+The earlier omission was a verification configuration defect. No developed pattern manufacturing certification, physical motion or fit was established. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026. The fixed product now exercises its existing checks without artificial parameters.
+
+## Remaining work
+
+Preserve fixed-product verification semantics. Later Change 0080 derived the blank from physical tangent and bend dimensions; run 48393399446 passed the original STEP, LH checks and nominal reopen.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09. Issue #269, Change 0049, PR #270.
-
-## Result
-
-The fixed 2 mm keeper retains its independent source geometry and single
-closed body. The earlier expected hole and presentation checks were
-unreachable because the fixed model did not declare its empty parameter
-table. Declaring parameters: {} activates those existing checks in the
-saved nominal verification without adding editable dimensions. No change
-to the CAD source, expectation values, tolerances, material or STEP.
-The verification description now separates the formed dimensions,
-construction counts and independent reference from unverified physical
-fit and developed flat geometry.
-
-## Acceptance
 
 | Gate | Exact revision / run | Result | CAD build and verification | Total pipeline |
 | --- | --- | --- | ---: | ---: |
@@ -23,28 +43,4 @@ fit and developed flat geometry.
 | DEV independent qualification | [48289418203](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48289418203) | Passed; no automatically selected owner | — | — |
 | Cleanup | [48289400496](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48289400496) | Passed | — | — |
 
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-Exact qualified head 808419174341d33a8eb19bf74596ce3d7d9e1641 and merged
-DEV 01c35a9ac6f13a42ea0c32f8d352390ac1737523 have identical tree
-4ed60d748c53b2d1f708192a257507fc041ca099. The Latch Hook remains
-process-disabled, so the permanent checks do not represent another CAD
-qualification.
-
-## Work review and limits
-
-Issue opened 11:10:19 UTC, PR created 11:12:34, full run completed
-11:13:08, merged 11:14:41, permanent qualification completed 11:15:21.
-Elapsed 5 min 2 s from issue creation to permanent qualification;
-active labor was not separately measured. No additional failed run
-identified in exact-head evidence. The retrospective was delayed until
-the Latch source-quality follow-up.
-
-The source is one component with a single build method. Its closed
-arc/line outline retains source tangency points. No geometry change,
-editable parameter, developed pattern certification or motion claim is
-introduced. Publication remains frozen.
-
-
-## Source authoring follow-up — 2026-12-09
-
-Change 0080 / #342 subsequently derived the blank from the physical tangent and bend dimensions, with two native R5 corners. Original bend angle and neck datum remain fixed. Original STEP, all LH checks and nominal reopen passed in 48393399446.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0022-latch-hook.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

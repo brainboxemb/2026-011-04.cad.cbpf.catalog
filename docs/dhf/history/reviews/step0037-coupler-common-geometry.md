@@ -1,12 +1,40 @@
 # Step0037 — Coupler common geometry
 
+## Objective
+
+Move genuinely shared coupler mounting dimensions and rear reference geometry into their common owner.
+
+## Previous situation and problem
+
+The previous source-quality change left shared dimensions in individual Center and Edge modules.
+
+## Implemented changes
+
+Moved 41 constants into owner-local common modules with unchanged values. Named Edge stock and support operations and documented the physical sections.
+
+## Verification method
+
+Compared protected verification and reference blobs, scanned active files for stale imports, and ran all 15 affected cases with 21 edits.
+
+## Verification results
+
+All cases passed in 133.60 s CAD / 145.50 s pipeline. All 62 protected blobs were unchanged and no stale imports were found in 68 other files.
+
+## Deviations and limitations
+
+Permanent DEV retained only Bolted Flange as active. No rejected CAD candidate or independent performance comparison was recorded. Tangent domains and entry selection remain separate. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for shared source ownership; no geometry, parameter or reference change.
+
+## Remaining work
+
+Retain the common ownership and address tangent geometry and entry selection only through independent requirements and affected consumer checks.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09; #133, Change 0064, PR [#314](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/314).
-
-## Source and decisions
-
-Moved 41 shared mounting and rear-reference constants into owner-local modules, preserving their values. Edge stock and support construction are named separately; added physical section diagrams. All 62 protected verification/reference blobs were unchanged; no stale import in 68 other active files. No geometry, parameter, toolchain or reference change. No rejected CAD candidate recorded for this step. Further work on tangent domains and entry selection belongs to separate steps.
-
-## Acceptance evidence
 
 | Gate | Exact revision / run | Result |
 | --- | --- | --- |
@@ -14,10 +42,4 @@ Moved 41 shared mounting and rear-reference constants into owner-local modules, 
 | DEV primary | [48343965603](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48343965603) | Passed |
 | DEV impacted | [48343985297](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48343985297) | Passed |
 
-Qualified source `b3ed07d4e1968ae3daece726750545b09fc4052c`; squash DEV `6dc163e4bd39023330d9611c5af754a20259a6ff`.
-CBPF S128 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-CAD build and verification 133.60 s; total pipeline 145.50 s. Permanent DEV remains restricted to Bolted Flange; these owner tests were explicitly selected in the work branch. No reactivation or publication.
-
-## Chronology
-
-PR opened 15:59:00 UTC; squash 16:02:38 UTC. These are elapsed event timestamps, not measured active labor. No separate active-labor timing recorded.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0037-coupler-common-geometry.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

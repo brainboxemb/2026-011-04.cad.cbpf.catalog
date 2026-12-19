@@ -1,26 +1,40 @@
 # Step0010 — Plastic Enclosure verification specification and test selection
 
+## Objective
+
+Consolidate the enclosure's existing verification states into a readable test sequence.
+
+## Previous situation and problem
+
+The eight YAML edit/restore rows made the execution sequence difficult to understand. The legacy runner did not reopen edited single-body states.
+
+## Implemented changes
+
+Represented the same eight states in one Python sequence with existing body, plane, cylinder and hole checks. Kept the fixed XY positions, four inputs, nominal STEP and numerical limits.
+
+## Verification method
+
+Independently reproduced the existing volume values from shell, lip and feature dimensions. Ran the regression and full edit sequence and retained nominal reference comparison.
+
+## Verification results
+
+All original independent volumes and geometry checks were retained. Candidate gates passed. Permanent DEV did not rebuild this parked model.
+
+## Deviations and limitations
+
+The new sequence did not remove an edited-state persistence check because none existed for this single-body model. Arbitrary input ranges and full edited STEP equivalence remain unproved. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for test readability and equivalent coverage. No demonstrated runtime reduction or associative-placement change.
+
+## Remaining work
+
+Keep the deferred XY placement issue #210 separate. Add saved edited-state evidence before claiming persistence.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09. Issue #211, Change 0032, PR #212.
-
-## Result
-
-The specification follows the accepted Bolted Flange structure. All 20
-relative links resolve. CAD source, four inputs, numerical limits,
-nominal STEP and accepted literal XY positions are unchanged.
-
-The eight existing YAML edit/restore rows are represented by one Python
-sequence using the same body, parameter, cylinder, hole-centre and
-plane checks. The independent shell/lip/feature formula reproduces every
-old expected volume exactly, and the original plane intervals, bounds
-and cylinder intervals are retained. The former single-body runner did
-not save/reopen edited states; its edited persistence branch applies to
-assemblies only. No persistence check is removed.
-
-The new combined edit changes all four dimensions together. The full
-group performs nine edits; regression one. Expected nominal volume
-24,697.81851564578 mm³, combined 39,177.818515645784 mm³.
-
-## Acceptance
 
 | Gate | Exact revision / run | Result | CAD build and verification (s) | Total build pipeline (s) |
 | --- | --- | --- | ---: | ---: |
@@ -29,27 +43,4 @@ group performs nine edits; regression one. Expected nominal volume
 | DEV build | f4192911 / [48248040132](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48248040132) | 32 Pages module tests passed; publication skipped | — | — |
 | DEV qualification | f4192911 / [48248051692](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48248051692) | 32 Pages module tests passed; no active affected model | — | — |
 
-Candidate and merged tree: f54bfc114fbef7eca8b8371d744c7c5e2f7ca012.
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft
-0.57.0 / v0.3.13. Reference STEP blob 6c3474b65b3d9c53359abd4927536806415b256d
-is unchanged. Only Bolted Flange remains active on DEV; permanent checks
-are not additional enclosure geometry evidence.
-
-## Work review
-
-The implementation PR opened at 06:56:09 UTC. Regression passed at
-06:56:48, full verification at 06:57:57. The governed merge completed
-at 06:58:30. Both permanent gates passed. No failed qualification runs,
-changed tolerances or shared framework changes. Active labor was not
-measured; elapsed intervals include automated CI. An initial lookup of
-a nonexistent model.verify.py confirmed that the legacy tests were
-YAML-only; the actual source tree and runner were then inspected before
-migration.
-
-## Remaining work
-
-Upstream associative XY placement #210 remains deferred; no change to
-the accepted design behavior. Edited-state persistence, arbitrary input
-ranges and complete edited STEP equivalence remain unqualified. The
-boss wall and snap plane checks are retained, but do not independently
-prove every feature shape. Plastic Enclosure Pi is next.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0010-plastic-enclosure.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

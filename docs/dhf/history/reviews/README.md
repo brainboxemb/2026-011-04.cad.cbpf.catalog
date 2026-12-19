@@ -1,6 +1,25 @@
 # Accepted delivery reviews
 
-One final review per accepted functional step (stepNNNN-topic.md) or infrastructure package (iNNN-topic.md). Write it only after required permanent acceptance; promotion and Pages are included when in scope. Report scope, evidence, exact revisions, chronology, measured and unknown durations, errors, decisions, rejected work and improvements. Working checkpoints remain in the issue/PR. The review is documentation-only; it is not a new step or snapshot.
+One final review per accepted functional step or infrastructure package. Record the result after the required permanent checks have passed. A green build establishes only the checks actually executed.
+
+## Review standard
+
+Every review follows the ten questions in the [final engineering review
+standard](../../../../.agents/skills/change-report-authoring/SKILL.md#7-final-engineering-review).
+Explain the objective, previous situation, problem, implemented changes,
+verification method, measured results, deviations, conclusion and acceptance,
+remaining work, and evidence. Related sections may be combined. Keep the
+original historical records accessible through immutable Git links. Do not
+substitute commit hashes or execution logs for an explanation.
+
+The retrospective correction reads the original records and distinguishes
+later observations from original acceptance. It does not rerun or certify
+all historical CI evidence. The inventory at the correction base contains
+50 reports (44 functional, 6 infrastructure including the i003 follow-up).
+Steps 0045 onward and i005 are absent at that base; do not infer acceptance
+or invent missing reports.
+
+## Review index
 
 - [i001 — Catalog stabilization](i001-stabilization.md)
 - [i002 — Engineering quality and verification documentation](i002-engineering-quality.md)

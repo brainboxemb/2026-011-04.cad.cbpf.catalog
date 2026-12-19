@@ -1,16 +1,40 @@
 # Step0034 — MFT physical model names
 
-Accepted on DEV on 2026-12-09; #303, Change 0061, PR #304.
+## Objective
 
-The maintainer identified implementation-oriented class names that had
-escaped previous source quality reviews. The reusable module and class
-are now MountingRailM8; the corner assembly is MFTRailCornerAssembly.
-Live imports, metadata, README and the two native assembly definition
-name witnesses follow the new names. No modeling operation, physical
-expectation, occurrence label, model ID, reference blob, tolerance, or
-toolchain pin changed. Historical records and SCPF source are retained.
-The manual now requires names based on physical role, not construction
-strategy. External callers must update old imports; no legacy alias.
+Use physical product names for the mounting rail and corner assembly instead of implementation-oriented class names.
+
+## Previous situation and problem
+
+The maintainer identified naming defects that had escaped earlier source-quality reviews.
+
+## Implemented changes
+
+Renamed the reusable rail and corner assembly to MountingRailM8 and MFTRailCornerAssembly. Updated active imports, metadata, README and the assembly definition-name witnesses without changing model IDs or physical operations.
+
+## Verification method
+
+Ran standard and short rail edits, edited reopens, bracket and both assembly checks; inspected live imports and ownership expectations.
+
+## Verification results
+
+All cases passed: standard rail 28 edits, short rail two edits, bracket ten, corner three and Simple MFT four. CAD batch 83.74 s, pipeline 94.58 s. Short rail took 3.45 s.
+
+## Deviations and limitations
+
+Broad connector scans exceeded the call limit; targeted live files were checked, not an exhaustive catalog rename audit. No geometry, tolerances or reference bytes changed. No speedup claimed. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for naming consistency. Prior source-review conclusions were incomplete on this point.
+
+## Remaining work
+
+Check physical naming and owner interfaces explicitly in source review before qualification. Evaluate automatic transverse-pattern suppression separately in step0035.
+
+## Evidence
+
+Accepted on DEV on 2026-12-09; #303, Change 0061, PR #304.
 
 | Gate | Exact revision / run | Result |
 | --- | --- | --- |
@@ -19,21 +43,4 @@ strategy. External callers must update old imports; no legacy alias.
 | DEV qualification | 48333764997 | Passed |
 | Cleanup | 48333747854 | Passed |
 
-Exact qualified f9f265fc341e698e22440628affd7ebb5265a00a and merged
-DEV 7a9f6344f949c03861e6ef1dc1c1e6cb0d2cab8e share tree ac4d30e47b91db97f7194d0450ab995b47dd10e0.
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-
-The standard rail passed 28 edits (including both 50 mm and 2000 mm
-reopens). The independent 50 mm variant passed initial geometry and
-50→100→50 with both edited reopens. At 50 mm the exact expected volume
-is 3951.400313430594 mm³, one round hole, one longitudinal slot, no
-transverse slot, four 50 mm bends. Native suppression identity verified.
-The bracket, corner assembly and Simple MFT passed ten, three and four
-edits respectively. Current explicit switch remains unchanged.
-Automatic pattern suppression evaluation is separate #305.
-
-CAD 83.74 s, pipeline 94.58 s. Three workers; short case 3.45 s.
-No speedup claim. Broad connector scans exceeded the call limit;
-targeted live files and owner dependencies inspected, no exhaustive
-whole-catalog rename audit claimed. No failed qualification. No
-publication or activation. Resume #302 after the #305 evaluation.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0034-mft-model-names.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

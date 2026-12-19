@@ -1,27 +1,40 @@
 # Step0029 — Guide Rail profile quality
 
+## Objective
+
+Give each guide rail profile a clear source owner and strengthen its independent cross-section checks.
+
+## Previous situation and problem
+
+Active geometry still depended on historical SCPF data. The MFT guide centering should use the rail's own physical width rather than a duplicate.
+
+## Implemented changes
+
+Moved the original point-defined sections to the active CBPF profile module. Retained all 59/99 unique vertices, section areas, material and symmetric extrusion. Used the rail-owned Festool width in the consuming MFT.
+
+## Verification method
+
+Ran both rail variants and the MFT assembly, checking the original length edits, independent geometry, section faces and placement.
+
+## Verification results
+
+Three cases and ten edits passed in 68.41 s CAD / 79.41 s pipeline. Festool took 2.24 s, Makita 3.88 s and the MFT assembly 67.70 s. The batch was dominated by the assembly.
+
+## Deviations and limitations
+
+Boundary checks at edited lengths do not establish all saved reopens or physical rail fit. A requirement cross-reference needed correction in the retrospective; the executed test already used the intended check. No controlled speedup. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for source ownership and independent profile evidence.
+
+## Remaining work
+
+Keep the point-defined profiles under their actual owner. Investigate assembly costs instead of optimizing already short individual rail builds.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09; #291, Change 0056, PR #292.
-
-## Result
-
-| Review aspect | Outcome |
-| --- | --- |
-| Geometry | Exact 59/99 unique source vertices, section widths/heights/areas, symmetric extrusion and material retained. |
-| CBPF construction | One public Polygon2D and symmetric extrusion; no new modeling operations or editable parameters. |
-| Source quality | Active section data owns its source in cbpf/profiles.py; no active historical SCPF imports. Actual MFT uses the rail-owned Festool width for guide centering. |
-| Verification | Both pinned historical source blobs are parsed without importing model code. Existing independent profile oracle checks all 177/297 edges and 61/101 faces at each of the same three edits per profile. Original bounds, volume, parameter and presentation checks remain. MFT reuses the same independent reader with its independent placement datums. |
-
-Static comparison confirmed exact point literals, unique vertices and
-no consecutive collinear triples. The two retained profiles have
-signed areas 446.7737 and -461.2817955 mm²; the Makita verification
-loop is reversed for the oracle only. Active point order remains
-unchanged. No historical coordinate or STEP blob, expected YAML,
-tolerance or pin changed. Separate historical data and current authoring
-are intentional; the old files are immutable evidence, not an active
-model dependency. Original third-party STEP not retained. No
-manufacturer fit or fabrication accuracy claim.
-
-## Acceptance
 
 | Gate | Exact revision / run | Result | CAD seconds | Pipeline seconds |
 | --- | --- | --- | ---: | ---: |
@@ -30,33 +43,4 @@ manufacturer fit or fabrication accuracy claim.
 | DEV qualification | 48321383937 | Passed | — | — |
 | Cleanup | 48321358504 | Passed | — | — |
 
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-Exact qualified head 78c68528a330de47dfe7f972e68724451542b9a3 and
-merged DEV 614b72c577cc2af64e5889f77c4fc9f587c82015 have identical tree 3900be355fcee0b3dcfe6a159c679ced78c2a943.
-Parked models are excluded from automatic permanent CAD builds.
-
-## Performance and limits
-
-| Model | Individual build and verification seconds | Edits |
-| --- | ---: | ---: |
-| Festool | 2.24 | 3 |
-| Makita | 3.88 | 3 |
-| Simple MFT assembly | 67.70 | 4 |
-
-Parallel worker times overlap. EPYC 7763, four CPU affinity, three
-workers. Ten parameter changes total 25.08 worker s; 38 face RPCs
-2.94 s; 18 edge RPCs 0.49 s; six interference checks 5.17 s.
-Six additional face and edge observations for the rails establish
-stronger geometry evidence with no extra parameter transaction.
-The assembly dominates wall time; no controlled before/after speedup
-claim. Full boundary observations are at the edited lengths including
-the return to nominal, not every saved reopen.
-
-Issue opened 14:10:00 UTC, candidate PR 14:11:41, full completed
-14:13:19, merged 14:14:00. Single full run, no failed qualification.
-Minor TC-02 requirement cross-reference corrected in this retrospective;
-the actual executed test already checked GR-04. Active labor not
-independently measured. Publication and activation unchanged.
-Next: reconcile the outstanding source/replay separation audit #133/#134
-with current DEV; coordinate intentional Flex Bench Dog geometry #260
-with the Forge workstream rather than introducing a catalog workaround.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0029-guide-rail-quality.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.
