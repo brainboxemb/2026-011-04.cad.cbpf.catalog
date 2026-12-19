@@ -9,23 +9,64 @@
 | Base revision | `4fa8af3ccb93c8865d6fa3a8653ed77af1650351` |
 | Dependencies | EXP Change 0194, PR #515, exact candidate 22e923b0; existing build and release contracts |
 
-## Summary
+## Objective
 
-Transfer the verified EXP publication core to DEV without merging EXP. Render a single website on its own source branch. Render TEST reviews from their own generated CAD files. Keep the existing live publisher until the replacement passes the integration checks.
+Let MAIN, DEV and EXP render their own websites. Give each TEST pull request a separate preview, with its own downloads and verification status. Remove the dependency on a MAIN promotion for a DEV model review.
 
-## Problem
+## Previous situation and problem
 
-The MAIN renderer currently rebuilds every website and reinterprets candidate build configuration. This blocks MFT review #502 on a MAIN promotion, and new reviews displace unrelated reviews.
+MAIN rendered all environments and interpreted the candidate's build configuration. TEST had one rolling directory, so a new review could displace another. The old writer replaced the full website tree. This blocked timely review of the MFT assembly in #502.
 
-## Behaviour
+## Implemented changes
 
-| Current | Intended |
+The DEV integration transferred the accepted static publication core from EXP without merging the EXP branch. Each permanent renderer reads its own durable CAD scope. A TEST renderer uses the pull request's own code and packages only the selected public models, including their referenced CAD files.
+
+A single trusted MAIN publisher checks the exact run, archive digest, manifest, source and authorized destination before writing. It does not execute candidate code. The TEST index displays review titles and links to source and CI. Closure reconciliation removes only the directory belonging to a verified closed review. Source-branch deletion is independent.
+
+Failed verification can display current generated geometry. Failed generation can display earlier geometry with its actual source, or report that none is available. The publisher preserves unrelated Git paths and never force-pushes.
+
+## Verification method
+
+Compare the transferred modules with the accepted EXP implementation. Exercise archive refusal, authorization, scope isolation and closure using local Git and API fixtures. Run real read-only producers and the receiver before activating writes. After cutover, inspect each deployed environment and compare unrelated Git blobs. Keep the existing CAD and promotion gates.
+
+## Verification results
+
+| Check | Recorded result |
 | --- | --- |
-| One MAIN renderer for every environment | MAIN, DEV and EXP use their own renderer and durable CAD scope |
-| TEST is one rolling scope | Each PR renders its own review, with downloads and status, at test/pr-N |
-| Complete gh-pages replacement | The trusted publisher verifies a static package and changes only the authorized directory |
+| First Bolted Flange full CAD and TEST demonstration | Passed; Hugo render 1.86 s, 43 files, 1,962,636 bytes. |
+| Normal PR review producer and receiver dry run | Both passed; same package size and file count. No live write by the dry run. |
+| First live TEST publication | Successful; MFT and diagnostic reviews coexisted. |
+| Permanent publication and closure | Initial cutover failed to deliver these automatically. Change 0197 repaired and demonstrated both. |
+| Retire old rolling TEST output | Removed 858 files (137,128,314 bytes) from the current build tree and 315 files (14,601,507 bytes) from the current website tree. No retained blob or mode changed. |
 
-## Requirements and verification
+The old TEST directories were removed only after the replacement worked. Their Git history remains reachable. The MFT review directory was preserved.
+
+## Deviations and limitations
+
+The first promotion did not complete the entire delivery objective: permanent renderers completed without downstream publication, and diagnostic closure failed to start cleanup. The repair belongs to Change 0197 and the EXP counterpart 0198. No controlled end-to-end before/after timing was recorded here. The package size and Hugo time describe one Bolted Flange review, not a full catalog. Same-origin HTML is not browser isolation. The legacy rolling URLs no longer resolve.
+
+## Conclusion and acceptance
+
+The independent renderer architecture was integrated on DEV and MAIN on 16 December 2026. Full live delivery and review retirement were demonstrated only after Change 0197. The result is independent publication by scope, not a demonstrated overall speedup. No CAD geometry, toolchain or production release was changed.
+
+## Remaining work
+
+Keep scope isolation and exact publication authorization in regression tests. MFT visual acceptance remains a separate decision in #502. Measure end-to-end performance independently; do not treat the small pilot render as a catalog benchmark.
+
+## Evidence
+
+- DEV [#516](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/516), merge `c81644240c3c788fe502f53caae4b1282850fba8`; MAIN [#513](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/513), merge `0b23f39cfaa6167be7518147bd9864a76258e93e`.
+- Candidate [49736077077](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49736077077), source `0e6e6520`, artifact 16970592241. Normal review [49737379987](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49737379987), artifact 16970639579; receiver [49737379937](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49737379937).
+- [Change 0197](0197-pages-delivery-repair.md) records the live correction and isolation evidence.
+- Legacy retirement: build `586a57e37281c5a18d9413cd6aa432f4561246bd` to `988880a3fc232a24d92d48e291133b72d104077c`; website `d5a6e8e096ad5284f053380ab0c2735310462858` to `6ef62e90127183357023c848c0750c5a04eae157`. Deployment [49758063756](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49758063756) succeeded. MFT subtree `768ddc39c13952f0708cd9391fcd63af83618fff` retained.
+
+[Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/a2dfc480677b2be16afe1ef1c38e9cd2f3ca0a15/docs/dhf/changes/0195-independent-pages-integration.md) preserves the complete historical evidence and chronology. Selected PR and run metadata were checked during this retrospective; detailed historical measurements and tree comparisons are retained from the original records. No historical tests were rerun.
+
+## Original acceptance contract
+
+The following requirements, test expectations and rollout controls are preserved from the original proposal. They describe the original contract, not outstanding work.
+
+### Requirements and verification
 
 | ID | Requirement | Verification and pass condition |
 | --- | --- | --- |
@@ -38,11 +79,11 @@ The MAIN renderer currently rebuilds every website and reinterprets candidate bu
 | R7 | TEST must list reviews by their title, not require a known PR number. | Generate the index from trusted PR metadata; show source, CI link and stale status; escape titles. |
 | R8 | Remove the published preview when its PR closes, including unmerged closure. | Simulate closure and deleted branch; only the receipt-owned review disappears. Incomplete API results must not remove data. |
 
-## Out of scope
+### Out of scope
 
 No new model or production release, CAD change, dependency pin change or bypass of existing verification. The first candidate is read-only. Same-origin HTML is not browser isolation; live TEST remains restricted to owner-authorized same-repository reviews.
 
-## Rollout
+### Rollout
 
 1. Transfer only the accepted EXP publication files and their tests to a new DEV branch.
 2. Implement the branch-local producer and exercise it against real durable output in PR CI.
@@ -50,109 +91,6 @@ No new model or production release, CAD change, dependency pin change or bypass 
 4. Qualify the trusted publisher against real GitHub metadata without writing.
 5. Switch routing in a controlled promotion, stop the legacy writer and verify each environment and MFT TEST.
 
-## Risks and rollback
+### Risks and rollback
 
 Keep the legacy writer active until the new producer and trusted publisher pass their exact-head checks. At cutover, drain legacy jobs before enabling the new writer. Never force-push gh-pages. Restore the previous workflow only after stopping the new writer; retain review artifacts and source revisions. Review package size and GitHub Pages limits before enabling multiple full previews. A TEST index and cleanup run on publication and independently after closure, with periodic reconciliation to recover missed events. The publisher manages only its own review directories. Source-branch deletion is separate and must preserve unmerged work unless explicitly authorized.
-
-## Open checks
-
-- [x] DEV producer and module tests on exact source.
-- [x] TEST producer with current, failed and stale output and local download links.
-- [x] Live API and archive authorization in read-only mode; EXP producer accepted.
-- [x] Controlled live cutover and publication (Change 0197).
-- [x] Live TEST index and independent review cleanup (Change 0197).
-- [ ] MFT visual review, tracked separately in #502.
-- [x] One-time retirement of the superseded rolling TEST files; history retained.
-
-## Maintainer clarification — 2026-12-16
-
-The TEST root must list active published reviews by model or PR title. A PR number is an internal directory identifier, not a navigation requirement. Closing or merging a PR must remove its preview and index entry independently of source branch cleanup. The first implementation builds the index from trusted PR metadata and publisher receipts; wiring and live checks remain open.
-
-## First DEV checkpoint
-
-Candidate c91888ed passed regular CI 49734553106 and Pages 49734553235. The
-TEST index and receipt-owned deletion are tested locally. Add the separate
-permanent renderer that reads only its requested scope and keeps release
-metadata. The DEV candidate workflow checks out only build/dev and uploads
-a package without live publication. The old live publisher is unchanged.
-
-## TEST lifecycle Git transaction
-
-The publisher must update the index after a TEST package and independently
-on PR closure and periodic reconciliation. The local Git transaction stages
-index changes and only receipt-owned closed review removals. It checks all
-other Git entries, rechecks current PR metadata, and retries competing pushes.
-The real closure/schedule workflow remains disabled until cutover. The legacy
-rolling TEST root is not automatically deleted during candidate testing.
-
-## Independent TEST producer
-
-Render only the selected public physical owners and their variants. This avoids copying an entire catalog into every PR. Candidate verification results remain independent of preview generation. For a failed build use the same review's previous artifact first, then the matching DEV variant, or show unavailable. Keep its actual built source and toolchain. Package only referenced CAD files under the review's own cad/ URL; no mutable build/test links. The candidate module validates its own build evidence; the trusted publisher does not interpret it. The permanent renderer remains unchanged. Exact Hugo and real TEST CI evidence remain to be demonstrated.
-
-## Real TEST demonstration
-
-Extend the existing read-only candidate workflow with a separate full Bolted
-Flange CAD build and review render. The ordinary module CI still selects no
-CAD owners. The demonstration uses the exact candidate source and records
-its own run identity, local CAD files and static manifest. Its artifact name
-cannot trigger the existing rolling TEST publication. No model file or
-verification requirement changes. This demonstrates the producer before
-attaching it to the normal requested TEST path.
-
-## Trusted package receiver
-
-The receiver resolves the exact GitHub run and artifact. It verifies the API
-archive SHA-256 and size before extraction, bounds entry count and expanded
-bytes, rejects links and path collisions, and verifies the static manifest.
-Its dry-run route never writes Git. The explicit live route requires the
-current MAIN checkout, rechecks authorization before the Git commit/push,
-and refreshes the TEST index after review publication. It never checks out
-or executes candidate source. The extraction limits are conservative pilot
-limits (512 MiB total, 95 MiB per file); review real storage size before cutover.
-No live workflow is enabled by this checkpoint.
-
-## Production workflow candidate
-
-Replace the full-tree Pages writer with a read-only lane renderer and a
-single MAIN publisher. Ordinary builds continue to dispatch the legacy MAIN
-workflow until pages-publish.yml is present on MAIN. After that marker appears,
-each ordinary build dispatches its own source ref. TEST CI retains its exact
-CAD output, then a separate read-only review job produces the static package,
-including after failed verification. The existing TEST publication workflow
-becomes a lifecycle notification only. It dispatches index reconciliation on
-MAIN for closed, reopened, edited and updated reviews; scheduled reconciliation
-recovers missed events, including token-driven merges. The actual live cutover
-requires the legacy writer to be drained and EXP to have a compatible producer.
-No workflow on this draft branch writes gh-pages.
-
-## Exact normal TEST route and live API dry-run
-
-The first real independent TEST demonstration passed at 0e6e6520 (run
-49736077077): Bolted Flange full CAD verification passed, Hugo took 1.86 s,
-and the producer uploaded 43 files (artifact 16970592241, 1,962,636 bytes).
-Now select one existing model in the normal PR build request and exercise the
-actual read-only CI review job. Rename the raw CAD artifact to cad-review-output
-so the old MAIN rolling publisher ignores it during pre-cutover qualification.
-This deliberately prevents the infrastructure PR from overwriting the existing
-live TEST preview. The independent candidate workflow now waits for the exact
-ordinary CI run and uses the real GitHub API and archive download to exercise
-the new receiver in dry-run mode. It never writes to the website.
-
-Normal PR CI 49737379987 produced exact TEST artifact 16970639579 (43 site files; 1,962,636 bytes). Receiver 49737379937 authenticated its actual GitHub run, attempt and archive without writing; all jobs passed. EXP #515 is merged at 2cfdc55d. Branch cleanup #518 is independently merged at 0fbd74db. Refresh from that DEV revision, make PR presentation verification consume only its requested scope, restrict the TEST-specific receiver pilot to this integration PR, and dispatch all three permanent renderers once on the first successful MAIN build after activation. Subsequent ordinary builds dispatch their own branch only. Existing gates and old route before activation remain.
-
-## Live acceptance — 2026-12-16
-
-DEV #516 merged at `c81644240c3c788fe502f53caae4b1282850fba8` and MAIN #513 at `0b23f39cfaa6167be7518147bd9864a76258e93e`. The first live TEST deployment succeeded. The permanent delivery and review closure defects were corrected in Changes 0197 (DEV and MAIN) and 0198 (EXP). See [0197](0197-pages-delivery-repair.md) for the exact acceptance evidence. The MFT geometry and its acceptance remain independent of this infrastructure change.
-
-## Legacy TEST retirement — 2026-12-16
-
-The independent review route replaced the old rolling site and durable TEST build. Diagnostic #524 confirmed that a failed verification publishes current geometry and that a failed build retains the previous geometry with its actual source. Both reviews were deployed, then the diagnostic was closed without merging. The trusted publisher removed only its 44 review files and updated the two index files. See [Change 0197](0197-pages-delivery-repair.md) for run evidence.
-
-The maintainer requested continued work after the generated-data cleanup proposal. This was taken as authorization for a one-time generated-data retirement, not deletion of source branches. The replacement and both exact generated heads were verified before a non-force update. Each cleanup commit is a direct child of the old head; all historical files remain reachable from that parent.
-
-| Generated branch | Old head | New head | Removed files | Removed bytes |
-| --- | --- | --- | ---: | ---: |
-| build | `586a57e37281c5a18d9413cd6aa432f4561246bd` | `988880a3fc232a24d92d48e291133b72d104077c` | 858 | 137,128,314 |
-| gh-pages | `d5a6e8e096ad5284f053380ab0c2735310462858` | `6ef62e90127183357023c848c0750c5a04eae157` | 315 | 14,601,507 |
-
-The recursive comparison found zero added files and zero changed retained blobs or modes in either branch. The current website TEST tree contains only `index.html`, `reviews.json` and `pr-502/`; the latter retains tree `768ddc39c13952f0708cd9391fcd63af83618fff`. The generated build tree contains only main, dev and exp. The exact Pages deployment [49758063756](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/49758063756) succeeded. Old rolling links no longer resolve; use `/test/` to navigate current reviews. This removes bytes from current trees, not from Git history. Do not force-push or add legacy deletion to normal review cleanup. Restore only the affected historical paths in a new commit if needed.
