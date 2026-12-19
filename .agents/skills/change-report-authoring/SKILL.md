@@ -146,3 +146,23 @@ start/end boundary and runner conditions. Distinguish a reduction in work
 from a speedup of equivalent work. A green test or an accepted local change
 does not establish a system-wide performance improvement. The reviewer must
 check the original evidence before accepting a conclusion.
+
+### Build-step timing in every delivery review
+
+The maintainer requires a complete, explained timing breakdown, not just
+a CAD total or a list of workflow identifiers. Record the actual job steps
+from the exact run, in order, including failed, repeated, skipped and
+cancelled steps. Use a table with: stage/job and step, purpose (what work
+it performs and why it was needed), elapsed seconds, result, and evidence.
+Where the build reports nested phase or model timings, include all measured
+phases (dependency and image preparation, setup, model generation, individual
+verification operations, saves/reopens, exports and image generation, report
+and artifact creation). Include publication and deployment jobs separately.
+Record queue/dispatch delays and the full wall-clock interval when available.
+Use a separate row for each actual step; distinguish jobs and child phases
+whose elapsed times overlap, and never sum them into an invalid wall-clock
+total. Explain unexpected work, unchanged files, retries and reuse. Mark
+missing instrumentation or unavailable elapsed time as unknown, not zero.
+Compare equivalent before/after inventories and profiles where relevant.
+Keep the complete table in the review, and link the exact run as evidence.
+This requirement changes reporting, not the verification or execution policy.
