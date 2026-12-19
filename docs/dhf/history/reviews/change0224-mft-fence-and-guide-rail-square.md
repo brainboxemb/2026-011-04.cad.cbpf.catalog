@@ -26,7 +26,7 @@ The full candidate checks 25 selected targets against their maintained independe
 | Generated output | 22 MFT and 3 rail square targets present in the new durable build. The separate `simple-mft` worktop owner is retained; no temporary wooden-fence review target. |
 | Published pages | Both product pages link the exact durable build. The DEV receipt and pages-build record agree with the integrated source. |
 
-The old and new MFT overview image blob IDs differ (`d839392b851e196ee1865afd3de5f56b0a278dd9` → `24cd40352d3cf87ce34e5d09d577fb03176ea331`). The exploded view also differs (`8ca256b80b4b54414b71ebc02e8fad2e58a3b198` → `1293b7d89eb793032a6c6c894a27d5db21234150`). The new front-guide detail is present. The square has model, top, open and exploded PNGs plus SC and STEP files. The generated front stop includes a separate STL. Published product HTML references nine MFT and four square PNGs from this build. This review checked repository file metadata, nonzero sizes, identities and links; it did not independently view final DEV image pixels or fetch the live public CDN. The previous TEST visual check is recorded in the candidate review.
+The old and new MFT overview image blob IDs differ (`d839392b851e196ee1865afd3de5f56b0a278dd9` → `24cd40352d3cf87ce34e5d09d577fb03176ea331`). The exploded view also differs (`8ca256b80b4b54414b71ebc02e8fad2e58a3b198` → `1293b7d89eb793032a6c6c894a27d5db21234150`). The new front-guide detail is present. The square has model, top, open and exploded PNGs plus SC and STEP files. The generated front stop includes a separate STL. Published product HTML references nine MFT and four square PNGs from this build. This review checked repository file metadata, nonzero sizes, identities and links. It then retrieved and visually inspected all 12 MFT assembly PNGs and all four square assembly PNGs from the exact published durable build. The wooden rear fence, low front support, blue front/rear stops, support frame, exploded separation and open/closed square are visible. The top view shows the guide position and the side view shows the guide above the worktop. No missing or blank image was observed. This is visual confirmation of the published image bytes, not a dimensional or physical-fit approval. The live public CDN was not independently fetched.
 
 ### Performance comparison
 | Measurement | Previous DEV (82 targets) | Corrected candidate (25 full) | New DEV (25 baseline) | New independent DEV (25 full) |
@@ -45,10 +45,10 @@ After the merge at 14:05:12 UTC, ordinary build and independent verification ove
 The first candidate failed the existing target-order contract. Its absent CAD output was refused for publication. The corrected target order required no CAD or tolerance change. A workflow reporting success does not imply it published CAD. Skipped jobs have no execution duration. Recorded seconds use GitHub's timestamp resolution, so zero does not mean no work. Queue time beyond creation-to-start and runner start gaps is not independently measured. Individual commands inside model generation lack instrumentation. Active agent labor is not measured. No software or CAD changes were made in this retrospective.
 
 ## 8. Conclusion and acceptance
-The corrective functional delivery is integrated and automatically verified on DEV at the exact revision. Generated DEV publication has the expected file identities and completed deployment. This is CAD prototype acceptance, not approval of manufacture. MAIN promotion was outside the change scope.
+The corrective functional delivery is integrated and automatically verified on DEV at the exact revision. Generated DEV publication has the expected file identities and completed deployment. Final generated assembly images were inspected visually. This is CAD prototype acceptance, not approval of manufacture. MAIN promotion was outside the change scope.
 
 ## 9. Remaining work
-Inspect the live final DEV images visually if required for optical acceptance; actual screw fit, saw and splinterguard clearance, loaded behavior and guide-square physical compatibility remain open in #535/#577. Do not remove independent checks to improve timing. Investigate missing scheduling weights and worker 2 operations in the separate performance issue #10 using equivalent runs.
+Actual screw fit, saw and splinterguard clearance, loaded behavior and guide-square physical compatibility remain open in #535/#577. The exact final DEV image files were visually inspected; a separate public CDN fetch was not performed. Do not remove independent checks to improve timing. Investigate missing scheduling weights and worker 2 operations in the separate performance issue #10 using equivalent runs.
 
 ## 10. Evidence
 - [PR #609](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/609), merge `1a189aa29ba403f70f763bb07cde1901711f8bd3`, corrected candidate `49fe24074da7142e6b9b5379620167fe37713fef`.
@@ -866,3 +866,87 @@ CAD build and verification time: **400.93 s**; status: **passed**; workers: **3*
 | 3 | 28 | 432.60 | 395.44 | passed |
 
 The build report cannot time each internal SolidCraft generation command; that gap must remain explicitly unknown. Current corrected candidate is #609; final delivery review must capture its actual steps, failed retry, exact TEST and permanent publication, not substitute these baseline timings.
+
+## Appendix E — Additional lifecycle and skipped workflows
+
+A repository run-list query for 13:59–14:10 UTC returned 24 runs. Seven permanent runs are listed above, four candidate runs are in Appendix C, four additional lifecycle-related runs are below, and nine comment-triggered runs were skipped. These are all observed runs in the window; the exact triggering comment for each skipped workflow was not available. No skipped run is counted as CAD execution.
+
+### Trusted publisher after failed candidate — [50496064719](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496064719)
+
+Start 13:59:39 UTC; last recorded update 14:00:10 UTC; elapsed 31 s; workflow success. This is a lifecycle/publication operation, not a successful CAD build.
+
+| Job / step | Purpose | Seconds | Result |
+| --- | --- | ---: | --- |
+| **[publish](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496064719/job/155809008839)** | Complete job | 12 | success |
+| 1. Set up job | Initialize the runner job. | 1 | success |
+| 2. Check out exact trusted publisher | Purpose not independently established. | 2 | success |
+| 3. Run actions/setup-python@v7 | Prepare Python for the job. | 0 | success |
+| 4. Configure Git for the trusted writer | Prepare the authorized Git writer. | 3 | success |
+| 5. Validate and publish authorized static scope | Validate the source and artifact identities; publish only authorized output or refuse it. | 2 | success |
+| 9. Post Run actions/setup-python@v7 | Clean up the action's local state. | 0 | success |
+| 10. Post Check out exact trusted publisher | Clean up the action's local state. | 0 | success |
+| 11. Complete job | Close the runner job. | 0 | success |
+| **[reconcile](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496064719/job/155809010000)** | Complete job | — | skipped |
+
+### TEST review lifecycle — [50496141441](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496141441)
+
+Start 14:00:22 UTC; last recorded update 14:00:32 UTC; elapsed 10 s; workflow success. This is a lifecycle/publication operation, not a successful CAD build.
+
+| Job / step | Purpose | Seconds | Result |
+| --- | --- | ---: | --- |
+| **[notify](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496141441/job/155809223995)** | Complete job | 2 | success |
+| 1. Set up job | Initialize the runner job. | 0 | success |
+| 2. Signal review lifecycle change | Notify the trusted process that the TEST review head changed. | 0 | success |
+| 3. Complete job | Close the runner job. | 0 | success |
+
+### TEST lifecycle reconciliation — [50496164441](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496164441)
+
+Start 14:00:34 UTC; last recorded update 14:01:12 UTC; elapsed 38 s; workflow success. This is a lifecycle/publication operation, not a successful CAD build.
+
+| Job / step | Purpose | Seconds | Result |
+| --- | --- | ---: | --- |
+| **[reconcile](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496164441/job/155809287229)** | Complete job | 19 | success |
+| 1. Set up job | Initialize the runner job. | 2 | success |
+| 2. Check out exact trusted publisher | Purpose not independently established. | 2 | success |
+| 3. Run actions/setup-python@v7 | Prepare Python for the job. | 1 | success |
+| 4. Configure Git for the trusted writer | Prepare the authorized Git writer. | 3 | success |
+| 5. Reconcile active TEST reviews | Reconcile the TEST index and current review scope. | 6 | success |
+| 9. Post Run actions/setup-python@v7 | Clean up the action's local state. | 0 | success |
+| 10. Post Check out exact trusted publisher | Clean up the action's local state. | 1 | success |
+| 11. Complete job | Close the runner job. | 0 | success |
+| **[publish](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496164441/job/155809288999)** | Complete job | — | skipped |
+
+### Pages build and deployment after reconciliation — [50496234917](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496234917)
+
+Start 14:01:09 UTC; last recorded update 14:01:44 UTC; elapsed 35 s; workflow success. This is a lifecycle/publication operation, not a successful CAD build.
+
+| Job / step | Purpose | Seconds | Result |
+| --- | --- | ---: | --- |
+| **[build](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496234917/job/155809486839)** | Complete job | 7 | success |
+| 1. Set up job | Initialize the runner job. | 1 | success |
+| 2. Checkout | Retrieve the required revision. | 2 | success |
+| 3. Upload artifact | Package the static files for Pages deployment. | 2 | success |
+| 6. Post Checkout | Clean up the action's local state. | 0 | success |
+| 7. Complete job | Close the runner job. | 0 | success |
+| **[deploy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496234917/job/155809550035)** | Complete job | 11 | success |
+| 1. Set up job | Initialize the runner job. | 2 | success |
+| 2. Deploy to GitHub Pages | Deploy the static site to the public endpoint. | 7 | success |
+| 3. Complete job | Close the runner job. | 0 | success |
+| **[report-build-status](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496234917/job/155809550149)** | Complete job | 7 | success |
+| 1. Set up job | Initialize the runner job. | 0 | success |
+| 2. Report Build Status | Report Pages build status. | 4 | success |
+| 3. Complete job | Close the runner job. | 0 | success |
+
+### Comment-triggered workflows with no executed jobs
+
+| Workflow | Run | Start UTC | Recorded elapsed (s) | Result |
+| --- | --- | --- | ---: | --- |
+| Merge policy | [50496332550](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496332550) | 14:02:07 | 1 | skipped; no executed steps |
+| Branch cleanup | [50496332509](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496332509) | 14:02:07 | 9 | skipped; no executed steps |
+| Merge policy | [50496570545](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496570545) | 14:04:31 | 1 | skipped; no executed steps |
+| Branch cleanup | [50496570546](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496570546) | 14:04:31 | 1 | skipped; no executed steps |
+| Branch cleanup | [50496584786](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496584786) | 14:04:40 | 1 | skipped; no executed steps |
+| Merge policy | [50496732800](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496732800) | 14:06:06 | 1 | skipped; no executed steps |
+| Branch cleanup | [50496732761](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496732761) | 14:06:06 | 11 | skipped; no executed steps |
+| Merge policy | [50496734985](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496734985) | 14:06:08 | 0 | skipped; no executed steps |
+| Branch cleanup | [50496734841](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496734841) | 14:06:08 | 8 | skipped; no executed steps |
