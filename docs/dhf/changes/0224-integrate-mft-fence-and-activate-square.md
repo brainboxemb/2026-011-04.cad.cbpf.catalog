@@ -58,3 +58,7 @@ Reserve this change before modifying the models. Transfer model-local parts and 
 - [ ] Final engineering review with measured step breakdown.
 
 Physical screw fit, saw clearance, loaded behavior and actual rail-square compatibility remain unproved.
+
+## Candidate correction
+
+Initial run [50496043830](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50496043830) stopped before CAD: the Remote project target entries were present but in a different order than the public CI entries. The existing contract requires the same order. Reordered the existing project entries to match the 22 selected MFT targets; no model, geometry, reference or acceptance limit change. The TEST renderer also refused the missing CAD candidate as expected.
