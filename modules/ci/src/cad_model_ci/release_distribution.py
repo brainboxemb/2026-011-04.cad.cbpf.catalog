@@ -9,7 +9,8 @@ import re
 import subprocess
 import tempfile
 
-from cad_model_build.release import GitSnapshot, ReleaseError, _git, file_inventory, require_version
+from cad_model_build.release import (GitSnapshot, ReleaseError, _git, file_inventory,
+                                     require_version, validate_release_selection)
 from cad_model_build.release_publish import _check_remote, _ensure_commit, _remote_tip
 from .history import HistoryError, require_exact_history
 from .release_preview import write_zip
@@ -62,6 +63,7 @@ def archive_package(repo, owner, version, directory):
                            for key in ("source_commit", "build_commit"))
                 or manifest.get("files") != file_inventory(package, include_manifest=False)):
             raise ReleaseError("published package differs from its manifest")
+        validate_release_selection(manifest)
         if resolve_package(repo, owner, version) != commit:
             raise ReleaseError("published release moved during archive creation")
         archive = write_zip(package, directory / f"{owner}-{version}.zip")

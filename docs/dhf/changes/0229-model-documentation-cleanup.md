@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented; candidate checks pending |
+| Status | Accepted on MAIN, 19 December 2026 |
 | Decision | Continue the maintainer's documentation cleanup |
 | Base | `cb81c1e8c97f588560c657d264c3910e989c7af5` |
 | Dependency | Change 0228 |
@@ -32,3 +32,7 @@ Rollback: restore the previous files and references through the normal PR integr
 Removed all nineteen verified pointer files, retained their canonical historical records, and linked the original cabinet requirements and Wall Hook history directly. Corrected the MFT subassembly and insert references after their relocation, and replaced the outdated installed asymmetric bracket description with the current standard stations already required in MA-04. The former S58/S59 study is moved by identical Git blob. The existing documentation tests now also check all current model Markdown links and reject the three obsolete redirect headings. No independent expected values, geometry, runtime or selection policy changed.
 
 The first complete current-model link test (run 50515035766) detected five invalid links: four to the retired pointers and one to the renamed HUB75 tube component. The Sheet Metal Bracket REFERENCE.md was itself an S107 migration work log with obsolete activation instructions. Move that log to the model's DHF history, link it from the real reference inventory, link the current coupler contract, and correct the tube filename. No historical reference bytes changed.
+
+## Acceptance
+
+The final candidate passed 237 tests; all 96 current model Markdown files passed local link checks. Ordinary and independent full DEV passed 84/84 CAD cases each, with unchanged non-Markdown model blobs. The DEV renderer and exact publication passed. See the [combined engineering review](../history/reviews/change0228-0229-documentation-cleanup.md). MAIN promotion #620 merged. Permanent MAIN passed all 791 reported software tests and all 84 CAD cases in run 50517147228. The MAIN renderer (50517697235) and trusted publisher (50517779943) passed; the publication receipt identifies the exact accepted source. All five requirements are met.

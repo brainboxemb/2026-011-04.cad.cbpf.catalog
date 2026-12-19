@@ -45,22 +45,32 @@ def test_native_assembly_edits(model: NativeModelProbe) -> None:
 def _check_stock_height_preserves_lateral_guide_stops(model):
     heights = (6, 22, 18)
     # Independent finished-solid reconstruction, recorded in Change 0204.
-    volume = 17163.596793233
+    volume = 17163.596793233 + 7*(399+279-7.5)
     changes = tuple(("workpiece_thickness_mm", height) for height in heights)
     for stock, state in zip(heights, model.edit_sequence(changes), strict=True):
         _check_edited_placements(state, model.contract, 800, stock)
         guide = state.part("Guide rail")
-        near(guide.minimum[0], 321.9)
+        near(guide.minimum[0], 436.3)
+        near(guide.maximum[0], 620.5)
+        fence = state.part("Rear fence")
+        near(fence.size[0], 800)
+        near(fence.maximum[2]-18, 20)
+        # Right face of the fully supported leftmost 40 mm stop.
+        near(guide.maximum[0] - (fence.minimum[0]+state.part("Stop block").size[0]), 1000)
+        near(guide.maximum[0] - state.part("Upper rail").maximum[0], 5)
+        near(guide.maximum[0] - state.part("Lower rail").maximum[0], 5)
         near(guide.minimum[2], 18+stock)
         near(guide.maximum[2], 28.5+stock)
-        near(state.part("Stop block").maximum[0], 305.4)
+        near(state.part("Stop block").maximum[0], 380.5)
         for side in ("Front", "Rear"):
             board = state.part(f"{side} bearing")
             stop = state.part(f"{side} guide stop")
-            near(board.minimum[0], 307.9)
+            near(board.minimum[0], 415.3)
+            near(board.size[0], 200)
+            near(guide.maximum[0]-board.maximum[0], 5.2)
             near(board.maximum[2], 18)
-            near(stop.minimum[0], 305.9)
-            near(stop.maximum[0], 365.9)
+            near(stop.minimum[0], 413.3)
+            near(stop.maximum[0], 480.3)
             near(stop.origin[0], guide.minimum[0])
             near(stop.maximum[2]-board.maximum[2], 25)
             near(stop.minimum[2], -16)
@@ -82,22 +92,22 @@ def _check_stock_height_preserves_lateral_guide_stops(model):
             near(arm_top[0]["area"], 42*7, 0.05)
             near(arm_top[0]["centroid"][0], guide.minimum[0]+21)
             # Only the upright straddles the board side. Its underside
-            # is a 127 mm² chamfered face at the top of the wood.
+            # is a 183 mm² chamfered face at the top of the wood.
             head_bottom = [face for face in faces
                            if face.get("plane_normal") is not None
                            and isclose(face["plane_normal"][2], -1, abs_tol=1e-8)
                            and isclose(face["centroid"][2], board.maximum[2], abs_tol=0.01)]
             assert len(head_bottom) == 1, head_bottom
-            near(head_bottom[0]["area"], 127, 0.05)
-            near(head_bottom[0]["centroid"][0], guide.minimum[0]-8)
+            near(head_bottom[0]["area"], 183, 0.05)
+            near(head_bottom[0]["centroid"][0], guide.minimum[0]-11.5)
             near(head_bottom[0]["centroid"][1],
-                 stop.origin[1] + (-3.971128609 if side == "Rear" else 3.971128609))
+                 stop.origin[1] + (-3.979963570 if side == "Rear" else 3.979963570))
             head_top = [face for face in faces
                         if face.get("plane_normal") is not None
                         and isclose(face["plane_normal"][2], 1, abs_tol=1e-8)
                         and isclose(face["centroid"][2], stop.maximum[2], abs_tol=0.01)]
             assert len(head_top) == 1, head_top
-            near(head_top[0]["area"], 195.656854249, 0.05)
+            near(head_top[0]["area"], 293.656854249, 0.05)
             assert min(stop.maximum[2], guide.maximum[2]) > guide.minimum[2]
             assert min(stop.maximum[1], guide.maximum[1]) > max(stop.minimum[1], guide.minimum[1])
         result = query(model.backend, "inspect.interference", {"budget_s": 120})
@@ -447,8 +457,9 @@ def _check_original_reference(model: NativeModelProbe) -> None:
             # The guide is shown raised for the low fence review pose.
             # Compare the historical pose explicitly, not by weakening bounds.
             guide_lift = 18 if candidate.name == guide_name else 0
+            guide_shift = 114.4 if candidate.name == guide_name else 0
             (reference,) = [b for b in remaining if all(
-                isclose(a-(guide_lift if axis == 2 else 0), e,
+                isclose(a-(guide_lift if axis == 2 else guide_shift if axis == 0 else 0), e,
                         abs_tol=0.0001, rel_tol=0)
                 for key in ("minimum", "maximum")
                 for axis, (a, e) in enumerate(zip(
@@ -458,7 +469,7 @@ def _check_original_reference(model: NativeModelProbe) -> None:
             assert reference.closed
             profile = verify_known_profile(model.backend, candidate, reference,
                                            expected_profiles, used_profiles,
-                                           guide_lift_mm=guide_lift)
+                                           guide_lift_mm=guide_lift, guide_shift_mm=guide_shift)
             if profile is not None:
                 model.edits[-1]["checks"].append(profile)
                 print(f"Simple MFT independent profile: {profile['profile']}", flush=True)

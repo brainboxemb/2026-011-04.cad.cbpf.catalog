@@ -132,25 +132,68 @@ def evidence_paths(scope, proof_plan, owners):
     return names
 
 
-def _package_inputs(source, build, source_repo, scope, project, owner_id):
+def _release_owner(models, release_id, selection):
+    """Resolve the selected product without confusing its ID with source ownership."""
+    if selection == "family":
+        matches = [model for model in models if model.id == release_id]
+    elif selection == "target":
+        matches = [model for model in models
+                   if any(v.id == release_id and not v.qualification_only
+                          for v in model.variants)]
+    else:
+        raise ReleaseError("invalid release selection")
+    if len(matches) != 1 or not matches[0].process:
+        raise ReleaseError(f"unknown or inactive public release {selection}: {release_id}")
+    return matches[0]
+
+
+def _execution_owners(owner, closure):
+    """Retain generated inputs required by the existing build dependency contract."""
+    by_id = {model.id: model for model in closure}
+    seen = set()
+    pending = [owner.id]
+    while pending:
+        item = pending.pop()
+        if item in seen:
+            continue
+        seen.add(item)
+        model = by_id[item]
+        pending.extend(model.dependencies if model.execution_dependencies is None
+                       else model.execution_dependencies)
+    return seen - {owner.id}
+
+
+def _package_inputs(source, build, source_repo, scope, project, owner_id, selection):
     models = discover_models(source_repo, project)
     completed = validate_complete_main_scope(source_repo, scope, project, models)
     if completed["source_sha"] != source.revision:
         raise ReleaseError("completed build differs from requested source commit")
     proof, origin, runtime, proof_plan = full_proof(source_repo, scope, project, models, completed)
-    closure = dependency_closure(owner_id, models)
+    owner = _release_owner(models, owner_id, selection)
+    closure = dependency_closure(owner.id, models)
     if any(not model.process for model in closure):
         raise ReleaseError("release includes a parked owner")
     owners = {model.id for model in closure}
     public = _read(scope / "build-plan.json")
-    rows = [row for row in public["models"] if row["owner"] in owners]
-    expected_ids = {variant.id for model in closure for variant in model.variants
-                    if not variant.qualification_only}
+    if selection == "target":
+        execution = _execution_owners(owner, closure)
+        rows = [row for row in public["models"]
+                if row["id"] == owner_id or row["owner"] in execution]
+        expected_ids = {owner_id} | {
+            variant.id for model in closure if model.id in execution
+            for variant in model.variants if not variant.qualification_only}
+    else:
+        rows = [row for row in public["models"] if row["owner"] in owners]
+        expected_ids = {variant.id for model in closure for variant in model.variants
+                        if not variant.qualification_only}
     if not rows or {row["id"] for row in rows} != expected_ids:
         raise ReleaseError("missing public variant in release dependency closure")
     selected_proof = [row for row in proof_plan["models"] if row["owner"] in owners]
     private = sorted(row["id"] for row in selected_proof if row.get("qualification_only", False))
     meta = {
+        "release_scope": selection,
+        "source_owner": owner.id,
+        **({"release_target": owner_id} if selection == "target" else {}),
         "build_verification": completed["verification"],
         "qualification_verification": "full",
         "qualification_source_commit": proof_plan["source_sha"],
@@ -170,7 +213,7 @@ def _package_inputs(source, build, source_repo, scope, project, owner_id):
 
 def assemble_main_release(*, repo: Path, source_sha: str, build_sha: str,
                           owner_id: str, version: str, output: Path,
-                          channel: str = "experimental") -> Path:
+                          channel: str = "experimental", selection: str = "family") -> Path:
     """Prepare a package from an exact completed MAIN publication and full proof."""
     repo = repo.resolve()
     source = GitSnapshot(repo, source_sha)
@@ -181,7 +224,7 @@ def assemble_main_release(*, repo: Path, source_sha: str, build_sha: str,
         identity = {"generated_sha": build_sha, "scope_tree": tree}
         with published_main_snapshot(repo, project, identity=identity) as (scope, _):
             models, rows, paths, metadata = _package_inputs(
-                source, build, source_repo, scope, project, owner_id)
+                source, build, source_repo, scope, project, owner_id, selection)
             def writer(package):
                 write_package(package=package, source=source, build=build,
                               source_repo=source_repo, project=project, models=models,
@@ -196,13 +239,15 @@ def main(argv=None):
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--source-sha", required=True)
     parser.add_argument("--build-sha", required=True)
-    parser.add_argument("--owner", required=True)
+    parser.add_argument("--owner", required=True, help="Release target or family ID")
+    parser.add_argument("--selection", choices=("target", "family"), default="family")
     parser.add_argument("--version", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     print(assemble_main_release(repo=args.repo, source_sha=args.source_sha,
                                 build_sha=args.build_sha, owner_id=args.owner,
-                                version=args.version, output=args.output))
+                                version=args.version, output=args.output,
+                                selection=args.selection))
     return 0
 
 
