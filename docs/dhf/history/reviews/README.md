@@ -12,15 +12,7 @@ remaining work, and evidence. Related sections may be combined. Keep the
 original historical records accessible through immutable Git links. Do not
 substitute commit hashes or execution logs for an explanation.
 
-The retrospective correction reads the original records and distinguishes
-later observations from original acceptance. It does not rerun or certify
-all historical CI evidence. The inventory at the correction base contains
-50 reports (44 functional, 6 infrastructure including the i003 follow-up).
-The correction has now reconstructed the missing i005 and Steps 0045–0048
-from accepted Change records and exact integration evidence. The two historical
-Step0044 uses are kept separately by Change number (0071 and 0135); no original
-identifier was reassigned. The index contains 56 reports (49 functional records
-and 7 infrastructure records, including the i003 follow-up).
+The original records remain available at immutable Git revisions. The retrospective inventory and limitations are recorded in the numbered changes.
 
 ## Review index
 

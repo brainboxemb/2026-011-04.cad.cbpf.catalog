@@ -184,9 +184,9 @@ readability criteria now live in AGENTS.md as well as #133.
 | A12 (Panel) | Named physical housing/bay/tube/boss/pin/bore/trim construction, source diagrams, connector and mark ownership; actual downstream screens, frames and wood assemblies qualified (#322). Exact profiles retained. |
 | A04 (Wall Hook) | Public rounded Polygon2D window replaces numeric solid-edge picks (#323); independent STEP and 11 edits pass. Flex Bench Dog remains separate. |
 
-Full and permanent evidence, rejected candidates, limitations and measured timings are recorded in [accepted reviews](../dhf/history/reviews/README.md). Original audit baseline is unchanged. No claim that all source-review findings are resolved.
+Full and permanent evidence, rejected candidates, limitations and measured timings are recorded in [accepted reviews](../reviews/README.md). Original audit baseline is unchanged. No claim that all source-review findings are resolved.
 
-A14 (Hinge) — step0043 / #325: fixed construction-time anchor uses the existing knuckle fields instead of duplicated literals. Full six joint drives and existing save/reopen passed; no new parameter exposure or editable-anchor claim. Exact full run 48367275071 and permanent gates green. See the [review](../dhf/history/reviews/step0043-hinge-axis-source.md).
+A14 (Hinge) — step0043 / #325: fixed construction-time anchor uses the existing knuckle fields instead of duplicated literals. Full six joint drives and existing save/reopen passed; no new parameter exposure or editable-anchor claim. Exact full run 48367275071 and permanent gates green. See the [review](../reviews/step0043-hinge-axis-source.md).
 
 ### Mechanical authoring follow-ups — 2026-12-09
 

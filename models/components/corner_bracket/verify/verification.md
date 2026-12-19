@@ -37,7 +37,7 @@ A dash means nominal evidence only, not a qualified edit range.
 | Component | Role | Defined in |
 | --- | --- | --- |
 | SolidCraft / CBPF | Build, measure, save, reopen and edit CAD models | [Root ci.yml](../../../../ci.yml) |
-| Runner | CAD model verification | [Verification guide](../../../../docs/verification.md) |
+| Runner | CAD model verification | [Verification guide](../../../../docs/dhf/architecture/verification.md) |
 | CI selection | Three variant entry points | [Model ci.yml](../ci.yml) |
 | Nominal expectations | Dimensions, parameters, seat geometry, command counts | [Fillet](model.expected.yml), [Sharp](variants/sharp.expected.yml), [Chamfer](variants/chamfer.expected.yml) |
 | Edit tests | Two independent sequences per variant | [Fillet](model.verify.py), [Sharp](variants/sharp.verify.py), [Chamfer](variants/chamfer.verify.py) |

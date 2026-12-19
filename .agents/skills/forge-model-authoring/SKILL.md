@@ -43,7 +43,7 @@ required information is blocked, report the gap rather than guess.
    designer. Can the reader understand the part, profile, axis, placement,
    feature order, and parameter relationships without reverse-engineering
    tuples, signs, or loops? Simplify using the appropriate public API.
-   Add a small ASCII section or orientation diagram where it helps.
+   Add a small ASCII section or orientation diagram where it helps. Label real dimensions or parameters and keep the drawing consistent with code. Use concise English comments and docstrings that explain intent rather than restating operations.
 4. **Identify library gaps, not workarounds.** If the intended construction
    cannot be expressed with supported operations, establish the exact
    limitation from the pinned contract and source. Search existing CBPF

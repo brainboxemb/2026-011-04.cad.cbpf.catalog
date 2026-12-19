@@ -32,8 +32,8 @@ test expectations must agree with the design values.
 | --- | --- | --- |
 | SolidCraft | CAD system running in a container | [Root ci.yml](../../../../ci.yml), `dependencies.solidcraft` |
 | CBPF Forge | Builds the model and provides the measurement interface | [Root ci.yml](../../../../ci.yml), `dependencies.forge` |
-| Test runner | `cad_model_build`, Python 3.12 | [Verification guide](../../../../docs/verification.md) |
-| CI | GitHub Actions and `cad_model_ci` select the build mode | [CI description](../../../../docs/ci.md) |
+| Test runner | `cad_model_build`, Python 3.12 | [Verification guide](../../../../docs/dhf/architecture/verification.md) |
+| CI | GitHub Actions and `cad_model_ci` select the build mode | [CI description](../../../../docs/dhf/architecture/ci.md) |
 | Test selection | Python tests for model and regression modes | [Model ci.yml](../ci.yml) |
 | Nominal expectations | Values for TC-01 | [model.expected.yml](model.expected.yml) |
 | Parameter change tests | TC-02, TC-03 and TC-04 | [model.verify.py](model.verify.py) |
@@ -172,7 +172,7 @@ edited, not that each parameter works on its own. TC-02 and TC-03 cover that.
 
 The model's `ci.yml` defines `verification.model` (all nine Python tests)
 and `verification.regression` (the combined change). The
-[CI description](../../../../docs/ci.md) defines when CI uses each mode.
+[CI description](../../../../docs/dhf/architecture/ci.md) defines when CI uses each mode.
 
 To run the full test locally, from the repository root, with Python 3.12,
 PyYAML and Docker:

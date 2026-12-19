@@ -1,7 +1,7 @@
 # Model verification
 
 This guide explains how to write and run tests for a CAD model.
-Start with the [verification strategy](dhf/architecture/verification-strategy.md)
+Start with the [verification strategy](verification-strategy.md)
 to choose a suitable inspection method. Test the designed part or assembly,
 not the CAD engine itself.
 
@@ -32,7 +32,7 @@ in an appendix. Follow the Bolted Flange example linked below.
 Keep test results and development history separate. Follow the shared
 [Python coding style](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/python-coding-style.md): primary tests before implementation helpers, meaningful docstrings,
 explicit types where available and useful failure diagnostics. See the
-[Bolted Flange pilot](../models/basic/bolted_flange/verify/verification.md).
+[Bolted Flange pilot](../../../models/basic/bolted_flange/verify/verification.md).
 Machine-generated JSON is evidence under `build/`, never a human-authored test
 contract. Do not copy observed candidate output to make a test pass.
 
@@ -243,16 +243,16 @@ design requires it. A body can declare `flat_pattern` with `rule`, `thickness`,
 Do not invent adjustable parameters to test a fixed product.
 
 The Latch reference provenance is in
-[reference/README.md](../models/components/latch/reference/README.md).
+[reference/README.md](../../../models/components/latch/reference/README.md).
 Its nominal expectations are in
-[model.expected.yml](../models/components/latch/verify/model.expected.yml).
+[model.expected.yml](../../../models/components/latch/verify/model.expected.yml).
 Retained historical reports explain where independent values originate.
 
 ## Tests for parameter changes
 
 Write named `test_*(model)` functions in `model.verify.py`. The test runner
 passes a `NativeModelProbe` object as `model`. This is a helper in
-[cad_model_build](../modules/build/src/cad_model_build/model_probe.py),
+[cad_model_build](../../../modules/build/src/cad_model_build/model_probe.py),
 not a SolidCraft or CBPF modelling API. It opens the saved nominal SolidCraft
 document, changes parameters and returns the measured geometry.
 
@@ -300,7 +300,7 @@ For the fixed Latch the YAML nominal contract is sufficient; no Python edit
 test is needed.
 
 Declare the model and regression test groups in the model owner's `ci.yml`.
-The [Bolted Flange configuration](../models/basic/bolted_flange/ci.yml) is
+The [Bolted Flange configuration](../../../models/basic/bolted_flange/ci.yml) is
 an example. List every Python test in `verification.model` and the shorter
 subset in `verification.regression`. Names must be unique and match existing
 functions in the model's verify file. Full and focused modes run the model
@@ -345,7 +345,7 @@ justified expectation; never relax a tolerance simply to pass CI.
 
 ## Choosing the cheapest sufficient verification
 
-The [catalog verification strategy](dhf/architecture/verification-strategy.md)
+The [catalog verification strategy](verification-strategy.md)
 contains the decision criteria, alternatives (native inspection, image and
 silhouette, STEP), existing S123 benchmark evidence and limitations.
 Apply it to each model-local specification; existing gates remain unchanged.

@@ -31,8 +31,8 @@ into one solid; the two leaves remain independent components.
 | Component | Role | Defined in |
 | --- | --- | --- |
 | SolidCraft / CBPF Forge | Build the leaves, create the joint and measure positions | [Root ci.yml](../../../../ci.yml) |
-| Test runner | `cad_model_build`, Python 3.12 | [Verification guide](../../../../docs/verification.md) |
-| CI | Selects model and mode | [CI description](../../../../docs/ci.md) |
+| Test runner | `cad_model_build`, Python 3.12 | [Verification guide](../../../../docs/dhf/architecture/verification.md) |
+| CI | Selects model and mode | [CI description](../../../../docs/dhf/architecture/ci.md) |
 | Model selection | Model identity and build settings | [Model ci.yml](../ci.yml) |
 | Expected geometry and motion | TC-01 to TC-04 | [model.expected.yml](model.expected.yml) |
 | Joint test functions | Inspect, drive, save and reopen | [joint_verification.py](../../../../modules/build/src/cad_model_build/joint_verification.py) |
