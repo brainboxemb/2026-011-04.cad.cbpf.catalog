@@ -19,6 +19,8 @@ An 800 mm raised rear board and two 200 mm low boards bolt to the existing steel
 | Low boards | 200 × 18 × 45 mm each |
 | Guide stop | 67 × 16 × 59 mm |
 
+The rear board needs one shallow Ø16 mm × 1 mm recess on its inner face to clear the left corner insert. Its center is 37 mm from the left end and 13.5 mm above the bottom.
+
 ### Prototype status
 
 Check real screw length, retention, guide alignment, workpiece support and blade clearance before use. CAD verification is not a physical fit or strength test.

@@ -23,6 +23,9 @@ GUIDE_JOIN_OVERLAP_MM = 1
 LOW_BOARD_FIRST_BOLT_OFFSET_MM = 65
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
+CORNER_RELIEF_OFFSET_MM = 37
+CORNER_RELIEF_DIAMETER_MM = 16
+CORNER_RELIEF_DEPTH_MM = 1
 M8_CLEARANCE_MM = 8.5
 M8_HEAD_MM = 16
 M8_CORE_MM = 6.8
@@ -65,6 +68,14 @@ class MFTWoodFenceStrip:
                 d=M8_CLEARANCE_MM, countersink_d=M8_HEAD_MM, through_all=True,
                 direction=Vector(0, -1, 0),
             ).at(x, STRIP_THICKNESS_MM/2, RAIL_CENTER_Z_MM)
+        if self.style is WoodStripStyle.FENCE:
+            # The existing left corner insert projects 0.25 mm past the rail.
+            # A shallow inside-face recess keeps the board flat on the steel.
+            relief = Cylinder(d=CORNER_RELIEF_DIAMETER_MM,
+                              h=2*CORNER_RELIEF_DEPTH_MM, axis=Axis.Y).move(
+                x=-self.length_mm/2+CORNER_RELIEF_OFFSET_MM,
+                y=-STRIP_THICKNESS_MM/2, z=RAIL_CENTER_Z_MM)
+            strip = strip - relief
         return strip
 
 

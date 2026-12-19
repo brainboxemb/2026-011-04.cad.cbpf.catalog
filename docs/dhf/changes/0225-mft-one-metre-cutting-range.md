@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft design |
+| Status | Candidate correction — first full check found an interference |
 | Author | Catalog development |
 | Decision | Maintainer requests 800 × 18 × 65 mm fence and two 200 × 18 × 45 mm low boards; overhang permitted |
 | Issue | #535 — wooden MFT fence |
@@ -53,3 +53,7 @@ The measured guide edge is a nominal cut datum, not a confirmed blade path. Do n
 - [ ] Independent geometry, parameter edits and interference.
 - [ ] TEST visual review and permanent DEV delivery.
 - [ ] Actual saw/blade clearance and calibrated cut position.
+
+## First candidate and correction
+
+Run [50506687468](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50506687468) generated 22 targets; 21 passed and the complete MFT failed. The nominal assembly check found 8.657142857 mm³ overlap between the longer rear board and the retained upper-left corner insert, which projects 0.25 mm beyond the rail. The CAD batch took 80.08 s and the pipeline 100.38 s. No verification limit was changed. Add a Ø16 mm, 1 mm deep recess in the rear board's inside face, 37 mm from its left end and 13.5 mm above its bottom. It covers the measured interference envelope and preserves the 800 mm stock, mounting plane and nominal cutting range. Remove π × 8² × 1 mm³ from the independently expected board volume. Repeat the full assembly and separate board checks; inspect the actual recess and all interference results.
