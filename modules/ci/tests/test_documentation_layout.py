@@ -50,7 +50,7 @@ class DocumentationLayoutTests(unittest.TestCase):
         retired = {
             "docs/ci.md", "docs/manual.md", "docs/verification.md",
             "docs/model-verification.md", "docs/migration-history.md",
-            "docs/handoff.md", "docs/plan.md",
+            "docs/handoff.md", "docs/plan.md", "modules/build/process-reuse.md",
         }
         def obsolete(path):
             return path in retired or path.startswith(("docs/changes/", "docs/audits/"))
@@ -83,3 +83,23 @@ class DocumentationLayoutTests(unittest.TestCase):
                 if obsolete(path.as_posix()):
                     failures.append(f"{name}: {href}")
         self.assertFalse(failures, "\n".join(failures))
+
+    def test_current_model_document_links(self):
+        for file in sorted((ROOT / "models").rglob("*.md")):
+            content = file.read_text(encoding="utf-8")
+            for href in re.findall(r"\]\(([^)\s]+)\)", content):
+                target = href.split("#", 1)[0]
+                if not target or target.startswith(("http:", "https:", "mailto:", "/")):
+                    continue
+                with self.subTest(path=file.relative_to(ROOT).as_posix(), target=href):
+                    self.assertTrue((file.parent / unquote(target)).exists(), href)
+
+    def test_no_model_history_pointer_files(self):
+        for file in sorted((ROOT / "models").rglob("*.md")):
+            content = file.read_text(encoding="utf-8").lstrip()
+            with self.subTest(path=file.relative_to(ROOT).as_posix()):
+                self.assertFalse(content.startswith((
+                    "# Historical qualification\n",
+                    "# Historical verification\n",
+                    "# Superseded documentation location\n",
+                )))

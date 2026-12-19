@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed |
+| Status | Implemented; candidate checks pending |
 | Decision | Continue the maintainer's documentation cleanup |
 | Base | `cb81c1e8c97f588560c657d264c3910e989c7af5` |
 | Dependency | Change 0228 |
@@ -26,3 +26,7 @@ Keep the current model requirements beside the model and historical verification
 Compare every removed pointer with the retained original and the current contract. Verify link targets and preserve independent requirements, reference bytes and expected results. Run the existing focused CI tests with no model build, then apply the normal permanent gates. Do not change CAD, release semantics, verification criteria or workflow selection policy. A historical Git URL may still refer to the old path at its exact revision. Record legacy unresolved links separately from current instructions.
 
 Rollback: restore the previous files and references through the normal PR integration policy. No history is deleted.
+
+## Implementation record
+
+Removed all nineteen verified pointer files, retained their canonical historical records, and linked the original cabinet requirements and Wall Hook history directly. Corrected the MFT subassembly and insert references after their relocation, and replaced the outdated installed asymmetric bracket description with the current standard stations already required in MA-04. The former S58/S59 study is moved by identical Git blob. The existing documentation tests now also check all current model Markdown links and reject the three obsolete redirect headings. No independent expected values, geometry, runtime or selection policy changed.
