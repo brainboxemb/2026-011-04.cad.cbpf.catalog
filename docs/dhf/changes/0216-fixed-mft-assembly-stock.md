@@ -9,30 +9,54 @@
 | Base revision | `e1dc94999715b57d8dfcfbb730d3e076df344ecb` |
 | Dependencies | CBPF S159; Change 0212 fixed worktop; current MFT family |
 
-## Summary
+## Objective
 
-The complete MFT represents the selected 18 mm MDF boards and their fitted supports.
-Expose the guide rail length as the one saved-document adjustment.
-Keep the existing construction and nominal dimensions, and verify both guide-length states.
+Keep the installed MFT's selected 18 mm board stock fixed while preserving adjustable guide rail length and separately configurable parts.
 
-## Problem
+## Previous situation and problem
 
-The installed model exposes board thickness as if the entire installed worktop
-and its printed supports were interchangeable. The two thickness edit transactions
-also repeat all assembly checks. The fixed standalone board is already accepted
-under Change 0212. The earlier thickness measurements (16.91 s and 19.87 s for the
-two transactions in run 50242487602) are not a prediction of the savings.
+The installed assembly exposed board thickness as if its fitted supports and boards were interchangeable. Two thickness edits repeated assembly checks. The fixed standalone board had already been accepted under 0212.
 
-## Behaviour
+## Implemented changes
 
-| Current | Proposed |
-| --- | --- |
-| Complete assembly exposes stock thickness and guide length | Complete assembly exposes only guide length |
-| Four edit/restore transactions | Two guide-length transactions, 800 to 820 to 800 mm |
-| Subassembly and component design inputs | Unchanged; retain their own independent edit contracts |
-| Installed nominal geometry, fit and reference evidence | Unchanged |
+Use one shared fixed thickness in the installed root and retain guide_rail_length_mm as its only saved input. Leave child factories and separately exported part and subassembly inputs unchanged. Keep all nominal 24 bodies, references and existing guide-state checks.
 
-## Requirements
+## Verification method
+
+Verify the exact saved parameter table and all original nominal geometry, poses, material, holes and interference. Edit guide length 800→820→800 mm; verify the guide Y bounds and unchanged other envelopes. Retain historical STEP, worktop profile, saved reopen and exploded view. Run all 23 MFT family cases.
+
+## Verification results
+
+| Complete assembly full case | Before | Candidate |
+| --- | ---: | ---: |
+| Model elapsed | 128.85 s | 58.75 s |
+| Guide edit / restore | 0.49 / 0.52 s | 0.58 / 0.22 s |
+| Thickness edit / restore | 16.26 / 14.18 s | Not performed |
+| Total edits | 4 | 2 |
+
+All 23 candidate cases passed, not the initial estimate of 20. The other 22 variant sources and contracts were unchanged. Independent DEV assembly elapsed 56.77 s; MAIN promotion 75.78 s. A later full DEV sample (50465242820) measured 84.31 s for the still-active older fence assembly.
+
+## Deviations and limitations
+
+Runner and batch conditions differ. Removing two edits did not prove the entire observed reduction was caused by this change. The new wooden fence and physical fit were explicitly outside scope. The historical STEP and repeated assembly checks remain expensive.
+
+## Conclusion and acceptance
+
+Accepted on DEV and MAIN via #570 and #571. The fixed installed stock and guide length adjustment passed unchanged nominal and edited geometry requirements. Sustained assembly speed improvement has not been demonstrated.
+
+## Remaining work
+
+Integrate the intended wooden fence from #537 before further model-specific optimization. Then review repeated fixed-part checks and the historical STEP import under #10, retaining independent requirements and equivalent proof. Do not remove useful standalone stock inputs.
+
+## Evidence
+
+Before 50290006536; candidate 50294053786 (143 Pages tests, 23 full; 59.28 s CAD / 75.73 s pipeline); ordinary DEV 50295310352, independent 50295340667 (23 cases; 56.93 and 57.28 s CAD). DEV `5ffc953154c9cc9e3127ad21d4793918cb28b354`; promotion 50324830381 (760 tests, 82 full), MAIN 50326351746 (82 baseline). MAIN `47af6a1f84396c162bfcd008b7788ee2b938bfff`; Pages 50327247421 / 50327434100 / 50327533315.
+
+[Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0216-fixed-mft-assembly-stock.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
+
+## Original acceptance contract
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -43,31 +67,16 @@ two transactions in run 50242487602) are not a prediction of the savings.
 | R5 | Do not remove any separate part or subassembly input or independent verification contract. |
 | R6 | Pass all 23 MFT family cases in full candidate verification and the normal permanent DEV and MAIN gates. |
 
-## Out of scope
+
+### Out of scope
 
 No new fence design or physical fit approval. The separate wooden fence review
 #537 is unchanged. No CBPF pin, CAD tolerance, reference, verification framework,
 worker or scheduling change. Do not remove useful independent stock inputs from
 standalone work-surface or fence subassembly documents.
 
-## Source design
 
-Read the exact S159 model-authoring guide and public assembly decorator and
-Parameter contracts, including their executable examples. The occurrence at
-and named exploded-view contracts were also reviewed. Selected root public
-numeric class fields publish as independent inputs; imported fixed dimensions
-do not. The root assembly already delegates stock-dependent construction to
-its work-surface and fence assemblies. Pass one fixed shared dimension from
-mft_dimensions.py to those existing calls and use it for the dog and guide
-placement heights. Leave the child factories and their selected-root contracts
-unchanged. No private API, topology ID, new wrapper or new geometric operation
-is required.
-
-The 18 mm worktop sets the installed board top at Z=18. The guide bottom remains
-at Z=26.5 and the installed dog datum at Z=18. The existing guide length
-parameter drives the interchangeable guide's extent along Y, centered at Y=0.
-
-## Verification
+### Verification
 
 | Covers | Method | Expected result |
 | --- | --- | --- |
@@ -78,16 +87,8 @@ parameter drives the interchangeable guide's extent along Y, centered at Y=0.
 | R5 | Diff plus full family test | No child source or child expectation changes; all 22 other cases pass |
 | R6 | Explicit work-branch request for the MFT owner and Pages tests, full verification; automatic DEV selection; complete promotion | All 23 family cases pass; normal 82-case MAIN gate remains |
 
-## Rollout
 
-1. Reserve this record before implementation.
-2. Keep the 18 mm stock constant in the installed root only.
-3. Update the independent parameter interface and guide edit sequence.
-4. Keep all geometry checks at both guide states and retain historical results in Git.
-5. Verify the complete 23-case family on this branch. Integrate only after the
-   preceding Change 0215 promotion and permanent publication pass.
-
-## Risks and rollback
+### Risks and rollback
 
 The selected-root binding might still publish an unintended numeric field.
 The exact saved parameter contract must fail in that case. Fixed thickness
@@ -95,57 +96,3 @@ might alter symbolic construction history; the independent geometry and
 reference checks must pass without any tolerance change. The child models
 remain separately adjustable. Revert the change through normal integration
 if the installed model no longer meets its nominal or guide-edit contract.
-
-## Open questions
-
-- [x] Candidate results.
-- [x] Permanent DEV and MAIN results.
-- [ ] Actual performance observations on comparable runners.
-
-## Candidate checkpoint
-
-The initial planning count was 20 variants. The actual owner inventory
-contains 23: the complete assembly, five subassemblies and 17 parts.
-No case was excluded. PR #570 at `c12c1eca785f121dc5fc628c457b3023d8ed229c`
-passed 143 Pages tests and all 23 full CAD cases in run 50294053786.
-The complete assembly passed its two guide-length edit states, all
-nominal checks, the historical STEP profiles and stored exploded view.
-The nominal assembly YAML block is byte-identical to the earlier one.
-The other 22 variant sources and contracts are unchanged.
-
-| Full assembly observation | #567, 50290006536 | #570, 50294053786 |
-| --- | ---: | ---: |
-| Model elapsed | 128.85 s | 58.75 s |
-| Guide edit to 820 mm | 0.49 s | 0.58 s |
-| Guide restore to 800 mm | 0.52 s | 0.22 s |
-| Thickness edit to 20 mm | 16.26 s | Not applicable |
-| Thickness restore to 18 mm | 14.18 s | Not applicable |
-
-The two samples have different runner and batch conditions. The
-observed reduction is not a controlled estimate. Candidate CAD batch
-time was 59.28 s and pipeline time 75.73 s. After Change 0215 MAIN
-deployment passed, the normal merge policy integrated DEV at
-`5ffc953154c9cc9e3127ad21d4793918cb28b354`. Permanent checks subsequently passed.
-
-## Permanent acceptance
-
-Exact DEV `5ffc953154c9cc9e3127ad21d4793918cb28b354`: ordinary
-run [50295310352](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295310352)
-and independent full affected run [50295340667](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295340667)
-both passed 23/23, with CAD batch 56.93 s and 57.28 s respectively.
-Independent full assembly elapsed 56.77 s. DEV build
-`6f19b924b297e03d298b85ad47a91c4ef746078c` was rendered, written and
-deployed in runs 50295631394, 50295787085 and 50295868949.
-
-Promotion [#571](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/571) passed all 760 software
-tests and 82/82 full cases, run 50324830381 (CAD 309.52 s, pipeline 325.90 s;
-assembly 75.78 s, two edits). MAIN `47af6a1f84396c162bfcd008b7788ee2b938bfff`
-passed permanent run 50326351746, all 760 tests and 82 baseline cases,
-CAD 139.26 s, pipeline 156.58 s. Build
-`4b953cda2ae786f8a84e09e740f2f0bb4984a387` retains full promotion
-qualification and unchanged DEV/EXP siblings. Renderer 50327247421,
-writer 50327434100 and deployment 50327533315 passed; Pages
-`a993c52a3bf9507a681cf2e650669c4bb9c0ae49` receipt exact,
-DEV/EXP/TEST unchanged. Performance observations are not controlled
-same-runner measurements. Physical fit and the separate wooden fence
-review remain outside this acceptance.
