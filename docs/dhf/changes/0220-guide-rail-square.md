@@ -181,3 +181,16 @@ The maintainer supplied the exact inspiration source: https://www.youtube.com/sh
 ## Revision 16 — reader-facing copy
 
 Write the catalog page for a woodworker encountering the tool for the first time. Explain the purpose, fitting and clamping in plain English. Give each printable part its own short description rather than repeating the assembly text. Keep the inspiration section to the original idea, the independently developed design, the source link and a concise third-party rights caveat. Keep technical dimensions and detailed acceptance conditions in the verification and change records, not in the product copy. The user-supplied Short is now linked; the original JPEG and 320 px WebP were obtained using the existing private downloader (run 50464811819). No geometry or verification changes. Verify the public copy and image link against the exact TEST publication receipt.
+
+## Revision 17 — review model source and describe intended rail type
+
+The maintainer identified source-style defects and clarified that no Festool rail is available for a physical test. Describe the square as intended for Festool/Makita-style guide rails, not as proven compatible with either brand. Keep the existing Festool reference profile in CAD; it is a geometric reference, not a fit claim.
+
+| Requirement | Check |
+| --- | --- |
+| R1. Follow the shared Python Stepdown Rule. | Read the assembly and component construction before private profile helpers. Use the catalog wildcard API import and unit-bearing dimension names. |
+| R2. Remove obsolete modeling complexity without changing the solid. | Both plates now use underside recesses. Remove the unused outward-direction switch, express solid lands through named design dimensions, and document the datum and rib section with ASCII diagrams. Retain the public feature pattern and existing rounded, point-defined sections. |
+| R3. Keep the model behavior and design contract. | Three full CAD targets must pass at the existing pin, with unchanged bounds, volumes, edit/reopen checks and configurations. Only the reference rail occurrence label may change; its exact profile remains unchanged. |
+| R4. Avoid a compatibility claim. | Review the assembly and part descriptions and source credit. State that actual fit has not been tested; keep the modeled reference profile explicit in the engineering verification document. |
+
+Scope: model-local source, presentation, reference provenance and corresponding occurrence label in the existing verification. No geometry change, new public input, pin change, new framework or permanent activation. Read the shared Python style, AGENTS.md, both mandatory authoring skills, the catalog plan and development policy, and CBPF S159 model-authoring guide. Relevant API: rounded Polygon2D, Path2D, principal plane placement, applied linear pattern, solid intersection, two-section Loft and configuration. The existing profile operations use the public API; no missing capability is established by this review. Keep the exact existing limits. Rollback by reverting the model-local source and metadata changes together. Physical fit and strength remain open.
