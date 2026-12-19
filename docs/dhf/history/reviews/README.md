@@ -1,12 +1,35 @@
 # Accepted delivery reviews
 
-One final review per accepted functional step (stepNNNN-topic.md) or infrastructure package (iNNN-topic.md). Write it only after required permanent acceptance; promotion and Pages are included when in scope. Report scope, evidence, exact revisions, chronology, measured and unknown durations, errors, decisions, rejected work and improvements. Working checkpoints remain in the issue/PR. The review is documentation-only; it is not a new step or snapshot.
+One final review per accepted functional step or infrastructure package. Record the result after the required permanent checks have passed. A green build establishes only the checks actually executed.
+
+## Review standard
+
+Every review follows the ten questions in the [final engineering review
+standard](../../../../.agents/skills/change-report-authoring/SKILL.md#7-final-engineering-review).
+Explain the objective, previous situation, problem, implemented changes,
+verification method, measured results, deviations, conclusion and acceptance,
+remaining work, and evidence. Related sections may be combined. Keep the
+original historical records accessible through immutable Git links. Do not
+substitute commit hashes or execution logs for an explanation.
+
+The retrospective correction reads the original records and distinguishes
+later observations from original acceptance. It does not rerun or certify
+all historical CI evidence. The inventory at the correction base contains
+50 reports (44 functional, 6 infrastructure including the i003 follow-up).
+The correction has now reconstructed the missing i005 and Steps 0045–0048
+from accepted Change records and exact integration evidence. The two historical
+Step0044 uses are kept separately by Change number (0071 and 0135); no original
+identifier was reassigned. The index contains 56 reports (49 functional records
+and 7 infrastructure records, including the i003 follow-up).
+
+## Review index
 
 - [i001 — Catalog stabilization](i001-stabilization.md)
 - [i002 — Engineering quality and verification documentation](i002-engineering-quality.md)
 - [i003 — Independent verification plan and regression](i003-independent-verification.md)
 - [i003 follow-up — Explicit model test selection](i003-explicit-model-tests-follow-up.md)
 - [i004 — CI, build and Pages integration](i004-ci-build-pages.md)
+- [i005 — Activate automatic one-model TEST publication](i005-test-publication.md)
 - [i006 — Exact workflow checkout and independent publication](i006-workflow-architecture.md)
 - [step0001 — CBPF S128 dependency update](step0001-s128.md)
 - [step0002 — Temporary full S128 catalog test](step0002-s128-catalog.md)
@@ -51,4 +74,9 @@ One final review per accepted functional step (stepNNNN-topic.md) or infrastruct
 - [step0041 — HUB75 Panel source quality](step0041-hub75-panel-source-quality.md)
 - [step0042 — Wall Hook rounded window](step0042-wall-hook-rounded-window.md)
 - [step0043 — Hinge axis source](step0043-hinge-axis-source.md)
-- [step0044 — Simple MFT revolved dog-hole lead-in](step0044-mft-revolve-lead-in.md)
+- [step0044 — Flex Bench Dog rounded cross (Change 0071)](step0044-flex-rounded-cross.md)
+- [step0044 — Simple MFT revolved dog-hole lead-in (Change 0135)](step0044-mft-revolve-lead-in.md)
+- [step0045 — HUB75 coupler revolved profiles](step0045-coupler-revolved-profiles.md)
+- [step0046 — Star Knob Standard and Luxury](step0046-star-knob.md)
+- [step0047 — Acrylic Letter Clamp WIP delivery](step0047-acrylic-letter-clamp.md)
+- [step0048 — BusPrint mount and drill template](step0048-busprint-mount.md)

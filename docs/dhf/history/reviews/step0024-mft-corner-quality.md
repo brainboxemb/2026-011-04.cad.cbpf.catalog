@@ -1,25 +1,40 @@
 # Step0024 — MFT corner component quality
 
-Accepted on DEV on 2026-12-09. Issue #275, Change 0051, PR #276; resolves
-the diagonal mirror handoff #176.
+## Objective
 
-## Result
+Improve the corner bracket and insert construction while preserving their geometry, rail interfaces and affected assembly behavior.
 
-| Review aspect | Outcome |
-| --- | --- |
-| Geometry | Bracket and insert retain one closed physical body each, their original envelopes, volumes, interfaces, material and all public parameter values. |
-| CBPF construction | Bracket shares one triangle builder; gussets are machined locally before union, with existing native rail-hole patterns and optional X stations. Insert reflects the lip and lug across one native x=y plane, retains four joins and the named-edge root fillet. |
-| Source quality | Build methods show construction order; private methods own the walls, gussets, foot, rail holes, insert outline, clips and fillets. Owner READMEs correctly describe local origins and installed placement. |
-| Verification | Both specifications state physical dimensions, inspection and limits. Python checks reuse independent YAML inputs, tolerances and presentation; historical analytical volume formulas replace duplicated literal tables, reproducing all 20 nominal/edited values exactly. Every original edit and physical assertion is retained. |
+## Previous situation and problem
 
-Bracket is not identical to its old STEP because of the approved driver
-access. The corner assembly verified the existing volume delta
-769.6902001294948 mm³. Its insert comparison remains identical, maximum
-deviation 4.974e-13 mm. No STEP or reference asset changed. Only two
-native command witnesses change in insert YAML: four rather than six
-moves and one shared angled plane; two mirrors remain.
+The bracket duplicated triangle construction and the insert used a less direct mirrored construction. A changed operation count also affected the existing command witness.
 
-## Acceptance
+## Implemented changes
+
+Shared the bracket triangle builder, machined gussets locally and used one public diagonal mirror for the insert. Retained all physical dimensions, existing hole patterns, public inputs and independent geometry.
+
+## Verification method
+
+Checked both components and both consuming assemblies, nominal geometry, references, edited states and the updated operation-count witness.
+
+## Verification results
+
+The initial run passed physical checks but failed the old move-count assertion (6 expected, 4 actual). After correcting the witness, all four owners and 25 edits passed in 57.79 s CAD / 72.96 s pipeline.
+
+## Deviations and limitations
+
+The initial full selection included both consumers before the operation witness was settled. That repeated assembly work was avoidable. The Simple MFT dominated runtime; no physical load or printed fit was established. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for equivalent component geometry and affected assembly checks. The reduced move count does not itself prove a wall-clock improvement.
+
+## Remaining work
+
+Use focused part experiments for operation-count changes and run all affected consumers on the final candidate. Review the expensive historical comparison only with equivalent independent proof; keep the shared rail dimensions under the rail owner.
+
+## Evidence
+
+Accepted on DEV on 2026-12-09. Issue #275, Change 0051, PR #276; resolves the diagonal mirror handoff #176.
 
 | Gate | Exact revision / run | Result | CAD build and verification | Total pipeline |
 | --- | --- | --- | ---: | ---: |
@@ -29,48 +44,4 @@ moves and one shared angled plane; two mirrors remain.
 | DEV qualification | [48308466500](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48308466500) | Passed; no automatically selected owners | — | — |
 | Cleanup | [48308451642](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48308451642) | Passed | — | — |
 
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-Exact full head 52c7aff0665df38609c8be8da1d8b0bf87f9f844 and merged DEV
-dd40502509acdd996504ab64fa02fb981cf9fde4 have identical tree
-2ab5347b216d84dc542699a8cdde2fdf2ed4276b.
-The process-disabled owners do not receive a second CAD build on DEV.
-
-## Performance
-
-| Model | Individual build and verification seconds | Edit transactions |
-| --- | ---: | ---: |
-| MFT rail corner bracket | 6.31 | 10 |
-| MFT rail corner insert | 4.79 | 8 |
-| MFT rail corner assembly | 24.47 | 3 |
-| Simple MFT assembly | 57.20 | 4 |
-
-Parallel worker times overlap; do not sum model times as batch wall time.
-Final runner AMD EPYC 9V74, four CPUs available, three workers. Summed
-RPC costs: 25 parameter edits 26.06 s, three comparisons 11.78 s,
-three STEP imports 6.29 s. Runtime preparation 8.80 s includes
-image pull 8.74 s and overlapping wheel preparation 6.84 s.
-No performance improvement claimed from the refactor.
-
-## Work review and limits
-
-Request 12:55:30 UTC, issue opened 12:56:52, draft PR 12:59:12,
-initial diagnostic completed 13:00:35, final full 13:02:49–13:04:13,
-merge 13:05:17, permanent qualification completed 13:05:47,
-cleanup 13:06:10. Elapsed 10 min 40 s to cleanup, including CI and
-connector calls; active labor was not measured independently.
-
-The initial diagnostic deliberately retained the old count to confirm
-the actual operation delta, but unnecessarily selected both consumers
-before the final witness update. Scope future count-only experiments
-to the affected part; qualify all impacted consumers on the final
-source. No failed geometry or tolerance change. The Simple MFT assembly
-dominates runtime; #10 now records the measured costs and a proposal
-to replace the expensive historical bracket nonidentity comparison
-only after a stronger independent localized difference proof exists.
-
-The bracket rail dimensions still mirror the shared rail contract;
-review common ownership with the next rail component. Retained
-explicit wall-normal hole directions and physical depth because they
-correctly represent the qualified patterned holes. No speculative face
-or sketch topology change. No physical load or printed-part fit claim.
-All process flags and publication freeze remain unchanged.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0024-mft-corner-quality.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

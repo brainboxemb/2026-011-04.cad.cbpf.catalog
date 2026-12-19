@@ -1,41 +1,40 @@
 # Step0031 — Curved slot investigation and clamp lip verification
 
-Accepted verification-only change on DEV, 2026-12-09; #296, Change 0058, PR #297.
-Curved-slot adoption rejected at S128; upstream CBPF #791.
+## Objective
 
-## Result
+Determine whether a public curved-slot operation can replace the existing clamp profile while preserving editable fit.
 
-Both proposed native curved-slot constructions pass nominal geometry but
-fail the first interference edit (0.4 → 0.3 mm). Replacing solid rotation
-with a rotated sketch frame produces the same failure. The diagnostic
-run directly inspected the solved sketch and its cylindrical faces.
+## Previous situation and problem
 
-| Quantity | Expected edited | Observed edited |
-| --- | ---: | ---: |
-| Centerline radius (mm) | 5.85 | 5.85 |
-| Outer radius (mm) | 6.85 | 6.80 |
-| Inner radius (mm) | 4.85 | 4.90 |
-| Lip radius (mm) | 1 | 0.95 |
-| Wall width (mm) | 2 | 1.90 |
-| Female volume (mm³) | 1074.699295 | 1042.813095 |
-| Male volume (mm³) | 1227.708488 | 1195.829368 |
+The existing four-arc construction was verbose. The proposed simpler slot appeared correct at nominal geometry, but its behavior after an interference adjustment was unproved.
 
-Native sketch reports fully constrained, no failing constraints. The
-centerline radius updates through k7, sweep remains 270 degrees, but k13
-locates the outer start at fixed X=6.8 mm. No explicit width dimension.
-The CBPF translator passes width only as a creator argument, not a
-dimension; SolidCraft supports a width dimension role. Exact fix and
-regression ownership are tracked in [CBPF #791](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/791).
-No engine or library changes here.
+## Implemented changes
 
-Restore accepted four-arc modeling source byte-for-byte. The existing
-four edits per variant now also independently check both semicircular
-lip radii, centers and areas, and bore angular direction. Reuse the
-same face observation and existing axial clearance rays; no extra
-parameter transaction. Nominal STEP, expected YAML and tolerances
-unchanged. No consumer build expansion needed: active source unchanged.
+Tested both candidate curved-slot constructions and a rotated sketch frame. Rejected the geometry change after the edited failure. Retained the original construction and accepted only the independent lip verification improvement.
 
-## Qualification
+## Verification method
+
+Compared solved sketch and cylindrical face measurements against independent expected radii after changing interference from 0.4 to 0.3 mm.
+
+## Verification results
+
+The edited centreline radius matched 5.85 mm, but the outer radius was 6.80 instead of 6.85 mm, the inner 4.90 instead of 4.85 mm, and the lip 0.95 instead of 1 mm. Three deliberate experiments failed; the verification-only candidate passed.
+
+## Deviations and limitations
+
+Nominal geometry was insufficient evidence of associative behavior. The failed trials were restricted to the two actual clamp variants; no unrelated assembly work was needed. No geometry adoption or speedup was accepted. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted the verification-only change on DEV on 9 December 2026. Rejected the public curved-slot replacement at S128.
+
+## Remaining work
+
+Keep the existing four-arc source until CBPF #791 demonstrates the required edited geometry. Requalify the actual consumer before adopting a replacement.
+
+## Evidence
+
+Accepted verification-only change on DEV, 2026-12-09; #296, Change 0058, PR #297. Curved-slot adoption rejected at S128; upstream CBPF #791.
 
 | Gate | Exact revision / run | Result | CAD seconds | Pipeline seconds |
 | --- | --- | --- | ---: | ---: |
@@ -47,18 +46,4 @@ unchanged. No consumer build expansion needed: active source unchanged.
 | DEV qualification | 48327960694 | Passed | — | — |
 | Cleanup | 48327930284 | Passed | — | — |
 
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-Exact qualified head d73700bc6b7910e8f818468c7d0e96dbcddbc6d9 and merged
-DEV 6028d15caeb66afc8bcaf225031ca23f91b40369 have identical tree 96e6699c18cdbfdf5b43b5e1812121f3b4ffe7dc.
-
-## Work review
-
-Issue opened 14:38:42 UTC; first PR 14:39:41, final run complete
-14:45:12; merge and permanent checks followed. Three deliberate failed
-experiments, all on the same two actual variants, no assembly wasted.
-No active labor measurement. One unsuccessful 404 lookup of an
-incorrect API documentation path was corrected by tree inspection.
-Retain existing four-arc source until the library fix is accepted.
-Next: evaluate public Tube for purchased HUB75 frame tube (A07);
-separately review clamp source structure and semantic finishing.
-No publication, process flag or pin change.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0031-curved-clamp-slot.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

@@ -2,31 +2,59 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented; live TEST passed; permanent acceptance pending |
+| Status | Integrated on DEV; permanent DEV checks passed; MAIN promotion not established |
 | Author | ChatGPT, at maintainer request |
 | Decision | One assembly, several named configurations and images |
 | Issue | [#577](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/577), [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
 | Base revision | `c6dfeb6dd153526191ac4481a9ba566f8e063e31` |
 | Dependencies | CBPF S159 configuration API; SolidCraft 0.61.0; Change 0221 |
 
-## Summary
+## Objective
 
-The guide rail square is one product with an open and closed position. Publish one assembly and show both positions on its page. Select a named configuration temporarily when generating an additional image, then restore the original state.
+Show the open and closed positions of the Guide Rail Square on a single assembly page, without building a separate saved model for each position.
 
-## Problem
+## Previous situation and problem
 
-The catalog currently presents the open position as a separate model variant. This duplicates CAD builds, verification, saved models and pages for the same product. The existing CBPF configuration table already represents the two states in one saved document.
+The review originally represented the open position as another CAD variant. This duplicated model generation, verification, saved exports and product presentation for the same assembly. The CBPF configuration table already represents the positions in one saved document.
 
-## Behaviour
+## Implemented changes
 
-| Current | Intended |
-| --- | --- |
-| Separate public model for each position | One model with named Open and Closed configurations |
-| Extra snapshots support camera and exploded view | Extra snapshots can also select a named configuration |
-| Repeat CAD generation for each position | Use the existing live document, activate the requested row and restore the initial row |
-| Ordinary preview capture may fall back to a saved-file CLI | A named configuration requires a supported live camera; fail rather than capture the wrong state |
+Extended the existing snapshot configuration, build plan and SolidCraft capture adapter with an optional named configuration. Capture reads the active table, activates the requested row, takes the image and restores the original row even on failure. Invalid or ambiguous selectors fail instead of capturing the wrong state. Nominal exports retain their existing order. The review now has one assembly and two printable part targets.
 
-## Requirements and verification
+## Verification method
+
+Test parser and plan validation, successful activation/capture/restoration, missing rows, failed activation, unsupported camera and failed capture. Run the actual three-target review and saved-model edit/reopen checks. Inspect the published plan and named image, then run normal DEV gates.
+
+## Verification results
+
+| Guide Rail Square trial | Former four-target review | New three-target review |
+| --- | ---: | ---: |
+| CAD build and verification | 21.41 s | 19.75 s |
+| Total build pipeline | 38.22 s | 33.80 s |
+
+All 358 build tests and three full CAD targets passed in the live trial. The exact TEST receipt and plan identify one assembly, two parts and an Open configuration image. PR #584 merged to DEV. Ordinary DEV passed 82 baseline cases in 171.74 s CAD / 187.25 s pipeline. Independent DEV passed all 82 full cases in 399.61 s CAD / 413.00 s pipeline; the workflow elapsed 492 s.
+
+## Deviations and limitations
+
+The first software run failed because a mock PNG signature contained literal escape characters; the fixture was corrected. Different runner and capture work prevent attributing the full timing difference to elimination of the extra target. The build module's broad model impact triggered the full catalog for a snapshot change. Exact image contents were not independently visually inspected in the original trial. No physical fit claim or camera-only rendering implementation.
+
+## Conclusion and acceptance
+
+The infrastructure was integrated on DEV and its ordinary and independent checks passed. The live TEST trial demonstrates the single-assembly presentation. The Guide Rail Square itself remains a separate draft model review. MAIN promotion of this infrastructure is not established by the reviewed evidence.
+
+## Remaining work
+
+Confirm actual image composition and configuration evidence, and resolve MAIN promotion separately. Under #10, redesign functional impact selection; a snapshot-only module edit should not require unrelated geometric work when equivalent evidence is retained. The 399.61 s full CAD time remains above the 240 s goal.
+
+## Evidence
+
+Candidate #584: [50459745728](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50459745728) and final [50463477034](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50463477034). Live trial [50459786638](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50459786638), source `567699dfa94f8ce9419baeb8763126dacce3be73`. DEV merge `df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1`; ordinary [50465230049](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50465230049), independent [50465242820](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50465242820), Pages [50465654740](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50465654740).
+
+[Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0222-configuration-snapshots.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
+
+## Original acceptance contract
+
+### Requirements and verification
 
 | ID | Requirement | Test and expected result |
 | --- | --- | --- |
@@ -36,31 +64,12 @@ The catalog currently presents the open position as a separate model variant. Th
 | R4 | Retain snapshot provenance and verify declared views. | Record the original and selected configuration names and restoration in the existing presentation evidence. Keep the configured image in independent qualification, like the existing explicit exploded views. |
 | R5 | Remove the redundant public open-position target from the guide rail square. | Three CAD targets remain: one assembly and two printable parts. Open and closed configuration images appear on the assembly page. Verify the saved document and edited states. |
 
-## Out of scope
+
+### Out of scope
 
 Separate camera-only rendering, changes to CAD geometry, new workflow, or a new configuration mechanism. Do not publish the prototype on permanent lanes.
 
-## Design
 
-Use CBPF's public `configure` API from S159 (api/modeling/components/configure.yml and examples/configuration_position/model.py). The existing SolidCraft adapter already captures explicit views in the build session. Extend that same boundary, using the documented `config.table` and `config.activate` operations from the pinned CBPF backend configuration tests. Reject ambiguous presentation combinations.
-
-## Rollout
-
-1. Reserve this record.
-2. Extend the existing snapshot configuration, plan and runtime. Test the normal, failure and restoration paths.
-3. Exercise the guide rail square on its own TEST review. Retain the single physical assembly and its two printable parts.
-4. Integrate the infrastructure through normal DEV and MAIN gates. Do not advance the prototype itself.
-
-## Risks and rollback
+### Risks and rollback
 
 Capturing the wrong active row would misrepresent the product. Require an initial matching configuration and confirm activation and restoration. Never save the temporary state. Revert the infrastructure and consumer changes together if the actual saved configuration or image is incorrect.
-
-## Open questions
-
-- [ ] Live verification of configured position activation, capture and restoration.
-- [ ] Permanent acceptance of the infrastructure.
-- [ ] Camera-only regeneration remains separate.
-
-## Candidate results
-
-[PR #584](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/584) passed all 358 build module tests in run [50459745728](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50459745728). The first run failed because the mocked PNG signature contained literal escape characters; the fixture was corrected without changing production validation. The guide rail square integration trial [50459786638](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50459786638) passed 358 software tests and all three full CAD targets, including the two saved-model parameter edits and reopen checks. The exact TEST publication receipt identifies source 567699dfa94f8ce9419baeb8763126dacce3be73 and the same run. Its published plan contains one assembly, two parts and the declared Open configuration snapshot. The former four-target run took 21.41 s CAD / 38.22 s pipeline; the new three-target run took 19.75 s CAD / 33.80 s pipeline. Runner variation and different assembly capture work prevent attribution of the entire difference to the eliminated target. No geometry changes were made. Permanent integration and visual inspection remain open.

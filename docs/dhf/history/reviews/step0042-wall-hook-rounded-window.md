@@ -1,12 +1,40 @@
 # Step0042 — Wall Hook rounded window
 
+## Objective
+
+Replace numeric edge selection for the Wall Hook window with a dimensioned rounded sketch.
+
+## Previous situation and problem
+
+The triangular window used three numeric solid-edge picks, obscuring its intended corner geometry.
+
+## Implemented changes
+
+Used public Polygon2D vertex radii before the cut. Retained the outer fillet/chamfer, access bore, countersinks and drawing. Updated the operation witness to one solid fillet and three sketch fillets.
+
+## Verification method
+
+Checked nominal production STEP, nine existing hole edits and radius 2→1.8→2 mm; independently derived upper arc centres, radius, sweep and axial extent.
+
+## Verification results
+
+All 11 edits passed in 19.35 s CAD / 30.12 s pipeline. The nominal reference remained unchanged.
+
+## Deviations and limitations
+
+Permanent DEV did not rebuild the parked owner. This is evidence for the tested radii and nominal shape, not every possible input or a controlled speedup. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026. The public sketch expresses the intended rounded window without numeric picks.
+
+## Remaining work
+
+Retain the independent arc and bore checks. Assess any new radius range or drawing change under its own requirements.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09; #133, Change 0069, PR [#323](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/323).
-
-## Source and decisions
-
-Used public Polygon2D vertex radii before the triangular window cut, replacing three numeric solid-edge picks. Outer fillet/chamfer, access bore, countersinks and drawing retained. Native witness changes from two solid fillets to one solid fillet plus three sketch fillets. Independent nominal production STEP passes. Nine existing hole edits and radius 2→1.8→2 mm pass. Independent checks derive upper two arc centers, radius, sweep and axial extent from triangle geometry; lower arc excluded from this specific check because of possible access-bore intersection. Restoration checks original geometry and bores. First candidate run [48364745210](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48364745210) passed; reconciled with panel change before final run. No changed tolerances or reference bytes. Not a proof of arbitrary radius range.
-
-## Acceptance evidence
 
 | Gate | Exact revision / run | Result |
 | --- | --- | --- |
@@ -14,10 +42,4 @@ Used public Polygon2D vertex radii before the triangular window cut, replacing t
 | DEV primary | [48365896664](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48365896664) | Passed |
 | DEV impacted | [48365915176](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48365915176) | Passed |
 
-Qualified source `ca5c292dcb94d43e42cabadbb4ac87b7df0684cc`; squash DEV `a17f64f38b8014eed0d9ed179b724dcb1e625df8`.
-CBPF S128 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-CAD build and verification 19.35 s; total pipeline 30.12 s. Permanent DEV remains restricted to Bolted Flange; these owner tests were explicitly selected in the work branch. No reactivation or publication.
-
-## Chronology
-
-PR opened 17:41:33 UTC; squash 17:47:17 UTC. These are elapsed event timestamps, not measured active labor. No separate active-labor timing recorded.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0042-wall-hook-rounded-window.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

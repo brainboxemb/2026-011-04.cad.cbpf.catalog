@@ -37,6 +37,9 @@ Read it explicitly, even when skills are not automatically discovered.
 Follow its structure, plain engineering English rules and mandatory review
 before committing. Keep technical references separate from the explanation.
 The same requirements apply to changes written by an agent.
+Before writing or revising a final delivery review, apply section 7 of the
+same skill. Explain the engineering outcome, verification and acceptance
+before listing evidence. A running work log is not a final review.
 
 ## Start work
 

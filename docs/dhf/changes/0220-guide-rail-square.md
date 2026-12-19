@@ -232,3 +232,56 @@ Use the existing top snapshot for the named Closed configuration, with an explic
 ## Revision 20 — restore focused model review
 
 Run 50467744349: 358 build tests passed; both standalone parts passed all sizing edits. The assembly passed nominal and all three travel edits, then failed the telemetry gate after the independently checked 90/90/40 sizing edit: recomputed=0, restored=0, errors=[] (existing upstream issue #494 also covers atomic assembly sizing). Apply the existing explicit zero-counter exception to the two sizing transactions only; require physical change, unchanged strict independent bounds/volumes/ownership and interference checks, and edited save/reopen. No general verifier change or tolerance relaxation. The complete run lasted 106 s; software tests 13.16 s, CAD pipeline 44.75 s (25.02 s native), remaining workflow overhead 48.09 s. Build module tests are not needed again for a model-only verification change on the same accepted DEV infrastructure. Use the existing focused build-only work request, retaining all three full CAD checks and the trusted TEST publisher. The previous failure left the old preview in place. No permanent integration of this model.
+
+## Revision 21 — finish the upright sides of the dovetail ends
+
+The owner requested another edge break in the Z direction on the two
+male dovetails, in addition to the existing 1.5 mm lower insertion
+bevel. The end faces already align with the plate sides at the fixed
+3 mm inset. Retain the 3 degree guide direction and the existing lower
+bevel. Add a small chamfer along the two upright side contours of each
+end, leaving the central working flank and the key attachment intact.
+
+The provisional 0.5 mm chamfer did not produce a valid closed key in an
+independent CadQuery/OCP reconstruction, because it meets the existing
+lower bevel. The same reconstruction produces valid keys with a 0.3 mm
+chamfer in both specified widths. Use 0.3 mm for this candidate rather
+than increasing the size or changing the lower lead-in.
+
+| Requirement | Verification |
+| --- | --- |
+| R1. Add the side edge break to both ends of each male key. | Use the public vertical edge selector and tangent chain on the clipped key before joining it to the jaw. Independently inspect the resulting solid and rendered underside. |
+| R2. Keep the existing 1.5 mm foot lead-in and central dovetail section. | The independent key reconstruction retains the end envelope, creates four local removed regions per key, and adds no material. The removal stays within approximately 0.300 mm of the Y end planes. |
+| R3. Preserve all fit, motion and editable dimensions. | Require all three full CAD targets, unchanged bounds and base volumes, independent revised jaw volumes, the existing resizing edits and reopens, and Ready/Closed/Open configuration capture. |
+| R4. Publish for visual review. | Check the exact TEST receipt and actual underside rendering. No permanent activation. |
+
+Independent calculation: construct the 16.8 mm foot and 12 mm neck in
+the XZ section, round the two feet R0.8 and shoulders R0.6, extrude
+symmetrically, rotate by -3 degrees about Z and clip the two ends with
+the specified YZ envelope. The section area below the jaw is
+71.69533187890697 mm². The original key volume below Z=0.25 reproduces
+5278.424849003396 mm³ at width 80 and 5996.362075810203 mm³ at width 90
+to less than 0.000001 mm³. Apply equal 0.3 mm chamfers to the four
+vertical end-side edges of one key. The independent Boolean difference
+is 0.7471499399644 mm³ below the jaw at width 80 and
+0.7471843618741 mm³ at width 90. Both reconstructed keys are closed and
+valid. The removed material lies in four end-side regions; the lower
+bevel and central section remain intact. Two keys therefore reduce the
+nominal jaw volume to 88062.91196445218 mm³ and the resized jaw volume
+to 102559.30304201928 mm³. Retain the existing 0.05 mm³ limit. This is
+independent geometric evidence, not a passed SolidCraft candidate.
+
+Public contracts read at CBPF S159: chamfer, Edges.VERTICAL, tangent
+chain and sketch extrusion. The clipped body has four straight vertical
+end-side edges; tangent continuation follows the rounded neck-to-flank
+section. The exact combined operation must still be verified in
+SolidCraft. No new parameter or upstream dependency change. If the
+selector or chamfer fails, retain the previous geometry and diagnose
+the supported operation rather than weakening verification.
+
+Synchronize this temporary review branch with DEV `c66f595fa91bb17d93b1a72c14cd8ab6c5e706f1`. The
+previous exact source `fdc272b3296c96c2833c58ad0ba58891186c0f99` passed the three CAD targets and TEST
+publication (run 50468739093). All unrelated DEV files, the focused
+work request, reference rail, source credit and parked activation remain
+unchanged. No MFT integration or infrastructure work belongs to this
+change.

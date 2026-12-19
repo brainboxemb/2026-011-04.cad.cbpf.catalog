@@ -1,20 +1,40 @@
 # Step0017 — HUB75 Frame Tube verification specification
 
+## Objective
+
+Document and independently verify the purchased 10 mm frame tube without changing its construction.
+
+## Previous situation and problem
+
+The retained source description referred to an earlier construction. The current model uses one annular sketch and extrusion.
+
+## Implemented changes
+
+Documented 10 mm outside diameter, 8 mm bore, 360 mm nominal length and area 9π mm². The existing test reads independent YAML dimensions and limits. Both profiles select the same test.
+
+## Verification method
+
+Ran three length edits with independent annular volume and clear-bore checks. Checked the source description against the active model.
+
+## Verification results
+
+Regression CAD/pipeline: 1.51/12.66 s. Full: 1.19/15.11 s. Both passed all three edits; parameter-change calls totalled 0.05/0.04 s.
+
+## Deviations and limitations
+
+No edited reopen, independent STEP or physical material/fit check. The two profiles execute equivalent work; the timing difference is not evidence of a speedup. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for documentation and verification. The existing simple annular construction was retained.
+
+## Remaining work
+
+Do not replace the extrusion solely to shorten the code. Review a proposed Tube operation against independent geometry and measured edit costs, as later evaluated in step0032.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09. Issue #248, Change 0043, PR #249.
-
-## Result
-
-The verification specification documents the 10 mm outside diameter,
-8 mm bore, 360 mm nominal length and independent annular area 9π mm².
-The existing Python test reads nominal dimensions, wall geometry,
-presentation and limits from YAML, retaining all three edits and clear-bore
-checks. Both modes select the same existing test. The reference README
-links the retained SOURCE.md and distinguishes its historical construction
-from the current one-extrusion annular sketch. Ten relative links resolve.
-CAD source, expected YAML, SOURCE.md, tolerances, dependencies and activation
-remain unchanged. No missing parent assets or STEP file were fabricated.
-
-## Acceptance
 
 | Gate | Exact revision / run | Result | CAD build and verification | Total pipeline | CI job |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -24,27 +44,4 @@ remain unchanged. No missing parent assets or STEP file were fabricated.
 | DEV build | [48279207099](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48279207099) | Passed | — | — | — |
 | DEV qualification | [48279225211](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48279225211) | Passed | — | — | — |
 
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-Exact full head 4db87f56c366e0fd019d93966604f65de075417e and merged
-DEV 82310d1dd9152ce826bd095802e43d5475ac833c have identical file inventories and blob IDs.
-Branch cleanup 48279211245 was in_progress at review preparation.
-
-## Work review
-
-Issue opened 10:11:32 UTC; PR opened 10:13:03; regression passed
-10:13:34; full passed 10:14:30; merged 10:15:13; permanent build and
-qualification complete by 10:15:51. Elapsed from issue creation
-4 min 19 s, including CI. No failed qualification. Parameter change
-calls total 0.05/0.04 s. No further CAD construction optimization is
-justified. No infrastructure or publication changes.
-
-The requested work block began 09:46:01 UTC and covered approved
-Corner Bracket optimization, Flex Bench Dog, Guide Rail and this tube.
-Elapsed through the tube permanent gates: 29 min 50 s. Active labor
-was not separately measured. Do not equate elapsed time with active work.
-
-## Limits and next step
-
-No edited save/reopen, independent STEP or physical material/fit claim.
-The component remains process-disabled for permanent DEV. Next proposed
-owner: HUB75 Panel (step0018).
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0017-hub75-frame-tube.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.

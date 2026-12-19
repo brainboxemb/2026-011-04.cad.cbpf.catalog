@@ -2,7 +2,53 @@
 
 Step0024, #275; related #133 and #176.
 
-## Objective and scope
+| Field | Value |
+| --- | --- |
+| Status | Accepted on DEV (historical scope) |
+
+## Objective
+
+Improve bracket/insert construction while preserving rail interfaces and both affected assemblies.
+
+## Previous situation and problem
+
+Bracket duplicated triangle construction; insert used less direct mirrored construction and a legacy move-count witness.
+
+## Implemented changes
+
+Shared triangular gusset builder, retained bracket's operation order and used public diagonal mirror with shared plane for insert. Reused independent YAML inputs and historical volume formulas in tests; no changed geometry or reference.
+
+## Verification method
+
+Checked both parts and both actual consumers, original ten + eight part edits, independent insert STEP, assembly geometry, and command witness. All 20 nominal/edited volume calculations reproduced exactly.
+
+## Verification results
+
+Initial run all physical checks passed but old solid.move witness rejected 4 vs expected 6 (49.61 s CAD / 66.20 s pipeline). Updated witness to four moves and one plane. Final full all four owners, 25 edits passed in 57.79 / 72.96 s.
+
+## Deviations and limitations
+
+Repeated assembly work during initial count-only diagnostic was avoidable. Simple MFT dominated a worker. Reduced move count alone does not prove wall-clock improvement; no physical load/printed fit.
+
+## Conclusion and acceptance
+
+Accepted on DEV at `dd40502509acdd996504ab64fa02fb981cf9fde4` through [PR #276](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/276). Exact final merged tree identical; parked owners not automatically selected.
+
+## Remaining work
+
+Use focused part experiments before final consumer qualification; keep shared rail dimensions rail-owned.
+
+## Evidence
+
+Historical runs: [48307352492](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48307352492), [48307999382](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48307999382), [48308447083](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48308447083), [48308466500](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48308466500). See the [accepted delivery review](../history/reviews/step0024-mft-corner-quality.md) for the detailed gate table.
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/67e34ea8a984a54153b3db7a776258fb3e160a9c/docs/dhf/changes/0051-step0024-mft-corner-quality.md) preserves the complete original decisions, requirements and evidence. Results above are drawn from that record and the accepted delivery review. No historical tests were rerun.
+
+## Original acceptance contract
+
+The following historical scope and requirements are retained; they are not new implementation instructions.
+
+### Objective and scope
 
 Review the two separately printable MFT corner parts together because their
 interfaces and affected assemblies are shared. Improve source ownership,
@@ -13,7 +59,7 @@ No physical design, parameter defaults, material, independent geometry
 expectations, reference blobs, toolchain, process flags, shared infrastructure,
 publication or Remote descriptor changes.
 
-## Checkpoints
+### Checkpoints
 
 1. Inspect both component sources, existing expectations, historical design
    basis, exact S128 API and both consumer entrypoints.
@@ -26,7 +72,7 @@ publication or Remote descriptor changes.
 4. Review the four quality aspects; integrate only on exact successful
    evidence via /merge; record the permanent gates and retrospective.
 
-## Acceptance
+### Acceptance
 
 - Bracket: one closed body, nominal bounds (-18,-18,0)..(75,75,33),
   volume 49683.07342572093 mm³, 15 native inputs, seven cylinder walls,
@@ -43,14 +89,3 @@ publication or Remote descriptor changes.
 - Both actual consumers pass their existing independent geometry, fit,
   ownership and edit checks; no changes to their CAD or acceptance limits.
 - Source quality reviewed separately from CI success.
-
-## Status
-
-Reserved on DEV 03170de00511ebdf74aa88813a19174b1525b451, S128
-18dfc7c33ce0191dc572619cb4c41fbc374efb17.
-
-Initial source candidate: split both classes into owned private construction methods, share triangular gusset geometry, retain the original bracket operation order and use the exact S128 documented transformed-plane mirror for the insert. Initial qualification deliberately retains the old insert operation counts to obtain the real count diagnostic before any witness update. The two actual consumers are selected explicitly in build.yml. No expected geometry or reference changes.
-
-Run 48307352492: all four nominal geometries passed, both part edit sequences passed (10 + 8 edits), insert independent STEP passed, both consumer model checks passed. The intentionally retained old witness rejected solid.move=4 rather than 6. Update exactly that count and assert one construct.plane.at_angle in the final trace; no independent numeric geometry change. Review of the historical analytic design formulas reproduced all 20 nominal/edited volume values exactly in arithmetic. Reuse those formulas and the independent YAML parameter defaults, tolerance and presentation values in the existing Python tests; retain every original edit and physical assertion. Expand the two verification specifications with the actual requirements and limits. Final full qualification required. The initial diagnostic ran the consumers as well as the insert; those runs were useful to expose any model/assembly regressions but repeated work is avoidable in future count-only studies.
-
-Accepted on DEV through PR #276. Exact full head 52c7aff0665df38609c8be8da1d8b0bf87f9f844 passed 48307999382; merged DEV dd40502509acdd996504ab64fa02fb981cf9fde4 has the identical tree. Permanent primary 48308447083, independent qualification 48308466500 and cleanup 48308451642 passed (no automatically selected models due to the existing process-disabled owner policy). See [final review](../history/reviews/step0024-mft-corner-quality.md).
