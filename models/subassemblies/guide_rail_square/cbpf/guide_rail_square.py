@@ -50,10 +50,17 @@ JAW_GRIP_WALL_MM = 8
 # Preserve full-length lands for both dovetails and the rail locator.
 BASE_RIB_SPANS_MM = ((-86, -78), (-52, -40), (-14, 46), (65, 96))
 BASE_CROSS_SPAN_MM = BASE_RIB_SPANS_MM[2]
-JAW_RIB_SPAN_MM = (
-    RAIL_SHIFT_X_MM - JAW_WIDTH_MM + RIB_END_INSET_MM,
-    RAIL_SHIFT_X_MM - JAW_GRIP_WALL_MM,
+# Full-depth lands around the two oblique key roots.
+JAW_KEY_LAND_HALF_MM = 10
+JAW_RIB_SPANS_MM = (
+    (RAIL_SHIFT_X_MM - JAW_WIDTH_MM + RIB_END_INSET_MM,
+     GUIDE_STATIONS_X_MM[0] - JAW_KEY_LAND_HALF_MM),
+    (GUIDE_STATIONS_X_MM[0] + JAW_KEY_LAND_HALF_MM,
+     GUIDE_STATIONS_X_MM[1] - JAW_KEY_LAND_HALF_MM),
+    (GUIDE_STATIONS_X_MM[1] + JAW_KEY_LAND_HALF_MM,
+     RAIL_SHIFT_X_MM - JAW_GRIP_WALL_MM),
 )
+JAW_CROSS_SPAN_MM = JAW_RIB_SPANS_MM[1]
 
 # Fixed Festool section: loaded inner wall at X=50.063, lip at X=51.969.
 # The locator grows towards the inner wall above the lip, at 45 degrees
@@ -120,8 +127,8 @@ def _dovetail_prism(name, station_x_mm, length_mm,
 def _reinforce_plate(plate, face_z_mm, outward, recess_spans, cross_span):
     """Leave a continuous web, closely spaced transverse ribs and an X brace.
 
-    Outward is -1 for the base underside and +1 for the jaw top.
-    Both use the same cross-section; functional faces remain intact.
+    Both plates use the underside, leaving the upper faces intact.
+    Functional guide and grip lands remain continuous.
     """
     web_z_mm = face_z_mm - outward * RIB_HEIGHT_MM
     foot_half = (RIB_PITCH_MM - RIB_FOOT_WIDTH_MM) / 2
@@ -267,8 +274,8 @@ class GuideRailSquareJaw:
             x=RAIL_SHIFT_X_MM - JAW_WIDTH_MM / 2,
             y=JAW_CENTER_Y_MM, z=JAW_BOTTOM_CLEARANCE_MM,
         )
-        jaw = _reinforce_plate(jaw, JAW_BOTTOM_CLEARANCE_MM + JAW_THICKNESS_MM,
-                               1, (JAW_RIB_SPAN_MM,), JAW_RIB_SPAN_MM)
+        jaw = _reinforce_plate(jaw, JAW_BOTTOM_CLEARANCE_MM, -1,
+                               JAW_RIB_SPANS_MM, JAW_CROSS_SPAN_MM)
         return self._add_dovetail_keys(jaw)
 
     def _add_dovetail_keys(self, jaw):
