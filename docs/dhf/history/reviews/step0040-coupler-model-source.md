@@ -1,14 +1,40 @@
 # Step0040 — Coupler model source
 
+## Objective
+
+Replace unclear coupler contours and duplicated mounting coordinates with physically dimensioned public CAD operations.
+
+## Previous situation and problem
+
+Center, Edge and Corner geometry used less readable construction and long imports. Independent replay needed to distinguish the supported discrete radius domains from unverified continuous ranges.
+
+## Implemented changes
+
+Introduced short owner-local imports, public Path2D radii, bounded inner radii and local physical methods. Reconciled concurrent candidates without replacing the retained independent source geometry.
+
+## Verification method
+
+Ran independent replay and original references for all affected cases, including Center, Edge and Corner patterned members, then repeated the accepted final source after correcting the oracle and branch reconciliation.
+
+## Verification results
+
+PR #319 passed 15 cases/21 edits (102.75 s CAD / 117.95 s pipeline); #320 passed 15/21 (101.18/118.40 s); #321 passed 8/11 (88.33/105.55 s). The final Center diagnostic passed three edits after correction of stale independent rectangle coordinates.
+
+## Deviations and limitations
+
+The first Center replay used outdated coordinates and failed. Concurrent changes required source reconciliation and requalification. These runs differ in scope and do not establish a performance trend. Continuous radius ranges and manufacturing fit remain unproved. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026 for the tested discrete source constructions. No new CBPF API or general radius-domain guarantee.
+
+## Remaining work
+
+Complete shared-source reconciliation before launching full verification. Keep independent oracle inputs aligned with approved geometry, not with candidate measurements. Track remaining numeric rail-entry selection separately.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09; #133, #318, Change 0067, PRs [#319](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/319), [#320](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/320), [#321](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/321).
-
-## Source and decisions
-
-Short unique module imports replace repository-qualified owner paths; shared dimensions are module-qualified. Physical contour methods and comments describe the actual construction. Four Center/Edge/Corner families use native Path2D radii and cadmath bounded inner radii with the outer radius retained at 6 mm. Edge uses a full symmetric contour because the mirrored-half native Small edit failed. Original OpenSCAD code carries the same independent clamp defect. The existing provisional 0.25 mm straight tangent margin is retained as a design choice for supported states, not a manufacturing tolerance or arbitrary-parameter guarantee.
-
-The Small and Corner Large geometry corrections are intentional. Revised volume expectations come from independent source replay, never candidate measurements. Medium geometry is unchanged; 26 reference blobs unchanged. The four plain and four patterned members each passed three native parameter changes (24 independent comparisons). The standalone Edge replay's optional candidate-helper now uses the short owner import; running it outside Forge requires the owner cbpf path. That standalone helper was not exercised by the import-only run.
-
-## Acceptance evidence
 
 | PR | Qualified source | Full run | Cases / edits | CAD / pipeline (s) | DEV primary / impacted |
 | --- | --- | --- | --- | --- | --- |
@@ -16,15 +42,4 @@ The Small and Corner Large geometry corrections are intentional. Revised volume 
 | #320 | 90b60618e279564ed19572d5016e5e7e0e4df082 | [48354452407](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48354452407) | 15 / 21 | 101.18 / 118.40 | [48362662299](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48362662299) / [48362685379](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48362685379) |
 | #321 | eb55920a004633d8326aa93b6962564e4793c033 | [48362932854](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48362932854) | 8 / 11 | 88.33 / 105.55 | [48363714192](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48363714192) / [48363736577](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48363736577) |
 
-All listed gates passed. Squash DEV revisions respectively 8085e671c5cc6abb26c9ff0ca9bfeff3b79d, 16faa15ba7234446fd4e538e7ee4db55e02d209c, 562b0c9bb5ae7b56e29ef4762b31f0d064f31eeb. S128 and SolidCraft 0.57.0 unchanged. Final frame imports cover tube, clamps and mechanical/display frame; no changed geometry there.
-
-## Rejected work and improvements
-
-- [48347987724](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48347987724) rejected legacy radii; [48351956863](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48351956863) exposed intentional mismatch with old volume expectations.
-- [48352264623](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48352264623) confirmed Corner and Center geometric edits but Edge mirrored Small failed. Retained full contour and updated operation witnesses.
-- [48352627995](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48352627995) passed four plain members / 12 edits. [48353256852](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48353256852) passed Edge and both Corner patterned members / nine edits; Center independent replay used stale unfixed rectangle coordinates. Corrected oracle coordinates, then [48353980793](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48353980793) passed three Center edits.
-- Initial #321 full run [48349269924](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48349269924) passed; reconciled with accepted #320 by scoped source tree transfer after old base was inaccessible, preserving all new radius work. Requalified exact final head before merge.
-
-## Chronology and limits
-
-#319 opened 16:20:09, merged 16:23:28 UTC. #320 opened 16:21:26, merged 17:31:22 UTC. #321 opened 16:27:26, merged 17:36:32 UTC. These are elapsed timestamps, not measured active labor. Permanent DEV remains restricted; no release or publication. Continuous parameter ranges, manufacturing/installed fit and numeric rail-entry selector adoption remain separate. No CBPF API change.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0040-coupler-model-source.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.
