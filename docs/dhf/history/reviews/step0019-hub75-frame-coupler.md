@@ -1,21 +1,40 @@
 # Step0019 — HUB75 Frame Coupler verification specification
 
+## Objective
+
+Make the ten coupler variants and their independent references understandable and maintainable.
+
+## Previous situation and problem
+
+The plain Center and patterned Center reference evidence were not interchangeable. Broken reference links and duplicated descriptions obscured the verified design.
+
+## Implemented changes
+
+Documented the ten plain variants, dimensions and 21 edit states. Repaired three broken links and retained all 19 STEP blobs and the nine selected nominal reference comparisons. No synthetic reference was created.
+
+## Verification method
+
+Ran all ten variants, 21 edits and nine independent nominal STEP comparisons with the existing limits. Checked 46 document links.
+
+## Verification results
+
+The full candidate passed in 25.62 s CAD / 39.45 s pipeline (47 s job). Cumulative model creation was 19.17 s and parameter changes 10.98 s across workers.
+
+## Deviations and limitations
+
+Cumulative worker timings are not additive wall-clock time. No edited reopen, configuration table, physical fit or arbitrary radius range was established. No failed qualification or repeat run was recorded. Active labor was not separately measured.
+
+## Conclusion and acceptance
+
+Accepted on DEV on 9 December 2026. The parked owner was explicitly tested in the candidate, not reactivated.
+
+## Remaining work
+
+Resolve #11/#12 separately before changing radius domains. Preserve the plain and patterned reference distinction and review Markdown-only CI overhead under #259.
+
+## Evidence
+
 Accepted on DEV on 2026-12-09. Issue #258, Change 0046, PR #261.
-
-## Result
-
-Ten plain variants, 21 edit states and nine independent nominal STEP
-comparisons remain covered. The specification documents nominal
-parameters, dimensions, bounds, volumes, edit states and inspection
-limits. The patterned Center reference is distinguished from the plain
-Center volume oracle; no synthetic plain reference was introduced.
-Three broken verification links were repaired. All 46 relative links
-resolve, all 19 retained STEP blobs and nine selected reference pins
-match. Across 101 owner blobs, only model.yml, verification.md and
-reference/README.md changed; CAD, expected YAML, tolerances, references,
-variant identities, process flags and toolchain remain unchanged.
-
-## Acceptance
 
 | Gate | Exact revision / run | Result | CAD build and verification | Total pipeline | CI job |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -25,29 +44,4 @@ variant identities, process flags and toolchain remain unchanged.
 | DEV qualification | [48285228572](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48285228572) | Passed | — | — | — |
 | Branch cleanup | [48285217864](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48285217864) | Passed | — | — | — |
 
-CBPF S128 / 18dfc7c33ce0191dc572619cb4c41fbc374efb17; SolidCraft 0.57.0.
-Exact full head 2dad456b57bfded9cf58efd927361b5a4e346c22 and merged DEV
-bbc56fd14735d2af7c87846ae470b95f8edee14a have identical Git tree
-fd8cefabe44b389743a34466344cc25502ad30ad.
-No separate regression run: legacy YAML edits are full-only.
-
-## Work review and performance
-
-Issue opened 10:43:47 UTC, PR opened 10:48:13, full completed
-10:49:07, merged 10:50:13, all permanent gates passed by 10:50:55.
-Elapsed 7 min 8 s, including CI; active labor not separately measured.
-One full CAD qualification run, no failed qualification or rerun.
-The AMD EPYC 9V45 host used three workers; 10/10 scheduling weights
-covered. Model creation consumed 19.17 cumulative seconds, parameter
-changes 10.98 cumulative seconds. These are aggregate worker timings,
-not additive wall-clock durations. No speedup claimed or test removed.
-Documentation-only PR selection overhead remains tracked by #259.
-
-## Limits and next step
-
-No edited save/reopen, physical fit, configuration table or new radius
-approval is established. #11/#12 remain separate design decisions.
-The model remains process-disabled; permanent DEV does not repeat the
-owner geometry. Publication remains frozen. Next owner candidate:
-HUB75 Tube Clamp, after checking independent Free-state references and
-edit coverage. Panel construction approval remains pending in #254.
+The [original delivery record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1/docs/dhf/history/reviews/step0019-hub75-frame-coupler.md) retains exact revisions, detailed checks, original chronology and follow-up evidence. This review was rewritten on 2026-12-19 from that record; no historical tests were rerun.
