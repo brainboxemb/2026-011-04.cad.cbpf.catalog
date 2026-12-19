@@ -112,6 +112,45 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 16.0,
+        "height": 2.0,
+        "base": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder5"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder5"
+        ],
+        "translate": [
+          "(((-length_mm) / 2) + 37 mm)",
+          -9.0,
+          -13.5
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Cylinder5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
       "command": "material.list",
       "params": {}
     },
