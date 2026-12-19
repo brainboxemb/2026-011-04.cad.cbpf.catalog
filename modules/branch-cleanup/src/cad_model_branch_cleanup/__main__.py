@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .config import load_config
 from .github import GitHubClient
-from .service import inventory, post_merge_cleanup, sweep
+from .service import inventory, post_merge_cleanup, retire, sweep
 
 
 def main() -> None:
@@ -23,7 +23,9 @@ def main() -> None:
     post.add_argument("--head-repository", required=True)
     post.add_argument("--merged", action="store_true")
     sub.add_parser("sweep")
+    sub.add_parser("sweep-integrated")
     sub.add_parser("audit")
+    sub.add_parser("retire")
     args = parser.parse_args()
     token = os.environ.get("GH_TOKEN")
     if not token:
@@ -43,8 +45,15 @@ def main() -> None:
         for row in inventory(client, config=config):
             print(json.dumps(row, sort_keys=True))
         return
-    sweep(client, config=config, report=lambda row: print(json.dumps(row, sort_keys=True),
-                                                         flush=True))
+    def report(row):
+        print(json.dumps(row, sort_keys=True), flush=True)
+
+    if args.command == "retire":
+        # Read the event as data, never interpolate its comment into a shell.
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+        retire(client, body=event["comment"]["body"], config=config, report=report)
+        return
+    sweep(client, config=config, report=report, archive_rejected=args.command == "sweep")
 
 
 if __name__ == "__main__":

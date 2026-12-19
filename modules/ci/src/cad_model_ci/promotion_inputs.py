@@ -24,7 +24,7 @@ _ALLOWED_FILES = {"build.yml"}
 _PAGES_SOURCE = re.compile(
     rb"modules/pages/(?:src/cad_model_pages/[a-z_][a-z0-9_]*\.py|tests/test_[a-z0-9_]+\.py)")
 _PAGES_CONTENT = re.compile(rb"site/content/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.md")
-_ENGINEERING_DOCS = {b"docs/ci.md", b"docs/notes/plan.md"}
+_ENGINEERING_DOCS = {b"docs/dhf/architecture/ci.md", b"docs/notes/plan.md"}
 
 
 def _pages_path(path):

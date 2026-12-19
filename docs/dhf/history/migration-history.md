@@ -1,6 +1,6 @@
 # Historical migration evidence
 
-Archived from the previous repository plan to keep the live plan restricted to unfinished work. Historical baselines and statuses below are retained as evidence, not current instructions. Current execution order is in [plan.md](plan.md).
+Archived from the previous repository plan to keep the live plan restricted to unfinished work. Historical baselines and statuses below are retained as evidence, not current instructions. Current execution order is in [open work plan](../../notes/plan.md).
 
 ## S121 DEV infrastructure consolidation — December 7, 2026
 

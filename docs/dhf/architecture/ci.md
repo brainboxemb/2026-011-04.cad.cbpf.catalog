@@ -1,46 +1,48 @@
 # CI and GitHub Actions
 
-Start with [Repository and CI Architecture](../site/content/architecture.md) for the architecture, flowcharts, selection decisions, rationale and implementation/test map. This manual explains operation, local commands and evidence details.
+Start with [Repository and CI Architecture](../../../site/content/architecture.md) for the architecture, flowcharts, selection decisions, rationale and implementation/test map. This manual explains operation, local commands and evidence details.
 
 Root `ci.yml` defines branch roles, toolchain pins and execution settings. Root `build.yml` selects work for a matching branch; model-local `ci.yml` defines the model sources, variants, dependencies and verification groups. The same build pipeline serves CI and local use.
 
-The temporary reduced-catalog freeze ended with Change 0111 after complete
-catalog qualification. Promotion #385 restored the trusted MAIN renderer
-and ordinary stable build publication. Change 0115 restores automatic Pages
-dispatch for successful ordinary permanent builds. Changes 0194–0195 replace
-centralized rendering and rolling TEST with branch-local static packages and
-a MAIN-only publisher. MAIN accepted the new route in #513 and the delivery
-repair in #522. EXP retains its independent renderer.
+MAIN, DEV and EXP render their own static scopes. TEST previews are independent per DEV pull request. Only the trusted MAIN publisher installs authorized packages.
 
 ## Workflow responsibilities
 
 The YAML files bootstrap the existing module that owns the policy. Keep GitHub event conditions, job permissions and artifact transport in YAML; put executable business rules and reusable code in the module with tests.
 
-| Workflow / job | Trigger and input | Output and authority | Module |
-| --- | --- | --- | --- |
-| ci.yml / verify (ci) | PR to DEV, MAIN or EXP; exact head, work request or promotion evidence | Tests, CAD report and candidate artifacts; read-only | ci, build |
-| ci.yml / pages-review | Explicit same-repository TEST request; exact attempt's CAD output | Static TEST package; read-only | pages, build preview evidence |
-| ci.yml / build | Permanent branch push or ordinary dispatch; exact source and previous ordinary evidence | Matching build scope and Pages dispatch; contents/actions write | ci, build |
-| ci.yml / schedule-qualification | Ordinary DEV event; exact event SHA | Independent impacted qualification dispatch; actions write | ci orchestration |
-| ci.yml / qualification | DEV qualification request; exact source and scope | Immutable independent evidence; read-only | ci, build |
-| pages.yml / verify (pages) | Site PR; candidate renderer and matching durable scope or TEST route | Read-only Pages tests and preview | pages, ci route |
-| pages.yml / render | MAIN, DEV or EXP dispatch; exact lane renderer and matching build plan | Static package; read-only | pages |
-| pages.yml / notify-publisher | Successful permanent render | Exact run, attempt and renderer dispatch to MAIN; actions write only | GitHub event transport |
-| pages-independent-candidate.yml / render | DEV Pages PR; exact candidate and DEV scope | Read-only diagnostic static package | pages |
-| pages-publish.yml / publish | Authorized producer completion or explicit exact-run dispatch on MAIN | One validated scope in gh-pages (TEST includes its index); contents write | pages |
-| pages-publish.yml / reconcile | MAIN schedule, review event or authorized dispatch | TEST index and receipt-owned cleanup; contents write | pages |
-| test-publication.yml / notify | Same-repository PR lifecycle event | Read-only notification; no candidate checkout | GitHub event transport |
-| release-preview.yml / preview | Explicit owner request on MAIN; model and version | Validated candidate ZIP; read-only | ci, build release |
-| release-model.yml / preflight | Explicit confirmed owner request; exact MAIN and model/version | Validated source/build pair; read-only | ci release |
-| release-model.yml / publish | Successful preflight and approved request | Append one stable release package; contents write | ci, build release |
-| release-model.yml / distribute | Successful publish; exact release commit | Stable ZIP asset; contents write | ci release distribution |
-| release-model.yml / refresh-pages | Successful distribution | MAIN renderer dispatch; actions write | GitHub event transport |
-| release-distribution.yml / distribute | Owner requests distribution of existing stable model version on MAIN | ZIP asset; contents write | ci release distribution |
-| release-distribution.yml / refresh-pages | Successful distribution | MAIN renderer dispatch; actions write | GitHub event transport |
-| merge-policy.yml / merge | Maintainer merge command | Authorized merge and exact CI dispatch; contents/PR/actions write | merge-policy |
-| branch-cleanup.yml / post_merge | Merged PR event | Lease-protected deletion of eligible temporary branch; contents write | branch-cleanup |
-| branch-cleanup.yml / sweep | Schedule or authorized sweep | Eligible integrated temporary branches only; contents write | branch-cleanup |
-| branch-cleanup.yml / audit | Explicit audit | Inventory report; read-only | branch-cleanup |
+For the complete workflow and job inventory, see the [repository architecture](../../../site/content/architecture.md#workflow-inventory-and-checkout-policy). That document owns the design; the instructions below explain how to operate it.
+
+### Retire temporary branches
+
+Comment `/cleanup-branches` as repository owner to run the default-branch
+sweep. It deletes exact merged heads and archives exact closed unmerged PR
+heads. The scheduled sweep uses the same policy. Accepted DEV and EXP merge dispatches remove only integrated heads; historical retirement runs on MAIN. Both write jobs share one repository-wide queue so overlapping requests cannot compete for the same Git refs. Use the Branch cleanup
+workflow's audit mode for a read-only inventory.
+
+A branch without a PR, or a head changed since its PR closed, is not
+automatically retired. After inspecting it, the repository owner can post
+one comment containing exact branch names and full current commit SHAs:
+
+```text
+/retire-branches
+issue/example 0123456789abcdef0123456789abcdef01234567
+```
+
+All unmerged retirements use one atomic Git push: create
+`archive/branches/<branch>/<SHA>` and delete the exact branch. A moved head,
+open PR using the branch as head or base, protected branch, or existing
+conflicting archive prevents removal. Reports identify each result. The
+archive tag is not a release. To resume an archived experiment:
+
+```sh
+git fetch origin tag archive/branches/issue/example/0123456789abcdef0123456789abcdef01234567
+git switch -c issue/example archive/branches/issue/example/0123456789abcdef0123456789abcdef01234567
+```
+
+Do not overwrite or delete archive tags during ordinary cleanup. A recreated
+branch with an existing archive is retained for explicit review. Workflows
+cannot atomically lock PR metadata with Git ref updates; do not reopen or
+create a PR for a branch while it is being retired.
 
 ### Git checkout and source proof
 
@@ -126,7 +128,7 @@ The workflow has read-only repository permissions. It never writes
 
 After the production workflow reaches MAIN, open **Actions → Release CAD model → Run workflow** on branch `main`. Enter the model owner ID and numeric version, and select the confirmation checkbox. The read-only job validates the exact MAIN source and generated files. The separate write job rechecks the same pair and appends the immutable package to `release/models/<owner>/<version>/`. The first accepted request creates the generated branch. The run summary links to the exact release commit. An identical request is a no-op; a changed package at an existing version is refused.
 
-The repository owner must choose the model and version. Do not release a model on an ordinary build or promotion. The model and software license scopes are described in [LICENSE.md](../LICENSE.md). Existing packages are never modified to apply a later license notice.
+The repository owner must choose the model and version. Do not release a model on an ordinary build or promotion. The model and software license scopes are described in [LICENSE.md](../../../LICENSE.md). Existing packages are never modified to apply a later license notice.
 
 ## Local verification
 
@@ -305,8 +307,9 @@ not global TEST order. The original source and toolchain remain visible
 even if a newer review uses older CAD. The trusted publisher does not
 execute candidate code. Same-origin static HTML is not browser isolation;
 TEST remains restricted to owner-authorized same-repository reviews.
-The legacy test-publication module remains historical compatibility code. Normal qualification and permanent publication gates are
-unchanged.
+The TEST lifecycle workflow only requests reconciliation. It never writes the site directly.
+
+## CAD execution and timing
 
 Runtime preparation creates the wheel from the exact CBPF pin and pulls the
 configured Docker image concurrently. The SolidCraft container starts once, only

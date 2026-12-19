@@ -77,5 +77,5 @@ parameter ranges are not established.
 ## References
 
 - [Independent STEP and authoring sources](../reference/README.md)
-- [Verification guide](../../../../docs/verification.md)
+- [Verification guide](../../../../docs/dhf/architecture/verification.md)
 - [Historical clamp qualification](../../../../docs/dhf/history/design/models/components/hub75_tube_clamp/verification.md)

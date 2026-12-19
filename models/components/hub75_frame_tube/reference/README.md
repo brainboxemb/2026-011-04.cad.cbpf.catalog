@@ -7,6 +7,6 @@
 The parent SC and JSON files named in SOURCE.md are not present in this
 directory. The note records their design data; it is not an independent
 STEP asset. Its two-extrusion explanation applies to the earlier Forge
-version. The [current component](../cbpf/component.py) uses one annular
+version. The [current component](../cbpf/hub75_frame_tube_10mm.py) uses one annular
 sketch and one extrusion. See the [verification specification](../verify/verification.md)
 for the current checks. The historical note is retained unchanged.

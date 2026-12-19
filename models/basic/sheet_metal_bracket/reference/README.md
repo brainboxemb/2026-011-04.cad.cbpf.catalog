@@ -1,7 +1,5 @@
 # Reference files
 
-## Reference files
-
 | File | Purpose and provenance | Git blob |
 | --- | --- | --- |
 | [SOURCE.md](SOURCE.md) | Original source provenance, checksums and design notes. | `4d1bba03aef60f85ab6a4b84ba4c346864f26ab1` |
@@ -46,3 +44,5 @@ PYTHONPATH=modules/build/src python -m cad_model_build --repo . --namespace main
 Generated result: `build/main/models/sheet-metal-bracket/model.step`. Verify against the
 unchanged retained asset; do not overwrite or publish it. The archived bytes
 match the recorded blob. Fresh historical native replay is not yet demonstrated.
+
+The [historical S107 migration checkpoints](../../../../docs/dhf/history/design/models/basic/sheet_metal_bracket/migration-checkpoints.md) preserve the earlier draft and activation evidence. They are not current instructions.

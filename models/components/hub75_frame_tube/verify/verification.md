@@ -13,7 +13,7 @@ The assembly sets the tube placement separately.
 | Component | Role | Defined in |
 | --- | --- | --- |
 | CBPF / SolidCraft | Build, measure and edit | [Root ci.yml](../../../../ci.yml) |
-| Runner | CAD checks | [Verification guide](../../../../docs/verification.md) |
+| Runner | CAD checks | [Verification guide](../../../../docs/dhf/architecture/verification.md) |
 | Independent expectations | Nominal dimensions, walls, parameters and presentation | [model.expected.yml](model.expected.yml) |
 | Behaviour checks | Length changes | [model.verify.py](model.verify.py) |
 | Design source | Retained parent-document note | [Reference files](../reference/README.md) |
