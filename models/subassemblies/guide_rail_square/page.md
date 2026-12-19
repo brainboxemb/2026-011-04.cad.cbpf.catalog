@@ -1,5 +1,5 @@
 ## Design inspiration
 
-The idea came from a [YouTube Short](https://www.youtube.com/shorts/_HkDPWZQisI) showing a guide rail square that locks into place with a sliding jaw. The same principle is used here, with a new parametric CAD design designed for Festool/Makita-style guide rails and 3D printing. Physical compatibility has not been tested.
+This design was inspired by [3d 90 degree rail guide](https://www.youtube.com/shorts/_HkDPWZQisI), a YouTube Short by [USSA: Woodworking+3D Printing (@ussadesign)](https://www.youtube.com/@ussadesign). We used the sliding jaw principle as the starting point for our own parametric, 3D-printable design.
 
-No matching commercial version or explicit design license has been identified. The original concept and video remain credited to their creator; the catalog license covers only our own design contributions. Third-party rights have not been independently cleared.
+No matching commercial version or explicit design license has been identified. The original idea and video are credited to their creator. Our catalog license covers only our own contributions.
