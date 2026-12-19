@@ -275,3 +275,5 @@ The live [repository plan](../../notes/plan.md) tracks remaining work. Closed im
 | Render model descriptions without repeating CAD work | [0221-presentation-only-review.md](0221-presentation-only-review.md) |
 
 | Show named configurations in model images | [0222-configuration-snapshots.md](0222-configuration-snapshots.md) |
+
+| Integrate the wooden MFT fence and activate Guide Rail Square | [0224-integrate-mft-fence-and-activate-square.md](0224-integrate-mft-fence-and-activate-square.md) |
