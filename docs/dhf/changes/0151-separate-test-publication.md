@@ -2,36 +2,56 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Integrated on DEV (#445) and MAIN (#450); live automatic route verified in Change 0158 |
+| Status | Accepted with Change 0158 on DEV and MAIN |
 | Author | ChatGPT |
 | Tracking | #444 (separate TEST publication checks) |
 | Decision | Maintainer requested efficient, independent policy tests on 12 December 2026. |
 | Base (DEV) | `14284b573cf9a4ce51a5efc4de27da65e9d2ea36` |
 | Dependencies | #443 (activate TEST on MAIN), first live TEST review, and #442 (writing skill). |
 
-## Summary
+## Objective
 
-Separate the TEST publication workflow from the CAD CI workflow.
-A change to the TEST publication policy should run its own tests, not rebuild every CAD model.
-Move the TEST-specific checks into their own Python module. Keep the existing publisher, authorization rules and CAD acceptance checks.
+Separate TEST publication policy and tests from shared CAD CI so isolated policy edits need not select the whole catalog.
 
-## Problem
+## Previous situation and problem
 
-The TEST activation changed no model or dependency. However, the shared CI
-workflow has a full-catalog impact rule. DEV rebuilt 54 CAD cases twice:
-121.38 s for the ordinary pipeline and 257.30 s for the independent check.
-See runs 48963067979 and 48963077077.
+Change 0149 changed no models, yet shared workflow impact selected 54 CAD cases twice (121.38 s ordinary and 257.30 s independent pipeline). TEST-specific policy was also mixed with general CI.
 
-## Behaviour
+## Implemented changes
 
-| Today | After this change |
-| --- | --- |
-| TEST publication is a job in ci.yml. | A separate manual workflow, test-publication.yml, owns TEST publication. |
-| A TEST-specific policy or workflow edit can select every CAD model. | An isolated edit selects the test-publication module and no CAD models on DEV. |
-| TEST policy code and tests share the CI module. | The test-publication module owns its policy, workflow and tests. |
-| CAD source, dependency and shared build changes use existing selection. | Unchanged. |
+Move TEST-specific workflow, policy and tests into their own module with self impact. Reuse existing CI plan and build publisher; preserve shared CI/build and model impact rules. The initial manual route was superseded by automatic successful-run publication in 0158 before integration. Shared configuration changes remain conservatively broad.
 
-## Requirements
+## Verification method
+
+Replay actual module selection for isolated publication and mixed CAD changes. Test artifact validation, sibling scope preservation and trusted workflow boundary. Run module/Pages tests and normal permanent gates, then demonstrate real automatic reviews under 0158.
+
+## Verification results
+
+Initial workflow-only and policy-module candidates each passed 515 tests without CAD. Four publication tests took 0.143 s. Final combined #445 CI passed 547 discovered tests (one skipped), no CAD, and Pages. Permanent DEV ordinary and independent passed 54/54; the one-time shared workflow migration still required catalog checks. MAIN #450 accepted the combined delivery; two live automatic reviews followed.
+
+## Deviations and limitations
+
+The focused candidate is not evidence that permanent migration avoids all CAD work. The original manual live requirement was superseded, not separately exercised. No controlled total speedup for later isolated policy edits was established in this record.
+
+## Conclusion and acceptance
+
+Accepted with 0158 via [#445](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/445) at DEV `8ccd5e65a478e1b960788f13c243e9c333ec775e` and MAIN [#450](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/450). Module separation and trusted publication behavior are implemented.
+
+## Remaining work
+
+Evaluate actual selection and end-to-end timing for equivalent future isolated policy edits. Preserve the existing shared impact and exact evidence checks.
+
+## Evidence
+
+Initial [48965224033](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965224033), [48965224042](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965224042), policy [48965783118](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965783118), [48965783091](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48965783091). Final [48979615901](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48979615901), Pages [48979615899](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48979615899). Permanent [48979748120](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48979748120), [48979757352](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/48979757352). See 0158 for live review proof; issue #444.
+
+The [original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/cdea29ec70d18299150b60c861fcc1f4834fef63/docs/dhf/changes/0151-separate-test-publication.md) preserves the complete initial requirements, verification plan, detailed chronology and evidence. Selected integration PRs and workflow metadata were checked; historical detailed results are retained from their reports. No historical tests were rerun.
+
+## Original acceptance contract
+
+The original scope, requirements and verification expectations below are historical acceptance conditions, not current work instructions. Where a successor superseded a condition, the conclusion above identifies that decision.
+
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -44,13 +64,13 @@ See runs 48963067979 and 48963077077.
 | R7 | Publication must not change MAIN, DEV or EXP model output. |
 | R8 | The new module must reuse the existing CI plan and build publisher. |
 
-## Out of scope
+### Out of scope
 
 No model, toolchain, publication authorization or geometry-test changes.
 No adoption of the shared CI reference in production in this change.
 MAIN promotion and permanent acceptance rules remain in force.
 
-## Verification
+### Verification
 
 | Check | Covers | Method | Expected result |
 | --- | --- | --- | --- |
@@ -61,51 +81,7 @@ MAIN promotion and permanent acceptance rules remain in force.
 | Module boundary | R8 | Compare the moved policy functions and negative tests with their original versions. | No duplicated publisher or removed acceptance checks. |
 | Live review | R1–R4, R7 | Owner dispatches the new workflow after permanent acceptance. | Selected TEST source and run match; other output scopes unchanged. |
 
-The initial workflow-only PR check passed 515 tests without starting CAD
-(run 48965224033); the read-only Pages check 48965224042 passed.
-That version still left TEST-specific Python policy in the shared CI module.
-Move those checks and their tests into a dedicated module with self impact.
-The policy-module PR check passed 515 tests (143 CI, 309 build, 59 Pages,
-4 publication tests) in run 48965783118. It selected no CAD models.
-The four publication tests took 0.143 s, including their negative cases.
-The read-only Pages check 48965783091 passed.
-The reconciled draft also watches the new module's configuration in CI.
-Removing or changing that configuration must retain full impact; it defines
-which checks run. Ordinary policy source and test edits remain isolated.
-The one-time migration also edits the shared CI workflow. Its existing
-permanent DEV and MAIN gates still apply. Later isolated TEST workflow edits
-must not trigger a full DEV CAD build. MAIN promotion optimization is separate.
-
-The independent reference test repository checks its installed reference.
-The catalog has not adopted that reference. Reuse local tests for the actual
-publisher rather than treating reference-only results as catalog evidence.
-
-## Reconciliation after Changes 0152–0154
-
-DEV now includes the earlier-source promotion evidence check and the stable
-archive-retention correction. Keep both changes when splitting TEST publication.
-The conditional full-history checkout for same-repository promotions stays in
-CI; ordinary PRs remain shallow. The new TEST workflow retains its existing
-authorization and independent module selection. No live owner dispatch has
-been performed. The reconciled candidate uses DEV `8c7f69209fc4f7badcf3c61019028c26ff141d70` and the existing
-CI, build, Pages and TEST publication test suites.
-
-The next reconciliation preserves Changes 0155–0157: completed-plan
-retention, read-only MAIN scope validation and the ordinary MAIN no-CAD path.
-The MAIN decision artifact retains the full promotion evidence separately.
-The TEST policy and its authorization remain unchanged. Candidate base:
-`d023339f5948aa2104aa54a7da1cf0d13b706e0b`. No live owner dispatch has been observed.
-
-## Superseding decision
-
-Change 0158 replaces the manual authorization requirement and live-dispatch
-steps below with automatic publication of explicitly requested successful CI
-output. The module separation and existing artifact and scope checks remain.
-The original manual route is retained here as the earlier design, not as the
-current acceptance target. First live review now follows MAIN installation
-of both changes; it is not a prerequisite for integrating the replacement.
-
-## Rollout
+### Rollout
 
 1. Prepare and test the separate workflow on a draft branch.
 2. Move the TEST-specific policy and tests to their own module. Reuse shared CI and build interfaces.
@@ -114,7 +90,7 @@ of both changes; it is not a prerequisite for integrating the replacement.
 5. Promote through the existing MAIN gates.
 6. Verify the new manual workflow using a real TEST candidate.
 
-## Risks and rollback
+### Risks and rollback
 
 | Risk | Control |
 | --- | --- |
@@ -125,9 +101,3 @@ of both changes; it is not a prerequisite for integrating the replacement.
 
 Rollback: revert this change through the normal merge process. Restore
 the existing publication job and documented command; do not rewrite generated output.
-
-## Open questions
-
-- [x] Earlier manual route superseded by Change 0158. No manual dispatch required.
-- [x] Confirm separate workflow with two successful live candidates (Change 0158).
-- [ ] Evaluate exact evidence reuse for infrastructure-only MAIN promotions separately.
