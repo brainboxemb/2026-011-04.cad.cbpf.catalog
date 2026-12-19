@@ -1,6 +1,52 @@
 # Issue #10 — Verify complete independent MFT worktop drawing
 
-## Scope
+| Field | Value |
+| --- | --- |
+| Status | Accepted on DEV |
+
+## Objective
+
+Verify complete independent worktop boundary in standalone and installed contexts.
+
+## Previous situation and problem
+
+Repeated dense comparisons protected a known planar extrusion: 805×555×18 mm chamfered perimeter, 51 round Ø20 holes and eight slots.
+
+## Implemented changes
+
+Extended profile verifier with explicit full-circle inner loops, analytic cylindrical inventory and seam azimuth independence. One explicit independent profile in single-body reference gate; reuse the same owner-local drawing for installed identity/default-datum worktop.
+
+## Verification method
+
+Positive/mutation tests, complete native/reference topology and exact independent area/volume. Expected 8 outer line segments, 51 circles, 32 slot segments and 7397527.729135619 mm³. Retain all seven standalone and four assembly edits and other reference checks.
+
+## Verification results
+
+S119 standalone diagnostic 47883523033 passed 220 tests and seven edits, zero sampled calls, 18.773 s native /35.276 s host, profile 0.873 s. Reconciled S121 #120 exact 47884948464 passed and permanent DEV baseline/full 47889329856/47889348500 passed.
+
+## Deviations and limitations
+
+Diagnostic and reconciled runs differ in pin/scope; no controlled wall-time comparison. Historical 51-hole geometry applies to this revision, not later design changes.
+
+## Conclusion and acceptance
+
+Accepted #120 at c6a52e6fb0693f15da4510315f4565d8ea1b7445.
+
+## Remaining work
+
+Keep one independent drawing and explicit placement checks; preserve later approved geometry changes separately.
+
+## Evidence
+
+Historical runs: [47883523033](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47883523033), [47884948464](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47884948464), [47889329856](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47889329856), [47889348500](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/47889348500).
+
+The [original byte-identical inventory record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/c3e95a6ad453bf5a9f3161b463570ffb0b4f93b3/docs/dhf/changes/0004-mft-worktop-profile.md) is preserved in the immutable Git tree. Its historical scope, exact numbers, acceptance conditions and chronology remain available without modification. The current canonical file is a retrospective engineering review. Integration and historical CI metadata were checked; no historical tests were rerun.
+
+## Original acceptance contract
+
+The following historical conditions are not new implementation instructions. See the immutable original for its complete wording and recorded results.
+
+### Scope
 The standalone Simple MFT and assembled worktop repeat dense comparisons
 of the same source design. The worktop has an independently specified
 805 × 555 × 18 mm chamfered perimeter, 51 surviving round 20 mm holes,
@@ -26,7 +72,7 @@ assumption. The existing #115 S121 pin qualification is not interrupted;
 this first standalone proof uses the unchanged accepted catalog pin.
 The assembly should reuse the same independent drawing only after success.
 
-## Acceptance
+### Acceptance
 - [ ] Positive and mutation tests with a displaced circle at equal volume
   and bounds; seam azimuth invariant, incorrect length/position rejected.
 - [ ] Existing build tests and full native standalone Simple MFT proof:
@@ -34,7 +80,3 @@ The assembly should reuse the same independent drawing only after success.
 - [ ] Preserve every original edit check and reference byte.
 - [ ] Record measured RPC/phase differences; integrate only after
   reconciliation with the accepted S121 pin and pending profile changes.
-
-## Native diagnostic and shared worktop
-
-Run 47883523033 at a99a29bd passed 220 tests and exact standalone profile on S119, including all seven edits; zero sampled calls, native 18.773 s, host 35.276 s, reference profile 0.873 s. Reconcile onto accepted S121/Hinge/#118 at 93e62241. The actual MFT assembly uses the same component at identity placement and default thickness 18 mm. Reuse its independent owner-local worktop profile in the assembly verifier, with an explicit identity/default-datum check; no modeling imports, no candidate-derived geometry. Require both exact full cases; the assembly retains all four edits, its two other profiles, original left-rail discrepancy and two long-rail comparisons. Expected sampled assembly calls: 3 instead of 4.
