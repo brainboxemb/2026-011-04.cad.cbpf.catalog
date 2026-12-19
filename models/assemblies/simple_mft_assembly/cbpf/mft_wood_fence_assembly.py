@@ -14,14 +14,14 @@ GUIDE_PETG = Material("PETG guide stop prototype", density_g_cm3=1.27, color="#2
 STOP_PETG = Material("PETG stop prototype", density_g_cm3=1.27, color="#287CBA")
 HARDWARE = Material("Steel hardware (reference)", density_g_cm3=7.85, color="#9EA6AA")
 
-REAR_START_X_MM = -370
-GUIDE_LEFT_X_MM = d.GUIDE_CENTER_X_MM-d.FESTOOL_WIDTH_MM/2
-LOW_START_X_MM = GUIDE_LEFT_X_MM-GUIDE_STOP_HEAD_WIDTH_MM+GUIDE_STOP_END_LIP_WIDTH_MM
-LOW_END_X_MM = d.GUIDE_CENTER_X_MM+d.FESTOOL_WIDTH_MM/2-5
-LOW_LENGTH_MM = LOW_END_X_MM-LOW_START_X_MM
-REAR_END_X_MM = GUIDE_LEFT_X_MM-GUIDE_STOP_HEAD_WIDTH_MM-0.5
-REAR_LENGTH_MM = REAR_END_X_MM-REAR_START_X_MM
-STOP_X_MM = REAR_END_X_MM-STOP_WIDTH_MM/2
+# Stock is cut to round sizes. The stop's right face defines the workpiece end.
+REAR_LENGTH_MM = 800
+LOW_LENGTH_MM = 200
+MAX_CUT_LENGTH_MM = 1000
+REAR_START_X_MM = d.CUT_DATUM_X_MM - MAX_CUT_LENGTH_MM - STOP_WIDTH_MM
+REAR_END_X_MM = REAR_START_X_MM + REAR_LENGTH_MM
+LOW_START_X_MM = d.GUIDE_LEFT_X_MM-GUIDE_STOP_HEAD_WIDTH_MM+GUIDE_STOP_END_LIP_WIDTH_MM
+STOP_X_MM = REAR_END_X_MM - STOP_WIDTH_MM/2
 
 
 @assembly
@@ -42,7 +42,7 @@ class MFTWoodFenceAssembly:
     def build(self):
         edge = d.WORKTOP_DEPTH_MM/2
         board_center_y = edge+STRIP_THICKNESS_MM/2
-        # Three plain boards; the high fence runs almost to the guide.
+        # Three rectangular boards; their cut lengths are fixed independently.
         self._board("Rear fence", REAR_START_X_MM, REAR_LENGTH_MM,
                     WoodStripStyle.FENCE, board_center_y, 1)
         for label, outward, side in (
@@ -55,7 +55,7 @@ class MFTWoodFenceAssembly:
                         style, y, outward)
             MFTWoodGuideStop.with_material(GUIDE_PETG).instance(
                 name=f"{label} guide stop", side=side).at(
-                    x=GUIDE_LEFT_X_MM, y=outward*(edge+STRIP_THICKNESS_MM),
+                    x=d.GUIDE_LEFT_X_MM, y=outward*(edge+STRIP_THICKNESS_MM),
                     z=self.worktop_thickness_mm)
         # Tightened stop at the rightmost fully supported position.
         MFTWoodStopAssembly.instance(name="Adjustable stop").at(
