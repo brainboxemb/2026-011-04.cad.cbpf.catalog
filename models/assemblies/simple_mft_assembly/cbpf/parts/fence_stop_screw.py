@@ -1,5 +1,4 @@
-"""Standalone Fence Stop Thumb Screw using the assembly's component definition."""
-from mft_fence_stop_assembly import MFTFenceStopScrew
-from mft_materials import STEEL
+from mft_wood_fence_parts import MFTWoodStopScrew
+from mft_wood_fence_assembly import HARDWARE
 
-model = MFTFenceStopScrew.with_material(STEEL)()
+model = MFTWoodStopScrew.with_material(HARDWARE)()
