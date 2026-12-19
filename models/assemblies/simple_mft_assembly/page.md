@@ -10,14 +10,16 @@ The left side uses two identical short rail sections so the standard hole patter
 
 ### Wooden fence and sliding stop
 
-A 675.4 mm raised rear board and two 193.2 mm low boards bolt to the existing steel rails. The printed sliding stop clamps the rear board using an M6 screw. Two handed T-stops locate the guide laterally at the low boards. The horizontal arms finish flush with the wood; the upright ends extend 25 mm above it. The workpiece sets the guide height.
+An 800 mm raised rear board and two 200 mm low boards bolt to the existing steel rails. The printed sliding stop clamps the rear board using an M6 screw. Two handed T-stops locate the guide laterally at the low boards. The horizontal arms finish flush with the wood; the upright ends extend 25 mm above it. The workpiece sets the guide height. The rear fence extends 17 mm left of the worktop. The guide's nominal cutting edge lies 5 mm beyond the steel rail ends, allowing a 1000 mm nominal distance to the leftmost fully supported stop.
 
 | Key dimension | Value |
 | --- | ---: |
 | Work surface | 1000 × 555 × 18 mm |
-| Rear board | 675.4 × 18 × 57 mm |
-| Low boards | 193.2 × 18 × 45 mm each |
-| Guide stop | 60 × 16 × 59 mm |
+| Rear board | 800 × 18 × 65 mm |
+| Low boards | 200 × 18 × 45 mm each |
+| Guide stop | 67 × 16 × 59 mm |
+
+The rear board needs one shallow Ø16 mm × 1 mm recess on its inner face to clear the left corner insert. Its center is 37 mm from the left end and 13.5 mm above the bottom.
 
 ### Prototype status
 
