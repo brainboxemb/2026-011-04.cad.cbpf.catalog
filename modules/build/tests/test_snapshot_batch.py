@@ -162,7 +162,7 @@ class SnapshotBatchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "open.png"
             engine.screenshot.side_effect = lambda path, **kw: path.write_bytes(
-                b"\\x89PNG\\r\\n\\x1a\\n" + b"\\x00" * 8 + struct.pack(">II", 1280, 800))
+                bytes.fromhex("89504e470d0a1a0a") + bytes(8) + struct.pack(">II", 1280, 800))
             self.assertTrue(batch.snapshot(target, None, configuration="Open"))
             self.assertEqual(query.call_args_list, [
                 call(backend, "config.table", {}),
