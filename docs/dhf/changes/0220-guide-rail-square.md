@@ -177,3 +177,7 @@ The original YouTube Short is still unidentified after additional searches. Do n
 ## Revision 15 — identify the source video
 
 The maintainer supplied the exact inspiration source: https://www.youtube.com/shorts/_HkDPWZQisI. Replace the unidentified-source wording with a clickable link to that Short. Use the existing private image downloader's public-consumer handoff to retain the original thumbnail and a 320 px WebP derivative; do not add another downloader or workflow to the catalog. The creator and third-party design rights are not yet independently verified. The image is a credited reference, not covered by the catalog design license. No geometry change. Revision 14 CAD and Pages review passed in CI 50464154514.
+
+## Revision 16 — reader-facing copy
+
+Write the catalog page for a woodworker encountering the tool for the first time. Explain the purpose, fitting and clamping in plain English. Give each printable part its own short description rather than repeating the assembly text. Keep the inspiration section to the original idea, the independently developed design, the source link and a concise third-party rights caveat. Keep technical dimensions and detailed acceptance conditions in the verification and change records, not in the product copy. The user-supplied Short is now linked; the original JPEG and 320 px WebP were obtained using the existing private downloader (run 50464811819). No geometry or verification changes. Verify the public copy and image link against the exact TEST publication receipt.
