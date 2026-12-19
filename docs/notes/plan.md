@@ -27,7 +27,7 @@ Current development priorities:
 
 - #559: the fixed worktop, HUB75 panel, installed MFT stock and BusPrint input changes (0212, 0214, 0216, 0217) are accepted on MAIN. The general product parameter audit is parked at maintainer request. Preserve useful user adjustments; do not change another model without a concrete product requirement. BusPrint input selection remains individually reviewable.
 
-- #10: Changes 0211, 0215 and 0218 are accepted on MAIN. Further performance work and scheduling changes are parked unless a specific release-blocking defect is demonstrated. Do not initiate additional qualification solely to measure speed.
+- #10 / Change 0221: correct presentation-only selection and TEST evidence reuse. Review #579 demonstrated unnecessary software tests and CAD work for a product description edit. Keep the existing publisher and permanent verification gates; validate exact-source reuse before acceptance. Other performance work stays parked.
 
 - #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.
 

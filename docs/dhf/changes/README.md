@@ -261,3 +261,5 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Reuse linked STEP comparisons after independent profile checks | [0218-profile-aware-reference-reuse.md](0218-profile-aware-reference-reuse.md) |
 
 | Clamp a guide rail square without screws | [0220-guide-rail-square.md](0220-guide-rail-square.md) |
+
+| Render model descriptions without repeating CAD work | [0221-presentation-only-review.md](0221-presentation-only-review.md) |
