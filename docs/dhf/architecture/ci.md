@@ -1,16 +1,10 @@
 # CI and GitHub Actions
 
-Start with [Repository and CI Architecture](../site/content/architecture.md) for the architecture, flowcharts, selection decisions, rationale and implementation/test map. This manual explains operation, local commands and evidence details.
+Start with [Repository and CI Architecture](../../../site/content/architecture.md) for the architecture, flowcharts, selection decisions, rationale and implementation/test map. This manual explains operation, local commands and evidence details.
 
 Root `ci.yml` defines branch roles, toolchain pins and execution settings. Root `build.yml` selects work for a matching branch; model-local `ci.yml` defines the model sources, variants, dependencies and verification groups. The same build pipeline serves CI and local use.
 
-The temporary reduced-catalog freeze ended with Change 0111 after complete
-catalog qualification. Promotion #385 restored the trusted MAIN renderer
-and ordinary stable build publication. Change 0115 restores automatic Pages
-dispatch for successful ordinary permanent builds. Changes 0194–0195 replace
-centralized rendering and rolling TEST with branch-local static packages and
-a MAIN-only publisher. MAIN accepted the new route in #513 and the delivery
-repair in #522. EXP retains its independent renderer.
+MAIN, DEV and EXP render their own static scopes. TEST previews are independent per DEV pull request. Only the trusted MAIN publisher installs authorized packages.
 
 ## Workflow responsibilities
 
@@ -22,7 +16,7 @@ The YAML files bootstrap the existing module that owns the policy. Keep GitHub e
 | ci.yml / pages-review | Explicit same-repository TEST request; exact attempt's CAD output | Static TEST package; read-only | pages, build preview evidence |
 | ci.yml / build | Permanent branch push or ordinary dispatch; exact source and previous ordinary evidence | Matching build scope and Pages dispatch; contents/actions write | ci, build |
 | ci.yml / schedule-qualification | Ordinary DEV event; exact event SHA | Independent impacted qualification dispatch; actions write | ci orchestration |
-| ci.yml / qualification | DEV qualification request; exact source and scope | Immutable independent evidence; read-only | ci, build |
+| ci.yml / catalog-qualification | DEV qualification request; exact source and scope | Immutable independent evidence; read-only | ci, build |
 | pages.yml / verify (pages) | Site PR; candidate renderer and matching durable scope or TEST route | Read-only Pages tests and preview | pages, ci route |
 | pages.yml / render | MAIN, DEV or EXP dispatch; exact lane renderer and matching build plan | Static package; read-only | pages |
 | pages.yml / notify-publisher | Successful permanent render | Exact run, attempt and renderer dispatch to MAIN; actions write only | GitHub event transport |
@@ -158,7 +152,7 @@ The workflow has read-only repository permissions. It never writes
 
 After the production workflow reaches MAIN, open **Actions → Release CAD model → Run workflow** on branch `main`. Enter the model owner ID and numeric version, and select the confirmation checkbox. The read-only job validates the exact MAIN source and generated files. The separate write job rechecks the same pair and appends the immutable package to `release/models/<owner>/<version>/`. The first accepted request creates the generated branch. The run summary links to the exact release commit. An identical request is a no-op; a changed package at an existing version is refused.
 
-The repository owner must choose the model and version. Do not release a model on an ordinary build or promotion. The model and software license scopes are described in [LICENSE.md](../LICENSE.md). Existing packages are never modified to apply a later license notice.
+The repository owner must choose the model and version. Do not release a model on an ordinary build or promotion. The model and software license scopes are described in [LICENSE.md](../../../LICENSE.md). Existing packages are never modified to apply a later license notice.
 
 ## Local verification
 

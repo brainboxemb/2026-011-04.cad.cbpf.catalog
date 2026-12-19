@@ -80,7 +80,7 @@ watch: [site/**]
             "modules/pages/src/cad_model_pages/scope_publish.py",
             "modules/pages/tests/test_scope_git.py",
             "modules/pages/tests/test_scope_publish.py",
-            "site/content/architecture.md", "docs/ci.md", "docs/notes/plan.md",
+            "site/content/architecture.md", "docs/dhf/architecture/ci.md", "docs/notes/plan.md",
         )
         for path in paths:
             self.write(path, "old")
