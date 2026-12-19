@@ -51,13 +51,13 @@ Retain independent lifecycle cleanup. The Pages-only promotion still rebuilt 82 
 
 ## Evidence
 
-Before: 50277069167; deployments 50277142417 cancelled and 50277153490 passed. Candidate 50278678821. DEV 50284888764 / 50284944926; MAIN promotion 50286960681 (300.39 s CAD); permanent MAIN 50288079020 (175.79 s CAD). Live TEST 50289403647; publisher 50289611173; deployment 50289683877. Combined commit `0ff0c577c75284e2374600fe9e908cc5343a5975`.
+Before: [50277069167](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50277069167); deployments [50277142417](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50277142417) cancelled and [50277153490](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50277153490) passed. Candidate [50278678821](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50278678821). DEV [50284888764](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50284888764) / [50284944926](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50284944926); MAIN promotion [50286960681](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50286960681) (300.39 s CAD); permanent MAIN [50288079020](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50288079020) (175.79 s CAD). Live TEST [50289403647](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50289403647); publisher [50289611173](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50289611173); deployment [50289683877](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50289683877). Combined commit `0ff0c577c75284e2374600fe9e908cc5343a5975`.
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0213-atomic-test-publication.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Requirements
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -70,13 +70,13 @@ Before: 50277069167; deployments 50277142417 cancelled and 50277153490 passed. C
 | R7 | Record live commit count, deployment count and timings on a TEST review after MAIN acceptance. |
 
 
-## Out of scope
+### Out of scope
 
 No new workflow, artifact format, publisher, CAD code, source branch rule
 or verification limit. Do not remove lifecycle notifications.
 
 
-## Verification
+### Verification
 
 | Covers | Method | Expected result |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ or verification limit. Do not remove lifecycle notifications.
 | R7 | Normal DEV and MAIN acceptance, then exact TEST receipt and Git parent/deployment review | One package/index commit; timing reported without guaranteed reduction |
 
 
-## Risks and rollback
+### Risks and rollback
 
 Malformed unrelated review metadata will now block both updates.
 This deliberately avoids publishing a partial result. Periodic repair

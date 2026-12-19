@@ -49,13 +49,13 @@ Retain the filtered proof retrieval and measure publication as part of the end-t
 
 ## Evidence
 
-DEV #548: 137 Pages tests; revision `817d6e96973021e77a83c81b9f8e920e36db098a`. MAIN #549: 50126480929 (738 tests, 82 full cases); ordinary MAIN 50144664929. Before/after writer 50124247724 / 50145911446. MAIN source `72e7d8c4af9ca222c492cb8e565237c7a85ae764`; build `5bfcbb23655590a7876a02f28ba26f01c24ad72f`; website `9b0b50cb5be2fbf42f2556ff526d16b155bdbfb7`.
+DEV #548: 137 Pages tests; revision `817d6e96973021e77a83c81b9f8e920e36db098a`. MAIN #549: [50126480929](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50126480929) (738 tests, 82 full cases); ordinary MAIN [50144664929](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50144664929). Before/after writer [50124247724](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50124247724) / [50145911446](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50145911446). MAIN source `72e7d8c4af9ca222c492cb8e565237c7a85ae764`; build `5bfcbb23655590a7876a02f28ba26f01c24ad72f`; website `9b0b50cb5be2fbf42f2556ff526d16b155bdbfb7`.
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0208-pages-build-proof-filter.md) preserves the complete historical evidence and chronology. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Proposed contract
+### Proposed contract
 
 Keep the existing shared fetch helper, with an explicit optional blob filter. Use the filter only for the build history; do not make that branch shallow. Explicitly disable filtering for Pages and renderer retrieval, because Git remembers the partial-clone filter on the remote. Preserve exact SHA and ref checks, the ancestor relation, the scope tree identity comparison and SHA-256 verification of the actual plan. Fetch a missing plan blob on demand through Git's promisor remote; a failed fetch or invalid proof must stop publication. Servers that ignore filtering retain the complete-history transfer; log the Git warning rather than reporting a guaranteed filtered transfer.
 
@@ -68,7 +68,7 @@ Keep the existing shared fetch helper, with an explicit optional blob filter. Us
 | R5: log requested mode, revision and timing; distinguish unsupported filter | Run real Git fixture with filter disabled; full fallback must remain correct. Measure live MAIN after acceptance. |
 
 
-## Boundaries
+### Boundaries
 
 No model or toolchain change, new public release, separate publication path,
 source branch reset, or reduction in proof. Candidate workflow remains read-only.

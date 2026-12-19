@@ -43,13 +43,13 @@ Observe a naturally occurring eligible Pages-only promotion, verify exact earlie
 
 ## Evidence
 
-Candidate 50291066212; Pages 50291066134. DEV `e1dc94999715b57d8dfcfbb730d3e076df344ecb`; ordinary 50292540507, independent 50292564477. Promotion 50293587480; MAIN `6b0b681fa064364f7f96224531fd2ce58c1c0bf6`, permanent 50294247258; renderer/writer/deploy 50294929180 / 50295040466 / 50295108733.
+Candidate [50291066212](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50291066212); Pages [50291066134](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50291066134). DEV `e1dc94999715b57d8dfcfbb730d3e076df344ecb`; ordinary [50292540507](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50292540507), independent [50292564477](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50292564477). Promotion [50293587480](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50293587480); MAIN `6b0b681fa064364f7f96224531fd2ce58c1c0bf6`, permanent [50294247258](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50294247258); renderer/writer/deploy [50294929180](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50294929180) / [50295040466](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295040466) / [50295108733](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50295108733).
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0215-pages-only-proof-reuse.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Requirements
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -61,7 +61,7 @@ Candidate 50291066212; Pages 50291066134. DEV `e1dc94999715b57d8dfcfbb730d3e076d
 | R6 | Reproduce the actual #564 changed path set in real Git fixtures and test positive and negative impact decisions. Run the existing full CI and promotion tests before integration. |
 
 
-## Out of scope
+### Out of scope
 
 No new workflow, verification profile, receipt format, artifact
 retention rule or reduction of CAD tolerances. No generic exemption
@@ -71,7 +71,7 @@ No claim of a measured production saving until a later eligible
 Pages-only promotion has been observed.
 
 
-## Verification
+### Verification
 
 | Covers | Method | Expected result |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Pages-only promotion has been observed.
 | R6 | Full candidate CI; normal DEV and MAIN acceptance | All software tests and all 82 CAD cases pass for this CI module change |
 
 
-## Risks and rollback
+### Risks and rollback
 
 A path not known to the input comparison continues to require the
 full gate. A missing, dirty or unexpected configuration cannot

@@ -42,13 +42,13 @@ Evaluate selective environment retrieval in Change 0210. Measure fetch plus chec
 
 ## Evidence
 
-Candidate 50145830710 (344 tests); DEV #551, ordinary 50146535964 (82 baseline, 166.60/189.53 s CAD/pipeline), independent 50146558230 (82 full, 421.58/437.51 s). MAIN #552, promotion 50237169405, permanent 50239260167 (82 baseline, 130.55/142.58 s). MAIN Pages 50239810143 / 50239928451 / 50239985517.
+Candidate [50145830710](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50145830710) (344 tests); DEV #551, ordinary [50146535964](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50146535964) (82 baseline, 166.60/189.53 s CAD/pipeline), independent [50146558230](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50146558230) (82 full, 421.58/437.51 s). MAIN #552, promotion [50237169405](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50237169405), permanent [50239260167](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50239260167) (82 baseline, 130.55/142.58 s). MAIN Pages [50239810143](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50239810143) / [50239928451](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50239928451) / [50239985517](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50239985517).
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0209-build-writer-tip-checkout.md) preserves the complete historical evidence and chronology. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Proposed contract
+### Proposed contract
 
 Keep the existing publication worktree and scope-update operations. Fetch only
 the current generated tip at depth 1, no tags, no submodule recursion, with an

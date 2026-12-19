@@ -54,7 +54,7 @@ Confirm any additional useful fabrication inputs with the maintainer. Do not ext
 
 ## Evidence
 
-Candidate 50326083605; ordinary DEV 50327888896, independent 50327963407. DEV `7ac95eb2da60f73fba0681dadd5f3b335e7935e3`. MAIN promotion 50328663381 (760 tests, 82 full; 244.36 s CAD); permanent 50329955761 (82 baseline; 120.13 s CAD). MAIN `bf16ba5060e3e0044789b5d3d56f5a64f78db484`; renderer/writer 50330734210 / 50330863631.
+Candidate [50326083605](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50326083605); ordinary DEV [50327888896](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50327888896), independent [50327963407](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50327963407). DEV `7ac95eb2da60f73fba0681dadd5f3b335e7935e3`. MAIN promotion [50328663381](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50328663381) (760 tests, 82 full; 244.36 s CAD); permanent [50329955761](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50329955761) (82 baseline; 120.13 s CAD). MAIN `bf16ba5060e3e0044789b5d3d56f5a64f78db484`; renderer/writer [50330734210](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50330734210) / [50330863631](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50330863631).
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0217-busprint-product-inputs.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
 

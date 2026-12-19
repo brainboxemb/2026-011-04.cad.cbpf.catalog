@@ -50,13 +50,13 @@ Retain useful wood thickness, cabinet depth, side-panel depth and rail length ad
 
 ## Evidence
 
-Candidate #560: 50252934510 (350 build, 220 CI tests; 82 cases). Ordinary DEV 50277840800; independent 50277865689; promotion #563 50280395121; permanent MAIN 50283791143; MAIN Pages 50284441572 / 50284587033 / 50284653475. DEV `38bc46e18e8f2ceb599feea11ed5aa7be1a9458a`; MAIN `c0c353e5e56b5676605fec5fa498a8c9ff11bf13`.
+Candidate #560: [50252934510](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50252934510) (350 build, 220 CI tests; 82 cases). Ordinary DEV [50277840800](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50277840800); independent [50277865689](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50277865689); promotion #563 [50280395121](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50280395121); permanent MAIN [50283791143](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50283791143); MAIN Pages [50284441572](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50284441572) / [50284587033](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50284587033) / [50284653475](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50284653475). DEV `38bc46e18e8f2ceb599feea11ed5aa7be1a9458a`; MAIN `c0c353e5e56b5676605fec5fa498a8c9ff11bf13`.
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0212-fixed-product-verification.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Requirements
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -68,7 +68,7 @@ Candidate #560: 50252934510 (350 build, 220 CI tests; 82 cases). Ordinary DEV 50
 | R6 | Record the actual transaction count and timing without treating summed worker durations as wall-clock gains. |
 
 
-## Out of scope
+### Out of scope
 
 No removal of useful cabinet inputs, assembly-level thickness edits or
 rail length thresholds in this pilot. No changed product geometry, dimensional
@@ -76,7 +76,7 @@ limits, pin, scheduler, workers, CI gates, historical reference or new test
 framework. Physical saw clearance remains unverified.
 
 
-## Verification
+### Verification
 
 | Covers | Method | Expected result |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ framework. Physical saw clearance remains unverified.
 | R6 | Exact candidate and permanent performance reports | Worktop transactions 8 → 0; actual elapsed time recorded separately |
 
 
-## Risks and rollback
+### Risks and rollback
 
 Automatic root parameter binding may differ from the documented expectation.
 The explicit empty parameter contract detects any published input. Do not hide

@@ -43,13 +43,13 @@ Address the 25.08 s build-history transfer in Change 0208. Retain the exact sour
 
 ## Evidence
 
-MAIN promotion #546: 50121501842 (734 tests, 82 full cases). Ordinary MAIN: 50123062112 (82 baseline; 187.64 s CAD / 200.08 s pipeline). Renderer 50124108967; trusted publication 50124247724; lifecycle 50126428688; competing writer 50126357090. MAIN `85fee665e6ba4045e8ad6e5562a336f22c6fbfc4`.
+MAIN promotion #546: [50121501842](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50121501842) (734 tests, 82 full cases). Ordinary MAIN: [50123062112](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50123062112) (82 baseline; 187.64 s CAD / 200.08 s pipeline). Renderer [50124108967](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50124108967); trusted publication [50124247724](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50124247724); lifecycle [50126428688](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50126428688); competing writer [50126357090](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50126357090). MAIN `85fee665e6ba4045e8ad6e5562a336f22c6fbfc4`.
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0207-pages-writer-tip-checkout.md) preserves the complete historical evidence and chronology. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Requirements and independent verification
+### Requirements and independent verification
 
 | ID | Requirement | Independent check |
 | --- | --- | --- |
@@ -60,14 +60,14 @@ MAIN promotion #546: 50121501842 (734 tests, 82 full cases). Ordinary MAIN: 5012
 | R5 | Measure Git retrieval and report performance without claiming an unmeasured improvement. | Compare live fetch-stage timings after trusted MAIN integration; use controlled identical-tip diagnostics where possible. |
 
 
-## Out of scope
+### Out of scope
 
 No new publication architecture, partial clone, source/build ancestry change,
 CAD model change, dependency pin change or release operation. Do not execute
 candidate code with trusted live writer privileges. No source branch force push.
 
 
-## Risks and rollback
+### Risks and rollback
 
 A shallow generated branch must not truncate required source/build ancestry.
 Keep those fetches unchanged and fail on incomplete proof. A normal push must

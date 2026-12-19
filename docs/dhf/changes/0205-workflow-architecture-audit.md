@@ -43,13 +43,13 @@ Address the trusted publisher separately in Changes 0207 and 0208. Review broad 
 
 ## Evidence
 
-Original all-refs run 50003400795; successful TEST 50010601637; failed-generation trial 50113552836; trusted stale-preview publication 50113852189. Unchanged CAD subtree `590da893ff29e19e25e6c24c61c9ef4df189d907`. The [i006 final review](../history/reviews/i006-workflow-architecture.md) records accepted revisions, all permanent run IDs and scope isolation.
+Original all-refs run [50003400795](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50003400795); successful TEST [50010601637](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50010601637); failed-generation trial [50113552836](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50113552836); trusted stale-preview publication [50113852189](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50113852189). Unchanged CAD subtree `590da893ff29e19e25e6c24c61c9ef4df189d907`. The [i006 final review](../history/reviews/i006-workflow-architecture.md) records accepted revisions, all permanent run IDs and scope isolation.
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0205-workflow-architecture-audit.md) preserves the complete historical evidence and chronology. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Requirements and verification
+### Requirements and verification
 
 | ID | Requirement | Independent check |
 | --- | --- | --- |
@@ -61,11 +61,11 @@ Original all-refs run 50003400795; successful TEST 50010601637; failed-generatio
 | R6 | Preserve independent renderers, trusted MAIN publication, exact evidence, and separate model verification. | Existing module tests, exact-head candidate, ordinary and independent DEV gates, MAIN promotion and live scope isolation. |
 
 
-## Out of scope
+### Out of scope
 
 CAD geometry, toolchain pins, new publication architecture, and bypassing accepted checks. Do not mix this change into MFT review #537. No merge of EXP into DEV.
 
 
-## Risks and rollback
+### Risks and rollback
 
 A shallow checkout alone makes Git path history incomplete. Fail before publishing if the required source ancestry cannot be restored. Keep read-only rendering separate from the trusted writer and retain all source identity checks. Revert via normal merge policy if any output or gate changes. The CI module watches ci.yml with full impact, so permanent verification must still run; the first PR can test just CI and Pages without unrelated CAD models.

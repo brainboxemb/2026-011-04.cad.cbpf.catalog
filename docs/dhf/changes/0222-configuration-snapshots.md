@@ -48,13 +48,13 @@ Confirm actual image composition and configuration evidence, and resolve MAIN pr
 
 ## Evidence
 
-Candidate #584: 50459745728 and final 50463477034. Live trial 50459786638, source `567699dfa94f8ce9419baeb8763126dacce3be73`. DEV merge `df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1`; ordinary 50465230049, independent 50465242820, Pages 50465654740.
+Candidate #584: [50459745728](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50459745728) and final [50463477034](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50463477034). Live trial [50459786638](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50459786638), source `567699dfa94f8ce9419baeb8763126dacce3be73`. DEV merge `df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1`; ordinary [50465230049](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50465230049), independent [50465242820](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50465242820), Pages [50465654740](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50465654740).
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0222-configuration-snapshots.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Requirements and verification
+### Requirements and verification
 
 | ID | Requirement | Test and expected result |
 | --- | --- | --- |
@@ -65,11 +65,11 @@ Candidate #584: 50459745728 and final 50463477034. Live trial 50459786638, sourc
 | R5 | Remove the redundant public open-position target from the guide rail square. | Three CAD targets remain: one assembly and two printable parts. Open and closed configuration images appear on the assembly page. Verify the saved document and edited states. |
 
 
-## Out of scope
+### Out of scope
 
 Separate camera-only rendering, changes to CAD geometry, new workflow, or a new configuration mechanism. Do not publish the prototype on permanent lanes.
 
 
-## Risks and rollback
+### Risks and rollback
 
 Capturing the wrong active row would misrepresent the product. Require an initial matching configuration and confirm activation and restoration. Never save the temporary state. Revert the infrastructure and consumer changes together if the actual saved configuration or image is incorrect.

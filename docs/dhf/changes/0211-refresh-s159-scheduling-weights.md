@@ -49,13 +49,13 @@ Retain the measured file until the architecture audit identifies a reason to cha
 
 ## Evidence
 
-Before: 50242431319 baseline, 50242487602 full. Candidate: 50249901001. After: 50251670598 baseline, 50251706605 full. Later 0212: 50277865689; promotion 50280395121; permanent MAIN 50283791143. Later 0218: 50336269801; 0222: 50465242820. Input DEV `1341da245b5c2eb937365f9e5de445c79d5ff0b5`; accepted DEV `7590a396d82e98548ee1abc05e690a269634ece5`; weight blob `a4fda4131ad3360b2d251adb7c0572e1f262525e`.
+Before: [50242431319](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50242431319) baseline, [50242487602](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50242487602) full. Candidate: [50249901001](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50249901001). After: [50251670598](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50251670598) baseline, [50251706605](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50251706605) full. Later 0212: [50277865689](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50277865689); promotion [50280395121](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50280395121); permanent MAIN [50283791143](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50283791143). Later 0218: [50336269801](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50336269801); 0222: [50465242820](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50465242820). Input DEV `1341da245b5c2eb937365f9e5de445c79d5ff0b5`; accepted DEV `7590a396d82e98548ee1abc05e690a269634ece5`; weight blob `a4fda4131ad3360b2d251adb7c0572e1f262525e`.
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0211-refresh-s159-scheduling-weights.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Requirements
+### Requirements
 
 | ID | Requirement |
 | --- | --- |
@@ -66,14 +66,14 @@ Before: 50242431319 baseline, 50242487602 full. Candidate: 50249901001. After: 5
 | R5 | Measure actual worker balance in ordinary DEV, independent full DEV and normal MAIN acceptance; distinguish replay estimates and differing runners from controlled measurements. |
 
 
-## Out of scope
+### Out of scope
 
 No new scheduler, worker count, CAD model, toolchain, test-selection rule,
 verification limit, publisher or workflow. Do not remove private
 qualification cases. No guaranteed performance target.
 
 
-## Verification
+### Verification
 
 | Covers | Method | Expected result |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ qualification cases. No guaranteed performance target.
 | R5 | Permanent ordinary DEV and independent full DEV; normal MAIN promotion and build | All gates pass; report actual worker balance and pipeline times |
 
 
-## Risks and rollback
+### Risks and rollback
 
 Measurements can become stale as the catalog and toolchain evolve.
 A more balanced replay does not guarantee a faster live batch.

@@ -48,13 +48,13 @@ Profile remaining expensive work separately, including Detailed display assembly
 
 ## Evidence
 
-Candidate 50328918657 (354 build tests, 82 full). Ordinary DEV 50336252621; independent DEV 50336269801; promotion 50339321394; permanent MAIN 50340349331. DEV `001036468dafdfe8b889c8f97b770cac51ccdce8`; MAIN `3aed623954df7633bd52737d478df59efd53d81e`; MAIN renderer/writer 50341305177 / 50341506660.
+Candidate [50328918657](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50328918657) (354 build tests, 82 full). Ordinary DEV [50336252621](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50336252621); independent DEV [50336269801](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50336269801); promotion [50339321394](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50339321394); permanent MAIN [50340349331](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50340349331). DEV `001036468dafdfe8b889c8f97b770cac51ccdce8`; MAIN `3aed623954df7633bd52737d478df59efd53d81e`; MAIN renderer/writer [50341305177](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50341305177) / [50341506660](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50341506660).
 
 [Original change record](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/1c9533dbff5f8bdc0cb7a7a1b399a62d08af173e/docs/dhf/changes/0218-profile-aware-reference-reuse.md) preserves complete historical chronology and detailed evidence. No historical tests were rerun.
 
 ## Original acceptance contract
 
-## Requirements and verification
+### Requirements and verification
 
 | ID | Requirement | Method and expected result |
 | --- | --- | --- |
@@ -64,13 +64,13 @@ Candidate 50328918657 (354 build tests, 82 full). Ordinary DEV 50336252621; inde
 | R4 | Retain complete candidate and permanent evidence. | All 82 full cases, ordinary DEV, independent DEV, promotion and permanent MAIN gates pass. Inspect the reference reports and record the actual comparison counts. |
 
 
-## Out of scope
+### Out of scope
 
 No CAD construction, model contracts, exposed inputs, sampling spacing,
 tolerances, profile definitions, scheduling or SolidCraft changes.
 
 
-## Risks and rollback
+### Risks and rollback
 
 Reusing a comparison without complete evidence could hide a geometric
 difference. Preserve the one-to-one and representative bounds and direct
