@@ -25,9 +25,9 @@ Current development priorities:
 
 - #559: the fixed worktop, HUB75 panel, installed MFT stock and BusPrint input changes (0212, 0214, 0216, 0217) are accepted on MAIN. The general product parameter audit is parked at maintainer request. Preserve useful user adjustments; do not change another model without a concrete product requirement. BusPrint input selection remains individually reviewable.
 
-- #10 / Change 0221: correct presentation-only selection and TEST evidence reuse. Review #579 demonstrated unnecessary software tests and CAD work for a product description edit. Keep the existing publisher and permanent verification gates; validate exact-source reuse before acceptance. Other performance work stays parked.
+- #10: Change 0221 is integrated on DEV and MAIN; the live Star Knob review avoided repeated CAD and software tests (91 s to 41 s CI). The complete overall performance objective remains open. Review functional impact selection and equivalent full-catalog benchmarks. The latest full DEV sample (50465242820) took 399.61 s CAD, 413.00 s pipeline and 492 s workflow elapsed; the same revision's baseline took 171.74 s CAD. See Changes 0211, 0218, 0221 and 0222.
 
-- #577 / Change 0222: show open and closed configurations of the guide rail square on one assembly page. Extend the existing snapshot adapter and verify restoration before permanent integration.
+- #577 / Changes 0220 and 0222: named configuration images are implemented and accepted on DEV; MAIN promotion of infrastructure remains to be confirmed. Guide Rail Square PR #579 remains a draft review. Its latest three-target CAD build and TEST publication passed; reconcile the DEV conflict, finish the requested end-side chamfers and review code and image composition. Physical fit remains untested; no permanent activation.
 
 - #535 / Change 0204: review the updated wooden MFT fence and finished lateral T-stops in #537. All nine CAD targets and TEST publication passed; visual acceptance and physical clearance remain open. No geometry change or integration implied by i006.
 
