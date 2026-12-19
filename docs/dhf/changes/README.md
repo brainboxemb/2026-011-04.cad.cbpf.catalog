@@ -4,6 +4,15 @@ Read the mandatory [change-report authoring skill](../../../.agents/skills/chang
 
 Every substantive change starts with a uniquely numbered NNNN-topic.md record: objective, scope and non-scope, requirements/design impact, dependencies, ordered implementation and verification checkpoints, SMART acceptance criteria, status and actual evidence. Link PRs and issues. Never reuse numbers. New records are prospective; 0001–0013 are retrospective inventory IDs, assigned alphabetically, not historical sequence. The initial inventory preserved the original records byte-identically. The current canonical records are retrospective engineering reviews; the [immutable original inventory](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/c3e95a6ad453bf5a9f3161b463570ffb0b4f93b3/docs/dhf/changes) retains the original 0001–0013 files byte-for-byte, and each review links its original blob. Legacy paths still link to the canonical records.
 
+
+## Retrospective inventory check — 19 December 2026
+
+The DEV snapshot at `cd0f04c96a33e927369214d13a12b5cd29143f0e` contains 206 numbered Change files. Comparing the complete file inventory with the merged documentation PR file lists (#585 and #588–#605) gives 206 unique corrected files, zero missing and zero extra entries. Every numbered DEV file has one local link in this index; all 206 links resolve to files in the DEV tree. The separate immutable EXP record 0116 is not counted as a DEV file. Reserved numbers and branch-only proposals are not treated as missing DEV documents.
+
+The [delivery review index](../history/reviews/README.md) contains 56 reviewed or reconstructed records after #606. The historical identifier Step0044 occurs twice; both records remain distinct through their original Change numbers. This check establishes documentation inventory coverage, not an independent rerun or audit of every historic CAD result. Original requirements and detailed evidence remain accessible through the immutable links in the reviews; where an appendix is not repeated, the original record remains authoritative.
+
+The live [repository plan](../../notes/plan.md) tracks remaining work. Closed implementation tasks must not be presented as pending solely because the original proposal is retained.
+
 | Original record | Canonical record |
 | --- | --- |
 | issue-10-independent-profile-verification.md | [0001-independent-profile-verification.md](0001-independent-profile-verification.md) |

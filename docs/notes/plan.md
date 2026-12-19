@@ -6,8 +6,7 @@ and exact CI/PR records remain the source of acceptance evidence.
 
 ## Delivery boundary
 
-
-Infrastructure redesign i004 (#177) is accepted on DEV in #232 ([review](../dhf/history/reviews/i004-ci-build-pages.md), Changes 0020/0039).
+Infrastructure redesign i004 (#177) is accepted on DEV in #232 ([review](../dhf/history/reviews/i004-ci-build-pages.md), Change 0039).
 The temporary reduced inventory (#178, Change 0021) ended with Change 0111.
 All 33 owners / 52 cases passed exact full qualification in #377 and #379.
 The complete inventory and ordinary DEV build publication are restored.
@@ -20,6 +19,8 @@ The accepted S128 qualification and owner reviews are recorded in the
 Continue the source-first #133 review using the mandatory Forge model-authoring
 skill and four distinct aspects: geometry, idiomatic public CBPF construction,
 readable source ownership/documentation, and independent efficient verification.
+
+The historical documentation correction is complete for the 206 numbered DEV Change files and the 56 delivery review records inventoried on 19 December 2026. See the [change index](../dhf/changes/README.md) and [review index](../dhf/history/reviews/README.md). Historical diagnostics and draft-only branches are not promoted or newly qualified by this correction.
 
 Current development priorities:
 
@@ -35,43 +36,27 @@ Current development priorities:
 
 - #492: concise model descriptions and model-local license labels are published on DEV and MAIN (Change 0199). The release mechanism and repository license policy are accepted on MAIN. The first production model and version require an owner decision. Audit its third-party provenance before release.
 
-- #455 / Change 0177: open the transverse guide entry towards the wood, retain jaws with lower stop lips, and verify inward insertion before mounting on the slat.
+- #455 / Changes 0170, 0174 and 0177: all three comparison stages are accepted WIP on DEV (#476/#482/#487). The owner is now parked (0179/0180). Do not resume until the owner requests it. Final rounds, continuous rounded insertion, combined-motion retention, longitudinal letter lock, physical fit and strength remain unproved; preserve the verified top-guide and side-guide comparison history.
 
-- #485 / Change 0176: design a standalone straight rail support under the right extension; preserve the undecided plank joint and existing left corners. Review geometry before assembly integration.
+- #485 / Change 0176: straight right-extension supports accepted on DEV in #486. Confirm the final plank joint, hardware edge distance, printed fit and load behavior before manufacturing.
 
-- #483 / Change 0175: close the MFT corner bracket for flat PETG printing. Retain the rail interfaces and provide 45-degree fastener access roofs. Qualify the bracket and both consuming assemblies; review TEST and physical slicer fit.
+- #483 / Change 0175: closed corner CAD accepted in #484 with existing interfaces and 45-degree access roofs. Actual slicer/support-free PETG printing, hardware fit and strength remain open.
 
-- #455 / Change 0174: verify straight vertical bridge insertion with stationary rails; check conditional retention by the acrylic and jaws. Keep the two other clamp variants unchanged. Review TEST before DEV integration.
-
-- #455 / Change 0170: retain top and longitudinal side guides; add a transverse YZ-profile side guide for comparison on TEST. Verify all three variants; no permanent integration requested.
-
-- #455 / Step0047 / Change 0168: accepted historical WIP delivery on DEV and MAIN; see [review](../dhf/history/reviews/step0047-acrylic-letter-clamp.md). Subsequently parked (0179/0180). Actual fit, final rounds, side-guide alternatives and retention remain open; no activation without an owner decision.
-
-- #468 / Change 0169: Bus Print title repair accepted on DEV in #474 and MAIN promotion #472. Retain the readable-title checks. The publication repair is part of the [Step0048 review](../dhf/history/reviews/step0048-busprint-mount.md).
+- #455 / Step0047: the original top-guide WIP delivery and later parking are recorded in the [review](../dhf/history/reviews/step0047-acrylic-letter-clamp.md). No reactivation without an owner decision.
 
 - #467 / Step0048 / Change 0166: seven-target WIP source accepted in #470; permanent title checks recovered in #474 and promotion #472. See [review](../dhf/history/reviews/step0048-busprint-mount.md). Review provisional DejaVu Sans Bold lettering, runtime #54, original reference collisions and 0.1 mm clamp-seat difference. Preserve the approved symmetric crop and original source; product parameter changes are separate (0217).
 
-- #468 / Change 0167: remove Built and TEST badges from model cards; retain Family for multi-variant models. Show CAD generation as green, red or grey, separate from verification and design classification. Use regular MAIN renderer promotion.
+- #468 / Changes 0164, 0167 and 0169: classification, generation indicators and readable-title repair were integrated in MAIN #472. Do not repeat implementation or promotion as unfinished work. Update provisional design classifications only from actual owner evidence; do not infer realization from successful CAD generation.
 
-- #468 / Change 0164: DEV accepted via #469; all 56 ordinary and independent DEV cases passed. The published DEV scope has the new metadata but still uses the older MAIN renderer. Complete the normal MAIN promotion and verify displayed labels on cards and model pages. Initial status assignments remain provisional except explicit WIP; all 34 owners start at Low maturity. No CAD or CI policy changes.
-
-- #133 / Change 0163: complete the approved ten-class Stepdown refactor, keeping geometry, parameters, references and all existing checks unchanged. Full affected-owner and dependent assembly checks before DEV integration.
+- #133 / Change 0163: the approved ten-class Stepdown refactor is accepted in #466 and MAIN #472. Continue only remaining owner-specific source review; preserve meaningful physical construction and independent tests.
 
 - #437 / Step0046 / Change 0148: owner-accepted Standard and Luxury delivered via #464 on DEV; see [review](../dhf/history/reviews/step0046-star-knob.md). The Luxury-only limit reflects the approved small blend difference. Retain the independent volume reference, upstream capability requests and unproved Luxury saved edits.
 
-- #433 / Change 0147: adopt accepted CBPF S146 for one finished clamp slot, one applied linear pattern and two feature mirrors. Verify the actual worktop and assembly first; then qualify all catalog cases before integrating the changed dependency. No MAIN promotion requested.
-
-- #444 / Changes 0151 and 0158: installed through #445 and #450. Two Star Knob reviews published automatically using one selected CAD model. The second adds an orthographic side view without changing geometry. Actual end-to-end times 134 s and 130 s; no manual publication and no other CAD builds. Keep the 60 s target open as a performance goal, not a correctness waiver.
-
 - #439 / i005 / Changes 0149–0158: accepted on MAIN; see [review](../dhf/history/reviews/i005-test-publication.md). The manual route was superseded by automatic publication. The 60 s goal was missed; additional MAIN build reuse remains deferred. Measure equivalent review delivery overhead under #10.
 
-- #431 / Change 0146: maintainer-approved central cross omission; 46 bores, eight slots, one positioned revolve and start-aligned pattern. Historical STEP and independent 51-hole profile retained; corrected geometry verified analytically. MAIN promotion #430 suspended until full corrected DEV acceptance.
-
-- #415 / Step0045: closed after reference holes, mounting seats and locators were accepted on DEV (#419/#424/#428). See [review](../dhf/history/reviews/step0045-coupler-revolved-profiles.md). Same-host locator results did not establish a durable speedup; retain the independent consumer checks.
+- #431 / #433: the 46-hole correction (0146) and 1 mm finished-opening chamfers with S146 (0147) were accepted in #432/#435 and promoted in #436. Physical manufacturing evidence remains separate; retain the historical STEP and independently derived differences.
 
 - #420 / Changes 0138 and 0142: corner chamfer first and updated presentation accepted on DEV (#423/#426). Generated trace selects four edges, warning null; published DEV page matches construction. Desktop confirmation remains open.
-
-- #286 / Change 0135: integrate the selected S139 revolved dog-hole lead-in after the green Change 0134 diagnostic; accepted on DEV in #414, permanent baseline and full qualification and Pages passed. Historical STEP retained and intentional chamfer delta independently proved. Coupler revolve investigation is separate (#415).
 
 - Continue physical model development. Native assembly presentation and live snapshots are accepted on DEV (Changes 0119–0125; #45 and #40 closed). Corrected panel orientation, Basic/Detailed cabinet variants, rear views and compact multi-body verification are accepted (0126–0129). Change 0130 adds named Detailed clearance/presentation checks; permanent acceptance complete. Glazing retention #38 and rear integration #39 need actual gasket/fastening and mating plug/cable data before new physical changes; #39 contains the interface measurement checklist. Preserve independent Basic references and panel layout.
 
@@ -89,7 +74,7 @@ Separate follow-up decisions and owner-specific limitations:
 - Latch spring (#329): CBPF #138. Corner Bracket local seat (#331): CBPF #840.
 - Flex Bench Dog (#260; historical diagnostic #328 closed): rounded root changes physical geometry. Restart on fresh DEV only after approved design and full qualification. The dog-hole chamfer (#286) was accepted on DEV in #414 using S139 revolve and feature pattern; full consumer acceptance passed. Physical manufacture not claimed.
 - Bolted Flange tolerance and boundary redesign (#174): defer pending explicit agreement.
-- Remote #119 / Change 0159: add owner-local project files for current public targets. Structural validation first; actual project Run/Apply and legacy import migration remain separate acceptance gates.
+- Remote #119 / Change 0159: the 33 owner-local project descriptors covering 51 then-public targets were accepted structurally (#452/#463). Actual Run/Apply, current inventory maintenance and legacy import migration remain separate acceptance work.
 
 ## Now — standalone CBPF catalog (#1)
 
@@ -100,7 +85,7 @@ owners' `reference/` directories without changing their bytes.
 See [manual.md](../manual.md) for import paths and reference ownership;
 do not duplicate those contracts here.
 
-MAIN has merged S138 via #410; stable publication verification is pending at this checkpoint. DEV S138 permanent ordinary and regression qualification and Pages passed. S139 / SolidCraft 0.61.0 is under qualification (#411 / Change 0133) with the same inventory. EXP separately retains S121 and one active case. TEST now contains independent active PR reviews; navigate via the title-based index.
+MAIN and DEV both use CBPF S159 / SolidCraft 0.61.0 (Docker v0.3.14), as checked in their root ci.yml on 19 December 2026. EXP retains S121 / SolidCraft 0.57.0 (Docker v0.3.13) and its isolated one-case inventory. The executable configuration, not this historical note, controls the exact pin. TEST contains independent active PR reviews; navigate via the title-based index.
 Three real internal geometry variants remain (short M8 stock and two patterned HUB75 representations).
 Latch diagnostic roots and obsolete MFT diagnostic roots have been retired.
 See [migration-history.md](../migration-history.md) for exact acceptance evidence. Issue #72 remains open for
@@ -117,8 +102,10 @@ Unmerged historical PRs and issues are linked in #1.
    edit/reopen checks. Review remaining workflow complexity against
    [ci.md](../ci.md) and [verification.md](../verification.md); keep one orchestration
    architecture. No new diagnostic model roots for generic library tests.
-2. #119: adopt owner-local Remote project descriptors, retain canonical variants,
-   and qualify actual cross-owner execution. Historical drafts #128 and #129 are closed. Change 0159 uses the current schema 2 contract. Remote #203/#218/#222 track import and target execution; qualified local imports still require audit.
+2. #119: maintain the accepted owner-local Remote project descriptors and qualify
+   actual cross-owner execution. Change 0159 is integrated; Remote #203/#218/#222
+   track imports and target execution. Legacy local import migration still requires
+   audit. Do not confuse structural validation with working Run/Apply.
 3. Adopt the accepted S128-or-later APIs in affected consumers when explicitly selected; #5 applies
    semantic sheet-metal selectors and #176 adopts native diagonal mirrors without changing independent references. The previously active owners passed S128 full qualification in step0002; any later changes require normal affected-owner qualification before reactivation.
 4. Complete #72: reproduce retained references with their exact historical
