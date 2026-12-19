@@ -8,19 +8,21 @@ priority: 45
 title: Guide Rail Square
 tagline: Tool-free alignment for square cuts
 description: >
-  Position a Festool guide rail at a right angle to the edge of your workpiece
+  Designed to position a Festool/Makita-style guide rail at a right angle to your workpiece
   without measuring or marking a 90° line. Slide the square onto the end of
-  the rail and push the jaw into place. It grips the rail without screws or
-  tools. The base and jaw can be 3D printed separately.
+  the rail and push the jaw into place. The jaw is designed to grip the rail
+  without screws or tools. Adjust the main dimensions and rail slot fit to
+  suit your measurements. The base and jaw can be 3D printed separately.
 
-  This is an untested prototype. Check the fit and squareness before use,
+  Compatibility has not been tested on a physical rail. Check fit and
+  squareness before use,
   and secure the rail with its usual clamps when cutting.
 source_files: [cbpf/guide_rail_square.py]
-parameters: Jaw travel (mm), with Open and Closed configurations
+parameters: Square width, jaw width, guide spacing, rail channel position and slot width, dovetail clearance, and jaw travel (mm)
 variants:
   guide-rail-square:
     title: Guide Rail Square
-    tagline: One square, open and closed positions
+    tagline: One square, three jaw positions
     extra_views:
       title: How it works
       items:
@@ -28,11 +30,11 @@ variants:
           src: youtube-_hkdpwzqisi-w320.webp
           href: https://www.youtube.com/shorts/_HkDPWZQisI
           alt: Thumbnail of the original YouTube Short
-          caption: The original idea — watch the YouTube Short
+          caption: Original idea — USSA (@ussadesign), YouTube
         - kind: build
           src: top.png
           alt: Top view of rail square
-          caption: The square provides a 90° reference against the workpiece edge
+          caption: Closed position — slide 3 mm from the aligned mounting position
         - kind: build
           src: exploded.png
           alt: Exploded rail square
@@ -44,8 +46,9 @@ variants:
   guide-rail-square-base:
     title: Guide Rail Square Base
     tagline: The fixed reference against the workpiece
+    parameters: Square width, jaw width, guide spacing, rail channel position and slot width, and dovetail clearance (mm)
     description: >
-      The base fits into the underside channel of the Festool rail and
+      The base is designed to fit into the underside channel of the rail and
       provides the square edge that rests against the workpiece. Its
       underside is reinforced with ribs.
     extra_views:
@@ -58,9 +61,9 @@ variants:
   guide-rail-square-jaw:
     title: Guide Rail Square Sliding Jaw
     tagline: Tool-free grip on the rail
+    parameters: Square width, jaw width and guide spacing (mm)
     description: >
-      The jaw slides along two slightly angled guides, gripping the rail
-      as it moves into place. The rounded guide profiles and beveled ends
+      The jaw slides along two slightly angled guides to grip the rail. The rounded guide profiles and beveled ends
       are designed for easy fitting. Reinforcement is hidden underneath,
       leaving a flat upper surface.
     extra_views:

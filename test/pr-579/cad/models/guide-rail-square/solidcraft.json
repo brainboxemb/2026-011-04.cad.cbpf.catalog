@@ -9,6 +9,54 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "rail_channel_offset_mm",
+        "expression": 50.063,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_slot_width_mm",
+        "expression": 8.428,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "jaw_width_mm",
+        "expression": 86.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 80.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "guide_spacing_mm",
+        "expression": 38.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "dovetail_clearance_mm",
+        "expression": 0.35,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "slide_travel_mm",
         "expression": 0.0,
         "unit": "mm"
@@ -34,14 +82,14 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 190.0,
-        "width": 80.0,
+        "length": "((((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 39.781 mm) - (0.09299213127116851 mm - jaw_width_mm))",
+        "width": "width_mm",
         "height": 12.0,
         "operation": "new",
-        "corner": [
-          -95.0,
-          -40.0,
-          0.0
+        "center": [
+          0.0,
+          0.0,
+          6.0
         ],
         "body_name": "Box"
       }
@@ -91,8 +139,8 @@
           "Box"
         ],
         "translate": [
-          5.0,
-          -40.0,
+          "(((0.09299213127116851 mm - jaw_width_mm) + (((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 39.781 mm)) / 2)",
+          "((-width_mm) / 2)",
           -12.0
         ]
       }
@@ -112,8 +160,8 @@
         "name": "ConstructionPlane1",
         "base": {
           "origin": [
-            -82.0,
-            -70.0,
+            "((((0.09299213127116851 mm - jaw_width_mm) + 4 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 13 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
             -7.0
           ],
           "x_dir": [
@@ -209,7 +257,7 @@
         "sketch": 9,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 8.0
+        "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 13 mm) - ((0.09299213127116851 mm - jaw_width_mm) + 4 mm))"
       }
     },
     {
@@ -234,7 +282,7 @@
       "params": {
         "alignment": "right",
         "reversed": false,
-        "count1": 7,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
         "spacing1": 10,
         "dir1": [
           0.0,
@@ -252,8 +300,8 @@
         "name": "ConstructionPlane2",
         "base": {
           "origin": [
-            -46.0,
-            -70.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 13 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 13 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
             -7.0
           ],
           "x_dir": [
@@ -358,7 +406,7 @@
         "sketch": 14,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 12.0
+        "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 13 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 13 mm))"
       }
     },
     {
@@ -383,7 +431,7 @@
       "params": {
         "alignment": "right",
         "reversed": false,
-        "count1": 7,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
         "spacing1": 10,
         "dir1": [
           0.0,
@@ -401,8 +449,8 @@
         "name": "ConstructionPlane3",
         "base": {
           "origin": [
-            16.0,
-            -70.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
             -7.0
           ],
           "x_dir": [
@@ -507,7 +555,7 @@
         "sketch": 19,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 60.0
+        "distance": "(((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))"
       }
     },
     {
@@ -532,7 +580,7 @@
       "params": {
         "alignment": "right",
         "reversed": false,
-        "count1": 7,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
         "spacing1": 10,
         "dir1": [
           0.0,
@@ -550,8 +598,8 @@
         "name": "ConstructionPlane4",
         "base": {
           "origin": [
-            80.5,
-            -70.0,
+            "(((((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 4.781 mm) + ((((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 39.781 mm) - 4 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
             -7.0
           ],
           "x_dir": [
@@ -656,7 +704,7 @@
         "sketch": 24,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 31.0
+        "distance": "(((((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 39.781 mm) - 4 mm) - (((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 4.781 mm))"
       }
     },
     {
@@ -681,7 +729,7 @@
       "params": {
         "alignment": "right",
         "reversed": false,
-        "count1": 7,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
         "spacing1": 10,
         "dir1": [
           0.0,
@@ -699,8 +747,8 @@
         "name": "ConstructionPlane5_1",
         "base": {
           "origin": [
-            16.0,
-            -40.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "((-width_mm) / 2)",
             -7.0
           ],
           "x_dir": [
@@ -716,8 +764,8 @@
         },
         "axis": {
           "origin": [
-            16.0,
-            -40.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "((-width_mm) / 2)",
             -7.0
           ],
           "dir": [
@@ -726,7 +774,7 @@
             1
           ]
         },
-        "angle": -50.19442890773481
+        "angle": "(-atan(((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))"
       }
     },
     {
@@ -816,7 +864,7 @@
         "sketch": 29,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 93.72299611087985
+        "distance": "((((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))) * ((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))))"
       }
     },
     {
@@ -836,8 +884,8 @@
         "name": "ConstructionPlane6_1",
         "base": {
           "origin": [
-            16.0,
-            -40.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "((-width_mm) / 2)",
             -7.0
           ],
           "x_dir": [
@@ -853,8 +901,8 @@
         },
         "axis": {
           "origin": [
-            16.0,
-            -40.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "((-width_mm) / 2)",
             -7.0
           ],
           "dir": [
@@ -863,7 +911,7 @@
             1
           ]
         },
-        "angle": 50.19442890773481
+        "angle": "atan(((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))))"
       }
     },
     {
@@ -962,7 +1010,7 @@
         "sketch": 33,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 93.72299611087985
+        "distance": "((((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))) * ((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))))"
       }
     },
     {
@@ -982,8 +1030,8 @@
         "name": "ConstructionPlane7_1",
         "base": {
           "origin": [
-            -65.0,
-            -40.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
             0.0
           ],
           "x_dir": [
@@ -999,8 +1047,8 @@
         },
         "axis": {
           "origin": [
-            -65.0,
-            -40.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
             0.0
           ],
           "dir": [
@@ -1024,19 +1072,19 @@
       "params": {
         "points": [
           [
-            -8.99,
+            "(-((6 mm + dovetail_clearance_mm) + 2.64 mm))",
             -5.4
           ],
           [
-            8.99,
+            "((-((6 mm + dovetail_clearance_mm) + 2.64 mm)) + (2 * ((6 mm + dovetail_clearance_mm) + 2.64 mm)))",
             -5.4
           ],
           [
-            6.35,
+            "(6 mm + dovetail_clearance_mm)",
             -1
           ],
           [
-            6.35,
+            "(6 mm + dovetail_clearance_mm)",
             -0.5
           ]
         ],
@@ -1047,15 +1095,15 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          6.35,
+          "(6 mm + dovetail_clearance_mm)",
           -0.5
         ],
         "end": [
-          6.85,
+          "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
           0
         ],
         "through": [
-          6.496446609406726,
+          "(((6 mm + dovetail_clearance_mm) + 0.5 mm) - 0.35355339059327373 mm)",
           -0.14644660940672627
         ],
         "connect": true
@@ -1066,19 +1114,19 @@
       "params": {
         "points": [
           [
-            6.85,
+            "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
             0
           ],
           [
-            6.85,
+            "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
             1
           ],
           [
-            -6.85,
+            "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
             1
           ],
           [
-            -6.85,
+            "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
             0
           ]
         ],
@@ -1089,15 +1137,15 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          -6.85,
+          "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
           0
         ],
         "end": [
-          -6.35,
+          "(-(6 mm + dovetail_clearance_mm))",
           -0.5
         ],
         "through": [
-          -6.496446609406726,
+          "((-((6 mm + dovetail_clearance_mm) + 0.5 mm)) + 0.35355339059327373 mm)",
           -0.14644660940672627
         ],
         "connect": true
@@ -1108,15 +1156,15 @@
       "params": {
         "points": [
           [
-            -6.35,
+            "(-(6 mm + dovetail_clearance_mm))",
             -0.5
           ],
           [
-            -6.35,
+            "(-(6 mm + dovetail_clearance_mm))",
             -1
           ],
           [
-            -8.99,
+            "(-((6 mm + dovetail_clearance_mm) + 2.64 mm))",
             -5.4
           ]
         ],
@@ -1171,7 +1219,7 @@
         "sketch": 37,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 90.0
+        "distance": "(width_mm + 10 mm)"
       }
     },
     {
@@ -1191,8 +1239,8 @@
         "name": "ConstructionPlane8_1",
         "base": {
           "origin": [
-            -27.0,
-            -40.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
             0.0
           ],
           "x_dir": [
@@ -1208,8 +1256,8 @@
         },
         "axis": {
           "origin": [
-            -27.0,
-            -40.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
             0.0
           ],
           "dir": [
@@ -1242,19 +1290,19 @@
       "params": {
         "points": [
           [
-            -8.99,
+            "(-((6 mm + dovetail_clearance_mm) + 2.64 mm))",
             -5.4
           ],
           [
-            8.99,
+            "((-((6 mm + dovetail_clearance_mm) + 2.64 mm)) + (2 * ((6 mm + dovetail_clearance_mm) + 2.64 mm)))",
             -5.4
           ],
           [
-            6.35,
+            "(6 mm + dovetail_clearance_mm)",
             -1
           ],
           [
-            6.35,
+            "(6 mm + dovetail_clearance_mm)",
             -0.5
           ]
         ],
@@ -1265,15 +1313,15 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          6.35,
+          "(6 mm + dovetail_clearance_mm)",
           -0.5
         ],
         "end": [
-          6.85,
+          "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
           0
         ],
         "through": [
-          6.496446609406726,
+          "(((6 mm + dovetail_clearance_mm) + 0.5 mm) - 0.35355339059327373 mm)",
           -0.14644660940672627
         ],
         "connect": true
@@ -1284,19 +1332,19 @@
       "params": {
         "points": [
           [
-            6.85,
+            "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
             0
           ],
           [
-            6.85,
+            "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
             1
           ],
           [
-            -6.85,
+            "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
             1
           ],
           [
-            -6.85,
+            "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
             0
           ]
         ],
@@ -1307,15 +1355,15 @@
       "command": "sketch.arc.three_point",
       "params": {
         "start": [
-          -6.85,
+          "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
           0
         ],
         "end": [
-          -6.35,
+          "(-(6 mm + dovetail_clearance_mm))",
           -0.5
         ],
         "through": [
-          -6.496446609406726,
+          "((-((6 mm + dovetail_clearance_mm) + 0.5 mm)) + 0.35355339059327373 mm)",
           -0.14644660940672627
         ],
         "connect": true
@@ -1326,15 +1374,15 @@
       "params": {
         "points": [
           [
-            -6.35,
+            "(-(6 mm + dovetail_clearance_mm))",
             -0.5
           ],
           [
-            -6.35,
+            "(-(6 mm + dovetail_clearance_mm))",
             -1
           ],
           [
-            -8.99,
+            "(-((6 mm + dovetail_clearance_mm) + 2.64 mm))",
             -5.4
           ]
         ],
@@ -1389,7 +1437,7 @@
         "sketch": 41,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 90.0
+        "distance": "(width_mm + 10 mm)"
       }
     },
     {
@@ -1432,36 +1480,36 @@
       "params": {
         "points": [
           [
-            53.469,
-            -80
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm) + 1 mm)",
+            "(-width_mm)"
           ],
           [
-            59.219,
-            -80
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            "(-width_mm)"
           ],
           [
-            60.219,
-            -79
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            "((-width_mm) + 1 mm)"
           ],
           [
-            60.219,
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
             -1
           ],
           [
-            59.219,
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
             0
           ],
           [
-            53.469,
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm) + 1 mm)",
             0
           ],
           [
-            52.469,
+            "(((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm)",
             -1
           ],
           [
-            52.469,
-            -79
+            "(((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm)",
+            "((-width_mm) + 1 mm)"
           ]
         ],
         "closed": true
@@ -1520,36 +1568,36 @@
       "params": {
         "points": [
           [
-            53.469,
-            -80
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm) + 1 mm)",
+            "(-width_mm)"
           ],
           [
-            59.219,
-            -80
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            "(-width_mm)"
           ],
           [
-            60.219,
-            -79
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            "((-width_mm) + 1 mm)"
           ],
           [
-            60.219,
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
             -1
           ],
           [
-            59.219,
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
             0
           ],
           [
-            53.469,
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm) + 1 mm)",
             0
           ],
           [
-            52.469,
+            "(((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm)",
             -1
           ],
           [
-            52.469,
-            -79
+            "(((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm)",
+            "((-width_mm) + 1 mm)"
           ]
         ],
         "closed": true
@@ -1588,36 +1636,36 @@
       "params": {
         "points": [
           [
-            51.313,
-            -80
+            "((rail_channel_offset_mm + 0.25 mm) + 1 mm)",
+            "(-width_mm)"
           ],
           [
-            59.219,
-            -80
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            "(-width_mm)"
           ],
           [
-            60.219,
-            -79
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            "((-width_mm) + 1 mm)"
           ],
           [
-            60.219,
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
             -1
           ],
           [
-            59.219,
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
             0
           ],
           [
-            51.313,
+            "((rail_channel_offset_mm + 0.25 mm) + 1 mm)",
             0
           ],
           [
-            50.313,
+            "(rail_channel_offset_mm + 0.25 mm)",
             -1
           ],
           [
-            50.313,
-            -79
+            "(rail_channel_offset_mm + 0.25 mm)",
+            "((-width_mm) + 1 mm)"
           ]
         ],
         "closed": true
@@ -1673,36 +1721,36 @@
       "params": {
         "points": [
           [
-            51.313,
-            -80
+            "((rail_channel_offset_mm + 0.25 mm) + 1 mm)",
+            "(-width_mm)"
           ],
           [
-            59.219,
-            -80
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            "(-width_mm)"
           ],
           [
-            60.219,
-            -79
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            "((-width_mm) + 1 mm)"
           ],
           [
-            60.219,
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
             -1
           ],
           [
-            59.219,
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
             0
           ],
           [
-            51.313,
+            "((rail_channel_offset_mm + 0.25 mm) + 1 mm)",
             0
           ],
           [
-            50.313,
+            "(rail_channel_offset_mm + 0.25 mm)",
             -1
           ],
           [
-            50.313,
-            -79
+            "(rail_channel_offset_mm + 0.25 mm)",
+            "((-width_mm) + 1 mm)"
           ]
         ],
         "closed": true
@@ -1758,14 +1806,14 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 86.0,
-        "width": 80.0,
+        "length": "jaw_width_mm",
+        "width": "width_mm",
         "height": 12.0,
         "operation": "new",
-        "corner": [
-          -43.0,
-          -40.0,
-          0.0
+        "center": [
+          0.0,
+          0.0,
+          6.0
         ],
         "body_name": "Box"
       }
@@ -1815,8 +1863,8 @@
           "Body11"
         ],
         "translate": [
-          -42.75,
-          -40.0,
+          "(0.09299213127116851 mm - (jaw_width_mm / 2))",
+          "((-width_mm) / 2)",
           0.25
         ]
       }
@@ -1836,8 +1884,8 @@
         "name": "ConstructionPlane9",
         "base": {
           "origin": [
-            -78.375,
-            -70.0,
+            "((((0.09299213127116851 mm - jaw_width_mm) + 4 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
             5.25
           ],
           "x_dir": [
@@ -1942,7 +1990,7 @@
         "sketch": 59,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 6.75
+        "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 10 mm) - ((0.09299213127116851 mm - jaw_width_mm) + 4 mm))"
       }
     },
     {
@@ -1967,7 +2015,7 @@
       "params": {
         "alignment": "right",
         "reversed": false,
-        "count1": 7,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
         "spacing1": 10,
         "dir1": [
           0.0,
@@ -1985,8 +2033,8 @@
         "name": "ConstructionPlane10",
         "base": {
           "origin": [
-            -46.0,
-            -70.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
             5.25
           ],
           "x_dir": [
@@ -2091,7 +2139,7 @@
         "sketch": 64,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 18.0
+        "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))"
       }
     },
     {
@@ -2116,7 +2164,7 @@
       "params": {
         "alignment": "right",
         "reversed": false,
-        "count1": 7,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
         "spacing1": 10,
         "dir1": [
           0.0,
@@ -2134,8 +2182,8 @@
         "name": "ConstructionPlane11",
         "base": {
           "origin": [
-            -12.375,
-            -70.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 10 mm) + -7.907007868728831 mm) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
             5.25
           ],
           "x_dir": [
@@ -2240,7 +2288,7 @@
         "sketch": 69,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 9.25
+        "distance": "(-7.907007868728831 mm - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 10 mm))"
       }
     },
     {
@@ -2265,7 +2313,7 @@
       "params": {
         "alignment": "right",
         "reversed": false,
-        "count1": 7,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
         "spacing1": 10,
         "dir1": [
           0.0,
@@ -2283,8 +2331,8 @@
         "name": "ConstructionPlane12_1",
         "base": {
           "origin": [
-            -46.0,
-            -40.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "((-width_mm) / 2)",
             5.25
           ],
           "x_dir": [
@@ -2300,8 +2348,8 @@
         },
         "axis": {
           "origin": [
-            -46.0,
-            -40.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "((-width_mm) / 2)",
             5.25
           ],
           "dir": [
@@ -2310,7 +2358,7 @@
             1
           ]
         },
-        "angle": -75.96375653207353
+        "angle": "(-atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))"
       }
     },
     {
@@ -2409,7 +2457,7 @@
         "sketch": 74,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 74.21590126111789
+        "distance": "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))"
       }
     },
     {
@@ -2429,8 +2477,8 @@
         "name": "ConstructionPlane13_1",
         "base": {
           "origin": [
-            -46.0,
-            -40.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "((-width_mm) / 2)",
             5.25
           ],
           "x_dir": [
@@ -2446,8 +2494,8 @@
         },
         "axis": {
           "origin": [
-            -46.0,
-            -40.0,
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "((-width_mm) / 2)",
             5.25
           ],
           "dir": [
@@ -2456,7 +2504,7 @@
             1
           ]
         },
-        "angle": 75.96375653207353
+        "angle": "atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))))"
       }
     },
     {
@@ -2555,7 +2603,7 @@
         "sketch": 78,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 74.21590126111789
+        "distance": "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))"
       }
     },
     {
@@ -2575,8 +2623,8 @@
         "name": "ConstructionPlane14_1",
         "base": {
           "origin": [
-            -65.0,
-            -40.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
             0.0
           ],
           "x_dir": [
@@ -2592,8 +2640,8 @@
         },
         "axis": {
           "origin": [
-            -65.0,
-            -40.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
             0.0
           ],
           "dir": [
@@ -2692,7 +2740,7 @@
         "sketch": 82,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 90.0
+        "distance": "(width_mm + 10 mm)"
       }
     },
     {
@@ -2701,7 +2749,7 @@
         "name": "ConstructionPlane15",
         "base": {
           "origin": [
-            -65.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2))",
             0.0,
             0.0
           ],
@@ -2731,11 +2779,11 @@
       "params": {
         "points": [
           [
-            -77,
+            "((-width_mm) + 3 mm)",
             -3.5
           ],
           [
-            -75.5,
+            "(((-width_mm) + 3 mm) + 1.5 mm)",
             -5
           ],
           [
@@ -2751,7 +2799,7 @@
             2
           ],
           [
-            -77,
+            "((-width_mm) + 3 mm)",
             2
           ]
         ],
@@ -2768,7 +2816,7 @@
         "sketch": 85,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 86.0
+        "distance": "jaw_width_mm"
       }
     },
     {
@@ -2799,8 +2847,8 @@
         "name": "ConstructionPlane16_1",
         "base": {
           "origin": [
-            -27.0,
-            -40.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
             0.0
           ],
           "x_dir": [
@@ -2816,8 +2864,8 @@
         },
         "axis": {
           "origin": [
-            -27.0,
-            -40.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
             0.0
           ],
           "dir": [
@@ -2925,7 +2973,7 @@
         "sketch": 90,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 90.0
+        "distance": "(width_mm + 10 mm)"
       }
     },
     {
@@ -2934,7 +2982,7 @@
         "name": "ConstructionPlane17",
         "base": {
           "origin": [
-            -27.0,
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2))",
             0.0,
             0.0
           ],
@@ -2973,11 +3021,11 @@
       "params": {
         "points": [
           [
-            -77,
+            "((-width_mm) + 3 mm)",
             -3.5
           ],
           [
-            -75.5,
+            "(((-width_mm) + 3 mm) + 1.5 mm)",
             -5
           ],
           [
@@ -2993,7 +3041,7 @@
             2
           ],
           [
-            -77,
+            "((-width_mm) + 3 mm)",
             2
           ]
         ],
@@ -3010,7 +3058,7 @@
         "sketch": 93,
         "direction": "symmetric",
         "operation": "new",
-        "distance": 86.0
+        "distance": "jaw_width_mm"
       }
     },
     {
@@ -3422,7 +3470,7 @@
         "occurrence": 98,
         "capture": true,
         "move_grounded": true,
-        "to_matrix": [
+        "matrix": [
           [
             1,
             0,
@@ -3433,7 +3481,7 @@
             0,
             1,
             0,
-            70
+            "(150 mm - width_mm)"
           ],
           [
             0,
@@ -3447,7 +3495,8 @@
             0,
             1
           ]
-        ]
+        ],
+        "space": "local"
       }
     },
     {
@@ -3466,7 +3515,16 @@
       "command": "config.row",
       "params": {
         "name": "Default",
-        "rename": "Closed"
+        "rename": "Ready"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Ready",
+        "values": {
+          "param:slide_travel_mm": "0 mm"
+        }
       }
     },
     {
@@ -3474,7 +3532,7 @@
       "params": {
         "name": "Closed",
         "values": {
-          "param:slide_travel_mm": "0 mm"
+          "param:slide_travel_mm": "-3 mm"
         }
       }
     },
@@ -3490,7 +3548,7 @@
     {
       "command": "config.activate",
       "params": {
-        "row": "Closed"
+        "row": "Ready"
       }
     },
     {
