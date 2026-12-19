@@ -225,4 +225,4 @@ does not change removed volume at the tested positions. The combined
 edit uses this formula; the individual edit table retains its independently
 calculated values. Comparisons use unrounded values.
 
-Historical qualification: [retained report](qualification.md).
+Historical qualification: [retained report](../../../../docs/dhf/history/design/models/basic/wall_hook/qualification.md).

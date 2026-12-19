@@ -16,7 +16,7 @@ historical SCPF catalog or upstream CBPF internals as part of catalog work.
 4. For CAD source work, explicitly read the
    [Forge authoring skill](.agents/skills/forge-model-authoring/SKILL.md),
    pinned upstream authoring guide and applicable public API records.
-   For infrastructure work, read the
+   For infrastructure work, preserve the accepted template architecture; read the
    [repository architecture](site/content/architecture.md) and
    [CI manual](docs/dhf/architecture/ci.md).
 
@@ -24,7 +24,7 @@ historical SCPF catalog or upstream CBPF internals as part of catalog work.
 
 - Temporary branches use the configured prefixes and target DEV or isolated
   EXP. DEV to MAIN is promotion; MAIN to DEV is only for real MAIN-only
-  content. Never merge EXP into DEV/MAIN or generated branches into source.
+  content. Never merge EXP into DEV/MAIN or generated branches into source. Never reset or force-push EXP.
 - **Every source integration uses the PR comment `/merge`.** Never call the
   direct merge API, enable auto-merge, use UI merge or choose a merge method.
   Repair a failing merge-policy path instead of bypassing it.
@@ -104,7 +104,8 @@ technical contracts in DHF, and product requirements/provenance beside the
 model. Link instead of repeating. Remove obsolete instructions; retain
 historical evidence through numbered records and immutable Git links.
 Use clear dimensions and plain language; do not dump work logs into current
-guides or model specifications.
+guides or model specifications. Do not retain redirect-only model documents;
+link historical records directly from the current contract.
 
 ## Continuous work and reporting
 

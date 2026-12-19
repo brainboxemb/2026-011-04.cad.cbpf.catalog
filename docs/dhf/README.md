@@ -21,6 +21,7 @@ changes and accepted reviews to understand decisions and their evidence.
 - [Migration history](history/migration-history.md): original catalog cutover and historical results.
 - [Historical authoring audit (2026-12-07)](history/audits/2026-12-07-cbpf-model-authoring.md): dated source findings.
 - [Historical verification redesign](history/model-verification-redesign.md): earlier investigations.
+- [Historical process-reuse study](history/process-reuse.md): S58/S59 experiment and measurements.
 
 The [open work plan](../notes/plan.md) contains only remaining work.
 Model-specific requirements and independent references stay with the

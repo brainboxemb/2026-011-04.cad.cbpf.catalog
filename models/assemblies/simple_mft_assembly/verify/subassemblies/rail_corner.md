@@ -15,6 +15,6 @@ The revised bracket is checked separately against its independent CadQuery geome
 
 ## Executable evidence
 
-`model.expected.yml`, `model.verify.py` and `corner_rail_profiles.py` retain the existing checks and original STEP bytes.
+`rail_corner.expected.yml`, `rail_corner.verify.py` and `corner_rail_profiles.py` retain the existing checks and original STEP bytes.
 
-[Historical verification record](../../../../docs/dhf/history/design/models/subassemblies/mft_rail_corner_assembly/qualification.md) is retained unchanged.
+[Historical verification record](../../../../../docs/dhf/history/design/models/subassemblies/mft_rail_corner_assembly/qualification.md) is retained unchanged.

@@ -139,6 +139,9 @@ separate function; explain that purpose. The Stepdown Rule is about
 engineering operations, not the number of functions.
 Do not hide non-idiomatic modeling inside helper functions. Use the
 catalog public wildcard import convention and ordinary short model imports.
+Do not use repository-relative dotted model imports. Import a shared dimension
+module and qualify its constants rather than importing a long list of names.
+Keep verification/tooling imports explicit.
 No private CBPF API, raw SolidCraft commands, guessed topology IDs or
 verification tooling in model authoring sources.
 

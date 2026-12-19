@@ -51,10 +51,7 @@ source commit. Fresh replay in this cleanup has not been executed.
 
 The rows above are ordered Center, Corner plain, Edge plain, Patterned,
 Tube interfaces. The retained original numerical state definitions, volumes,
-spacing/tolerances, transfer evidence and exceptions are in the model-local
-[center](../verify/center/verification.md),
-[corner](../verify/corner/verification.md) and
-[edge](../verify/edge/verification.md) verification contracts.
+spacing/tolerances, transfer evidence and exceptions are in the [current verification contract](../verify/verification.md), with direct links to the original Center, Corner and Edge records in DHF.
 
 ## Retrieve and regenerate
 

@@ -129,3 +129,5 @@ This is an incremental readability improvement and independent cross-check,
 not yet a replacement of the full numerical assembly contract. Remove
 duplicated literal expectations only when the replacement proves all
 affected physical geometry at the required states and is simpler to maintain.
+
+[Original design requirements](../../../../docs/dhf/history/design/models/assemblies/wood_leddisplay_V2/requirements.md) are retained for provenance.
