@@ -12,7 +12,6 @@ reviews. Do not start a parked design without the maintainer's decision.
 | [#578](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/578) — release individual targets | Finish PR #581; independently release public parts without changing model ownership. |
 | [#480](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/480) — NRK | Review the unfinished reconstruction in PR #481 against the independent STEP. |
 | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) — CI and CAD cost | Complete boundary audit #608; measure comparable full/baseline workloads and critical workers. Keep verification requirements. |
-| Documentation | Change 0228: verify consolidation of DHF and Notes, links and integration. |
 
 ## Other open engineering work
 
