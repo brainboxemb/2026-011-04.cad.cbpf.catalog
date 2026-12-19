@@ -1,0 +1,37 @@
+schema: 1
+id: guide-rail-square
+builder: forge
+process: true
+dependencies: [guide-rail]
+variants:
+  - id: guide-rail-square
+    source: cbpf/model.py
+    artifacts: []
+    snapshot:
+      camera: {target: [38, 0, 0], yaw: -0.75, pitch: 0.55, distance: 480, fov: 0}
+    snapshots:
+      - name: top.png
+        configuration: Closed
+        camera: {target: [38, -20, 0], yaw: 0, pitch: 1.48, distance: 350, fov: 0}
+      - name: exploded.png
+        exploded_view: Exploded
+        camera: {target: [38, -20, 12], yaw: -0.75, pitch: 0.55, distance: 480, fov: 0}
+      - name: open.png
+        configuration: Open
+        camera: {target: [38, -20, 0], yaw: -0.75, pitch: 0.55, distance: 480, fov: 0}
+  - id: guide-rail-square-base
+    source: cbpf/parts/base.py
+    artifacts: [stl]
+    snapshot:
+      camera: {target: [7, -40, 0], yaw: -0.75, pitch: 0.55, distance: 250, fov: 0}
+    snapshots:
+      - name: underside.png
+        camera: {target: [5, -40, -7], yaw: -0.75, pitch: -0.85, distance: 250, fov: 0}
+  - id: guide-rail-square-jaw
+    source: cbpf/parts/jaw.py
+    artifacts: [stl]
+    snapshot:
+      camera: {target: [-43, -45, 3], yaw: -0.75, pitch: 0.65, distance: 175, fov: 0}
+    snapshots:
+      - name: underside.png
+        camera: {target: [-43, -40, 0], yaw: -0.75, pitch: -0.65, distance: 175, fov: 0}
