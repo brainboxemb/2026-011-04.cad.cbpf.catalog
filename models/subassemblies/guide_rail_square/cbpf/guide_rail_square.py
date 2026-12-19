@@ -47,6 +47,7 @@ BASE_THICKNESS_MM = 12
 JAW_THICKNESS_MM = 12
 JAW_KEY_END_INSET_MM = 3
 JAW_KEY_LEAD_IN_MM = 1.5
+JAW_KEY_SIDE_CHAMFER_MM = 0.3
 EDGE_CHAMFER_MM = 1
 
 # Recesses leave a continuous web with transverse and diagonal ribs.
@@ -268,6 +269,9 @@ class GuideRailSquareJaw:
                 self.width_mm + GUIDE_END_EXTENSION_MM,
             )
             key = key & self._key_end_envelope(station_x_mm)
+            # Break the upright end-side edges without changing the guide section.
+            key = key.chamfer(JAW_KEY_SIDE_CHAMFER_MM, edges=Edges.VERTICAL,
+                              tangent_chain=True)
             jaw = jaw + key
         return jaw
 
