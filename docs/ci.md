@@ -46,7 +46,7 @@ The YAML files bootstrap the existing module that owns the policy. Keep GitHub e
 
 Comment `/cleanup-branches` as repository owner to run the default-branch
 sweep. It deletes exact merged heads and archives exact closed unmerged PR
-heads. The scheduled sweep uses the same policy. Use the Branch cleanup
+heads. The scheduled sweep uses the same policy. Accepted DEV and EXP merge dispatches remove only integrated heads; historical retirement runs on MAIN. Both write jobs share one repository-wide queue so overlapping requests cannot compete for the same Git refs. Use the Branch cleanup
 workflow's audit mode for a read-only inventory.
 
 A branch without a PR, or a head changed since its PR closed, is not

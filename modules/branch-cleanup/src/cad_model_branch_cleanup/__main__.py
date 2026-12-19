@@ -23,6 +23,7 @@ def main() -> None:
     post.add_argument("--head-repository", required=True)
     post.add_argument("--merged", action="store_true")
     sub.add_parser("sweep")
+    sub.add_parser("sweep-integrated")
     sub.add_parser("audit")
     sub.add_parser("retire")
     args = parser.parse_args()
@@ -52,7 +53,7 @@ def main() -> None:
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
         retire(client, body=event["comment"]["body"], config=config, report=report)
         return
-    sweep(client, config=config, report=report)
+    sweep(client, config=config, report=report, archive_rejected=args.command == "sweep")
 
 
 if __name__ == "__main__":
