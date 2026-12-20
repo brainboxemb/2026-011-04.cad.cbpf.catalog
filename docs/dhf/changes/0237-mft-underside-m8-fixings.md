@@ -1,0 +1,65 @@
+# Change 0237 — Add the four underside M8 fixing locations to the MFT worktop
+
+| Field | Value |
+| --- | --- |
+| Status | Proposed; measured interface and provisional depth |
+| Date | 2026-12-20 |
+| Author | ChatGPT, at maintainer request |
+| Decision | Model the existing four metal M8 insert interfaces; use 10 mm depth for now |
+| Controlling issue | [#535](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/535) — Simple MFT prototype |
+| DEV base | `dfd817046b4b63489b244a64320944d56295e304` |
+| Dependencies | Shared SimpleMFT component; CBPF step0159 at 4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f |
+
+## Summary
+
+The actual MFT worktop has four metal M8 threaded inserts in its underside. The CAD model omits these interfaces. Add their measured positions and a provisional 10 mm blind thread depth to the shared worktop component. Represent the threaded interface without inventing the external insert geometry.
+
+## Problem and behaviour
+
+| Current | Intended |
+| --- | --- |
+| No underside fixing locations. | Four M8 fixing interfaces, opening from the underside (Z=0). |
+| Worktop and its assembly use the same component. | Retain that shared definition; no duplicate board or assembly-specific cuts. |
+| Insert outside dimensions and construction have not been measured. | Cosmetic M8 thread with a nominal 6.8 mm cylindrical core; no separate metal body, recess or helix until measured. |
+
+## Requirements
+
+| ID | Requirement |
+| --- | --- |
+| R1 | Place one blind M8 threaded hole in each corner region, 52 mm from the left/right edge and 136 mm from the front/rear edge. |
+| R2 | Use a provisional 10 mm depth from Z=0 towards +Z. On the 18 mm stock this leaves 8 mm closed above each hole. |
+| R3 | Use one applied hole and a 2 × 2 rectangular feature pattern. Keep dimensions derived from the worktop size. |
+| R4 | Retain all dog holes, slots, bevels, nominal board envelope, MDF presentation, assembly positions and existing fixed parameter exposure. |
+| R5 | Keep original STEP reference bytes and adjust the independent current-boundary oracle for the deliberate new holes. |
+| R6 | Do not model unmeasured outside insert diameter, flange, installation pocket, material volume or strength. |
+
+## Verification
+
+| Check | Covers | Method and expected result |
+| --- | --- | --- |
+| Geometry and access | R1, R2 | Four axes at X=±350.5, Y=±141.5 mm; core radius 3.4 mm, Z=0..10 mm. Existing cylindrical wall and bottom-entry ray checks must find the blind floors. Position and depth tolerance 0.01 mm; existing sampled axial-centroid allowance 0.02 mm. |
+| Source and native commands | R3 | One public ThreadedHole, one rectangular pattern, no extra bodies or independent coordinates in the model. Expect one native hole and one additional rectangular pattern. |
+| Independent volume and topology | R4, R5 | Remove 4π(3.4 mm)²(10 mm) from the accepted volume; retain 0.05 mm³ limit, complete old boundary checks and all original opening counts. Add four cylindrical walls, four flat floors, eight circle edges and four seams to the independent expected current boundary. |
+| Consumer verification | R4 | Build standalone simple-mft and all 22 targets of simple-mft-assembly at full profile. Preserve fixed model parameters and assembly edit/save/reopen, contact and reference checks. |
+| Review | R6 | Document provisional depth and unmeasured insert exterior. Do not claim physical manufacture, fastener fit or load verification. |
+
+## Out of scope
+
+Separate metal inserts, flange/recess geometry, screw length, mounting brackets, new holes in the right extension, actual loaded strength, model parameter policy, toolchain updates, NRK and unrelated CI changes.
+
+## Rollout
+
+1. Reserve this change and confirm the pinned ThreadedHole, at and rectangular_pattern contracts.
+2. Update the shared worktop and independent verification contracts. Add an underside review view.
+3. Build the two affected owners and inspect the actual native output. Preserve the historical reference.
+4. Integrate with /merge after exact candidate passes; verify ordinary and independent DEV. Do not include this change in the preceding infrastructure promotion.
+
+## Risks and rollback
+
+The thread is an interface representation, not a manufacturing specification of the metal insert. Check that the selected hole implementation has a flat 10 mm floor and native feature history; do not silently substitute guessed geometry. Revert the bounded change through the usual PR policy if the complete worktop or assembly contract fails.
+
+## Open questions
+
+- [ ] Maintainer to confirm actual usable thread depth (10 mm assumed).
+- [ ] Measure insert outside diameter, flange/recess, material and installed length if a separate physical metal body is needed.
+- [ ] Actual candidate and permanent acceptance.
