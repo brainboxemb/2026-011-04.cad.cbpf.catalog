@@ -52,6 +52,18 @@ class ReviewedTargetSelectionTests(unittest.TestCase):
                 effective = model_selection(project, "dev", selected, (box, assembly))
                 self.assertEqual(effective.targets, ("assembly", "box"))
                 self.assertEqual(set(effective.models), {"box", "assembly"})
+                # A model-local presentation change also selects Pages tests.
+                selected, reason = reviewed_target_selection(
+                    repo, project, "dev", replace(impact, modules=("pages",)),
+                    (box, assembly), **{**args, "paths": (*args["paths"], "models/box/page.md")})
+                self.assertEqual(reason, "accepted-target-request")
+                self.assertEqual(selected.modules, ("pages",))
+                self.assertEqual(selected.targets, ("box", "assembly"))
+                result, reason = reviewed_target_selection(
+                    repo, project, "dev", replace(impact, modules=None),
+                    (box, assembly), **args)
+                self.assertIsNone(result)
+                self.assertEqual(reason, "not-model-only")
                 result, reason = reviewed_target_selection(
                     repo, project, "dev", impact, (box, assembly),
                     **{**args, "paths": (*args["paths"], "ci.yml")})

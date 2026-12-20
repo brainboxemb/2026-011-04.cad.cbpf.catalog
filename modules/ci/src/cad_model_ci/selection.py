@@ -152,7 +152,9 @@ def expand_model_dependents(
 def reviewed_target_selection(repo, project, branch, impact, models, *, paths,
                               baseline, target, repository, token):
     """Keep automatic owner selection unless exact accepted target scope is proved."""
-    if (impact.modules != () or not impact.models
+    # Model metadata may select Pages software tests without requiring more CAD.
+    # Keep those tests; only a full impact or incomplete owner coverage blocks reuse.
+    if (impact.modules is None or not impact.models
             or not any(path.startswith(project.models_root.as_posix() + "/") for path in paths)
             or any(path != "build.yml" and not is_change_report(path)
                    and not path.startswith(project.models_root.as_posix() + "/")
