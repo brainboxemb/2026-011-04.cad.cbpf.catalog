@@ -27,19 +27,14 @@ def _source_env(module_root: Path) -> dict[str, str]:
     return env
 
 
-def test_module(module: PythonModule) -> None:
-    _run(
-        [
-            sys.executable,
-            "-m",
-            "unittest",
-            "discover",
-            "-s",
-            str(module.root / "tests"),
-            "-v",
-        ],
-        env=_source_env(module.root),
-    )
+def test_module(module: PythonModule, *, pattern: str | None = None) -> None:
+    command = [
+        sys.executable, "-m", "unittest", "discover",
+        "-s", str(module.root / "tests"), "-v",
+    ]
+    if pattern is not None:
+        command.extend(["-p", pattern])
+    _run(command, env=_source_env(module.root))
 
 
 def execute(
@@ -54,7 +49,10 @@ def execute(
 ) -> None:
     if "test" in selection.tasks:
         for module in modules:
-            test_module(module)
+            if selection.reason == "report-only" and module.id == "ci":
+                test_module(module, pattern="test_documentation_layout.py")
+            else:
+                test_module(module)
 
     if "build" in selection.tasks and models:
         source_base_ref = None
@@ -71,5 +69,6 @@ def execute(
             verification=selection.verification or "full",
             qualification=qualification,
             full_models=selection.full_models,
+            selected_targets=selection.targets,
         )
         print(f"CAD build plan: {plan}", flush=True)

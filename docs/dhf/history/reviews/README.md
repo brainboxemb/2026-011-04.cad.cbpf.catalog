@@ -79,3 +79,5 @@ The original records remain available at immutable Git revisions. The retrospect
 - [Changes 0228–0229 — Documentation consolidation](change0228-0229-documentation-cleanup.md) — accepted documentation ownership and model link checks; no new milestone.
 - [Changes 0219, 0223 and 0225 — Individual part releases, CI audit and MFT dimensions](change0219-0223-0225-final-delivery.md) — final MAIN acceptance and measured delivery evidence; no new milestone.
 - [Changes 0230–0232 and 0234 — CI selection and publication cleanup](change0230-0232-ci-publication-cleanup.md) — accepted report-only selection, retirement of superseded writers and corrective MAIN publication; no new milestone.
+- [Change 0238 — Developer-selected CAD targets](change0238-cad-target-selection.md) — accepted on DEV with the MFT use case; no new milestone.
+- [Change 0242 — Report-only CI and website dispatch](change0242-report-only-work.md) — accepted on DEV; no new milestone.

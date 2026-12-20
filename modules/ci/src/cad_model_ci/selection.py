@@ -7,9 +7,12 @@ from fnmatch import fnmatchcase
 import os
 import re
 
-from .config import BuildSelection, ConfigError, full_selection
-from cad_model_build.config import ModelConfig
-from cad_model_build.input_changes import InputChange, is_change_report, is_model_presentation
+from .config import BuildSelection, ConfigError, full_selection, load_build, _mapping
+from .history import reviewed_merge_head
+from cad_model_build.config import BuildConfigError, ModelConfig
+from cad_model_build.plan import resolve_targets
+from cad_model_build.input_changes import (InputChange, is_change_report, is_model_presentation,
+                                           regular_ancestor_changes)
 
 from .items import PythonModule
 
@@ -39,10 +42,11 @@ def report_only_selection(
         # A declared dependency overrides the document's ordinary role.
         if any(_matches(path, item.watch) for item in (*modules, *models)):
             return None
-    required = ("ci", "pages")
+    required = ("ci",)
     if not set(required) <= {module.id for module in modules}:
         return None
-    return BuildSelection(branch=branch, modules=required, models=(), tasks=("test",))
+    return BuildSelection(branch=branch, modules=required, models=(), tasks=("test",),
+                          reason="report-only")
 
 
 def _local_verification_change(path: str, model: ModelConfig) -> bool:
@@ -146,6 +150,51 @@ def expand_model_dependents(
     return replace(selection, models=ordered)
 
 
+def reviewed_target_selection(repo, project, branch, impact, models, *, paths,
+                              baseline, target, repository, token):
+    """Keep automatic owner selection unless exact accepted target scope is proved."""
+    # Model metadata may select Pages software tests without requiring more CAD.
+    # Keep those tests; only a full impact or incomplete owner coverage blocks reuse.
+    if (impact.modules is None or not impact.models
+            or not any(path.startswith(project.models_root.as_posix() + "/") for path in paths)
+            or any(path != "build.yml" and not is_change_report(path)
+                   and not path.startswith(project.models_root.as_posix() + "/")
+                   for path in paths)):
+        return None, "not-model-only"
+    try:
+        path = repo / "build.yml"
+        if not path.is_file() or path.is_symlink():
+            return None, "missing-work-request"
+        data = _mapping(path)
+        request_branch = data.get("branch")
+        if ("targets" not in data or not isinstance(request_branch, str)
+                or request_branch in (branch, project.stable_branch, project.experimental_branch)):
+            return None, "no-explicit-target-request"
+        request = load_build(repo, request_branch)
+        if request is None or request.targets is None:
+            return None, "invalid-work-request"
+        owners, _ = resolve_targets(models, request.targets)
+        affected = expand_model_dependents(impact, models)
+        if not set(affected.models or ()) <= set(owners):
+            return None, "affected-owner-not-covered"
+        active = {model.id for model in models if model.process}
+        if not set(owners) <= active:
+            return None, "inactive-target-owner"
+        if regular_ancestor_changes(repo, baseline, target) is None:
+            return None, "unproved-regular-source-changes"
+        proof = reviewed_merge_head(
+            repo, baseline, target, repository=repository, branch=branch,
+            token=token, request_branch=request_branch)
+        if proof is None:
+            return None, "unproved-accepted-merge"
+        head, number = proof
+        return replace(impact, targets=request.targets, verification=request.verification,
+                       request_source_sha=head, request_branch=request_branch, review_pr=number,
+                       reason="accepted-target-request", baseline_sha=baseline), "accepted-target-request"
+    except (ConfigError, BuildConfigError, OSError, ValueError, TypeError):
+        return None, "invalid-target-request"
+
+
 def verification_mode(project, branch, selection, *, qualification=False):
     """Split ordinary CBPF development from immutable full qualification."""
     if qualification:
@@ -164,6 +213,12 @@ def model_selection(project, branch, selection, models, *, qualification=False):
     target = os.environ.get("GITHUB_BASE_REF", "").strip()
     if not qualification and project.experimental_branch in (branch, target):
         return selection
+    if selection.targets is not None:
+        try:
+            owners, targets = resolve_targets(models, selection.targets)
+        except BuildConfigError as exc:
+            raise ConfigError(str(exc)) from exc
+        return replace(selection, models=owners, targets=targets)
     if (not qualification and project.forge.snapshot
             and branch not in permanent
             and target in ("", project.development_branch)

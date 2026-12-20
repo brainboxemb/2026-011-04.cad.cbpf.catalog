@@ -505,6 +505,20 @@ def _update_scope(
         return
 
     merged = _merge_plan(existing_plan, candidate_plan, active_ids=active_ids, full=False)
+    if "selected_targets" in candidate_plan:
+        # A reviewed subset must not silently create an incomplete DEV inventory.
+        if {row["id"] for row in merged["models"]} != active_ids:
+            raise PublishError("partial target publication lacks active model output")
+        rebuilt = {row["id"] for row in candidate_plan["models"]}
+        for row in merged["models"]:
+            if row["id"] in rebuilt:
+                continue
+            paths = [row["commands"], *[v for v in row["native"].values() if v is not None]]
+            paths.extend(item["path"] for item in row["snapshots"])
+            for drawing in row["drawings"]:
+                paths.extend(drawing[key] for key in ("path", "preview", "inspect"))
+            for path in paths:
+                _require_model_artifact(published_scope, row["id"], path)
     published_models = published_scope / "models"
     if published_models.is_dir():
         for child in tuple(published_models.iterdir()):

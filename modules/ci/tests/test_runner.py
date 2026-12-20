@@ -41,7 +41,7 @@ class RunnerTests(unittest.TestCase):
         build.assert_called_once_with(
             repo=Path("."), project=self.project, models=models, selected_ids=("box",),
             namespace="dev", source_ref="dev", source_base_ref=None, verification="full",
-            qualification=False, full_models=())
+            qualification=False, full_models=(), selected_targets=None)
 
     @patch.dict(os.environ, {"GITHUB_EVENT_NAME": "pull_request", "GITHUB_BASE_REF": "exp"}, clear=True)
     @patch("cad_model_ci.runner.execute_build")
@@ -85,6 +85,19 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(build.call_args.kwargs["namespace"], "dev")
         self.assertEqual(build.call_args.kwargs["models"], (self.box,))
         self.assertEqual(build.call_args.kwargs["source_ref"], "issue/36")
+
+    @patch("cad_model_ci.runner.execute_build")
+    @patch("cad_model_ci.runner._run")
+    def test_report_only_runs_existing_documentation_file(self, run, build):
+        module = PythonModule("ci", Path("modules/ci"))
+        execute(repo=Path("."), project=self.project,
+                selection=BuildSelection("docs/review", ("ci",), (), ("test",),
+                                         reason="report-only"),
+                namespace="dev", modules=(module,), models=())
+        run.assert_called_once()
+        self.assertEqual(run.call_args.args[0][-2:],
+                         ["-p", "test_documentation_layout.py"])
+        build.assert_not_called()
 
     @patch("cad_model_ci.runner.execute_build")
     def test_no_model_selection_does_not_start_a_native_build(self, build):

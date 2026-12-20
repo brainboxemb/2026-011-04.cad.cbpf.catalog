@@ -53,6 +53,11 @@ jobs:
           PYTHONPATH: modules/pages/src
         run: python -m unittest discover -s modules/pages/tests -p test_license_policy.py
 
+      - name: Test Google Search indexing scope with Hugo
+        env:
+          PYTHONPATH: modules/pages/src
+        run: python -m unittest discover -s modules/pages/tests -p test_search_indexing.py
+
       - name: Resolve Pages verification route
         id: candidate
         env:

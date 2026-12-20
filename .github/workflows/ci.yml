@@ -315,6 +315,7 @@ jobs:
       - name: Dispatch Pages
         if: success()
         env:
+          REQUESTED_SOURCE_SHA: ${{ inputs.source_sha }}
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: modules/ci/src:modules/build/src
         run: python -m cad_model_ci.workflow dispatch-pages
@@ -351,6 +352,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      pull-requests: read
     steps:
       # Bootstrap guard: validate before checking out any requested source.
       - name: Validate requested revision

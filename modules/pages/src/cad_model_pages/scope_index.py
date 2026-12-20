@@ -95,6 +95,7 @@ def reconcile_test(*, root: Path, repository: str, get_review) -> tuple[int, ...
     page = (
         '<!doctype html><html lang="en"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<meta name="googlebot" content="noindex, follow">'
         '<title>TEST — active model reviews</title>'
         '<style>body{font:16px system-ui;max-width:60rem;margin:2rem auto;padding:0 1rem}'
         'li{margin:1.5rem 0}h2{font-size:1.15rem}a{color:inherit}</style>'

@@ -149,7 +149,26 @@ check the original evidence before accepting a conclusion.
 
 ### Build-step timing in every delivery review
 
-The maintainer requires a complete, explained timing breakdown, not just
+The maintainer requires a complete, explained history of every CI run for
+the step or PR, not only the final successful run. The author of the review
+collects and records this information; it is a reporting responsibility,
+not a new CI archive or execution policy.
+
+For each run and rerun, record its purpose, exact run/attempt link, workflow,
+source revision, branch, and why that configuration was chosen. Include the
+actual contents of the root build.yml used for that run (or identify an
+identical configuration already reproduced in the review), and an immutable
+link to the exact ci.yml and any relevant local CI configuration. Record the
+effective module/model/target list, tasks, verification profile, output scope,
+any automatic fallback or reused evidence, the result, and the reason for
+each subsequent configuration change. Distinguish the requested list from
+the targets actually built. Include failed, cancelled, superseded and
+software-only runs; mark unavailable evidence explicitly. A later successful
+run does not erase the earlier runs. Keep the report in the existing delivery
+review location, with evidence links; do not introduce new CI workflows,
+storage or archival code for this reporting requirement.
+
+The maintainer also requires a complete, explained timing breakdown, not just
 a CAD total or a list of workflow identifiers. Record the actual job steps
 from the exact run, in order, including failed, repeated, skipped and
 cancelled steps. Use a table with: stage/job and step, purpose (what work

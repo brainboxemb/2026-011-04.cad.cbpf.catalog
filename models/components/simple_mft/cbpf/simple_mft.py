@@ -1,7 +1,7 @@
 """Simple MFT worktop; centered XY, underside at local Z=0.
 
-Retain the existing photo-derived layout. Underside fixing holes are
-intentionally deferred until the actual worktop has been measured.
+Retain the photo-derived top layout and measured underside fixing locations.
+Represent the existing metal inserts by their nominal M8 thread interfaces.
 """
 
 from math import sqrt
@@ -18,13 +18,16 @@ class SimpleMFT:
     thickness_mm = 18
     hole_diameter_mm = 20
     hole_pitch_mm = 76
-    corner_chamfer_mm = 20
+    corner_chamfer_mm = 30
     hole_chamfer_mm = 1  # Shared upper lead-in for dog holes and clamp slots.
 
     COLUMNS = 9
     ROWS = 7
     SLOT_WIDTH_MM = 24
     SLOT_CENTER_DISTANCE_MM = 80
+    FIXING_SIDE_OFFSET_MM = 52
+    FIXING_END_OFFSET_MM = 136
+    FIXING_DEPTH_MM = 10  # Provisional usable thread depth.
 
     def build(self):
         board = Box(
@@ -37,7 +40,8 @@ class SimpleMFT:
         # Bevel only the four stock corners, before introducing cut edges.
         board = board.chamfer(self.corner_chamfer_mm, edges=Edges.VERTICAL)
         board = self._dog_holes(board)
-        return self._clamp_slots(board)
+        board = self._clamp_slots(board)
+        return self._underside_fixings(board)
 
     def _dog_holes(self, board):
         """Cut one lead-in bore, then repeat the 46 finished dog holes."""
@@ -118,4 +122,19 @@ class SimpleMFT:
         )
         return upper_half.mirror(
             Plane.XZ, source=[slot_cut, finished_slot, upper_right, upper_half],
+        )
+
+    def _underside_fixings(self, board):
+        """Locate the four existing M8 inserts from the board edges."""
+        x = half(self.width_mm) - self.FIXING_SIDE_OFFSET_MM
+        y = half(self.depth_mm) - self.FIXING_END_OFFSET_MM
+        # The outer insert geometry is not measured. Keep only the nominal
+        # threaded core and cosmetic M8 designation, opening from below.
+        hole = ThreadedHole(
+            thread="M8", d=6.8, depth=self.FIXING_DEPTH_MM,
+            thread_depth=self.FIXING_DEPTH_MM, direction=Axis.Z,
+        ).at(-x, -y, 0)
+        board = board + hole
+        return board.rectangular_pattern(
+            hole, count=(2, 2), spacing=(2 * x, 2 * y),
         )

@@ -52,6 +52,38 @@ def _selected_in_build_order(
     return tuple(ordered)
 
 
+def resolve_targets(
+    models: tuple[ModelConfig, ...], targets: tuple[str, ...],
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Resolve explicit variants and existing generated-artifact inputs only."""
+    if not targets or len(set(targets)) != len(targets):
+        raise BuildConfigError("selected target ids must be non-empty and unique")
+    by_target = {variant.id: model for model in models for variant in model.variants}
+    unknown = set(targets) - set(by_target)
+    if unknown:
+        raise BuildConfigError(f"unknown selected target(s): {', '.join(sorted(unknown))}")
+    by_owner = {model.id: model for model in models}
+    owners = {by_target[target].id for target in targets}
+    effective = set(targets)
+    pending = list(owners)
+    visited: set[str] = set()
+    while pending:
+        owner = pending.pop()
+        if owner in visited:
+            continue
+        visited.add(owner)
+        model = by_owner[owner]
+        dependencies = (model.dependencies if model.execution_dependencies is None
+                        else model.execution_dependencies)
+        for dependency in dependencies:
+            if dependency not in by_owner:
+                raise BuildConfigError(f"unknown generated input owner: {dependency}")
+            owners.add(dependency)
+            effective.update(variant.id for variant in by_owner[dependency].variants)
+            pending.append(dependency)
+    return tuple(sorted(owners)), tuple(sorted(effective))
+
+
 def resolve_plan(
     *,
     repo: Path,
@@ -64,6 +96,7 @@ def resolve_plan(
     verification: str = "full",
     qualification: bool = False,
     full_models: tuple[str, ...] = (),
+    selected_targets: tuple[str, ...] | None = None,
 ) -> dict:
     if verification not in ("baseline", "focused", "regression", "full"):
         raise BuildConfigError("invalid verification mode")
@@ -98,6 +131,10 @@ def resolve_plan(
         raise BuildConfigError("Preview-free qualification requires full CBPF DEV verification or regression")
     built_source_sha = source_sha(repo)
     rows = []
+    if selected_targets is not None:
+        owners, selected_targets = resolve_targets(models, selected_targets)
+        if set(owners) != set(selected_ids):
+            raise BuildConfigError("selected target owners do not match selected models")
     selected = _selected_in_build_order(models, selected_ids)
     if namespace == experimental and any(not model.process for model in selected):
         raise BuildConfigError("experiment selection must contain only active models")
@@ -116,6 +153,8 @@ def resolve_plan(
         previews = not qualification or model.id in execution_inputs
         relative_root = model.root.relative_to(repo).as_posix()
         for variant in sorted(model.variants, key=lambda item: item.id):
+            if selected_targets is not None and variant.id not in selected_targets:
+                continue
             target = f"models/{variant.id}"
             artifacts = model.artifacts if variant.artifacts is None else variant.artifacts
             quality = model.stl_quality if variant.artifacts is None else variant.stl_quality
@@ -185,6 +224,7 @@ def resolve_plan(
         "source_ref": source_ref or namespace,
         "source_sha": built_source_sha,
         "verification": verification,
+        **({"selected_targets": list(selected_targets)} if selected_targets is not None else {}),
         **({"publication_previews": False} if qualification else {}),
         **({"execution": {"native_workers": project.native_workers,
                           **({"import_paths": list(project.import_paths)} if project.import_paths else {})}}

@@ -7,7 +7,7 @@ bodies:
   - closed: true
     minimum: [-402.5, -277.5, 0]
     maximum: [402.5, 277.5, 18]
-    volume_mm3: 7423358.788834766
+    volume_mm3: 7403906.116391745
 
 cylindrical_walls:
   # 46 through dog holes (76 mm grid), followed by 16 semicircular slot ends.
@@ -137,11 +137,22 @@ cylindrical_walls:
   - {axis: "z", center_mm: [228, 228], radius_mm: 12, axial_interval_mm: [0, 17],
      sweep_deg: 180, radial_direction: [0.7071067811865475, 0.7071067811865475], axial_centroid_tolerance_mm: 0.02}
 
+  # Four measured underside insert positions; provisional 10 mm blind depth.
+  - {axis: "z", center_mm: [-350.5, -141.5], radius_mm: 3.4, axial_interval_mm: [0, 10],
+     blind_from: "low", axial_centroid_tolerance_mm: 0.02}
+  - {axis: "z", center_mm: [-350.5, 141.5], radius_mm: 3.4, axial_interval_mm: [0, 10],
+     blind_from: "low", axial_centroid_tolerance_mm: 0.02}
+  - {axis: "z", center_mm: [350.5, -141.5], radius_mm: 3.4, axial_interval_mm: [0, 10],
+     blind_from: "low", axial_centroid_tolerance_mm: 0.02}
+  - {axis: "z", center_mm: [350.5, 141.5], radius_mm: 3.4, axial_interval_mm: [0, 10],
+     blind_from: "low", axial_centroid_tolerance_mm: 0.02}
+
 parameters: {}
 
 native_commands:
   "solid.box": 1
-  "solid.pattern.rectangular": 2
+  "solid.pattern.rectangular": 3
+  "solid.hole": 1
   "solid.extrude": 1
   "solid.chamfer": 2
   "solid.revolve": 1

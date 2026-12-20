@@ -126,20 +126,28 @@ Generic model page adapter.
     ) }}
   {{ end }}
 
-  {{/* An independent TEST review lists only the selected physical owners.
-       All variants of a selected owner are required, including unavailable
-       previews. Other owners remain on DEV rather than being duplicated. */}}
+  {{ $allVariantIds := slice }}
+  {{ range $entry := $entries }}
+    {{ $allVariantIds = $allVariantIds | append (index $entry "slug") }}
+  {{ end }}
+  {{ $hasOwnerPage := gt (len $entries) 1 }}
+
+  {{/* Owner requests still require every public variant. An explicit target
+       request reviews only the rows in its verified plan, without rebuilding
+       or presenting unrequested siblings as current. Keep the owner identity. */}}
   {{ if site.Params.reviewAssets }}
-    {{ $selectedCount := 0 }}
+    {{ $selectedEntries := slice }}
     {{ range $entry := $entries }}
       {{ if where $rows "id" (index $entry "slug") }}
-        {{ $selectedCount = add $selectedCount 1 }}
+        {{ $selectedEntries = $selectedEntries | append $entry }}
       {{ end }}
     {{ end }}
-    {{ if eq $selectedCount 0 }}
+    {{ if not $selectedEntries }}
       {{ continue }}
     {{ end }}
-    {{ if ne $selectedCount (len $entries) }}
+    {{ if isset $plan "selected_targets" }}
+      {{ $entries = $selectedEntries }}
+    {{ else if ne (len $selectedEntries) (len $entries) }}
       {{ errorf "%s: independent TEST requires all public variants of its selected owner" $modelRoot }}
     {{ end }}
   {{ end }}
@@ -148,8 +156,6 @@ Generic model page adapter.
   {{ range $entry := $entries }}
     {{ $variantIds = $variantIds | append (index $entry "slug") }}
   {{ end }}
-
-  {{ $hasOwnerPage := gt (len $entries) 1 }}
   {{ $ownerPath := "" }}
   {{ $ownerTitle := "" }}
 
@@ -169,6 +175,7 @@ Generic model page adapter.
     {{ $variantGroups := default (slice) (index $rootMeta "variant_groups") }}
 
     {{ $groupSeen := slice }}
+    {{ $visibleGroups := slice }}
     {{ range $variantGroup := $variantGroups }}
       {{ $variantGroupTitle := index $variantGroup "title" }}
       {{ $groupVariants := index $variantGroup "variants" }}
@@ -179,13 +186,17 @@ Generic model page adapter.
         {{ errorf "%s: variant group %s has no variants" $modelRoot $variantGroupTitle }}
       {{ end }}
       {{ range $groupVariant := $groupVariants }}
-        {{ if not (in $variantIds $groupVariant) }}
+        {{ if not (in $allVariantIds $groupVariant) }}
           {{ errorf "%s: variant group %s references unknown variant %s" $modelRoot $variantGroupTitle $groupVariant }}
         {{ end }}
         {{ if in $groupSeen $groupVariant }}
           {{ errorf "%s: variant %s appears in more than one variant group" $modelRoot $groupVariant }}
         {{ end }}
         {{ $groupSeen = $groupSeen | append $groupVariant }}
+      {{ end }}
+      {{ $visibleVariants := intersect $groupVariants $variantIds }}
+      {{ if $visibleVariants }}
+        {{ $visibleGroups = $visibleGroups | append (dict "title" $variantGroupTitle "variants" $visibleVariants) }}
       {{ end }}
     {{ end }}
 
@@ -222,7 +233,7 @@ Generic model page adapter.
         "cadRoot" $modelRoot
         "cadPriority" $priority
         "ownerVariantIds" $variantIds
-        "variantGroups" $variantGroups
+        "variantGroups" $visibleGroups
       )
     ) }}
 

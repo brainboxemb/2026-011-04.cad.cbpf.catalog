@@ -1,0 +1,5 @@
+# MFT Fixing Gauge — verification
+
+The virtual uncut corner remains the XY datum. One connected printable body has a 74 × 158 mm envelope, a 2 mm plate and 8 mm high locating lips. The side pads are Y=32..56 and 132..156, with a clear 76 mm interval. The short lip and 30 mm corner relief are unchanged. The central 52 × 74 mm window runs X=10..62, Y=40..114. The Ø8.5 mm screw opening remains at (52,136); two 24 × 2 mm slots intersect at its center. Four circular arcs remain. Mirror X for the right hand.
+
+Independent volume: start with 2(74×158−34²/2), subtract the 52×74 window and circular-cross union, then add 8(2×48+2×40) for the locating lips. For radius r=4.25 and half-slot width a=1, one strip of the circle has area 2(a√(r²−a²)+r² asin(a/r)). The union area is 92+πr²−(2×strip−4). Expected volume 15701.877197851 mm³; remaining cylinder sweep 251.128314954 degrees. Check the original radius, through access, one closed body, full native save/reopen, both side datums, clear gap, window bounds, slot widths and four arc locations independently. Physical fit and stiffness remain unverified.
