@@ -74,18 +74,41 @@ class WorkflowAdapterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare_source_history(repo, dispatch)
 
+    def test_one_pages_render_route_for_each_candidate(self):
+        with TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            for head, base, same_repo, scope, package in (
+                    ("topic", "dev", True, "dev", "true"),
+                    ("topic", "dev", False, "dev", "false"),
+                    ("topic", "main", True, "main", "false"),
+                    ("topic", "main", False, "main", "false"),
+                    ("dev", "main", True, "dev", "false"),
+                    ("main", "dev", True, "dev", "true"),
+                    ("topic", "exp", True, "exp", "false"),
+                    ("exp", "dev", True, "exp", "false")):
+                with self.subTest(head=head, base=base, same_repo=same_repo):
+                    self.assertEqual(pages_route(repo, head, base, same_repo),
+                                     {"scope": scope, "rolling": "false", "package": package})
+            (repo / "build.yml").write_text(
+                "schema: 1\nbranch: topic\nmodules: []\nmodels: all\ntasks: [build]\n"
+                "output: {scope: test}\n")
+            self.assertEqual(pages_route(repo, "topic", "dev", True),
+                             {"scope": "dev", "rolling": "true", "package": "true"})
+            self.assertEqual(pages_route(repo, "topic", "dev", False),
+                             {"scope": "dev", "rolling": "false", "package": "false"})
+
     def test_rolling_candidate_routes_and_missing_build(self):
         with TemporaryDirectory() as tmp:
             repo = Path(tmp)
             self.assertEqual(pages_route(repo, "dev", "main", True),
-                             {"scope": "dev", "rolling": "false"})
+                             {"scope": "dev", "rolling": "false", "package": "false"})
             self.assertEqual(pages_route(repo, "topic", "main", True)["scope"], "main")
             (repo / "build.yml").write_text(
                 "schema: 1\nbranch: topic\nmodules: []\nmodels: all\ntasks: [build]\noutput: {scope: test}\n")
             self.assertEqual(pages_route(repo, "topic", "dev", True)["rolling"], "true")
             self.assertEqual(pages_route(repo, "topic", "dev", False)["rolling"], "false")
             self.assertEqual(pages_route(repo, "topic", "main", True),
-                             {"scope": "main", "rolling": "false"})
+                             {"scope": "main", "rolling": "false", "package": "false"})
             self.assertEqual(pages_route(repo, "topic", "", True)["rolling"], "false")
             with self.assertRaisesRegex(ValueError, "was not built"):
                 test_output(repo, "topic")
@@ -102,7 +125,7 @@ class WorkflowAdapterTests(unittest.TestCase):
                 self.assertEqual(test_output(repo, "exp"), {"enabled": "false"})
                 self.assertEqual(test_output(repo, "dev"), {"enabled": "false"})
                 self.assertEqual(pages_route(repo, "topic", "exp", True),
-                                 {"scope": "exp", "rolling": "false"})
+                                 {"scope": "exp", "rolling": "false", "package": "false"})
                 plan.write_text(json.dumps({**good, "source_sha": "b" * 40}))
                 with self.assertRaisesRegex(ValueError, "checked-out source"):
                     test_output(repo, "topic")
