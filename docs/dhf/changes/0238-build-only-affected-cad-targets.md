@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Proposed |
+| Status | Implementation in progress; draft PR #638 |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Let the developer select the targets. Do not introduce target dependency declarations. |

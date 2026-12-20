@@ -139,6 +139,15 @@ def record_selection(repo, initial, selection, modules, models, *, namespace,
     _write_attempt(repo, data)
 
 
+def mark_review_reuse(repo):
+    path = repo / _ATTEMPT
+    if not path.is_file():
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["selection"]["execution_route"] = "reused-review"
+    _write_attempt(repo, data)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--github-output", type=Path, required=True)

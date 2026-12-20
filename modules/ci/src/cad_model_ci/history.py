@@ -262,7 +262,8 @@ def reviewed_merge_head(repo, baseline, target, *, repository, branch, token, re
         if not any(
             str((comment.get("user") or {}).get("login", "")).casefold() == owner
             and comment.get("body") == "/merge"
-            and comment.get("created_at", "") <= merged_at
+            and isinstance(comment.get("created_at"), str)
+            and comment["created_at"] <= merged_at
             for comment in comments
         ):
             return None
