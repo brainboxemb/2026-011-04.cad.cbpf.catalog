@@ -125,7 +125,7 @@ The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob
 
 | Job type | Source history required | Generated data |
 | --- | --- | --- |
-| Ordinary PR verification | Exact head only; promotion additionally needs evidence ancestry | Candidate artifacts only |
+| Ordinary PR verification | Exact head; promotion and unmatched report-only proof additionally need exact ancestry | Candidate artifacts only |
 | Ordinary permanent CI / qualification | Exact source ancestry; qualification also retrieves the immutable dispatch revision and proves ancestry | Matching durable build scope where required |
 | Pages PR, permanent and TEST renderer | Exact head initially; restore only renderer ancestry for model dates and proof | Matching build scope; TEST falls back only for missing public previews |
 | Trusted Pages writer | Exact MAIN source; full producer/source and generated build commit ancestry; blob-filtered build history with exact plan blob | Fully materialized current gh-pages tip; validated package and plan digest, sibling proof and non-forced update |
@@ -153,7 +153,7 @@ flowchart TD
 | Step | Input → output | Why / failure |
 | --- | --- | --- |
 | Checkout | PR head SHA → exact source | Test submitted source, not a moving branch. |
-| Prepare and select | Python, root and local config → selection | Matching work file limits scope; mismatched/missing file falls back to full inventory. |
+| Prepare and select | Python, root and local config → selection | Matching work file limits scope. For an unmatched same-repository docs PR to DEV, proven report-only paths select CI and Pages tests without CAD. All other unmatched requests fall back to full inventory. |
 | Execute | Modules, owners, profile → results and plan | Run module tests first; run CAD only when build task and models are selected. Fail on failed checks. |
 | Retain | Completed results, SHA and attempt → artifacts | The CI module declares the retained evidence inventory; Actions transports those exact paths. Full candidate evidence is not independent permanent qualification. |
 | Promotion PR | DEV → MAIN → required full proof or baseline with verified reuse | All module tests; fallback to full CAD if complete independent proof is unavailable. |
@@ -379,7 +379,7 @@ This diagram covers changed-path selection after resolving the relevant baseline
 | Rule | Current behavior and reason |
 | --- | --- |
 | Root ci.yml | Full selection: global configuration can affect every model. Pure-pin independent qualification has a regression shortcut. |
-| [CI module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/ci.yml), impact: full | All modules and active owners; conservative because selection, tests and proof are shared. The read-only TEST renderer is a CI job and uses the Pages module. The retained historical TEST-publication module has self impact; the CI module still selects all active owners on permanent DEV when changed. |
+| [CI module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/ci.yml), impact: full | All modules and active owners; conservative because selection, tests and proof are shared. The read-only TEST renderer is a CI job and uses the Pages module. Pages owns the TEST lifecycle notifier and its tests; the older rolling CAD staging module is retired. The CI module still selects all active owners on permanent DEV when changed. |
 | [Build module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/ci.yml), impact: models | Matching modules and all active owners; shared execution or verification can affect every model. |
 | Other module, self | Matching module tests; explicit extra watches allowed. |
 | Model source/config | Matching active owner plus downstream consumers; geometry can change indirectly. |
@@ -429,7 +429,7 @@ flowchart LR
     P --> G["Verified gh-pages scope"]
 ```
 
-Generated scopes contain complete public output, not a second registry. Incremental DEV retains unchanged active rows with their actual earlier build source. Qualification-only cases never appear as public rows. Pages uses exact plan source and generated revision with the matching branch's own renderer. Only the trusted MAIN publisher writes static scope files. A website-only change can render existing CAD output without SolidCraft. An isolated TEST description edit may reuse the original successful CAD artifact from the same review. The current review page must retain the actual earlier CAD source and run; uncertain evidence falls back to the requested build. The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md) explains commands, publication constraints and report interpretation.
+Generated scopes contain complete public output, not a second registry. Incremental DEV retains unchanged active rows with their actual earlier build source. Qualification-only cases never appear as public rows. Pages uses exact plan source and generated revision with the matching branch's own renderer. Only the trusted MAIN publisher writes static scope files. The superseded whole-site writer is retired. The permanent renderer and trusted writer reject dirty source inputs at their respective exact revisions. A website-only change can render existing CAD output without SolidCraft. An isolated TEST description edit may reuse the original successful CAD artifact from the same review. The current review page must retain the actual earlier CAD source and run; uncertain evidence falls back to the requested build. The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md) explains commands, publication constraints and report interpretation.
 
 ## 7. Performance and verification rationale
 

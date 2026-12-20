@@ -37,6 +37,11 @@ class ScopeRenderTests(unittest.TestCase):
         (self.repo / "source.txt").write_text("CAD")
         self.source = self.commit(self.repo, "CAD source")
         (self.repo / "renderer.txt").write_text("new renderer")
+        self.renderer_inputs = ("ci.yml", "site/content.md", "modules/pages/src/renderer.py")
+        for name in self.renderer_inputs:
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("committed renderer input")
         self.renderer = self.commit(self.repo, "renderer")
         self.init(self.generated)
         scope = self.generated / "dev"
@@ -82,6 +87,28 @@ class ScopeRenderTests(unittest.TestCase):
         self.plan.write_text("{}")
         with self.assertRaises(PagesVerificationError):
             render_scope(**self.args())
+
+    def test_dirty_renderer_input_refused_before_rendering(self):
+        for name in self.renderer_inputs:
+            with self.subTest(path=name):
+                (self.repo / name).write_text("dirty renderer input")
+                with patch("cad_model_pages.scope_render.build") as render:
+                    with self.assertRaisesRegex(PagesVerificationError, "input is not clean"):
+                        render_scope(**self.args())
+                    render.assert_not_called()
+                self.assertFalse(self.destination.exists())
+                self.git(self.repo, "restore", "--", name)
+
+    def test_renderer_change_during_generation_refuses_package(self):
+        def changed_renderer(**kw):
+            self.fake_render(**kw)
+            (self.repo / self.renderer_inputs[-1]).write_text("changed during rendering")
+
+        with (patch("cad_model_pages.scope_render.read_release_index", return_value=self.release),
+              patch("cad_model_pages.scope_render.build", side_effect=changed_renderer)):
+            with self.assertRaisesRegex(PagesVerificationError, "input is not clean"):
+                render_scope(**self.args())
+        self.assertFalse((self.destination / "manifest.json").exists())
 
     def test_wrong_scope_refused(self):
         with self.assertRaises(PagesVerificationError):

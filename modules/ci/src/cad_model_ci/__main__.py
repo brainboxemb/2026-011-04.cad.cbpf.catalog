@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 
 from .config import current_branch, full_selection, load_build, load_project
-from .history import (changed_paths, last_successful_dev_sha,
+from .history import (changed_paths, exact_pr_changes, last_successful_dev_sha,
                       successful_qualification_shas, toolchain_pin_update)
 from .items import discover_models, discover_modules, select
 from .project_descriptors import validate_project_descriptors
@@ -20,7 +20,8 @@ from .promotion import (retain_dev_qualification, retain_full_dev_candidate, ret
                         reusable_promotion, write_receipt)
 from .runner import execute
 from .review_reuse import reuse_review
-from .selection import changed_selection, expand_model_dependents
+from .selection import (changed_selection, model_selection, report_only_selection,
+                        verification_mode)
 
 
 def _selection(repo, project, branch, modules, models):
@@ -97,6 +98,20 @@ def _selection(repo, project, branch, modules, models):
         if "build" in selection.tasks and (len(active) != 1 or set(selection.models) != active):
             raise ValueError("EXP CAD builds require exactly one active and selected model owner")
         return replace(selection, branch=branch)
+    if (selection is None and event == "pull_request"
+            and base == project.development_branch and branch.startswith("docs/")):
+        changes = exact_pr_changes(
+            repo, branch=branch, base=base,
+            repository=os.environ.get("GITHUB_REPOSITORY", ""),
+            event_path=os.environ.get("GITHUB_EVENT_PATH", ""))
+        report = report_only_selection(
+            branch=branch, changes=changes, modules=modules, models=models)
+        if report is not None:
+            print("Report-only PR: exact regular Markdown changes; "
+                  "CI and Pages tests, no CAD build.", flush=True)
+            return report
+        print("Report-only PR proof unavailable or mixed changes; full fallback.",
+              flush=True)
     return selection or full_selection(branch)
 
 
@@ -147,42 +162,6 @@ def _output_namespace(project, branch: str, selection) -> str:
     if branch in permanent:
         return branch
     return project.development_branch
-
-
-def verification_mode(project, branch, selection, *, qualification=False):
-    """Split ordinary CBPF development from immutable full qualification."""
-    if qualification:
-        return "regression" if selection.verification == "regression" else "full"
-    target = os.environ.get("GITHUB_BASE_REF", "").strip()
-    if not project.forge.snapshot or project.stable_branch in (branch, target):
-        if selection.verification in ("baseline", "focused", "regression"):
-            raise ValueError("reduced verification is restricted to CBPF development")
-        return "full"
-    return selection.verification or "baseline"
-
-
-def model_selection(project, branch, selection, models, *, qualification=False):
-    """Honor explicit development verification scopes; expand normal impacts."""
-    permanent = {project.stable_branch, project.development_branch}
-    target = os.environ.get("GITHUB_BASE_REF", "").strip()
-    if not qualification and project.experimental_branch in (branch, target):
-        return selection
-    if (not qualification and project.forge.snapshot
-            and branch not in permanent
-            and target in ("", project.development_branch)
-            and selection.verification in ("focused", "regression", "full")
-            and selection.output_scope is None):
-        return selection
-    expanded = expand_model_dependents(selection, models)
-    # Only unchanged downstream consumers may use shorter regression tests.
-    # Full CI/runner/config changes and missing history stay full.
-    # A pure toolchain pin update already requests regression above.
-    if (qualification and project.forge.snapshot and selection.models is not None
-            and expanded.models is not None
-            and set(expanded.models) - set(selection.models)):
-        return replace(expanded, verification="regression",
-                       full_models=tuple(selection.models))
-    return expanded
 
 
 def main(argv=None) -> None:

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Architecture audit completed for review; implementation remains separate |
+| Status | Audit accepted on MAIN, 19 December 2026; implementation remains separate |
 | Author | ChatGPT, at maintainer request |
 | Decision | Inspect the existing architecture before changing it |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
@@ -170,3 +170,7 @@ The earlier whole-site publisher has 12 tests. The active scope tests cover pack
 Evidence: [current lifecycle tests](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/c66f595fa91bb17d93b1a72c14cd8ab6c5e706f1/modules/test-publication/tests/test_workflow.py), [old writer tests](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/c66f595fa91bb17d93b1a72c14cd8ab6c5e706f1/modules/pages/tests/test_publish.py), [scope authorization tests](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/c66f595fa91bb17d93b1a72c14cd8ab6c5e706f1/modules/pages/tests/test_scope_auth.py), [scope Git tests](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/c66f595fa91bb17d93b1a72c14cd8ab6c5e706f1/modules/pages/tests/test_scope_git.py), [scope package tests](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/c66f595fa91bb17d93b1a72c14cd8ab6c5e706f1/modules/pages/tests/test_scope_package.py).
 
 This is a static test-purpose review, not a rerun or an assertion-by-assertion proof. No source or tests have been removed.
+
+## Acceptance
+
+PR #608 integrated the completed audit. Candidate 50532140239 passed 242 CI tests without CAD work. Permanent DEV 50532721743 and independent DEV 50532736050 selected no software or CAD. MAIN promotion #623, permanent MAIN 50533335675 and website publication succeeded. This accepts the audit only. Findings A1–A6 remain implementation inputs under #10 and #259; no old route was removed. See the [final engineering review](../history/reviews/change0219-0223-0225-final-delivery.md).

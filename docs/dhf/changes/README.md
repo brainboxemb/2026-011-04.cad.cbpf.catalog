@@ -231,3 +231,6 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0227](0227-serialize-branch-cleanup.md) | Serialize branch cleanup writers |
 | [0228](0228-documentation-ownership.md) | Consolidate documentation ownership |
 | [0229](0229-model-documentation-cleanup.md) | Remove obsolete model documentation pointers |
+| [0230](0230-report-only-ci-selection.md) | Report-only CI selection |
+| [0231](0231-retire-test-publication.md) | Retire the superseded TEST publication module |
+| [0232](0232-retire-whole-site-writer.md) | Retire the superseded whole-site Pages writer |

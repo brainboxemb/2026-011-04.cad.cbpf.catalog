@@ -52,7 +52,17 @@ All initial checkouts declare depth 1, no tags, an explicit source revision or g
 
 `cad_model_ci.workflow_evidence` declares the performance, PR verification and independent qualification artifact paths. Actions receives the original path patterns as multiline outputs; it preserves the archive layout and attempt-qualified artifact names. `cad_model_ci.release_workflow` owns release identity validation, typed job outputs and summaries, replacing duplicated shell and jq handling. The former one-off independent receiver job is retired; its historical tests and evidence remain.
 
-The normal PR check remains named `ci`. Qualification has no dependency
+The permanent renderer checks the exact clean configuration, site and Pages code before and after generation. The trusted MAIN writer checks its own clean accepted inputs and workflow before publishing. The superseded whole-site write path is retired; the read-only assembly module remains for its existing callers.
+
+The normal PR check remains named `ci`. For an unmatched same-repository
+`docs/` PR to DEV, the CI module verifies the exact event head and base, restores
+only their source ancestry, and inspects regular-file changes. A nonempty change
+set limited to numbered change reports, their index, review Markdown and the
+open plan selects CI and Pages tests with no CAD build. A declared dependency,
+mixed change, non-ancestor base or missing proof retains the full fallback.
+An explicit work request and permanent or EXP checks are unchanged.
+
+Qualification has no dependency
 on publication and never runs Pages. DEV builds can be superseded, but
 qualifications of different immutable SHAs remain independent. MAIN promotion
 can reuse complete independent DEV evidence. Exact-source evidence has
@@ -87,12 +97,13 @@ and selects fresh full CAD verification. This is implemented and tested in
 | --- | --- |
 | modules/ci | Read config, choose items, history, qualification and promotion evidence |
 | modules/build | Model configuration and inventory, CAD build and export, model verification, generated build publication |
-| modules/pages | Website generation, validation and publication |
-| modules/test-publication | Retained earlier TEST publication policy and tests; current independent TEST generation uses build preview evidence and the Pages scope modules |
+| modules/pages | Website generation, validation, publication and TEST lifecycle notifier tests |
 | modules/merge-policy | Source integration policy |
 | modules/branch-cleanup | Temporary branch cleanup |
 
 The build module owns project and model configuration. CI loads the project and inventory, selects the requested owners, runs software tests and passes the same configuration and selected models to the build pipeline. SolidCraft runs in its managed container. Standalone build CLI calls use the same pipeline and load configuration when it is not supplied. CI depends on build; build does not depend on CI.
+
+`cad_model_ci.workflow` verifies a TEST artifact against the exact committed work request before upload. It checks clean configuration/model inputs, the regular artifact tree, and the same resolved plan used by CI. Pages checks the downloaded artifact tree before rendering. The earlier rolling TEST staging module is retired; the read-only lifecycle notifier and trusted writer are retained.
 
 `cad_model_ci.workflow` provides small CLI adapters for workflow outputs:
 TEST output detection, Pages route, exact candidate source and readable

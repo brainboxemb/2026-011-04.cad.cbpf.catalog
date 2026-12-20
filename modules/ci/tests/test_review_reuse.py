@@ -1,5 +1,6 @@
 """Exercise the actual TEST reuse decision with Git and original CAD evidence."""
 
+from copy import deepcopy
 from dataclasses import replace
 import json
 import os
@@ -13,6 +14,7 @@ from unittest.mock import patch
 from cad_model_build.config import load_project, read_models
 from cad_model_build.input_changes import review_presentation_changes
 from cad_model_build.plan import plan_digest, resolve_plan
+from cad_model_build.publish import PublishError
 from cad_model_build.test_preview import REUSE, require_reused_review, write_results
 from cad_model_ci.config import load_build
 from cad_model_ci.items import discover_modules
@@ -151,6 +153,49 @@ watch: [models/**/model.yml, models/**/page.md]
         self.assertEqual(test_output(self.repo, BRANCH), {"enabled": "true"})
         (self.scope / "models/square/model.step").unlink()
         with self.assertRaises(ValueError):
+            test_output(self.repo, BRANCH)
+
+    def current_candidate(self):
+        plan = resolve_plan(repo=self.repo, project=self.project, models=self.models,
+                            selected_ids=("square",), namespace="test", source_ref=BRANCH,
+                            source_base_ref="dev", verification="full")
+        self.scope.mkdir(parents=True, exist_ok=True)
+        (self.scope / "build-plan.json").write_text(json.dumps(plan))
+        return plan
+
+    def test_current_output_gate_requires_exact_committed_model_request(self):
+        plan = self.current_candidate()
+        self.assertEqual(test_output(self.repo, BRANCH), {"enabled": "true"})
+        for field, value in (("verification", "baseline"), ("models", []),
+                             ("forge", {**plan["forge"], "version": "c" * 40}),
+                             ("solidcraft", {**plan["solidcraft"], "version": "other"})):
+            with self.subTest(field=field):
+                (self.scope / "build-plan.json").write_text(
+                    json.dumps({**plan, field: value}))
+                with self.assertRaisesRegex(ValueError, "current CAD request"):
+                    test_output(self.repo, BRANCH)
+        for field, value in (("owner", "unrequested"), ("commands", "other.json"),
+                             ("built_source_sha", self.base)):
+            with self.subTest(field=field):
+                wrong = deepcopy(plan)
+                wrong["models"][0][field] = value
+                (self.scope / "build-plan.json").write_text(json.dumps(wrong))
+                with self.assertRaisesRegex(ValueError, "current CAD request"):
+                    test_output(self.repo, BRANCH)
+        (self.scope / "build-plan.json").write_text(json.dumps(plan))
+        self.write("models/square/cbpf/model.py", "dirty input")
+        with self.assertRaisesRegex(ValueError, "not clean"):
+            test_output(self.repo, BRANCH)
+
+    def test_current_output_gate_rejects_artifact_links_and_nested_git(self):
+        self.current_candidate()
+        unsafe = self.scope / "unsafe"
+        unsafe.symlink_to(self.repo / "ci.yml")
+        with self.assertRaisesRegex(PublishError, "unsafe publication entry"):
+            test_output(self.repo, BRANCH)
+        unsafe.unlink()
+        (self.scope / ".git").mkdir()
+        with self.assertRaisesRegex(PublishError, "unsafe publication entry"):
             test_output(self.repo, BRANCH)
 
     def test_failed_missing_or_already_reused_artifact_falls_back(self):

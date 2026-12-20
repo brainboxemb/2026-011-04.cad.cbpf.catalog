@@ -25,7 +25,7 @@ class QualificationSelectionTests(unittest.TestCase):
     @patch("cad_model_ci.__main__.successful_qualification_shas", return_value=("a" * 40,))
     @patch("cad_model_ci.__main__.changed_paths", return_value=(
         ".github/workflows/test-publication.yml",
-        "modules/test-publication/tests/test_workflow.py",
+        "modules/pages/tests/test_lifecycle_workflow.py",
     ))
     def test_isolated_publication_selects_no_cad_in_independent_check(self, diff, history):
         repo = Path(__file__).resolve().parents[3]
@@ -34,7 +34,7 @@ class QualificationSelectionTests(unittest.TestCase):
         selection, baseline, reason = qualification_selection(
             repo, project, "dev", modules, models, scope="impacted", source_sha="c" * 40)
         selection = model_selection(project, "dev", selection, models, qualification=True)
-        self.assertEqual(selection.modules, ("test-publication",))
+        self.assertEqual(selection.modules, ("pages",))
         self.assertEqual(selection.models, ())
         self.assertEqual(baseline, "a" * 40)
         self.assertEqual(reason, "changed-impact")

@@ -412,6 +412,42 @@ class ScopeGitTests(unittest.TestCase):
         self.assertEqual(self.show("test/index.html"), "old test")
         self.assertEqual(self.show("index.html"), "old main")
 
+    def test_unrelated_cad_source_is_refused_even_with_matching_plan(self):
+        self.git(self.source, "switch", "--orphan", "unrelated")
+        (self.source / "README.md").write_text("unrelated source")
+        unrelated = self.commit(self.source, "unrelated history", "unrelated")
+        plan = self.build / "main/build-plan.json"
+        plan.write_text(json.dumps({"namespace": "main", "source_sha": unrelated,
+                                    "source_ref": "main"}))
+        self.build_sha = self.commit(self.build, "ineligible MAIN plan", "build")
+        self.plans["main"] = hashlib.sha256(plan.read_bytes()).hexdigest()
+        args = self.package("main")
+        args["expected"]["source"] = unrelated
+        evidence = args["site"] / "pages-build.json"
+        data = json.loads(evidence.read_text())
+        data["source_commit"] = data["plan_source_sha"] = unrelated
+        evidence.write_text(json.dumps(data))
+        args["manifest"] = make_package(args["site"], args["expected"])
+        before = self.pages_sha()
+        with self.assertRaisesRegex(ScopePublishError, "CAD source is not eligible"):
+            publish_scope(**args)
+        self.assertEqual(self.pages_sha(), before)
+
+    def test_same_scope_build_change_after_staging_refuses_push(self):
+        args = self.package("exp")
+        before = self.pages_sha()
+        from cad_model_pages.scope_git import replace_scope
+
+        def change_build(*a):
+            replace_scope(*a)
+            (self.build / "exp/new.txt").write_text("changed during staging")
+            self.commit(self.build, "advance generated scope", "build")
+
+        with patch("cad_model_pages.scope_git.replace_scope", side_effect=change_build):
+            with self.assertRaisesRegex(ScopePublishError, "generated scope moved"):
+                publish_scope(**args)
+        self.assertEqual(self.pages_sha(), before)
+
     def test_source_change_after_staging_refuses_push(self):
         args = self.package("exp")
         before = self.pages_sha()

@@ -4,16 +4,45 @@ from __future__ import annotations
 
 from dataclasses import replace
 from fnmatch import fnmatchcase
+import os
+import re
 
 from .config import BuildSelection, ConfigError, full_selection
 from cad_model_build.config import ModelConfig
-from cad_model_build.input_changes import is_model_presentation
+from cad_model_build.input_changes import InputChange, is_change_report, is_model_presentation
 
 from .items import PythonModule
 
 
 def _matches(path: str, patterns: tuple[str, ...]) -> bool:
     return any(fnmatchcase(path, pattern) for pattern in patterns)
+
+
+_REVIEW = re.compile(r"docs/dhf/history/reviews/(?:README|[a-z0-9][a-z0-9-]*)\.md")
+
+
+def report_only_selection(
+    *,
+    branch: str,
+    changes: tuple[InputChange, ...] | None,
+    modules: tuple[PythonModule, ...],
+    models: tuple[ModelConfig, ...],
+) -> BuildSelection | None:
+    """Select documentation checks only for proven, unwatched report paths."""
+    if not changes:
+        return None
+    for change in changes:
+        path = change.path
+        if not (is_change_report(path) or _REVIEW.fullmatch(path)
+                or path == "docs/notes/plan.md"):
+            return None
+        # A declared dependency overrides the document's ordinary role.
+        if any(_matches(path, item.watch) for item in (*modules, *models)):
+            return None
+    required = ("ci", "pages")
+    if not set(required) <= {module.id for module in modules}:
+        return None
+    return BuildSelection(branch=branch, modules=required, models=(), tasks=("test",))
 
 
 def _local_verification_change(path: str, model: ModelConfig) -> bool:
@@ -115,3 +144,39 @@ def expand_model_dependents(
 
     ordered = tuple(model.id for model in models if model.id in selected | impacted)
     return replace(selection, models=ordered)
+
+
+def verification_mode(project, branch, selection, *, qualification=False):
+    """Split ordinary CBPF development from immutable full qualification."""
+    if qualification:
+        return "regression" if selection.verification == "regression" else "full"
+    target = os.environ.get("GITHUB_BASE_REF", "").strip()
+    if not project.forge.snapshot or project.stable_branch in (branch, target):
+        if selection.verification in ("baseline", "focused", "regression"):
+            raise ValueError("reduced verification is restricted to CBPF development")
+        return "full"
+    return selection.verification or "baseline"
+
+
+def model_selection(project, branch, selection, models, *, qualification=False):
+    """Honor explicit development verification scopes; expand normal impacts."""
+    permanent = {project.stable_branch, project.development_branch}
+    target = os.environ.get("GITHUB_BASE_REF", "").strip()
+    if not qualification and project.experimental_branch in (branch, target):
+        return selection
+    if (not qualification and project.forge.snapshot
+            and branch not in permanent
+            and target in ("", project.development_branch)
+            and selection.verification in ("focused", "regression", "full")
+            and selection.output_scope is None):
+        return selection
+    expanded = expand_model_dependents(selection, models)
+    # Only unchanged downstream consumers may use shorter regression tests.
+    # Full CI/runner/config changes and missing history stay full.
+    # A pure toolchain pin update already requests regression above.
+    if (qualification and project.forge.snapshot and selection.models is not None
+            and expanded.models is not None
+            and set(expanded.models) - set(selection.models)):
+        return replace(expanded, verification="regression",
+                       full_models=tuple(selection.models))
+    return expanded
