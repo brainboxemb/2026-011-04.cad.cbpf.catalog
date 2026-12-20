@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed, implementation pending |
+| Status | Implemented on candidate branch; CI and permanent evidence pending |
 | Date | 2026-12-20 |
 | Decision | Maintainer approved the catalog follow-up plan |
 | Controlling issue | [#259](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/259), follow-up to #10 and Change 0223 |

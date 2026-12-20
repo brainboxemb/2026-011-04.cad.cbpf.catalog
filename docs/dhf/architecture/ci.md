@@ -52,7 +52,15 @@ All initial checkouts declare depth 1, no tags, an explicit source revision or g
 
 `cad_model_ci.workflow_evidence` declares the performance, PR verification and independent qualification artifact paths. Actions receives the original path patterns as multiline outputs; it preserves the archive layout and attempt-qualified artifact names. `cad_model_ci.release_workflow` owns release identity validation, typed job outputs and summaries, replacing duplicated shell and jq handling. The former one-off independent receiver job is retired; its historical tests and evidence remain.
 
-The normal PR check remains named `ci`. Qualification has no dependency
+The normal PR check remains named `ci`. For an unmatched same-repository
+`docs/` PR to DEV, the CI module verifies the exact event head and base, restores
+only their source ancestry, and inspects regular-file changes. A nonempty change
+set limited to numbered change reports, their index, review Markdown and the
+open plan selects CI and Pages tests with no CAD build. A declared dependency,
+mixed change, non-ancestor base or missing proof retains the full fallback.
+An explicit work request and permanent or EXP checks are unchanged.
+
+Qualification has no dependency
 on publication and never runs Pages. DEV builds can be superseded, but
 qualifications of different immutable SHAs remain independent. MAIN promotion
 can reuse complete independent DEV evidence. Exact-source evidence has
