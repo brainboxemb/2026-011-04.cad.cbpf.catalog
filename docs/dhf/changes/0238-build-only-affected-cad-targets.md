@@ -1,217 +1,240 @@
-# Change 0238 — Build only affected CAD targets
+# Change 0238 — Select individual CAD targets in CI
 
-| Field | Value |
+| | |
 | --- | --- |
-| Status | Proposed — review before implementation |
-| Date | 2026-12-20 |
-| Author | ChatGPT, at maintainer request |
-| Decision | Correct unnecessary CAD execution during model development and integration. Do not start a general CI redesign. |
-| Controlling issue | [#10 — CI and CAD build cost](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
-| Triggering example | [#637 — MFT fixing holes and fit gauge](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/637), [CI run 50617331506](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50617331506) |
+| Status | Proposed; no code changes yet |
+| Date / author | 2026-12-20 / ChatGPT at maintainer request |
+| Decision | Change CAD selection from whole model families to individual build targets. |
+| Issue | [#10 — CI performance](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) |
+| Example | [MFT PR #637](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/637) |
 | DEV base | `dfd817046b4b63489b244a64320944d56295e304` |
-| Dependencies | Existing model inventory, build selection, verification profiles, build plan, generated files and promotion proof. Change 0237 is a separate model change. |
 
-## 1. Summary and objective
+## 1. Problem and required result
 
-When an engineer changes one CAD part, CI must build that part and the targets that actually depend on the change. Today CI selects a model owner and builds every target under that owner, even if most are unrelated. This change will correct the selection and reuse of CAD results within the existing CI architecture. It must not remove necessary verification or repeat a completed check solely because a change is merged.
+The MFT worktop and new fit gauge changed. CI built 25 targets, including 19 unchanged rail and fence targets. The successful [run 50617331506](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50617331506) took 129.11 s in the build pipeline. The cause is the selection of an entire model family, not the CAD worker scheduler.
 
-The objective is to reduce unnecessary execution, not to make the CAD kernel faster.
+Keep the existing model families, verification profiles, build pipeline and publication. Change which targets enter the pipeline.
 
-## 2. Problem
-
-The MFT worktop is being corrected to include four underside M8 fixing holes and 30 mm corner cuts. A separate two-handed fit gauge is being added. The other rail parts and fence parts are not being redesigned.
-
-The work request for PR #637 selected three model owners and explicitly requested full verification. CI expanded those owners into 25 CAD targets. Run 50617331506 passed all 25; its reported total build pipeline time was 129.11 seconds. The earlier run 50615098544 spent 114.55 seconds on CAD build and verification and 129.03 seconds on the build pipeline. These are historical observations, not a before/after comparison of this proposed change.
-
-| Requested owner | Targets executed |
-| --- | ---: |
-| `simple-mft` | 1 |
-| `simple-mft-assembly` | 22 |
-| `mft-fixing-gauge` | 2 |
-| Total | 25 |
-
-The request was unnecessarily broad, but a narrower owner list alone cannot solve the problem. The assembly contains both affected worktop targets and independent rail, fence and support targets.
-
-## 3. Current behaviour and intended behaviour
-
-A **model owner** is a model directory with a local `ci.yml`. It owns one or more **CAD targets**. A target is one named build result, such as a worktop, bracket or complete assembly. A **verification profile** defines which checks run for a selected target. A **reused result** is a previously generated file and its verification evidence, whose inputs still match the required target.
-
-| Current behaviour | Intended behaviour |
-| --- | --- |
-| The work request selects owner IDs. | The work request may select individual target IDs within the existing inventory. |
-| A selected owner expands to every variant in the build plan. | CI builds only the required targets. The owner remains responsible for its targets. |
-| A change to a dependency can select every target under the consuming owner. | CI follows the actual target dependencies. Unaffected siblings do not run. |
-| Every selected target can receive the same full verification profile. | Determine the required profile separately from the target selection. Keep the existing profile definitions. |
-| A merge may repeat work that already has valid evidence. | Reuse valid evidence and generated files when they satisfy the current requirements. Execute missing or invalid work. |
-| A broad selection is hard to explain. | Report why every target runs, is reused or is excluded. |
-
-### 3.1 Where the current implementation selects too much
-
-```mermaid
-flowchart TD
-    A["Work request: three model owners"] --> B["CI selects owners and expands owner dependencies"]
-    B --> C["Build plan expands every variant of each owner"]
-    C --> D["25 CAD targets"]
-    D --> E["Full verification of all 25"]
-```
-
-The current `BuildSelection.models` field contains owner IDs. The CI module's `model_selection` function expands owner dependencies. The Build module's `resolve_plan` function then loops over every variant of each selected owner. These three steps explain the observed selection; the parallel worker scheduler does not decide which targets are needed.
-
-### 3.2 Required selection flow
-
-```mermaid
-flowchart TD
-    A["Changed files and requested work"] --> B["Determine target inputs and affected targets"]
-    B --> C{"Are the input relationships known?"}
-    C -- No --> D["Include uncertain targets conservatively"]
-    C -- Yes --> E["Include affected targets and their consumers"]
-    D --> F["Determine required verification for each target"]
-    E --> F
-    F --> G{"Valid result and required evidence already exist?"}
-    G -- Yes --> H["Reuse result with original evidence"]
-    G -- No --> I["Build or verify the target"]
-    H --> J["Report selection and verify required coverage"]
-    I --> J
-    J --> K{"All required checks passed?"}
-    K -- No --> L["Report failure; do not accept the change"]
-    K -- Yes --> M["Complete CI; start separate publication if requested"]
-```
-
-An explicit development request can select a smaller set for design feedback. It cannot override the required impact coverage for integration. Unknown dependencies must cause additional checks, not silent omissions.
-
-## 4. Use cases
-
-| ID | Situation | Required execution |
+| Use case | Before | After |
 | --- | --- | --- |
-| UC1 | Create a new standalone part | Build and verify the new target. Do not build unrelated owners. |
-| UC2 | Change one part in an owner with several targets | Build the changed target and its affected consumers. Keep valid results for unaffected siblings. |
-| UC3 | Change shared part code used in an assembly | Build the part and the assembly targets that import or otherwise consume the changed code or data. |
-| UC4 | Change only one target's verification contract | Repeat the affected checks. Reuse generated geometry only if the existing checks can safely use it. Otherwise build that target again. |
-| UC5 | Change shared geometry, toolchain or an unknown input | Include all targets that may be affected. Keep the existing full-catalog requirement for toolchain changes. |
-| UC6 | Open or update a development PR | Run the requested design checks. Before integration, prove that all required affected targets have adequate evidence. |
-| UC7 | Merge into DEV | Accept the checked revision. Reuse evidence that is valid for the integrated inputs and required profile; run only missing work. Keep ordinary DEV and independent verification as separate decisions. |
-| UC8 | Promote DEV to MAIN | Preserve the complete promotion requirement. Reuse previously accepted evidence only where the existing promotion rules permit it. Do not substitute a partial development result for a full result. |
-| UC9 | Publish a TEST preview or update permanent output | Publish the requested or complete required inventory as appropriate. Reuse unchanged target files without replacing their provenance. Do not rebuild other targets solely for website generation. |
+| Develop worktop and gauge | 25 CAD targets | 3 explicitly requested targets on a draft PR |
+| Integrate the same change | All 25 | 6 affected targets, subject to the input checks below |
+| Publish DEV | Replace the selected families' output | Replace only rebuilt targets; retain unchanged files |
+| Change the CAD toolchain | All active targets | Unchanged |
 
-### 4.1 Concrete MFT acceptance case
+## 2. Change A — Work request (build.yml)
 
-For the specific worktop and fit-gauge change, the expected source impact is:
+**Before**
+
+```yaml
+modules: []
+models: [simple-mft, simple-mft-assembly, mft-fixing-gauge]
+tasks: [build]
+verification: full
+output: {scope: test}
+```
+
+**After — draft design request**
+
+```yaml
+schema: 1
+branch: feature/mft-underside-m8-fixings
+modules: []
+models: []
+targets: [simple-mft, mft-fixing-gauge, mft-fixing-gauge-right]
+tasks: [build]
+verification: full
+output: {scope: test}
+```
+
+R1. Add optional `targets`, a list of existing variant IDs. Require `models: []` when it is present in a work request. Reject unknown or duplicate IDs and target requests without a build task. Existing owner requests, including `models: all`, retain their meaning. EXP and MAIN do not accept partial target requests.
+
+R2. A draft DEV PR executes the requested targets and necessary generated inputs. A ready DEV PR must also execute the affected targets determined from its exact base-to-head changes. It may not omit affected targets by listing fewer IDs. Keep the requested verification profile for development; require full checks for the affected targets of a target-mode ready PR. No new verification profile.
+
+## 3. Change B — Model configuration (model-local ci.yml)
+
+Today `dependencies` and `watch` apply to the entire owner. Add optional fields to each existing variant: `dependencies` (subset of the owner's dependency IDs) and `watch` (additional repository-relative input paths or globs).
+
+**Before — excerpts from simple_mft_assembly/ci.yml**
+
+```yaml
+dependencies: [simple-mft, guide-rail, mounting-rail-m8, flex-bench-dog]
+variants:
+  - id: mft-worktop-805
+    source: cbpf/parts/worktop.py
+  - id: mft-rail-corner-bracket
+    source: cbpf/parts/rail_corner_bracket.py
+```
+
+**After — proposed fields; existing camera and artifact settings stay**
+
+```yaml
+dependencies: [simple-mft, guide-rail, mounting-rail-m8, flex-bench-dog]
+variants:
+  - id: mft-worktop-805
+    source: cbpf/parts/worktop.py
+    dependencies: [simple-mft]
+    watch:
+      - models/assemblies/simple_mft_assembly/cbpf/mft_materials.py
+  - id: mft-rail-corner-bracket
+    source: cbpf/parts/rail_corner_bracket.py
+    dependencies: []
+    watch:
+      - models/assemblies/simple_mft_assembly/cbpf/mft_rail_corner_bracket.py
+      - models/assemblies/simple_mft_assembly/verify/parts/rail_corner_bracket/**
+```
+
+These are excerpts illustrating the interface, not the final dependency inventory. Confirm each variant's complete imports, shared verification helpers and data before narrowing it.
+
+R3. Add to `ModelVariant`:
+
+```python
+dependencies: tuple[str, ...] | None = None
+watch: tuple[str, ...] | None = None
+```
+
+The existing Build configuration parser reads these fields once. An omitted field inherits the conservative owner rule. An explicit empty list means no additional input of that kind. A target always watches its entrypoint and the matching `.expected.yml` and `.verify.py` files. Shared source files, reference files and imported verification helpers must be declared in its watch list. Existing owner dependencies remain the release and execution dependency contract.
+
+R4. Only narrow an owner when its variant input declarations have been reviewed as complete. For an undeclared file within an affected owner's input scope, include the whole owner. Use the existing owner-wide rule for changes to common settings, unknown configuration, activation or unreviewed inputs. For changes limited to one variant's configuration, compare the old and new parsed variant fields and select only that variant. Do not compare YAML line numbers. No new Python import parser.
+
+## 4. Change C — Selection and execution
+
+### Data passed between modules
+
+```mermaid
+classDiagram
+    class ModelConfig {
+        id
+        variants
+        dependencies
+        watch
+    }
+    class ModelVariant {
+        id
+        source
+        dependencies : optional tuple
+        watch : optional tuple
+    }
+    class BuildSelection {
+        models
+        targets : optional tuple
+        verification
+        full_models
+        full_targets : tuple
+    }
+    ModelConfig "1" *-- "1..*" ModelVariant
+    BuildSelection ..> ModelVariant : selects by id
+```
+
+R5. Add `targets: tuple[str, ...] | None = None` and `full_targets: tuple[str, ...] = ()` to `BuildSelection`. Internally, `models` remains the selected owner IDs; `targets` narrows their variant rows. `None` means all variants of those owners. For mixed regression, `full_targets` identifies directly changed targets; existing `full_models` continues to work for whole-owner selections.
+
+### Selection algorithm
+
+```mermaid
+flowchart TD
+    A["Read exact changed paths and work request"] --> B{"Global or unknown impact?"}
+    B -- Yes --> C["Existing conservative selection"]
+    B -- No --> D["Find affected owners using existing rules"]
+    D --> E{"Owner has complete target declarations?"}
+    E -- No --> F["All variants of affected owner"]
+    E -- Yes --> G["Match target inputs and dependency changes"]
+    G --> H["Add required generated input targets"]
+    F --> H
+    C --> H
+    H --> I["Select required verification profile"]
+    I --> J["Build only selected target rows"]
+    J --> K["Report completed checks"]
+```
+
+R6. Modify the existing selector, not add another selector. For each affected owner, match changed regular paths against target inputs; expand source impacts using variant dependency declarations. A verification-only change does not propagate as a geometry change. A dependency whose generated output is required must also be present in the execution plan. Where the required generated input cannot be narrowed, include its whole owner. Log selected IDs and the reason for each selection. Apply the same target impact rules to ordinary DEV and independent DEV verification.
+
+### Exact software changes
+
+Paths below are relative to the named Python package under `modules/`.
+
+| File / function | Required code change |
+| --- | --- |
+| CI `config.py: load_build` | Parse `targets`; enforce R1. |
+| Build `config.py: _variant_list, read_models` | Parse and validate R3 fields. Keep one owner and variant inventory. |
+| CI `selection.py: changed_selection, model_selection` | Implement R4–R6; preserve owner fallback. Compare old/new parsed configurations when narrowing a configuration edit. |
+| CI `__main__.py: _selection, qualification_selection, main` | Pass the exact comparison revisions to the selector; resolve target requests to owners. Use existing `history.exact_pr_changes` for ready PRs. Print actual target IDs and full overrides. |
+| CI `runner.py: execute` | Pass `selected_targets=selection.targets` and `full_targets=selection.full_targets` to Build. |
+| Build `pipeline.py: execute` | Forward these two arguments to `resolve_plan`. |
+| Build `plan.py: resolve_plan` | Validate selected target IDs and emit rows only for them. Assign the full profile using existing owner overrides or the new target overrides. Retain the existing owner ordering and row fields. |
+| CI `workflow.py: _require_review_request` | Pass the identical target selection to `resolve_plan` when checking the TEST artifact. Reject any missing or unexpected target row. |
+| CI `review_reuse.py: reuse_review` | Check exact selected target IDs as well as owners before reusing a previous TEST artifact. Keep existing presentation-only reuse conditions. |
+| CI `promotion.py: retain_dev_qualification, retain_full_dev_candidate, write_receipt` | Do not treat all selected owner IDs as proof of all targets. Require complete expected target coverage before retaining a full-catalog receipt. Keep the existing bundle checks. |
+| `.github/workflows/ci.yml` | Add `ready_for_review` to PR events, alongside opened, synchronize and reopened. Ensure the ready check supersedes the draft check. |
+| Merge policy `__main__.py` | Refuse a draft PR and require the successful ready check for target-mode requests. Verify the current head and base coverage before accepting; reject stale coverage. |
+
+**Build plan — essential change:**
+
+```python
+# Current
+for model in selected:
+    for variant in sorted(model.variants, key=lambda item: item.id):
+        # Create plan row for every variant.
+
+# Proposed
+for model in selected:
+    for variant in sorted(model.variants, key=lambda item: item.id):
+        if selected_targets is not None and variant.id not in selected_targets:
+            continue
+        # Create the same plan row for this target.
+```
+
+The two new optional keyword arguments of `pipeline.execute` and `resolve_plan` are `selected_targets: tuple[str, ...] | None = None` and `full_targets: tuple[str, ...] = ()`. The current calls remain valid. Generated-input expansion happens before the plan is created.
+
+## 5. Change D — Keep existing publication
+
+R7. The existing `publish.py:_merge_plan` already merges rows by target ID, and `_update_scope` copies only the candidate targets. Reuse these functions without redesign. Ensure the expected active inventory is still complete; keep the original source revision and toolchain of unchanged rows. If a necessary unchanged DEV output is missing, include that target in the build or reject the publication. Never relabel older evidence as newly executed.
 
 ```mermaid
 flowchart LR
-    W["Worktop geometry and checks"] --> A["simple-mft"]
-    W --> B["mft-worktop-805"]
-    W --> C["mft-work-surface-assembly"]
-    C --> D["simple-mft-assembly"]
-    G["New gauge geometry and checks"] --> E["mft-fixing-gauge"]
-    G --> F["mft-fixing-gauge-right"]
+    A["Previous DEV: complete output"] --> C["Existing incremental publisher"]
+    B["Current build: affected target rows only"] --> C
+    C --> D["Complete DEV: replaced affected rows, unchanged siblings retained"]
 ```
 
-| Target | Design feedback request | Integration coverage |
+R8. Preserve independent DEV verification and complete MAIN promotion checks. This change avoids rebuilding unaffected siblings; it does not introduce new cross-run acceptance receipts or transfer a PR's full evidence into an independent DEV run. Ordinary DEV retains its baseline profile. Independent DEV retains full checks for directly changed targets and regression for eligible unchanged affected consumers. Keep current TEST authorization, EXP isolation, parked-owner behaviour and retirement. Cross-run reuse of affected-target verification is outside this first fix.
+
+## 6. Acceptance tests
+
+For the actual [MFT change](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/637/files), the proposed affected set is:
+
+| Target ID | Draft request | Ready impact |
 | --- | --- | --- |
-| `simple-mft` | Yes | Yes |
-| `mft-fixing-gauge` | Yes | Yes |
-| `mft-fixing-gauge-right` | Yes | Yes |
-| `mft-worktop-805` | On request | Yes |
-| `mft-work-surface-assembly` | On request | Yes |
-| `simple-mft-assembly` | On request | Yes |
-| Other 19 MFT assembly targets | No | Reuse if unchanged and evidence is valid |
-| Unrelated catalog models and general software modules | No | No work for this model-only change, unless another declared input requires it |
+| simple-mft | Build | Full |
+| mft-fixing-gauge | Build | Full |
+| mft-fixing-gauge-right | Build | Full |
+| mft-worktop-805 | — | Full |
+| mft-work-surface-assembly | — | Full |
+| simple-mft-assembly | — | Full |
+| Other 19 assembly targets | — | — |
 
-The expected outcome is three targets for a focused design request and at most six newly executed targets for integration, given valid existing results for the other 19 and no additional input changes. The six target IDs are the proposed acceptance oracle. The source of the worktop, work-surface assembly, complete assembly and independent support frame was inspected at DEV. Before implementation, check every remaining target's source, verification helpers, shared configuration and execution inputs against the exact PR #637 delta. Record that inventory in the test fixture. Do not hard-code MFT names in the selector or accept a six-target count by ignoring a real dependency.
+The three assembly consumers follow from the worktop source imports and their changed verification contracts. The assembly's changed `ci.yml` adds a snapshot only to `mft-worktop-805`. Confirm the remaining 19 input closures before accepting this table. It assumes their previous results are present and valid.
 
-## 5. Requirements
-
-| ID | Requirement |
+| Test | Expected result |
 | --- | --- |
-| R01 | CI must select CAD targets by their unique existing variant IDs, without duplicating the owner inventory. |
-| R02 | A source or configuration change must select every target whose effective geometry, export or verification inputs change. |
-| R03 | CI must include transitive consumers of a changed target or shared input, and exclude unrelated siblings when their inputs are known. |
-| R04 | An explicit target request must reject unknown IDs and duplicates. It must not silently bypass integration coverage. Existing owner requests and `all` must continue to work. |
-| R05 | If an input relationship cannot be proved, CI must include the uncertain targets. Root toolchain changes must retain complete catalog coverage. |
-| R06 | CI must determine the verification profile independently of the selected target set. It must retain the existing baseline, focused, regression and full definitions and integration requirements. |
-| R07 | CI may reuse a target result only after proving matching effective inputs, toolchain, required verification profile and artifact integrity. A failed, missing or insufficient result must not satisfy acceptance. |
-| R08 | Reuse must retain the actual source revision, result and file identity. CI must never claim that a reused target was rebuilt or reverified at the current revision. |
-| R09 | A PR and its permanent DEV successor must cover the required target set without repeating valid work simply because a squash merge changed the commit ID. Independent DEV checks must still have their required independent evidence. |
-| R10 | MAIN promotion, EXP isolation, parked owners, explicit full requests, qualification-only targets and existing merge checks must retain their current guarantees. |
-| R11 | Partial CAD execution must not delete unchanged targets or overwrite another publication scope. Retired targets must still be removed deliberately. TEST previews must follow existing failed-preview and fallback rules. |
-| R12 | CI must log each selected, reused and excluded target, its reason, required verification profile and evidence where applicable. |
-| R13 | The MFT example in section 4.1 must not execute the 19 unchanged assembly targets when the stated evidence and input conditions hold. |
+| T1 — parser and plan (R1, R3, R5) | Request one target in a multi-target owner: exactly one row. Unknown or duplicate ID rejected. Legacy owner/all requests unchanged. |
+| T2 — draft and ready PR (R2) | MFT draft plan contains the three requested IDs. Ready event produces the six affected IDs with full checks. Missing impact coverage or stale base cannot merge. |
+| T3 — source and verify changes (R4, R6) | Worktop change selects its three assembly consumers and the standalone part. A rail-only helper change selects its actual users. A target-local verify change does not trigger geometry consumers. Unknown input selects the conservative owner set. |
+| T4 — configuration change (R4) | Change only one variant's snapshot: select that variant. Change a common owner setting: select the whole owner. Change root toolchain: retain complete catalog coverage. |
+| T5 — execution and TEST (R5–R7) | Plan, executed target IDs and uploaded TEST plan match. Reject a missing/extra row or missing generated input. Existing failure and fallback cases remain green. |
+| T6 — DEV merge (R7, R8) | Incremental output retains all 19 unchanged targets byte-for-byte, with their original source IDs. Missing unchanged output cannot pass. Ordinary and independent DEV select the required affected targets with their existing profiles. |
+| T7 — full proof (R8) | A partial target set covering every owner still cannot create a complete promotion receipt. Existing MAIN, EXP and release tests pass. |
+| T8 — actual CI (R2, R6–R8) | Replay the MFT candidate; inspect actual execution, not just selected IDs. Three draft and six ready targets if the stated inputs hold. Record CAD batch, pipeline, CI job and publication durations separately. No unrelated CAD or general module tests in the model-only PR. |
 
-## 6. Proposed implementation within the existing architecture
+Add tests to the existing CI selection/configuration/workflow suites, Build plan/configuration/publication suites and merge-policy suite. No second CI test harness. The infrastructure change itself must run its required software tests and existing permanent gates; the current full-impact rules may select all catalog models for that delivery.
 
-Keep the existing owner discovery, central CI selector, Build module, build plan, workers and publishers. Do not introduce a new service, a parallel selection framework or a second model registry.
+## 7. Implementation order and rollback
 
-| Existing component | Proposed change |
-| --- | --- |
-| Model-local `ci.yml` and Build configuration | Allow target-specific input and dependency declarations on the existing variant records. Keep owner-wide defaults for shared or uncertain inputs. Validate references using the existing inventory. Use existing source and verification declarations wherever sufficient. |
-| `cad_model_ci.config.BuildSelection` | Extend the existing work request with an optional target selection. Proposed spelling: `targets: [target-id, ...]`; owner selection remains compatible. Define the allowed combinations in the configuration tests. |
-| `cad_model_ci.selection` | Determine affected target IDs from changed paths and expand target dependencies. Reuse existing path matching and conservative owner impact rules. |
-| `cad_model_build.plan.resolve_plan` | Resolve only the executable target rows and identify required existing rows for reuse. Separate logical coverage from execution. Preserve execution dependencies and build order. |
-| Existing result and publication modules | Validate and carry forward unchanged results and provenance. Reuse existing plan, input comparison, artifact integrity and promotion mechanisms. Extend them only where their current owner-level checks are insufficient. |
-| Current CI manual and tests | Document the supported work request and actual selection rules. Add the use cases as acceptance tests. Keep workflow orchestration unchanged unless a proven interface change requires it. |
+1. Confirm all MFT variant inputs and the expected target list. Approve this request.
+2. Implement A and B; test parsing, compatibility and dependency refusal.
+3. Implement C; prove exact execution and ready-PR coverage.
+4. Verify D using the existing incremental publisher; run the MFT acceptance tests.
+5. Update the existing architecture and CI manual, then integrate through /merge.
 
-The exact input boundary must include transitive Python imports, declared shared data, effective target configuration, parameter and verification files, reference files and generated inputs. Compare target-local configuration changes separately from owner-wide changes. A declaration is not by itself proof that an undeclared file has no effect; validate the applicable source relationships. Where a relationship cannot be established, retain the conservative owner selection. Do not add a new Python parser just to guess dependencies.
+If a target is wrongly excluded, the plan loses output, or a partial result authorizes promotion, reject the candidate. Revert the bounded code change to restore owner-based selection. Do not change CAD geometry, tolerances, runtime, scheduler, website architecture or release policy.
 
-Build and verification are different operations. Where existing evidence supports rechecking geometry without rebuilding it, use that existing path. Where it does not, rebuild only that target. The design must document which existing result types are sufficient at each stage before changing execution.
-
-## 7. Verification plan
-
-These checks are planned, not completed.
-
-| Check | Covers | Method and independently expected result |
-| --- | --- | --- |
-| V01 — Explicit request | R01, R04 | Fixture with two owners and multiple targets. Request one target; only that target enters the execution plan. Reject duplicate and unknown IDs. Owner and all requests retain existing expansion. |
-| V02 — Target-local and shared changes | R02, R03 | Change a target entrypoint, target-specific configuration, shared helper, and a shared verification helper separately. Compare the selected IDs to a manually defined expected set. |
-| V03 — Assembly chain | R03, R05 | Fixture with a part, subassembly, complete assembly and independent sibling. Select the three consumers of the change, not the independent sibling. Missing or unresolved dependency data must include the uncertain set. |
-| V04 — Configuration and pins | R02, R05, R10 | Change only a variant's export setting, then an owner-wide setting, then the root toolchain. Expect the variant, all affected owner targets, and all active targets respectively. |
-| V05 — Profiles and evidence | R06, R07 | Exercise matching inputs with sufficient evidence; changed source, changed verification, changed runtime, failed check, missing artifact and insufficient profile. Only the matching sufficient case may reuse the prior evidence. |
-| V06 — Identity and inventory | R08, R11 | Compare actual file hashes and original evidence before and after a partial update. Unchanged siblings remain byte-identical with their original source IDs. Removed targets disappear only through the existing retirement path. |
-| V07 — PR and merge | R04, R09 | Use exact Git commits and a squash merge. A narrower development run cannot satisfy missing integration checks. A valid unchanged result can survive the commit ID change. A changed base or missing independent evidence selects the necessary remaining work. |
-| V08 — Existing lanes | R10, R11 | Run existing MAIN promotion, EXP, parked-owner, full-request, qualification-only, TEST authorization and failed-preview tests. Required verification and scope isolation must not change. |
-| V09 — MFT selection | R12, R13 | Use the exact #637 changed paths and independent target-input inventory. A focused request executes three targets; integration selects the six named targets and reuses the 19 unchanged targets with valid evidence. Exercise a deliberately changed rail helper and a missing prior result to prove the selection expands when required. Inspect actual plan rows and CAD execution, not only printed selection messages. |
-| V10 — Actual CI and performance | R09, R12, R13 | Run the focused candidate and integration scenario on GitHub Actions. Verify counts of targets built, verified and reused, required coverage, and actual artifact/receipt identity. Record all job and nested phase times, runner conditions, and queue delay. Compare like profiles and equivalent timing boundaries. The required work reduction is 25 to at most 6 for the stated MFT integration case; do not invent a wall-clock target. |
-
-Existing software verification remains mandatory for the changed CI and Build modules. Their current module-wide impact rules may select the full catalog in permanent DEV. The implementation candidate must first run the focused infrastructure tests and the existing test project where it proves the selection behaviour. Do not suppress the existing permanent gates merely to demonstrate a faster candidate.
-
-## 8. Out of scope
-
-No new CI framework, worker scheduling changes, runtime upgrade, CAD geometry edits, reduced tolerances, weakening of full promotion requirements, general documentation rewrite, or redesign of Pages authorization. NRK and the isolated EXP workflow remain untouched. Fix the target granularity first; review other CI issues separately.
-
-## 9. Rollout
-
-1. Review and agree this change request before modifying production code.
-2. Establish the exact MFT target dependency and input inventory. Verify what existing result-reuse functions already support. Define the expected selection fixtures before implementing the selector.
-3. Extend the existing configuration and selector. Test explicit selection, changed paths, dependencies and unknown-input fallbacks.
-4. Connect target selection to the existing build plan and result reuse. Verify the complete output inventory and provenance, including failure and retirement paths.
-5. Execute the focused infrastructure tests and actual MFT acceptance case. Verify that required checks run, that unchanged targets do not run unnecessarily, and that unchanged files remain intact.
-6. Integrate through the existing /merge procedure. Verify ordinary and independent DEV, then MAIN promotion and publication through existing gates. Record actual measured results in a separate delivery review.
-7. Update the existing CI manual and architecture page to describe the accepted implementation. Do not turn this change request into a running log.
-
-## 10. Risks and rollback
-
-| Risk | Control and detection |
-| --- | --- |
-| A target dependency is omitted | Validate declarations and use conservative fallback. Negative tests deliberately change shared inputs. |
-| A previously successful result is stale | Match effective inputs and required profile; verify artifact integrity and original evidence. Reject invalid reuse. |
-| Partial publication removes siblings | Compare complete before/after target inventory and file hashes. Keep existing scoped publication authorization. |
-| Smaller PR scope weakens integration | Validate required coverage separately from the development request. Preserve exact PR checks and independent DEV verification. |
-| Performance claim is misleading | Report execution counts and comparable timings separately. Distinguish eliminated work from faster equivalent work. |
-
-If any required target is skipped or output loses provenance, stop integration. Restore the existing owner-based selection by reverting the bounded implementation through the normal merge process. Existing generated results must remain available until replacement verification succeeds.
-
-## 11. Open questions
-
-- [ ] Confirm the exact affected target set and all verification dependencies for PR #637; the six-target oracle is conditional on this audit.
-- [ ] Identify which existing result and promotion proof formats can be reused without changes. Define any necessary extensions before implementation.
-- [ ] Confirm that the proposed target request syntax fits the existing configuration contract.
-- [ ] Agree acceptance of the proposed requirements before implementing them.
-
-## 12. Source references
-
-- [Current CI configuration parser](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dfd817046b4b63489b244a64320944d56295e304/modules/ci/src/cad_model_ci/config.py)
-- [Current owner selection and dependency expansion](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dfd817046b4b63489b244a64320944d56295e304/modules/ci/src/cad_model_ci/selection.py)
-- [Current Build plan expansion](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dfd817046b4b63489b244a64320944d56295e304/modules/build/src/cad_model_build/plan.py)
-- [MFT assembly target inventory](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dfd817046b4b63489b244a64320944d56295e304/models/assemblies/simple_mft_assembly/ci.yml)
-- [Change 0223 — existing CI architecture audit, finding A4](0223-ci-architecture-boundary-audit.md)
-- [CI manual](../architecture/ci.md) and [verification contract](../architecture/verification.md)
+**Open:** final review of the 22 assembly target input declarations and the exact implementation of the ready-check coverage record. The example YAML, interfaces and tests above specify the proposed changes; no production implementation or new measurements are claimed.
