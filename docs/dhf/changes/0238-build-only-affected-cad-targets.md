@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Implementation in progress; draft PR #638 |
+| Status | Accepted on DEV — 2026-12-20 |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Let the developer select the targets. Do not introduce target dependency declarations. |
@@ -177,4 +177,4 @@ If the exact accepted scope cannot be proved, retain existing owner selection. R
 
 ## 9. Delivery status
 
-Draft [PR #638](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/638) contains the implementation. Candidate results and run-by-run evidence are recorded in the PR and will be consolidated in the existing delivery review after permanent checks. The reporting clarification removes the previously proposed archival code and MAIN publication changes. No DEV or MAIN merge has been performed.
+Accepted on DEV through PRs #638, #639 and #637. Both permanent DEV checks passed with six full-profile targets. See the [final engineering review](../history/reviews/change0238-cad-target-selection.md) for configurations, measurements, deviations and evidence. No MAIN promotion required.
