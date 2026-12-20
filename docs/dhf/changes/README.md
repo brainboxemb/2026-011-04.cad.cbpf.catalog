@@ -243,3 +243,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0239](0239-mft-fixing-gauge-open-frame.md) | Open up the MFT fixing gauge |
 | [0240](0240-wood-leddisplay-basic-default.md) | Generate one default Wood LED Display variant per cabinet |
 | [0241](0241-search-indexing.md) | Keep non-production catalog pages out of Google Search |
+| [0242](0242-report-only-work.md) | Run only report checks and avoid redundant DEV Pages renders |
