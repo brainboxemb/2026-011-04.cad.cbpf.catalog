@@ -1,11 +1,11 @@
-"""Thin corner-referenced gauge for the measured MFT underside insert."""
+"""Open-frame corner gauge for the MFT underside insert."""
 
-from cbpf import Axis, BOTTOM, Box, Hole, Plane, Polygon2D, Sketch, component
+from cbpf import *
 
 
 @component
 class MFTFixingGauge:
-    """One printable body; opposite hands cover all four corners by rotation."""
+    """One printable body; opposite hands cover all four corners."""
 
     hand = 1
     side_offset_mm = 52
@@ -15,45 +15,67 @@ class MFTFixingGauge:
     wall_mm = 2
     lip_height_mm = 8
     test_hole_mm = 8.5
-    grid_pitch_mm = 10
-    witness_hole_mm = 2
+    station_margin_mm = 20
+    window_margin_mm = 10
+    window_start_mm = 40
+    pad_length_mm = 24
+    cross_span_mm = 24
+    cross_slot_mm = 2
 
     def build(self):
-        # The virtual uncut board corner is XY=(0, 0). The board rests
-        # on Z=2; the inside faces of the lips locate its straight edges.
-        # Leave the diagonal corner open so the straight edges establish
-        # the datum even if the actual corner cut varies slightly.
-        w = self.side_offset_mm + 2 * self.grid_pitch_mm
-        l = self.end_offset_mm + 2 * self.grid_pitch_mm
+        width = self.side_offset_mm + self.station_margin_mm
+        length = self.end_offset_mm + self.station_margin_mm
+        body = self._plate(width, length)
+        body = self._locating_lips(body, width, length)
+        body = self._open_window(body, width)
+        return self._viewing_cross(body)
+
+    def _plate(self, width, length):
         t = self.wall_mm
         start = self.corner_cut_mm + t
-        points = [(-t, start), (start, -t), (w, -t), (w, l), (-t, l)]
+        points = [(-t, start), (start, -t), (width, -t),
+                  (width, length), (-t, length)]
         points = [(self.hand * x, y) for x, y in points]
         if self.hand < 0:
             points.reverse()
-        with Sketch("Gauge plate", plane=Plane.XY) as plate:
+        with Sketch("Gauge frame", plane=Plane.XY) as plate:
             Polygon2D(points)
-        body = plate.extrude(self.plate_mm)
-        side = Box(t, l-start, self.lip_height_mm, anchor=BOTTOM).move(
-            x=-self.hand*t/2, y=(l+start)/2, z=self.plate_mm,
-        )
-        end = Box(w-start, t, self.lip_height_mm, anchor=BOTTOM).move(
-            x=self.hand*(w+start)/2, y=-t/2, z=self.plate_mm,
-        )
-        body = body + side + end
+        return plate.extrude(self.plate_mm)
 
-        # A clearance hole checks the M8 screw; the eight witness holes
-        # provide a centimeter grid around the theoretical insert center.
-        x = self.hand * self.side_offset_mm
+    def _locating_lips(self, body, width, length):
+        t = self.wall_mm
+        start = self.corner_cut_mm + t
+        # The two separated side pads locate the same straight board edge.
+        for center in (start + self.pad_length_mm/2,
+                       length - self.pad_length_mm/2):
+            pad = Box(t, self.pad_length_mm, self.lip_height_mm,
+                      anchor=BOTTOM).move(
+                x=-self.hand*t/2, y=center, z=self.plate_mm,
+            )
+            body = body + pad
+        end = Box(width-start, t, self.lip_height_mm, anchor=BOTTOM).move(
+            x=self.hand*(width+start)/2, y=-t/2, z=self.plate_mm,
+        )
+        return body + end
+
+    def _open_window(self, body, width):
+        # Keep a continuous frame and a solid bridge around the M8 station.
+        end = self.end_offset_mm - self.cross_span_mm/2 - self.window_margin_mm
+        window = Box(width-2*self.window_margin_mm,
+                     end-self.window_start_mm, self.plate_mm+2).move(
+            x=self.hand*width/2, y=(end+self.window_start_mm)/2,
+            z=self.plate_mm/2,
+        )
+        return body - window
+
+    def _viewing_cross(self, body):
+        # The four surviving circular arcs retain the screw-centering profile.
+        x = self.hand*self.side_offset_mm
         y = self.end_offset_mm
-        witness = Hole(d=self.witness_hole_mm, through_all=True,
-                       direction=Axis.Z).at(
-            x-self.grid_pitch_mm, y-self.grid_pitch_mm, 0,
-        )
-        body = body + witness
-        body = body.rectangular_pattern(
-            witness, count=(3, 3), spacing=self.grid_pitch_mm,
-            suppress=[(1, 1)],
-        )
-        return body + Hole(d=self.test_hole_mm, through_all=True,
+        body = body + Hole(d=self.test_hole_mm, through_all=True,
                            direction=Axis.Z).at(x, y, 0)
+        across = Box(self.cross_span_mm, self.cross_slot_mm,
+                     self.plate_mm+2).move(x=x, y=y, z=self.plate_mm/2)
+        along = Box(self.cross_slot_mm, self.cross_span_mm,
+                    self.plate_mm+2).move(x=x, y=y, z=self.plate_mm/2)
+        return (body - across) - along
