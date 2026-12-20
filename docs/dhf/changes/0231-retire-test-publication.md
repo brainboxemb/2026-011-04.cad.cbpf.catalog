@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; exact candidate and permanent acceptance pending |
+| Status | Accepted on MAIN |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Continue the approved CI simplification plan |
@@ -53,9 +53,13 @@ An old hidden caller may depend on the retired CLI; Git history preserves the im
 
 ## Open questions
 
-- [ ] Verify actual candidate and permanent acceptance; no runtime saving is claimed from file removal.
-- [ ] Whole-site writer retirement and its clean-renderer guard belong to the subsequent A2 change.
+- [x] Verify actual candidate and permanent acceptance; no runtime saving is claimed from file removal.
+- [x] Whole-site writer retirement is accepted separately in Change 0232, with correction 0234.
 
 ## Implementation checkpoint
 
 The existing model selection and verification profile functions moved to their selection module. The output gate now resolves the committed request with those same functions, compares it with the original plan, checks clean configuration and model inputs, and rejects nonregular artifact entries. The reuse path shares the plan-input comparison; completed drawing output stays covered by the existing result evidence. Pages checks the downloaded tree before rendering. Tests exercise mismatched owners, source, pins, verification, paths, dirty model inputs, links and nested Git directories. The lifecycle workflow tests move unchanged to Pages. Its watch list owns the retained notifier and relevant Build dependencies. The former module is removed, with its history intact. No workflow entrypoint or CAD model source changes.
+
+## Final acceptance
+
+See the [delivery review](../history/reviews/change0230-0232-ci-publication-cleanup.md) for actual candidate, permanent DEV, MAIN and publication evidence, including the writer failure and verified correction. MAIN `75845c08` is accepted; no new milestone.

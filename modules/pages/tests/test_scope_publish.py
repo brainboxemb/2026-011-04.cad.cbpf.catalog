@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 import shutil
 import tempfile
@@ -97,6 +98,20 @@ class ScopePublishTests(unittest.TestCase):
             with self.assertRaises(AuthorizationError):
                 self.run_package(download=closed)
             publish.assert_not_called()
+
+
+class WriterEnvironmentTests(unittest.TestCase):
+    def test_writer_cli_starts_without_third_party_packages(self):
+        # The trusted write job installs Python, not the renderer dependencies.
+        root = Path(__file__).resolve().parents[1] / "src"
+        code = ("import sys; sys.path.insert(0, " + repr(str(root)) + "); "
+                "from cad_model_pages.scope_publish import main; "
+                "assert 'yaml' not in sys.modules; main(['--help'])")
+        completed = subprocess.run([sys.executable, "-I", "-S", "-c", code],
+                                   capture_output=True, text=True)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("completed-run", completed.stdout)
+        self.assertIn("reconcile-test", completed.stdout)
 
 
 class TrustedCheckoutTests(unittest.TestCase):
