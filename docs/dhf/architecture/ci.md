@@ -251,7 +251,7 @@ an incomplete archive.
 
 ### Local website verification and independent publication
 
-The read-only Pages PR check runs release and license Hugo tests. A same-repository DEV PR renders one diagnostic package using the existing independent scope renderer. An explicit TEST request still defers its actual preview to PR CI; the durable DEV diagnostic is never published. Other PRs use the matching read-only assembly preview. The permanent renderer and trusted writer are separate jobs.
+The read-only Pages PR check runs release, license and Google Search indexing Hugo tests. A same-repository DEV PR renders one diagnostic package using the existing independent scope renderer. An explicit TEST request still defers its actual preview to PR CI; the durable DEV diagnostic is never published. Other PRs use the matching read-only assembly preview. The permanent renderer and trusted writer are separate jobs.
 
 Hugo mounts the build plan, command JSON and model source files directly.
 Both source and renderer input paths must be clean at their recorded Git
