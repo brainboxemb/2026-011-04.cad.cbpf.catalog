@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed |
+| Status | Generated exact measured data; candidate acceptance pending |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Continue approved CI and CAD cost improvement |
