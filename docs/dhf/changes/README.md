@@ -236,3 +236,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0232](0232-retire-whole-site-writer.md) | Retire the superseded whole-site Pages writer |
 | [0233](0233-direct-pages-dispatch.md) | Dispatch Pages directly from the accepted source branch |
 | [0234](0234-trusted-pages-stdlib.md) | Keep the trusted Pages writer independent of renderer dependencies |
+| [0235](0235-single-pages-pr-render.md) | Render one Pages candidate per pull request |
