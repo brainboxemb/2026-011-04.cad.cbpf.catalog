@@ -9,7 +9,7 @@ reviews. Do not start a parked design without the maintainer's decision.
 | Work | Next action |
 | --- | --- |
 | [#535](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/535) — Simple MFT | Change 0225 accepted on MAIN; nominal one-metre cutting range (800 mm fence, two 200 mm supports). Physical blade clearance, kerf, hardware and driver fit, plank fastening and screw edge distances, support-free printing, PETG strength/creep and loaded behavior remain open. |
-| [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) — CI and CAD cost | Report-only selection (#259) and old publication writer retirement are accepted on MAIN after correction 0234. Direct Pages dispatch (0233) is accepted on DEV; consolidated PR rendering (0235) is integrated on DEV. Complete permanent checks, measured scheduling-weight refresh (0236), and MAIN promotion. Then review impact selection (A4) against actual input boundaries; keep verification requirements. |
+| [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) — CI and CAD cost | Report-only selection (#259) and old publication writer retirement are accepted on MAIN after correction 0234. Direct Pages dispatch (0233) is accepted on DEV; consolidated PR rendering (0235) is accepted on DEV. Scheduling-weight refresh (0236) passed the full candidate and is integrated on DEV; permanent checks and MAIN promotion remain open. No measured acceleration has been established. Then review impact selection (A4) against actual input boundaries; keep verification requirements. |
 
 ## Other open engineering work
 
