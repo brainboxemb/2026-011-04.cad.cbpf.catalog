@@ -48,6 +48,8 @@ flowchart TD
 | Merge policy | [Authorize, merge and dispatch](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/src/cad_model_merge_policy/__main__.py), [branch policy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/src/cad_model_merge_policy/policy.py) | [Policy](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/merge-policy/tests/test_policy.py) |
 | Branch cleanup | [Retire inactive working branches](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/src/cad_model_branch_cleanup/service.py) | [Service](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/branch-cleanup/tests/test_service.py) |
 
+MAIN is the catalog scope intended for Google Search. The Hextra head hook uses the existing build scope to emit a Googlebot noindex directive on DEV, EXP and TEST pages. The trusted TEST index has the same directive; non-production pages remain publicly readable. The central sitemap lists the MAIN catalog sitemap, not the other scopes.
+
 CI depends on build, not the reverse. Pages consumes generated artifacts, not the CAD engine. The build adapter can capture additional images of named model configurations in the existing modeling session. It restores the original row before continuing; it does not create another model variant. Workflow YAML declares triggers, permissions, checkout, module invocations and artifact transport. Tested Python modules own selection, identity validation, provenance, assembly and publication policy. Workflow and module changes must update this architecture and the CI manual together.
 
 ### Toolchain configuration
