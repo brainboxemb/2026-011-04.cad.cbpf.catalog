@@ -1,24 +1,25 @@
-# Change 0237 — Add the four underside M8 fixing locations to the MFT worktop
+# Change 0237 — Correct measured MFT fixing locations and corner cuts
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; native verification pending |
+| Status | Revised requirements; candidate verification pending |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
-| Decision | Model the existing four metal M8 insert interfaces; use 10 mm depth for now |
+| Decision | Model four metal M8 insert interfaces, use 10 mm depth for now, and correct all four corner cuts to 30 × 30 mm |
 | Controlling issue | [#535](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/535) — Simple MFT prototype |
 | DEV base | `dfd817046b4b63489b244a64320944d56295e304` |
 | Dependencies | Shared SimpleMFT component; CBPF step0159 at 4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f |
 
 ## Summary
 
-The actual MFT worktop has four metal M8 threaded inserts in its underside. The CAD model omits these interfaces. Add their measured positions and a provisional 10 mm blind thread depth to the shared worktop component. Represent the threaded interface without inventing the external insert geometry.
+The actual MFT worktop has four metal M8 threaded inserts in its underside. The CAD model omits these interfaces. Add their measured positions and a provisional 10 mm blind thread depth to the shared worktop component. Correct the four corner chamfers from the photo-derived 20 mm to the measured 30 mm along each adjoining edge. Represent the threaded interface without inventing the external insert geometry.
 
 ## Problem and behaviour
 
 | Current | Intended |
 | --- | --- |
 | No underside fixing locations. | Four M8 fixing interfaces, opening from the underside (Z=0). |
+| Four 20 × 20 mm corner cuts were estimated from photos. | Four measured 30 × 30 mm corner cuts at 45 degrees. |
 | Worktop and its assembly use the same component. | Retain that shared definition; no duplicate board or assembly-specific cuts. |
 | Insert outside dimensions and construction have not been measured. | Cosmetic M8 thread with a nominal 6.8 mm cylindrical core; no separate metal body, recess or helix until measured. |
 
@@ -29,9 +30,10 @@ The actual MFT worktop has four metal M8 threaded inserts in its underside. The 
 | R1 | Place one blind M8 threaded hole in each corner region, 52 mm from the left/right edge and 136 mm from the front/rear edge. |
 | R2 | Use a provisional 10 mm depth from Z=0 towards +Z. On the 18 mm stock this leaves 8 mm closed above each hole. |
 | R3 | Use one applied hole and a 2 × 2 rectangular feature pattern. Keep dimensions derived from the worktop size. |
-| R4 | Retain all dog holes, slots, bevels, nominal board envelope, MDF presentation, assembly positions and existing fixed parameter exposure. |
-| R5 | Keep original STEP reference bytes and adjust the independent current-boundary oracle for the deliberate new holes. |
+| R4 | Retain all dog holes, slots, top opening bevels, nominal board envelope, MDF presentation, assembly positions and existing fixed parameter exposure. |
+| R5 | Keep original STEP reference bytes and adjust the independent current-boundary oracle for the deliberate new holes and larger corner cuts. |
 | R6 | Do not model unmeasured outside insert diameter, flange, installation pocket, material volume or strength. |
+| R7 | Each of the four external corners must have a 30 mm equal-leg chamfer through the full 18 mm stock; retain the 805 × 555 mm envelope. |
 
 ## Verification
 
@@ -39,8 +41,9 @@ The actual MFT worktop has four metal M8 threaded inserts in its underside. The 
 | --- | --- | --- |
 | Geometry and access | R1, R2 | Four axes at X=±350.5, Y=±141.5 mm; core radius 3.4 mm, Z=0..10 mm. Existing cylindrical wall and bottom-entry ray checks must find the blind floors. Position and depth tolerance 0.01 mm; existing sampled axial-centroid allowance 0.02 mm. |
 | Source and native commands | R3 | One public ThreadedHole, one rectangular pattern, no extra bodies or independent coordinates in the model. Expect one native hole and one additional rectangular pattern. |
-| Independent volume and topology | R4, R5 | Remove 4π(3.4 mm)²(10 mm) from the accepted volume; retain 0.05 mm³ limit, complete old boundary checks and all original opening counts. Add four cylindrical walls, four flat floors, eight circle edges and four seams to the independent expected current boundary. |
+| Independent volume and topology | R4, R5 | Remove 4π(3.4 mm)²(10 mm) and 2(30² − 20²) × 18 mm³ from the accepted volume; retain 0.05 mm³ limit, complete old boundary checks and all original opening counts. Add four cylindrical walls, four flat floors, eight circle edges and four seams to the independent expected current boundary. |
 | Consumer verification | R4 | Build standalone simple-mft and all 22 targets of simple-mft-assembly at full profile. Preserve fixed model parameters and assembly edit/save/reopen, contact and reference checks. |
+| Corner cuts | R7 | Independent eight-edge stock outline, chamfer endpoints at 30 mm from the adjacent uncut edges, full-height face areas and complete boundary match. |
 | Review | R6 | Document provisional depth and unmeasured insert exterior. Do not claim physical manufacture, fastener fit or load verification. |
 
 ## Out of scope
@@ -66,4 +69,4 @@ The thread is an interface representation, not a manufacturing specification of 
 
 ## Source review
 
-The pinned public contracts for ThreadedHole, Hole.at and Shape.rectangular_pattern were read along with the pinned hole and pattern examples and native tests. The shared board derives the fixing centers from the width and depth and uses one M8 seed. The existing top features remain unchanged. The independent geometry checks require four new blind cores and their complete boundary, including the 1452.672443020 mm³ volume reduction. The original STEP is not changed. The new underside views are for review, not additional physical evidence.
+The pinned public contracts for ThreadedHole, Hole.at and Shape.rectangular_pattern were read along with the pinned hole and pattern examples and native tests. The shared board derives the fixing centers from the width and depth and uses one M8 seed. The existing dog holes, slots and their top lead-ins remain unchanged. The independent geometry checks require four new blind cores and their complete boundary, including the 1452.672443020 mm³ reduction from the bores and 18000 mm³ from the larger corner cuts. The original STEP is not changed. The new underside views are for review, not additional physical evidence.
