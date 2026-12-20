@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Approved for implementation |
+| Status | Implementation merged to DEV; live report-only acceptance pending |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Address report-only testing and unnecessary Pages dispatch; park other performance work |
@@ -52,6 +52,10 @@ General software-test selection, runner caching, CAD performance, report-generat
 A publication may be stale even with no new CAD output. Do not equate an empty impact with a current website: compare to the deployed renderer and build, and require successful deployment. If the branch moves or proof is unavailable, keep normal dispatch. Revert this bounded change through the usual PR policy if any required execution is skipped.
 
 The ordinary merge policy dispatches CI using the bot with an exact source SHA (observed #640 run 50630729998). A manual owner dispatch always retains the recovery route. The dispatch step passes the existing source_sha input; no new work-request field.
+
+## Implementation checkpoint
+
+Implementation PR [#645](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/645) merged at `f32735c95763ba7dc9ca1f45199395f0f74d9c9c`. The initial candidate CI run [50652958446](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50652958446) failed one malformed renderer receipt test. The next revision added explicit SHA validation and recognized the actual merge-policy dispatch: the bot sends an exact source SHA. The corrected [CI run 50653089208](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50653089208) passed 269 CI and 149 Pages test methods; independent [Pages 50653089183](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50653089183) passed. Both code candidates requested only modules ci and pages, no CAD. The permanent DEV checks retain their normal impact selection. This single-file documentation PR exercises the actual report-only route with root build.yml unchanged.
 
 ## Open questions
 
