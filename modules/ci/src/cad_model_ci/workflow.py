@@ -160,34 +160,20 @@ def qualification_summary(path: Path) -> str:
             f"- Model owners ({len(models)}): {', '.join(models) or 'none'}\n")
 
 
-def pages_dispatch_ref(repo: Path, branch: str) -> str:
-    """Keep the legacy MAIN route until the new publisher reaches MAIN."""
+def pages_dispatch_refs(repo: Path, branch: str) -> tuple[str, ...]:
+    """Dispatch the accepted source lane; refresh all lanes on a writer change."""
     if branch not in {"main", "dev", "exp"}:
         raise ValueError("Pages dispatch requires a permanent source")
-    if branch == "main":
-        return branch
-    subprocess.run(["git", "-C", str(repo), "fetch", "--no-tags",
-                    "--no-recurse-submodules", "origin", "refs/heads/main"],
-                   check=True)
-    marker = subprocess.check_output(
-        ["git", "-C", str(repo), "ls-tree", "FETCH_HEAD", "--",
-         ".github/workflows/pages-publish.yml"], text=True).strip()
-    return branch if marker else "main"
-
-
-def pages_dispatch_refs(repo: Path, branch: str) -> tuple[str, ...]:
-    """Bootstrap all permanent renderers when MAIN changes the publisher."""
-    ref = pages_dispatch_ref(repo, branch)
     if branch != "main":
-        return (ref,)
+        return (branch,)
     marker = ".github/workflows/pages-publish.yml"
     current = subprocess.check_output(
         ["git", "-C", str(repo), "ls-tree", "HEAD", "--", marker], text=True).strip()
     if not current:
-        return (ref,)
+        raise ValueError("MAIN lacks the trusted Pages publisher workflow")
     previous = subprocess.check_output(
         ["git", "-C", str(repo), "ls-tree", "HEAD^1", "--", marker], text=True).strip()
-    return (ref,) if previous == current else (ref, "dev", "exp")
+    return (branch,) if previous == current else (branch, "dev", "exp")
 
 
 def main(argv=None):
