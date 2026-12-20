@@ -12,6 +12,7 @@ from time import monotonic, sleep
 
 from .history import SourceInputError, require_clean_input
 from .scope_archive import unpack
+from .scope_attempt import collect_attempt, write_once
 from .scope_auth import AuthorizationError, PERMANENT, PAGES, bind_manifest, resolve_run
 from .scope_git import publish_scope
 from .scope_lifecycle import sync_test_index
@@ -144,11 +145,23 @@ def main(argv=None):
     run.add_argument("--renderer", required=True)
     run.add_argument("--wait-for-completion", choices=("true", "false"), default="false")
     sub.add_parser("reconcile-test")
+    audit = sub.add_parser("archive-ci-attempt")
+    audit.add_argument("--run", type=int, required=True)
+    audit.add_argument("--attempt", type=int, required=True)
     args = parser.parse_args(argv)
     if args.command == "completed-run":
         publish_run(repository=args.repository, run_id=args.run, attempt=args.attempt,
                     renderer=args.renderer, execute=args.execute, repo=args.repo,
                     wait_for_completion=args.wait_for_completion == "true")
+    elif args.command == "archive-ci-attempt":
+        if not args.execute:
+            raise AuthorizationError("CI archive requires an explicit live invocation")
+        _require_trusted_checkout(args.repository, args.repo)
+        record = collect_attempt(repository=args.repository, run_id=args.run,
+                                 attempt=args.attempt, get=_api, download=_api)
+        _require_trusted_checkout(args.repository, args.repo)
+        path = write_once(args.repository, record)
+        print(f"Retained CI attempt: {path}", flush=True)
     else:
         if not args.execute:
             raise AuthorizationError("TEST reconciliation requires an explicit live invocation")
