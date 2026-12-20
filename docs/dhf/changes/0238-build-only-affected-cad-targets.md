@@ -45,7 +45,18 @@ verification: full
 output: {scope: test}
 ```
 
-During design, the developer may request only the first three targets. Before requesting /merge, the developer reviews the changes and includes all affected targets. The selected list is part of the reviewed PR. CI does not infer a complete target dependency graph.
+During design, the developer first requests only `simple-mft` by editing the existing branch-local `build.yml`:
+
+```yaml
+modules: []
+models: []
+targets: [simple-mft]
+tasks: [build]
+verification: full
+output: {scope: test}
+```
+
+Keep the existing `schema` and `branch` fields. If this build or verification fails, correct the source and repeat the focused request. After it passes, the developer edits the same `build.yml` to include the remaining affected targets. Before requesting /merge, the developer reviews the changes and includes all affected targets in the final request. The final exact-head checks must cover the complete reviewed list; an earlier focused success alone is not sufficient. CI does not advance the selection or edit `build.yml` itself. The selected list is part of the reviewed PR. CI does not infer a complete target dependency graph.
 
 R1. Add optional `targets`, containing existing variant IDs. Require `models: []` when `targets` is present. Reject an empty, duplicate or unknown target selection and a selection without the build task. Existing owner requests and `models: all` retain their meaning. Keep existing generated-artifact execution dependencies; if their required variants cannot be narrowed, include those inputs as before.
 
@@ -138,12 +149,12 @@ R4. Keep Build `publish.py:_merge_plan` and `_update_scope`. They already merge 
 | Test | Expected result |
 | --- | --- |
 | T1 (R1) | Select one target in an owner with 22 variants. The plan contains one target, not 22. Invalid IDs and conflicting selectors fail. Existing owner/all requests work unchanged. |
-| T2 (R2) | The MFT design request builds three targets. Its reviewed integration request builds the six named targets above, with full checks. No extra rail or fence targets are built. |
+| T2 (R2) | The first MFT design request builds only `simple-mft`. After success, the developer updates `build.yml`; the reviewed integration request builds the six named targets above, with full checks. No extra rail or fence targets are built. |
 | T3 (R2) | TEST output contains the requested targets and necessary generated inputs. Reject a missing or unexpected row. A partial plan cannot create a complete promotion receipt. |
 | T4 (R3) | An accepted model-only squash merge with an exact matching successful parent uses the same target list on DEV. A stale base, intervening merge, unknown PR, failed check or shared software change uses the existing conservative selection. |
 | T5 (R4) | The 19 unselected MFT assembly outputs remain byte-identical with their original build provenance. Missing required output cannot pass publication. |
 | T6 (R1–R4) | Existing CI, Build, promotion and publication tests pass. Root toolchain changes still select the complete catalog. MAIN and EXP behaviour is unchanged. |
-| T7 | Run the MFT use case and record actual executed targets and timings. Expect three design targets and six integration targets, provided the reviewed scope and permanent baseline conditions hold. |
+| T7 | Run the MFT use case and record actual executed targets and timings. Expect one initial design target and six integration targets, provided the reviewed scope and permanent baseline conditions hold. |
 
 Before T2, review the actual PR #637 source and verification changes to confirm the six-target list. This is a review of one change, not a new configuration requirement for every model.
 
@@ -151,7 +162,7 @@ Before T2, review the actual PR #637 source and verification changes to confirm 
 
 1. Implement Changes 1 and 2, then test explicit target selection.
 2. Implement Change 3 using the existing accepted-source and history checks.
-3. Test the existing incremental publisher and the MFT example.
+3. Test the existing incremental publisher. Run the MFT example first with only `simple-mft`; after success, update the branch-local `build.yml` to the reviewed six-target request and verify it.
 4. Update the CI manual and integrate through /merge.
 
 If the exact accepted scope cannot be proved, retain existing owner selection. Revert the bounded code change if selection or publication fails. No new service, dependency graph, model registry, verification profile, or model configuration fields.
