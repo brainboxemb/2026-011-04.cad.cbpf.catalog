@@ -65,7 +65,7 @@ jobs:
         run: echo "Requested TEST packages are rendered by the exact PR CI review job." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check out only matching durable CAD scope
-        if: steps.candidate.outputs.rolling != 'true'
+        if: steps.candidate.outputs.package == 'true' || steps.candidate.outputs.rolling != 'true'
         uses: actions/checkout@v7
         with:
           ref: build
@@ -75,8 +75,30 @@ jobs:
           persist-credentials: false
           fetch-tags: false
 
+      - name: Render independent DEV candidate package
+        if: steps.candidate.outputs.package == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/pages/src
+          RENDERER: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          python -m cad_model_pages.scope_render
+          --build-root build/generated --destination build/pages/independent-dev
+          --scope "${{ steps.candidate.outputs.scope }}" --renderer "$RENDERER"
+          --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          --source-repository "${{ github.repository }}"
+
+      - name: Retain static candidate package
+        if: steps.candidate.outputs.package == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: independent-dev-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/pages/independent-dev/
+          include-hidden-files: true
+          if-no-files-found: error
+
       - name: Verify matching durable scope
-        if: steps.candidate.outputs.rolling != 'true'
+        if: steps.candidate.outputs.package != 'true' && steps.candidate.outputs.rolling != 'true'
         env:
           PYTHONPATH: modules/pages/src
           GH_TOKEN: ${{ github.token }}

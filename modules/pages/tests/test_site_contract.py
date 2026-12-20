@@ -372,9 +372,52 @@ class SiteContractTests(unittest.TestCase):
         )
         self.assertIn("cad_model_ci.workflow pages-route", workflow)
         self.assertIn("PR_HEAD_REPO:", workflow)
-        self.assertIn("if: steps.candidate.outputs.rolling != 'true'", workflow)
+        steps = {step.get("name"): step for step in yaml.safe_load(workflow)["jobs"]["verify"]["steps"]}
+        self.assertEqual(steps["Record deferred rolling review"]["if"],
+                         "steps.candidate.outputs.rolling == 'true'")
+        self.assertEqual(steps["Render independent DEV candidate package"]["if"],
+                         "steps.candidate.outputs.package == 'true'")
+        self.assertEqual(steps["Verify matching durable scope"]["if"],
+                         "steps.candidate.outputs.package != 'true' && steps.candidate.outputs.rolling != 'true'")
         self.assertIn("Requested TEST packages are rendered by the exact PR CI review job.", workflow)
         self.assertNotIn("steps.test.outputs.source_sha", workflow)
+
+    @unittest.skipUnless((ROOT / ".github/workflows/pages.yml").exists(), "Production Pages workflow is absent on EXP")
+    def test_one_read_only_pages_candidate_job_keeps_package_and_hugo_checks(self):
+        workflow = yaml.safe_load((ROOT / ".github/workflows/pages.yml").read_text())
+        self.assertFalse((ROOT / ".github/workflows/pages-independent-candidate.yml").exists())
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        verify = workflow["jobs"]["verify"]
+        self.assertEqual(verify["if"], "github.event_name == 'pull_request'")
+        self.assertEqual(verify.get("permissions", workflow["permissions"]), {"contents": "read"})
+        steps = {s.get("name"): s for s in verify["steps"]}
+        checkouts = [s for s in verify["steps"] if s.get("uses") == "actions/checkout@v7"]
+        self.assertEqual(len(checkouts), 2)
+        self.assertEqual(checkouts[0]["with"]["ref"], "${{ github.event.pull_request.head.sha }}")
+        self.assertEqual(checkouts[1]["with"]["sparse-checkout"], "${{ steps.candidate.outputs.scope }}")
+        self.assertEqual(checkouts[1]["if"],
+                         "steps.candidate.outputs.package == 'true' || steps.candidate.outputs.rolling != 'true'")
+        for checkout in checkouts:
+            self.assertFalse(checkout["with"]["persist-credentials"])
+        for name in ("Test release navigation with Hugo", "Test model license presentation with Hugo"):
+            self.assertIn(name, steps)
+            self.assertNotIn("if", steps[name])
+        package = steps["Render independent DEV candidate package"]
+        preview = steps["Verify matching durable scope"]
+        self.assertEqual(package["if"], "steps.candidate.outputs.package == 'true'")
+        self.assertEqual(preview["if"],
+                         "steps.candidate.outputs.package != 'true' && steps.candidate.outputs.rolling != 'true'")
+        self.assertEqual(package["env"]["RENDERER"], "${{ github.event.pull_request.head.sha }}")
+        self.assertIn("cad_model_pages.scope_render", package["run"])
+        self.assertIn(' --scope "${{ steps.candidate.outputs.scope }}"', package["run"])
+        self.assertIn(' --renderer "$RENDERER"', package["run"])
+        self.assertIn("cad_model_pages.assemble", preview["run"])
+        artifact = steps["Retain static candidate package"]
+        self.assertEqual(artifact["if"], package["if"])
+        self.assertTrue(artifact["with"]["include-hidden-files"])
+        self.assertTrue(artifact["with"]["name"].startswith("independent-dev-candidate-"))
+        self.assertNotIn("cad-pages-v1-", str(verify))
+        self.assertNotIn("gh workflow run", str(verify))
 
     @unittest.skipUnless((ROOT / ".github/workflows/pages.yml").exists(), "Production Pages workflow is absent on EXP")
     def test_permanent_render_jobs_are_read_only(self):
