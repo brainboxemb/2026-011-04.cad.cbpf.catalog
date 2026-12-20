@@ -76,3 +76,147 @@ DEV changes 0230–0232 are integrated and their required permanent checks passe
 Repository: [CBPF Catalog](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog). Accepted DEV revisions: 0230 `3b3872ff3ae1c873b04efe94e28cf999e63fef61` and evidence update `9879d60abb42bf29f8e15b590c067613a1f30f0c`; 0231 `f676d0af307055a59a8a5a27bd042897a564a078`; 0232 `67ea0c8c2ae9a0e4fed29f551dde8ffebd48a143`. Promotion PR [#629](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/629).
 
 The following appendices record actual Actions job/step metadata. Job times overlap. A skipped step or missing timestamp is not measured as a completed operation. Nested worker phases and RPC times overlap and must not be added to wall time.
+
+## Appendix A — Candidate workflow steps
+
+### Earlier report-only candidate #621
+
+[Run 50527381736, attempt 1](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50527381736) — source `951305958225dcc30f05f29a2ae7b448c86102c3`, success. Creation to first recorded active job: 6 s; creation to last active job completion: 223 s (includes queue and inter-job delays).
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| ci | **Job total** | Workflow job boundary | 217 | success |
+| ci | Set up job | Allocate runner and prepare job environment | 1 | success |
+| ci | Check out source | Materialize exact source or selected generated inputs | 2 | success |
+| ci | Set up Python | Execute named workflow operation | 0 | success |
+| ci | Resolve exact source and evidence layout | Resolve requested scope or evidence selection | 0 | success |
+| ci | Install CI runtime dependencies | Execute named workflow operation | 1 | success |
+| ci | Retrieve exact promotion ancestry | Restore and validate required Git history | — | skipped |
+| ci | Run selected project items | Run selected software tests and CAD work | 205 | success |
+| ci | Retain complete full development candidate evidence | Retain exact run evidence or static output | — | skipped |
+| ci | Retain successful stable promotion receipt | Retain exact run evidence or static output | — | skipped |
+| ci | Summarize CAD verification and performance | Record verification and timing evidence | 1 | success |
+| ci | Upload current performance evidence | Execute named workflow operation | 1 | success |
+| ci | Retain current PR verification evidence | Retain exact run evidence or static output | 2 | success |
+| ci | Detect rolling test output | Resolve requested scope or evidence selection | 0 | success |
+| ci | Upload TEST CAD candidate | Execute named workflow operation | — | skipped |
+| ci | Post Set up Python | Release action resources and credentials | 1 | success |
+| ci | Post Check out source | Release action resources and credentials | 0 | success |
+| ci | Complete job | Finalize runner and job result | 0 | success |
+| build | **Job total** | Workflow job boundary | — | skipped |
+| catalog-qualification | **Job total** | Workflow job boundary | — | skipped |
+| schedule-qualification | **Job total** | Workflow job boundary | — | skipped |
+| pages-review | **Job total** | Workflow job boundary | — | skipped |
+
+### 0230 implementation candidate #625
+
+[Run 50594483077, attempt 1](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50594483077) — source `020c7b6628df34fd02dc4ba0564af1f1adbb6728`, success. Creation to first recorded active job: 7 s; creation to last active job completion: 60 s (includes queue and inter-job delays).
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| ci | **Job total** | Workflow job boundary | 53 | success |
+| ci | Set up job | Allocate runner and prepare job environment | 1 | success |
+| ci | Check out source | Materialize exact source or selected generated inputs | 2 | success |
+| ci | Set up Python | Execute named workflow operation | 0 | success |
+| ci | Resolve exact source and evidence layout | Resolve requested scope or evidence selection | 1 | success |
+| ci | Install CI runtime dependencies | Execute named workflow operation | 3 | success |
+| ci | Retrieve exact promotion ancestry | Restore and validate required Git history | — | skipped |
+| ci | Run selected project items | Run selected software tests and CAD work | 41 | success |
+| ci | Retain complete full development candidate evidence | Retain exact run evidence or static output | — | skipped |
+| ci | Retain successful stable promotion receipt | Retain exact run evidence or static output | — | skipped |
+| ci | Summarize CAD verification and performance | Record verification and timing evidence | 1 | success |
+| ci | Upload current performance evidence | Execute named workflow operation | — | skipped |
+| ci | Retain current PR verification evidence | Retain exact run evidence or static output | 0 | success |
+| ci | Detect rolling test output | Resolve requested scope or evidence selection | 0 | success |
+| ci | Upload TEST CAD candidate | Execute named workflow operation | — | skipped |
+| ci | Post Set up Python | Release action resources and credentials | 0 | success |
+| ci | Post Check out source | Release action resources and credentials | 0 | success |
+| ci | Complete job | Finalize runner and job result | 0 | success |
+| build | **Job total** | Workflow job boundary | — | skipped |
+| schedule-qualification | **Job total** | Workflow job boundary | — | skipped |
+| catalog-qualification | **Job total** | Workflow job boundary | — | skipped |
+| pages-review | **Job total** | Workflow job boundary | — | skipped |
+
+### #625 Pages check
+
+[Run 50594483134, attempt 1](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50594483134) — source `020c7b6628df34fd02dc4ba0564af1f1adbb6728`, success. Creation to first recorded active job: 7 s; creation to last active job completion: 34 s (includes queue and inter-job delays).
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| pages | **Job total** | Workflow job boundary | 27 | success |
+| pages | Set up job | Allocate runner and prepare job environment | 1 | success |
+| pages | Check out pull request renderer | Materialize exact source or selected generated inputs | 2 | success |
+| pages | Run actions/setup-python@v7 | Select Python runtime | 0 | success |
+| pages | Run python -m pip install PyYAML==6.0.2 | Install declared Python dependency | 1 | success |
+| pages | Run peaceiris/actions-hugo@v3 | Install pinned static-site renderer | 1 | success |
+| pages | Test release navigation with Hugo | Check rendered license or release navigation | 2 | success |
+| pages | Test model license presentation with Hugo | Check rendered license or release navigation | 1 | success |
+| pages | Resolve Pages verification route | Resolve requested scope or evidence selection | 0 | success |
+| pages | Record deferred rolling review | Execute named workflow operation | — | skipped |
+| pages | Check out only matching durable CAD scope | Materialize exact source or selected generated inputs | 11 | success |
+| pages | Verify matching durable scope | Render and verify static output from selected CAD scope | 5 | success |
+| pages | Post Check out only matching durable CAD scope | Release action resources and credentials | 1 | success |
+| pages | Post Run actions/setup-python@v7 | Release action resources and credentials | 0 | success |
+| pages | Post Check out pull request renderer | Release action resources and credentials | 0 | success |
+| pages | Complete job | Finalize runner and job result | 0 | success |
+| Request trusted publication | **Job total** | Workflow job boundary | — | skipped |
+| pages-render | **Job total** | Workflow job boundary | — | skipped |
+
+### 0230 actual report-only candidate #626
+
+[Run 50594728625, attempt 1](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50594728625) — source `c1bb900079b4e5f425543b56a5cfb419eeed3668`, success. Creation to first recorded active job: 7 s; creation to last active job completion: 55 s (includes queue and inter-job delays).
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| ci | **Job total** | Workflow job boundary | 48 | success |
+| ci | Set up job | Allocate runner and prepare job environment | 1 | success |
+| ci | Check out source | Materialize exact source or selected generated inputs | 2 | success |
+| ci | Set up Python | Execute named workflow operation | 0 | success |
+| ci | Resolve exact source and evidence layout | Resolve requested scope or evidence selection | 1 | success |
+| ci | Install CI runtime dependencies | Execute named workflow operation | 4 | success |
+| ci | Retrieve exact promotion ancestry | Restore and validate required Git history | — | skipped |
+| ci | Run selected project items | Run selected software tests and CAD work | 38 | success |
+| ci | Retain complete full development candidate evidence | Retain exact run evidence or static output | — | skipped |
+| ci | Retain successful stable promotion receipt | Retain exact run evidence or static output | — | skipped |
+| ci | Summarize CAD verification and performance | Record verification and timing evidence | 0 | success |
+| ci | Upload current performance evidence | Execute named workflow operation | — | skipped |
+| ci | Retain current PR verification evidence | Retain exact run evidence or static output | 0 | success |
+| ci | Detect rolling test output | Resolve requested scope or evidence selection | 0 | success |
+| ci | Upload TEST CAD candidate | Execute named workflow operation | — | skipped |
+| ci | Post Set up Python | Release action resources and credentials | 0 | success |
+| ci | Post Check out source | Release action resources and credentials | 1 | success |
+| ci | Complete job | Finalize runner and job result | 0 | success |
+| schedule-qualification | **Job total** | Workflow job boundary | — | skipped |
+| build | **Job total** | Workflow job boundary | — | skipped |
+| catalog-qualification | **Job total** | Workflow job boundary | — | skipped |
+| pages-review | **Job total** | Workflow job boundary | — | skipped |
+
+### #626 final record update
+
+[Run 50595365635, attempt 1](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50595365635) — source `3cb569ce23b68ce039f02c2b87b0a3addff013e8`, success. Creation to first recorded active job: 6 s; creation to last active job completion: 62 s (includes queue and inter-job delays).
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| ci | **Job total** | Workflow job boundary | 56 | success |
+| ci | Set up job | Allocate runner and prepare job environment | 1 | success |
+| ci | Check out source | Materialize exact source or selected generated inputs | 2 | success |
+| ci | Set up Python | Execute named workflow operation | 0 | success |
+| ci | Resolve exact source and evidence layout | Resolve requested scope or evidence selection | 0 | success |
+| ci | Install CI runtime dependencies | Execute named workflow operation | 3 | success |
+| ci | Retrieve exact promotion ancestry | Restore and validate required Git history | — | skipped |
+| ci | Run selected project items | Run selected software tests and CAD work | 45 | success |
+| ci | Retain complete full development candidate evidence | Retain exact run evidence or static output | — | skipped |
+| ci | Retain successful stable promotion receipt | Retain exact run evidence or static output | — | skipped |
+| ci | Summarize CAD verification and performance | Record verification and timing evidence | 0 | success |
+| ci | Upload current performance evidence | Execute named workflow operation | — | skipped |
+| ci | Retain current PR verification evidence | Retain exact run evidence or static output | 1 | success |
+| ci | Detect rolling test output | Resolve requested scope or evidence selection | 0 | success |
+| ci | Upload TEST CAD candidate | Execute named workflow operation | — | skipped |
+| ci | Post Set up Python | Release action resources and credentials | 0 | success |
+| ci | Post Check out source | Release action resources and credentials | 0 | success |
+| ci | Complete job | Finalize runner and job result | 0 | success |
+| catalog-qualification | **Job total** | Workflow job boundary | — | skipped |
+| build | **Job total** | Workflow job boundary | — | skipped |
+| schedule-qualification | **Job total** | Workflow job boundary | — | skipped |
+| pages-review | **Job total** | Workflow job boundary | — | skipped |
+
