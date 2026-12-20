@@ -89,7 +89,8 @@ class ReportOnlySelectionTests(unittest.TestCase):
         self.write("docs/notes/plan.md", "updated plan\n")
         self.commit()
         selection = self.choose()
-        self.assertEqual(selection.modules, ("ci", "pages"))
+        self.assertEqual(selection.modules, ("ci",))
+        self.assertEqual(selection.reason, "report-only")
         self.assertEqual(selection.models, ())
         self.assertEqual(selection.tasks, ("test",))
 
@@ -166,7 +167,8 @@ class ReportOnlySelectionTests(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "--is-shallow-repository"), "true")
         selected = self.choose()
         self.assertEqual(selected.models, ())
-        self.assertEqual(selected.modules, ("ci", "pages"))
+        self.assertEqual(selected.modules, ("ci",))
+        self.assertEqual(selected.reason, "report-only")
         self.assertEqual(self.git("rev-parse", "--is-shallow-repository"), "false")
 
     def test_unavailable_history_keeps_full_selection(self):

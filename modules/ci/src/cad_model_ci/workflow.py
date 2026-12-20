@@ -10,8 +10,9 @@ import subprocess
 
 from .config import load_build, load_project
 from .history import require_exact_history
-from .items import discover_models, select
-from .selection import model_selection, verification_mode
+from .items import discover_models, discover_modules, select
+from .selection import model_selection, report_only_selection, verification_mode
+from cad_model_build.input_changes import regular_ancestor_changes
 from cad_model_build.plan import resolve_plan, source_sha
 from cad_model_build.publish import require_regular_tree
 from cad_model_build.test_preview import (REUSE, require_reused_review,
@@ -162,6 +163,97 @@ def qualification_summary(path: Path) -> str:
             f"- Model owners ({len(models)}): {', '.join(models) or 'none'}\n")
 
 
+def _publication_refs(repo: Path) -> dict[str, str]:
+    """Read the exact refs without fetching generated trees."""
+    output = subprocess.check_output(
+        ["git", "-C", str(repo), "ls-remote", "--heads", "origin",
+         "refs/heads/dev", "refs/heads/build", "refs/heads/gh-pages",
+         "refs/heads/release"], text=True, timeout=10)
+    refs = {}
+    for line in output.splitlines():
+        sha, ref = line.split()
+        if not re.fullmatch(r"[0-9a-f]{40}", sha) or ref in refs:
+            raise ValueError("invalid publication ref response")
+        refs[ref] = sha
+    return refs
+
+
+def _pages_api(repository: str, suffix: str, *, raw: bool = False):
+    command = ["gh", "api"]
+    if raw:
+        command.extend(["-H", "Accept: application/vnd.github.raw+json"])
+    return json.loads(subprocess.check_output(
+        [*command, f"repos/{repository}/{suffix}"], text=True, timeout=10))
+
+
+def report_only_pages_current(repo: Path, branch: str, *, event: str,
+                              repository: str, actor: str = "", requested_sha: str = "") -> bool:
+    """Skip a DEV render only when the deployed inputs are demonstrably unchanged."""
+    merge_dispatch = event == "workflow_dispatch" and actor == "github-actions[bot]"
+    if (branch != "dev" or not (event == "push" or merge_dispatch)
+            or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)):
+        return False
+
+    def report_changes(ancestor, target):
+        return report_only_selection(
+            branch=branch, changes=regular_ancestor_changes(repo, ancestor, target),
+            modules=modules, models=models) is not None
+
+    try:
+        project = load_project(repo)
+        if project.development_branch != branch or project.build_branch != "build":
+            return False
+        target = source_sha(repo)
+        if merge_dispatch and requested_sha != target:
+            return False
+        parent = subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "HEAD^1"], text=True).strip()
+        modules = discover_modules(repo, project)
+        models = discover_models(repo, project)
+        # Cheap rejection of non-report pushes, before querying publication.
+        if not report_changes(parent, target):
+            return False
+        refs = _publication_refs(repo)
+        if (refs.get("refs/heads/dev") != target or "refs/heads/release" in refs
+                or not {"refs/heads/build", "refs/heads/gh-pages"} <= refs.keys()):
+            return False
+        pages = refs["refs/heads/gh-pages"]
+        receipt = _pages_api(repository, f"contents/dev/pages-build.json?ref={pages}",
+                             raw=True)
+        renderer = receipt["renderer_commit"]
+        if (receipt.get("schema") != 1 or receipt.get("namespace") != branch
+                or receipt.get("build_commit") != refs["refs/heads/build"]
+                or receipt.get("release_commit", "missing") is not None
+                or receipt.get("source_commit") != receipt.get("plan_source_sha")
+                or not isinstance(renderer, str)
+                or not re.fullmatch(r"[0-9a-f]{40}", renderer)
+                or not re.fullmatch(r"[0-9a-f]{40}", receipt["source_commit"])
+                or not re.fullmatch(r"[0-9a-f]{64}", receipt["plan_sha256"])
+                or not report_changes(renderer, target)):
+            return False
+        runs = _pages_api(repository, f"actions/runs?branch=gh-pages&head_sha={pages}&per_page=30")
+        deployments = [
+            run for run in runs["workflow_runs"]
+            if run.get("path") == "dynamic/pages/pages-build-deployment"
+            and run.get("head_sha") == pages and run.get("head_branch") == "gh-pages"
+        ]
+        if not deployments:
+            return False
+        latest = max(deployments, key=lambda run: run["id"])
+        if latest.get("status") != "completed" or latest.get("conclusion") != "success":
+            return False
+        # A concurrent source/build/Pages update is not proof of unchanged inputs.
+        if _publication_refs(repo) != refs:
+            return False
+        print(f"Skip Pages: report-only DEV change; deployed renderer {renderer}, "
+              f"build {receipt['build_commit']}, deployment {latest['id']}.", flush=True)
+        return True
+    except (OSError, ValueError, TypeError, KeyError, AttributeError,
+            subprocess.SubprocessError):
+        print("Pages publication proof unavailable; dispatch normally.", flush=True)
+        return False
+
+
 def pages_dispatch_refs(repo: Path, branch: str) -> tuple[str, ...]:
     """Dispatch the accepted source lane; refresh all lanes on a writer change."""
     if branch not in {"main", "dev", "exp"}:
@@ -189,7 +281,14 @@ def main(argv=None):
     repo = Path.cwd()
     branch = os.environ.get("GITHUB_HEAD_REF", "")
     if args.command == "dispatch-pages":
-        for ref in pages_dispatch_refs(repo, os.environ["GITHUB_REF_NAME"]):
+        permanent = os.environ["GITHUB_REF_NAME"]
+        if report_only_pages_current(repo, permanent,
+                                     event=os.environ.get("GITHUB_EVENT_NAME", ""),
+                                     repository=os.environ.get("GITHUB_REPOSITORY", ""),
+                                     actor=os.environ.get("GITHUB_ACTOR", ""),
+                                     requested_sha=os.environ.get("REQUESTED_SOURCE_SHA", "")):
+            return
+        for ref in pages_dispatch_refs(repo, permanent):
             subprocess.run(["gh", "workflow", "run", "pages.yml", "--ref", ref], check=True)
         return
     if args.command == "source-history":

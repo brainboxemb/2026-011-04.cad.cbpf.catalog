@@ -114,7 +114,7 @@ def _selection(repo, project, branch, modules, models):
             branch=branch, changes=changes, modules=modules, models=models)
         if report is not None:
             print("Report-only PR: exact regular Markdown changes; "
-                  "CI and Pages tests, no CAD build.", flush=True)
+                  "documentation layout checks only, no CAD build.", flush=True)
             return report
         print("Report-only PR proof unavailable or mixed changes; full fallback.",
               flush=True)

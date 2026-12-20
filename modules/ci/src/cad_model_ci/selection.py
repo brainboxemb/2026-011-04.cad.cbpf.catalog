@@ -42,10 +42,11 @@ def report_only_selection(
         # A declared dependency overrides the document's ordinary role.
         if any(_matches(path, item.watch) for item in (*modules, *models)):
             return None
-    required = ("ci", "pages")
+    required = ("ci",)
     if not set(required) <= {module.id for module in modules}:
         return None
-    return BuildSelection(branch=branch, modules=required, models=(), tasks=("test",))
+    return BuildSelection(branch=branch, modules=required, models=(), tasks=("test",),
+                          reason="report-only")
 
 
 def _local_verification_change(path: str, model: ModelConfig) -> bool:
