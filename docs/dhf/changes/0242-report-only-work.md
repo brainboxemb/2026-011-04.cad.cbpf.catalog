@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implementation merged to DEV; live report-only acceptance pending |
+| Status | Accepted on DEV |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Address report-only testing and unnecessary Pages dispatch; park other performance work |
@@ -59,5 +59,7 @@ Implementation PR [#645](https://github.com/brainboxemb/2026-011-04.cad.cbpf.cat
 
 ## Open questions
 
-- [ ] Measure the real report-only job and verify the actual DEV no-dispatch decision.
-- [ ] Confirm permanent acceptance. No MAIN promotion requested.
+- [x] Real report-only CI: six tests, 9 s job. Automatic DEV merge explicitly skipped Pages; build and published revision unchanged.
+- [x] Permanent acceptance: 84/84 baseline and full, website deployment passed. No MAIN promotion requested.
+
+[Final engineering review](../history/reviews/change0242-report-only-work.md).
