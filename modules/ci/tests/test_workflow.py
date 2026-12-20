@@ -94,8 +94,10 @@ class WorkflowAdapterTests(unittest.TestCase):
             good = {"schema": 1, "namespace": "test", "source_sha": "a" * 40,
                     "source_ref": "topic"}
             plan.write_text(json.dumps(good))
-            with patch("cad_model_ci.workflow.source_sha", return_value="a" * 40):
+            with (patch("cad_model_ci.workflow.source_sha", return_value="a" * 40),
+                  patch("cad_model_ci.workflow._require_review_request") as proof):
                 self.assertEqual(test_output(repo, "topic"), {"enabled": "true"})
+                proof.assert_called_once()
                 self.assertEqual(test_output(repo, "other"), {"enabled": "false"})
                 self.assertEqual(test_output(repo, "exp"), {"enabled": "false"})
                 self.assertEqual(test_output(repo, "dev"), {"enabled": "false"})

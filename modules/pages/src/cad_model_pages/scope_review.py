@@ -134,7 +134,13 @@ def prepare_review(*, candidate: Path, target: Path, results: dict, run: dict,
 
 
 def _candidate_results(repo, candidate, plan, renderer):
+    from cad_model_build.publish import PublishError, require_regular_tree
     from cad_model_build.test_preview import REUSE, require_reused_review, require_test_review
+
+    try:
+        require_regular_tree(candidate.absolute())
+    except PublishError as exc:
+        raise PagesVerificationError(str(exc)) from exc
 
     if git_head(repo) != renderer:
         raise PagesVerificationError("TEST requires its exact source renderer")
@@ -152,7 +158,7 @@ def render_review(*, repo: Path, candidate: Path, destination: Path, review: int
                   previous: Path | None = None) -> dict:
     # The candidate build module owns the exact export/verification evidence.
     # This producer runs with read-only credentials, never in the publisher.
-    repo, candidate, destination = repo.resolve(), candidate.resolve(), destination.resolve()
+    repo, candidate, destination = repo.resolve(), candidate.absolute(), destination.resolve()
     if (type(review) is not int or review < 1 or git_head(repo) != renderer
             or destination.exists() or repo.is_relative_to(destination)
             or (destination.is_relative_to(repo) and not destination.is_relative_to(repo / "build"))
