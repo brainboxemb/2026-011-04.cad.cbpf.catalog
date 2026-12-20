@@ -115,9 +115,9 @@
       },
       "d4": {
         "comment": "",
-        "display_value": 20.0,
+        "display_value": 30.0,
         "error": null,
-        "expression": "20",
+        "expression": "30",
         "favorite": false,
         "feature": "Chamfer1",
         "input": "Distance",
@@ -126,7 +126,7 @@
         "unit": "mm",
         "used_by": [],
         "uses": [],
-        "value": 20.0
+        "value": 30.0
       },
       "d5": {
         "comment": "",
@@ -277,6 +277,111 @@
         "used_by": [],
         "uses": [],
         "value": 134.960461481
+      },
+      "d20": {
+        "comment": "",
+        "display_value": 6.8,
+        "error": null,
+        "expression": "6.8",
+        "favorite": false,
+        "feature": "Hole1",
+        "input": "Diameter",
+        "name": "d20",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 6.8
+      },
+      "d21": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10",
+        "favorite": false,
+        "feature": "Hole1",
+        "input": "Depth",
+        "name": "d21",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 10.0
+      },
+      "d22": {
+        "comment": "",
+        "display_value": 10.0,
+        "error": null,
+        "expression": "10",
+        "favorite": false,
+        "feature": "Hole1",
+        "input": "Thread depth",
+        "name": "d22",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 10.0
+      },
+      "d23": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "feature": "RectangularPattern3",
+        "input": "Quantity",
+        "name": "d23",
+        "source": "feature",
+        "unit": "",
+        "used_by": [],
+        "uses": [],
+        "value": 2.0
+      },
+      "d24": {
+        "comment": "",
+        "display_value": 701.0,
+        "error": null,
+        "expression": "701",
+        "favorite": false,
+        "feature": "RectangularPattern3",
+        "input": "Spacing",
+        "name": "d24",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 701.0
+      },
+      "d25": {
+        "comment": "",
+        "display_value": 2.0,
+        "error": null,
+        "expression": "2",
+        "favorite": false,
+        "feature": "RectangularPattern3",
+        "input": "Quantity 2",
+        "name": "d25",
+        "source": "feature",
+        "unit": "",
+        "used_by": [],
+        "uses": [],
+        "value": 2.0
+      },
+      "d26": {
+        "comment": "",
+        "display_value": 283.0,
+        "error": null,
+        "expression": "283",
+        "favorite": false,
+        "feature": "RectangularPattern3",
+        "input": "Spacing 2",
+        "name": "d26",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 283.0
       }
     }
   },
@@ -284,15 +389,15 @@
     {
       "name": "Box",
       "closed": true,
-      "volume_mm3": 7423358.788834677,
+      "volume_mm3": 7403906.116391658,
       "minimum": [
         -402.5,
-        -277.5,
+        -277.50000000000006,
         0.0
       ],
       "maximum": [
         402.5,
-        277.5,
+        277.50000000000006,
         18.000000000001585
       ]
     }
@@ -5261,16 +5366,456 @@
         "axial_centroid_mm": 0.02,
         "radial_direction_component": 0.01
       }
+    },
+    {
+      "center_mm": [
+        -350.50000000000006,
+        -141.49999999999994
+      ],
+      "radius_mm": 3.4000000000000408,
+      "axis": "z",
+      "area_mm2": 213.62830044410555,
+      "axial_center_mm": 4.999999999999991,
+      "centroid_mm": [
+        -350.50000000000006,
+        -141.5,
+        4.999999999999991
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            -350.50000000000006,
+            -141.49999999999994
+          ],
+          "radius_mm": 3.4000000000000408,
+          "axis_vector": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "area_mm2": 213.62830044410555,
+          "centroid_mm": [
+            -350.50000000000006,
+            -141.5,
+            4.999999999999991
+          ]
+        }
+      ],
+      "expected": {
+        "axis": "z",
+        "center_mm": [
+          -350.5,
+          -141.5
+        ],
+        "radius_mm": 3.4,
+        "axial_interval_mm": [
+          0,
+          10
+        ],
+        "blind_from": "low",
+        "axial_centroid_tolerance_mm": 0.02
+      },
+      "expected_area_mm2": 213.62830044410597,
+      "limits": {
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.02,
+        "bore_floor_mm": 0.01
+      },
+      "floor_hit_mm": [
+        -350.5,
+        -141.5,
+        10.0
+      ],
+      "bore_rays": [
+        {
+          "origin": [
+            -350.5,
+            -141.5,
+            -1
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ],
+          "hit": {
+            "body": "Box",
+            "component": "SimpleMFT",
+            "depth": 11.0,
+            "face": 166,
+            "normal": [
+              0.0,
+              -2.410541986072059e-16,
+              -1.0
+            ],
+            "occurrence": [
+              2
+            ],
+            "occurrence_name": "SimpleMFT:1",
+            "pixel": {
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "origin": [
+                -350.5,
+                -141.5,
+                -1
+              ]
+            },
+            "point": [
+              -350.5,
+              -141.5,
+              10.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "center_mm": [
+        -350.50000000000006,
+        141.50000000000006
+      ],
+      "radius_mm": 3.4000000000000408,
+      "axis": "z",
+      "area_mm2": 213.62830044410555,
+      "axial_center_mm": 4.999999999999993,
+      "centroid_mm": [
+        -350.5000000000001,
+        141.50000000000006,
+        4.999999999999993
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            -350.50000000000006,
+            141.50000000000006
+          ],
+          "radius_mm": 3.4000000000000408,
+          "axis_vector": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "area_mm2": 213.62830044410555,
+          "centroid_mm": [
+            -350.5000000000001,
+            141.50000000000006,
+            4.999999999999993
+          ]
+        }
+      ],
+      "expected": {
+        "axis": "z",
+        "center_mm": [
+          -350.5,
+          141.5
+        ],
+        "radius_mm": 3.4,
+        "axial_interval_mm": [
+          0,
+          10
+        ],
+        "blind_from": "low",
+        "axial_centroid_tolerance_mm": 0.02
+      },
+      "expected_area_mm2": 213.62830044410597,
+      "limits": {
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.02,
+        "bore_floor_mm": 0.01
+      },
+      "floor_hit_mm": [
+        -350.5,
+        141.5,
+        10.0
+      ],
+      "bore_rays": [
+        {
+          "origin": [
+            -350.5,
+            141.5,
+            -1
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ],
+          "hit": {
+            "body": "Box",
+            "component": "SimpleMFT",
+            "depth": 11.0,
+            "face": 168,
+            "normal": [
+              0.0,
+              -2.410541986072059e-16,
+              -1.0
+            ],
+            "occurrence": [
+              2
+            ],
+            "occurrence_name": "SimpleMFT:1",
+            "pixel": {
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "origin": [
+                -350.5,
+                141.5,
+                -1
+              ]
+            },
+            "point": [
+              -350.5,
+              141.5,
+              10.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "center_mm": [
+        350.49999999999994,
+        -141.49999999999997
+      ],
+      "radius_mm": 3.400000000000031,
+      "axis": "z",
+      "area_mm2": 213.6283004441056,
+      "axial_center_mm": 4.999999999999986,
+      "centroid_mm": [
+        350.5,
+        -141.5,
+        4.999999999999986
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            350.49999999999994,
+            -141.49999999999997
+          ],
+          "radius_mm": 3.4000000000000306,
+          "axis_vector": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "area_mm2": 213.6283004441056,
+          "centroid_mm": [
+            350.5,
+            -141.5,
+            4.999999999999986
+          ]
+        }
+      ],
+      "expected": {
+        "axis": "z",
+        "center_mm": [
+          350.5,
+          -141.5
+        ],
+        "radius_mm": 3.4,
+        "axial_interval_mm": [
+          0,
+          10
+        ],
+        "blind_from": "low",
+        "axial_centroid_tolerance_mm": 0.02
+      },
+      "expected_area_mm2": 213.62830044410597,
+      "limits": {
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.02,
+        "bore_floor_mm": 0.01
+      },
+      "floor_hit_mm": [
+        350.5,
+        -141.5,
+        10.0
+      ],
+      "bore_rays": [
+        {
+          "origin": [
+            350.5,
+            -141.5,
+            -1
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ],
+          "hit": {
+            "body": "Box",
+            "component": "SimpleMFT",
+            "depth": 11.0,
+            "face": 170,
+            "normal": [
+              0.0,
+              -2.410541986072059e-16,
+              -1.0
+            ],
+            "occurrence": [
+              2
+            ],
+            "occurrence_name": "SimpleMFT:1",
+            "pixel": {
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "origin": [
+                350.5,
+                -141.5,
+                -1
+              ]
+            },
+            "point": [
+              350.5,
+              -141.5,
+              10.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "center_mm": [
+        350.49999999999994,
+        141.50000000000006
+      ],
+      "radius_mm": 3.4000000000000408,
+      "axis": "z",
+      "area_mm2": 213.62830044410538,
+      "axial_center_mm": 4.999999999999986,
+      "centroid_mm": [
+        350.5,
+        141.50000000000003,
+        4.999999999999986
+      ],
+      "faces": [
+        {
+          "center_mm": [
+            350.49999999999994,
+            141.50000000000006
+          ],
+          "radius_mm": 3.4000000000000408,
+          "axis_vector": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "area_mm2": 213.62830044410538,
+          "centroid_mm": [
+            350.5,
+            141.50000000000003,
+            4.999999999999985
+          ]
+        }
+      ],
+      "expected": {
+        "axis": "z",
+        "center_mm": [
+          350.5,
+          141.5
+        ],
+        "radius_mm": 3.4,
+        "axial_interval_mm": [
+          0,
+          10
+        ],
+        "blind_from": "low",
+        "axial_centroid_tolerance_mm": 0.02
+      },
+      "expected_area_mm2": 213.62830044410597,
+      "limits": {
+        "radius_mm": 0.01,
+        "center_mm": 0.01,
+        "axis_component": 0.01,
+        "area_absolute_mm2": 0.01,
+        "area_relative": 1e-07,
+        "axial_centroid_mm": 0.02,
+        "bore_floor_mm": 0.01
+      },
+      "floor_hit_mm": [
+        350.5,
+        141.5,
+        10.0
+      ],
+      "bore_rays": [
+        {
+          "origin": [
+            350.5,
+            141.5,
+            -1
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ],
+          "hit": {
+            "body": "Box",
+            "component": "SimpleMFT",
+            "depth": 11.0,
+            "face": 172,
+            "normal": [
+              0.0,
+              -2.410541986072059e-16,
+              -1.0
+            ],
+            "occurrence": [
+              2
+            ],
+            "occurrence_name": "SimpleMFT:1",
+            "pixel": {
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "origin": [
+                350.5,
+                141.5,
+                -1
+              ]
+            },
+            "point": [
+              350.5,
+              141.5,
+              10.0
+            ]
+          }
+        }
+      ]
     }
   ],
   "before_presentation": {
     "body": {
       "closed": true,
       "density_g_cm3": 0.7,
-      "mass_kg": 5.196351152184274,
+      "mass_kg": 5.1827342814741595,
       "material": "MDF",
       "name": "Box",
-      "volume_mm3": 7423358.788834677
+      "volume_mm3": 7403906.116391658
     },
     "definition": {
       "appearance": {

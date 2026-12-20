@@ -11,360 +11,28 @@
           "objects": [
             {
               "geometry": {
-                "type": "feature_mirror",
+                "type": "body_pattern",
                 "source": {
                   "geometry": {
-                    "type": "feature_mirror",
+                    "type": "hole",
                     "source": {
                       "geometry": {
-                        "type": "body_pattern",
+                        "type": "feature_mirror",
                         "source": {
                           "geometry": {
-                            "type": "edge_modifier",
-                            "kind": "chamfer",
+                            "type": "feature_mirror",
                             "source": {
                               "geometry": {
-                                "type": "boolean",
-                                "operation": "cut",
-                                "left": {
+                                "type": "body_pattern",
+                                "source": {
                                   "geometry": {
-                                    "type": "body_pattern",
+                                    "type": "edge_modifier",
+                                    "kind": "chamfer",
                                     "source": {
                                       "geometry": {
                                         "type": "boolean",
                                         "operation": "cut",
                                         "left": {
-                                          "geometry": {
-                                            "type": "edge_modifier",
-                                            "kind": "chamfer",
-                                            "source": {
-                                              "geometry": {
-                                                "type": "box",
-                                                "length": 805.0,
-                                                "width": 555.0,
-                                                "height": {
-                                                  "type": "parameter",
-                                                  "name": "worktop_thickness_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 18.0
-                                                  }
-                                                }
-                                              },
-                                              "position": [
-                                                0.0,
-                                                0.0,
-                                                0.0
-                                              ],
-                                              "anchor": "bottom"
-                                            },
-                                            "size": 20.0,
-                                            "edges": {
-                                              "kind": "vertical",
-                                              "faces": [],
-                                              "points": []
-                                            }
-                                          },
-                                          "position": [
-                                            0.0,
-                                            0.0,
-                                            0.0
-                                          ]
-                                        },
-                                        "right": {
-                                          "geometry": {
-                                            "type": "revolve",
-                                            "source": {
-                                              "type": "sketch",
-                                              "name": "Dog hole section",
-                                              "plane": {
-                                                "type": "construction_plane",
-                                                "base": "XZ",
-                                                "origin": [
-                                                  -304.0,
-                                                  -228.0,
-                                                  0.0
-                                                ],
-                                                "rotations": []
-                                              },
-                                              "entities": [
-                                                {
-                                                  "type": "contour",
-                                                  "vertices": [
-                                                    {
-                                                      "point": [
-                                                        0,
-                                                        0
-                                                      ],
-                                                      "name": "vertex1"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        10.0,
-                                                        0
-                                                      ],
-                                                      "name": "vertex2"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        10.0,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "parameter",
-                                                            "name": "worktop_thickness_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 18.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 1.0
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex3"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        11.0,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
-                                                              "type": "parameter",
-                                                              "name": "worktop_thickness_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 18.0
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 1.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 1.0
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex4"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        0.0,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
-                                                              "type": "parameter",
-                                                              "name": "worktop_thickness_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 18.0
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 1.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 1.0
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex5"
-                                                    }
-                                                  ],
-                                                  "segments": [
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line1"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line2"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line3"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line4"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line5"
-                                                    }
-                                                  ],
-                                                  "position": [
-                                                    0,
-                                                    0
-                                                  ]
-                                                }
-                                              ]
-                                            },
-                                            "axis": {
-                                              "origin": [
-                                                -304.0,
-                                                -228.0,
-                                                0.0
-                                              ],
-                                              "direction": [
-                                                0.0,
-                                                0.0,
-                                                1.0
-                                              ]
-                                            },
-                                            "angle": 360.0,
-                                            "sym": false
-                                          },
-                                          "position": [
-                                            0.0,
-                                            0.0,
-                                            0.0
-                                          ]
-                                        }
-                                      },
-                                      "position": [
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                      ]
-                                    },
-                                    "kind": "rectangular",
-                                    "counts": [
-                                      9,
-                                      7
-                                    ],
-                                    "spacing": [
-                                      76,
-                                      76
-                                    ],
-                                    "direction": [
-                                      1.0,
-                                      0.0,
-                                      0.0
-                                    ],
-                                    "direction2": [
-                                      0.0,
-                                      1.0,
-                                      0.0
-                                    ],
-                                    "angle": 360,
-                                    "alignment": [
-                                      "start",
-                                      "start"
-                                    ],
-                                    "reversed": [
-                                      false,
-                                      false
-                                    ],
-                                    "feature": null,
-                                    "source_step": 0,
-                                    "suppress": [
-                                      [
-                                        1,
-                                        0
-                                      ],
-                                      [
-                                        1,
-                                        6
-                                      ],
-                                      [
-                                        7,
-                                        0
-                                      ],
-                                      [
-                                        7,
-                                        6
-                                      ],
-                                      [
-                                        2,
-                                        1
-                                      ],
-                                      [
-                                        2,
-                                        5
-                                      ],
-                                      [
-                                        6,
-                                        1
-                                      ],
-                                      [
-                                        6,
-                                        5
-                                      ],
-                                      [
-                                        3,
-                                        2
-                                      ],
-                                      [
-                                        3,
-                                        4
-                                      ],
-                                      [
-                                        5,
-                                        2
-                                      ],
-                                      [
-                                        5,
-                                        4
-                                      ],
-                                      [
-                                        4,
-                                        2
-                                      ],
-                                      [
-                                        3,
-                                        3
-                                      ],
-                                      [
-                                        4,
-                                        3
-                                      ],
-                                      [
-                                        5,
-                                        3
-                                      ],
-                                      [
-                                        4,
-                                        4
-                                      ]
-                                    ]
-                                  },
-                                  "position": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                  ]
-                                },
-                                "right": {
-                                  "geometry": {
-                                    "type": "extrude",
-                                    "source": {
-                                      "type": "sketch",
-                                      "name": "Clamp slot",
-                                      "plane": {
-                                        "type": "face",
-                                        "owner": {
                                           "geometry": {
                                             "type": "body_pattern",
                                             "source": {
@@ -397,7 +65,7 @@
                                                       ],
                                                       "anchor": "bottom"
                                                     },
-                                                    "size": 20.0,
+                                                    "size": 30.0,
                                                     "edges": {
                                                       "kind": "vertical",
                                                       "faces": [],
@@ -694,57 +362,440 @@
                                             0.0
                                           ]
                                         },
-                                        "selector": "top"
-                                      },
-                                      "entities": [
-                                        {
-                                          "type": "straight_slot2d",
-                                          "construction": "center_to_center",
-                                          "p0": [
-                                            0,
-                                            0
-                                          ],
-                                          "p1": [
-                                            56.5685424949238,
-                                            56.5685424949238
-                                          ],
-                                          "width": 24.0,
+                                        "right": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Clamp slot",
+                                              "plane": {
+                                                "type": "face",
+                                                "owner": {
+                                                  "geometry": {
+                                                    "type": "body_pattern",
+                                                    "source": {
+                                                      "geometry": {
+                                                        "type": "boolean",
+                                                        "operation": "cut",
+                                                        "left": {
+                                                          "geometry": {
+                                                            "type": "edge_modifier",
+                                                            "kind": "chamfer",
+                                                            "source": {
+                                                              "geometry": {
+                                                                "type": "box",
+                                                                "length": 805.0,
+                                                                "width": 555.0,
+                                                                "height": {
+                                                                  "type": "parameter",
+                                                                  "name": "worktop_thickness_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 18.0
+                                                                  }
+                                                                }
+                                                              },
+                                                              "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                              ],
+                                                              "anchor": "bottom"
+                                                            },
+                                                            "size": 30.0,
+                                                            "edges": {
+                                                              "kind": "vertical",
+                                                              "faces": [],
+                                                              "points": []
+                                                            }
+                                                          },
+                                                          "position": [
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                          ]
+                                                        },
+                                                        "right": {
+                                                          "geometry": {
+                                                            "type": "revolve",
+                                                            "source": {
+                                                              "type": "sketch",
+                                                              "name": "Dog hole section",
+                                                              "plane": {
+                                                                "type": "construction_plane",
+                                                                "base": "XZ",
+                                                                "origin": [
+                                                                  -304.0,
+                                                                  -228.0,
+                                                                  0.0
+                                                                ],
+                                                                "rotations": []
+                                                              },
+                                                              "entities": [
+                                                                {
+                                                                  "type": "contour",
+                                                                  "vertices": [
+                                                                    {
+                                                                      "point": [
+                                                                        0,
+                                                                        0
+                                                                      ],
+                                                                      "name": "vertex1"
+                                                                    },
+                                                                    {
+                                                                      "point": [
+                                                                        10.0,
+                                                                        0
+                                                                      ],
+                                                                      "name": "vertex2"
+                                                                    },
+                                                                    {
+                                                                      "point": [
+                                                                        10.0,
+                                                                        {
+                                                                          "type": "binary",
+                                                                          "operator": "-",
+                                                                          "left": {
+                                                                            "type": "parameter",
+                                                                            "name": "worktop_thickness_mm",
+                                                                            "unit": "mm",
+                                                                            "expression": {
+                                                                              "type": "literal",
+                                                                              "value": 18.0
+                                                                            }
+                                                                          },
+                                                                          "right": {
+                                                                            "type": "literal",
+                                                                            "value": 1.0
+                                                                          }
+                                                                        }
+                                                                      ],
+                                                                      "name": "vertex3"
+                                                                    },
+                                                                    {
+                                                                      "point": [
+                                                                        11.0,
+                                                                        {
+                                                                          "type": "binary",
+                                                                          "operator": "+",
+                                                                          "left": {
+                                                                            "type": "binary",
+                                                                            "operator": "-",
+                                                                            "left": {
+                                                                              "type": "parameter",
+                                                                              "name": "worktop_thickness_mm",
+                                                                              "unit": "mm",
+                                                                              "expression": {
+                                                                                "type": "literal",
+                                                                                "value": 18.0
+                                                                              }
+                                                                            },
+                                                                            "right": {
+                                                                              "type": "literal",
+                                                                              "value": 1.0
+                                                                            }
+                                                                          },
+                                                                          "right": {
+                                                                            "type": "literal",
+                                                                            "value": 1.0
+                                                                          }
+                                                                        }
+                                                                      ],
+                                                                      "name": "vertex4"
+                                                                    },
+                                                                    {
+                                                                      "point": [
+                                                                        0.0,
+                                                                        {
+                                                                          "type": "binary",
+                                                                          "operator": "+",
+                                                                          "left": {
+                                                                            "type": "binary",
+                                                                            "operator": "-",
+                                                                            "left": {
+                                                                              "type": "parameter",
+                                                                              "name": "worktop_thickness_mm",
+                                                                              "unit": "mm",
+                                                                              "expression": {
+                                                                                "type": "literal",
+                                                                                "value": 18.0
+                                                                              }
+                                                                            },
+                                                                            "right": {
+                                                                              "type": "literal",
+                                                                              "value": 1.0
+                                                                            }
+                                                                          },
+                                                                          "right": {
+                                                                            "type": "literal",
+                                                                            "value": 1.0
+                                                                          }
+                                                                        }
+                                                                      ],
+                                                                      "name": "vertex5"
+                                                                    }
+                                                                  ],
+                                                                  "segments": [
+                                                                    {
+                                                                      "type": "line",
+                                                                      "name": "line1"
+                                                                    },
+                                                                    {
+                                                                      "type": "line",
+                                                                      "name": "line2"
+                                                                    },
+                                                                    {
+                                                                      "type": "line",
+                                                                      "name": "line3"
+                                                                    },
+                                                                    {
+                                                                      "type": "line",
+                                                                      "name": "line4"
+                                                                    },
+                                                                    {
+                                                                      "type": "line",
+                                                                      "name": "line5"
+                                                                    }
+                                                                  ],
+                                                                  "position": [
+                                                                    0,
+                                                                    0
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            },
+                                                            "axis": {
+                                                              "origin": [
+                                                                -304.0,
+                                                                -228.0,
+                                                                0.0
+                                                              ],
+                                                              "direction": [
+                                                                0.0,
+                                                                0.0,
+                                                                1.0
+                                                              ]
+                                                            },
+                                                            "angle": 360.0,
+                                                            "sym": false
+                                                          },
+                                                          "position": [
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                          ]
+                                                        }
+                                                      },
+                                                      "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                      ]
+                                                    },
+                                                    "kind": "rectangular",
+                                                    "counts": [
+                                                      9,
+                                                      7
+                                                    ],
+                                                    "spacing": [
+                                                      76,
+                                                      76
+                                                    ],
+                                                    "direction": [
+                                                      1.0,
+                                                      0.0,
+                                                      0.0
+                                                    ],
+                                                    "direction2": [
+                                                      0.0,
+                                                      1.0,
+                                                      0.0
+                                                    ],
+                                                    "angle": 360,
+                                                    "alignment": [
+                                                      "start",
+                                                      "start"
+                                                    ],
+                                                    "reversed": [
+                                                      false,
+                                                      false
+                                                    ],
+                                                    "feature": null,
+                                                    "source_step": 0,
+                                                    "suppress": [
+                                                      [
+                                                        1,
+                                                        0
+                                                      ],
+                                                      [
+                                                        1,
+                                                        6
+                                                      ],
+                                                      [
+                                                        7,
+                                                        0
+                                                      ],
+                                                      [
+                                                        7,
+                                                        6
+                                                      ],
+                                                      [
+                                                        2,
+                                                        1
+                                                      ],
+                                                      [
+                                                        2,
+                                                        5
+                                                      ],
+                                                      [
+                                                        6,
+                                                        1
+                                                      ],
+                                                      [
+                                                        6,
+                                                        5
+                                                      ],
+                                                      [
+                                                        3,
+                                                        2
+                                                      ],
+                                                      [
+                                                        3,
+                                                        4
+                                                      ],
+                                                      [
+                                                        5,
+                                                        2
+                                                      ],
+                                                      [
+                                                        5,
+                                                        4
+                                                      ],
+                                                      [
+                                                        4,
+                                                        2
+                                                      ],
+                                                      [
+                                                        3,
+                                                        3
+                                                      ],
+                                                      [
+                                                        4,
+                                                        3
+                                                      ],
+                                                      [
+                                                        5,
+                                                        3
+                                                      ],
+                                                      [
+                                                        4,
+                                                        4
+                                                      ]
+                                                    ]
+                                                  },
+                                                  "position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ]
+                                                },
+                                                "selector": "top"
+                                              },
+                                              "entities": [
+                                                {
+                                                  "type": "straight_slot2d",
+                                                  "construction": "center_to_center",
+                                                  "p0": [
+                                                    0,
+                                                    0
+                                                  ],
+                                                  "p1": [
+                                                    56.5685424949238,
+                                                    56.5685424949238
+                                                  ],
+                                                  "width": 24.0,
+                                                  "position": [
+                                                    76,
+                                                    76
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "distance": null,
+                                            "direction": null,
+                                            "through_all": true
+                                          },
                                           "position": [
-                                            76,
-                                            76
+                                            0.0,
+                                            0.0,
+                                            0.0
                                           ]
                                         }
-                                      ]
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "feature": "Clamp slot"
                                     },
-                                    "distance": null,
-                                    "direction": null,
-                                    "through_all": true
+                                    "size": 1.0,
+                                    "edges": {
+                                      "kind": "operation",
+                                      "faces": [
+                                        "top"
+                                      ],
+                                      "points": [],
+                                      "names": [
+                                        "Clamp slot"
+                                      ]
+                                    }
                                   },
                                   "position": [
                                     0.0,
                                     0.0,
                                     0.0
                                   ]
-                                }
+                                },
+                                "kind": "linear",
+                                "counts": [
+                                  2
+                                ],
+                                "spacing": [
+                                  134.96046148071045
+                                ],
+                                "direction": [
+                                  0.7071067811865475,
+                                  0.7071067811865475,
+                                  0.0
+                                ],
+                                "direction2": null,
+                                "angle": 360,
+                                "alignment": [
+                                  "start"
+                                ],
+                                "reversed": [
+                                  false
+                                ],
+                                "feature": null,
+                                "operation_refs": [
+                                  1,
+                                  0
+                                ]
                               },
                               "position": [
                                 0.0,
                                 0.0,
                                 0.0
-                              ],
-                              "feature": "Clamp slot"
-                            },
-                            "size": 1.0,
-                            "edges": {
-                              "kind": "operation",
-                              "faces": [
-                                "top"
-                              ],
-                              "points": [],
-                              "names": [
-                                "Clamp slot"
                               ]
-                            }
+                            },
+                            "plane": "YZ",
+                            "operation_refs": [
+                              2,
+                              1,
+                              0
+                            ]
                           },
                           "position": [
                             0.0,
@@ -752,28 +803,10 @@
                             0.0
                           ]
                         },
-                        "kind": "linear",
-                        "counts": [
-                          2
-                        ],
-                        "spacing": [
-                          134.96046148071045
-                        ],
-                        "direction": [
-                          0.7071067811865475,
-                          0.7071067811865475,
-                          0.0
-                        ],
-                        "direction2": null,
-                        "angle": 360,
-                        "alignment": [
-                          "start"
-                        ],
-                        "reversed": [
-                          false
-                        ],
-                        "feature": null,
+                        "plane": "XZ",
                         "operation_refs": [
+                          3,
+                          2,
                           1,
                           0
                         ]
@@ -784,12 +817,26 @@
                         0.0
                       ]
                     },
-                    "plane": "YZ",
-                    "operation_refs": [
-                      2,
-                      1,
-                      0
-                    ]
+                    "diameter": 6.8,
+                    "depth": 10.0,
+                    "entry": [
+                      -350.5,
+                      -141.5,
+                      0.0
+                    ],
+                    "direction": [
+                      0.0,
+                      0.0,
+                      1.0
+                    ],
+                    "options": {
+                      "type": "threaded",
+                      "thread": "M8",
+                      "hand": "right",
+                      "depth": 10.0,
+                      "modeled": false,
+                      "ease_out": null
+                    }
                   },
                   "position": [
                     0.0,
@@ -797,13 +844,36 @@
                     0.0
                   ]
                 },
-                "plane": "XZ",
-                "operation_refs": [
-                  3,
+                "kind": "rectangular",
+                "counts": [
                   2,
-                  1,
-                  0
-                ]
+                  2
+                ],
+                "spacing": [
+                  701.0,
+                  283.0
+                ],
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "direction2": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "angle": 360,
+                "alignment": [
+                  "start",
+                  "start"
+                ],
+                "reversed": [
+                  false,
+                  false
+                ],
+                "feature": null,
+                "source_step": 0
               },
               "position": [
                 0.0,

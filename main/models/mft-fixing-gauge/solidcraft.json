@@ -1,0 +1,260 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTFixingGauge",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Gauge frame",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -2,
+            32
+          ],
+          [
+            32,
+            -2
+          ],
+          [
+            72,
+            -2
+          ],
+          [
+            72,
+            156
+          ],
+          [
+            -2,
+            156
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 2
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 2.0,
+        "width": 24.0,
+        "height": 8.0,
+        "operation": "join",
+        "corner": [
+          -2.0,
+          32.0,
+          2.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 2.0,
+        "width": 24.0,
+        "height": 8.0,
+        "operation": "join",
+        "corner": [
+          -2.0,
+          132.0,
+          2.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 40.0,
+        "width": 2.0,
+        "height": 8.0,
+        "operation": "join",
+        "corner": [
+          32.0,
+          -2.0,
+          2.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 52.0,
+        "width": 74.0,
+        "height": 4.0,
+        "operation": "cut",
+        "corner": [
+          10.0,
+          40.0,
+          -1.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          52.0,
+          136.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diameter": 8.5
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 24.0,
+        "width": 2.0,
+        "height": 4.0,
+        "operation": "cut",
+        "corner": [
+          40.0,
+          135.0,
+          -1.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 2.0,
+        "width": 24.0,
+        "height": 4.0,
+        "operation": "cut",
+        "corner": [
+          51.0,
+          124.0,
+          -1.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "color": "#E8A238"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              52,
+              136,
+              3
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              52,
+              136,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
+      }
+    }
+  ]
+}
