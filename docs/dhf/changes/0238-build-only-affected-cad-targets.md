@@ -142,7 +142,7 @@ The reviewed target list is an engineering decision, not an automatically proven
 
 ## 5. Change 4 — Publication
 
-R4. Keep Build `publish.py:_merge_plan` and `_update_scope`. They already merge and copy individual target IDs. Update only the rebuilt targets and retain unchanged files and their original source IDs. If a necessary unchanged output is missing, reject the partial publication or build the missing target. Keep the complete active inventory and current promotion requirements.
+R4. In TEST, the existing renderer must show only the requested public target rows, retaining the physical-owner page and filtering its variant groups. The complete-owner rule remains for ordinary model selections. Keep Build `publish.py:_merge_plan` and `_update_scope`. They already merge and copy individual target IDs. Update only the rebuilt targets and retain unchanged files and their original source IDs. If a necessary unchanged output is missing, reject the partial publication or build the missing target. Keep the complete active inventory and current promotion requirements.
 
 ## 6. R5 — CI evidence in the engineering review (reporting only)
 

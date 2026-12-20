@@ -262,6 +262,19 @@ class SiteContractTests(unittest.TestCase):
         for shared in (adapter, catalog, category, home, groups, card):
             self.assertNotIn("hub75", shared.lower())
 
+    def test_explicit_target_review_keeps_owner_and_filters_variant_groups(self):
+        adapter = (SITE / "content/models/_content.gotmpl").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('if isset $plan "selected_targets"', adapter)
+        self.assertIn('$entries = $selectedEntries', adapter)
+        self.assertIn('else if ne (len $selectedEntries) (len $entries)', adapter)
+        self.assertLess(adapter.index('$hasOwnerPage := gt (len $entries) 1'),
+                        adapter.index('$entries = $selectedEntries'))
+        self.assertIn('in $allVariantIds $groupVariant', adapter)
+        self.assertIn('intersect $groupVariants $variantIds', adapter)
+        self.assertIn('"variantGroups" $visibleGroups', adapter)
+
     def test_pages_verifier_understands_owner_first_variant_catalogs(self):
         verify_source = (
             ROOT / "modules/pages/src/cad_model_pages/verify.py"
