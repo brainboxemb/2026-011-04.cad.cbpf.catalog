@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; measured interface and provisional depth |
+| Status | Implemented on candidate branch; native verification pending |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Model the existing four metal M8 insert interfaces; use 10 mm depth for now |
@@ -63,3 +63,7 @@ The thread is an interface representation, not a manufacturing specification of 
 - [ ] Maintainer to confirm actual usable thread depth (10 mm assumed).
 - [ ] Measure insert outside diameter, flange/recess, material and installed length if a separate physical metal body is needed.
 - [ ] Actual candidate and permanent acceptance.
+
+## Source review
+
+The pinned public contracts for ThreadedHole, Hole.at and Shape.rectangular_pattern were read along with the pinned hole and pattern examples and native tests. The shared board derives the fixing centers from the width and depth and uses one M8 seed. The existing top features remain unchanged. The independent geometry checks require four new blind cores and their complete boundary, including the 1452.672443020 mm³ volume reduction. The original STEP is not changed. The new underside views are for review, not additional physical evidence.
