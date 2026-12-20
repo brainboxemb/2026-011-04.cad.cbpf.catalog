@@ -117,16 +117,18 @@ def _require_review_request(repo, project, branch, selection, scope, sha):
 
 
 def pages_route(repo: Path, branch: str, base: str, same_repo: bool) -> dict[str, str]:
+    """Select one durable preview route; TEST output still belongs to PR CI."""
     project = load_project(repo)
     selection = load_build(repo, branch)
     if project.experimental_branch in (base, branch):
-        return {"scope": project.experimental_branch, "rolling": "false"}
-    rolling = (base == project.development_branch and same_repo
-               and branch not in permanent_branches(project)
+        return {"scope": project.experimental_branch, "rolling": "false", "package": "false"}
+    package = base == project.development_branch and same_repo
+    rolling = (package and branch not in permanent_branches(project)
                and selection is not None and selection.output_scope == "test")
     scope = (project.development_branch if project.development_branch in (base, branch)
              else project.stable_branch)
-    return {"scope": scope, "rolling": str(rolling).lower()}
+    return {"scope": scope, "rolling": str(rolling).lower(),
+            "package": str(package).lower()}
 
 
 def rolling_source(plan: Path, project) -> dict[str, str]:
@@ -160,34 +162,20 @@ def qualification_summary(path: Path) -> str:
             f"- Model owners ({len(models)}): {', '.join(models) or 'none'}\n")
 
 
-def pages_dispatch_ref(repo: Path, branch: str) -> str:
-    """Keep the legacy MAIN route until the new publisher reaches MAIN."""
+def pages_dispatch_refs(repo: Path, branch: str) -> tuple[str, ...]:
+    """Dispatch the accepted source lane; refresh all lanes on a writer change."""
     if branch not in {"main", "dev", "exp"}:
         raise ValueError("Pages dispatch requires a permanent source")
-    if branch == "main":
-        return branch
-    subprocess.run(["git", "-C", str(repo), "fetch", "--no-tags",
-                    "--no-recurse-submodules", "origin", "refs/heads/main"],
-                   check=True)
-    marker = subprocess.check_output(
-        ["git", "-C", str(repo), "ls-tree", "FETCH_HEAD", "--",
-         ".github/workflows/pages-publish.yml"], text=True).strip()
-    return branch if marker else "main"
-
-
-def pages_dispatch_refs(repo: Path, branch: str) -> tuple[str, ...]:
-    """Bootstrap all permanent renderers when MAIN changes the publisher."""
-    ref = pages_dispatch_ref(repo, branch)
     if branch != "main":
-        return (ref,)
+        return (branch,)
     marker = ".github/workflows/pages-publish.yml"
     current = subprocess.check_output(
         ["git", "-C", str(repo), "ls-tree", "HEAD", "--", marker], text=True).strip()
     if not current:
-        return (ref,)
+        raise ValueError("MAIN lacks the trusted Pages publisher workflow")
     previous = subprocess.check_output(
         ["git", "-C", str(repo), "ls-tree", "HEAD^1", "--", marker], text=True).strip()
-    return (ref,) if previous == current else (ref, "dev", "exp")
+    return (branch,) if previous == current else (branch, "dev", "exp")
 
 
 def main(argv=None):

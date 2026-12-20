@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented; exact candidate acceptance pending |
+| Status | Accepted on MAIN; actual publication and deployment passed |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Repair actual MAIN publication failure before further simplification |
@@ -55,9 +55,13 @@ Do not install PyYAML in the write job merely to mask the dependency. Do not cha
 
 ## Open questions
 
-- [ ] Exact candidate and permanent acceptance.
-- [ ] Live MAIN writer proof and current receipt.
+- [x] Exact candidate and permanent acceptance.
+- [x] Live MAIN writer proof and current receipt.
 
 ## Implementation checkpoint
 
 The existing clean-input implementation moved to the standard-library history module. The renderer translates its error to the existing Pages verification error, and the trusted writer translates it to an authorization error. The writer no longer imports the renderer or YAML modules. The new isolated-interpreter test starts the actual writer CLI with the site module disabled. No workflow changes.
+
+## Final acceptance
+
+See the [delivery review](../history/reviews/change0230-0232-ci-publication-cleanup.md) for actual candidate, permanent DEV, MAIN and publication evidence, including the writer failure and verified correction. MAIN `75845c08` is accepted; no new milestone.

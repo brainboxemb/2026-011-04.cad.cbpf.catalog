@@ -234,7 +234,7 @@ rerun the model's design assertions on the host.
 
 ## Publication boundaries
 
-Permanent ordinary builds must match the requested merge source, workflow event, checkout and current remote branch before selection. Independent qualification uses the same requested source; historical explicit qualification retains its immutable source. Successful ordinary permanent builds dispatch their own read-only Pages renderer after publication. A change to the MAIN publisher requests all three renderers once. A compatibility route remains for historical checkouts that predate the publisher. EXP publication remains restricted to a complete full/regression build of its single active owner from the exact EXP ref and replaces only build/exp.
+Permanent ordinary builds must match the requested merge source, workflow event, checkout and current remote branch before selection. Independent qualification uses the same requested source; historical explicit qualification retains its immutable source. Successful ordinary permanent builds dispatch their own read-only Pages renderer after publication. A change to the MAIN publisher requests all three renderers once. Current MAIN and DEV dispatch their own renderer directly. Historical revisions retain their earlier dispatch implementation; current DEV does not fetch MAIN to select a renderer. EXP publication remains restricted to a complete full/regression build of its single active owner from the exact EXP ref and replaces only build/exp.
 
 An explicit TEST request selects the candidate's public model owners and their variants, not a second copy of the complete catalog. Its build plan must match the exact PR source. Change 0160 separates TEST export from model verification. A complete preview can be visible with passing, failing or unfinished verification. A failed build retains the previous artifact of that review (or the matching DEV variant), with its actual source and toolchain. A new variant without output has a status-only page. CI still fails when a model fails. Permanent and merge gates are unchanged. Qualification-only models and unrelated baseline reports do not become public review models.
 
@@ -250,6 +250,8 @@ contract. The normal fallback is a new full qualification, not acceptance of
 an incomplete archive.
 
 ### Local website verification and independent publication
+
+The read-only Pages PR check runs release and license Hugo tests. A same-repository DEV PR renders one diagnostic package using the existing independent scope renderer. An explicit TEST request still defers its actual preview to PR CI; the durable DEV diagnostic is never published. Other PRs use the matching read-only assembly preview. The permanent renderer and trusted writer are separate jobs.
 
 Hugo mounts the build plan, command JSON and model source files directly.
 Both source and renderer input paths must be clean at their recorded Git

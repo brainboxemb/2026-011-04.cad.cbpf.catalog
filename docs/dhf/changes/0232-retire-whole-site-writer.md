@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch during independent DEV verification of Change 0231; acceptance pending |
+| Status | Accepted on MAIN with correction 0234 |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Continue approved simplification |
@@ -52,8 +52,8 @@ Do not allow a dirty renderer to claim an immutable revision. The trusted writer
 
 ## Open questions
 
-- [ ] Candidate and permanent DEV evidence.
-- [ ] MAIN promotion and new live trusted writer verification.
+- [x] Candidate and permanent DEV evidence.
+- [x] MAIN promotion and new live trusted writer verification, after correction 0234.
 
 ## Implementation and test mapping
 
@@ -69,3 +69,7 @@ The existing clean-input helper is now called by the permanent renderer before a
 | Refuse dirty renderer | New real Git tests in the active permanent renderer and trusted writer. |
 
 The two obsolete files are removed. The read-only `assemble` module, existing workflow files, and all current scope writer tests are retained. External private callers remain unconfirmed; the old CLI is not retained as a compatibility write path.
+
+## Final acceptance
+
+See the [delivery review](../history/reviews/change0230-0232-ci-publication-cleanup.md) for actual candidate, permanent DEV, MAIN and publication evidence, including the writer failure and verified correction. MAIN `75845c08` is accepted; no new milestone.
