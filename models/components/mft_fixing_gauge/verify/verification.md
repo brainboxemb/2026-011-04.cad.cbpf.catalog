@@ -1,0 +1,3 @@
+# MFT Fixing Gauge — verification
+
+The fixed XY datum is the virtual uncut board corner. The two locating planes are X=0 and Y=0, above the 2 mm plate. Their lips rise to Z=10. The five-sided base footprint is a 74 × 158 mm rectangle less a 34 × 34 mm triangular corner. The two added lips have footprints 2 × 124 and 40 × 2 mm; the 30 mm relief is not a locating surface. Nominal through bores are Ø8.5 mm at (52,136) and eight Ø2 mm holes on the surrounding 10 mm grid. Mirror the X coordinates for the second hand. The independent volume is 2(74×158−34²/2)+8(2×124+2×40)−2π(4.25²+8) mm³. Full native save/reopen, wall and through-bore checks retain the declared tolerances. The actual fit and printer compensation remain unverified.
