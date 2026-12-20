@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 
-from cad_model_ci.workflow import (pages_dispatch_ref, pages_dispatch_refs, pages_route, rolling_source, test_output, qualification_summary,
+from cad_model_ci.workflow import (pages_dispatch_refs, pages_route, rolling_source, test_output, qualification_summary,
                                    require_permanent_source, prepare_source_history,
                                    require_qualified_source)
 
@@ -142,24 +142,33 @@ class WorkflowAdapterTests(unittest.TestCase):
 
 
 class PagesDispatchTests(unittest.TestCase):
-    def test_pre_cutover_and_branch_local_dispatch(self):
-        for marker, expected in (("", "main"), ("100644 blob x\t.github/workflows/pages-publish.yml", "dev")):
-            with (patch("cad_model_ci.workflow.subprocess.run") as fetch,
-                  patch("cad_model_ci.workflow.subprocess.check_output", return_value=marker)):
-                self.assertEqual(pages_dispatch_ref(Path("."), "dev"), expected)
-                fetch.assert_called_once()
-        with patch("cad_model_ci.workflow.subprocess.run") as fetch:
-            self.assertEqual(pages_dispatch_ref(Path("."), "main"), "main")
+    def test_branch_local_dispatch_does_not_read_main(self):
+        with (patch("cad_model_ci.workflow.subprocess.run") as fetch,
+              patch("cad_model_ci.workflow.subprocess.check_output") as inspect):
+            for branch in ("dev", "exp"):
+                self.assertEqual(pages_dispatch_refs(Path("."), branch), (branch,))
+            for branch in ("issue/review", "docs/report", ""):
+                with self.assertRaisesRegex(ValueError, "permanent source"):
+                    pages_dispatch_refs(Path("."), branch)
             fetch.assert_not_called()
-        with self.assertRaises(ValueError):
-            pages_dispatch_ref(Path("."), "issue/review")
+            inspect.assert_not_called()
 
-    def test_first_main_publication_bootstraps_each_renderer(self):
-        for evidence, expected in (([""], ("main",)),
-                                   (["marker", ""], ("main", "dev", "exp")),
+    def test_main_publisher_change_refreshes_each_renderer(self):
+        for evidence, expected in ((["marker", ""], ("main", "dev", "exp")),
                                    (["new", "old"], ("main", "dev", "exp")),
                                    (["marker", "marker"], ("main",))):
-            with patch("cad_model_ci.workflow.subprocess.check_output", side_effect=evidence):
+            with (patch("cad_model_ci.workflow.subprocess.run") as fetch,
+                  patch("cad_model_ci.workflow.subprocess.check_output",
+                        side_effect=evidence) as inspect):
                 self.assertEqual(pages_dispatch_refs(Path("."), "main"), expected)
-        with patch("cad_model_ci.workflow.pages_dispatch_ref", return_value="dev"):
-            self.assertEqual(pages_dispatch_refs(Path("."), "dev"), ("dev",))
+                fetch.assert_not_called()
+                self.assertEqual(inspect.call_count, 2)
+                self.assertIn("HEAD", inspect.call_args_list[0].args[0])
+                self.assertIn("HEAD^1", inspect.call_args_list[1].args[0])
+
+    def test_missing_current_main_publisher_is_refused(self):
+        with patch("cad_model_ci.workflow.subprocess.check_output",
+                   return_value="") as inspect:
+            with self.assertRaisesRegex(ValueError, "lacks the trusted Pages publisher"):
+                pages_dispatch_refs(Path("."), "main")
+            inspect.assert_called_once()

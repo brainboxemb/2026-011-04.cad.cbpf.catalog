@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed; prepare while Changes 0230–0232 are promoted |
+| Status | Implemented on candidate branch; exact candidate acceptance pending |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Continue the approved CI simplification; retire the completed migration fallback |
@@ -65,3 +65,7 @@ A rollback to a pre-cutover source must use that source's own workflows. Current
 - [ ] Exact candidate and permanent acceptance.
 - [ ] Later MAIN promotion and live dispatch evidence.
 - [ ] Independent PR rendering consolidation remains A3; no workflow removed here.
+
+## Implementation checkpoint
+
+The single dispatch helper now validates the branch and returns DEV or EXP without a Git command. MAIN compares the current publisher workflow blob with its first parent's blob, as before. A missing current publisher raises an error. The unit tests assert both the selected references and the absence of unnecessary subprocess calls. No workflow file changes.
