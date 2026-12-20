@@ -240,3 +240,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0236](0236-refresh-scheduling-weights.md) | Refresh measured CAD scheduling weights |
 | [0237](0237-mft-underside-m8-fixings.md) | Add underside M8 fixing locations to the MFT worktop |
 | [0238](0238-build-only-affected-cad-targets.md) | Build only affected CAD targets |
+| [0239](0239-mft-fixing-gauge-open-frame.md) | Open up the MFT fixing gauge |
