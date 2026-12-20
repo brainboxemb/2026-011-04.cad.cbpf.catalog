@@ -1,5 +1,6 @@
 """History reports distinguish observed attempts from full qualification."""
 import json
+import base64
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -158,6 +159,26 @@ class VerificationHistoryTests(unittest.TestCase):
         self.assertIn("capture unavailable", report)
         self.assertIn("selection not recorded", report)
         self.assertIn("cancelled", report)
+
+    def test_durable_attempt_survives_expired_actions_artifact(self):
+        from cad_model_ci.verification_history import durable_attempt
+        identity = ("permanent", "dev", SHA)
+        raw = b"targets: [plate]\\n"
+        import hashlib
+        blob = hashlib.sha1(f"blob {len(raw)}".encode() + bytes(1) + raw).hexdigest()
+        capture = {"schema": 1, "run_id": "10", "run_attempt": "1",
+                   "source_sha": SHA, "source_ref": "dev",
+                   "config": {"build.yml": {"source_sha": SHA, "blob_sha": blob,
+                              "encoding": "utf-8", "content": raw.decode()}, "ci.yml": None},
+                   "selection": {"effective_targets": ["plate"], "requested_targets": ["plate"]}}
+        data = {"schema": 1, "run_id": 10, "attempt": 1, "source_sha": SHA,
+                "source_ref": "dev", "conclusion": "success", "capture": capture, "plan": None}
+        response = {"content": base64.b64encode(json.dumps(data).encode()).decode()}
+        with patch("cad_model_ci.verification_history._json", return_value=response):
+            record = durable_attempt(run(10), identity, "api", "token")
+        self.assertEqual(record["selection"]["effective_targets"], ["plate"])
+        self.assertEqual(record["archive_path"], "ci-history/10/1.json")
+        self.assertIsNone(record["planned_targets"])
 
     def test_wrong_plan_digest_is_rejected(self):
         self.build()

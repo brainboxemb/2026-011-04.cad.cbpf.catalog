@@ -10,6 +10,7 @@ from functools import partial
 import json
 import os
 from pathlib import Path
+from urllib import error
 import re
 import subprocess
 import tempfile
@@ -119,13 +120,18 @@ def independent_selection_matches(selection, plan):
 
 def attempt_audit(run, identity, archives=()):
     """Describe every attempt, without treating a request as execution evidence."""
+    captures = [read_json(p) for root in archives for p in root.rglob("ci-attempt.json")]
+    plans = [read_json(p) for root in archives for p in root.rglob("build-plan.json")]
+    return audit_evidence(run, identity, captures, plans)
+
+
+def audit_evidence(run, identity, captures, plans):
     kind, ref, sha = identity
     record = {
         "run": run["id"], "attempt": run["run_attempt"], "date": run["run_started_at"],
         "workflow": run["conclusion"], "kind": kind, "source_ref": ref, "source_sha": sha,
         "config": None, "selection": None, "planned_targets": None, "plan_sha256": None,
     }
-    captures = [read_json(p) for root in archives for p in root.rglob("ci-attempt.json")]
     if captures:
         capture = captures[0]
         if (any(item != capture for item in captures[1:]) or capture.get("schema") != 1
@@ -156,7 +162,6 @@ def attempt_audit(run, identity, archives=()):
         if selection is not None and not isinstance(selection, dict):
             raise ValueError("Invalid CI selection capture")
         record.update(config=config, selection=selection)
-    plans = [read_json(p) for root in archives for p in root.rglob("build-plan.json")]
     if plans:
         plan = plans[0]
         if (any(item != plan for item in plans[1:]) or plan.get("source_sha") != sha
@@ -168,6 +173,28 @@ def attempt_audit(run, identity, archives=()):
             raise ValueError("CI audit effective selection differs from plan")
         record.update(planned_targets=targets, plan_sha256=plan_digest(plan))
     return record
+
+
+def durable_attempt(run, identity, api, token):
+    """Recover the write-once audit record when Actions evidence is gone."""
+    path = f"ci-history/{run['id']}/{run['run_attempt']}.json"
+    try:
+        item = _json(f"{api}/contents/{path}?ref=build", token)
+    except error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+    value = json.loads(base64.b64decode(item["content"]))
+    if (value.get("schema") != 1 or value.get("run_id") != run["id"]
+            or value.get("attempt") != run["run_attempt"]
+            or value.get("source_sha") != identity[2] or value.get("source_ref") != identity[1]
+            or value.get("conclusion") != run["conclusion"]):
+        raise ValueError("Durable CI attempt identity mismatch")
+    captures = [value["capture"]] if value.get("capture") is not None else []
+    plans = [value["plan"]] if value.get("plan") is not None else []
+    audit = audit_evidence(run, identity, captures, plans)
+    audit["archive_path"] = path
+    return audit
 
 
 def collect_records(run, identity, branch, archives):
@@ -393,8 +420,8 @@ def render(repo, models, records, target, repository, branch, window, notes, *, 
                   "The request and resolved selection are not evidence of completed execution. "
                   "See the attempt and its original artifact for the observed results.", "",
                   "| Run / attempt | Result | Exact source | Configuration | Request / reason | "
-                  "Requested targets | Effective targets | Resolved plan |",
-                  "|---|---|---|---|---|---|---|---|"]
+                  "Requested targets | Effective targets | Tasks / profile | Resolved plan |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for audit in sorted(audits, key=lambda x: (x["date"], x["run"], x["attempt"]), reverse=True):
             sha = audit["source_sha"]
             config = audit["config"]
@@ -416,6 +443,8 @@ def render(repo, models, records, target, repository, branch, window, notes, *, 
                     else:
                         label += " (not regular)"
                     links.append(label)
+            if audit.get("archive_path"):
+                links.append(f"[retained audit](https://github.com/{repository}/blob/build/{audit['archive_path']})")
             def ids(values):
                 if values is None:
                     return "unknown"
@@ -434,6 +463,7 @@ def render(repo, models, records, target, repository, branch, window, notes, *, 
                          f"{code(audit['source_ref'])} / {code(sha)} | {'; '.join(links)} | "
                          f"{cell(reason)} | {requested_label} | "
                          f"{ids(selection.get('effective_targets'))} | "
+                         f"{ids(selection.get('tasks'))} / {code(selection.get('verification'))} | "
                          f"{ids(plan)}; {code(audit['plan_sha256'])} |")
     lines += ["", "## History limits", "",
               "Currency uses the current declared dependency and watch inventory and Git ancestry. "
@@ -478,6 +508,8 @@ def retrieve_run(run, repository, branch, token, *, include_audit=False):
                     f"{api}/actions/runs/{run['id']}/artifacts?per_page=100", token)["artifacts"]
             names = artifact_names(attempt, identity, artifacts, allow_legacy=current == 1)
             if not names:
+                if include_audit:
+                    audit = durable_attempt(attempt, identity, api, token) or audit
                 notes.append(f"{label}: no identifiable retained artifact.")
                 continue
             with tempfile.TemporaryDirectory() as tmp:
@@ -488,10 +520,10 @@ def retrieve_run(run, repository, branch, token, *, include_audit=False):
                                     "--name", name, "--dir", str(folder)], check=True,
                                    capture_output=True, text=True)
                     archives.append(folder)
-                if include_audit:
-                    audit = attempt_audit(attempt, identity, archives)
                 result = collect_records(attempt, identity, branch, archives)
                 records.extend(result)
+                if include_audit:
+                    audit = attempt_audit(attempt, identity, archives)
                 if not result:
                     notes.append(f"{label}: no resolved CAD build plan.")
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
