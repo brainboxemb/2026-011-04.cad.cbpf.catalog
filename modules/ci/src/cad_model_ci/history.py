@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -10,6 +11,8 @@ from time import perf_counter
 from urllib import parse, request
 
 import yaml
+
+from cad_model_build.input_changes import InputChange, regular_ancestor_changes
 
 
 class HistoryError(RuntimeError):
@@ -53,6 +56,42 @@ def require_exact_history(repo, *commits: str) -> None:
         raise HistoryError("cannot retrieve exact commit history") from exc
     print(f"Exact source history: {len(commits)} commits requested; "
           f"{perf_counter()-started:.2f} s", file=sys.stderr, flush=True)
+
+
+def exact_pr_changes(repo: Path, *, branch: str, base: str, repository: str,
+                     event_path: str) -> tuple[InputChange, ...] | None:
+    """Prove the exact same-repository PR's regular-file changes.
+
+    A moved/non-ancestor base or missing history cannot authorize less testing.
+    Reuse the existing history and raw Git change inspection.
+    """
+    if not repository or not event_path:
+        return None
+    try:
+        event = json.loads(Path(event_path).read_text(encoding="utf-8"))
+        pr = event["pull_request"]
+        head, target = pr["head"], pr["base"]
+        if (head["ref"] != branch or target["ref"] != base
+                or head["repo"]["full_name"] != repository
+                or target["repo"]["full_name"] != repository):
+            return None
+        head_sha, base_sha = head["sha"], target["sha"]
+        if not all(isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40}", sha)
+                   for sha in (head_sha, base_sha)):
+            return None
+        if subprocess.check_output(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"],
+                text=True).strip() != head_sha:
+            return None
+        if subprocess.check_output(
+                ["git", "-C", str(repo), "status", "--porcelain",
+                 "--untracked-files=all"]):
+            return None
+        require_exact_history(repo, head_sha, base_sha)
+        return regular_ancestor_changes(repo, base_sha, head_sha)
+    except (OSError, ValueError, TypeError, KeyError, HistoryError,
+            subprocess.SubprocessError):
+        return None
 
 
 def _json(url: str, token: str):

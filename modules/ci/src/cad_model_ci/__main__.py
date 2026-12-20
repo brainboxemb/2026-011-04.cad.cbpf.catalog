@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 
 from .config import current_branch, full_selection, load_build, load_project
-from .history import (changed_paths, last_successful_dev_sha,
+from .history import (changed_paths, exact_pr_changes, last_successful_dev_sha,
                       successful_qualification_shas, toolchain_pin_update)
 from .items import discover_models, discover_modules, select
 from .project_descriptors import validate_project_descriptors
@@ -20,7 +20,7 @@ from .promotion import (retain_dev_qualification, retain_full_dev_candidate, ret
                         reusable_promotion, write_receipt)
 from .runner import execute
 from .review_reuse import reuse_review
-from .selection import changed_selection, expand_model_dependents
+from .selection import changed_selection, expand_model_dependents, report_only_selection
 
 
 def _selection(repo, project, branch, modules, models):
@@ -97,6 +97,20 @@ def _selection(repo, project, branch, modules, models):
         if "build" in selection.tasks and (len(active) != 1 or set(selection.models) != active):
             raise ValueError("EXP CAD builds require exactly one active and selected model owner")
         return replace(selection, branch=branch)
+    if (selection is None and event == "pull_request"
+            and base == project.development_branch and branch.startswith("docs/")):
+        changes = exact_pr_changes(
+            repo, branch=branch, base=base,
+            repository=os.environ.get("GITHUB_REPOSITORY", ""),
+            event_path=os.environ.get("GITHUB_EVENT_PATH", ""))
+        report = report_only_selection(
+            branch=branch, changes=changes, modules=modules, models=models)
+        if report is not None:
+            print("Report-only PR: exact regular Markdown changes; "
+                  "CI and Pages tests, no CAD build.", flush=True)
+            return report
+        print("Report-only PR proof unavailable or mixed changes; full fallback.",
+              flush=True)
     return selection or full_selection(branch)
 
 

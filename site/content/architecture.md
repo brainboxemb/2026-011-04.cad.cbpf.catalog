@@ -125,7 +125,7 @@ The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob
 
 | Job type | Source history required | Generated data |
 | --- | --- | --- |
-| Ordinary PR verification | Exact head only; promotion additionally needs evidence ancestry | Candidate artifacts only |
+| Ordinary PR verification | Exact head; promotion and unmatched report-only proof additionally need exact ancestry | Candidate artifacts only |
 | Ordinary permanent CI / qualification | Exact source ancestry; qualification also retrieves the immutable dispatch revision and proves ancestry | Matching durable build scope where required |
 | Pages PR, permanent and TEST renderer | Exact head initially; restore only renderer ancestry for model dates and proof | Matching build scope; TEST falls back only for missing public previews |
 | Trusted Pages writer | Exact MAIN source; full producer/source and generated build commit ancestry; blob-filtered build history with exact plan blob | Fully materialized current gh-pages tip; validated package and plan digest, sibling proof and non-forced update |
@@ -153,7 +153,7 @@ flowchart TD
 | Step | Input → output | Why / failure |
 | --- | --- | --- |
 | Checkout | PR head SHA → exact source | Test submitted source, not a moving branch. |
-| Prepare and select | Python, root and local config → selection | Matching work file limits scope; mismatched/missing file falls back to full inventory. |
+| Prepare and select | Python, root and local config → selection | Matching work file limits scope. For an unmatched same-repository docs PR to DEV, proven report-only paths select CI and Pages tests without CAD. All other unmatched requests fall back to full inventory. |
 | Execute | Modules, owners, profile → results and plan | Run module tests first; run CAD only when build task and models are selected. Fail on failed checks. |
 | Retain | Completed results, SHA and attempt → artifacts | The CI module declares the retained evidence inventory; Actions transports those exact paths. Full candidate evidence is not independent permanent qualification. |
 | Promotion PR | DEV → MAIN → required full proof or baseline with verified reuse | All module tests; fallback to full CAD if complete independent proof is unavailable. |
