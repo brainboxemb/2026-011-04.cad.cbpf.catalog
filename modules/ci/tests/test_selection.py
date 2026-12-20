@@ -65,19 +65,19 @@ class SelectionTests(unittest.TestCase):
         modules = discover_modules(repo, project)
         models = discover_models(repo, project)
         publication = ".github/workflows/test-publication.yml"
-        contract = "modules/test-publication/tests/test_workflow.py"
-        policy = "modules/test-publication/src/cad_model_test_publication/policy.py"
+        contract = "modules/pages/tests/test_lifecycle_workflow.py"
+        policy = "modules/pages/src/cad_model_pages/scope_lifecycle.py"
         cases = (
-            ((publication,), ("test-publication",)),
-            ((contract,), ("test-publication",)),
-            ((policy,), ("test-publication",)),
-            ((publication, contract, policy), ("test-publication",)),
+            ((publication,), ("pages",)),
+            ((contract,), ("pages",)),
+            ((policy,), ("pages",)),
+            ((publication, contract, policy), ("pages",)),
             ((".github/workflows/merge-policy.yml",), ("merge-policy",)),
             (("modules/merge-policy/src/cad_model_merge_policy/policy.py",), ("merge-policy",)),
             ((".github/workflows/branch-cleanup.yml",), ("branch-cleanup",)),
             (("modules/branch-cleanup/src/cad_model_branch_cleanup/policy.py",), ("branch-cleanup",)),
             ((".github/workflows/pages.yml",), ("pages",)),
-            ((publication, ".github/workflows/pages.yml"), ("pages", "test-publication")),
+            ((publication, ".github/workflows/pages.yml"), ("pages",)),
             (("docs/manual.md",), ()),
         )
         for paths, expected in cases:
@@ -87,24 +87,18 @@ class SelectionTests(unittest.TestCase):
                 self.assertEqual(result.modules, expected)
                 self.assertEqual(result.models, ())
         for shared in (".github/workflows/ci.yml", "ci.yml",
-                       "modules/ci/src/cad_model_ci/selection.py",
-                       "modules/test-publication/ci.yml",
-                       "modules/test-publication/pyproject.toml"):
+                       "modules/ci/src/cad_model_ci/selection.py"):
             with self.subTest(shared=shared):
                 result = changed_selection(branch="dev", paths=(publication, shared),
                                            modules=modules, models=models)
                 self.assertIsNone(result.modules)
                 self.assertIsNone(result.models)
-        # Deleting the module configuration must not silently unown the policy.
-        without_publication = tuple(m for m in modules if m.id != "test-publication")
-        removed = changed_selection(branch="dev", paths=("modules/test-publication/ci.yml",),
-                                    modules=without_publication, models=models)
-        self.assertIsNone(removed.modules)
-        self.assertIsNone(removed.models)
+        self.assertNotIn("test-publication", {module.id for module in modules})
+        self.assertFalse((repo / "modules/test-publication").exists())
         result = changed_selection(
             branch="dev", paths=(publication, "modules/build/src/cad_model_build/publish.py"),
             modules=modules, models=models)
-        self.assertEqual(result.modules, ("build", "test-publication"))
+        self.assertEqual(result.modules, ("build", "pages"))
         self.assertEqual(set(result.models), {model.id for model in models if model.process})
 
     def test_changed_model_selects_only_that_model(self):

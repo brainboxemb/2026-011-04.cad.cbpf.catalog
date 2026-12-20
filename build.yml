@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/259-report-only-ci
-modules: [ci, pages]
-models: []
-tasks: [test]
+branch: issue/10-retire-test-publication
+modules: [ci, build, pages]
+models: [simple-box]
+tasks: [test, build]
+verification: full
+output: {scope: test}

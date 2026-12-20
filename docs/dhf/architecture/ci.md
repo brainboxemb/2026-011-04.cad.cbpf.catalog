@@ -95,12 +95,13 @@ and selects fresh full CAD verification. This is implemented and tested in
 | --- | --- |
 | modules/ci | Read config, choose items, history, qualification and promotion evidence |
 | modules/build | Model configuration and inventory, CAD build and export, model verification, generated build publication |
-| modules/pages | Website generation, validation and publication |
-| modules/test-publication | Retained earlier TEST publication policy and tests; current independent TEST generation uses build preview evidence and the Pages scope modules |
+| modules/pages | Website generation, validation, publication and TEST lifecycle notifier tests |
 | modules/merge-policy | Source integration policy |
 | modules/branch-cleanup | Temporary branch cleanup |
 
 The build module owns project and model configuration. CI loads the project and inventory, selects the requested owners, runs software tests and passes the same configuration and selected models to the build pipeline. SolidCraft runs in its managed container. Standalone build CLI calls use the same pipeline and load configuration when it is not supplied. CI depends on build; build does not depend on CI.
+
+`cad_model_ci.workflow` verifies a TEST artifact against the exact committed work request before upload. It checks clean configuration/model inputs, the regular artifact tree, and the same resolved plan used by CI. Pages checks the downloaded artifact tree before rendering. The earlier rolling TEST staging module is retired; the read-only lifecycle notifier and trusted writer are retained.
 
 `cad_model_ci.workflow` provides small CLI adapters for workflow outputs:
 TEST output detection, Pages route, exact candidate source and readable

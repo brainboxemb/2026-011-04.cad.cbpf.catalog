@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cad_model_pages.scope_review import needs_fallback, prepare_review
+from cad_model_pages.scope_review import _candidate_results, needs_fallback, prepare_review
 from cad_model_pages.verify import PagesVerificationError
 
 
@@ -114,6 +114,13 @@ class ReviewProducerTests(unittest.TestCase):
         path.write_text(json.dumps(plan))
         with self.assertRaises(PagesVerificationError):
             prepare_review(**self.args())
+
+    def test_downloaded_artifact_tree_refuses_symlinks_before_rendering(self):
+        plan = json.loads((self.candidate / "build-plan.json").read_text())
+        link = self.candidate / "unsafe"
+        link.symlink_to(self.baseline / "build-plan.json")
+        with self.assertRaisesRegex(PagesVerificationError, "unsafe publication entry"):
+            _candidate_results(self.candidate, self.candidate, plan, "b" * 40)
 
     def test_missing_current_artifact_refused(self):
         (self.candidate / "models/new/model.sc").unlink()
