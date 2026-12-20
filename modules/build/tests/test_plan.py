@@ -290,6 +290,32 @@ class BuildPlanTests(unittest.TestCase):
                              {"stl": {"chord_mm": 0.04}})
 
     @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
+    def test_select_individual_target_and_existing_generated_inputs(self, _source_sha):
+        owner = ModelConfig(
+            "box", Path("models/box"),
+            tuple(ModelVariant(f"box-{i}", Path("cbpf/model.py")) for i in range(22)),
+            (), ())
+        consumer = replace(
+            owner, id="assembly", root=Path("models/assembly"),
+            variants=(ModelVariant("assembly", Path("cbpf/model.py")),),
+            dependencies=("box",), execution_dependencies=())
+        kwargs = dict(repo=Path("."), project=self.project(),
+                      models=(owner, consumer), selected_ids=("box",), namespace="dev")
+        plan = resolve_plan(**kwargs, selected_targets=("box-1",))
+        self.assertEqual([row["id"] for row in plan["models"]], ["box-1"])
+        for bad in ((), ("missing",), ("box-1", "box-1"), ("assembly",)):
+            with self.subTest(bad=bad), self.assertRaises(BuildConfigError):
+                resolve_plan(**kwargs, selected_targets=bad)
+        plan = resolve_plan(**{**kwargs, "selected_ids": ("assembly",)},
+                            selected_targets=("assembly",))
+        self.assertEqual([row["id"] for row in plan["models"]], ["assembly"])
+        generated = replace(consumer, execution_dependencies=("box",))
+        plan = resolve_plan(**{**kwargs, "models": (owner, generated),
+                               "selected_ids": ("box", "assembly")},
+                            selected_targets=("assembly",))
+        self.assertEqual(len(plan["models"]), 23)
+
+    @patch("cad_model_build.plan.source_sha", return_value="b" * 40)
     def test_selected_owner_expands_all_variants_deterministically(self, _source_sha):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

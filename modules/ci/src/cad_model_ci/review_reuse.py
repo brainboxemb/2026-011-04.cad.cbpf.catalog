@@ -100,7 +100,10 @@ def reuse_review(repo, project, branch, selection, modules, models, selected_mod
                             or plan.get("source_ref") != branch
                             or plan.get("verification") != selection.verification
                             or {row["owner"] for row in plan["models"]}
-                               != {model.id for model in selected_models}):
+                               != {model.id for model in selected_models}
+                            or (selection.targets is not None
+                                and {row["id"] for row in plan["models"]}
+                                != set(selection.targets))):
                         continue
                     origin = {"source_sha": prior, "review": review, "run": {
                         "id": run["id"], "number": run["run_number"],

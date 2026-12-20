@@ -21,7 +21,7 @@ from .promotion import (retain_dev_qualification, retain_full_dev_candidate, ret
 from .runner import execute
 from .review_reuse import reuse_review
 from .selection import (changed_selection, model_selection, report_only_selection,
-                        verification_mode)
+                        reviewed_target_selection, verification_mode)
 
 
 def _selection(repo, project, branch, modules, models):
@@ -35,7 +35,7 @@ def _selection(repo, project, branch, modules, models):
         raise ValueError("EXP changes require a temporary branch")
 
     if branch == project.stable_branch:
-        return full_selection(branch)
+        return replace(full_selection(branch), reason="stable-full")
 
     permanent = {
         project.stable_branch,
@@ -47,7 +47,7 @@ def _selection(repo, project, branch, modules, models):
         and branch in permanent
         and base in permanent
     ):
-        return full_selection(branch)
+        return replace(full_selection(branch), reason="permanent-promotion")
 
     if (
         branch == project.development_branch
@@ -58,7 +58,7 @@ def _selection(repo, project, branch, modules, models):
         target = os.environ.get("GITHUB_SHA", "")
         run_id = os.environ.get("GITHUB_RUN_ID", "")
         if not all((token, repository, target, run_id.isdigit())):
-            return full_selection(branch)
+            return replace(full_selection(branch), reason="missing-history-context")
 
         baseline = last_successful_dev_sha(
             repository=repository,
@@ -68,24 +68,30 @@ def _selection(repo, project, branch, modules, models):
             target_sha=target,
         )
         if baseline is None:
-            return full_selection(branch)
+            return replace(full_selection(branch), reason="no-successful-baseline")
 
         paths = changed_paths(repo, baseline, target)
         if paths is None:
-            return full_selection(branch)
+            return replace(full_selection(branch), reason="history-unavailable")
 
-        return changed_selection(
+        impact = changed_selection(
             branch=branch,
             paths=paths,
             modules=modules,
             models=models,
         )
+        reviewed, reason = reviewed_target_selection(
+            repo, project, branch, impact, models, paths=paths,
+            baseline=baseline, target=target, repository=repository, token=token)
+        return (reviewed if reviewed is not None else
+                replace(impact, reason=f"changed-impact: {reason}", baseline_sha=baseline))
 
     experimental_work = branch == experimental or base == experimental
     # The request persists after a temporary-to-EXP squash merge.
     selection = load_build(repo, experimental if experimental_work else branch)
     if experimental_work:
         if (selection is None or selection.modules is None or selection.models is None
+                or selection.targets is not None
                 or selection.output_scope is not None):
             raise ValueError("EXP requires explicit module/model selection and no rolling TEST request")
         if ("test" in selection.tasks) != bool(selection.modules):
@@ -140,8 +146,15 @@ def qualification_selection(repo, project, branch, modules, models, *, scope, so
         if paths is not None:
             if project.forge.snapshot and toolchain_pin_update(repo, baseline, source_sha, paths):
                 return replace(full_selection(branch), verification="regression"), baseline, "toolchain-regression"
-            return changed_selection(branch=branch, paths=paths, modules=modules,
-                                     models=models), baseline, "changed-impact"
+            impact = changed_selection(branch=branch, paths=paths, modules=modules,
+                                       models=models)
+            reviewed, reason = reviewed_target_selection(
+                repo, project, branch, impact, models, paths=paths,
+                baseline=baseline, target=source_sha, repository=repository, token=token)
+            if reviewed is not None:
+                return reviewed, baseline, "accepted-target-request"
+            return replace(impact, reason=f"changed-impact: {reason}",
+                           baseline_sha=baseline), baseline, "changed-impact"
     return full_selection(branch), None, "no-qualified-ancestor"
 
 
@@ -248,6 +261,9 @@ def main(argv=None) -> None:
             "full_models": list(selection.full_models),
             "modules": [item.id for item in selected_modules],
             "models": [item.id for item in selected_models],
+            "targets": list(selection.targets) if selection.targets is not None else None,
+            "request_source_sha": selection.request_source_sha,
+            "review_pr": selection.review_pr,
         }
         path = repo / project.output_root / "qualification-selection.json"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -255,6 +271,13 @@ def main(argv=None) -> None:
         print(json.dumps(evidence, indent=2), flush=True)
 
     namespace = _output_namespace(project, branch, selection)
+    if selection.reason:
+        print(f"Selection reason: {selection.reason}", flush=True)
+    if selection.request_source_sha:
+        print(f"Accepted request: PR #{selection.review_pr}, {selection.request_source_sha}",
+              flush=True)
+    if selection.baseline_sha:
+        print(f"Selection baseline: {selection.baseline_sha}", flush=True)
     if not args.qualification and namespace == "test" and reuse_review(
             repo, project, branch, selection, modules, models, selected_models):
         return
@@ -264,6 +287,8 @@ def main(argv=None) -> None:
                                 if "test" in selection.tasks and selected_modules else "none"), flush=True)
     print("Model owners: " + (", ".join(item.id for item in selected_models)
                               if "build" in selection.tasks and selected_models else "none"), flush=True)
+    if selection.targets is not None:
+        print("CAD targets: " + ", ".join(selection.targets), flush=True)
     print("Model verification: " + (selection.verification
                                     if "build" in selection.tasks and selected_models else "not run"), flush=True)
     execute(

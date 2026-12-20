@@ -104,6 +104,48 @@ class PublishScopeTests(unittest.TestCase):
         self.assertIsNone(legacy["built_toolchain"])
         self.assertIsNone(_with_built_toolchain(legacy, {**plan, "source_sha": "b" * 40})["built_toolchain"])
 
+    def test_explicit_partial_publication_keeps_complete_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            worktree = Path(tmp) / "worktree"
+            candidate = Path(tmp) / "candidate"
+            durable = worktree / "dev"
+
+            def row(name, sha):
+                return {"id": name, "built_source_sha": sha,
+                        "commands": f"models/{name}/solidcraft.json",
+                        "native": {"sc": f"models/{name}/model.sc"},
+                        "snapshots": [], "drawings": []}
+
+            for name in ("a", "b"):
+                path = durable / "models" / name
+                path.mkdir(parents=True)
+                (path / "solidcraft.json").write_text("old commands")
+                (path / "model.sc").write_text("old " + name)
+            write_plan(durable / "build-plan.json", "dev", "1" * 40,
+                       [row("a", "1" * 40), row("b", "1" * 40)])
+            path = candidate / "models/a"
+            path.mkdir(parents=True)
+            (path / "model.sc").write_text("new a")
+            (path / "solidcraft.json").write_text("new commands")
+            plan = write_plan(candidate / "build-plan.json", "dev", "2" * 40,
+                              [row("a", "2" * 40)])
+            plan["selected_targets"] = ["a"]
+            args = dict(worktree=worktree, candidate_scope=candidate,
+                        candidate_plan=plan, active_ids={"a", "b"}, namespace="dev", full=False)
+            (durable / "models/b/model.sc").unlink()
+            with self.assertRaisesRegex(PublishError, "missing published artifact"):
+                _update_scope(**args)
+            self.assertEqual((durable / "models/a/model.sc").read_text(), "old a")
+            (durable / "models/b/model.sc").write_text("old b")
+            _update_scope(**args)
+            self.assertEqual((durable / "models/a/model.sc").read_text(), "new a")
+            self.assertEqual((durable / "models/b/model.sc").read_text(), "old b")
+            published = json.loads((durable / "build-plan.json").read_text())
+            self.assertEqual([(r["id"], r["built_source_sha"]) for r in published["models"]],
+                             [("a", "2" * 40), ("b", "1" * 40)])
+            with self.assertRaisesRegex(PublishError, "lacks active model output"):
+                _update_scope(**{**args, "active_ids": {"a", "b", "c"}})
+
     def test_incremental_update_removes_inactive_model(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

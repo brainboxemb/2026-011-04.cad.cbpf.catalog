@@ -47,6 +47,7 @@ def execute(
     verification: str = "full",
     qualification: bool = False,
     full_models: tuple[str, ...] = (),
+    selected_targets: tuple[str, ...] | None = None,
     project: ProjectConfig | None = None,
     models: tuple[ModelConfig, ...] | None = None,
 ) -> Path:
@@ -71,6 +72,7 @@ def execute(
         verification=verification,
         qualification=qualification,
         full_models=full_models,
+        selected_targets=selected_targets,
     )
 
     output_root = repo / project.output_root / namespace

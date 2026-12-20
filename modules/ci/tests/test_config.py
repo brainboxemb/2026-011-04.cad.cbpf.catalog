@@ -70,6 +70,29 @@ class ConfigTests(unittest.TestCase):
             self.assertEqual(selection.modules, ("ci",))
             self.assertEqual(selection.tasks, ("test",))
 
+    def test_explicit_target_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            path = repo / "build.yml"
+            raw = ("schema: 1\nbranch: issue/targets\nmodules: []\nmodels: []\n"
+                   "targets: [box-part]\ntasks: [build]\nverification: full\n")
+            path.write_text(raw)
+            selection = load_build(repo, "issue/targets")
+            self.assertEqual(selection.targets, ("box-part",))
+            self.assertEqual(selection.models, ())
+            for bad in (
+                raw.replace("[box-part]", "[]"),
+                raw.replace("[box-part]", "all"),
+                raw.replace("[box-part]", "[box-part, box-part]"),
+                raw.replace("models: []", "models: all"),
+                raw.replace("models: []", "models: [box]"),
+                raw.replace("tasks: [build]", "tasks: [test]"),
+            ):
+                with self.subTest(bad=bad):
+                    path.write_text(bad)
+                    with self.assertRaises(ValueError):
+                        load_build(repo, "issue/targets")
+
     def test_duplicate_selections_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
