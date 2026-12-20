@@ -1,6 +1,6 @@
 ## Worktop layout
 
-The worktop is based on the CRAFTMAKER ProStation S30 replacement top. Its overall size and 20 mm dog-hole diameter come from the product information; the remaining layout is estimated from photographs.
+The worktop is based on the CRAFTMAKER ProStation S30 replacement top. Its overall size and 20 mm dog-hole diameter come from the product information; the dog-hole pitch and slot layout are estimated from photographs. The corner cuts and fixing stations are owner-measured.
 
 | Feature | Nominal dimension |
 | --- | --- |
@@ -8,6 +8,7 @@ The worktop is based on the CRAFTMAKER ProStation S30 replacement top. Its overa
 | Dog holes | 46 × Ø20 mm |
 | Grid pitch | 76 mm |
 | Clamp slots | 8 × approximately 104 × 24 mm |
+| Corner cuts | 4 × 30 × 30 mm, 45° |
 | Top lead-in | 1 mm × 45° |
 | Underside inserts | 4 × M8; 52 mm from side edges, 136 mm from end edges |
 | Fixing center spacing | 701 × 283 mm |

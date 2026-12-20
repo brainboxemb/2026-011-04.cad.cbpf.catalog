@@ -4,9 +4,11 @@ The aim is to turn the perforated MFT top into a one-metre work surface for posi
 
 ### Worktop and support rails
 
-A 195 mm extension sits alongside the original 805 mm worktop. Two standard steel rails run underneath, with their channels facing outward for mounting accessories. The original board includes four measured underside M8 insert locations, 52 mm from the side edges and 136 mm from the front and rear edges. A provisional 10 mm thread depth is represented; the metal insert exterior is not yet modeled.
+A 195 mm extension sits alongside the original 805 mm worktop. Two standard steel rails run underneath, with their channels facing outward for mounting accessories. The original board has four 30 × 30 mm corner cuts and four measured underside M8 insert locations, 52 mm from the side edges and 136 mm from the front and rear edges. A provisional 10 mm thread depth is represented; the metal insert exterior is not yet modeled.
 
 The left side uses two identical short rail sections so the standard hole pattern can be retained. A printed coupler supports both sections from below, just like the corner brackets, without obstructing the channel. Two further printed brackets support the joint between the worktop and its extension.
+
+A separate MFT Fixing Gauge is available in two mirrored configurations to check the insert positions against the straight board edges before fitting hardware.
 
 ### Wooden fence and sliding stop
 
