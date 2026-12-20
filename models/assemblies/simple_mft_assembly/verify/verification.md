@@ -3,7 +3,7 @@
 The assembly combines the 805 × 555 mm perforated MDF worktop with a
 195 mm right extension, an 800 mm Festool guide, four M8 support-rail pieces,
 two left corner brackets and inserts, two linked seam supports, one installed FlexBenchDog, three wooden boards, seven M8 bolt/nut pairs, two printed guide stops and a two-part sliding stop assembly.
-The worktop is centered in XY and its underside defines world Z=0. Its 46 dog holes and eight slots share a 1 mm × 45 degree top lead-in; the installed dog station is unchanged. The assembled document exposes guide rail length and workpiece thickness; the selected MDF stock is fixed at 18 mm.
+The worktop is centered in XY and its underside defines world Z=0. Its 46 dog holes and eight slots share a 1 mm × 45 degree top lead-in; the installed dog station is unchanged. The four existing metal M8 insert interfaces open from the underside at X=±350.5 mm, Y=±141.5 mm. Their simplified cosmetic thread cores are Ø6.8 mm × 10 mm deep; 10 mm is provisional. The outside insert geometry is not measured and is not included. The assembled document exposes guide rail length and workpiece thickness; the selected MDF stock is fixed at 18 mm.
 
 ## Assembly hierarchy
 

@@ -5,7 +5,17 @@ bodies:
   - closed: true
     minimum: [-402.5,-277.5,0]
     maximum: [402.5,277.5,18]
-    volume_mm3: 7423358.788834766
+    volume_mm3: 7421906.116391745
+
+cylindrical_walls:
+  - {axis: "z", center_mm: [-350.5, -141.5], radius_mm: 3.4, axial_interval_mm: [0, 10],
+     blind_from: "low", axial_centroid_tolerance_mm: 0.02}
+  - {axis: "z", center_mm: [-350.5, 141.5], radius_mm: 3.4, axial_interval_mm: [0, 10],
+     blind_from: "low", axial_centroid_tolerance_mm: 0.02}
+  - {axis: "z", center_mm: [350.5, -141.5], radius_mm: 3.4, axial_interval_mm: [0, 10],
+     blind_from: "low", axial_centroid_tolerance_mm: 0.02}
+  - {axis: "z", center_mm: [350.5, 141.5], radius_mm: 3.4, axial_interval_mm: [0, 10],
+     blind_from: "low", axial_centroid_tolerance_mm: 0.02}
 
 presentation:
   material: "MDF"
