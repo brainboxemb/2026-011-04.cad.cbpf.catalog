@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Implemented on candidate branch; CI and permanent evidence pending |
+| Status | Accepted on DEV; permanent checks and live report-only candidate passed; MAIN promotion pending |
 | Date | 2026-12-20 |
 | Decision | Maintainer approved the catalog follow-up plan |
 | Controlling issue | [#259](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/259), follow-up to #10 and Change 0223 |
@@ -50,5 +50,14 @@ A shallow or advanced base may prevent proof; use the existing full fallback. An
 
 ## Open questions
 
-- [ ] Measure history retrieval cost and actual report-only candidate duration after implementation.
-- [ ] Confirm permanent DEV and MAIN acceptance; no result is assumed yet.
+- [x] Measure history retrieval cost and actual report-only candidate duration after implementation (see implementation checkpoint).
+- [x] Confirm permanent DEV acceptance.
+- [ ] Confirm MAIN promotion and permanent MAIN acceptance.
+
+## Implementation checkpoint — 2026-12-20
+
+The implementation PR [#625](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/625), exact head `020c7b6628df34fd02dc4ba0564af1f1adbb6728`, passed the [CI candidate](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50594483077). All 11 new Git/event regression cases passed. The CI and Pages suites reported 253 and 147 test methods respectively, with four Hugo-dependent skips in Pages. The selected-items step took 41 s (07:05:24–07:06:05 UTC). The separate [Pages check](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50594483134) passed. This candidate used an explicit test-only work request, so it is not proof of the new automatic path.
+
+The merge policy integrated the change at DEV `3b3872ff3ae1c873b04efe94e28cf999e63fef61`. The [ordinary DEV run](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50594625949) and [independent DEV run](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50594666924) have started. Both passed all 84 CAD cases. Ordinary DEV reported 121.86 s CAD and 137.50 s pipeline; independent DEV reported 348.38 s CAD and 364.87 s pipeline. Both reported 809 software test methods, including four Pages skips. The independent CAD result exceeds the existing 240 s target; this change does not claim a permanent-build speedup. [DEV Pages](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50594939504) passed.
+
+This checkpoint changes only this Markdown report, from that exact DEV revision. It leaves root `build.yml` unchanged and deliberately uses an unmatched `docs/` branch. The first exact report-only [candidate #626](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/626), head `c1bb900079b4e5f425543b56a5cfb419eeed3668`, passed [run 50594728625](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50594728625). The actual selection message at 07:08:13 UTC preceded unittest output. Exact ancestry took 0.73 s. The selected-items step took 38 s, the CI job 48 s, and the workflow 55 s from creation to completion. The suites reported 253 CI and 147 Pages test methods (four skips). No CAD case ran, and no TEST preview was requested. The prior 161.84 s timing describes the old CAD pipeline, not the same job boundary; do not quote it as a directly comparable end-to-end speedup. This record update itself requires another exact-head report-only check.
