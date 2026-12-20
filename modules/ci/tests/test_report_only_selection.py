@@ -149,12 +149,33 @@ class ReportOnlySelectionTests(unittest.TestCase):
         self.write(self.report, "new review\n")
         self.commit()
         self.models = (ModelConfig("box", Path("models/box"), (), (),
-                                   ("models/box/**", self.report)),)
+                                   (), watch=("models/box/**", self.report)),)
         self.assert_full(self.choose())
         self.models = ()
         self.modules += (PythonModule("other", Path("modules/other"),
                                       watch=(self.report,)),)
         self.assert_full(self.choose())
+
+    def test_shallow_checkout_restores_exact_ancestry(self):
+        self.write(self.report, "new review\n")
+        self.commit()
+        remote = self.repo
+        self.repo = remote.parent / "shallow"
+        subprocess.run(["git", "clone", "-q", "--depth", "1",
+                        remote.as_uri(), str(self.repo)], check=True)
+        self.assertEqual(self.git("rev-parse", "--is-shallow-repository"), "true")
+        selected = self.choose()
+        self.assertEqual(selected.models, ())
+        self.assertEqual(selected.modules, ("ci", "pages"))
+        self.assertEqual(self.git("rev-parse", "--is-shallow-repository"), "false")
+
+    def test_unavailable_history_keeps_full_selection(self):
+        self.write(self.report, "new review\n")
+        self.commit()
+        from cad_model_ci.history import HistoryError
+        with patch("cad_model_ci.history.require_exact_history",
+                   side_effect=HistoryError("unavailable")):
+            self.assert_full(self.choose())
 
     def test_dirty_checkout_and_bad_event_refuse_exact_proof(self):
         self.write(self.report, "committed review\n")
