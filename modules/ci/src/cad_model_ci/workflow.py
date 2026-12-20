@@ -117,16 +117,18 @@ def _require_review_request(repo, project, branch, selection, scope, sha):
 
 
 def pages_route(repo: Path, branch: str, base: str, same_repo: bool) -> dict[str, str]:
+    """Select one durable preview route; TEST output still belongs to PR CI."""
     project = load_project(repo)
     selection = load_build(repo, branch)
     if project.experimental_branch in (base, branch):
-        return {"scope": project.experimental_branch, "rolling": "false"}
-    rolling = (base == project.development_branch and same_repo
-               and branch not in permanent_branches(project)
+        return {"scope": project.experimental_branch, "rolling": "false", "package": "false"}
+    package = base == project.development_branch and same_repo
+    rolling = (package and branch not in permanent_branches(project)
                and selection is not None and selection.output_scope == "test")
     scope = (project.development_branch if project.development_branch in (base, branch)
              else project.stable_branch)
-    return {"scope": scope, "rolling": str(rolling).lower()}
+    return {"scope": scope, "rolling": str(rolling).lower(),
+            "package": str(package).lower()}
 
 
 def rolling_source(plan: Path, project) -> dict[str, str]:
