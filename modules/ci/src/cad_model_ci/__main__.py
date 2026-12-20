@@ -19,6 +19,7 @@ from .promotion import (retain_dev_qualification, retain_full_dev_candidate, ret
                         reusable_dev_qualification, reusable_main_output,
                         reusable_promotion, write_receipt)
 from .runner import execute
+from .workflow_evidence import record_selection
 from .review_reuse import reuse_review
 from .selection import (changed_selection, model_selection, report_only_selection,
                         reviewed_target_selection, verification_mode)
@@ -35,7 +36,7 @@ def _selection(repo, project, branch, modules, models):
         raise ValueError("EXP changes require a temporary branch")
 
     if branch == project.stable_branch:
-        return full_selection(branch)
+        return replace(full_selection(branch), reason="stable-full")
 
     permanent = {
         project.stable_branch,
@@ -47,7 +48,7 @@ def _selection(repo, project, branch, modules, models):
         and branch in permanent
         and base in permanent
     ):
-        return full_selection(branch)
+        return replace(full_selection(branch), reason="permanent-promotion")
 
     if (
         branch == project.development_branch
@@ -58,7 +59,7 @@ def _selection(repo, project, branch, modules, models):
         target = os.environ.get("GITHUB_SHA", "")
         run_id = os.environ.get("GITHUB_RUN_ID", "")
         if not all((token, repository, target, run_id.isdigit())):
-            return full_selection(branch)
+            return replace(full_selection(branch), reason="missing-history-context")
 
         baseline = last_successful_dev_sha(
             repository=repository,
@@ -68,11 +69,11 @@ def _selection(repo, project, branch, modules, models):
             target_sha=target,
         )
         if baseline is None:
-            return full_selection(branch)
+            return replace(full_selection(branch), reason="no-successful-baseline")
 
         paths = changed_paths(repo, baseline, target)
         if paths is None:
-            return full_selection(branch)
+            return replace(full_selection(branch), reason="history-unavailable")
 
         impact = changed_selection(
             branch=branch,
@@ -80,10 +81,11 @@ def _selection(repo, project, branch, modules, models):
             modules=modules,
             models=models,
         )
-        reviewed = reviewed_target_selection(
+        reviewed, reason = reviewed_target_selection(
             repo, project, branch, impact, models, paths=paths,
             baseline=baseline, target=target, repository=repository, token=token)
-        return reviewed if reviewed is not None else impact
+        return (reviewed if reviewed is not None else
+                replace(impact, reason=f"changed-impact: {reason}", baseline_sha=baseline))
 
     experimental_work = branch == experimental or base == experimental
     # The request persists after a temporary-to-EXP squash merge.
@@ -147,12 +149,13 @@ def qualification_selection(repo, project, branch, modules, models, *, scope, so
                 return replace(full_selection(branch), verification="regression"), baseline, "toolchain-regression"
             impact = changed_selection(branch=branch, paths=paths, modules=modules,
                                        models=models)
-            reviewed = reviewed_target_selection(
+            reviewed, reason = reviewed_target_selection(
                 repo, project, branch, impact, models, paths=paths,
                 baseline=baseline, target=source_sha, repository=repository, token=token)
             if reviewed is not None:
                 return reviewed, baseline, "accepted-target-request"
-            return impact, baseline, "changed-impact"
+            return replace(impact, reason=f"changed-impact: {reason}",
+                           baseline_sha=baseline), baseline, "changed-impact"
     return full_selection(branch), None, "no-qualified-ancestor"
 
 
@@ -269,6 +272,10 @@ def main(argv=None) -> None:
         print(json.dumps(evidence, indent=2), flush=True)
 
     namespace = _output_namespace(project, branch, selection)
+    record_selection(repo, initial, selection, selected_modules, selected_models,
+                     namespace=namespace, qualification=args.qualification,
+                     reason=selection.reason or (reason if args.qualification else None),
+                     baseline=baseline if args.qualification else selection.baseline_sha)
     if not args.qualification and namespace == "test" and reuse_review(
             repo, project, branch, selection, modules, models, selected_models):
         return

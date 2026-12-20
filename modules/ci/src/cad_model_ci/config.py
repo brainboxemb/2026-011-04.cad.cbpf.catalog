@@ -38,6 +38,8 @@ class BuildSelection:
     request_source_sha: str | None = None
     request_branch: str | None = None
     review_pr: int | None = None
+    reason: str | None = None
+    baseline_sha: str | None = None
 
 
 def full_selection(branch: str) -> BuildSelection:
@@ -136,6 +138,7 @@ def load_build(repo: Path, branch: str) -> BuildSelection | None:
         models=models,
         tasks=tuple(tasks),
         targets=targets,
+        request_branch=branch,
         output_scope=output_scope,
         verification=verification,
     )

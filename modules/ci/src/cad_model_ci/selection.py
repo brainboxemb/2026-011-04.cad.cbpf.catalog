@@ -157,38 +157,39 @@ def reviewed_target_selection(repo, project, branch, impact, models, *, paths,
             or any(path != "build.yml" and not is_change_report(path)
                    and not path.startswith(project.models_root.as_posix() + "/")
                    for path in paths)):
-        return None
+        return None, "not-model-only"
     try:
         path = repo / "build.yml"
         if not path.is_file() or path.is_symlink():
-            return None
+            return None, "missing-work-request"
         data = _mapping(path)
         request_branch = data.get("branch")
         if ("targets" not in data or not isinstance(request_branch, str)
                 or request_branch in (branch, project.stable_branch, project.experimental_branch)):
-            return None
+            return None, "no-explicit-target-request"
         request = load_build(repo, request_branch)
         if request is None or request.targets is None:
-            return None
+            return None, "invalid-work-request"
         owners, _ = resolve_targets(models, request.targets)
         affected = expand_model_dependents(impact, models)
         if not set(affected.models or ()) <= set(owners):
-            return None
+            return None, "affected-owner-not-covered"
         active = {model.id for model in models if model.process}
         if not set(owners) <= active:
-            return None
+            return None, "inactive-target-owner"
         if regular_ancestor_changes(repo, baseline, target) is None:
-            return None
+            return None, "unproved-regular-source-changes"
         proof = reviewed_merge_head(
             repo, baseline, target, repository=repository, branch=branch,
             token=token, request_branch=request_branch)
         if proof is None:
-            return None
+            return None, "unproved-accepted-merge"
         head, number = proof
         return replace(impact, targets=request.targets, verification=request.verification,
-                       request_source_sha=head, request_branch=request_branch, review_pr=number)
+                       request_source_sha=head, request_branch=request_branch, review_pr=number,
+                       reason="accepted-target-request", baseline_sha=baseline), "accepted-target-request"
     except (ConfigError, BuildConfigError, OSError, ValueError, TypeError):
-        return None
+        return None, "invalid-target-request"
 
 
 def verification_mode(project, branch, selection, *, qualification=False):

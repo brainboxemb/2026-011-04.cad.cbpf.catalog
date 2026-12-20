@@ -9,6 +9,7 @@ from cad_model_ci.workflow_evidence import evidence_paths, write_outputs
 
 EXPECTED = {
     "performance": (
+        "build/ci-attempt.json",
         "build/*/performance.json",
         "build/*/host-performance.json",
         "build/*/native-batch-sessions.json",
@@ -23,6 +24,7 @@ EXPECTED = {
         "build/*/models/*/drawing-artifacts.json",
     ),
     "verification": (
+        "build/ci-attempt.json",
         "build/*/build-plan.json",
         "build/*/verification-report.md",
         "build/*/models/*/*verification*.json",
@@ -35,6 +37,7 @@ EXPECTED = {
         "build/*/models/*/drawings/**",
     ),
     "qualification": (
+        "build/ci-attempt.json",
         "build/qualification-selection.json",
         "build/*/build-plan.json",
         "build/*/performance.json",

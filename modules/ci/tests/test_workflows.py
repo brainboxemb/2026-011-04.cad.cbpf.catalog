@@ -230,7 +230,8 @@ class WorkflowBoundaryTests(unittest.TestCase):
         self.assertIn("steps.source.outputs.sha", step["with"]["name"])
         self.assertEqual(step["with"]["name"],
                          "cad-verification-${{ steps.source.outputs.sha }}-${{ github.run_id }}-${{ github.run_attempt }}")
-        self.assertEqual(step["with"]["path"], "${{ steps.source.outputs.verification_paths }}")
+        self.assertIn("steps.source.outputs.verification_paths", step["with"]["path"])
+        self.assertIn("build/ci-attempt.json", step["with"]["path"])
         self.assertEqual(step["with"]["if-no-files-found"], "warn")
 
     def test_report_artifact_names_identify_exact_attempt(self):
