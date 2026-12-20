@@ -11,6 +11,8 @@ reviews. Do not start a parked design without the maintainer's decision.
 | [#535](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/535) — Simple MFT | Change 0225 accepted on MAIN; nominal one-metre cutting range (800 mm fence, two 200 mm supports). Physical blade clearance, kerf, hardware and driver fit, plank fastening and screw edge distances, support-free printing, PETG strength/creep and loaded behavior remain open. |
 | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) — CI and CAD cost | Report-only selection (#259) and old publication writer retirement are accepted on MAIN after correction 0234. Direct Pages dispatch (0233) is accepted on DEV; consolidated PR rendering (0235) is accepted on DEV. Scheduling-weight refresh (0236) passed the full candidate and is integrated on DEV; permanent checks and MAIN promotion remain open. No measured acceleration has been established. Change 0238 accepted on DEV: explicit target selection and exact accepted DEV reuse demonstrated on six MFT targets; 77 other outputs preserved. See [final review](../dhf/history/reviews/change0238-cad-target-selection.md). Global performance targets remain open; keep verification requirements. |
 
+| [#643](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/643) — Search indexing | Change 0241: verify MAIN remains indexable; exclude DEV, TEST and separately maintained EXP from Google Search. |
+
 ## Other open engineering work
 
 | Area | Remaining work / restart condition |
