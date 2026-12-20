@@ -238,3 +238,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0234](0234-trusted-pages-stdlib.md) | Keep the trusted Pages writer independent of renderer dependencies |
 | [0235](0235-single-pages-pr-render.md) | Render one Pages candidate per pull request |
 | [0236](0236-refresh-scheduling-weights.md) | Refresh measured CAD scheduling weights |
+| [0238](0238-build-only-affected-cad-targets.md) | Build only affected CAD targets |
