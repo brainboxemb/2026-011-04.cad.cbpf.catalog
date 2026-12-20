@@ -87,6 +87,27 @@ def require_test_review(scope: Path, plan: dict) -> dict:
     return expected["models"]
 
 
+def require_review_plan_inputs(plan: dict, expected: dict, *, origin: str, target: str) -> None:
+    """Compare committed request inputs, excluding measured drawing output.
+
+    The completed build report and preview checks bind the drawing rows to the
+    original plan and artifact bytes. Only the source identity may differ
+    when reusing an earlier successful preview.
+    """
+    def inputs(value):
+        return {
+            **value,
+            "source_sha": target,
+            "models": [{**row, "built_source_sha": target, "drawings": []}
+                       for row in value["models"]],
+        }
+    if (plan.get("source_sha") != origin or expected.get("source_sha") != target
+            or not expected["models"]
+            or any(row.get("built_source_sha") != origin for row in plan["models"])
+            or inputs(plan) != inputs(expected)):
+        raise ValueError("Original TEST plan differs from the current CAD request")
+
+
 REUSE = "review-reuse.json"
 
 
@@ -123,16 +144,5 @@ def require_reused_review(repo: Path, scope: Path, plan: dict, target: str) -> t
         namespace="test", source_ref=plan["source_ref"],
         source_base_ref=project.development_branch, verification=plan["verification"],
     )
-    # Drawing exports add their measured paths after execution. They remain
-    # covered by the original completion report and artifact presence checks.
-    def inputs(value):
-        return {
-            **value,
-            "source_sha": target,
-            "models": [{**row, "built_source_sha": target, "drawings": []}
-                       for row in value["models"]],
-        }
-    if (any(row.get("built_source_sha") != origin["source_sha"] for row in plan["models"])
-            or inputs(plan) != inputs(expected)):
-        raise ValueError("Original TEST plan differs from the current CAD request")
+    require_review_plan_inputs(plan, expected, origin=origin["source_sha"], target=target)
     return results, origin

@@ -10,8 +10,12 @@ import subprocess
 
 from .config import load_build, load_project
 from .history import require_exact_history
-from cad_model_build.plan import source_sha
-from cad_model_build.test_preview import REUSE, require_reused_review
+from .items import discover_models, select
+from .selection import model_selection, verification_mode
+from cad_model_build.plan import resolve_plan, source_sha
+from cad_model_build.publish import require_regular_tree
+from cad_model_build.test_preview import (REUSE, require_reused_review,
+                                          require_review_plan_inputs)
 
 
 def permanent_branches(project):
@@ -76,12 +80,40 @@ def test_output(repo: Path, branch: str) -> dict[str, str]:
     if plan["source_ref"] != branch:
         raise ValueError("Rolling test candidate does not match the checked-out source branch")
     scope = repo / project.output_root / "test"
-    if (scope / REUSE).is_file():
-        original = json.loads((scope / "build-plan.json").read_text(encoding="utf-8"))
-        require_reused_review(repo, scope, original, source_sha(repo))
-    elif plan["source_sha"] != source_sha(repo):
+    sha = source_sha(repo)
+    reused = (scope / REUSE).is_file()
+    if not reused and plan["source_sha"] != sha:
         raise ValueError("Rolling test candidate does not match the checked-out source")
+    original = _require_review_request(repo, project, branch, selection, scope, sha)
+    if reused:
+        require_reused_review(repo, scope, original, sha)
     return {"enabled": "true"}
+
+
+def _require_review_request(repo, project, branch, selection, scope, sha):
+    """Match the artifact plan to the same committed request used by CI."""
+    for name in ("ci.yml", "build.yml"):
+        path = repo / name
+        if not path.is_file() or path.is_symlink():
+            raise ValueError("TEST requires regular committed configuration files")
+    require_regular_tree(repo.absolute() / project.models_root)
+    require_regular_tree(scope.absolute())
+    status = subprocess.check_output(
+        ["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=all",
+         "--", "ci.yml", "build.yml", project.models_root.as_posix()])
+    if status:
+        raise ValueError("TEST candidate configuration or model inputs are not clean")
+    models = discover_models(repo, project)
+    selection = model_selection(project, branch, selection, models)
+    expected = resolve_plan(
+        repo=repo, project=project, models=models,
+        selected_ids=tuple(item.id for item in select(models, selection.models)),
+        namespace="test", source_ref=branch, source_base_ref=project.development_branch,
+        verification=verification_mode(project, branch, selection),
+        full_models=selection.full_models)
+    plan = json.loads((scope / "build-plan.json").read_text(encoding="utf-8"))
+    require_review_plan_inputs(plan, expected, origin=plan["source_sha"], target=sha)
+    return plan
 
 
 def pages_route(repo: Path, branch: str, base: str, same_repo: bool) -> dict[str, str]:
