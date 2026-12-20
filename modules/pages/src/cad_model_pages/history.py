@@ -49,6 +49,22 @@ def git_head(repo: Path) -> str:
     return _git(repo, "rev-parse", "HEAD")
 
 
+class SourceInputError(RuntimeError):
+    """The source checkout no longer matches the claimed revision."""
+
+
+def require_clean_input(repo: Path, expected_sha: str, *paths: str) -> None:
+    """Refuse to label changed source files as an immutable Git revision."""
+    if git_head(repo) != expected_sha:
+        raise SourceInputError("source checkout moved during Pages generation")
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all", "--", *paths],
+        cwd=repo, check=True, capture_output=True, text=True,
+    )
+    if status.stdout.strip():
+        raise SourceInputError(f"Pages input is not clean: {repo}: {status.stdout.strip()}")
+
+
 def restore_source_history(repo: Path, renderer: str) -> None:
     """Restore only the exact renderer ancestry, preserving lastmod and proof."""
     started = perf_counter()

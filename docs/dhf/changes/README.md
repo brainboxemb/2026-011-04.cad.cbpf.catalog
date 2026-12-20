@@ -235,3 +235,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0231](0231-retire-test-publication.md) | Retire the superseded TEST publication module |
 | [0232](0232-retire-whole-site-writer.md) | Retire the superseded whole-site Pages writer |
 | [0233](0233-direct-pages-dispatch.md) | Dispatch Pages directly from the accepted source branch |
+| [0234](0234-trusted-pages-stdlib.md) | Keep the trusted Pages writer independent of renderer dependencies |

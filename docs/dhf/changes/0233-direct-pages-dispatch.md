@@ -8,7 +8,7 @@
 | Decision | Continue the approved CI simplification; retire the completed migration fallback |
 | Issue | [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10), Change 0223 finding A5 |
 | DEV base | `67ea0c8c2ae9a0e4fed29f551dde8ffebd48a143` |
-| Dependencies | MAIN promotion #629; branch-local Pages and trusted MAIN publisher already accepted |
+| Dependencies | MAIN promotion #629 and corrective publication #632; branch-local Pages and trusted MAIN publisher |
 
 ## Summary
 
@@ -53,7 +53,7 @@ No modification to EXP, publisher permissions, all-lane bootstrap, duplicate PR 
 
 1. Reserve this change and verify current permanent workflow inventory.
 2. Remove the fallback and update the dispatch tests and current CI guidance.
-3. Run the exact candidate. Keep it separate from #629 until that promotion is accepted.
+3. Run the exact candidate. Keep it separate until correction 0234 is verified by an actual MAIN publication.
 4. Integrate with the repository merge policy; verify DEV and later MAIN.
 
 ## Risks and rollback
@@ -65,6 +65,10 @@ A rollback to a pre-cutover source must use that source's own workflows. Current
 - [ ] Exact candidate and permanent acceptance.
 - [ ] Later MAIN promotion and live dispatch evidence.
 - [ ] Independent PR rendering consolidation remains A3; no workflow removed here.
+
+## Integration checkpoint
+
+Candidate `c08cbac5` passed CI 50600556426. The branch is reconciled with DEV `5c1b4f54` so that Change 0234 and its documentation remain intact. Exact candidate re-verification is required. Do not merge until corrective MAIN publication succeeds.
 
 ## Implementation checkpoint
 
