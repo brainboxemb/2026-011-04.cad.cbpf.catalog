@@ -157,7 +157,7 @@ For each attempt, retain or identify:
 - The effective selection after validation: modules, models, targets, tasks, verification profiles, output scope, and any automatic fallback or required generated inputs. Record why a fallback occurred.
 - The resulting build plan identity and the actual target results, when available. Keep requested, planned and executed targets distinct.
 
-Commit-based configuration evidence must remain traceable after a work branch is retired or an Actions artifact expires. Use the existing source archive and retained history facilities; do not rely on the current branch tip. Keep the resolved selection in the existing attempt-specific evidence, and ensure the audit history retains or references durable evidence of that selection. Report missing evidence explicitly; never substitute a newer configuration or infer a completed build from a request. Capture the request before execution so that ordinary failures are auditable; a cancelled attempt that never reached checkout or selection must be marked as such.
+Commit-based configuration evidence must remain traceable after a work branch is retired or an Actions artifact expires. Do not rely on the current branch tip. The existing trusted MAIN Pages publication workflow receives the completed CI event and writes a data-only, immutable `ci-history/<run-id>/<attempt>.json` record to the generated `build` branch. This extends the existing writer rather than adding a workflow or service. It verifies artifact identity and digest, reads only bounded JSON, and refuses replacement of an existing attempt record. No candidate code executes with write permissions. The verification history reader uses that record if the original Actions artifacts expire. The archive does not constitute a promotion receipt. Keep the resolved selection in the existing attempt-specific evidence, and ensure the audit history retains or references durable evidence of that selection. Report missing evidence explicitly; never substitute a newer configuration or infer a completed build from a request. Capture the request before execution so that ordinary failures are auditable; a cancelled attempt that never reached checkout or selection must be marked as such.
 
 Example: the first MFT attempt records `targets: [simple-mft]`. The later integration attempt records all six targets. Both configurations remain independently accessible through their own run and attempt entries.
 
@@ -186,4 +186,18 @@ Before T2, review the actual PR #637 source and verification changes to confirm 
 
 If the exact accepted scope cannot be proved, retain existing owner selection. Revert the bounded code change if selection or publication fails. No new service, dependency graph, model registry, verification profile, or model configuration fields.
 
-The six-target list is proposed and must be confirmed by engineering review. Exact PR lookup and permanent baseline fallback are implementation checks, not completed tests. No production code has changed.
+## 9. Candidate verification evidence
+
+Draft [PR #638](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/638) implements R1–R5. No DEV or MAIN merge has been performed.
+
+| Check | Evidence | Result |
+| --- | --- | --- |
+| Initial software candidate | [50624128895](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50624128895) | One runner mock expected the old call signature. Corrected; no test gate relaxed. |
+| Target selection, conservative merge proof, retained outputs and audit capture | [50625392365](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50625392365) | 360 Build, 262 CI, 147 Pages tests; 4 existing skips. |
+| Focused real CAD request on existing DEV MFT geometry | [50625628587](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50625628587) | Exactly one resolved target, `simple-mft`; full verification passed, CAD 5.12 s, total build pipeline 20.84 s. TEST render passed. Downloaded verification artifact independently inspected: exact original root configuration, run/attempt, effective list and one-row plan all present. |
+| Durable archive writer and history fallback | [50626235608](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50626235608) | 360 Build, 263 CI, 151 Pages tests; 4 existing skips. Archive identity/digest, immutable write, missing capture and expiry recovery exercised in tests. |
+| Final full infrastructure candidate | Exact final head | Full software and catalog verification requested; record actual result before integration. |
+
+The focused CAD result tests the mechanism, not the new underside fixing geometry in PR #637. That PR adds the two fit-gauge variants and updates the worktop, work-surface and final assembly contracts. Inspection confirms the six named target IDs exist in that PR. The six-target live test and permanent DEV reuse remain to be demonstrated on the accepted infrastructure and actual model changes; 19 unselected assembly outputs must retain their bytes and provenance. The existing 25-target baseline was 129.11 s and is not directly comparable to the single-target smoke test.
+
+The durable archive was added to the existing trusted MAIN writer outside the CI critical path. Its live activation and concurrent publication behaviour require acceptance on MAIN; unit tests do not establish that it has already archived production attempts. The original Actions artifacts remain available in the meantime.

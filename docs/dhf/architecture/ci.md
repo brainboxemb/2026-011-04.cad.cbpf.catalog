@@ -377,6 +377,18 @@ PYTHONPATH=modules/ci/src:modules/build/src python -m cad_model_ci.verification_
 
 The command writes `build/verification-history-dev.md` without building CAD.
 It reads up to 100 recent workflow records and their retained artifacts.
+The attempt configuration table separates requested targets, effective selection,
+resolved plan and observed verification. Each attempt captures the exact committed
+root `build.yml` and `ci.yml` before selection, with Git blob IDs and source SHA.
+A no-build, failed or cancelled attempt is not evidence that CAD was executed.
+The existing trusted MAIN publication workflow also retains a data-only,
+write-once audit record at `ci-history/<run-id>/<attempt>.json` on the generated
+`build` branch. It reads only bounded JSON from the exact digest-checked CI
+artifacts, never executes candidate code, and does not authorize promotion.
+After Actions artifacts expire, the history command can recover the configuration,
+selection and resolved plan from this record. Missing capture or execution
+evidence is explicitly unknown. The archive is active only once this writer
+revision is accepted on MAIN; earlier records may lack durable capture.
 Up to four independent workflow records are retrieved concurrently; attempts
 within a run remain sequential and results retain the original record order. Each
 configured variant appears, including parked variants and variants used only
