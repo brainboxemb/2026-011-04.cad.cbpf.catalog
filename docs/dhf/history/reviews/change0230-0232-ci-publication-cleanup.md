@@ -1443,3 +1443,700 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 CPU: Intel(R) Xeon(R) 6975P-C; affinity: 4; CPU limit: max 100000.
 
+
+## Additional full-catalog performance evidence
+
+All elapsed times below are measured by the existing build instrumentation; summed model durations are not wall-clock durations.
+
+### Change 0231 DEV baseline
+
+[Exact job 156120954210](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50596284683/job/156120954210)
+
+Total build pipeline time: **211.45 s**; status: **passed**.
+
+| Build pipeline phase | Seconds |
+|---|---:|
+| prepare_runtime | 12.07 |
+| docker_pull | 10.05 |
+| forge_wheel | 12.07 |
+| docker_inspect | 0.05 |
+| docker_run | 199.37 |
+| finalize_plan | 0.01 |
+
+Runtime preparation is wall time; wheel, image pull and inspection are included and may overlap.
+
+Local runtime image: `sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`.
+
+Repository digests: `ghcr.io/brainboxemb/cad-solidcraft@sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`
+
+CAD build and verification time: **193.37 s**; status: **passed**; workers: **3**; SolidCraft process starts: **3**; variants: **84**.
+
+Source: `f676d0af307055a59a8a5a27bd042897a564a078`
+
+Scheduling weights: **77/84** variants covered.
+
+Missing scheduling hints: `guide-rail-square`, `guide-rail-square-base`, `guide-rail-square-jaw`, `mft-wood-front-strip`, `mft-wood-guide-stop-front`, `mft-wood-guide-stop-rear`, `mft-wood-rear-strip`
+
+| Worker | Variants | Estimated s | Actual s | Result |
+|---|---:|---:|---:|---|
+| 1 | 27 | 132.42 | 173.60 | passed |
+| 2 | 31 | 132.54 | 193.00 | passed |
+| 3 | 26 | 132.20 | 178.18 | passed |
+
+| Model | Seconds | Edits | Ray RPCs | Rays | Face RPCs |
+|---|---:|---:|---:|---:|---:|
+| simple-mft-assembly | 49.75 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-qualification-patterned | 38.69 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | 33.93 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail | 24.45 | 0 | 0 | 0 | 0 |
+| star-knob-luxury | 23.86 | 0 | 1 | 1 | 1 |
+| hub75-display-frame-2panel-tube | 22.56 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel | 20.00 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v1-detailed | 15.66 | 0 | 0 | 0 | 8 |
+| wood-leddisplay-v2-detailed | 15.50 | 0 | 0 | 0 | 11 |
+| guide-rail-square | 15.17 | 0 | 0 | 0 | 0 |
+| mft-fence-assembly | 13.68 | 0 | 0 | 0 | 0 |
+| mft-support-frame-assembly | 13.64 | 0 | 0 | 0 | 0 |
+| mft-guide-rail-800 | 13.01 | 0 | 0 | 0 | 0 |
+| latch | 12.17 | 0 | 0 | 0 | 0 |
+| hub75-screen | 11.63 | 0 | 0 | 0 | 0 |
+| hub75-screen-2panel | 11.33 | 0 | 0 | 0 | 0 |
+| hub75-panel | 10.56 | 0 | 1 | 6 | 1 |
+| mft-work-surface-assembly | 8.88 | 0 | 0 | 0 | 0 |
+| simple-mft | 8.79 | 0 | 1 | 92 | 1 |
+| wall-hook | 8.02 | 0 | 1 | 4 | 1 |
+| guide-rail-square-base | 7.94 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge-tube-receiver | 7.83 | 0 | 0 | 0 | 0 |
+| star-knob | 6.21 | 0 | 1 | 1 | 1 |
+| mft-worktop-805 | 6.09 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-assembly | 5.91 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v1 | 5.81 | 0 | 0 | 0 | 8 |
+| guide-rail-square-jaw | 5.68 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-right | 5.37 | 0 | 1 | 12 | 1 |
+| hub75-frame-coupler-edge-tube | 5.13 | 0 | 0 | 0 | 0 |
+| busprint-mount-assembly | 5.03 | 0 | 0 | 0 | 0 |
+| mft-support-rail-1000 | 4.39 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge | 3.99 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-bracket | 3.87 | 0 | 1 | 10 | 1 |
+| hub75-frame-coupler-corner-right-tube | 3.38 | 0 | 0 | 0 | 0 |
+| mft-cross-rail-259-5 | 3.33 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-left | 3.28 | 0 | 1 | 12 | 1 |
+| wood-leddisplay-v2 | 3.27 | 0 | 0 | 0 | 11 |
+| busprint-drill-template | 3.18 | 0 | 1 | 24 | 1 |
+| hub75-tube-clamp | 3.11 | 0 | 1 | 2 | 1 |
+| hub75-frame-coupler-center | 3.08 | 0 | 0 | 0 | 0 |
+| flex-bench-dog | 3.03 | 0 | 0 | 0 | 0 |
+| corner-bracket-chamfer | 3.02 | 0 | 1 | 8 | 1 |
+| guide-rail-makita | 2.85 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8 | 2.84 | 0 | 0 | 0 | 0 |
+| corner-bracket | 2.83 | 0 | 1 | 8 | 1 |
+| plastic-enclosure-pi | 2.81 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right | 2.66 | 0 | 0 | 0 | 0 |
+| benchdog-clamp | 2.54 | 0 | 0 | 0 | 0 |
+| mft-wood-guide-stop-front | 2.53 | 0 | 1 | 6 | 1 |
+| hub75-frame-coupler-corner-right-tube-receiver | 2.43 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left-tube | 2.34 | 0 | 0 | 0 | 0 |
+| corner-bracket-sharp | 2.32 | 0 | 1 | 8 | 1 |
+| mounting-rail-m8-short-length-driven-qualification | 2.29 | 0 | 0 | 0 | 0 |
+| busprint-mount-right-clamp | 2.28 | 0 | 1 | 6 | 1 |
+| mft-rail-support-bracket | 2.18 | 0 | 0 | 0 | 0 |
+| bolted-flange | 2.14 | 0 | 1 | 14 | 1 |
+| hub75-frame-coupler-corner-left-tube-receiver | 2.10 | 0 | 0 | 0 | 0 |
+| busprint-mount-left-clamp | 2.07 | 0 | 1 | 6 | 1 |
+| bracket | 2.04 | 0 | 1 | 4 | 1 |
+| hinge | 1.96 | 0 | 0 | 0 | 0 |
+| hub75-tube-clamp-male | 1.92 | 0 | 1 | 2 | 1 |
+| hub75-frame-coupler-corner-left | 1.90 | 0 | 0 | 0 | 0 |
+| csg-cube | 1.86 | 0 | 0 | 0 | 0 |
+| busprint-mount | 1.81 | 0 | 1 | 12 | 1 |
+| sheet-metal-bracket | 1.67 | 0 | 0 | 0 | 0 |
+| mft-wood-guide-stop-rear | 1.64 | 0 | 1 | 6 | 1 |
+| mft-bench-dog-installed | 1.63 | 0 | 0 | 0 | 0 |
+| guide-rail | 1.51 | 0 | 0 | 0 | 0 |
+| mft-fence-stop | 1.45 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-insert | 1.18 | 0 | 0 | 0 | 1 |
+| sample-plate | 1.16 | 0 | 1 | 6 | 1 |
+| mft-rail-straight-coupler | 1.09 | 0 | 0 | 0 | 0 |
+| mft-wood-rear-strip | 1.07 | 0 | 0 | 0 | 0 |
+| plastic-enclosure | 1.04 | 0 | 0 | 0 | 1 |
+| latch-hook | 0.96 | 0 | 0 | 0 | 1 |
+| mft-fence-stop-assembly | 0.89 | 0 | 0 | 0 | 0 |
+| plate | 0.82 | 0 | 1 | 8 | 1 |
+| simple-box | 0.79 | 0 | 0 | 0 | 0 |
+| vent-plate | 0.78 | 0 | 0 | 0 | 1 |
+| hub75-frame-tube-10mm | 0.76 | 0 | 1 | 2 | 1 |
+| mft-wood-front-strip | 0.61 | 0 | 0 | 0 | 0 |
+| hub75-panel-basic | 0.56 | 0 | 0 | 0 | 1 |
+| mft-right-extension | 0.49 | 0 | 0 | 0 | 0 |
+| mft-fence-stop-screw | 0.48 | 0 | 0 | 0 | 0 |
+
+Recorded model phases (inclusive worker seconds; not additive wall time).
+
+| Model phase | Calls | Failures | Total seconds |
+|---|---:|---:|---:|
+| execute_model | 84 | 0 | 304.22 |
+| snapshot | 202 | 0 | 78.25 |
+| measure_save | 84 | 0 | 58.07 |
+| export_stl | 36 | 0 | 29.42 |
+| drawing_artifacts | 4 | 0 | 12.70 |
+| baseline_parameter_verification | 81 | 0 | 8.73 |
+| load_model | 84 | 0 | 7.31 |
+| build_document_reset | 84 | 0 | 2.59 |
+| export_step | 84 | 0 | 0.84 |
+| joint_baseline | 1 | 0 | 0.00 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Direct SolidCraft RPC | Calls | Total seconds |
+|---|---:|---:|
+| inspect.interference | 23 | 33.65 |
+| file.export | 120 | 30.23 |
+| model.faces | 67 | 8.83 |
+| file.new | 84 | 1.85 |
+| view.pick | 24 | 0.73 |
+| appearance.list | 375 | 0.46 |
+| parameters.list | 246 | 0.43 |
+| document.revision | 168 | 0.40 |
+| component.list | 108 | 0.15 |
+| assembly.mass_properties | 45 | 0.13 |
+| document.inspect | 84 | 0.08 |
+| config.activate | 4 | 0.04 |
+| explode.show | 24 | 0.03 |
+| material.inspect | 22 | 0.02 |
+| explode.list | 12 | 0.02 |
+| sheet.flat_pattern | 4 | 0.01 |
+| config.table | 2 | 0.00 |
+| joint.inspect | 1 | 0.00 |
+
+CPU: AMD EPYC 9V74 80-Core Processor; affinity: 4; CPU limit: max 100000.
+
+### Change 0231 DEV independent full
+
+[Exact job 156121000307](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50596299633/job/156121000307)
+
+Total build pipeline time: **278.02 s**; status: **passed**.
+
+| Build pipeline phase | Seconds |
+|---|---:|
+| prepare_runtime | 8.88 |
+| docker_pull | 7.89 |
+| forge_wheel | 8.88 |
+| docker_inspect | 0.03 |
+| docker_run | 269.13 |
+| finalize_plan | 0.00 |
+
+Runtime preparation is wall time; wheel, image pull and inspection are included and may overlap.
+
+Local runtime image: `sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`.
+
+Repository digests: `ghcr.io/brainboxemb/cad-solidcraft@sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`
+
+CAD build and verification time: **262.43 s**; status: **passed**; workers: **3**; SolidCraft process starts: **6**; variants: **84**.
+
+Source: `f676d0af307055a59a8a5a27bd042897a564a078`
+
+Scheduling weights: **77/84** variants covered.
+
+Missing scheduling hints: `guide-rail-square`, `guide-rail-square-base`, `guide-rail-square-jaw`, `mft-wood-front-strip`, `mft-wood-guide-stop-front`, `mft-wood-guide-stop-rear`, `mft-wood-rear-strip`
+
+| Worker | Variants | Estimated s | Actual s | Result |
+|---|---:|---:|---:|---|
+| 1 | 26 | 432.32 | 202.92 | passed |
+| 2 | 28 | 432.60 | 227.40 | passed |
+| 3 | 30 | 432.34 | 262.17 | passed |
+
+| Model | Seconds | Edits | Ray RPCs | Rays | Face RPCs |
+|---|---:|---:|---:|---:|---:|
+| simple-mft-assembly | 59.77 | 5 | 3 | 195 | 39 |
+| wood-leddisplay-v1-detailed | 51.49 | 24 | 0 | 0 | 80 |
+| guide-rail-square | 32.26 | 5 | 0 | 0 | 0 |
+| wood-leddisplay-v2-detailed | 29.18 | 28 | 0 | 0 | 211 |
+| mft-rail-corner-assembly | 28.11 | 3 | 0 | 0 | 13 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | 24.42 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-qualification-patterned | 23.03 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v2 | 21.17 | 28 | 0 | 0 | 248 |
+| wood-leddisplay-v1 | 17.81 | 24 | 0 | 0 | 111 |
+| hub75-display-frame-2panel-tube | 17.26 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8 | 16.66 | 28 | 0 | 0 | 34 |
+| hub75-display-frame-2panel-tube-dovetail | 15.93 | 0 | 0 | 0 | 0 |
+| wall-hook | 14.80 | 11 | 11 | 44 | 13 |
+| star-knob-luxury | 14.64 | 0 | 1 | 1 | 1 |
+| plastic-enclosure-pi | 13.69 | 7 | 0 | 0 | 0 |
+| guide-rail-square-base | 13.37 | 3 | 0 | 0 | 0 |
+| corner-bracket | 13.10 | 14 | 20 | 140 | 16 |
+| mft-fence-assembly | 12.21 | 0 | 0 | 0 | 0 |
+| mft-support-frame-assembly | 10.66 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel | 10.61 | 0 | 0 | 0 | 0 |
+| plastic-enclosure | 10.33 | 9 | 0 | 0 | 19 |
+| star-knob | 9.96 | 12 | 13 | 13 | 25 |
+| hub75-screen-2panel | 9.39 | 0 | 0 | 0 | 0 |
+| latch | 9.23 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-bracket | 8.99 | 9 | 10 | 100 | 19 |
+| corner-bracket-chamfer | 8.69 | 14 | 20 | 140 | 16 |
+| corner-bracket-sharp | 8.38 | 13 | 18 | 129 | 15 |
+| simple-mft | 8.03 | 0 | 2 | 184 | 5 |
+| sheet-metal-bracket | 7.93 | 20 | 0 | 0 | 1 |
+| hub75-frame-coupler-edge-tube-receiver | 7.88 | 3 | 0 | 0 | 0 |
+| hub75-screen | 7.69 | 0 | 0 | 0 | 0 |
+| benchdog-clamp | 7.60 | 8 | 0 | 0 | 2 |
+| mft-rail-support-bracket | 7.13 | 14 | 0 | 0 | 0 |
+| hub75-panel | 7.08 | 0 | 2 | 12 | 2 |
+| busprint-mount-assembly | 6.91 | 0 | 0 | 0 | 0 |
+| guide-rail-square-jaw | 6.65 | 2 | 0 | 0 | 0 |
+| flex-bench-dog | 6.38 | 15 | 12 | 116 | 0 |
+| hub75-frame-coupler-edge-tube | 6.02 | 0 | 0 | 0 | 0 |
+| mft-worktop-805 | 5.79 | 0 | 0 | 0 | 0 |
+| mft-guide-rail-800 | 5.67 | 0 | 0 | 0 | 0 |
+| sample-plate | 5.22 | 5 | 6 | 36 | 6 |
+| bolted-flange | 5.21 | 16 | 17 | 266 | 17 |
+| hub75-frame-coupler-edge | 5.09 | 3 | 0 | 0 | 0 |
+| mft-work-surface-assembly | 4.34 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-right | 4.22 | 2 | 7 | 72 | 4 |
+| busprint-mount-right-clamp | 3.85 | 4 | 11 | 46 | 6 |
+| hub75-frame-coupler-corner-right-tube-receiver | 3.85 | 3 | 0 | 0 | 0 |
+| busprint-drill-template | 3.61 | 2 | 7 | 144 | 4 |
+| hub75-tube-clamp | 3.58 | 4 | 5 | 10 | 5 |
+| busprint-drill-template-left | 3.43 | 2 | 7 | 72 | 4 |
+| hub75-frame-coupler-center | 3.35 | 3 | 0 | 0 | 0 |
+| vent-plate | 3.26 | 16 | 0 | 0 | 33 |
+| hub75-frame-coupler-corner-left | 3.12 | 3 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left-tube-receiver | 3.03 | 3 | 0 | 0 | 0 |
+| mft-support-rail-1000 | 2.91 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8-short-length-driven-qualification | 2.73 | 2 | 0 | 0 | 5 |
+| hub75-frame-coupler-corner-right-tube | 2.72 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right | 2.68 | 3 | 0 | 0 | 0 |
+| mft-rail-corner-insert | 2.37 | 8 | 0 | 0 | 17 |
+| hub75-frame-coupler-corner-left-tube | 2.16 | 0 | 0 | 0 | 0 |
+| guide-rail-makita | 1.98 | 3 | 0 | 0 | 3 |
+| bracket | 1.89 | 9 | 10 | 40 | 10 |
+| csg-cube | 1.81 | 2 | 0 | 0 | 0 |
+| mft-cross-rail-259-5 | 1.75 | 0 | 0 | 0 | 0 |
+| plate | 1.75 | 10 | 11 | 88 | 11 |
+| mft-wood-guide-stop-front | 1.60 | 0 | 1 | 6 | 1 |
+| hub75-tube-clamp-male | 1.59 | 4 | 5 | 10 | 5 |
+| busprint-mount-left-clamp | 1.59 | 4 | 11 | 46 | 6 |
+| guide-rail | 1.23 | 3 | 0 | 0 | 3 |
+| mft-wood-guide-stop-rear | 1.05 | 0 | 1 | 6 | 1 |
+| mft-fence-stop-assembly | 1.05 | 0 | 0 | 0 | 0 |
+| hinge | 1.00 | 0 | 0 | 0 | 0 |
+| mft-bench-dog-installed | 0.97 | 0 | 0 | 0 | 0 |
+| latch-hook | 0.85 | 0 | 0 | 0 | 1 |
+| busprint-mount | 0.85 | 0 | 2 | 24 | 2 |
+| mft-wood-rear-strip | 0.66 | 0 | 0 | 0 | 0 |
+| mft-wood-front-strip | 0.64 | 0 | 0 | 0 | 0 |
+| hub75-frame-tube-10mm | 0.54 | 3 | 4 | 8 | 4 |
+| mft-rail-straight-coupler | 0.50 | 0 | 0 | 0 | 0 |
+| mft-fence-stop | 0.49 | 0 | 0 | 0 | 0 |
+| mft-fence-stop-screw | 0.48 | 0 | 0 | 0 | 0 |
+| mft-right-extension | 0.24 | 0 | 0 | 0 | 0 |
+| simple-box | 0.19 | 0 | 0 | 0 | 0 |
+| hub75-panel-basic | 0.14 | 0 | 0 | 0 | 1 |
+
+Recorded model phases (inclusive worker seconds; not additive wall time).
+
+| Model phase | Calls | Failures | Total seconds |
+|---|---:|---:|---:|
+| execute_model | 84 | 0 | 188.16 |
+| parameter_verification | 81 | 0 | 186.42 |
+| focused_model_checks | 35 | 0 | 166.07 |
+| parameter_edit | 416 | 0 | 106.60 |
+| edited_assembly_save_reopen | 33 | 0 | 60.30 |
+| reference_verification | 24 | 0 | 56.38 |
+| reference_compare | 35 | 0 | 48.68 |
+| measure_save | 84 | 0 | 36.33 |
+| export_stl | 36 | 0 | 14.75 |
+| verify_document_reset_open | 160 | 0 | 14.42 |
+| drawing_artifacts | 4 | 0 | 6.22 |
+| load_model | 84 | 0 | 4.90 |
+| snapshot | 16 | 0 | 3.70 |
+| reference_import | 25 | 0 | 2.59 |
+| build_document_reset | 84 | 0 | 1.98 |
+| reference_document_reset_open | 24 | 0 | 0.92 |
+| export_step | 84 | 0 | 0.82 |
+| reference_profile | 4 | 0 | 0.33 |
+| joint_motion | 1 | 0 | 0.24 |
+| reference_profile_correction | 2 | 0 | 0.02 |
+| joint_baseline | 1 | 0 | 0.00 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Direct SolidCraft RPC | Calls | Total seconds |
+|---|---:|---:|
+| parameters.change | 416 | 106.60 |
+| inspect.interference | 211 | 95.35 |
+| inspect.compare | 37 | 63.20 |
+| model.faces | 1019 | 25.55 |
+| doc.open | 237 | 24.72 |
+| file.insert_step | 29 | 16.77 |
+| file.export | 120 | 15.54 |
+| file.new | 321 | 4.19 |
+| view.pick | 217 | 3.08 |
+| appearance.list | 4224 | 3.03 |
+| parameters.list | 1554 | 2.05 |
+| document.revision | 642 | 1.13 |
+| assembly.mass_properties | 281 | 0.77 |
+| model.edges | 94 | 0.70 |
+| config.rule | 4 | 0.67 |
+| component.list | 546 | 0.59 |
+| document.inspect | 321 | 0.24 |
+| sheet.flat_pattern | 47 | 0.14 |
+| config.table | 53 | 0.09 |
+| material.inspect | 70 | 0.06 |
+| config.activate | 8 | 0.04 |
+| timeline.inspect | 42 | 0.03 |
+| explode.show | 36 | 0.03 |
+| assembly.bom | 15 | 0.02 |
+| explode.list | 18 | 0.01 |
+| joint.inspect | 9 | 0.01 |
+| joint.drive | 6 | 0.00 |
+| solid.move | 1 | 0.00 |
+| sheet.rules | 2 | 0.00 |
+
+CPU: AMD EPYC 9V45 96-Core Processor; affinity: 4; CPU limit: max 100000.
+
+### Promotion #629 full
+
+[Exact job 156133089704](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50600173025/job/156133089704)
+
+Total build pipeline time: **334.35 s**; status: **passed**.
+
+| Build pipeline phase | Seconds |
+|---|---:|
+| prepare_runtime | 12.24 |
+| docker_pull | 9.04 |
+| forge_wheel | 12.24 |
+| docker_inspect | 0.03 |
+| docker_run | 322.10 |
+| finalize_plan | 0.01 |
+
+Runtime preparation is wall time; wheel, image pull and inspection are included and may overlap.
+
+Local runtime image: `sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`.
+
+Repository digests: `ghcr.io/brainboxemb/cad-solidcraft@sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`
+
+CAD build and verification time: **319.11 s**; status: **passed**; workers: **3**; SolidCraft process starts: **6**; variants: **84**.
+
+Source: `67ea0c8c2ae9a0e4fed29f551dde8ffebd48a143`
+
+Scheduling weights: **77/84** variants covered.
+
+Missing scheduling hints: `guide-rail-square`, `guide-rail-square-base`, `guide-rail-square-jaw`, `mft-wood-front-strip`, `mft-wood-guide-stop-front`, `mft-wood-guide-stop-rear`, `mft-wood-rear-strip`
+
+| Worker | Variants | Estimated s | Actual s | Result |
+|---|---:|---:|---:|---|
+| 1 | 26 | 432.32 | 256.46 | passed |
+| 2 | 28 | 432.60 | 278.92 | passed |
+| 3 | 30 | 432.34 | 318.81 | passed |
+
+| Model | Seconds | Edits | Ray RPCs | Rays | Face RPCs |
+|---|---:|---:|---:|---:|---:|
+| simple-mft-assembly | 80.40 | 5 | 3 | 195 | 39 |
+| wood-leddisplay-v1-detailed | 59.51 | 24 | 0 | 0 | 80 |
+| guide-rail-square | 37.72 | 5 | 0 | 0 | 0 |
+| mft-rail-corner-assembly | 34.71 | 3 | 0 | 0 | 13 |
+| wood-leddisplay-v2-detailed | 34.24 | 28 | 0 | 0 | 211 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | 28.66 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-qualification-patterned | 28.28 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v2 | 26.83 | 28 | 0 | 0 | 248 |
+| hub75-display-frame-2panel-tube | 23.35 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v1 | 21.57 | 24 | 0 | 0 | 111 |
+| mounting-rail-m8 | 20.58 | 28 | 0 | 0 | 34 |
+| hub75-display-frame-2panel-tube-dovetail | 19.63 | 0 | 0 | 0 | 0 |
+| star-knob-luxury | 18.72 | 0 | 1 | 1 | 1 |
+| wall-hook | 18.23 | 11 | 11 | 44 | 13 |
+| plastic-enclosure-pi | 17.10 | 7 | 0 | 0 | 0 |
+| guide-rail-square-base | 16.50 | 3 | 0 | 0 | 0 |
+| corner-bracket | 15.71 | 14 | 20 | 140 | 16 |
+| mft-fence-assembly | 14.83 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel | 13.94 | 0 | 0 | 0 | 0 |
+| mft-support-frame-assembly | 13.08 | 0 | 0 | 0 | 0 |
+| star-knob | 12.39 | 12 | 13 | 13 | 25 |
+| plastic-enclosure | 11.60 | 9 | 0 | 0 | 19 |
+| latch | 11.41 | 0 | 0 | 0 | 0 |
+| corner-bracket-chamfer | 11.10 | 14 | 20 | 140 | 16 |
+| mft-rail-corner-bracket | 10.91 | 9 | 10 | 100 | 19 |
+| hub75-screen-2panel | 10.68 | 0 | 0 | 0 | 0 |
+| corner-bracket-sharp | 9.89 | 13 | 18 | 129 | 15 |
+| sheet-metal-bracket | 9.78 | 20 | 0 | 0 | 1 |
+| hub75-frame-coupler-edge-tube-receiver | 9.72 | 3 | 0 | 0 | 0 |
+| benchdog-clamp | 9.17 | 8 | 0 | 0 | 2 |
+| simple-mft | 9.09 | 0 | 2 | 184 | 5 |
+| hub75-panel | 9.06 | 0 | 2 | 12 | 2 |
+| hub75-screen | 8.77 | 0 | 0 | 0 | 0 |
+| flex-bench-dog | 8.52 | 15 | 12 | 116 | 0 |
+| mft-rail-support-bracket | 8.49 | 14 | 0 | 0 | 0 |
+| guide-rail-square-jaw | 8.29 | 2 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge-tube | 7.97 | 0 | 0 | 0 | 0 |
+| busprint-mount-assembly | 7.90 | 0 | 0 | 0 | 0 |
+| mft-guide-rail-800 | 7.40 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge | 6.75 | 3 | 0 | 0 | 0 |
+| mft-worktop-805 | 6.74 | 0 | 0 | 0 | 0 |
+| mft-work-surface-assembly | 6.05 | 0 | 0 | 0 | 0 |
+| sample-plate | 5.83 | 5 | 6 | 36 | 6 |
+| bolted-flange | 5.12 | 16 | 17 | 266 | 17 |
+| hub75-frame-coupler-corner-right-tube-receiver | 5.09 | 3 | 0 | 0 | 0 |
+| hub75-tube-clamp | 4.88 | 4 | 5 | 10 | 5 |
+| busprint-drill-template | 4.60 | 2 | 7 | 144 | 4 |
+| busprint-drill-template-right | 4.51 | 2 | 7 | 72 | 4 |
+| hub75-frame-coupler-center | 4.50 | 3 | 0 | 0 | 0 |
+| busprint-mount-right-clamp | 4.49 | 4 | 11 | 46 | 6 |
+| hub75-frame-coupler-corner-right | 3.86 | 3 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-right-tube | 3.82 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left-tube-receiver | 3.78 | 3 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left | 3.74 | 3 | 0 | 0 | 0 |
+| mft-rail-corner-insert | 3.68 | 8 | 0 | 0 | 17 |
+| mft-support-rail-1000 | 3.44 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-left | 3.41 | 2 | 7 | 72 | 4 |
+| mounting-rail-m8-short-length-driven-qualification | 3.33 | 2 | 0 | 0 | 5 |
+| vent-plate | 3.28 | 16 | 0 | 0 | 33 |
+| hub75-frame-coupler-corner-left-tube | 3.03 | 0 | 0 | 0 | 0 |
+| hub75-tube-clamp-male | 2.69 | 4 | 5 | 10 | 5 |
+| guide-rail-makita | 2.50 | 3 | 0 | 0 | 3 |
+| bracket | 2.26 | 9 | 10 | 40 | 10 |
+| mft-wood-guide-stop-front | 2.23 | 0 | 1 | 6 | 1 |
+| csg-cube | 2.22 | 2 | 0 | 0 | 0 |
+| plate | 2.19 | 10 | 11 | 88 | 11 |
+| mft-cross-rail-259-5 | 2.05 | 0 | 0 | 0 | 0 |
+| busprint-mount-left-clamp | 2.04 | 4 | 11 | 46 | 6 |
+| busprint-mount | 1.79 | 0 | 2 | 24 | 2 |
+| hinge | 1.74 | 0 | 0 | 0 | 0 |
+| mft-wood-guide-stop-rear | 1.62 | 0 | 1 | 6 | 1 |
+| guide-rail | 1.53 | 3 | 0 | 0 | 3 |
+| latch-hook | 1.26 | 0 | 0 | 0 | 1 |
+| mft-bench-dog-installed | 1.20 | 0 | 0 | 0 | 0 |
+| hub75-frame-tube-10mm | 1.16 | 3 | 4 | 8 | 4 |
+| mft-fence-stop-assembly | 0.90 | 0 | 0 | 0 | 0 |
+| mft-fence-stop | 0.87 | 0 | 0 | 0 | 0 |
+| mft-wood-rear-strip | 0.76 | 0 | 0 | 0 | 0 |
+| mft-fence-stop-screw | 0.64 | 0 | 0 | 0 | 0 |
+| mft-wood-front-strip | 0.62 | 0 | 0 | 0 | 0 |
+| mft-rail-straight-coupler | 0.59 | 0 | 0 | 0 | 0 |
+| simple-box | 0.56 | 0 | 0 | 0 | 0 |
+| mft-right-extension | 0.35 | 0 | 0 | 0 | 0 |
+| hub75-panel-basic | 0.33 | 0 | 0 | 0 | 1 |
+
+Recorded model phases (inclusive worker seconds; not additive wall time).
+
+| Model phase | Calls | Failures | Total seconds |
+|---|---:|---:|---:|
+| execute_model | 84 | 0 | 218.41 |
+| parameter_verification | 81 | 0 | 215.62 |
+| focused_model_checks | 35 | 0 | 192.64 |
+| parameter_edit | 416 | 0 | 126.28 |
+| reference_verification | 24 | 0 | 66.26 |
+| edited_assembly_save_reopen | 33 | 0 | 63.89 |
+| reference_compare | 35 | 0 | 57.54 |
+| snapshot | 202 | 0 | 56.80 |
+| measure_save | 84 | 0 | 40.22 |
+| export_stl | 36 | 0 | 17.08 |
+| verify_document_reset_open | 160 | 0 | 14.69 |
+| drawing_artifacts | 4 | 0 | 7.60 |
+| load_model | 84 | 0 | 4.80 |
+| reference_import | 25 | 0 | 2.80 |
+| build_document_reset | 84 | 0 | 2.00 |
+| reference_document_reset_open | 24 | 0 | 1.01 |
+| export_step | 84 | 0 | 0.73 |
+| reference_profile | 4 | 0 | 0.41 |
+| joint_motion | 1 | 0 | 0.28 |
+| reference_profile_correction | 2 | 0 | 0.06 |
+| joint_baseline | 1 | 0 | 0.00 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Direct SolidCraft RPC | Calls | Total seconds |
+|---|---:|---:|
+| parameters.change | 416 | 126.27 |
+| inspect.interference | 211 | 114.27 |
+| inspect.compare | 37 | 75.84 |
+| model.faces | 1019 | 29.54 |
+| doc.open | 237 | 23.31 |
+| file.insert_step | 29 | 19.74 |
+| file.export | 120 | 17.79 |
+| appearance.list | 4224 | 4.53 |
+| file.new | 321 | 4.07 |
+| view.pick | 217 | 3.58 |
+| parameters.list | 1554 | 2.33 |
+| document.revision | 642 | 1.21 |
+| model.edges | 94 | 1.16 |
+| assembly.mass_properties | 281 | 0.86 |
+| config.rule | 4 | 0.80 |
+| component.list | 546 | 0.74 |
+| document.inspect | 321 | 0.29 |
+| sheet.flat_pattern | 47 | 0.16 |
+| config.table | 53 | 0.10 |
+| material.inspect | 70 | 0.06 |
+| config.activate | 8 | 0.06 |
+| timeline.inspect | 42 | 0.05 |
+| explode.show | 36 | 0.05 |
+| assembly.bom | 15 | 0.03 |
+| explode.list | 18 | 0.03 |
+| joint.inspect | 9 | 0.01 |
+| joint.drive | 6 | 0.01 |
+| solid.move | 1 | 0.00 |
+| sheet.rules | 2 | 0.00 |
+
+CPU: Intel(R) Xeon(R) 6975P-C; affinity: 4; CPU limit: max 100000.
+
+### MAIN after #629 baseline
+
+[Exact job 156135647499](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50600990665/job/156135647499)
+
+Total build pipeline time: **164.50 s**; status: **passed**.
+
+| Build pipeline phase | Seconds |
+|---|---:|
+| prepare_runtime | 9.68 |
+| docker_pull | 7.18 |
+| forge_wheel | 9.68 |
+| docker_inspect | 0.04 |
+| docker_run | 154.81 |
+| finalize_plan | 0.01 |
+
+Runtime preparation is wall time; wheel, image pull and inspection are included and may overlap.
+
+Local runtime image: `sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`.
+
+Repository digests: `ghcr.io/brainboxemb/cad-solidcraft@sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`
+
+CAD build and verification time: **148.48 s**; status: **passed**; workers: **3**; SolidCraft process starts: **3**; variants: **84**.
+
+Source: `a261fafb30a401b7f296d4e1f81d6432351f8d32`
+
+Scheduling weights: **77/84** variants covered.
+
+Missing scheduling hints: `guide-rail-square`, `guide-rail-square-base`, `guide-rail-square-jaw`, `mft-wood-front-strip`, `mft-wood-guide-stop-front`, `mft-wood-guide-stop-rear`, `mft-wood-rear-strip`
+
+| Worker | Variants | Estimated s | Actual s | Result |
+|---|---:|---:|---:|---|
+| 1 | 27 | 132.42 | 134.25 | passed |
+| 2 | 31 | 132.54 | 148.15 | passed |
+| 3 | 26 | 132.20 | 135.44 | passed |
+
+| Model | Seconds | Edits | Ray RPCs | Rays | Face RPCs |
+|---|---:|---:|---:|---:|---:|
+| simple-mft-assembly | 38.60 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-qualification-patterned | 29.56 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail-qualification-patterned | 26.95 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube-dovetail | 19.03 | 0 | 0 | 0 | 0 |
+| hub75-display-frame-2panel-tube | 18.05 | 0 | 0 | 0 | 0 |
+| star-knob-luxury | 16.27 | 0 | 1 | 1 | 1 |
+| hub75-display-frame-2panel | 15.00 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v2-detailed | 12.64 | 0 | 0 | 0 | 11 |
+| wood-leddisplay-v1-detailed | 12.29 | 0 | 0 | 0 | 8 |
+| guide-rail-square | 11.23 | 0 | 0 | 0 | 0 |
+| mft-support-frame-assembly | 10.52 | 0 | 0 | 0 | 0 |
+| mft-fence-assembly | 10.45 | 0 | 0 | 0 | 0 |
+| hub75-screen | 9.18 | 0 | 0 | 0 | 0 |
+| hub75-screen-2panel | 9.11 | 0 | 0 | 0 | 0 |
+| latch | 8.68 | 0 | 0 | 0 | 0 |
+| hub75-panel | 8.20 | 0 | 1 | 6 | 1 |
+| mft-guide-rail-800 | 8.04 | 0 | 0 | 0 | 0 |
+| mft-work-surface-assembly | 6.89 | 0 | 0 | 0 | 0 |
+| simple-mft | 6.83 | 0 | 1 | 92 | 1 |
+| guide-rail-square-base | 6.17 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-edge-tube-receiver | 5.67 | 0 | 0 | 0 | 0 |
+| wall-hook | 4.90 | 0 | 1 | 4 | 1 |
+| mft-worktop-805 | 4.84 | 0 | 0 | 0 | 0 |
+| wood-leddisplay-v1 | 4.43 | 0 | 0 | 0 | 8 |
+| hub75-frame-coupler-edge-tube | 4.43 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-assembly | 4.26 | 0 | 0 | 0 | 0 |
+| guide-rail-square-jaw | 4.20 | 0 | 0 | 0 | 0 |
+| mft-support-rail-1000 | 4.05 | 0 | 0 | 0 | 0 |
+| busprint-mount-assembly | 3.83 | 0 | 0 | 0 | 0 |
+| busprint-drill-template-right | 3.67 | 0 | 1 | 12 | 1 |
+| star-knob | 3.61 | 0 | 1 | 1 | 1 |
+| hub75-frame-coupler-edge | 3.30 | 0 | 0 | 0 | 0 |
+| guide-rail-makita | 3.25 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-bracket | 3.14 | 0 | 1 | 10 | 1 |
+| hub75-tube-clamp | 2.72 | 0 | 1 | 2 | 1 |
+| busprint-drill-template-left | 2.65 | 0 | 1 | 12 | 1 |
+| wood-leddisplay-v2 | 2.60 | 0 | 0 | 0 | 11 |
+| hub75-frame-coupler-corner-right-tube | 2.55 | 0 | 0 | 0 | 0 |
+| mft-cross-rail-259-5 | 2.54 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-center | 2.53 | 0 | 0 | 0 | 0 |
+| corner-bracket | 2.49 | 0 | 1 | 8 | 1 |
+| flex-bench-dog | 2.43 | 0 | 0 | 0 | 0 |
+| busprint-drill-template | 2.38 | 0 | 1 | 24 | 1 |
+| corner-bracket-chamfer | 2.27 | 0 | 1 | 8 | 1 |
+| mounting-rail-m8 | 2.17 | 0 | 0 | 0 | 0 |
+| plastic-enclosure-pi | 2.08 | 0 | 0 | 0 | 0 |
+| busprint-mount-right-clamp | 2.07 | 0 | 1 | 6 | 1 |
+| corner-bracket-sharp | 2.07 | 0 | 1 | 8 | 1 |
+| mft-wood-guide-stop-front | 1.98 | 0 | 1 | 6 | 1 |
+| hub75-frame-coupler-corner-right-tube-receiver | 1.97 | 0 | 0 | 0 | 0 |
+| mounting-rail-m8-short-length-driven-qualification | 1.94 | 0 | 0 | 0 | 0 |
+| benchdog-clamp | 1.89 | 0 | 0 | 0 | 0 |
+| hub75-tube-clamp-male | 1.84 | 0 | 1 | 2 | 1 |
+| hub75-frame-coupler-corner-left-tube | 1.79 | 0 | 0 | 0 | 0 |
+| busprint-mount | 1.74 | 0 | 1 | 12 | 1 |
+| hub75-frame-coupler-corner-right | 1.72 | 0 | 0 | 0 | 0 |
+| mft-rail-support-bracket | 1.70 | 0 | 0 | 0 | 0 |
+| hub75-frame-coupler-corner-left-tube-receiver | 1.62 | 0 | 0 | 0 | 0 |
+| hinge | 1.57 | 0 | 0 | 0 | 0 |
+| busprint-mount-left-clamp | 1.52 | 0 | 1 | 6 | 1 |
+| bracket | 1.51 | 0 | 1 | 4 | 1 |
+| bolted-flange | 1.44 | 0 | 1 | 14 | 1 |
+| hub75-frame-coupler-corner-left | 1.35 | 0 | 0 | 0 | 0 |
+| mft-wood-guide-stop-rear | 1.32 | 0 | 1 | 6 | 1 |
+| mft-bench-dog-installed | 1.21 | 0 | 0 | 0 | 0 |
+| sheet-metal-bracket | 1.12 | 0 | 0 | 0 | 0 |
+| guide-rail | 1.06 | 0 | 0 | 0 | 0 |
+| csg-cube | 1.01 | 0 | 0 | 0 | 0 |
+| mft-fence-stop | 1.00 | 0 | 0 | 0 | 0 |
+| simple-box | 0.97 | 0 | 0 | 0 | 0 |
+| mft-rail-corner-insert | 0.93 | 0 | 0 | 0 | 1 |
+| mft-rail-straight-coupler | 0.90 | 0 | 0 | 0 | 0 |
+| plastic-enclosure | 0.88 | 0 | 0 | 0 | 1 |
+| sample-plate | 0.85 | 0 | 1 | 6 | 1 |
+| latch-hook | 0.82 | 0 | 0 | 0 | 1 |
+| mft-wood-rear-strip | 0.80 | 0 | 0 | 0 | 0 |
+| mft-fence-stop-assembly | 0.74 | 0 | 0 | 0 | 0 |
+| mft-fence-stop-screw | 0.67 | 0 | 0 | 0 | 0 |
+| plate | 0.64 | 0 | 1 | 8 | 1 |
+| vent-plate | 0.58 | 0 | 0 | 0 | 1 |
+| hub75-frame-tube-10mm | 0.50 | 0 | 1 | 2 | 1 |
+| mft-wood-front-strip | 0.46 | 0 | 0 | 0 | 0 |
+| hub75-panel-basic | 0.43 | 0 | 0 | 0 | 1 |
+| mft-right-extension | 0.28 | 0 | 0 | 0 | 0 |
+
+Recorded model phases (inclusive worker seconds; not additive wall time).
+
+| Model phase | Calls | Failures | Total seconds |
+|---|---:|---:|---:|
+| execute_model | 84 | 0 | 236.89 |
+| snapshot | 202 | 0 | 59.57 |
+| measure_save | 84 | 0 | 46.49 |
+| export_stl | 36 | 0 | 20.14 |
+| drawing_artifacts | 4 | 0 | 8.21 |
+| baseline_parameter_verification | 81 | 0 | 5.83 |
+| load_model | 84 | 0 | 5.50 |
+| build_document_reset | 84 | 0 | 1.87 |
+| export_step | 84 | 0 | 0.72 |
+| joint_baseline | 1 | 0 | 0.00 |
+
+Direct RPC timings cover catalog-issued SolidCraft calls only. Individual commands inside model generation (execute_model) are not measured here.
+
+| Direct SolidCraft RPC | Calls | Total seconds |
+|---|---:|---:|
+| inspect.interference | 23 | 26.16 |
+| file.export | 120 | 20.84 |
+| model.faces | 67 | 5.57 |
+| file.new | 84 | 1.29 |
+| view.pick | 24 | 0.51 |
+| appearance.list | 375 | 0.38 |
+| parameters.list | 246 | 0.35 |
+| document.revision | 168 | 0.31 |
+| component.list | 108 | 0.13 |
+| assembly.mass_properties | 45 | 0.13 |
+| document.inspect | 84 | 0.06 |
+| config.activate | 4 | 0.04 |
+| explode.show | 24 | 0.03 |
+| material.inspect | 22 | 0.02 |
+| explode.list | 12 | 0.02 |
+| sheet.flat_pattern | 4 | 0.00 |
+| config.table | 2 | 0.00 |
+| joint.inspect | 1 | 0.00 |
+
+CPU: AMD EPYC 9V74 80-Core Processor; affinity: 4; CPU limit: max 100000.
+
