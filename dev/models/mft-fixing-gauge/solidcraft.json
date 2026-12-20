@@ -22,7 +22,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Gauge plate",
+        "name": "Gauge frame",
         "plane": "XY"
       }
     },
@@ -71,12 +71,29 @@
       "command": "solid.box",
       "params": {
         "length": 2.0,
-        "width": 124.0,
+        "width": 24.0,
         "height": 8.0,
         "operation": "join",
         "corner": [
           -2.0,
           32.0,
+          2.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 2.0,
+        "width": 24.0,
+        "height": 8.0,
+        "operation": "join",
+        "corner": [
+          -2.0,
+          132.0,
           2.0
         ],
         "targets": [
@@ -102,56 +119,19 @@
       }
     },
     {
-      "command": "solid.hole",
+      "command": "solid.box",
       "params": {
+        "length": 52.0,
+        "width": 74.0,
+        "height": 4.0,
+        "operation": "cut",
+        "corner": [
+          10.0,
+          40.0,
+          -1.0
+        ],
         "targets": [
           "Body1"
-        ],
-        "position": [
-          42.0,
-          126.0,
-          0.0
-        ],
-        "direction": [
-          0.0,
-          0.0,
-          1.0
-        ],
-        "diameter": 2.0
-      }
-    },
-    {
-      "command": "timeline.inspect",
-      "params": {
-        "feature": 7
-      }
-    },
-    {
-      "command": "solid.pattern.rectangular",
-      "params": {
-        "alignment": "right",
-        "reversed": false,
-        "count1": 3,
-        "spacing1": 10,
-        "dir1": [
-          1.0,
-          0.0,
-          0.0
-        ],
-        "count2": 3,
-        "spacing2": 10,
-        "dir2": [
-          0.0,
-          1.0,
-          0.0
-        ],
-        "alignment2": "right",
-        "reversed2": false,
-        "skip": [
-          5
-        ],
-        "features": [
-          "Hole1"
         ]
       }
     },
@@ -172,6 +152,40 @@
           1.0
         ],
         "diameter": 8.5
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 24.0,
+        "width": 2.0,
+        "height": 4.0,
+        "operation": "cut",
+        "corner": [
+          40.0,
+          135.0,
+          -1.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 2.0,
+        "width": 24.0,
+        "height": 4.0,
+        "operation": "cut",
+        "corner": [
+          51.0,
+          124.0,
+          -1.0
+        ],
+        "targets": [
+          "Body1"
+        ]
       }
     },
     {

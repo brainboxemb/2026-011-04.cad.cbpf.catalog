@@ -7,99 +7,151 @@
       "objects": [
         {
           "geometry": {
-            "type": "hole",
-            "source": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
               "geometry": {
-                "type": "body_pattern",
-                "source": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
                   "geometry": {
                     "type": "hole",
                     "source": {
                       "geometry": {
                         "type": "boolean",
-                        "operation": "join",
+                        "operation": "cut",
                         "left": {
                           "geometry": {
                             "type": "boolean",
                             "operation": "join",
                             "left": {
                               "geometry": {
-                                "type": "extrude",
-                                "source": {
-                                  "type": "sketch",
-                                  "name": "Gauge plate",
-                                  "plane": "XY",
-                                  "entities": [
-                                    {
-                                      "type": "contour",
-                                      "vertices": [
-                                        {
-                                          "point": [
-                                            -2,
-                                            32
-                                          ],
-                                          "name": "vertex1"
+                                "type": "boolean",
+                                "operation": "join",
+                                "left": {
+                                  "geometry": {
+                                    "type": "boolean",
+                                    "operation": "join",
+                                    "left": {
+                                      "geometry": {
+                                        "type": "extrude",
+                                        "source": {
+                                          "type": "sketch",
+                                          "name": "Gauge frame",
+                                          "plane": "XY",
+                                          "entities": [
+                                            {
+                                              "type": "contour",
+                                              "vertices": [
+                                                {
+                                                  "point": [
+                                                    -2,
+                                                    32
+                                                  ],
+                                                  "name": "vertex1"
+                                                },
+                                                {
+                                                  "point": [
+                                                    32,
+                                                    -2
+                                                  ],
+                                                  "name": "vertex2"
+                                                },
+                                                {
+                                                  "point": [
+                                                    72,
+                                                    -2
+                                                  ],
+                                                  "name": "vertex3"
+                                                },
+                                                {
+                                                  "point": [
+                                                    72,
+                                                    156
+                                                  ],
+                                                  "name": "vertex4"
+                                                },
+                                                {
+                                                  "point": [
+                                                    -2,
+                                                    156
+                                                  ],
+                                                  "name": "vertex5"
+                                                }
+                                              ],
+                                              "segments": [
+                                                {
+                                                  "type": "line",
+                                                  "name": "line1"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line2"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line3"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line4"
+                                                },
+                                                {
+                                                  "type": "line",
+                                                  "name": "line5"
+                                                }
+                                              ],
+                                              "position": [
+                                                0,
+                                                0
+                                              ]
+                                            }
+                                          ]
                                         },
-                                        {
-                                          "point": [
-                                            32,
-                                            -2
-                                          ],
-                                          "name": "vertex2"
-                                        },
-                                        {
-                                          "point": [
-                                            72,
-                                            -2
-                                          ],
-                                          "name": "vertex3"
-                                        },
-                                        {
-                                          "point": [
-                                            72,
-                                            156
-                                          ],
-                                          "name": "vertex4"
-                                        },
-                                        {
-                                          "point": [
-                                            -2,
-                                            156
-                                          ],
-                                          "name": "vertex5"
-                                        }
-                                      ],
-                                      "segments": [
-                                        {
-                                          "type": "line",
-                                          "name": "line1"
-                                        },
-                                        {
-                                          "type": "line",
-                                          "name": "line2"
-                                        },
-                                        {
-                                          "type": "line",
-                                          "name": "line3"
-                                        },
-                                        {
-                                          "type": "line",
-                                          "name": "line4"
-                                        },
-                                        {
-                                          "type": "line",
-                                          "name": "line5"
-                                        }
-                                      ],
+                                        "distance": 2,
+                                        "direction": null
+                                      },
                                       "position": [
-                                        0,
-                                        0
+                                        0.0,
+                                        0.0,
+                                        0.0
                                       ]
+                                    },
+                                    "right": {
+                                      "geometry": {
+                                        "type": "box",
+                                        "length": 2.0,
+                                        "width": 24.0,
+                                        "height": 8.0
+                                      },
+                                      "position": [
+                                        -1.0,
+                                        44.0,
+                                        2.0
+                                      ],
+                                      "anchor": "bottom"
                                     }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
                                   ]
                                 },
-                                "distance": 2,
-                                "direction": null
+                                "right": {
+                                  "geometry": {
+                                    "type": "box",
+                                    "length": 2.0,
+                                    "width": 24.0,
+                                    "height": 8.0
+                                  },
+                                  "position": [
+                                    -1.0,
+                                    144.0,
+                                    2.0
+                                  ],
+                                  "anchor": "bottom"
+                                }
                               },
                               "position": [
                                 0.0,
@@ -110,13 +162,13 @@
                             "right": {
                               "geometry": {
                                 "type": "box",
-                                "length": 2.0,
-                                "width": 124.0,
+                                "length": 40.0,
+                                "width": 2.0,
                                 "height": 8.0
                               },
                               "position": [
+                                52.0,
                                 -1.0,
-                                94.0,
                                 2.0
                               ],
                               "anchor": "bottom"
@@ -131,16 +183,15 @@
                         "right": {
                           "geometry": {
                             "type": "box",
-                            "length": 40.0,
-                            "width": 2.0,
-                            "height": 8.0
+                            "length": 52.0,
+                            "width": 74.0,
+                            "height": 4.0
                           },
                           "position": [
-                            52.0,
-                            -1.0,
-                            2.0
-                          ],
-                          "anchor": "bottom"
+                            36.0,
+                            77.0,
+                            1.0
+                          ]
                         }
                       },
                       "position": [
@@ -149,11 +200,11 @@
                         0.0
                       ]
                     },
-                    "diameter": 2.0,
+                    "diameter": 8.5,
                     "depth": "through_all",
                     "entry": [
-                      42.0,
-                      126.0,
+                      52.0,
+                      136.0,
                       0.0
                     ],
                     "direction": [
@@ -169,42 +220,19 @@
                     0.0
                   ]
                 },
-                "kind": "rectangular",
-                "counts": [
-                  3,
-                  3
-                ],
-                "spacing": [
-                  10,
-                  10
-                ],
-                "direction": [
-                  1.0,
-                  0.0,
-                  0.0
-                ],
-                "direction2": [
-                  0.0,
-                  1.0,
-                  0.0
-                ],
-                "angle": 360,
-                "alignment": [
-                  "start",
-                  "start"
-                ],
-                "reversed": [
-                  false,
-                  false
-                ],
-                "feature": null,
-                "source_step": 0,
-                "suppress": [
-                  [
-                    1,
-                    1
+                "right": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 24.0,
+                    "width": 2.0,
+                    "height": 4.0
+                  },
+                  "position": [
+                    52.0,
+                    136.0,
+                    1.0
                   ]
-                ]
+                }
               },
               "position": [
                 0.0,
@@ -212,19 +240,19 @@
                 0.0
               ]
             },
-            "diameter": 8.5,
-            "depth": "through_all",
-            "entry": [
-              52.0,
-              136.0,
-              0.0
-            ],
-            "direction": [
-              0.0,
-              0.0,
-              1.0
-            ],
-            "options": null
+            "right": {
+              "geometry": {
+                "type": "box",
+                "length": 2.0,
+                "width": 24.0,
+                "height": 4.0
+              },
+              "position": [
+                52.0,
+                136.0,
+                1.0
+              ]
+            }
           },
           "position": [
             0.0,

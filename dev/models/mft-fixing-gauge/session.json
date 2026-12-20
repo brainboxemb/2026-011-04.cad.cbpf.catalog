@@ -20,7 +20,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"5c1eaa977c7484cc29e988e90e8cba76-1\",\n  \"revision\": 1058854787995882\n}",
+            "text": "{\n  \"document_id\": \"0ba25b6ace9a6208dae3329139bddc38-1\",\n  \"revision\": 3869826543438029\n}",
             "type": "text"
           }
         ]
@@ -82,7 +82,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"5c1eaa977c7484cc29e988e90e8cba76-2\",\n  \"revision\": 1058854787995884\n}",
+            "text": "{\n  \"document_id\": \"0ba25b6ace9a6208dae3329139bddc38-2\",\n  \"revision\": 3869826543438031\n}",
             "type": "text"
           }
         ]
@@ -282,7 +282,7 @@
         "arguments": {
           "command": "sketch.create",
           "params": {
-            "name": "Gauge plate",
+            "name": "Gauge frame",
             "plane": "XY"
           }
         }
@@ -296,7 +296,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Gauge plate\",\n  \"projected\": null,\n  \"sketch\": 3,\n  \"sketching_view\": 1\n}",
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"Gauge frame\",\n  \"projected\": null,\n  \"sketch\": 3,\n  \"sketching_view\": 1\n}",
             "type": "text"
           }
         ]
@@ -415,7 +415,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 4,\n  \"ms\": 3.35718,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Body1\"\n  ],\n  \"feature\": 4,\n  \"ms\": 3.8672950000000004,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -433,7 +433,7 @@
           "command": "solid.box",
           "params": {
             "length": 2.0,
-            "width": 124.0,
+            "width": 24.0,
             "height": 8.0,
             "operation": "join",
             "corner": [
@@ -462,7 +462,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 5.916932,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 6.968806,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -473,6 +473,53 @@
     "request": {
       "jsonrpc": "2.0",
       "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 2.0,
+            "width": 24.0,
+            "height": 8.0,
+            "operation": "join",
+            "corner": [
+              -2.0,
+              132.0,
+              2.0
+            ],
+            "targets": [
+              "Body1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 7.814155999999999,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -504,12 +551,12 @@
   },
   {
     "response": {
-      "id": 16,
+      "id": 17,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 5.643413,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 8.459949,\n  \"name\": \"Box3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -519,121 +566,24 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 17,
+      "id": 18,
       "method": "tools/call",
       "params": {
         "name": "execute",
         "arguments": {
-          "command": "solid.hole",
+          "command": "solid.box",
           "params": {
+            "length": 52.0,
+            "width": 74.0,
+            "height": 4.0,
+            "operation": "cut",
+            "corner": [
+              10.0,
+              40.0,
+              -1.0
+            ],
             "targets": [
               "Body1"
-            ],
-            "position": [
-              42.0,
-              126.0,
-              0.0
-            ],
-            "direction": [
-              0.0,
-              0.0,
-              1.0
-            ],
-            "diameter": 2.0
-          }
-        }
-      }
-    }
-  },
-  {
-    "notification": {
-      "jsonrpc": "2.0",
-      "method": "notifications/resources/list_changed"
-    }
-  },
-  {
-    "response": {
-      "id": 17,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 13.899562000000001,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 18,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "timeline.inspect",
-          "params": {
-            "feature": 7
-          }
-        }
-      }
-    }
-  },
-  {
-    "notification": {
-      "jsonrpc": "2.0",
-      "method": "notifications/resources/list_changed"
-    }
-  },
-  {
-    "response": {
-      "id": 18,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"definition\": {\n    \"component\": 1,\n    \"diameter\": \"2\",\n    \"direction\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"hole\": {\n      \"type\": \"simple\"\n    },\n    \"participants\": [\n      \"Body1\"\n    ],\n    \"position\": [\n      42.0,\n      126.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [\n    {\n      \"expression\": \"2\",\n      \"label\": \"Diameter\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 19,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "solid.pattern.rectangular",
-          "params": {
-            "alignment": "right",
-            "reversed": false,
-            "count1": 3,
-            "spacing1": 10,
-            "dir1": [
-              1.0,
-              0.0,
-              0.0
-            ],
-            "count2": 3,
-            "spacing2": 10,
-            "dir2": [
-              0.0,
-              1.0,
-              0.0
-            ],
-            "alignment2": "right",
-            "reversed2": false,
-            "skip": [
-              5
-            ],
-            "features": [
-              "Hole1"
             ]
           }
         }
@@ -641,13 +591,19 @@
     }
   },
   {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
     "response": {
-      "id": 19,
+      "id": 18,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 60.238155,\n  \"name\": \"RectangularPattern1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 14.113591999999999,\n  \"name\": \"Box4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -657,7 +613,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 20,
+      "id": 19,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -691,12 +647,59 @@
   },
   {
     "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 21.078995,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 24.0,
+            "width": 2.0,
+            "height": 4.0,
+            "operation": "cut",
+            "corner": [
+              40.0,
+              135.0,
+              -1.0
+            ],
+            "targets": [
+              "Body1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
       "id": 20,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 16.249896,\n  \"name\": \"Hole2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 18.025254,\n  \"name\": \"Box5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -707,6 +710,53 @@
     "request": {
       "jsonrpc": "2.0",
       "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 2.0,
+            "width": 24.0,
+            "height": 4.0,
+            "operation": "cut",
+            "corner": [
+              51.0,
+              124.0,
+              -1.0
+            ],
+            "targets": [
+              "Body1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Body1\"\n  ],\n  \"changed_bodies\": [\n    \"Body1\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 11,\n  \"ms\": 26.554415000000002,\n  \"name\": \"Box6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -730,7 +780,7 @@
   },
   {
     "response": {
-      "id": 21,
+      "id": 22,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -745,7 +795,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 22,
+      "id": 23,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -760,7 +810,7 @@
   },
   {
     "response": {
-      "id": 22,
+      "id": 23,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -775,7 +825,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 23,
+      "id": 24,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -787,12 +837,12 @@
   },
   {
     "response": {
-      "id": 23,
+      "id": 24,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          72.0,\n          156.0,\n          10.0\n        ],\n        \"min\": [\n          -2.0,\n          -2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 22,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 24688.244482931597\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 24688.244482931597\n  }\n}",
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          72.0,\n          156.0,\n          10.0\n        ],\n        \"min\": [\n          -2.0,\n          -2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 37,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 15701.877197850708\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 15701.877197850708\n  }\n}",
             "type": "text"
           }
         ]
@@ -802,7 +852,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 24,
+      "id": 25,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -815,12 +865,12 @@
   },
   {
     "response": {
-      "id": 24,
+      "id": 25,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 61933,\n  \"name\": \"model\",\n  \"path\": \"/output/models/mft-fixing-gauge/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 83240,\n  \"name\": \"model\",\n  \"path\": \"/output/models/mft-fixing-gauge/model.sc\"\n}",
             "type": "text"
           }
         ]

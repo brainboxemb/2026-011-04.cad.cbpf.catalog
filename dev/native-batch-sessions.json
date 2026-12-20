@@ -5,34 +5,12 @@
     {
       "worker": 1,
       "variants": [
-        "simple-mft-assembly"
+        "mft-fixing-gauge"
       ],
-      "estimated_seconds": 59.767,
+      "estimated_seconds": 1.0,
       "returncode": 0,
-      "python_pid": 9,
-      "elapsed_seconds": 51.528293214,
-      "process_starts": [
-        {
-          "role": "build",
-          "pid": 32
-        },
-        {
-          "role": "verify",
-          "pid": 396
-        }
-      ]
-    },
-    {
-      "worker": 2,
-      "variants": [
-        "mft-fixing-gauge",
-        "mft-fixing-gauge-right",
-        "simple-mft"
-      ],
-      "estimated_seconds": 10.028,
-      "returncode": 0,
-      "python_pid": 12,
-      "elapsed_seconds": 11.744759068999997,
+      "python_pid": 10,
+      "elapsed_seconds": 1.5725576230000016,
       "process_starts": [
         {
           "role": "build",
@@ -40,28 +18,27 @@
         },
         {
           "role": "verify",
-          "pid": 45
+          "pid": 69
         }
       ]
     },
     {
-      "worker": 3,
+      "worker": 2,
       "variants": [
-        "mft-work-surface-assembly",
-        "mft-worktop-805"
+        "mft-fixing-gauge-right"
       ],
-      "estimated_seconds": 10.134,
+      "estimated_seconds": 1.0,
       "returncode": 0,
-      "python_pid": 13,
-      "elapsed_seconds": 14.21504809000001,
+      "python_pid": 11,
+      "elapsed_seconds": 1.531319585999995,
       "process_starts": [
         {
           "role": "build",
-          "pid": 34
+          "pid": 12
         },
         {
           "role": "verify",
-          "pid": 170
+          "pid": 58
         }
       ]
     }
@@ -69,120 +46,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 32,
-      "startup_seconds": 0.005640003999985765,
-      "initialization": [
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-              "protocolVersion": "2025-06-18",
-              "capabilities": {},
-              "clientInfo": {
-                "name": "forge-dev",
-                "version": "0.1.0"
-              }
-            }
-          }
-        },
-        {
-          "response": {
-            "id": 1,
-            "jsonrpc": "2.0",
-            "result": {
-              "capabilities": {
-                "completions": {},
-                "prompts": {
-                  "listChanged": false
-                },
-                "resources": {
-                  "listChanged": true,
-                  "subscribe": true
-                },
-                "tools": {
-                  "listChanged": false
-                }
-              },
-              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-              "protocolVersion": "2025-06-18",
-              "serverInfo": {
-                "name": "solidcraft",
-                "title": "SolidCraft",
-                "version": "0.61.0"
-              }
-            }
-          }
-        },
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "method": "notifications/initialized"
-          }
-        }
-      ]
-    },
-    {
-      "role": "verify",
-      "pid": 396,
-      "startup_seconds": 0.004951150000010784,
-      "initialization": [
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-              "protocolVersion": "2025-06-18",
-              "capabilities": {},
-              "clientInfo": {
-                "name": "forge-dev",
-                "version": "0.1.0"
-              }
-            }
-          }
-        },
-        {
-          "response": {
-            "id": 1,
-            "jsonrpc": "2.0",
-            "result": {
-              "capabilities": {
-                "completions": {},
-                "prompts": {
-                  "listChanged": false
-                },
-                "resources": {
-                  "listChanged": true,
-                  "subscribe": true
-                },
-                "tools": {
-                  "listChanged": false
-                }
-              },
-              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-              "protocolVersion": "2025-06-18",
-              "serverInfo": {
-                "name": "solidcraft",
-                "title": "SolidCraft",
-                "version": "0.61.0"
-              }
-            }
-          }
-        },
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "method": "notifications/initialized"
-          }
-        }
-      ]
-    },
-    {
-      "role": "build",
       "pid": 14,
-      "startup_seconds": 0.0053954219999923225,
+      "startup_seconds": 0.006161243999997623,
       "initialization": [
         {
           "request": {
@@ -237,8 +102,8 @@
     },
     {
       "role": "verify",
-      "pid": 45,
-      "startup_seconds": 0.0049646840000150405,
+      "pid": 69,
+      "startup_seconds": 0.009630436999998437,
       "initialization": [
         {
           "request": {
@@ -293,8 +158,8 @@
     },
     {
       "role": "build",
-      "pid": 34,
-      "startup_seconds": 0.005906602000010253,
+      "pid": 12,
+      "startup_seconds": 0.006763313000000437,
       "initialization": [
         {
           "request": {
@@ -349,8 +214,8 @@
     },
     {
       "role": "verify",
-      "pid": 170,
-      "startup_seconds": 0.005878993999999693,
+      "pid": 58,
+      "startup_seconds": 0.006398971999999503,
       "initialization": [
         {
           "request": {
@@ -407,363 +272,37 @@
   "models": [
     {
       "source": "/workspace/models/components/mft_fixing_gauge/cbpf/model.py",
-      "document_id": "5c1eaa977c7484cc29e988e90e8cba76-2",
-      "elapsed_seconds": 1.240178472999986,
+      "document_id": "0ba25b6ace9a6208dae3329139bddc38-2",
+      "elapsed_seconds": 1.4649499460000044,
       "id": "mft-fixing-gauge"
     },
     {
       "source": "/workspace/models/components/mft_fixing_gauge/cbpf/variants/right.py",
-      "document_id": "5c1eaa977c7484cc29e988e90e8cba76-3",
-      "elapsed_seconds": 0.874279740999981,
+      "document_id": "941b676b78e94e1d6aadb9a7955b4236-2",
+      "elapsed_seconds": 1.4238224870000025,
       "id": "mft-fixing-gauge-right"
-    },
-    {
-      "source": "/workspace/models/components/simple_mft/cbpf/model.py",
-      "document_id": "5c1eaa977c7484cc29e988e90e8cba76-4",
-      "elapsed_seconds": 9.496724752999995,
-      "id": "simple-mft"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/work_surface.py",
-      "document_id": "f323d1939634326828f5b7e52cdd5486-2",
-      "elapsed_seconds": 6.851538126000008,
-      "id": "mft-work-surface-assembly"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/worktop.py",
-      "document_id": "f323d1939634326828f5b7e52cdd5486-3",
-      "elapsed_seconds": 7.216995552999975,
-      "id": "mft-worktop-805"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/model.py",
-      "document_id": "6c2f4f10bae95278f6f217127418c40f-2",
-      "elapsed_seconds": 51.20069415999998,
-      "id": "simple-mft-assembly"
     }
   ],
   "snapshot_cli_invocations": [],
   "native_snapshots": [
     {
-      "path": "/output/models/simple-mft-assembly/model.png",
-      "camera": {
-        "distance": 1250,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          90,
-          0,
-          0
-        ],
-        "yaw": -0.65
-      },
-      "bytes": 241707,
-      "git_blob": "4d4e95f5d736c49499a3d70f2107fe1883e26860",
-      "sha256": "b25fae7e5e006ceee1c2138d04a350fa82e0cca832822d7aa1016a2ed19062ab",
-      "elapsed_seconds": 0.47480099399999176
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/exploded.png",
-      "camera": {
-        "distance": 2050,
-        "fov": 0,
-        "pitch": 0.35,
-        "target": [
-          40,
-          0,
-          150
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 177235,
-      "git_blob": "dbcee7ecee31b4d217cb324fff40fb60163e9569",
-      "sha256": "46081a2319a6d288b123da5be394c7af69431173da9531038ce8f86e68ea5a5e",
-      "elapsed_seconds": 0.22065695899999582,
-      "exploded_view": "Assembly review",
-      "view_id": 220,
-      "assembled_restored": true
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/support-rails-top.png",
-      "camera": {
-        "distance": 1250,
-        "fov": 0,
-        "pitch": 1.5,
-        "target": [
-          97.5,
-          0,
-          0
-        ],
-        "yaw": 0
-      },
-      "bytes": 99898,
-      "git_blob": "fe8d4328df8869c6ff5594c89dd0d807c4bc7802",
-      "sha256": "3fb187447fdb4e6242b2f475f5c90b709ef570ab4f3f99a4649f41f1741cbd57",
-      "elapsed_seconds": 0.3344753330000003
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/support-rails-right.png",
-      "camera": {
-        "distance": 720,
-        "fov": 0,
-        "pitch": 0,
-        "target": [
-          500,
-          0,
-          -5
-        ],
-        "yaw": 1.5708
-      },
-      "bytes": 44747,
-      "git_blob": "3fb63ae910965e1775b1f7c762153ff4347efc79",
-      "sha256": "98291ebbb9174b4cd0777f1683c29a009db21737374fc024ce637f43bfa157bd",
-      "elapsed_seconds": 0.1702257970000005
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/support-corners-underneath.png",
-      "camera": {
-        "distance": 750,
-        "fov": 0,
-        "pitch": -0.55,
-        "target": [
-          -350,
-          0,
-          -13.5
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 199152,
-      "git_blob": "d875117168a59a7d25da93f8dc610b83a5b6ce0f",
-      "sha256": "14462b250743d9934f35552eea75320a518b296011f95657c8d233cde1f15c22",
-      "elapsed_seconds": 0.46035682100000486
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/seam-supports-underneath.png",
-      "camera": {
-        "distance": 750,
-        "fov": 0,
-        "pitch": -0.65,
-        "target": [
-          402.5,
-          0,
-          -15
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 269207,
-      "git_blob": "20cbfd66cff2d7e006521bdafe5db3ab1966f341",
-      "sha256": "bd923249a9a5444d0d6ebedced864ba65969697439266b223ef7a3e673981caa",
-      "elapsed_seconds": 0.9502987129999951
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/left-rail-joint.png",
-      "camera": {
-        "distance": 260,
-        "fov": 0,
-        "pitch": 0,
-        "target": [
-          -393,
-          0,
-          -13.5
-        ],
-        "yaw": 1.5708
-      },
-      "bytes": 46489,
-      "git_blob": "b555ba4bd2834a531106bf277b447f51c91701a8",
-      "sha256": "3289233c2c97807281fb80ab6a9dd22cd675763e7c2106be29d682a5f889202c",
-      "elapsed_seconds": 0.34076008400001
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/left-rail-joint-inside.png",
-      "camera": {
-        "distance": 180,
-        "fov": 0,
-        "pitch": -0.5,
-        "target": [
-          -382,
-          0,
-          -16.5
-        ],
-        "yaw": -1.5708
-      },
-      "bytes": 50797,
-      "git_blob": "e4306224e1a7d728bafbf2ad30a838b77405c2fa",
-      "sha256": "6967a8f325a2ec7f882774bc6ceced601d60df4877aeec6324b855749d5c8140",
-      "elapsed_seconds": 0.3651448840000171
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/left-rail-coupler-exploded.png",
-      "camera": {
-        "distance": 180,
-        "fov": 0,
-        "pitch": 0.3,
-        "target": [
-          -631,
-          0,
-          -66.5
-        ],
-        "yaw": 1.2
-      },
-      "bytes": 91690,
-      "git_blob": "598cd794dd2270996550bfbcad2597eda2e356af",
-      "sha256": "fc1330becd479cf58cc596bc08e700572f91c48734480d8d56eee9de7674bb29",
-      "elapsed_seconds": 0.19961604700000635,
-      "exploded_view": "Assembly review",
-      "view_id": 220,
-      "assembled_restored": true
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/rear-detail.png",
-      "camera": {
-        "distance": 220,
-        "fov": 0,
-        "pitch": 0.4,
-        "target": [
-          380,
-          290,
-          30
-        ],
-        "yaw": 2.35
-      },
-      "bytes": 273203,
-      "git_blob": "c963a8f0999ccd813720a9bd612b60b53cf3f555",
-      "sha256": "9a4ef737d2bfec6a2460470e1bd3cc9aeb85df48bcc182f1325ab8e4fe9fa23b",
-      "elapsed_seconds": 1.3784528070000022
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/guide-detail.png",
-      "camera": {
-        "distance": 440,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          435,
-          295,
-          23
-        ],
-        "yaw": 2.35
-      },
-      "bytes": 291313,
-      "git_blob": "04df52575f19610d85283c78de127cc88dc1e760",
-      "sha256": "a0b8b7021dff8e8e698b644abb575bbcd15b9908f326e4d6c52f0ebacad05f3c",
-      "elapsed_seconds": 0.9674381240000116
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/front-guide-detail.png",
-      "camera": {
-        "distance": 220,
-        "fov": 0,
-        "pitch": 0.18,
-        "target": [
-          435,
-          -295,
-          17
-        ],
-        "yaw": 0.79
-      },
-      "bytes": 286330,
-      "git_blob": "71a634d51bd20ba8211e627a1bff797d1532d6a3",
-      "sha256": "8a3cfa6593769231a057a36fea4d7c36fa7644f9a1c364d8638a54d769eebacc",
-      "elapsed_seconds": 1.0153396339999858
-    },
-    {
       "path": "/output/models/mft-fixing-gauge/model.png",
       "camera": null,
-      "bytes": 57275,
-      "git_blob": "eb8d194f5dd35380490bca711acc6c1377e034cf",
-      "sha256": "7f8c56183db77f98a7873c441b649091914d39fd976f2894820b7b91b57fec73",
-      "elapsed_seconds": 0.14610619600000518
+      "bytes": 67832,
+      "git_blob": "9e1d7275e743afce0b7732d08273344a55c6af28",
+      "sha256": "d8bdafc0f3bcca418b80fa93c0b9c63ad2121cc0da3938c267a9cfbda3f5fd74",
+      "elapsed_seconds": 0.1594311870000027
     },
     {
       "path": "/output/models/mft-fixing-gauge-right/model.png",
       "camera": null,
-      "bytes": 51601,
-      "git_blob": "adf9bfa81c81ad58b3b91b801c1c2026328ce7a9",
-      "sha256": "50f0f0d185708254bd6cc1bd6c91ac91e34b347724307b356ddb0a736e4fbd53",
-      "elapsed_seconds": 0.1921132020000016
-    },
-    {
-      "path": "/output/models/simple-mft/model.png",
-      "camera": null,
-      "bytes": 75887,
-      "git_blob": "09f876305e618dc1f200502ad7e236d43061e743",
-      "sha256": "f46fbcee6b831ce2aff8adefed0b4b26f7fe8be1e3e272e647c22689b5459f67",
-      "elapsed_seconds": 0.22549188599998615
-    },
-    {
-      "path": "/output/models/simple-mft/underside.png",
-      "camera": {
-        "distance": 1288,
-        "fov": 0,
-        "pitch": -1.5,
-        "target": [
-          0,
-          0,
-          0
-        ],
-        "yaw": 0
-      },
-      "bytes": 79429,
-      "git_blob": "3e6d962d3fd3409553a7fc1ab8877b0ff0b3a267",
-      "sha256": "91eecf6eaa327b6fdcd72541465043b160ced15101483688e0fe9fc0412257db",
-      "elapsed_seconds": 0.2255721600000129
-    },
-    {
-      "path": "/output/models/mft-work-surface-assembly/model.png",
-      "camera": {
-        "distance": 1250,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          97.5,
-          0,
-          9
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 95960,
-      "git_blob": "cccfafd75fb5a6aff8f23aeb3d7e885bd6c142d7",
-      "sha256": "8e6b06545f65b82a60c1eceed53122bc7792bb0bb77b8a4fdc72a801ac7b211c",
-      "elapsed_seconds": 0.2346118659999945
-    },
-    {
-      "path": "/output/models/mft-worktop-805/model.png",
-      "camera": {
-        "distance": 1288,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          0,
-          0,
-          9
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 83722,
-      "git_blob": "d83392b3b26a3f724d529b7dde2ab345023ea3cf",
-      "sha256": "cc6f8e47d66302234df8d9b838d3712938fbf0d31306d1a95b22ea9634bd5d6b",
-      "elapsed_seconds": 0.2067699110000092
-    },
-    {
-      "path": "/output/models/mft-worktop-805/underside.png",
-      "camera": {
-        "distance": 1288,
-        "fov": 0,
-        "pitch": -1.5,
-        "target": [
-          0,
-          0,
-          0
-        ],
-        "yaw": 0
-      },
-      "bytes": 79429,
-      "git_blob": "3e6d962d3fd3409553a7fc1ab8877b0ff0b3a267",
-      "sha256": "91eecf6eaa327b6fdcd72541465043b160ced15101483688e0fe9fc0412257db",
-      "elapsed_seconds": 0.21681063500000164
+      "bytes": 64920,
+      "git_blob": "66a75bb51657f0629bbf2e26c7a7ffc07fd2fd71",
+      "sha256": "5cd193d9fe90bb38320634fb671e1d38b40810e0895cb2fa31614c99a48e2221",
+      "elapsed_seconds": 0.15620147500000314
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 51.81037737099999,
+  "elapsed_seconds": 1.8426967449999978,
   "worker_errors": []
 }
