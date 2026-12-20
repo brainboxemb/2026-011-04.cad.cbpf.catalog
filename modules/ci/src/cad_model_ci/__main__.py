@@ -19,7 +19,6 @@ from .promotion import (retain_dev_qualification, retain_full_dev_candidate, ret
                         reusable_dev_qualification, reusable_main_output,
                         reusable_promotion, write_receipt)
 from .runner import execute
-from .workflow_evidence import mark_review_reuse, record_selection
 from .review_reuse import reuse_review
 from .selection import (changed_selection, model_selection, report_only_selection,
                         reviewed_target_selection, verification_mode)
@@ -272,13 +271,15 @@ def main(argv=None) -> None:
         print(json.dumps(evidence, indent=2), flush=True)
 
     namespace = _output_namespace(project, branch, selection)
-    record_selection(repo, initial, selection, selected_modules, selected_models,
-                     namespace=namespace, qualification=args.qualification,
-                     reason=selection.reason or (reason if args.qualification else None),
-                     baseline=baseline if args.qualification else selection.baseline_sha)
+    if selection.reason:
+        print(f"Selection reason: {selection.reason}", flush=True)
+    if selection.request_source_sha:
+        print(f"Accepted request: PR #{selection.review_pr}, {selection.request_source_sha}",
+              flush=True)
+    if selection.baseline_sha:
+        print(f"Selection baseline: {selection.baseline_sha}", flush=True)
     if not args.qualification and namespace == "test" and reuse_review(
             repo, project, branch, selection, modules, models, selected_models):
-        mark_review_reuse(repo)
         return
     output = project.output_root / namespace if "build" in selection.tasks and selected_models else "none"
     print(f"Tasks: {', '.join(selection.tasks)}; output: {output}", flush=True)

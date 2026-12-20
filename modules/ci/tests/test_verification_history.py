@@ -1,6 +1,5 @@
 """History reports distinguish observed attempts from full qualification."""
 import json
-import base64
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -10,7 +9,7 @@ from unittest.mock import patch
 
 from cad_model_build.plan import plan_digest
 from cad_model_ci.verification_history import (
-    artifact_names, attempt_audit, collect_records, currency, independent_selection_matches,
+    artifact_names, collect_records, currency, independent_selection_matches,
     latest_records, read_attempt, render, relevant_change, retrieve, retrieve_runs, run_identity,
 )
 
@@ -147,38 +146,6 @@ class VerificationHistoryTests(unittest.TestCase):
         provenance = report.split("## Run provenance")[1]
         self.assertEqual(provenance.count("/actions/runs/10/attempts/1"), 1)
         self.assertIn("unknown", provenance)
-
-    def test_audit_history_keeps_no_build_and_expired_attempts(self):
-        variant = SimpleNamespace(id="plate", qualification_only=False)
-        owner = SimpleNamespace(id="plate", process=True, variants=(variant,))
-        record = attempt_audit(run(10, conclusion="cancelled"), ("permanent", "dev", SHA))
-        report = render(self.root, [owner], [], SHA, REPO, "dev", 1, [], audits=[record])
-        self.assertIn("CI attempt configuration history", report)
-        self.assertIn(f"/blob/{SHA}/build.yml", report)
-        self.assertIn(f"/blob/{SHA}/ci.yml", report)
-        self.assertIn("capture unavailable", report)
-        self.assertIn("selection not recorded", report)
-        self.assertIn("cancelled", report)
-
-    def test_durable_attempt_survives_expired_actions_artifact(self):
-        from cad_model_ci.verification_history import durable_attempt
-        identity = ("permanent", "dev", SHA)
-        raw = b"targets: [plate]\\n"
-        import hashlib
-        blob = hashlib.sha1(f"blob {len(raw)}".encode() + bytes(1) + raw).hexdigest()
-        capture = {"schema": 1, "run_id": "10", "run_attempt": "1",
-                   "source_sha": SHA, "source_ref": "dev",
-                   "config": {"build.yml": {"source_sha": SHA, "blob_sha": blob,
-                              "encoding": "utf-8", "content": raw.decode()}, "ci.yml": None},
-                   "selection": {"effective_targets": ["plate"], "requested_targets": ["plate"]}}
-        data = {"schema": 1, "run_id": 10, "attempt": 1, "source_sha": SHA,
-                "source_ref": "dev", "conclusion": "success", "capture": capture, "plan": None}
-        response = {"content": base64.b64encode(json.dumps(data).encode()).decode()}
-        with patch("cad_model_ci.verification_history._json", return_value=response):
-            record = durable_attempt(run(10), identity, "api", "token")
-        self.assertEqual(record["selection"]["effective_targets"], ["plate"])
-        self.assertEqual(record["archive_path"], "ci-history/10/1.json")
-        self.assertIsNone(record["planned_targets"])
 
     def test_wrong_plan_digest_is_rejected(self):
         self.build()

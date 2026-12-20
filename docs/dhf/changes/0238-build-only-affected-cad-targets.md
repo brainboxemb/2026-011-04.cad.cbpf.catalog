@@ -144,22 +144,11 @@ The reviewed target list is an engineering decision, not an automatically proven
 
 R4. Keep Build `publish.py:_merge_plan` and `_update_scope`. They already merge and copy individual target IDs. Update only the rebuilt targets and retain unchanged files and their original source IDs. If a necessary unchanged output is missing, reject the partial publication or build the missing target. Keep the complete active inventory and current promotion requirements.
 
-## 6. Change 5 — Record the configuration of every CI attempt
+## 6. R5 — CI evidence in the engineering review (reporting only)
 
-R5. Every catalog CI run and rerun must identify the configuration it actually used, including failed, cancelled and no-build attempts where available. Updating `build.yml` for the next design iteration must not change the history of earlier attempts.
+The author must document every CI run and rerun in the step or PR delivery review, with the reason for the run, exact revision and configuration, requested and executed targets, verification, actual durations, result and reason for any retry or configuration change. Include failed, cancelled, superseded and software-only runs. The review must reproduce each distinct `build.yml` and link to the exact `ci.yml` and relevant model-local configuration.
 
-Use the existing CI evidence and history mechanism. Extend `cad_model_ci.workflow_evidence` and `cad_model_ci.verification_history` rather than introducing another history service or workflow. The existing history already identifies run attempts, source revisions, toolchain and plan digests, but it does not explicitly show the work request for each attempt.
-
-For each attempt, retain or identify:
-
-- Workflow name, run ID, attempt number, branch, exact executed source SHA, and result.
-- The complete original `build.yml` and `ci.yml` at their exact Git revisions, with immutable Git links and blob identities. For a permanent DEV run using a reviewed request, also identify the accepted PR head SHA and its original `build.yml`. Record whether a request was applied, ignored or absent.
-- The effective selection after validation: modules, models, targets, tasks, verification profiles, output scope, and any automatic fallback or required generated inputs. Record why a fallback occurred.
-- The resulting build plan identity and the actual target results, when available. Keep requested, planned and executed targets distinct.
-
-Commit-based configuration evidence must remain traceable after a work branch is retired or an Actions artifact expires. Do not rely on the current branch tip. The existing trusted MAIN Pages publication workflow receives the completed CI event and writes a data-only, immutable `ci-history/<run-id>/<attempt>.json` record to the generated `build` branch. This extends the existing writer rather than adding a workflow or service. It verifies artifact identity and digest, reads only bounded JSON, and refuses replacement of an existing attempt record. No candidate code executes with write permissions. The verification history reader uses that record if the original Actions artifacts expire. The archive does not constitute a promotion receipt. Keep the resolved selection in the existing attempt-specific evidence, and ensure the audit history retains or references durable evidence of that selection. Report missing evidence explicitly; never substitute a newer configuration or infer a completed build from a request. Capture the request before execution so that ordinary failures are auditable; a cancelled attempt that never reached checkout or selection must be marked as such.
-
-Example: the first MFT attempt records `targets: [simple-mft]`. The later integration attempt records all six targets. Both configurations remain independently accessible through their own run and attempt entries.
+Use the existing CI logs, Git revisions and artifacts as evidence. Record unavailable evidence explicitly. The review is the retained engineering record. No change to CI evidence retention, no new archive, no new workflow and no change to MAIN publication is required. Follow the [existing delivery review standard](../../../.agents/skills/change-report-authoring/SKILL.md#7-final-engineering-review).
 
 ## 7. Acceptance tests
 
@@ -172,7 +161,7 @@ Example: the first MFT attempt records `targets: [simple-mft]`. The later integr
 | T5 (R4) | The 19 unselected MFT assembly outputs remain byte-identical with their original build provenance. Missing required output cannot pass publication. |
 | T6 (R1–R5) | Existing CI, Build, promotion and publication tests pass. Root toolchain changes still select the complete catalog. MAIN and EXP behaviour is unchanged. |
 | T7 | Run the MFT use case and record actual executed targets and timings. Expect one initial design target and six integration targets, provided the reviewed scope and permanent baseline conditions hold. |
-| T8 (R5) | Run the one-target request, change `build.yml`, then run the six-target request. History identifies both original configurations and effective selections independently, including a failed attempt and a rerun. A DEV reuse or fallback identifies the actual request origin and selection reason. A retired branch or expired artifact must not cause history to show the current configuration; missing execution evidence is explicitly marked. |
+| T8 (R5) | Review the delivery report against every actual CI run and attempt. Check that the one-target and six-target configurations are distinct, and that failures, retries, actual target results, timings and DEV selection reasons are explained. No new runtime or archive test is required for reporting. |
 
 Before T2, review the actual PR #637 source and verification changes to confirm the six-target list. This is a review of one change, not a new configuration requirement for every model.
 
@@ -180,24 +169,12 @@ Before T2, review the actual PR #637 source and verification changes to confirm 
 
 1. Implement Changes 1 and 2, then test explicit target selection.
 2. Implement Change 3 using the existing accepted-source and history checks.
-3. Implement and test Change 5 using the existing evidence and history facilities.
+3. Collect the existing CI evidence for the delivery review (R5).
 4. Test the existing incremental publisher. Run the MFT example first with only `simple-mft`; after success, update the branch-local `build.yml` to the reviewed six-target request and verify it.
 5. Update the CI manual and integrate through /merge.
 
 If the exact accepted scope cannot be proved, retain existing owner selection. Revert the bounded code change if selection or publication fails. No new service, dependency graph, model registry, verification profile, or model configuration fields.
 
-## 9. Candidate verification evidence
+## 9. Delivery status
 
-Draft [PR #638](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/638) implements R1–R5. No DEV or MAIN merge has been performed.
-
-| Check | Evidence | Result |
-| --- | --- | --- |
-| Initial software candidate | [50624128895](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50624128895) | One runner mock expected the old call signature. Corrected; no test gate relaxed. |
-| Target selection, conservative merge proof, retained outputs and audit capture | [50625392365](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50625392365) | 360 Build, 262 CI, 147 Pages tests; 4 existing skips. |
-| Focused real CAD request on existing DEV MFT geometry | [50625628587](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50625628587) | Exactly one resolved target, `simple-mft`; full verification passed, CAD 5.12 s, total build pipeline 20.84 s. TEST render passed. Downloaded verification artifact independently inspected: exact original root configuration, run/attempt, effective list and one-row plan all present. |
-| Durable archive writer and history fallback | [50626235608](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50626235608) | 360 Build, 263 CI, 151 Pages tests; 4 existing skips. Archive identity/digest, immutable write, missing capture and expiry recovery exercised in tests. |
-| Final full infrastructure candidate | Exact final head | Full software and catalog verification requested; record actual result before integration. |
-
-The focused CAD result tests the mechanism, not the new underside fixing geometry in PR #637. That PR adds the two fit-gauge variants and updates the worktop, work-surface and final assembly contracts. Inspection confirms the six named target IDs exist in that PR. The six-target live test and permanent DEV reuse remain to be demonstrated on the accepted infrastructure and actual model changes; 19 unselected assembly outputs must retain their bytes and provenance. The existing 25-target baseline was 129.11 s and is not directly comparable to the single-target smoke test.
-
-The durable archive was added to the existing trusted MAIN writer outside the CI critical path. Its live activation and concurrent publication behaviour require acceptance on MAIN; unit tests do not establish that it has already archived production attempts. The original Actions artifacts remain available in the meantime.
+Draft [PR #638](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/638) contains the implementation. Candidate results and run-by-run evidence are recorded in the PR and will be consolidated in the existing delivery review after permanent checks. The reporting clarification removes the previously proposed archival code and MAIN publication changes. No DEV or MAIN merge has been performed.
