@@ -8,7 +8,8 @@ import os
 import re
 
 from .config import BuildSelection, ConfigError, full_selection
-from cad_model_build.config import ModelConfig
+from cad_model_build.config import BuildConfigError, ModelConfig
+from cad_model_build.plan import resolve_targets
 from cad_model_build.input_changes import InputChange, is_change_report, is_model_presentation
 
 from .items import PythonModule
@@ -164,6 +165,12 @@ def model_selection(project, branch, selection, models, *, qualification=False):
     target = os.environ.get("GITHUB_BASE_REF", "").strip()
     if not qualification and project.experimental_branch in (branch, target):
         return selection
+    if selection.targets is not None:
+        try:
+            owners, targets = resolve_targets(models, selection.targets)
+        except BuildConfigError as exc:
+            raise ConfigError(str(exc)) from exc
+        return replace(selection, models=owners, targets=targets)
     if (not qualification and project.forge.snapshot
             and branch not in permanent
             and target in ("", project.development_branch)

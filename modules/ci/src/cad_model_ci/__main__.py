@@ -86,6 +86,7 @@ def _selection(repo, project, branch, modules, models):
     selection = load_build(repo, experimental if experimental_work else branch)
     if experimental_work:
         if (selection is None or selection.modules is None or selection.models is None
+                or selection.targets is not None
                 or selection.output_scope is not None):
             raise ValueError("EXP requires explicit module/model selection and no rolling TEST request")
         if ("test" in selection.tasks) != bool(selection.modules):
@@ -264,6 +265,8 @@ def main(argv=None) -> None:
                                 if "test" in selection.tasks and selected_modules else "none"), flush=True)
     print("Model owners: " + (", ".join(item.id for item in selected_models)
                               if "build" in selection.tasks and selected_models else "none"), flush=True)
+    if selection.targets is not None:
+        print("CAD targets: " + ", ".join(selection.targets), flush=True)
     print("Model verification: " + (selection.verification
                                     if "build" in selection.tasks and selected_models else "not run"), flush=True)
     execute(
