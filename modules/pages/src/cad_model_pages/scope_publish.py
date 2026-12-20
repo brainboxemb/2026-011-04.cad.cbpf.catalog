@@ -10,13 +10,12 @@ import subprocess
 import tempfile
 from time import monotonic, sleep
 
-from .build import require_clean_input
+from .history import SourceInputError, require_clean_input
 from .scope_archive import unpack
 from .scope_auth import AuthorizationError, PERMANENT, PAGES, bind_manifest, resolve_run
 from .scope_git import publish_scope
 from .scope_lifecycle import sync_test_index
 from .scope_package import verify_package
-from .verify import PagesVerificationError
 
 
 def _api(path, *, output=None):
@@ -41,7 +40,7 @@ def _require_trusted_checkout(repository: str, repo: Path):
     try:
         require_clean_input(repo, sha, "ci.yml", "site", "modules/pages",
                             ".github/workflows/pages-publish.yml")
-    except PagesVerificationError as exc:
+    except SourceInputError as exc:
         raise AuthorizationError(str(exc)) from exc
     ref = subprocess.check_output(
         ["git", "ls-remote", "--heads", f"https://github.com/{repository}", "refs/heads/main"],

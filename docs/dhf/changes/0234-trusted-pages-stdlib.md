@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Corrective change, proposed |
+| Status | Implemented; exact candidate acceptance pending |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Repair actual MAIN publication failure before further simplification |
@@ -57,3 +57,7 @@ Do not install PyYAML in the write job merely to mask the dependency. Do not cha
 
 - [ ] Exact candidate and permanent acceptance.
 - [ ] Live MAIN writer proof and current receipt.
+
+## Implementation checkpoint
+
+The existing clean-input implementation moved to the standard-library history module. The renderer translates its error to the existing Pages verification error, and the trusted writer translates it to an authorization error. The writer no longer imports the renderer or YAML modules. The new isolated-interpreter test starts the actual writer CLI with the site module disabled. No workflow changes.
