@@ -237,3 +237,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0233](0233-direct-pages-dispatch.md) | Dispatch Pages directly from the accepted source branch |
 | [0234](0234-trusted-pages-stdlib.md) | Keep the trusted Pages writer independent of renderer dependencies |
 | [0235](0235-single-pages-pr-render.md) | Render one Pages candidate per pull request |
+| [0236](0236-refresh-scheduling-weights.md) | Refresh measured CAD scheduling weights |
