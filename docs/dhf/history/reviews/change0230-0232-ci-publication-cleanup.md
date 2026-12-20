@@ -2140,3 +2140,199 @@ Direct RPC timings cover catalog-issued SolidCraft calls only. Individual comman
 
 CPU: AMD EPYC 9V74 80-Core Processor; affinity: 4; CPU limit: max 100000.
 
+
+## Appendix — Change 0234 correction candidate and permanent DEV checks
+
+#631 merged at `5c1b4f54118018e7572de324fb3fb0064c982899`. The actual isolated Python CLI startup test passed without third-party packages (`python -I -S`). All candidate and DEV software/read-only checks passed; the writer running on the earlier MAIN is still broken. Its failed requests do not invalidate the read-only render output, and do not constitute a successful publication.
+
+### Corrective PR CI
+
+[Run 50601759209](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50601759209) — source `a16ac13b`, success.
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| ci | **Job total** | Workflow job boundary | 39 | success |
+| ci | Set up job | Allocate runner and prepare job environment | 2 | success |
+| ci | Check out source | Materialize exact source or selected generated inputs | 2 | success |
+| ci | Set up Python | Provision Python interpreter | 0 | success |
+| ci | Resolve exact source and evidence layout | Resolve requested scope or evidence selection | 2 | success |
+| ci | Install CI runtime dependencies | Install dependencies for read-only rendering or CI | 4 | success |
+| ci | Retrieve exact promotion ancestry | Validate immutable source identity or ancestry | — | skipped |
+| ci | Run selected project items | Execute selected test and CAD workloads | 23 | success |
+| ci | Retain complete full development candidate evidence | Retain exact run evidence or static output | — | skipped |
+| ci | Retain successful stable promotion receipt | Retain exact run evidence or static output | — | skipped |
+| ci | Summarize CAD verification and performance | Record verification and timing evidence | 0 | success |
+| ci | Upload current performance evidence | Retain exact run evidence or static output | — | skipped |
+| ci | Retain current PR verification evidence | Retain exact run evidence or static output | 0 | success |
+| ci | Detect rolling test output | Resolve requested scope or evidence selection | 0 | success |
+| ci | Upload TEST CAD candidate | Retain exact run evidence or static output | — | skipped |
+| ci | Post Set up Python | Release action resources and credentials | 0 | success |
+| ci | Post Check out source | Release action resources and credentials | 0 | success |
+| ci | Complete job | Finalize job result | 0 | success |
+| catalog-qualification | **Job total** | Workflow job boundary | — | skipped |
+| schedule-qualification | **Job total** | Workflow job boundary | — | skipped |
+| build | **Job total** | Workflow job boundary | — | skipped |
+| pages-review | **Job total** | Workflow job boundary | — | skipped |
+
+### Corrective PR Pages
+
+[Run 50601759178](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50601759178) — source `a16ac13b`, success.
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| pages | **Job total** | Workflow job boundary | 27 | success |
+| pages | Set up job | Allocate runner and prepare job environment | 1 | success |
+| pages | Check out pull request renderer | Materialize exact source or selected generated inputs | 1 | success |
+| pages | Run actions/setup-python@v7 | Provision Python interpreter | 0 | success |
+| pages | Run python -m pip install PyYAML==6.0.2 | Install dependencies for read-only rendering or CI | 1 | success |
+| pages | Run peaceiris/actions-hugo@v3 | Provision Hugo | 1 | success |
+| pages | Test release navigation with Hugo | Verify release navigation in rendered HTML | 1 | success |
+| pages | Test model license presentation with Hugo | Verify license presentation in rendered HTML | 1 | success |
+| pages | Resolve Pages verification route | Resolve requested scope or evidence selection | 0 | success |
+| pages | Record deferred rolling review | Execute named workflow operation | — | skipped |
+| pages | Check out only matching durable CAD scope | Materialize exact source or selected generated inputs | 12 | success |
+| pages | Verify matching durable scope | Verify or render durable static scope | 6 | success |
+| pages | Post Check out only matching durable CAD scope | Release action resources and credentials | 0 | success |
+| pages | Post Run actions/setup-python@v7 | Release action resources and credentials | 1 | success |
+| pages | Post Check out pull request renderer | Release action resources and credentials | 0 | success |
+| pages | Complete job | Finalize job result | 0 | success |
+| pages-render | **Job total** | Workflow job boundary | — | skipped |
+| Request trusted publication | **Job total** | Workflow job boundary | — | skipped |
+
+### Corrective independent candidate
+
+[Run 50601759097](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50601759097) — source `a16ac13b`, success.
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| render | **Job total** | Workflow job boundary | 34 | success |
+| render | Set up job | Allocate runner and prepare job environment | 2 | success |
+| render | Check out candidate renderer | Materialize exact source or selected generated inputs | 2 | success |
+| render | Check out only durable DEV scope | Materialize exact source or selected generated inputs | 14 | success |
+| render | Run actions/setup-python@v7 | Provision Python interpreter | 0 | success |
+| render | Run python -m pip install PyYAML==6.0.2 | Install dependencies for read-only rendering or CI | 1 | success |
+| render | Run peaceiris/actions-hugo@v3 | Provision Hugo | 1 | success |
+| render | Render independent DEV candidate package | Verify or render durable static scope | 7 | success |
+| render | Retain static candidate package | Retain exact run evidence or static output | 3 | success |
+| render | Post Run actions/setup-python@v7 | Release action resources and credentials | 0 | success |
+| render | Post Check out only durable DEV scope | Release action resources and credentials | 0 | success |
+| render | Post Check out candidate renderer | Release action resources and credentials | 0 | success |
+| render | Complete job | Finalize job result | 0 | success |
+
+### Corrected DEV ordinary
+
+[Run 50601926205](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50601926205) — source `5c1b4f54`, success.
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| schedule-qualification | **Job total** | Workflow job boundary | 5 | success |
+| schedule-qualification | Set up job | Allocate runner and prepare job environment | 0 | success |
+| schedule-qualification | Require exact scheduled revision | Validate immutable source identity or ancestry | 0 | success |
+| schedule-qualification | Dispatch independent impacted catalog regression | Request next independent workflow | 2 | success |
+| schedule-qualification | Complete job | Finalize job result | 0 | success |
+| build | **Job total** | Workflow job boundary | 25 | success |
+| build | Set up job | Allocate runner and prepare job environment | 1 | success |
+| build | Check out source | Materialize exact source or selected generated inputs | 1 | success |
+| build | Set up Python | Provision Python interpreter | 0 | success |
+| build | Resolve exact source and evidence layout | Resolve requested scope or evidence selection | 0 | success |
+| build | Install CI runtime dependencies | Install dependencies for read-only rendering or CI | 1 | success |
+| build | Require exact permanent source | Validate immutable source identity or ancestry | 2 | success |
+| build | Run selected project items | Execute selected test and CAD workloads | 13 | success |
+| build | Summarize CAD verification and performance | Record verification and timing evidence | 0 | success |
+| build | Upload current performance evidence | Retain exact run evidence or static output | — | skipped |
+| build | Retain stable publication verification decision | Retain exact run evidence or static output | — | skipped |
+| build | Publish build scope | Publish authorized scope | 0 | success |
+| build | Dispatch Pages | Request next independent workflow | 3 | success |
+| build | Post Set up Python | Release action resources and credentials | 0 | success |
+| build | Post Check out source | Release action resources and credentials | 0 | success |
+| build | Complete job | Finalize job result | 0 | success |
+| catalog-qualification | **Job total** | Workflow job boundary | — | skipped |
+| pages-review | **Job total** | Workflow job boundary | — | skipped |
+| ci | **Job total** | Workflow job boundary | — | skipped |
+
+### Corrected DEV independent
+
+[Run 50601943243](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50601943243) — source `5c1b4f54`, success.
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| catalog-qualification | **Job total** | Workflow job boundary | 26 | success |
+| catalog-qualification | Set up job | Allocate runner and prepare job environment | 2 | success |
+| catalog-qualification | Validate requested revision | Validate immutable source identity or ancestry | 0 | success |
+| catalog-qualification | Check out qualified source | Materialize exact source or selected generated inputs | 2 | success |
+| catalog-qualification | Run actions/setup-python@v7 | Provision Python interpreter | 0 | success |
+| catalog-qualification | Resolve exact source and evidence layout | Resolve requested scope or evidence selection | 2 | success |
+| catalog-qualification | Run python -m pip install PyYAML==6.0.2 | Install dependencies for read-only rendering or CI | 3 | success |
+| catalog-qualification | Require exact qualified DEV source | Validate immutable source identity or ancestry | 1 | success |
+| catalog-qualification | Qualify selected active catalog owners | Execute selected test and CAD workloads | 10 | success |
+| catalog-qualification | Retain complete independent qualification for promotion | Retain exact run evidence or static output | — | skipped |
+| catalog-qualification | Summarize qualification scope | Record verification and timing evidence | 0 | success |
+| catalog-qualification | Summarize CAD verification and performance | Record verification and timing evidence | 0 | success |
+| catalog-qualification | Retain immutable qualification evidence | Retain exact run evidence or static output | 2 | success |
+| catalog-qualification | Post Run actions/setup-python@v7 | Release action resources and credentials | 0 | success |
+| catalog-qualification | Post Check out qualified source | Release action resources and credentials | 0 | success |
+| catalog-qualification | Complete job | Finalize job result | 0 | success |
+| build | **Job total** | Workflow job boundary | — | skipped |
+| schedule-qualification | **Job total** | Workflow job boundary | — | skipped |
+| pages-review | **Job total** | Workflow job boundary | — | skipped |
+| ci | **Job total** | Workflow job boundary | — | skipped |
+
+### Corrected DEV read-only Pages
+
+[Run 50601970538](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50601970538) — source `5c1b4f54`, success.
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| pages-render | **Job total** | Workflow job boundary | 27 | success |
+| pages-render | Set up job | Allocate runner and prepare job environment | 1 | success |
+| pages-render | Check out exact lane renderer | Materialize exact source or selected generated inputs | 1 | success |
+| pages-render | Check out only matching durable CAD scope | Materialize exact source or selected generated inputs | 13 | success |
+| pages-render | Run actions/setup-python@v7 | Provision Python interpreter | 0 | success |
+| pages-render | Run python -m pip install PyYAML==6.0.2 | Install dependencies for read-only rendering or CI | 1 | success |
+| pages-render | Run peaceiris/actions-hugo@v3 | Provision Hugo | 1 | success |
+| pages-render | Render independent static scope | Verify or render durable static scope | 4 | success |
+| pages-render | Upload static Pages package | Retain exact run evidence or static output | 2 | success |
+| pages-render | Post Run actions/setup-python@v7 | Release action resources and credentials | 0 | success |
+| pages-render | Post Check out only matching durable CAD scope | Release action resources and credentials | 0 | success |
+| pages-render | Post Check out exact lane renderer | Release action resources and credentials | 1 | success |
+| pages-render | Complete job | Finalize job result | 0 | success |
+| pages | **Job total** | Workflow job boundary | — | skipped |
+| Request trusted publication | **Job total** | Workflow job boundary | 4 | success |
+| Request trusted publication | Set up job | Allocate runner and prepare job environment | 0 | success |
+| Request trusted publication | Send exact completed-run request to MAIN | Request next independent workflow | 2 | success |
+| Request trusted publication | Complete job | Finalize job result | 0 | success |
+
+### Old MAIN publication request after correction candidate
+
+[Run 50601852597](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50601852597) — source `a261fafb`, failure.
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| publish | **Job total** | Workflow job boundary | 6 | failure |
+| publish | Set up job | Allocate runner and prepare job environment | 0 | success |
+| publish | Check out exact trusted publisher | Materialize exact source or selected generated inputs | 2 | success |
+| publish | Run actions/setup-python@v7 | Provision Python interpreter | 0 | success |
+| publish | Configure Git for the trusted writer | Configure authenticated Git writer | 0 | success |
+| publish | Validate and publish authorized static scope | Publish authorized scope | 1 | failure |
+| publish | Post Run actions/setup-python@v7 | Release action resources and credentials | — | skipped |
+| publish | Post Check out exact trusted publisher | Release action resources and credentials | 0 | success |
+| publish | Complete job | Finalize job result | 0 | success |
+| reconcile | **Job total** | Workflow job boundary | — | skipped |
+
+### Old MAIN publication request for corrected DEV
+
+[Run 50602032504](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50602032504) — source `a261fafb`, failure.
+
+| Job | Step | Purpose | Seconds | Result |
+| --- | --- | --- | ---: | --- |
+| publish | **Job total** | Workflow job boundary | 5 | failure |
+| publish | Set up job | Allocate runner and prepare job environment | 1 | success |
+| publish | Check out exact trusted publisher | Materialize exact source or selected generated inputs | 1 | success |
+| publish | Run actions/setup-python@v7 | Provision Python interpreter | 0 | success |
+| publish | Configure Git for the trusted writer | Configure authenticated Git writer | 1 | success |
+| publish | Validate and publish authorized static scope | Publish authorized scope | 0 | failure |
+| publish | Post Run actions/setup-python@v7 | Release action resources and credentials | — | skipped |
+| publish | Post Check out exact trusted publisher | Release action resources and credentials | 0 | success |
+| publish | Complete job | Finalize job result | 0 | success |
+| reconcile | **Job total** | Workflow job boundary | — | skipped |
+
