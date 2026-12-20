@@ -12,7 +12,7 @@ from cad_model_build.verification_paths import load_expectations
 
 NOMINAL = {
     "width_mm": 805, "depth_mm": 555, "thickness_mm": 18,
-    "hole_diameter_mm": 20, "corner_chamfer_mm": 20,
+    "hole_diameter_mm": 20, "corner_chamfer_mm": 30,
     "hole_pitch_mm": 76, "hole_chamfer_mm": 1,
 }
 
@@ -182,7 +182,7 @@ def walls(pitch: float, diameter: float, thickness: float) -> list[dict]:
 
 
 def _corrected_profile():
-    """Derive the 46-hole prism from the immutable 51-hole reference."""
+    """Derive the measured stock outline and 46-hole prism from the reference."""
     (profile,) = historical_reference()["profile_prisms"]
     omitted = central_cross(76)
     removed = [loop for loop in profile["loops"]
@@ -190,7 +190,14 @@ def _corrected_profile():
     assert len(removed) == 5
     assert {tuple(loop["circle"]["center"]) for loop in removed} == omitted
     assert all(loop["circle"]["radius"] == 10 for loop in removed)
-    return {**profile, "loops": [loop for loop in profile["loops"] if loop not in removed]}
+    # Keep the historical 20 mm corner cuts in the reference only.
+    corners = [(-372.5, -277.5), (372.5, -277.5), (402.5, -247.5),
+               (402.5, 247.5), (372.5, 277.5), (-372.5, 277.5),
+               (-402.5, 247.5), (-402.5, -247.5)]
+    outline = {"start": corners[0],
+               "segments": [{"line": point} for point in corners[1:] + corners[:1]]}
+    return {**profile, "loops": [outline, *(
+        loop for loop in profile["loops"][1:] if loop not in removed)]}
 
 
 def _slot_loop(a, b, radius):
@@ -228,9 +235,8 @@ def _chamfered_boundary(profile):
     faces += list(slot_side_planes(76, h, c))
     # The four blind mouths reduce the original underside face area.
     mouth_area = pi * FIXING_RADIUS_MM**2
-    faces += [(normal, point, area - 4 * mouth_area)
-              for normal, point, area in original["faces"]
-              if normal == (0, 0, -1)]
+    faces += [(row[0], row[1], row[2] - 4 * mouth_area)
+              for row in original["faces"] if row[0] == (0, 0, -1)]
     # Each blind floor faces the removed material below it.
     faces += [((0, 0, -1), (*center, FIXING_DEPTH_MM), mouth_area,
                (*center, FIXING_DEPTH_MM)) for center in FIXING_CENTERS]
@@ -292,7 +298,9 @@ def verify_worktop_pair(backend, candidate, reference, original=None):
         original = prism_expectation(profile)
     reference_evidence = observe_profile(backend, old, original, volume_tolerance=0.05)
     expected = _chamfered_boundary(_corrected_profile())
-    restored_volume = 5 * pi * 10**2 * 18 - lead_in_volume(10, 1) - FIXING_VOLUME_MM3
+    corner_delta = 2 * (30**2 - 20**2) * 18
+    restored_volume = (5 * pi * 10**2 * 18 - lead_in_volume(10, 1)
+                       - FIXING_VOLUME_MM3 - corner_delta)
     assert isclose(actual["volume_mm3"] - old["volume_mm3"], restored_volume,
                    rel_tol=0, abs_tol=0.05)
     faces = query(backend, "model.faces", {"body": actual["name"]})["faces"]
@@ -323,6 +331,8 @@ def verify_worktop_pair(backend, candidate, reference, original=None):
         "cone_seam_count": len(seam_stations),
         "removed_hole_count": 5,
         "added_blind_fixing_count": len(FIXING_CENTERS),
+        "corner_cut_leg_mm": 30,
+        "corner_volume_delta_mm3": corner_delta,
         "expected_restored_volume_mm3": restored_volume,
         "observed_restored_volume_mm3": actual["volume_mm3"] - old["volume_mm3"],
     }

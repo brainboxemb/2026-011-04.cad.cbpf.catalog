@@ -18,7 +18,7 @@ class SimpleMFT:
     thickness_mm = 18
     hole_diameter_mm = 20
     hole_pitch_mm = 76
-    corner_chamfer_mm = 20
+    corner_chamfer_mm = 30
     hole_chamfer_mm = 1  # Shared upper lead-in for dog holes and clamp slots.
 
     COLUMNS = 9
