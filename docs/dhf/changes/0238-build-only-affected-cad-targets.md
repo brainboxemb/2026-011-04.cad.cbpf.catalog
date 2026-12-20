@@ -144,7 +144,24 @@ The reviewed target list is an engineering decision, not an automatically proven
 
 R4. Keep Build `publish.py:_merge_plan` and `_update_scope`. They already merge and copy individual target IDs. Update only the rebuilt targets and retain unchanged files and their original source IDs. If a necessary unchanged output is missing, reject the partial publication or build the missing target. Keep the complete active inventory and current promotion requirements.
 
-## 6. Acceptance tests
+## 6. Change 5 — Record the configuration of every CI attempt
+
+R5. Every catalog CI run and rerun must identify the configuration it actually used, including failed, cancelled and no-build attempts where available. Updating `build.yml` for the next design iteration must not change the history of earlier attempts.
+
+Use the existing CI evidence and history mechanism. Extend `cad_model_ci.workflow_evidence` and `cad_model_ci.verification_history` rather than introducing another history service or workflow. The existing history already identifies run attempts, source revisions, toolchain and plan digests, but it does not explicitly show the work request for each attempt.
+
+For each attempt, retain or identify:
+
+- Workflow name, run ID, attempt number, branch, exact executed source SHA, and result.
+- The complete original `build.yml` and `ci.yml` at their exact Git revisions, with immutable Git links and blob identities. For a permanent DEV run using a reviewed request, also identify the accepted PR head SHA and its original `build.yml`. Record whether a request was applied, ignored or absent.
+- The effective selection after validation: modules, models, targets, tasks, verification profiles, output scope, and any automatic fallback or required generated inputs. Record why a fallback occurred.
+- The resulting build plan identity and the actual target results, when available. Keep requested, planned and executed targets distinct.
+
+Commit-based configuration evidence must remain traceable after a work branch is retired or an Actions artifact expires. Use the existing source archive and retained history facilities; do not rely on the current branch tip. Keep the resolved selection in the existing attempt-specific evidence, and ensure the audit history retains or references durable evidence of that selection. Report missing evidence explicitly; never substitute a newer configuration or infer a completed build from a request. Capture the request before execution so that ordinary failures are auditable; a cancelled attempt that never reached checkout or selection must be marked as such.
+
+Example: the first MFT attempt records `targets: [simple-mft]`. The later integration attempt records all six targets. Both configurations remain independently accessible through their own run and attempt entries.
+
+## 7. Acceptance tests
 
 | Test | Expected result |
 | --- | --- |
@@ -153,17 +170,19 @@ R4. Keep Build `publish.py:_merge_plan` and `_update_scope`. They already merge 
 | T3 (R2) | TEST output contains the requested targets and necessary generated inputs. Reject a missing or unexpected row. A partial plan cannot create a complete promotion receipt. |
 | T4 (R3) | An accepted model-only squash merge with an exact matching successful parent uses the same target list on DEV. A stale base, intervening merge, unknown PR, failed check or shared software change uses the existing conservative selection. |
 | T5 (R4) | The 19 unselected MFT assembly outputs remain byte-identical with their original build provenance. Missing required output cannot pass publication. |
-| T6 (R1–R4) | Existing CI, Build, promotion and publication tests pass. Root toolchain changes still select the complete catalog. MAIN and EXP behaviour is unchanged. |
+| T6 (R1–R5) | Existing CI, Build, promotion and publication tests pass. Root toolchain changes still select the complete catalog. MAIN and EXP behaviour is unchanged. |
 | T7 | Run the MFT use case and record actual executed targets and timings. Expect one initial design target and six integration targets, provided the reviewed scope and permanent baseline conditions hold. |
+| T8 (R5) | Run the one-target request, change `build.yml`, then run the six-target request. History identifies both original configurations and effective selections independently, including a failed attempt and a rerun. A DEV reuse or fallback identifies the actual request origin and selection reason. A retired branch or expired artifact must not cause history to show the current configuration; missing execution evidence is explicitly marked. |
 
 Before T2, review the actual PR #637 source and verification changes to confirm the six-target list. This is a review of one change, not a new configuration requirement for every model.
 
-## 7. Implementation and rollback
+## 8. Implementation and rollback
 
 1. Implement Changes 1 and 2, then test explicit target selection.
 2. Implement Change 3 using the existing accepted-source and history checks.
-3. Test the existing incremental publisher. Run the MFT example first with only `simple-mft`; after success, update the branch-local `build.yml` to the reviewed six-target request and verify it.
-4. Update the CI manual and integrate through /merge.
+3. Implement and test Change 5 using the existing evidence and history facilities.
+4. Test the existing incremental publisher. Run the MFT example first with only `simple-mft`; after success, update the branch-local `build.yml` to the reviewed six-target request and verify it.
+5. Update the CI manual and integrate through /merge.
 
 If the exact accepted scope cannot be proved, retain existing owner selection. Revert the bounded code change if selection or publication fails. No new service, dependency graph, model registry, verification profile, or model configuration fields.
 
