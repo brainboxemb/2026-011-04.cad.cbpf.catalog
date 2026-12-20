@@ -44,7 +44,7 @@ The actual MFT worktop has four metal M8 threaded inserts in its underside. The 
 | Geometry and access | R1, R2 | Four axes at X=±350.5, Y=±141.5 mm; core radius 3.4 mm, Z=0..10 mm. Existing cylindrical wall and bottom-entry ray checks must find the blind floors. Position and depth tolerance 0.01 mm; existing sampled axial-centroid allowance 0.02 mm. |
 | Source and native commands | R3 | One public ThreadedHole, one rectangular pattern, no extra bodies or independent coordinates in the model. Expect one native hole and one additional rectangular pattern. |
 | Independent volume and topology | R4, R5 | Remove 4π(3.4 mm)²(10 mm) and 2(30² − 20²) × 18 mm³ from the accepted volume; retain 0.05 mm³ limit, complete old boundary checks and all original opening counts. Add four cylindrical walls, four flat floors, eight circle edges and four seams to the independent expected current boundary. |
-| Consumer verification | R4 | Build standalone simple-mft, all 22 assembly targets and both fit-gauge configurations at full profile. Preserve fixed model parameters and assembly edit/save/reopen, contact and reference checks. |
+| Consumer verification | R4 | Under Change 0238, build the standalone worktop first. Then build exactly the six reviewed targets: `simple-mft`, `mft-fixing-gauge`, `mft-fixing-gauge-right`, `mft-worktop-805`, `mft-work-surface-assembly` and `simple-mft-assembly`, all at full profile. Preserve fixed model parameters and assembly edit/save/reopen, contact and reference checks. |
 | Corner cuts | R7 | Independent eight-edge stock outline, chamfer endpoints at 30 mm from the adjacent uncut edges, full-height face areas and complete boundary match. |
 | Fit gauge | R8 | Two single-body STL targets; independently verify the 2 mm base, locating planes, 30 mm relief, Ø8.5 mm hole, 10 mm witness grid and volume. Physical print and fit remain open. |
 | Review | R6 | Document provisional depth and unmeasured insert exterior. Do not claim physical manufacture, fastener fit or load verification. |
@@ -57,7 +57,7 @@ Separate metal inserts, flange/recess geometry, screw length, mounting brackets,
 
 1. Reserve this change and confirm the pinned ThreadedHole, at and rectangular_pattern contracts.
 2. Update the shared worktop and independent verification contracts. Add an underside review view.
-3. Build the two affected owners and new gauge owner; inspect the actual native output. Preserve the historical reference.
+3. Build the standalone worktop first, then the reviewed six-target request; inspect the actual native output. Preserve the historical reference.
 4. Integrate with /merge after exact candidate passes; verify ordinary and independent DEV. Do not include this change in the preceding infrastructure promotion.
 
 ## Risks and rollback
