@@ -14,7 +14,7 @@ import tempfile
 import tomllib
 from time import perf_counter
 
-from .history import build_manifest, git_head
+from .history import SourceInputError, build_manifest, git_head, require_clean_input as require_clean_source
 from .license_policy import read_license_policy
 from .verify import PagesVerificationError, read_build_plan, verify
 
@@ -23,15 +23,11 @@ _HEXTRA = "github.com/imfing/hextra@v0.13.0"
 
 
 def require_clean_input(repo: Path, expected_sha: str, *paths: str) -> None:
-    """Refuse to label changed source files as an immutable Git revision."""
-    if git_head(repo) != expected_sha:
-        raise PagesVerificationError("source checkout moved during Pages generation")
-    status = subprocess.run(
-        ["git", "status", "--porcelain", "--untracked-files=all", "--", *paths],
-        cwd=repo, check=True, capture_output=True, text=True,
-    )
-    if status.stdout.strip():
-        raise PagesVerificationError(f"Pages input is not clean: {repo}: {status.stdout.strip()}")
+    """Translate the shared Git guard to the renderer's verification error."""
+    try:
+        require_clean_source(repo, expected_sha, *paths)
+    except SourceInputError as exc:
+        raise PagesVerificationError(str(exc)) from exc
 
 
 def build_checkout_commit(build_scope: Path) -> str | None:
