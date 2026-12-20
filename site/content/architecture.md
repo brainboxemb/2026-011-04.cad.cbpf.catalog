@@ -379,7 +379,7 @@ This diagram covers changed-path selection after resolving the relevant baseline
 | Rule | Current behavior and reason |
 | --- | --- |
 | Root ci.yml | Full selection: global configuration can affect every model. Pure-pin independent qualification has a regression shortcut. |
-| [CI module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/ci.yml), impact: full | All modules and active owners; conservative because selection, tests and proof are shared. The read-only TEST renderer is a CI job and uses the Pages module. The retained historical TEST-publication module has self impact; the CI module still selects all active owners on permanent DEV when changed. |
+| [CI module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/ci/ci.yml), impact: full | All modules and active owners; conservative because selection, tests and proof are shared. The read-only TEST renderer is a CI job and uses the Pages module. Pages owns the TEST lifecycle notifier and its tests; the older rolling CAD staging module is retired. The CI module still selects all active owners on permanent DEV when changed. |
 | [Build module](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/modules/build/ci.yml), impact: models | Matching modules and all active owners; shared execution or verification can affect every model. |
 | Other module, self | Matching module tests; explicit extra watches allowed. |
 | Model source/config | Matching active owner plus downstream consumers; geometry can change indirectly. |
