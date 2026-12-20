@@ -1,0 +1,614 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"62d53ab3a265bb9ab5a043d57066bf6c-1\",\n  \"revision\": 2081986626969735\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"62d53ab3a265bb9ab5a043d57066bf6c-2\",\n  \"revision\": 2081986626969737\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/mft-fixing-gauge/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 7,\n  \"name\": \"model\",\n  \"path\": \"/output/models/mft-fixing-gauge/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          72.0,\n          156.0,\n          10.0\n        ],\n        \"min\": [\n          -2.0,\n          -2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 22,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 24688.244482931597\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 24688.244482931597\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 13,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 124.0,\n      \"error\": null,\n      \"expression\": \"124\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 124.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 40.0,\n      \"error\": null,\n      \"expression\": \"40\",\n      \"favorite\": false,\n      \"feature\": \"Box2\",\n      \"input\": \"Length\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 40.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"feature\": \"Box2\",\n      \"input\": \"Width\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"8\",\n      \"favorite\": false,\n      \"feature\": \"Box2\",\n      \"input\": \"Height\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 2.0,\n      \"error\": null,\n      \"expression\": \"2\",\n      \"favorite\": false,\n      \"feature\": \"Hole1\",\n      \"input\": \"Diameter\",\n      \"name\": \"d8\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 2.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Quantity\",\n      \"name\": \"d9\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Spacing\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 3.0,\n      \"error\": null,\n      \"expression\": \"3\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Quantity 2\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 3.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Spacing 2\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.5,\n      \"error\": null,\n      \"expression\": \"8.5\",\n      \"favorite\": false,\n      \"feature\": \"Hole2\",\n      \"input\": \"Diameter\",\n      \"name\": \"d13\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 8.5\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Body1\",\n  \"faces\": [\n    {\n      \"area\": 96.16652224137052,\n      \"centroid\": [\n        14.999999999999998,\n        14.999999999999998,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F4:side:l1\",\n      \"plane_normal\": [\n        -0.7071067811865476,\n        -0.7071067811865476,\n        0.0\n      ],\n      \"point\": [\n        -1.3075927459870076,\n        31.30759274598701,\n        0.9792117293106865\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 400.0,\n      \"centroid\": [\n        52.0,\n        -2.0,\n        5.000000000000001\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F4:side:l2\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        67.5967564557714,\n        -2.0,\n        4.628906340129647\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 332.0,\n      \"centroid\": [\n        72.0,\n        73.24096385542168,\n        1.2409638554216869\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F4:side:l3\",\n      \"plane_normal\": [\n        1.0,\n        -0.0,\n        0.0\n      ],\n      \"point\": [\n        72.0,\n        0.40780356934752204,\n        0.9973448939540906\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 11032.122241465813,\n      \"centroid\": [\n        36.239697573921745,\n        80.18216668887646,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F4:start\",\n      \"plane_normal\": [\n        -0.0,\n        -0.0,\n        -1.0\n      ],\n      \"point\": [\n        17.127864867866602,\n        119.02880929482716,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1240.0,\n      \"centroid\": [\n        -2.0,\n        94.0,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F4:side:l5\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        -0.0\n      ],\n      \"point\": [\n        -2.0,\n        151.1988958919993,\n        4.879165723673713\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 247.99999999999997,\n      \"centroid\": [\n        -1.0,\n        94.0,\n        10.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F5:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        -1.0080639917099816,\n        32.99193600829002,\n        10.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 992.0,\n      \"centroid\": [\n        0.0,\n        94.0,\n        6.0\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F5:+x\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        35.87110173196373,\n        5.871101731963732\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 16.0,\n      \"centroid\": [\n        -1.0,\n        32.0,\n        6.0\n      ],\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F5:-y\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -1.1231056256176604,\n        32.0,\n        2.8768943743823394\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 164.0,\n      \"centroid\": [\n        31.48780487804878,\n        156.0,\n        1.4878048780487805\n      ],\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F4:side:l4\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        0.4003273516348822,\n        156.0,\n        0.9942481431822612\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 10704.122241465811,\n      \"centroid\": [\n        36.98367430870146,\n        80.46836652026015,\n        2.0\n      ],\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F4:top\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        18.402172932503216,\n        119.42730444349279,\n        2.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 80.0,\n      \"centroid\": [\n        52.0,\n        -1.0,\n        10.0\n      ],\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F6:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        32.975015605499216,\n        -1.0249843945007857,\n        10.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 320.0,\n      \"centroid\": [\n        52.0,\n        0.0,\n        6.000000000000001\n      ],\n      \"exact\": true,\n      \"index\": 11,\n      \"name\": \"F6:+y\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        68.39607805437113,\n        0.0,\n        5.603921945628861\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 16.0,\n      \"centroid\": [\n        32.0,\n        -1.0,\n        6.0\n      ],\n      \"exact\": true,\n      \"index\": 12,\n      \"name\": \"F6:-x\",\n      \"plane_normal\": [\n        -1.0,\n        -0.0,\n        -0.0\n      ],\n      \"point\": [\n        32.0,\n        -0.8768943743823394,\n        9.12310562561766\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 12.56637061435903,\n      \"centroid\": [\n        42.00000000000001,\n        126.00000000000006,\n        1.0000000000000002\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          42.0,\n          126.0,\n          350.51394821952385\n        ],\n        \"radius\": 0.9999999999999934\n      },\n      \"exact\": true,\n      \"index\": 13,\n      \"name\": \"F7:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        42.99722380823025,\n        126.07446258321296,\n        1.902288172474755\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 12.566370614359178,\n      \"centroid\": [\n        42.00000000000001,\n        136.0,\n        1.0\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          42.0,\n          136.0,\n          350.51394821952385\n        ],\n        \"radius\": 1.0000000000000013\n      },\n      \"exact\": true,\n      \"index\": 14,\n      \"name\": \"F7:bore:side:0@F8.1\",\n      \"plane_normal\": null,\n      \"point\": [\n        42.9608055568028,\n        136.2772231628433,\n        1.902288172474755\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 12.56637061435918,\n      \"centroid\": [\n        42.00000000000001,\n        146.0,\n        1.0\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          42.0,\n          146.0,\n          350.51394821952385\n        ],\n        \"radius\": 1.0000000000000013\n      },\n      \"exact\": true,\n      \"index\": 15,\n      \"name\": \"F7:bore:side:0@F8.2\",\n      \"plane_normal\": null,\n      \"point\": [\n        41.0391944431972,\n        145.7227768371567,\n        1.902288172474755\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 12.56637061435916,\n      \"centroid\": [\n        52.0,\n        126.0,\n        0.9999999999999999\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          52.0,\n          125.99999999999999,\n          350.51394821952385\n        ],\n        \"radius\": 0.999999999999997\n      },\n      \"exact\": true,\n      \"index\": 16,\n      \"name\": \"F7:bore:side:0@F8.3\",\n      \"plane_normal\": null,\n      \"point\": [\n        52.99722380823025,\n        126.07446258321296,\n        1.902288172474755\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 12.566370614359199,\n      \"centroid\": [\n        52.0,\n        146.0,\n        1.0\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          52.0,\n          146.0,\n          350.51394821952385\n        ],\n        \"radius\": 1.0000000000000013\n      },\n      \"exact\": true,\n      \"index\": 17,\n      \"name\": \"F7:bore:side:0@F8.5\",\n      \"plane_normal\": null,\n      \"point\": [\n        51.0391944431972,\n        145.7227768371567,\n        1.902288172474755\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 12.566370614359197,\n      \"centroid\": [\n        61.99999999999999,\n        126.0,\n        0.9999999999999999\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          62.0,\n          125.99999999999999,\n          350.51394821952385\n        ],\n        \"radius\": 0.999999999999997\n      },\n      \"exact\": true,\n      \"index\": 18,\n      \"name\": \"F7:bore:side:0@F8.6\",\n      \"plane_normal\": null,\n      \"point\": [\n        62.99722380823025,\n        126.07446258321293,\n        1.902288172474755\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 12.566370614359181,\n      \"centroid\": [\n        62.0,\n        136.0,\n        1.0\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          62.0,\n          136.0,\n          350.51394821952385\n        ],\n        \"radius\": 1.0000000000000013\n      },\n      \"exact\": true,\n      \"index\": 19,\n      \"name\": \"F7:bore:side:0@F8.7\",\n      \"plane_normal\": null,\n      \"point\": [\n        62.9608055568028,\n        136.2772231628433,\n        1.902288172474755\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 12.566370614359181,\n      \"centroid\": [\n        62.0,\n        146.0,\n        1.0\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          62.0,\n          146.0,\n          350.51394821952385\n        ],\n        \"radius\": 1.0000000000000013\n      },\n      \"exact\": true,\n      \"index\": 20,\n      \"name\": \"F7:bore:side:0@F8.8\",\n      \"plane_normal\": null,\n      \"point\": [\n        62.9608055568028,\n        146.2772231628433,\n        1.902288172474755\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 53.407075111026465,\n      \"centroid\": [\n        52.0,\n        135.99999999999997,\n        0.9999999999999999\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          -1.0\n        ],\n        \"origin\": [\n          52.00000000000001,\n          136.0,\n          350.51394821952385\n        ],\n        \"radius\": 4.249999999999995\n      },\n      \"exact\": true,\n      \"index\": 21,\n      \"name\": \"F9:bore:side:0\",\n      \"plane_normal\": null,\n      \"point\": [\n        56.11373062099446,\n        137.0675768721233,\n        0.3461408129786605\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "rays": [
+              {
+                "origin": [
+                  42,
+                  126,
+                  3
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  42,
+                  126,
+                  -1
+                ],
+                "dir": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "origin": [
+                  42,
+                  136,
+                  3
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  42,
+                  136,
+                  -1
+                ],
+                "dir": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "origin": [
+                  42,
+                  146,
+                  3
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  42,
+                  146,
+                  -1
+                ],
+                "dir": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "origin": [
+                  52,
+                  126,
+                  3
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  52,
+                  126,
+                  -1
+                ],
+                "dir": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "origin": [
+                  52,
+                  136,
+                  3
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  52,
+                  136,
+                  -1
+                ],
+                "dir": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "origin": [
+                  52,
+                  146,
+                  3
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  52,
+                  146,
+                  -1
+                ],
+                "dir": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "origin": [
+                  62,
+                  126,
+                  3
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  62,
+                  126,
+                  -1
+                ],
+                "dir": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "origin": [
+                  62,
+                  136,
+                  3
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  62,
+                  136,
+                  -1
+                ],
+                "dir": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "origin": [
+                  62,
+                  146,
+                  3
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  62,
+                  146,
+                  -1
+                ],
+                "dir": [
+                  0,
+                  0,
+                  1
+                ]
+              }
+            ],
+            "bodies": [
+              "Body1"
+            ],
+            "clouds": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
