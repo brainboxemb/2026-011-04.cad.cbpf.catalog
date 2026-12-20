@@ -58,9 +58,14 @@ The normal PR check remains named `ci`. For an unmatched same-repository
 `docs/` PR to DEV, the CI module verifies the exact event head and base, restores
 only their source ancestry, and inspects regular-file changes. A nonempty change
 set limited to numbered change reports, their index, review Markdown and the
-open plan selects CI and Pages tests with no CAD build. A declared dependency,
+open plan selects only the six existing CI documentation layout checks, with no Pages suite or CAD build. A declared dependency,
 mixed change, non-ancestor base or missing proof retains the full fallback.
-An explicit work request and permanent or EXP checks are unchanged.
+An explicit work request and permanent or EXP verification checks are unchanged.
+On DEV push, the Pages dispatch adapter may retain the deployed scope only when
+regular report changes since both the parent and published renderer are proved,
+the trusted receipt matches the current build revision, no release branch exists,
+and the exact gh-pages tip has a successful deployment. Otherwise it dispatches
+as before. Manual dispatch always retains the recovery route.
 
 Qualification has no dependency
 on publication and never runs Pages. DEV builds can be superseded, but
