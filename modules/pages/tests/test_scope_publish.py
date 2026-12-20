@@ -2,6 +2,8 @@
 from copy import deepcopy
 import hashlib
 import json
+import os
+import subprocess
 from pathlib import Path
 import shutil
 import tempfile
@@ -11,7 +13,8 @@ from zipfile import ZipFile
 
 from cad_model_pages.scope_auth import AuthorizationError
 from cad_model_pages.scope_package import make_package
-from cad_model_pages.scope_publish import publish_run, wait_for_completed_permanent
+from cad_model_pages.scope_publish import (_require_trusted_checkout, publish_run,
+                                           wait_for_completed_permanent)
 
 
 class ScopePublishTests(unittest.TestCase):
@@ -94,6 +97,60 @@ class ScopePublishTests(unittest.TestCase):
             with self.assertRaises(AuthorizationError):
                 self.run_package(download=closed)
             publish.assert_not_called()
+
+
+class TrustedCheckoutTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@example.invalid")
+        self.inputs = ("ci.yml", "site/content.md", "modules/pages/src/writer.py",
+                       ".github/workflows/pages-publish.yml")
+        for name in self.inputs:
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("accepted")
+        self.git("add", ".")
+        self.git("commit", "-qm", "accepted publisher")
+        self.sha = self.git("rev-parse", "HEAD")
+        self.context = {"GITHUB_REPOSITORY": "owner/catalog", "GITHUB_REF": "refs/heads/main",
+                        "GITHUB_SHA": self.sha}
+
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-C", str(self.repo), *args], text=True,
+            stderr=subprocess.PIPE).strip()
+
+    def authorize(self, *, context=None, remote=None):
+        actual = subprocess.check_output
+
+        def command(args, *a, **kw):
+            if args[:2] == ["git", "ls-remote"]:
+                return f"{remote or self.sha}\trefs/heads/main\n"
+            return actual(args, *a, **kw)
+
+        with (patch.dict(os.environ, self.context if context is None else context, clear=True),
+              patch("cad_model_pages.scope_publish.subprocess.check_output", side_effect=command)):
+            _require_trusted_checkout("owner/catalog", self.repo)
+
+    def test_clean_main_is_accepted_and_other_ref_or_sha_refused(self):
+        self.authorize()
+        for changed in ({"GITHUB_REF": "refs/heads/dev"}, {"GITHUB_SHA": "b" * 40}):
+            with self.subTest(changed=changed), self.assertRaises(AuthorizationError):
+                self.authorize(context={**self.context, **changed})
+        with self.assertRaisesRegex(AuthorizationError, "revision has moved"):
+            self.authorize(remote="b" * 40)
+
+    def test_dirty_trusted_inputs_refused(self):
+        for name in self.inputs:
+            with self.subTest(path=name):
+                (self.repo / name).write_text("dirty")
+                with self.assertRaisesRegex(AuthorizationError, "input is not clean"):
+                    self.authorize()
+                self.git("restore", "--", name)
 
 
 class PermanentNotificationTests(unittest.TestCase):

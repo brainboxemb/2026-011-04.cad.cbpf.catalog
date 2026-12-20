@@ -9,7 +9,7 @@ import re
 import tempfile
 
 from .assemble import _git
-from .build import build, build_checkout_commit
+from .build import build, build_checkout_commit, require_clean_input
 from .history import git_head, restore_source_history
 from .releases import read_release_index
 from .scope_package import make_package
@@ -31,6 +31,7 @@ def render_scope(*, repo: Path, build_root: Path, destination: Path,
         raise PagesVerificationError("package destination overlaps an input directory")
     if destination.exists():
         raise PagesVerificationError("package destination must be new")
+    require_clean_input(repo, renderer, "ci.yml", "site", "modules/pages")
     build_sha = git_head(build_root)
     build_scope = build_root / scope
     if build_scope.is_symlink() or build_checkout_commit(build_scope) != build_sha:
@@ -63,7 +64,8 @@ def render_scope(*, repo: Path, build_root: Path, destination: Path,
                   source_repository=source_repository, release_index=release_index)
         finally:
             _git(repo, "worktree", "remove", "--force", str(checkout))
-    if (git_head(repo) != renderer or build_checkout_commit(build_scope) != build_sha
+    require_clean_input(repo, renderer, "ci.yml", "site", "modules/pages")
+    if (build_checkout_commit(build_scope) != build_sha
             or hashlib.sha256(plan_path.read_bytes()).hexdigest() != plan_hash):
         raise PagesVerificationError("package inputs moved during rendering")
     identity = {"scope": scope, "review": None, "source": source, "renderer": renderer,

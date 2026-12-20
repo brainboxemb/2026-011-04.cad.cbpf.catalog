@@ -52,6 +52,8 @@ All initial checkouts declare depth 1, no tags, an explicit source revision or g
 
 `cad_model_ci.workflow_evidence` declares the performance, PR verification and independent qualification artifact paths. Actions receives the original path patterns as multiline outputs; it preserves the archive layout and attempt-qualified artifact names. `cad_model_ci.release_workflow` owns release identity validation, typed job outputs and summaries, replacing duplicated shell and jq handling. The former one-off independent receiver job is retired; its historical tests and evidence remain.
 
+The permanent renderer checks the exact clean configuration, site and Pages code before and after generation. The trusted MAIN writer checks its own clean accepted inputs and workflow before publishing. The superseded whole-site write path is retired; the read-only assembly module remains for its existing callers.
+
 The normal PR check remains named `ci`. For an unmatched same-repository
 `docs/` PR to DEV, the CI module verifies the exact event head and base, restores
 only their source ancestry, and inspects regular-file changes. A nonempty change

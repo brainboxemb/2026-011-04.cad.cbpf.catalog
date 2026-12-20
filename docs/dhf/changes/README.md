@@ -233,3 +233,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0229](0229-model-documentation-cleanup.md) | Remove obsolete model documentation pointers |
 | [0230](0230-report-only-ci-selection.md) | Report-only CI selection |
 | [0231](0231-retire-test-publication.md) | Retire the superseded TEST publication module |
+| [0232](0232-retire-whole-site-writer.md) | Retire the superseded whole-site Pages writer |
