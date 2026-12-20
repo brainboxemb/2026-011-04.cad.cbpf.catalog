@@ -203,6 +203,10 @@ flowchart TD
     H -- No --> I["No CAD publication"]
     H -- Yes --> J["Check freshness and completion"]
     J --> K["Publish durable scope"]
+    I --> L{"Proved report-only DEV and deployed output current?"}
+    L -- Yes --> M["Retain website"]
+    L -- No --> N["Dispatch Pages"]
+    K --> N
 ```
 
 | Step | Input → output | Why / failure |
@@ -268,7 +272,7 @@ flowchart TD
 | Publish | Trusted workflow/run/attempt, archive and manifest → one destination | Only MAIN writes; rejects stale identity and unsafe files, preserves siblings, retries competing non-force updates. TEST installs its package and reconciles the index in one commit. |
 | Reconcile | Current PR metadata and publisher receipts → TEST index | List titles, mark stale previews, remove only closed receipt-owned reviews. |
 
-Ordinary builds dispatch their own branch. A change to the trusted publisher triggers all three permanent renderers once. The TEST renderer is a read-only PR CI job. The current public preview requires no fallback checkout, even when verification fails. A missing public preview enables the prior-review and DEV fallback checkouts. The publisher never reruns candidate CAD or Hugo and
+Ordinary builds dispatch their own branch, except for a proved report-only DEV push or exact merge-policy bot dispatch with current deployed output. A change to the trusted publisher triggers all three permanent renderers once. The TEST renderer is a read-only PR CI job. The current public preview requires no fallback checkout, even when verification fails. A missing public preview enables the prior-review and DEV fallback checkouts. The publisher never reruns candidate CAD or Hugo and
 does not interpret the candidate's build schema. Failed verification does
 not hide generated previews; failed builds retain the prior review or
 matching DEV artifact with actual provenance, or show unavailable.
@@ -431,7 +435,7 @@ flowchart LR
     P --> G["Verified gh-pages scope"]
 ```
 
-Generated scopes contain complete public output, not a second registry. Incremental DEV retains unchanged active rows with their actual earlier build source. Qualification-only cases never appear as public rows. Pages uses exact plan source and generated revision with the matching branch's own renderer. Only the trusted MAIN publisher writes static scope files. The superseded whole-site writer is retired. The permanent renderer and trusted writer reject dirty source inputs at their respective exact revisions. A website-only change can render existing CAD output without SolidCraft. A proven internal-report-only DEV push retains the deployed scope only when the published renderer, unchanged build revision and successful deployment establish current output and no release branch exists. Missing proof or a manual dispatch retains the normal render route. An isolated TEST description edit may reuse the original successful CAD artifact from the same review. The current review page must retain the actual earlier CAD source and run; uncertain evidence falls back to the requested build. The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md) explains commands, publication constraints and report interpretation.
+Generated scopes contain complete public output, not a second registry. Incremental DEV retains unchanged active rows with their actual earlier build source. Qualification-only cases never appear as public rows. Pages uses exact plan source and generated revision with the matching branch's own renderer. Only the trusted MAIN publisher writes static scope files. The superseded whole-site writer is retired. The permanent renderer and trusted writer reject dirty source inputs at their respective exact revisions. A website-only change can render existing CAD output without SolidCraft. A proven internal-report-only DEV push or exact merge-policy bot dispatch retains the deployed scope only when the published renderer, unchanged build revision and successful deployment establish current output and no release branch exists. Missing proof or a manual dispatch retains the normal render route. An isolated TEST description edit may reuse the original successful CAD artifact from the same review. The current review page must retain the actual earlier CAD source and run; uncertain evidence falls back to the requested build. The [CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/dhf/architecture/ci.md) explains commands, publication constraints and report interpretation.
 
 ## 7. Performance and verification rationale
 

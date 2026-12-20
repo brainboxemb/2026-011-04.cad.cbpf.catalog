@@ -30,7 +30,8 @@ class ReportOnlyPagesTests(unittest.TestCase):
                                      Path("models"), Path("build"))
         self.modules = (PythonModule("ci", Path("modules/ci")),)
 
-    def check(self, *, branch="dev", event="push", changed=None, refs=None, api=None):
+    def check(self, *, branch="dev", event="push", actor="", requested_sha="",
+              changed=None, refs=None, api=None):
         with (patch("cad_model_ci.workflow.load_project", return_value=self.project),
               patch("cad_model_ci.workflow.source_sha", return_value=self.target),
               patch("cad_model_ci.workflow.subprocess.check_output", return_value=self.parent),
@@ -43,10 +44,18 @@ class ReportOnlyPagesTests(unittest.TestCase):
               patch("cad_model_ci.workflow._pages_api",
                     side_effect=api or [self.receipt, {"workflow_runs": [self.deployment]}])):
             return report_only_pages_current(Path("."), branch, event=event,
-                                             repository="owner/catalog")
+                                             repository="owner/catalog", actor=actor,
+                                             requested_sha=requested_sha)
 
     def test_current_deployed_scope_retained(self):
         self.assertTrue(self.check())
+
+    def test_exact_merge_policy_dispatch_uses_same_proof(self):
+        self.assertTrue(self.check(event="workflow_dispatch", actor="github-actions[bot]",
+                                   requested_sha=self.target))
+        self.assertFalse(self.check(event="workflow_dispatch", actor="github-actions[bot]"))
+        self.assertFalse(self.check(event="workflow_dispatch", actor="owner",
+                                    requested_sha=self.target))
 
     def test_manual_dispatch_and_other_branches_never_skip(self):
         self.assertFalse(self.check(event="workflow_dispatch"))

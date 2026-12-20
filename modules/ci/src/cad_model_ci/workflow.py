@@ -187,9 +187,10 @@ def _pages_api(repository: str, suffix: str, *, raw: bool = False):
 
 
 def report_only_pages_current(repo: Path, branch: str, *, event: str,
-                              repository: str) -> bool:
+                              repository: str, actor: str = "", requested_sha: str = "") -> bool:
     """Skip a DEV render only when the deployed inputs are demonstrably unchanged."""
-    if (branch != "dev" or event != "push"
+    merge_dispatch = event == "workflow_dispatch" and actor == "github-actions[bot]"
+    if (branch != "dev" or not (event == "push" or merge_dispatch)
             or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)):
         return False
 
@@ -203,6 +204,8 @@ def report_only_pages_current(repo: Path, branch: str, *, event: str,
         if project.development_branch != branch or project.build_branch != "build":
             return False
         target = source_sha(repo)
+        if merge_dispatch and requested_sha != target:
+            return False
         parent = subprocess.check_output(
             ["git", "-C", str(repo), "rev-parse", "HEAD^1"], text=True).strip()
         modules = discover_modules(repo, project)
@@ -222,6 +225,8 @@ def report_only_pages_current(repo: Path, branch: str, *, event: str,
                 or receipt.get("build_commit") != refs["refs/heads/build"]
                 or receipt.get("release_commit", "missing") is not None
                 or receipt.get("source_commit") != receipt.get("plan_source_sha")
+                or not isinstance(renderer, str)
+                or not re.fullmatch(r"[0-9a-f]{40}", renderer)
                 or not re.fullmatch(r"[0-9a-f]{40}", receipt["source_commit"])
                 or not re.fullmatch(r"[0-9a-f]{64}", receipt["plan_sha256"])
                 or not report_changes(renderer, target)):
@@ -279,7 +284,9 @@ def main(argv=None):
         permanent = os.environ["GITHUB_REF_NAME"]
         if report_only_pages_current(repo, permanent,
                                      event=os.environ.get("GITHUB_EVENT_NAME", ""),
-                                     repository=os.environ.get("GITHUB_REPOSITORY", "")):
+                                     repository=os.environ.get("GITHUB_REPOSITORY", ""),
+                                     actor=os.environ.get("GITHUB_ACTOR", ""),
+                                     requested_sha=os.environ.get("REQUESTED_SOURCE_SHA", "")):
             return
         for ref in pages_dispatch_refs(repo, permanent):
             subprocess.run(["gh", "workflow", "run", "pages.yml", "--ref", ref], check=True)

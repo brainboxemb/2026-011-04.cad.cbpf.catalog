@@ -21,7 +21,7 @@ PR #640 changed four regular Markdown files only. Run [50630563944](https://gith
 | Current | Intended |
 | --- | --- |
 | Proven report-only PR selects all CI and Pages tests | Select the CI module and run only its existing documentation layout test file |
-| A successful DEV push always dispatches Pages | For a proven report-only push, retain an already deployed, current DEV scope; otherwise dispatch as before |
+| A successful DEV push always dispatches Pages | For a proven report-only push or merge-policy dispatch, retain an already deployed, current DEV scope; otherwise dispatch as before |
 | Ordinary and independent DEV choose work from separate successful ancestors | Unchanged; empty impact remains recorded, not silently treated as full CAD verification |
 | Mixed or uncertain changes, explicit requests, MAIN/EXP, manual recovery | Unchanged |
 
@@ -31,7 +31,7 @@ PR #640 changed four regular Markdown files only. Run [50630563944](https://gith
 | --- | --- | --- |
 | R1 | Use the existing exact same-repository PR proof and watched-path checks; no new request field. | Existing Git/event fixtures for regular reports, mixed/unknown paths, symlink/mode, dependency, stale/missing history, explicit requests. Only proven reports use the shortcut. |
 | R2 | Run the six existing documentation layout checks only. | Runner test verifies exact unittest discovery pattern; normal explicit CI request still runs the entire module. Live report-only PR: six checks, no Pages suite, no CAD. Target CI job <15 s under ordinary runner conditions; record actual queue and job time separately. |
-| R3 | On DEV push only, prove both the last source change and all changes since the deployed renderer are unwatched regular report paths. Require an exact trusted DEV publication receipt, current unchanged build revision, no release branch, and a successful deployment of the inspected gh-pages revision. | Unit tests: current receipt permits no dispatch; changed renderer input, changed CAD/build, release branch, missing/invalid receipt, unsuccessful deployment, unknown history, manual dispatch, other branch all retain dispatch. |
+| R3 | On DEV push or exact merge-policy bot dispatch only, prove both the last source change and all changes since the deployed renderer are unwatched regular report paths. Require an exact trusted DEV publication receipt, current unchanged build revision, no release branch, and a successful deployment of the inspected gh-pages revision. | Unit tests: current receipt permits no dispatch; changed renderer input, changed CAD/build, release branch, missing/invalid receipt, unsuccessful deployment, unknown history, manual dispatch, missing or wrong bot request SHA, other branch all retain dispatch. |
 | R4 | No changes to independent DEV, TEST lifecycle, trusted writer, promotion, model sources or verification profiles. | Full affected CI software candidate and existing permanent gates; exact source and build identities recorded. |
 | R5 | On an actual Markdown-only DEV merge with current published output, do not start a new DEV renderer. | Inspect ordinary DEV log, build/Pages scope identities and Actions; no redundant Pages dispatch. If proof is unavailable record why normal dispatch remains necessary. |
 
@@ -42,7 +42,7 @@ General software-test selection, runner caching, CAD performance, report-generat
 ## Implementation order
 
 1. Reuse the report-only selector; mark the internal selection reason and run the existing named documentation test file.
-2. In the existing dispatch adapter, check report-only DEV push ancestry and the current published receipt before dispatch. Query only the current refs and the exact published receipt/deployment, not history scans or artifact downloads. Conservatively dispatch when any proof is absent. No release-based optimization while a release branch exists (release assets can change independently).
+2. In the existing dispatch adapter, check report-only DEV push/merge-dispatch ancestry and the current published receipt before dispatch. Query only the current refs and the exact published receipt/deployment, not history scans or artifact downloads. Conservatively dispatch when any proof is absent. No release-based optimization while a release branch exists (release assets can change independently).
 3. Add focused regression cases; update current architecture/manual.
 4. Test the CI module, merge through /merge after exact candidate passes, retain existing permanent gates.
 5. Demonstrate a real report-only candidate and merge; record actual job steps and evidence.
@@ -50,6 +50,8 @@ General software-test selection, runner caching, CAD performance, report-generat
 ## Risks and rollback
 
 A publication may be stale even with no new CAD output. Do not equate an empty impact with a current website: compare to the deployed renderer and build, and require successful deployment. If the branch moves or proof is unavailable, keep normal dispatch. Revert this bounded change through the usual PR policy if any required execution is skipped.
+
+The ordinary merge policy dispatches CI using the bot with an exact source SHA (observed #640 run 50630729998). A manual owner dispatch always retains the recovery route. The dispatch step passes the existing source_sha input; no new work-request field.
 
 ## Open questions
 
