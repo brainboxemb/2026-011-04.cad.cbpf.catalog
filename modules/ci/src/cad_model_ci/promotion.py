@@ -60,7 +60,8 @@ def write_receipt(repo, project, branch, selection, modules, models, *, reused_d
         return
     required_profile = "baseline" if reused_dev is not None else "full"
     if (selection.verification != required_profile or selection.modules is not None
-            or selection.models is not None or set(selection.tasks) != {"test", "build"}):
+            or selection.models is not None or selection.targets is not None
+            or set(selection.tasks) != {"test", "build"}):
         raise RuntimeError("Stable promotion requires full catalog qualification")
     match = re.fullmatch(r"refs/pull/([0-9]+)/merge", os.environ.get("GITHUB_REF", ""))
     if not match:
@@ -374,6 +375,7 @@ def _copy_bundle(repo, project, expected, bundle, *, namespace=None):
 def retain_full_publication(repo, project, branch, selection, modules, models):
     """Archive fresh full stable evidence, including non-public qualification cases."""
     if (branch != project.stable_branch or selection.verification != "full"
+            or selection.targets is not None
             or os.environ.get("GITHUB_EVENT_NAME") not in {"push", "workflow_dispatch"}):
         return
     if not project.forge.snapshot:
@@ -388,7 +390,7 @@ def retain_full_publication(repo, project, branch, selection, modules, models):
 def retain_dev_qualification(repo, project, branch, selection, modules, models):
     """Make complete, successful independent DEV evidence reusable by promotion."""
     if (branch != project.development_branch or not project.forge.snapshot
-            or selection.verification != "full"
+            or selection.verification != "full" or selection.targets is not None
             or set(selection.tasks) != {"test", "build"}):
         return
     # An impacted build-module change may cover all models while selecting
@@ -406,6 +408,7 @@ def retain_dev_qualification(repo, project, branch, selection, modules, models):
 def retain_full_dev_candidate(repo, project, branch, selection, modules, models, namespace):
     """Archive real full PR evidence; not yet a substitute for independent DEV qualification."""
     if (not project.forge.snapshot or selection.verification != "full"
+            or selection.targets is not None
             or branch in (project.stable_branch, project.development_branch)
             or os.environ.get("GITHUB_EVENT_NAME") != "pull_request"
             or os.environ.get("GITHUB_BASE_REF") != project.development_branch

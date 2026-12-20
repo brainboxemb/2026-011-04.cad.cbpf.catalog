@@ -71,5 +71,6 @@ def execute(
             verification=selection.verification or "full",
             qualification=qualification,
             full_models=selection.full_models,
+            selected_targets=selection.targets,
         )
         print(f"CAD build plan: {plan}", flush=True)

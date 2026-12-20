@@ -33,6 +33,13 @@ class BuildSelection:
     propagate_models: tuple[str, ...] | None = None
     # Directly changed owners must run full tests in an impacted regression.
     full_models: tuple[str, ...] = ()
+    targets: tuple[str, ...] | None = None
+    # Identity of a previously accepted request on permanent DEV.
+    request_source_sha: str | None = None
+    request_branch: str | None = None
+    review_pr: int | None = None
+    reason: str | None = None
+    baseline_sha: str | None = None
 
 
 def full_selection(branch: str) -> BuildSelection:
@@ -114,11 +121,24 @@ def load_build(repo: Path, branch: str) -> BuildSelection | None:
     if verification is not None and "build" not in tasks:
         raise ConfigError("verification requires the build task")
 
+    models = _ids(data.get("models"), "models", path)
+    targets = None
+    if "targets" in data:
+        targets = _ids(data["targets"], "targets", path)
+        if not targets:
+            raise ConfigError("targets must be a non-empty list")
+        if models != ():
+            raise ConfigError("targets require models: []")
+        if "build" not in tasks:
+            raise ConfigError("targets require the build task")
+
     return BuildSelection(
         branch=branch,
         modules=_ids(data.get("modules"), "modules", path),
-        models=_ids(data.get("models"), "models", path),
+        models=models,
         tasks=tuple(tasks),
+        targets=targets,
+        request_branch=branch,
         output_scope=output_scope,
         verification=verification,
     )

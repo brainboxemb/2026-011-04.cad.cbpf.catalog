@@ -104,6 +104,12 @@ def independent_selection_matches(selection, plan):
             or len(set(overrides)) != len(overrides) or not set(overrides) <= owners
             or (overrides and plan["verification"] != "regression")):
         return False
+    targets = selection.get("targets")
+    if targets is not None and (not isinstance(targets, list)
+                                or not all(isinstance(item, str) for item in targets)
+                                or len(set(targets)) != len(targets)
+                                or set(targets) != {row["id"] for row in plan["models"]}):
+        return False
     return all(model["verification"] == (
         "full" if model["owner"] in overrides else plan["verification"])
         for model in plan["models"])

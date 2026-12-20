@@ -110,7 +110,7 @@ def _require_review_request(repo, project, branch, selection, scope, sha):
         selected_ids=tuple(item.id for item in select(models, selection.models)),
         namespace="test", source_ref=branch, source_base_ref=project.development_branch,
         verification=verification_mode(project, branch, selection),
-        full_models=selection.full_models)
+        full_models=selection.full_models, selected_targets=selection.targets)
     plan = json.loads((scope / "build-plan.json").read_text(encoding="utf-8"))
     require_review_plan_inputs(plan, expected, origin=plan["source_sha"], target=sha)
     return plan
