@@ -47,6 +47,7 @@ class ReviewIndexTests(unittest.TestCase):
         self.assertIn('href="pr-502/">Model 502 &lt;script&gt;', page)
         self.assertNotIn("<script>", page)
         self.assertIn("Older preview; new source pending", page)
+        self.assertIn('<meta name="googlebot" content="noindex, follow">', page)
         self.assertEqual((self.test / "pr-501/index.html").read_text(), "review 501")
         self.assertEqual((self.root / "index.html").read_text(), "MAIN")
         self.assertEqual(self.sync(), ())
