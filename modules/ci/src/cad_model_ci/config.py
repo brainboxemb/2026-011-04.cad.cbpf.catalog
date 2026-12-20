@@ -34,6 +34,10 @@ class BuildSelection:
     # Directly changed owners must run full tests in an impacted regression.
     full_models: tuple[str, ...] = ()
     targets: tuple[str, ...] | None = None
+    # Identity of a previously accepted request on permanent DEV.
+    request_source_sha: str | None = None
+    request_branch: str | None = None
+    review_pr: int | None = None
 
 
 def full_selection(branch: str) -> BuildSelection:

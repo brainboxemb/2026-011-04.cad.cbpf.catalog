@@ -7,10 +7,12 @@ from fnmatch import fnmatchcase
 import os
 import re
 
-from .config import BuildSelection, ConfigError, full_selection
+from .config import BuildSelection, ConfigError, full_selection, load_build, _mapping
+from .history import reviewed_merge_head
 from cad_model_build.config import BuildConfigError, ModelConfig
 from cad_model_build.plan import resolve_targets
-from cad_model_build.input_changes import InputChange, is_change_report, is_model_presentation
+from cad_model_build.input_changes import (InputChange, is_change_report, is_model_presentation,
+                                           regular_ancestor_changes)
 
 from .items import PythonModule
 
@@ -145,6 +147,48 @@ def expand_model_dependents(
 
     ordered = tuple(model.id for model in models if model.id in selected | impacted)
     return replace(selection, models=ordered)
+
+
+def reviewed_target_selection(repo, project, branch, impact, models, *, paths,
+                              baseline, target, repository, token):
+    """Keep automatic owner selection unless exact accepted target scope is proved."""
+    if (impact.modules != () or not impact.models
+            or not any(path.startswith(project.models_root.as_posix() + "/") for path in paths)
+            or any(path != "build.yml" and not is_change_report(path)
+                   and not path.startswith(project.models_root.as_posix() + "/")
+                   for path in paths)):
+        return None
+    try:
+        path = repo / "build.yml"
+        if not path.is_file() or path.is_symlink():
+            return None
+        data = _mapping(path)
+        request_branch = data.get("branch")
+        if ("targets" not in data or not isinstance(request_branch, str)
+                or request_branch in (branch, project.stable_branch, project.experimental_branch)):
+            return None
+        request = load_build(repo, request_branch)
+        if request is None or request.targets is None:
+            return None
+        owners, _ = resolve_targets(models, request.targets)
+        affected = expand_model_dependents(impact, models)
+        if not set(affected.models or ()) <= set(owners):
+            return None
+        active = {model.id for model in models if model.process}
+        if not set(owners) <= active:
+            return None
+        if regular_ancestor_changes(repo, baseline, target) is None:
+            return None
+        proof = reviewed_merge_head(
+            repo, baseline, target, repository=repository, branch=branch,
+            token=token, request_branch=request_branch)
+        if proof is None:
+            return None
+        head, number = proof
+        return replace(impact, targets=request.targets, verification=request.verification,
+                       request_source_sha=head, request_branch=request_branch, review_pr=number)
+    except (ConfigError, BuildConfigError, OSError, ValueError, TypeError):
+        return None
 
 
 def verification_mode(project, branch, selection, *, qualification=False):

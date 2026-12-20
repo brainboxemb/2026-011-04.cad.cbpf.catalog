@@ -21,7 +21,7 @@ from .promotion import (retain_dev_qualification, retain_full_dev_candidate, ret
 from .runner import execute
 from .review_reuse import reuse_review
 from .selection import (changed_selection, model_selection, report_only_selection,
-                        verification_mode)
+                        reviewed_target_selection, verification_mode)
 
 
 def _selection(repo, project, branch, modules, models):
@@ -74,12 +74,16 @@ def _selection(repo, project, branch, modules, models):
         if paths is None:
             return full_selection(branch)
 
-        return changed_selection(
+        impact = changed_selection(
             branch=branch,
             paths=paths,
             modules=modules,
             models=models,
         )
+        reviewed = reviewed_target_selection(
+            repo, project, branch, impact, models, paths=paths,
+            baseline=baseline, target=target, repository=repository, token=token)
+        return reviewed if reviewed is not None else impact
 
     experimental_work = branch == experimental or base == experimental
     # The request persists after a temporary-to-EXP squash merge.
@@ -141,8 +145,14 @@ def qualification_selection(repo, project, branch, modules, models, *, scope, so
         if paths is not None:
             if project.forge.snapshot and toolchain_pin_update(repo, baseline, source_sha, paths):
                 return replace(full_selection(branch), verification="regression"), baseline, "toolchain-regression"
-            return changed_selection(branch=branch, paths=paths, modules=modules,
-                                     models=models), baseline, "changed-impact"
+            impact = changed_selection(branch=branch, paths=paths, modules=modules,
+                                       models=models)
+            reviewed = reviewed_target_selection(
+                repo, project, branch, impact, models, paths=paths,
+                baseline=baseline, target=source_sha, repository=repository, token=token)
+            if reviewed is not None:
+                return reviewed, baseline, "accepted-target-request"
+            return impact, baseline, "changed-impact"
     return full_selection(branch), None, "no-qualified-ancestor"
 
 
@@ -249,6 +259,9 @@ def main(argv=None) -> None:
             "full_models": list(selection.full_models),
             "modules": [item.id for item in selected_modules],
             "models": [item.id for item in selected_models],
+            "targets": list(selection.targets) if selection.targets is not None else None,
+            "request_source_sha": selection.request_source_sha,
+            "review_pr": selection.review_pr,
         }
         path = repo / project.output_root / "qualification-selection.json"
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -224,6 +224,7 @@ def resolve_plan(
         "source_ref": source_ref or namespace,
         "source_sha": built_source_sha,
         "verification": verification,
+        **({"selected_targets": list(selected_targets)} if selected_targets is not None else {}),
         **({"publication_previews": False} if qualification else {}),
         **({"execution": {"native_workers": project.native_workers,
                           **({"import_paths": list(project.import_paths)} if project.import_paths else {})}}

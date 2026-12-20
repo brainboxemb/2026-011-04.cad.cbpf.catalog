@@ -220,3 +220,71 @@ def successful_qualification_shas(
         if match and match[1] not in result:
             result.append(match[1])
     return tuple(result)
+
+
+def reviewed_merge_head(repo, baseline, target, *, repository, branch, token, request_branch):
+    """Prove one exact accepted squash merge; never trust a moving branch."""
+    if not all(re.fullmatch(r"[0-9a-f]{40}", sha) for sha in (baseline, target)):
+        return None
+
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "-C", str(repo), *args], text=True, stderr=subprocess.PIPE).strip()
+
+    try:
+        if git("rev-parse", "HEAD") != target:
+            return None
+        if git("rev-list", "--parents", "-n", "1", target).split() != [target, baseline]:
+            return None
+        api = f"https://api.github.com/repos/{repository}"
+        associated = _json(f"{api}/commits/{target}/pulls?per_page=100", token)
+        if len(associated) != 1:
+            return None
+        number = associated[0]["number"]
+        pr = _json(f"{api}/pulls/{number}", token)
+        head, base = pr["head"], pr["base"]
+        merged_at = pr.get("merged_at")
+        if (pr.get("merged") is not True or not merged_at
+                or pr.get("merge_commit_sha") != target
+                or base["ref"] != branch or head["ref"] != request_branch
+                or head["repo"]["full_name"] != repository
+                or base["repo"]["full_name"] != repository
+                or (pr.get("merged_by") or {}).get("login") != "github-actions[bot]"):
+            return None
+        head_sha = head["sha"]
+        if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
+            return None
+        commit = _json(f"{api}/git/commits/{head_sha}", token)
+        if commit["sha"] != head_sha or commit["tree"]["sha"] != git("rev-parse", "HEAD^{tree}"):
+            return None
+        owner = repository.split("/", 1)[0].casefold()
+        comments = _json(f"{api}/issues/{number}/comments?per_page=100", token)
+        if not any(
+            str((comment.get("user") or {}).get("login", "")).casefold() == owner
+            and comment.get("body") == "/merge"
+            and comment.get("created_at", "") <= merged_at
+            for comment in comments
+        ):
+            return None
+        runs = _json(
+            f"{api}/actions/workflows/ci.yml/runs?head_sha={head_sha}"
+            "&event=pull_request&per_page=100", token)["workflow_runs"]
+        matching = [run for run in runs
+                    if run.get("head_sha") == head_sha
+                    and run.get("head_branch") == request_branch
+                    and run.get("path") == ".github/workflows/ci.yml"
+                    and run.get("event") == "pull_request"
+                    and run.get("display_title") == f"CI {number}/merge"
+                    and (run.get("head_repository") or {}).get("full_name") == repository
+                    and (run.get("repository") or {}).get("full_name") == repository
+                    and run.get("created_at", "~") <= merged_at]
+        if not matching:
+            return None
+        latest = max(matching, key=lambda run: run["run_number"])
+        if (latest.get("status") != "completed" or latest.get("conclusion") != "success"
+                or latest.get("updated_at", "~") > merged_at):
+            return None
+        return head_sha, number
+    except (OSError, ValueError, TypeError, KeyError, AttributeError,
+            subprocess.SubprocessError):
+        return None
