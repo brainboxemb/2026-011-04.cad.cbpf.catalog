@@ -149,7 +149,7 @@ def attempt_audit(run, identity, archives=()):
                 raw = base64.b64decode(value["content"], validate=True)
             else:
                 raise ValueError("Invalid CI configuration encoding")
-            blob = hashlib.sha1(f"blob {len(raw)}\\0".encode() + raw).hexdigest()
+            blob = hashlib.sha1(f"blob {len(raw)}".encode() + bytes(1) + raw).hexdigest()
             if value.get("blob_sha") != blob:
                 raise ValueError("CI configuration blob mismatch")
         selection = capture.get("selection")
@@ -425,6 +425,8 @@ def render(repo, models, records, target, repository, branch, window, notes, *, 
                                "owner/default" if selection else "unknown")
             reason = (f"{selection.get('request_status')}: {selection.get('reason')}"
                       if selection else "selection not recorded")
+            if selection.get("execution_route"):
+                reason += f" ({selection['execution_route']})"
             if selection.get("review_pr"):
                 reason += f" (PR #{selection['review_pr']})"
             plan = audit["planned_targets"]
