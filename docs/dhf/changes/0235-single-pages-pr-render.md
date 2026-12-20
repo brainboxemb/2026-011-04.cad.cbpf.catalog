@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed |
+| Status | Implemented; candidate acceptance pending |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Continue approved CI simplification after MAIN writer repair |
