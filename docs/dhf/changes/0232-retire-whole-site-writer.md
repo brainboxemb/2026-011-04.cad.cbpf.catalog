@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed, candidate preparation during independent DEV verification of Change 0231 |
+| Status | Implemented on candidate branch during independent DEV verification of Change 0231; acceptance pending |
 | Date | 2026-12-20 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Continue approved simplification |
@@ -54,3 +54,18 @@ Do not allow a dirty renderer to claim an immutable revision. The trusted writer
 
 - [ ] Candidate and permanent DEV evidence.
 - [ ] MAIN promotion and new live trusted writer verification.
+
+## Implementation and test mapping
+
+The existing clean-input helper is now called by the permanent renderer before and after generation and by the trusted MAIN writer at every authorization check. The writer also checks its own workflow file. No change to source ancestry, artifact authorization, or scope write permissions.
+
+| Earlier whole-site test purpose | Live replacement |
+| --- | --- |
+| Replace stale files and preserve other scopes | Existing scope package and Git writer tests for independent updates, idempotence and sibling preservation. |
+| Reject missing, wrong or dirty generated input | Existing scope package, render and Git tests, including wrong plan digest and same-scope movement. |
+| Publish existing accepted CAD with a newer renderer | Existing renderer source/renderer separation and ancestry check. |
+| Reject PR writer, moved source and unrelated CAD | Current trusted authorization and scope source tests; new real Git checkout and unrelated CAD source tests. |
+| Reject changed source/build while staging | Existing source-change test and new same-scope build change after staging test. |
+| Refuse dirty renderer | New real Git tests in the active permanent renderer and trusted writer. |
+
+The two obsolete files are removed. The read-only `assemble` module, existing workflow files, and all current scope writer tests are retained. External private callers remain unconfirmed; the old CLI is not retained as a compatibility write path.
