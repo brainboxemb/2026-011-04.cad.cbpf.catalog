@@ -8,6 +8,8 @@ A 195 mm extension sits alongside the original 805 mm worktop. Two standard stee
 
 The left side uses two identical short rail sections so the standard hole pattern can be retained. A printed coupler supports both sections from below, just like the corner brackets, without obstructing the channel. Two further printed brackets support the joint between the worktop and its extension.
 
+A separate MFT Fixing Gauge is available in two mirrored configurations to check the insert positions against the straight board edges before fitting hardware.
+
 ### Wooden fence and sliding stop
 
 An 800 mm raised rear board and two 200 mm low boards bolt to the existing steel rails. The printed sliding stop clamps the rear board using an M6 screw. Two handed T-stops locate the guide laterally at the low boards. The horizontal arms finish flush with the wood; the upright ends extend 25 mm above it. The workpiece sets the guide height. The rear fence extends 17 mm left of the worktop. The guide's nominal cutting edge lies 5 mm beyond the steel rail ends, allowing a 1000 mm nominal distance to the leftmost fully supported stop.
