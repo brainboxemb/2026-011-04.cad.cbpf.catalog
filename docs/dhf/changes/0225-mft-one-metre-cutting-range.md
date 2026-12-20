@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Candidate correction — first full check found an interference |
+| Status | CAD delivery accepted on MAIN, 19 December 2026; physical prototype checks open |
 | Author | Catalog development |
 | Decision | Maintainer requests 800 × 18 × 65 mm fence and two 200 × 18 × 45 mm low boards; overhang permitted |
 | Issue | #535 — wooden MFT fence |
@@ -50,10 +50,15 @@ Physical saw/blade envelope, kerf calibration, loaded strength, new owners, libr
 The measured guide edge is a nominal cut datum, not a confirmed blade path. Do not approve manufacture before physical blade, guide support, mounting and workpiece checks. Preserve the immutable historical STEP and the previous accepted design. Revert through the normal integration policy if checks fail.
 
 ## Open checks
-- [ ] Independent geometry, parameter edits and interference.
-- [ ] TEST visual review and permanent DEV delivery.
+- [x] Independent geometry, parameter edits and interference.
+- [x] TEST visual review and permanent DEV delivery.
+- [x] MAIN promotion, permanent MAIN build and publication.
 - [ ] Actual saw/blade clearance and calibrated cut position.
 
 ## First candidate and correction
 
 Run [50506687468](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50506687468) generated 22 targets; 21 passed and the complete MFT failed. The nominal assembly check found 8.657142857 mm³ overlap between the longer rear board and the retained upper-left corner insert, which projects 0.25 mm beyond the rail. The CAD batch took 80.08 s and the pipeline 100.38 s. No verification limit was changed. Add a Ø16 mm, 1 mm deep recess in the rear board's inside face, 37 mm from its left end and 13.5 mm above its bottom. It covers the measured interference envelope and preserves the 800 mm stock, mounting plane and nominal cutting range. Remove π × 8² × 1 mm³ from the independently expected board volume. Repeat the full assembly and separate board checks; inspect the actual recess and all interference results.
+
+## Acceptance
+
+Corrected candidate 50507079278 and synchronized candidate 50530392527 passed 22/22 CAD cases. Permanent DEV 50531623951 and independent full DEV 50531639957 both passed 22/22. MAIN promotion #623 and permanent MAIN 50533335675 passed all 84 catalog cases; publication and deployment succeeded. The nominal one-metre range is accepted as CAD. Physical saw/kerf clearance, support, fastening and loaded behaviour remain open in #535. See the [final engineering review](../history/reviews/change0219-0223-0225-final-delivery.md).
