@@ -9,7 +9,7 @@ reviews. Do not start a parked design without the maintainer's decision.
 | Work | Next action |
 | --- | --- |
 | [#535](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/535) — Simple MFT | Change 0225 accepted on MAIN; nominal one-metre cutting range (800 mm fence, two 200 mm supports). Physical blade clearance, kerf, hardware and driver fit, plank fastening and screw edge distances, support-free printing, PETG strength/creep and loaded behavior remain open. |
-| [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) — CI and CAD cost | Boundary audit #608 is accepted on MAIN; implement the bounded report-only selection correction (#259) and retire obsolete paths only after equivalent safeguards are proved. Measure comparable workloads; keep verification requirements. |
+| [#10](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/10) — CI and CAD cost | Report-only selection (#259) and old publication writer retirement are accepted on MAIN after correction 0234. Direct Pages dispatch (0233) is accepted on DEV; consolidated PR rendering (0235) is integrated on DEV. Complete permanent checks, measured scheduling-weight refresh (0236), and MAIN promotion. Then review impact selection (A4) against actual input boundaries; keep verification requirements. |
 
 ## Other open engineering work
 
@@ -24,7 +24,6 @@ reviews. Do not start a parked design without the maintainer's decision.
 | #119 Remote | Maintain project descriptors; qualify actual cross-owner Run/Apply and review legacy imports. |
 | #133 / #372 / #351 | Continue owner-specific source and naming review (including physical acronyms and Windows execution), not a catalog-wide freeze. |
 | #348 | Complete durable latest-attempt/latest-full evidence and refresh. Do not put history scanning on the PR critical path. |
-| #259 | Report-only candidate #621 still ran 791 software tests and 84 CAD cases. Correct candidate selection with #608/#10 without weakening mixed-change gates. |
 | #404 | Reproduce header-width issue in current browser before changing presentation. |
 | #492 | First production release requires owner choice of model/version and third-party provenance review. Independent target release capability (Change 0219) is accepted on MAIN. |
 | #1 / #46 / #15 / #34 / #271 | Reconcile remaining historical migration, reference and verification issues against accepted current evidence; close only verified completion. |
