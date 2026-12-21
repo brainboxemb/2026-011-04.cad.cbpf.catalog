@@ -4414,43 +4414,7 @@
                                                                                 "source": {
                                                                                   "type": "sketch",
                                                                                   "name": "Mounting seat section",
-                                                                                  "plane": {
-                                                                                    "type": "construction_plane",
-                                                                                    "base": "XY",
-                                                                                    "origin": [
-                                                                                      {
-                                                                                        "type": "binary",
-                                                                                        "operator": "*",
-                                                                                        "left": {
-                                                                                          "type": "literal",
-                                                                                          "value": -1.0
-                                                                                        },
-                                                                                        "right": {
-                                                                                          "type": "parameter",
-                                                                                          "name": "screw_x_mm",
-                                                                                          "unit": "mm",
-                                                                                          "expression": {
-                                                                                            "type": "literal",
-                                                                                            "value": 8.0
-                                                                                          }
-                                                                                        }
-                                                                                      },
-                                                                                      {
-                                                                                        "type": "negate",
-                                                                                        "operand": {
-                                                                                          "type": "parameter",
-                                                                                          "name": "base_depth_mm",
-                                                                                          "unit": "mm",
-                                                                                          "expression": {
-                                                                                            "type": "literal",
-                                                                                            "value": 3.0
-                                                                                          }
-                                                                                        }
-                                                                                      },
-                                                                                      -8.0
-                                                                                    ],
-                                                                                    "rotations": []
-                                                                                  },
+                                                                                  "plane": "XY",
                                                                                   "entities": [
                                                                                     {
                                                                                       "type": "contour",
@@ -4998,6 +4962,38 @@
                                                                                         0
                                                                                       ]
                                                                                     }
+                                                                                  ],
+                                                                                  "origin": [
+                                                                                    {
+                                                                                      "type": "binary",
+                                                                                      "operator": "*",
+                                                                                      "left": {
+                                                                                        "type": "literal",
+                                                                                        "value": -1.0
+                                                                                      },
+                                                                                      "right": {
+                                                                                        "type": "parameter",
+                                                                                        "name": "screw_x_mm",
+                                                                                        "unit": "mm",
+                                                                                        "expression": {
+                                                                                          "type": "literal",
+                                                                                          "value": 8.0
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    {
+                                                                                      "type": "negate",
+                                                                                      "operand": {
+                                                                                        "type": "parameter",
+                                                                                        "name": "base_depth_mm",
+                                                                                        "unit": "mm",
+                                                                                        "expression": {
+                                                                                          "type": "literal",
+                                                                                          "value": 3.0
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    -8.0
                                                                                   ]
                                                                                 },
                                                                                 "axis": {
@@ -5062,32 +5058,7 @@
                                                                             "source": {
                                                                               "type": "sketch",
                                                                               "name": "Stepped locator section",
-                                                                              "plane": {
-                                                                                "type": "construction_plane",
-                                                                                "base": "XY",
-                                                                                "origin": [
-                                                                                  {
-                                                                                    "type": "binary",
-                                                                                    "operator": "*",
-                                                                                    "left": {
-                                                                                      "type": "literal",
-                                                                                      "value": -1.0
-                                                                                    },
-                                                                                    "right": {
-                                                                                      "type": "parameter",
-                                                                                      "name": "screw_x_mm",
-                                                                                      "unit": "mm",
-                                                                                      "expression": {
-                                                                                        "type": "literal",
-                                                                                        "value": 8.0
-                                                                                      }
-                                                                                    }
-                                                                                  },
-                                                                                  -0.05,
-                                                                                  -19.0
-                                                                                ],
-                                                                                "rotations": []
-                                                                              },
+                                                                              "plane": "XY",
                                                                               "entities": [
                                                                                 {
                                                                                   "type": "contour",
@@ -5166,6 +5137,27 @@
                                                                                     0
                                                                                   ]
                                                                                 }
+                                                                              ],
+                                                                              "origin": [
+                                                                                {
+                                                                                  "type": "binary",
+                                                                                  "operator": "*",
+                                                                                  "left": {
+                                                                                    "type": "literal",
+                                                                                    "value": -1.0
+                                                                                  },
+                                                                                  "right": {
+                                                                                    "type": "parameter",
+                                                                                    "name": "screw_x_mm",
+                                                                                    "unit": "mm",
+                                                                                    "expression": {
+                                                                                      "type": "literal",
+                                                                                      "value": 8.0
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                -0.05,
+                                                                                -19.0
                                                                               ]
                                                                             },
                                                                             "axis": {
@@ -5219,43 +5211,7 @@
                                                                         "source": {
                                                                           "type": "sketch",
                                                                           "name": "Mounting seat section",
-                                                                          "plane": {
-                                                                            "type": "construction_plane",
-                                                                            "base": "XY",
-                                                                            "origin": [
-                                                                              {
-                                                                                "type": "binary",
-                                                                                "operator": "*",
-                                                                                "left": {
-                                                                                  "type": "literal",
-                                                                                  "value": 1.0
-                                                                                },
-                                                                                "right": {
-                                                                                  "type": "parameter",
-                                                                                  "name": "screw_x_mm",
-                                                                                  "unit": "mm",
-                                                                                  "expression": {
-                                                                                    "type": "literal",
-                                                                                    "value": 8.0
-                                                                                  }
-                                                                                }
-                                                                              },
-                                                                              {
-                                                                                "type": "negate",
-                                                                                "operand": {
-                                                                                  "type": "parameter",
-                                                                                  "name": "base_depth_mm",
-                                                                                  "unit": "mm",
-                                                                                  "expression": {
-                                                                                    "type": "literal",
-                                                                                    "value": 3.0
-                                                                                  }
-                                                                                }
-                                                                              },
-                                                                              -8.0
-                                                                            ],
-                                                                            "rotations": []
-                                                                          },
+                                                                          "plane": "XY",
                                                                           "entities": [
                                                                             {
                                                                               "type": "contour",
@@ -5803,6 +5759,38 @@
                                                                                 0
                                                                               ]
                                                                             }
+                                                                          ],
+                                                                          "origin": [
+                                                                            {
+                                                                              "type": "binary",
+                                                                              "operator": "*",
+                                                                              "left": {
+                                                                                "type": "literal",
+                                                                                "value": 1.0
+                                                                              },
+                                                                              "right": {
+                                                                                "type": "parameter",
+                                                                                "name": "screw_x_mm",
+                                                                                "unit": "mm",
+                                                                                "expression": {
+                                                                                  "type": "literal",
+                                                                                  "value": 8.0
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            {
+                                                                              "type": "negate",
+                                                                              "operand": {
+                                                                                "type": "parameter",
+                                                                                "name": "base_depth_mm",
+                                                                                "unit": "mm",
+                                                                                "expression": {
+                                                                                  "type": "literal",
+                                                                                  "value": 3.0
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            -8.0
                                                                           ]
                                                                         },
                                                                         "axis": {
@@ -5867,32 +5855,7 @@
                                                                     "source": {
                                                                       "type": "sketch",
                                                                       "name": "Stepped locator section",
-                                                                      "plane": {
-                                                                        "type": "construction_plane",
-                                                                        "base": "XY",
-                                                                        "origin": [
-                                                                          {
-                                                                            "type": "binary",
-                                                                            "operator": "*",
-                                                                            "left": {
-                                                                              "type": "literal",
-                                                                              "value": 1.0
-                                                                            },
-                                                                            "right": {
-                                                                              "type": "parameter",
-                                                                              "name": "screw_x_mm",
-                                                                              "unit": "mm",
-                                                                              "expression": {
-                                                                                "type": "literal",
-                                                                                "value": 8.0
-                                                                              }
-                                                                            }
-                                                                          },
-                                                                          -0.05,
-                                                                          -19.0
-                                                                        ],
-                                                                        "rotations": []
-                                                                      },
+                                                                      "plane": "XY",
                                                                       "entities": [
                                                                         {
                                                                           "type": "contour",
@@ -5971,6 +5934,27 @@
                                                                             0
                                                                           ]
                                                                         }
+                                                                      ],
+                                                                      "origin": [
+                                                                        {
+                                                                          "type": "binary",
+                                                                          "operator": "*",
+                                                                          "left": {
+                                                                            "type": "literal",
+                                                                            "value": 1.0
+                                                                          },
+                                                                          "right": {
+                                                                            "type": "parameter",
+                                                                            "name": "screw_x_mm",
+                                                                            "unit": "mm",
+                                                                            "expression": {
+                                                                              "type": "literal",
+                                                                              "value": 8.0
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        -0.05,
+                                                                        -19.0
                                                                       ]
                                                                     },
                                                                     "axis": {
