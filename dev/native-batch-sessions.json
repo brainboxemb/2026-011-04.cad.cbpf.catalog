@@ -13,12 +13,12 @@
       ],
       "estimated_seconds": 57.078,
       "returncode": 0,
-      "python_pid": 10,
-      "elapsed_seconds": 55.067842514999995,
+      "python_pid": 9,
+      "elapsed_seconds": 40.13420461100003,
       "process_starts": [
         {
           "role": "build",
-          "pid": 14
+          "pid": 28
         }
       ]
     },
@@ -33,11 +33,11 @@
       "estimated_seconds": 58.697,
       "returncode": 0,
       "python_pid": 12,
-      "elapsed_seconds": 58.454948506,
+      "elapsed_seconds": 40.07526528699998,
       "process_starts": [
         {
           "role": "build",
-          "pid": 21
+          "pid": 14
         }
       ]
     },
@@ -54,11 +54,11 @@
       "estimated_seconds": 58.702,
       "returncode": 0,
       "python_pid": 13,
-      "elapsed_seconds": 59.917367582000004,
+      "elapsed_seconds": 41.67337186100002,
       "process_starts": [
         {
           "role": "build",
-          "pid": 23
+          "pid": 29
         }
       ]
     }
@@ -66,8 +66,64 @@
   "process_starts": [
     {
       "role": "build",
+      "pid": 28,
+      "startup_seconds": 0.007887118999974518,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "build",
       "pid": 14,
-      "startup_seconds": 0.0073607259999945995,
+      "startup_seconds": 0.005511904999991657,
       "initialization": [
         {
           "request": {
@@ -122,64 +178,8 @@
     },
     {
       "role": "build",
-      "pid": 21,
-      "startup_seconds": 0.011534011000001954,
-      "initialization": [
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-              "protocolVersion": "2025-06-18",
-              "capabilities": {},
-              "clientInfo": {
-                "name": "forge-dev",
-                "version": "0.1.0"
-              }
-            }
-          }
-        },
-        {
-          "response": {
-            "id": 1,
-            "jsonrpc": "2.0",
-            "result": {
-              "capabilities": {
-                "completions": {},
-                "prompts": {
-                  "listChanged": false
-                },
-                "resources": {
-                  "listChanged": true,
-                  "subscribe": true
-                },
-                "tools": {
-                  "listChanged": false
-                }
-              },
-              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-              "protocolVersion": "2025-06-18",
-              "serverInfo": {
-                "name": "solidcraft",
-                "title": "SolidCraft",
-                "version": "0.61.0"
-              }
-            }
-          }
-        },
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "method": "notifications/initialized"
-          }
-        }
-      ]
-    },
-    {
-      "role": "build",
-      "pid": 23,
-      "startup_seconds": 0.006782042000004651,
+      "pid": 29,
+      "startup_seconds": 0.006704085000023952,
       "initialization": [
         {
           "request": {
@@ -236,92 +236,92 @@
   "models": [
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/center/variants/plain.py",
-      "document_id": "edb0e282af5f500179a1e9854f294d8b-2",
-      "elapsed_seconds": 3.4253668630000007,
+      "document_id": "b53201fb6f8b9822c2f3dc854053a70b-2",
+      "elapsed_seconds": 2.7676697390000413,
       "id": "hub75-frame-coupler-center"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/left.py",
-      "document_id": "ecd9e452e28d8fae953078b4743dab34-2",
-      "elapsed_seconds": 3.097034477000001,
+      "document_id": "4bd8d57207555db157cdf921a0566f7b-2",
+      "elapsed_seconds": 2.087745539000025,
       "id": "hub75-frame-coupler-corner-left"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/left_tube.py",
-      "document_id": "edb0e282af5f500179a1e9854f294d8b-3",
-      "elapsed_seconds": 2.2577200019999992,
+      "document_id": "b53201fb6f8b9822c2f3dc854053a70b-3",
+      "elapsed_seconds": 1.7602769620000345,
       "id": "hub75-frame-coupler-corner-left-tube"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/left_tube_receiver.py",
-      "document_id": "2bf709a5face5c1e9eb180d8f0967899-2",
-      "elapsed_seconds": 3.5504927550000005,
+      "document_id": "31fff4cb3d04981600194d4faa6096b0-2",
+      "elapsed_seconds": 1.9892474979999974,
       "id": "hub75-frame-coupler-corner-left-tube-receiver"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/right.py",
-      "document_id": "2bf709a5face5c1e9eb180d8f0967899-3",
-      "elapsed_seconds": 1.804135501999994,
+      "document_id": "31fff4cb3d04981600194d4faa6096b0-3",
+      "elapsed_seconds": 1.095303350999984,
       "id": "hub75-frame-coupler-corner-right"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/right_tube.py",
-      "document_id": "ecd9e452e28d8fae953078b4743dab34-3",
-      "elapsed_seconds": 3.0918098060000005,
+      "document_id": "4bd8d57207555db157cdf921a0566f7b-3",
+      "elapsed_seconds": 2.1111678319999783,
       "id": "hub75-frame-coupler-corner-right-tube"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/corner/right_tube_receiver.py",
-      "document_id": "ecd9e452e28d8fae953078b4743dab34-4",
-      "elapsed_seconds": 2.2938786050000033,
+      "document_id": "4bd8d57207555db157cdf921a0566f7b-4",
+      "elapsed_seconds": 1.5312357370000313,
       "id": "hub75-frame-coupler-corner-right-tube-receiver"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/edge/model.py",
-      "document_id": "ecd9e452e28d8fae953078b4743dab34-5",
-      "elapsed_seconds": 2.907670232000001,
+      "document_id": "4bd8d57207555db157cdf921a0566f7b-5",
+      "elapsed_seconds": 2.0325799510000024,
       "id": "hub75-frame-coupler-edge"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/edge/tube.py",
-      "document_id": "edb0e282af5f500179a1e9854f294d8b-4",
-      "elapsed_seconds": 5.2260215239999965,
+      "document_id": "b53201fb6f8b9822c2f3dc854053a70b-4",
+      "elapsed_seconds": 3.7097745589999818,
       "id": "hub75-frame-coupler-edge-tube"
     },
     {
       "source": "/workspace/models/components/hub75_frame_coupler/cbpf/edge/tube_receiver.py",
-      "document_id": "edb0e282af5f500179a1e9854f294d8b-5",
-      "elapsed_seconds": 5.487662565000001,
+      "document_id": "b53201fb6f8b9822c2f3dc854053a70b-5",
+      "elapsed_seconds": 3.970811108000021,
       "id": "hub75-frame-coupler-edge-tube-receiver"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/standard.py",
-      "document_id": "2bf709a5face5c1e9eb180d8f0967899-4",
-      "elapsed_seconds": 18.52806174,
+      "document_id": "31fff4cb3d04981600194d4faa6096b0-4",
+      "elapsed_seconds": 11.849924778999991,
       "id": "hub75-display-frame-2panel"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/rail.py",
-      "document_id": "ecd9e452e28d8fae953078b4743dab34-6",
-      "elapsed_seconds": 26.472996422,
+      "document_id": "4bd8d57207555db157cdf921a0566f7b-6",
+      "elapsed_seconds": 18.425314584999967,
       "id": "hub75-display-frame-2panel-tube"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/receiver.py",
-      "document_id": "ecd9e452e28d8fae953078b4743dab34-7",
-      "elapsed_seconds": 21.790530586999992,
+      "document_id": "4bd8d57207555db157cdf921a0566f7b-7",
+      "elapsed_seconds": 15.270123565000006,
       "id": "hub75-display-frame-2panel-tube-dovetail"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/receiver_patterned.py",
-      "document_id": "2bf709a5face5c1e9eb180d8f0967899-5",
-      "elapsed_seconds": 34.101899552000006,
+      "document_id": "31fff4cb3d04981600194d4faa6096b0-5",
+      "elapsed_seconds": 24.75503174199997,
       "id": "hub75-display-frame-2panel-tube-dovetail-qualification-patterned"
     },
     {
       "source": "/workspace/models/subassemblies/hub75_display_frame_2panel/cbpf/rail_patterned.py",
-      "document_id": "edb0e282af5f500179a1e9854f294d8b-6",
-      "elapsed_seconds": 38.13168793700001,
+      "document_id": "b53201fb6f8b9822c2f3dc854053a70b-6",
+      "elapsed_seconds": 27.49876714000004,
       "id": "hub75-display-frame-2panel-tube-qualification-patterned"
     }
   ],
@@ -343,7 +343,7 @@
       "bytes": 57783,
       "git_blob": "efa62b1f95a545f10313a5636ce5f85e88a3116b",
       "sha256": "b4f49d102c1db7c61f4741ebae1c6a82c8da2f512aef6d76197076c44bd8bc9f",
-      "elapsed_seconds": 0.25609889799999763
+      "elapsed_seconds": 0.14825975899998411
     },
     {
       "path": "/output/models/hub75-frame-coupler-center/front.png",
@@ -361,7 +361,7 @@
       "bytes": 37168,
       "git_blob": "0327fcb1aebe0bef7a77c7a85a9fecf7de7c1581",
       "sha256": "84d8e772f33e86b04a94f1ebd29c145a5ba79f60a1b8b28fd9f1a54e8a49a77c",
-      "elapsed_seconds": 0.17555979200000138
+      "elapsed_seconds": 0.16827687299996796
     },
     {
       "path": "/output/models/hub75-frame-coupler-center/rear.png",
@@ -379,7 +379,7 @@
       "bytes": 49446,
       "git_blob": "90774d712d83804b745e0a7a339e5dfc4a0b99fa",
       "sha256": "a9d8748037b38d072fe8dff3c92b4fee36d92ca798157c9ef158167ab87424f1",
-      "elapsed_seconds": 0.21445227700000657
+      "elapsed_seconds": 0.20386655699996936
     },
     {
       "path": "/output/models/hub75-frame-coupler-center/side.png",
@@ -397,7 +397,7 @@
       "bytes": 28060,
       "git_blob": "ac74b3e74de4825f5cc7feffd658e7e70485c3d5",
       "sha256": "46c468084fba392abc77e649fa80817c3fe4c54ddeca6143eb0a93e024203c7a",
-      "elapsed_seconds": 0.1161024670000046
+      "elapsed_seconds": 0.12689131500002304
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left-tube/model.png",
@@ -415,7 +415,7 @@
       "bytes": 70667,
       "git_blob": "fed39d66614eba16e54f122ea231e8c29ebfb5ca",
       "sha256": "c974d552bfe7d03e93e7b8fbf55157f0ca1d39d887cf9b3ed357511ebd0f1261",
-      "elapsed_seconds": 0.1797673320000044
+      "elapsed_seconds": 0.16491041699998732
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left-tube/front.png",
@@ -433,7 +433,7 @@
       "bytes": 35258,
       "git_blob": "daf54b2ba5612e5686b2aa5f91bb441ff1960d5e",
       "sha256": "e7bd0735424aefc9650b856590f06c10d94018b21d5cf7e6c191bb1fb8d796a0",
-      "elapsed_seconds": 0.16555820300000335
+      "elapsed_seconds": 0.1370367270000088
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left-tube/rear.png",
@@ -451,7 +451,7 @@
       "bytes": 43529,
       "git_blob": "e2779f9f58a91d07ad652672eb17cd3e0b142cc0",
       "sha256": "7cc2899d931f4e19500ee992aefe2594676ffeb2a0e59e488ff6fab0d0b6fce0",
-      "elapsed_seconds": 0.15578004000000334
+      "elapsed_seconds": 0.14371685099996512
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left-tube/side.png",
@@ -469,7 +469,7 @@
       "bytes": 28489,
       "git_blob": "f171a91c91a091a3602f8c98847152f3475d6c2a",
       "sha256": "b6823f302f28608dbad70c7f9f5ca15be42bab76c212e425c5b3ef5f20e16282",
-      "elapsed_seconds": 0.14409689099999667
+      "elapsed_seconds": 0.1112526209999487
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge-tube/model.png",
@@ -487,7 +487,7 @@
       "bytes": 94099,
       "git_blob": "de1ccf202711e7d2b8662a7db70288f5428d17ee",
       "sha256": "ef0f78477c50b8509f44510244f0850792a288cfdd6ebf2ff7bfda7f0924fec3",
-      "elapsed_seconds": 0.19728594000000044
+      "elapsed_seconds": 0.18003973200001155
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge-tube/front.png",
@@ -505,7 +505,7 @@
       "bytes": 38177,
       "git_blob": "dd8f5dade868f4e4d006dce1e71b0bc755ae5423",
       "sha256": "1154ebe26df5a20827ba511031d285367830583099218683e66a2c67fda1df49",
-      "elapsed_seconds": 0.22006867800000407
+      "elapsed_seconds": 0.16243967600001952
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge-tube/rear.png",
@@ -523,7 +523,7 @@
       "bytes": 51076,
       "git_blob": "a448b2b9958d98ddb3338b7237509d6e381d1e6a",
       "sha256": "0c5a3b2a036b52ac05af6d3dc9ff569851c4197de70b69fce389438987ec8497",
-      "elapsed_seconds": 0.29255445900000154
+      "elapsed_seconds": 0.18793377299999747
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge-tube/side.png",
@@ -541,7 +541,7 @@
       "bytes": 27653,
       "git_blob": "a5faa1795bf5cc2779676077eeab4803b33a4f01",
       "sha256": "4b1b4af3ed9780d07e4ee560d2e46601d1d16eee47bd3ca0ecd30e314c54dfc0",
-      "elapsed_seconds": 0.14676120200000042
+      "elapsed_seconds": 0.1211305009999819
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/model.png",
@@ -559,7 +559,7 @@
       "bytes": 95537,
       "git_blob": "ba0884b6eeb67b29d31d9b57d3378c22b39b8003",
       "sha256": "457ad7c915b890e87c2f6c1866bc90d3dfadd540e6d807d4e336afdbdc709765",
-      "elapsed_seconds": 0.2567181790000035
+      "elapsed_seconds": 0.16973176700003023
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/front.png",
@@ -577,7 +577,7 @@
       "bytes": 38212,
       "git_blob": "cedb01bf6efecf889ff13139378b11d1d2bb51d3",
       "sha256": "46dab4cc3b4727a1773bc778e8a1238e4a5ce9aba4858f20da0d72d8de710c9d",
-      "elapsed_seconds": 0.24686457499998937
+      "elapsed_seconds": 0.21239967299999307
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/rear.png",
@@ -595,7 +595,7 @@
       "bytes": 50571,
       "git_blob": "88c95d0393ed78aa6972833f0c7071b2e2b81928",
       "sha256": "1bff7f76479b04649b279b4a4290a3dee282d6c598c2a0c3258376837a567906",
-      "elapsed_seconds": 0.28906486099999995
+      "elapsed_seconds": 0.2633142370000314
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge-tube-receiver/side.png",
@@ -613,7 +613,7 @@
       "bytes": 27699,
       "git_blob": "6fe69eccf5b5178968f04f86b44083a9b79838d3",
       "sha256": "e309ce3f07088bc3aa1401ff7ce6d1bfb3153a0e10794a7a0bec5f459e8be388",
-      "elapsed_seconds": 0.16888897799999825
+      "elapsed_seconds": 0.1328118350000409
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-qualification-patterned/model.png",
@@ -631,7 +631,7 @@
       "bytes": 194527,
       "git_blob": "1a6e231d3ee716aecf49b9a38602d506883a0c59",
       "sha256": "daf9b5bca1e6963c803c7e053c87b199cb11d15b8c11056a8c932b4e10192fff",
-      "elapsed_seconds": 0.7916236610000027
+      "elapsed_seconds": 0.5552828380000392
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-qualification-patterned/rear.png",
@@ -649,7 +649,7 @@
       "bytes": 84556,
       "git_blob": "05c5cff7de93cbd3e94834730887572f4fdc6acc",
       "sha256": "5356386964e7efecca7cd910cd2426c869b84ffac97676e0b8b411c5eefd62a9",
-      "elapsed_seconds": 0.45681585900000243
+      "elapsed_seconds": 0.3921741529999849
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-qualification-patterned/front.png",
@@ -667,7 +667,7 @@
       "bytes": 96295,
       "git_blob": "f6747d93cc4bb1edef3de791aaa3ad87ed6d49e6",
       "sha256": "0c44cb2f8e57550b8e1e6f338e304bf4cece3714230b8e76ad15cb5bdc49b434",
-      "elapsed_seconds": 1.0127880770000104
+      "elapsed_seconds": 0.5876434019999692
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-qualification-patterned/side.png",
@@ -685,7 +685,7 @@
       "bytes": 31122,
       "git_blob": "ea770cd831dcec28f5fcd4276b9d86cd2a2c79fb",
       "sha256": "3cd09a15a4a328ac3c68e453cc4d7378d9855fa15c9a7891a8fc9d56998d238e",
-      "elapsed_seconds": 0.4193395629999941
+      "elapsed_seconds": 0.25961276100002806
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver/model.png",
@@ -703,7 +703,7 @@
       "bytes": 70663,
       "git_blob": "3363ddce4744be5967a38309668b0e35ddd45c39",
       "sha256": "55013da222bc01c37ccf2ec18f655d57c107badc5938a32578f29fd0dc34a22c",
-      "elapsed_seconds": 0.20190518299999383
+      "elapsed_seconds": 0.14242660700000442
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver/front.png",
@@ -721,7 +721,7 @@
       "bytes": 35256,
       "git_blob": "b8fb85c09da8ce322df659524138af4fb41aa2d9",
       "sha256": "71e75ca9eec45c6bfd89bc1c5e4c43a21303835f03004bcbfa2b586872996483",
-      "elapsed_seconds": 0.19853623300000578
+      "elapsed_seconds": 0.13670250799998485
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver/rear.png",
@@ -739,7 +739,7 @@
       "bytes": 43344,
       "git_blob": "fa38b42d564db4848717497b28fb14a1014d3573",
       "sha256": "9ec59d68bbc8d9bf65d457c0b619b25b9ff2e421358e927dac22fc0dad83eb23",
-      "elapsed_seconds": 0.21798389500000326
+      "elapsed_seconds": 0.17876673800003573
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left-tube-receiver/side.png",
@@ -757,7 +757,7 @@
       "bytes": 28588,
       "git_blob": "2f609cbd9fbcf768bfdb1845f3e547897f07ba30",
       "sha256": "9609d36c9692a1f26225ce84be418dbe61dbcd924793ad494bded7ef4bf0dfad",
-      "elapsed_seconds": 0.14846143300000136
+      "elapsed_seconds": 0.15461677400003282
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right/model.png",
@@ -775,7 +775,7 @@
       "bytes": 78036,
       "git_blob": "7f0c9aec60d4d52285e9098c7cca265c79c5061e",
       "sha256": "b7f8d25e0ce3c61d3d750a02cab3254c18de7659d1be4a7403fb4301acc83d5a",
-      "elapsed_seconds": 0.16271031299999805
+      "elapsed_seconds": 0.1179897579999647
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right/front.png",
@@ -793,7 +793,7 @@
       "bytes": 35598,
       "git_blob": "2bf5c107e568a4ad4aac06837e1ea27ee30e9038",
       "sha256": "a541c7bcbf4eb3d2c45a60e7d25aa0880daace725801b5d0463e1fa3bd5ab43f",
-      "elapsed_seconds": 0.1882850769999962
+      "elapsed_seconds": 0.10120325100001537
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right/rear.png",
@@ -811,7 +811,7 @@
       "bytes": 41702,
       "git_blob": "84faa3366f191fd5ed1b8e58ec86ff3fd7dcac52",
       "sha256": "b31005fa2c412b1ab75321e2ded38914cddd5f08419a17a2d54bdd0f0e0ae2b8",
-      "elapsed_seconds": 0.22399957800000436
+      "elapsed_seconds": 0.11885924300003126
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right/side.png",
@@ -829,7 +829,7 @@
       "bytes": 26707,
       "git_blob": "b4956927a453f85ef4d76712014b24a9023daed6",
       "sha256": "a6170b9d16e8c067d80b970a3736e8bd356a6de17eb9a84aef56cb53af65bb2c",
-      "elapsed_seconds": 0.15995044399999614
+      "elapsed_seconds": 0.10616705000001048
     },
     {
       "path": "/output/models/hub75-display-frame-2panel/model.png",
@@ -847,7 +847,7 @@
       "bytes": 143221,
       "git_blob": "911003eadca2419773e578ae2ba892eefc17d9c6",
       "sha256": "bb946c94b59c353fba33948bc0871721f1ad251ad5b91c9734c188e5890e3fd8",
-      "elapsed_seconds": 0.5707632780000012
+      "elapsed_seconds": 0.3953276959999812
     },
     {
       "path": "/output/models/hub75-display-frame-2panel/rear.png",
@@ -865,7 +865,7 @@
       "bytes": 50735,
       "git_blob": "5232fb5a2d6a60443b74bfc582d2030993ed9222",
       "sha256": "9e3d8b1e71cfc86bdbb577bacc3e478922e5f0ca77e01fcc57e44428d89ef6f2",
-      "elapsed_seconds": 0.46692086599999527
+      "elapsed_seconds": 0.29797661700001754
     },
     {
       "path": "/output/models/hub75-display-frame-2panel/front.png",
@@ -883,7 +883,7 @@
       "bytes": 72296,
       "git_blob": "e5e71cde281777338e6eee4a8145cf236ccd716a",
       "sha256": "e91c120e0e9a9e284c3f04104429c6a3f057ce0f571e5bc1eb81e9d8b97e8b8d",
-      "elapsed_seconds": 0.6024041539999985
+      "elapsed_seconds": 0.3928526469999838
     },
     {
       "path": "/output/models/hub75-display-frame-2panel/side.png",
@@ -901,7 +901,7 @@
       "bytes": 28038,
       "git_blob": "6594db69d51bab581309c5f2e8da85910a805852",
       "sha256": "1f8adbaa39030590dd580fcdec596047504a5d394ddeb0bdada5557ea702c83b",
-      "elapsed_seconds": 0.21727473200000702
+      "elapsed_seconds": 0.14785309699999516
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-dovetail-qualification-patterned/model.png",
@@ -919,7 +919,7 @@
       "bytes": 194544,
       "git_blob": "44af60bbf80c7b55059e01f7a223a37964654c63",
       "sha256": "e415734937af10dde58f5c79e30ba00d342caeeec141807fdc3bf82098b3d66d",
-      "elapsed_seconds": 0.5567148920000022
+      "elapsed_seconds": 0.5140954420000412
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-dovetail-qualification-patterned/rear.png",
@@ -937,7 +937,7 @@
       "bytes": 84923,
       "git_blob": "71748b2e82688bdab4c09a8b91d2f9a65703e3e7",
       "sha256": "70ab594b43bbadf23bc750a501e90f6137850cb1f25474fcdc62cee0e5f91aa7",
-      "elapsed_seconds": 0.49733256400000414
+      "elapsed_seconds": 0.3702005389999954
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-dovetail-qualification-patterned/front.png",
@@ -955,7 +955,7 @@
       "bytes": 96269,
       "git_blob": "cfdef76ef5a59f6e5a7835964085b0e9b8534d96",
       "sha256": "575f19b1202bf02f17cca437d69473580d5daa1f4b4a673b8531ef6e79eee936",
-      "elapsed_seconds": 0.756017946
+      "elapsed_seconds": 0.5454228760000319
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-dovetail-qualification-patterned/side.png",
@@ -973,7 +973,7 @@
       "bytes": 31103,
       "git_blob": "703e47842865288bd9caa027072c0ebc6522565f",
       "sha256": "bd7134137c0b4ab81bf2f14eee18ad155b6b3af60398956415bcc49ecee1e34d",
-      "elapsed_seconds": 0.2543985200000094
+      "elapsed_seconds": 0.2184834259999775
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left/model.png",
@@ -991,7 +991,7 @@
       "bytes": 71627,
       "git_blob": "b65b49a290a251cc1a09bde49c940df1c64c0a79",
       "sha256": "b9ca5ba49e94ddf745bde997dd990d269ef21c92e05f317a9c548ea2d95b2ecf",
-      "elapsed_seconds": 0.22464282400000002
+      "elapsed_seconds": 0.15209346000000323
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left/front.png",
@@ -1009,7 +1009,7 @@
       "bytes": 35232,
       "git_blob": "6ae29c35555c9f630293f6fd19d7b77b28b3fce5",
       "sha256": "f70e2aa03c7cec5afbb6b1c4fc9d7c795850f1bb1213af6974047bd48eaf8223",
-      "elapsed_seconds": 0.1552549200000044
+      "elapsed_seconds": 0.14924226299996235
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left/rear.png",
@@ -1027,7 +1027,7 @@
       "bytes": 40782,
       "git_blob": "6af5d960c4a2371a85904c45450687e479723b99",
       "sha256": "960f1607816fa08df7e65c5f4e828ccc289881186830799f7ab502c58de2bfc9",
-      "elapsed_seconds": 0.2217542929999965
+      "elapsed_seconds": 0.16075859199997922
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-left/side.png",
@@ -1045,7 +1045,7 @@
       "bytes": 26919,
       "git_blob": "dbd825f1114a472f9ba9e60849891a5fc3d4a149",
       "sha256": "00170bccbde604d2cf4c5dabb411c0bef65daa08072fff1cd80a91f7b34b3e49",
-      "elapsed_seconds": 0.15944098199999956
+      "elapsed_seconds": 0.11862264999996341
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right-tube/model.png",
@@ -1063,7 +1063,7 @@
       "bytes": 77074,
       "git_blob": "78f09a60de694164423017cd9b8056ebc25224b7",
       "sha256": "e7f407055cb5d4f88245daedc580cce9c8cd464916aaaafc71bad21e0802b885",
-      "elapsed_seconds": 0.16687285799999785
+      "elapsed_seconds": 0.14799212299999454
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right-tube/front.png",
@@ -1081,7 +1081,7 @@
       "bytes": 35626,
       "git_blob": "8c35ee89cd703cc3dd20bad28b1849355957f3a4",
       "sha256": "0b9e6978595cd86452a114f61a9f91c7de3fc43cf9b7eab22140790f074e5ebe",
-      "elapsed_seconds": 0.16737649800000298
+      "elapsed_seconds": 0.14015673500000503
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right-tube/rear.png",
@@ -1099,7 +1099,7 @@
       "bytes": 44660,
       "git_blob": "06e23f2d30e3bf96a90699d8698b8e29173faddb",
       "sha256": "c383bc8a3c2f9e4ad2265e44a442745eaf3ab15fefd67ca7eb19fa4d401add6f",
-      "elapsed_seconds": 0.1833667569999946
+      "elapsed_seconds": 0.16681523400001197
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right-tube/side.png",
@@ -1117,7 +1117,7 @@
       "bytes": 28371,
       "git_blob": "9e2bbdef346c8c608da47579a6776869aacf1492",
       "sha256": "9e596c013f1bcb18ebd2106b917d4cb4c214889d35ea7d7413d9a9f610f44efb",
-      "elapsed_seconds": 0.12435029499999928
+      "elapsed_seconds": 0.11996577999997271
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right-tube-receiver/model.png",
@@ -1135,7 +1135,7 @@
       "bytes": 77079,
       "git_blob": "7d1cf915ae9e787e8a97f6cb9b6fbc5cf4650752",
       "sha256": "815f50039f33829cd276647323e24e2322a4dddde28c6885d200a6b1fadf174e",
-      "elapsed_seconds": 0.16296739099999513
+      "elapsed_seconds": 0.12859907400002157
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right-tube-receiver/front.png",
@@ -1153,7 +1153,7 @@
       "bytes": 35624,
       "git_blob": "c525a0bf4555cfce2a7f6d965cc90e09a567ef1d",
       "sha256": "94c347be3676ccb772f7849f4029ce79519f8795e96812cceb77ce9a4ad33275",
-      "elapsed_seconds": 0.19042834199999703
+      "elapsed_seconds": 0.1298445379999862
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right-tube-receiver/rear.png",
@@ -1171,7 +1171,7 @@
       "bytes": 44516,
       "git_blob": "69c1fa5685d43e25425dabe6229ec064593afe5d",
       "sha256": "906d0a0f71332282d0601ba3e710dfe1f91f2150d33bc7ca69b871670b6e59ac",
-      "elapsed_seconds": 0.17407524400000085
+      "elapsed_seconds": 0.1409471609999855
     },
     {
       "path": "/output/models/hub75-frame-coupler-corner-right-tube-receiver/side.png",
@@ -1189,7 +1189,7 @@
       "bytes": 28390,
       "git_blob": "f1e9e0ab07afe710fb45724466bbc668b6dac5b8",
       "sha256": "1e344e5d025db156c3894fe8a55c4a087d1825cad1d7c841387f96599a5d2a20",
-      "elapsed_seconds": 0.1310002499999996
+      "elapsed_seconds": 0.09219520599998532
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge/model.png",
@@ -1207,7 +1207,7 @@
       "bytes": 87442,
       "git_blob": "2c889e83f5e15e1066e962d0c7d9a17c8cb7f325",
       "sha256": "746139cf08e411ac03f9e4bb2d297d60a5064257d374ba31324bc58d94424c8c",
-      "elapsed_seconds": 0.19623552000000188
+      "elapsed_seconds": 0.14427474299998266
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge/front.png",
@@ -1225,7 +1225,7 @@
       "bytes": 33914,
       "git_blob": "7317a60cff3a6b664c9736e9f18fde0a086daa09",
       "sha256": "77eec17dd72ef6d8c9cb3970839c27ab7c8dfe3027635fe1d8d1705d2b9a4d43",
-      "elapsed_seconds": 0.18931348400000303
+      "elapsed_seconds": 0.14910378100000798
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge/rear.png",
@@ -1243,7 +1243,7 @@
       "bytes": 45529,
       "git_blob": "3f97f0a555596a3d2709e930a36d03fc6d122c63",
       "sha256": "2cb39c7fd05290990f1f9dd188f62f21e30e82871b4ed33fe4abab9e1e5a01ab",
-      "elapsed_seconds": 0.21775886599999694
+      "elapsed_seconds": 0.1767006250000236
     },
     {
       "path": "/output/models/hub75-frame-coupler-edge/side.png",
@@ -1261,7 +1261,7 @@
       "bytes": 26500,
       "git_blob": "304ad2862ad664319282829bc5a0d497f4cb76ce",
       "sha256": "df4063d55ec02efc7fec816b9649c59db9ae91153fe62850e1fc0d88a2a75974",
-      "elapsed_seconds": 0.13301284299999594
+      "elapsed_seconds": 0.13389685499998905
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube/model.png",
@@ -1279,7 +1279,7 @@
       "bytes": 173298,
       "git_blob": "eaac543c0da58274d56037fcaed0c89ccb6bf7f4",
       "sha256": "b3cd8a1e0ee2bcf095410eba7b6ce6a89d33f419dd6fe31807b51470c4459638",
-      "elapsed_seconds": 0.5395470259999939
+      "elapsed_seconds": 0.4329594629999747
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube/rear.png",
@@ -1297,7 +1297,7 @@
       "bytes": 84557,
       "git_blob": "032599eae77b0d6633edea17614f4275161514c7",
       "sha256": "f97b088141f8f026c8db1ca972927ba98d816ca86bfb0469672b054241e1df00",
-      "elapsed_seconds": 0.43818315199999347
+      "elapsed_seconds": 0.3801621829999817
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube/front.png",
@@ -1315,7 +1315,7 @@
       "bytes": 76103,
       "git_blob": "401edaca946d50aab01b31c8e4f6f91669ff7d5a",
       "sha256": "54ebc3f716b9a1a4f57437fbb9ff860aa09c15cf84a6a8161cb3197ad3595f11",
-      "elapsed_seconds": 0.5368599749999987
+      "elapsed_seconds": 0.46038429599997244
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube/side.png",
@@ -1333,7 +1333,7 @@
       "bytes": 31074,
       "git_blob": "afce6a24aab31ec1de0554b67261f9a6151d25d2",
       "sha256": "2b63377914530288c24f221f3f3cff51f92637041578b39ca4a301131ce4fcd6",
-      "elapsed_seconds": 0.17737025600000322
+      "elapsed_seconds": 0.16230222000001504
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-dovetail/model.png",
@@ -1351,7 +1351,7 @@
       "bytes": 173332,
       "git_blob": "2b6c127af14a4812bd318ee5dd033d5663095634",
       "sha256": "4f968b00fb33d3ca1a923eac83893d1ca5f6851c60ceed76ab4f7c1f555db2d0",
-      "elapsed_seconds": 0.40143878099999597
+      "elapsed_seconds": 0.3242233560000045
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-dovetail/rear.png",
@@ -1369,7 +1369,7 @@
       "bytes": 84924,
       "git_blob": "24cae3a19bb604bf8b7f434ce7cf1227c9dafb8e",
       "sha256": "85efc0a08f66c97edb96095620e8cc84b0eda7a9209cc6fe2e0b0e7edb931faf",
-      "elapsed_seconds": 0.3106963520000079
+      "elapsed_seconds": 0.2437519950000251
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-dovetail/front.png",
@@ -1387,7 +1387,7 @@
       "bytes": 76103,
       "git_blob": "907826cf48d9e4229d0b2f22e7b104e32601533d",
       "sha256": "ccde95ceaef9118e854bb4c5d56138cba46fbd09df8d9629a60d585c0c052e38",
-      "elapsed_seconds": 0.40301517700000034
+      "elapsed_seconds": 0.31447716499997114
     },
     {
       "path": "/output/models/hub75-display-frame-2panel-tube-dovetail/side.png",
@@ -1405,10 +1405,10 @@
       "bytes": 31054,
       "git_blob": "8f05ab7b643632ea7f77e8b5d136be34297dba78",
       "sha256": "ac492f95944b53aee47a9cf6d054492966f93d2948b26d9e5c3b6afc81305a56",
-      "elapsed_seconds": 0.13348515399999883
+      "elapsed_seconds": 0.10931695800002217
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 60.328778783999994,
+  "elapsed_seconds": 41.96207934500001,
   "worker_errors": []
 }
