@@ -54,11 +54,15 @@ class SimpleMFT:
         #               |         |    bore radius r
         #   bottom Z=0  |---------+
         # The lower-left grid station remains present; the center does not.
-        plane = Plane.XZ.move(
-            x=-(self.COLUMNS - 1) / 2 * self.hole_pitch_mm,
-            y=-(self.ROWS - 1) / 2 * self.hole_pitch_mm,
-        )
-        with Sketch("Dog hole section", plane=plane) as profile:
+        with Sketch(
+            "Dog hole section",
+            plane=Plane.XZ,
+            origin=(
+                -(self.COLUMNS - 1) / 2 * self.hole_pitch_mm,
+                -(self.ROWS - 1) / 2 * self.hole_pitch_mm,
+                0,
+            ),
+        ) as profile:
             Path2D([
                 Start(0, 0),
                 Right(radius_mm),
