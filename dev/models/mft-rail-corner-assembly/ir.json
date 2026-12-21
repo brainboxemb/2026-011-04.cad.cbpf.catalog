@@ -543,21 +543,23 @@
                     "type": "body_pattern",
                     "source": {
                       "geometry": {
-                        "type": "hole",
-                        "source": {
+                        "type": "boolean",
+                        "operation": "cut",
+                        "left": {
                           "geometry": {
                             "type": "body_pattern",
                             "source": {
                               "geometry": {
-                                "type": "hole",
-                                "source": {
+                                "type": "boolean",
+                                "operation": "cut",
+                                "left": {
                                   "geometry": {
-                                    "type": "boolean",
-                                    "operation": "cut",
-                                    "left": {
+                                    "type": "edge_modifier",
+                                    "kind": "chamfer",
+                                    "source": {
                                       "geometry": {
                                         "type": "boolean",
-                                        "operation": "cut",
+                                        "operation": "join",
                                         "left": {
                                           "geometry": {
                                             "type": "edge_modifier",
@@ -565,17 +567,17 @@
                                             "source": {
                                               "geometry": {
                                                 "type": "boolean",
-                                                "operation": "join",
+                                                "operation": "cut",
                                                 "left": {
                                                   "geometry": {
-                                                    "type": "edge_modifier",
-                                                    "kind": "chamfer",
-                                                    "source": {
+                                                    "type": "boolean",
+                                                    "operation": "cut",
+                                                    "left": {
                                                       "geometry": {
                                                         "type": "extrude",
                                                         "source": {
                                                           "type": "sketch",
-                                                          "name": "Closed corner stock",
+                                                          "name": "Corner frame outline",
                                                           "plane": "XY",
                                                           "entities": [
                                                             {
@@ -600,65 +602,93 @@
                                                                     75,
                                                                     5
                                                                   ],
-                                                                  "name": "vertex3"
+                                                                  "name": "vertex3",
+                                                                  "radius": 2.0
                                                                 },
                                                                 {
                                                                   "point": [
-                                                                    50,
+                                                                    49.0,
                                                                     5
                                                                   ],
-                                                                  "name": "vertex4"
+                                                                  "name": "vertex4",
+                                                                  "radius": 2.0
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    49.0,
+                                                                    133.0
+                                                                  ],
+                                                                  "name": "vertex5",
+                                                                  "radius": 2.0
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    19.0,
+                                                                    133.0
+                                                                  ],
+                                                                  "name": "vertex6",
+                                                                  "radius": 2.0
                                                                 },
                                                                 {
                                                                   "point": [
                                                                     5,
-                                                                    50
+                                                                    135.0
                                                                   ],
-                                                                  "name": "vertex5"
+                                                                  "name": "vertex7",
+                                                                  "radius": 2.0
                                                                 },
                                                                 {
                                                                   "point": [
                                                                     5,
-                                                                    75
+                                                                    145
                                                                   ],
-                                                                  "name": "vertex6"
+                                                                  "name": "vertex8",
+                                                                  "radius": 2.0
                                                                 },
                                                                 {
                                                                   "point": [
                                                                     0,
-                                                                    75
+                                                                    145
                                                                   ],
-                                                                  "name": "vertex7"
+                                                                  "name": "vertex9"
                                                                 }
                                                               ],
                                                               "segments": [
                                                                 {
                                                                   "type": "line",
-                                                                  "name": "rail_x"
+                                                                  "name": "line1"
                                                                 },
                                                                 {
                                                                   "type": "line",
-                                                                  "name": "end_x"
+                                                                  "name": "line2"
                                                                 },
                                                                 {
                                                                   "type": "line",
-                                                                  "name": "inside_x"
+                                                                  "name": "line3"
                                                                 },
                                                                 {
                                                                   "type": "line",
-                                                                  "name": "diagonal"
+                                                                  "name": "line4"
                                                                 },
                                                                 {
                                                                   "type": "line",
-                                                                  "name": "inside_y"
+                                                                  "name": "line5"
                                                                 },
                                                                 {
                                                                   "type": "line",
-                                                                  "name": "end_y"
+                                                                  "name": "line6"
                                                                 },
                                                                 {
                                                                   "type": "line",
-                                                                  "name": "rail_y"
+                                                                  "name": "line7"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "line8"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "line9"
                                                                 }
                                                               ],
                                                               "position": [
@@ -689,51 +719,106 @@
                                                         0.0
                                                       ]
                                                     },
-                                                    "size": 0.8,
-                                                    "edges": {
-                                                      "kind": "union",
-                                                      "faces": [],
-                                                      "points": [],
-                                                      "members": [
-                                                        {
-                                                          "kind": "faces",
-                                                          "faces": [
-                                                            "top"
-                                                          ],
-                                                          "points": []
-                                                        },
-                                                        {
-                                                          "kind": "at_start",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "end_x"
+                                                    "right": {
+                                                      "geometry": {
+                                                        "type": "extrude",
+                                                        "source": {
+                                                          "type": "sketch",
+                                                          "name": "Lower corner window",
+                                                          "plane": "XY",
+                                                          "entities": [
+                                                            {
+                                                              "type": "contour",
+                                                              "vertices": [
+                                                                {
+                                                                  "point": [
+                                                                    5,
+                                                                    5
+                                                                  ],
+                                                                  "name": "vertex1",
+                                                                  "radius": 2.0
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    43.0,
+                                                                    5
+                                                                  ],
+                                                                  "name": "vertex2",
+                                                                  "radius": 2.0
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    43.0,
+                                                                    103.0
+                                                                  ],
+                                                                  "name": "vertex3",
+                                                                  "radius": 2.0
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    19.0,
+                                                                    103.0
+                                                                  ],
+                                                                  "name": "vertex4",
+                                                                  "radius": 2.0
+                                                                },
+                                                                {
+                                                                  "point": [
+                                                                    5,
+                                                                    95.0
+                                                                  ],
+                                                                  "name": "vertex5",
+                                                                  "radius": 2.0
+                                                                }
+                                                              ],
+                                                              "segments": [
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "line1"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "line2"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "line3"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "line4"
+                                                                },
+                                                                {
+                                                                  "type": "line",
+                                                                  "name": "line5"
+                                                                }
+                                                              ],
+                                                              "position": [
+                                                                0,
+                                                                0
+                                                              ]
+                                                            }
                                                           ]
                                                         },
-                                                        {
-                                                          "kind": "at_end",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "end_x"
-                                                          ]
+                                                        "distance": {
+                                                          "type": "binary",
+                                                          "operator": "+",
+                                                          "left": {
+                                                            "type": "literal",
+                                                            "value": 27.0
+                                                          },
+                                                          "right": {
+                                                            "type": "dimensioned_literal",
+                                                            "value": 6.0,
+                                                            "unit": "mm"
+                                                          }
                                                         },
-                                                        {
-                                                          "kind": "at_start",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "end_y"
-                                                          ]
-                                                        },
-                                                        {
-                                                          "kind": "at_end",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "end_y"
-                                                          ]
-                                                        }
+                                                        "direction": null
+                                                      },
+                                                      "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
                                                       ]
                                                     }
                                                   },
@@ -745,192 +830,87 @@
                                                 },
                                                 "right": {
                                                   "geometry": {
-                                                    "type": "edge_modifier",
-                                                    "kind": "chamfer",
+                                                    "type": "extrude",
                                                     "source": {
-                                                      "geometry": {
-                                                        "type": "extrude",
-                                                        "source": {
-                                                          "type": "sketch",
-                                                          "name": "Support feet",
-                                                          "plane": "XY",
-                                                          "entities": [
+                                                      "type": "sketch",
+                                                      "name": "Upper corner window",
+                                                      "plane": "XY",
+                                                      "entities": [
+                                                        {
+                                                          "type": "contour",
+                                                          "vertices": [
                                                             {
-                                                              "type": "contour",
-                                                              "vertices": [
-                                                                {
-                                                                  "point": [
-                                                                    0,
-                                                                    0
-                                                                  ],
-                                                                  "name": "vertex1"
-                                                                },
-                                                                {
-                                                                  "point": [
-                                                                    75,
-                                                                    0
-                                                                  ],
-                                                                  "name": "vertex2"
-                                                                },
-                                                                {
-                                                                  "point": [
-                                                                    75,
-                                                                    -18.0
-                                                                  ],
-                                                                  "name": "vertex3"
-                                                                },
-                                                                {
-                                                                  "point": [
-                                                                    0,
-                                                                    -18.0
-                                                                  ],
-                                                                  "name": "vertex4"
-                                                                },
-                                                                {
-                                                                  "point": [
-                                                                    -18.0,
-                                                                    0
-                                                                  ],
-                                                                  "name": "vertex5"
-                                                                },
-                                                                {
-                                                                  "point": [
-                                                                    -18.0,
-                                                                    75
-                                                                  ],
-                                                                  "name": "vertex6"
-                                                                },
-                                                                {
-                                                                  "point": [
-                                                                    0.0,
-                                                                    75
-                                                                  ],
-                                                                  "name": "vertex7"
-                                                                }
+                                                              "point": [
+                                                                5,
+                                                                101.0
                                                               ],
-                                                              "segments": [
-                                                                {
-                                                                  "type": "line",
-                                                                  "name": "seat_x"
-                                                                },
-                                                                {
-                                                                  "type": "line",
-                                                                  "name": "end_x"
-                                                                },
-                                                                {
-                                                                  "type": "line",
-                                                                  "name": "outer_x"
-                                                                },
-                                                                {
-                                                                  "type": "arc_three_point",
-                                                                  "name": "round",
-                                                                  "through": [
-                                                                    -12.727922061357855,
-                                                                    -12.727922061357855
-                                                                  ]
-                                                                },
-                                                                {
-                                                                  "type": "line",
-                                                                  "name": "outer_y"
-                                                                },
-                                                                {
-                                                                  "type": "line",
-                                                                  "name": "end_y"
-                                                                },
-                                                                {
-                                                                  "type": "line",
-                                                                  "name": "seat_y"
-                                                                }
+                                                              "name": "vertex1",
+                                                              "radius": 2.0
+                                                            },
+                                                            {
+                                                              "point": [
+                                                                19.0,
+                                                                109.0
                                                               ],
-                                                              "position": [
-                                                                0,
-                                                                0
-                                                              ]
+                                                              "name": "vertex2",
+                                                              "radius": 2.0
+                                                            },
+                                                            {
+                                                              "point": [
+                                                                19.0,
+                                                                127.0
+                                                              ],
+                                                              "name": "vertex3",
+                                                              "radius": 2.0
+                                                            },
+                                                            {
+                                                              "point": [
+                                                                5,
+                                                                129.0
+                                                              ],
+                                                              "name": "vertex4",
+                                                              "radius": 2.0
                                                             }
-                                                          ]
-                                                        },
-                                                        "distance": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 6.0,
-                                                          "unit": "mm"
-                                                        },
-                                                        "direction": null
-                                                      },
-                                                      "position": [
-                                                        0.0,
-                                                        0.0,
-                                                        0.0
-                                                      ]
-                                                    },
-                                                    "size": 0.8,
-                                                    "edges": {
-                                                      "kind": "union",
-                                                      "faces": [],
-                                                      "points": [],
-                                                      "members": [
-                                                        {
-                                                          "kind": "profile",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "end_x"
                                                           ],
-                                                          "sides": "top"
-                                                        },
-                                                        {
-                                                          "kind": "profile",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "outer_x"
+                                                          "segments": [
+                                                            {
+                                                              "type": "line",
+                                                              "name": "line1"
+                                                            },
+                                                            {
+                                                              "type": "line",
+                                                              "name": "line2"
+                                                            },
+                                                            {
+                                                              "type": "line",
+                                                              "name": "line3"
+                                                            },
+                                                            {
+                                                              "type": "line",
+                                                              "name": "line4"
+                                                            }
                                                           ],
-                                                          "sides": "top"
-                                                        },
-                                                        {
-                                                          "kind": "profile",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "round"
-                                                          ],
-                                                          "sides": "top"
-                                                        },
-                                                        {
-                                                          "kind": "profile",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "outer_y"
-                                                          ],
-                                                          "sides": "top"
-                                                        },
-                                                        {
-                                                          "kind": "profile",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "end_y"
-                                                          ],
-                                                          "sides": "top"
-                                                        },
-                                                        {
-                                                          "kind": "at_end",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "end_x"
-                                                          ]
-                                                        },
-                                                        {
-                                                          "kind": "at_start",
-                                                          "faces": [],
-                                                          "points": [],
-                                                          "names": [
-                                                            "end_y"
+                                                          "position": [
+                                                            0,
+                                                            0
                                                           ]
                                                         }
                                                       ]
-                                                    }
+                                                    },
+                                                    "distance": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "literal",
+                                                        "value": 27.0
+                                                      },
+                                                      "right": {
+                                                        "type": "dimensioned_literal",
+                                                        "value": 6.0,
+                                                        "unit": "mm"
+                                                      }
+                                                    },
+                                                    "direction": null
                                                   },
                                                   "position": [
                                                     0.0,
@@ -949,7 +929,7 @@
                                             "edges": {
                                               "kind": "faces",
                                               "faces": [
-                                                "bottom"
+                                                "top"
                                               ],
                                               "points": []
                                             }
@@ -962,413 +942,179 @@
                                         },
                                         "right": {
                                           "geometry": {
-                                            "type": "extrude",
+                                            "type": "edge_modifier",
+                                            "kind": "chamfer",
                                             "source": {
-                                              "type": "sketch",
-                                              "name": "Bolt tool passages",
-                                              "plane": "XZ",
-                                              "entities": [
-                                                {
-                                                  "type": "contour",
-                                                  "vertices": [
+                                              "geometry": {
+                                                "type": "extrude",
+                                                "source": {
+                                                  "type": "sketch",
+                                                  "name": "Two rail seats",
+                                                  "plane": "XY",
+                                                  "entities": [
                                                     {
-                                                      "point": [
-                                                        5.5,
+                                                      "type": "contour",
+                                                      "vertices": [
                                                         {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 6.0,
-                                                              "unit": "mm"
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 13.5
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 7.0
-                                                          }
+                                                          "point": [
+                                                            0,
+                                                            0
+                                                          ],
+                                                          "name": "vertex1"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            75,
+                                                            0
+                                                          ],
+                                                          "name": "vertex2"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            75,
+                                                            -18.0
+                                                          ],
+                                                          "name": "vertex3",
+                                                          "radius": 2.0
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            0,
+                                                            -18.0
+                                                          ],
+                                                          "name": "vertex4"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            -18.0,
+                                                            0
+                                                          ],
+                                                          "name": "vertex5"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            -18.0,
+                                                            145
+                                                          ],
+                                                          "name": "vertex6",
+                                                          "radius": 2.0
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            0.0,
+                                                            145
+                                                          ],
+                                                          "name": "vertex7"
                                                         }
                                                       ],
-                                                      "name": "vertex1"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        19.5,
+                                                      "segments": [
                                                         {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 6.0,
-                                                              "unit": "mm"
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 13.5
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 7.0
-                                                          }
+                                                          "type": "line",
+                                                          "name": "seat_x"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "end_x"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "outer_x"
+                                                        },
+                                                        {
+                                                          "type": "arc_three_point",
+                                                          "name": "round",
+                                                          "through": [
+                                                            -12.727922061357855,
+                                                            -12.727922061357855
+                                                          ]
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "outer_y"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "end_y"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "seat_y"
                                                         }
                                                       ],
-                                                      "name": "vertex2"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        19.5,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 6.0,
-                                                                "unit": "mm"
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 13.5
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 7.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 10.0
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex3"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        12.5,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 6.0,
-                                                                "unit": "mm"
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 13.5
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 3.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 7.0
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex4"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        5.5,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "+",
-                                                                "left": {
-                                                                  "type": "dimensioned_literal",
-                                                                  "value": 6.0,
-                                                                  "unit": "mm"
-                                                                },
-                                                                "right": {
-                                                                  "type": "literal",
-                                                                  "value": 13.5
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 3.0
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 5.5
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 5.5
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex5"
+                                                      "position": [
+                                                        0,
+                                                        0
+                                                      ]
                                                     }
-                                                  ],
-                                                  "segments": [
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line1"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line2"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line3"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line4"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line5"
-                                                    }
-                                                  ],
-                                                  "position": [
-                                                    0,
-                                                    0
                                                   ]
                                                 },
-                                                {
-                                                  "type": "contour",
-                                                  "vertices": [
-                                                    {
-                                                      "point": [
-                                                        55.5,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 6.0,
-                                                              "unit": "mm"
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 13.5
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 7.0
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex1"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        69.5,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 6.0,
-                                                              "unit": "mm"
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 13.5
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 7.0
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex2"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        69.5,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 6.0,
-                                                                "unit": "mm"
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 13.5
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 7.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 10.0
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex3"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        62.5,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "dimensioned_literal",
-                                                                "value": 6.0,
-                                                                "unit": "mm"
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 13.5
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 3.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 7.0
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex4"
-                                                    },
-                                                    {
-                                                      "point": [
-                                                        55.5,
-                                                        {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "+",
-                                                              "left": {
-                                                                "type": "binary",
-                                                                "operator": "+",
-                                                                "left": {
-                                                                  "type": "dimensioned_literal",
-                                                                  "value": 6.0,
-                                                                  "unit": "mm"
-                                                                },
-                                                                "right": {
-                                                                  "type": "literal",
-                                                                  "value": 13.5
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 3.0
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 55.5
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 55.5
-                                                          }
-                                                        }
-                                                      ],
-                                                      "name": "vertex5"
-                                                    }
-                                                  ],
-                                                  "segments": [
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line1"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line2"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line3"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line4"
-                                                    },
-                                                    {
-                                                      "type": "line",
-                                                      "name": "line5"
-                                                    }
-                                                  ],
-                                                  "position": [
-                                                    0,
-                                                    0
-                                                  ]
-                                                }
-                                              ],
-                                              "offset": -5.0
+                                                "distance": {
+                                                  "type": "dimensioned_literal",
+                                                  "value": 6.0,
+                                                  "unit": "mm"
+                                                },
+                                                "direction": null
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ]
                                             },
-                                            "distance": -75,
-                                            "direction": null
+                                            "size": 0.8,
+                                            "edges": {
+                                              "kind": "union",
+                                              "faces": [],
+                                              "points": [],
+                                              "members": [
+                                                {
+                                                  "kind": "profile",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "end_x"
+                                                  ],
+                                                  "sides": "top"
+                                                },
+                                                {
+                                                  "kind": "profile",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "outer_x"
+                                                  ],
+                                                  "sides": "top"
+                                                },
+                                                {
+                                                  "kind": "profile",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "round"
+                                                  ],
+                                                  "sides": "top"
+                                                },
+                                                {
+                                                  "kind": "profile",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "outer_y"
+                                                  ],
+                                                  "sides": "top"
+                                                },
+                                                {
+                                                  "kind": "profile",
+                                                  "faces": [],
+                                                  "points": [],
+                                                  "names": [
+                                                    "end_y"
+                                                  ],
+                                                  "sides": "top"
+                                                }
+                                              ]
+                                            },
+                                            "tangent_chain": true
                                           },
                                           "position": [
                                             0.0,
@@ -1383,421 +1129,13 @@
                                         0.0
                                       ]
                                     },
-                                    "right": {
-                                      "geometry": {
-                                        "type": "extrude",
-                                        "source": {
-                                          "type": "sketch",
-                                          "name": "Bolt tool passages",
-                                          "plane": "YZ",
-                                          "entities": [
-                                            {
-                                              "type": "contour",
-                                              "vertices": [
-                                                {
-                                                  "point": [
-                                                    5.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 6.0,
-                                                          "unit": "mm"
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 13.5
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 7.0
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex1"
-                                                },
-                                                {
-                                                  "point": [
-                                                    19.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 6.0,
-                                                          "unit": "mm"
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 13.5
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 7.0
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex2"
-                                                },
-                                                {
-                                                  "point": [
-                                                    19.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 6.0,
-                                                            "unit": "mm"
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 13.5
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 7.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 10.0
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex3"
-                                                },
-                                                {
-                                                  "point": [
-                                                    12.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 6.0,
-                                                            "unit": "mm"
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 13.5
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 3.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 7.0
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex4"
-                                                },
-                                                {
-                                                  "point": [
-                                                    5.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 6.0,
-                                                              "unit": "mm"
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 13.5
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 3.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 5.5
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 5.5
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex5"
-                                                }
-                                              ],
-                                              "segments": [
-                                                {
-                                                  "type": "line",
-                                                  "name": "line1"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line2"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line3"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line4"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line5"
-                                                }
-                                              ],
-                                              "position": [
-                                                0,
-                                                0
-                                              ]
-                                            },
-                                            {
-                                              "type": "contour",
-                                              "vertices": [
-                                                {
-                                                  "point": [
-                                                    55.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 6.0,
-                                                          "unit": "mm"
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 13.5
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 7.0
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex1"
-                                                },
-                                                {
-                                                  "point": [
-                                                    69.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "dimensioned_literal",
-                                                          "value": 6.0,
-                                                          "unit": "mm"
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 13.5
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 7.0
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex2"
-                                                },
-                                                {
-                                                  "point": [
-                                                    69.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 6.0,
-                                                            "unit": "mm"
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 13.5
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 7.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 10.0
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex3"
-                                                },
-                                                {
-                                                  "point": [
-                                                    62.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "dimensioned_literal",
-                                                            "value": 6.0,
-                                                            "unit": "mm"
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 13.5
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 3.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 7.0
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex4"
-                                                },
-                                                {
-                                                  "point": [
-                                                    55.5,
-                                                    {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "+",
-                                                            "left": {
-                                                              "type": "dimensioned_literal",
-                                                              "value": 6.0,
-                                                              "unit": "mm"
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 13.5
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 3.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 55.5
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 55.5
-                                                      }
-                                                    }
-                                                  ],
-                                                  "name": "vertex5"
-                                                }
-                                              ],
-                                              "segments": [
-                                                {
-                                                  "type": "line",
-                                                  "name": "line1"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line2"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line3"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line4"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line5"
-                                                }
-                                              ],
-                                              "position": [
-                                                0,
-                                                0
-                                              ]
-                                            }
-                                          ],
-                                          "offset": 5.0
-                                        },
-                                        "distance": 75,
-                                        "direction": null
-                                      },
-                                      "position": [
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                      ]
+                                    "size": 0.8,
+                                    "edges": {
+                                      "kind": "faces",
+                                      "faces": [
+                                        "bottom"
+                                      ],
+                                      "points": []
                                     }
                                   },
                                   "position": [
@@ -1806,34 +1144,164 @@
                                     0.0
                                   ]
                                 },
-                                "diameter": 8.5,
-                                "depth": 5.0,
-                                "entry": [
-                                  12.5,
-                                  0.0,
-                                  {
-                                    "type": "binary",
-                                    "operator": "+",
-                                    "left": {
-                                      "type": "dimensioned_literal",
-                                      "value": 6.0,
-                                      "unit": "mm"
+                                "right": {
+                                  "geometry": {
+                                    "type": "revolve",
+                                    "source": {
+                                      "type": "sketch",
+                                      "name": "Short rail bore",
+                                      "plane": "XY",
+                                      "entities": [
+                                        {
+                                          "type": "contour",
+                                          "vertices": [
+                                            {
+                                              "point": [
+                                                0,
+                                                -1
+                                              ],
+                                              "name": "vertex1"
+                                            },
+                                            {
+                                              "point": [
+                                                4.65,
+                                                -1
+                                              ],
+                                              "name": "vertex2"
+                                            },
+                                            {
+                                              "point": [
+                                                4.65,
+                                                0
+                                              ],
+                                              "name": "vertex3"
+                                            },
+                                            {
+                                              "point": [
+                                                4.25,
+                                                0.4
+                                              ],
+                                              "name": "vertex4"
+                                            },
+                                            {
+                                              "point": [
+                                                4.25,
+                                                4.6000000000000005
+                                              ],
+                                              "name": "vertex5"
+                                            },
+                                            {
+                                              "point": [
+                                                4.65,
+                                                5
+                                              ],
+                                              "name": "vertex6"
+                                            },
+                                            {
+                                              "point": [
+                                                4.65,
+                                                6
+                                              ],
+                                              "name": "vertex7"
+                                            },
+                                            {
+                                              "point": [
+                                                0.0,
+                                                6
+                                              ],
+                                              "name": "vertex8"
+                                            }
+                                          ],
+                                          "segments": [
+                                            {
+                                              "type": "line",
+                                              "name": "line1"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line2"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line3"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line4"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line5"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line6"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line7"
+                                            },
+                                            {
+                                              "type": "line",
+                                              "name": "line8"
+                                            }
+                                          ],
+                                          "position": [
+                                            0,
+                                            0
+                                          ]
+                                        }
+                                      ],
+                                      "origin": [
+                                        12.5,
+                                        0.0,
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "dimensioned_literal",
+                                            "value": 6.0,
+                                            "unit": "mm"
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 13.5
+                                          }
+                                        }
+                                      ]
                                     },
-                                    "right": {
-                                      "type": "literal",
-                                      "value": 13.5
-                                    }
-                                  }
-                                ],
-                                "direction": [
-                                  0.0,
-                                  1.0,
-                                  0.0
-                                ],
-                                "options": {
-                                  "type": "countersink",
-                                  "diameter": 9.3,
-                                  "angle": 90.0
+                                    "axis": {
+                                      "origin": [
+                                        12.5,
+                                        0.0,
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "dimensioned_literal",
+                                            "value": 6.0,
+                                            "unit": "mm"
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 13.5
+                                          }
+                                        }
+                                      ],
+                                      "direction": [
+                                        0.0,
+                                        1.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "angle": 360.0,
+                                    "sym": false
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
                                 }
                               },
                               "position": [
@@ -1871,34 +1339,164 @@
                             0.0
                           ]
                         },
-                        "diameter": 8.5,
-                        "depth": 5.0,
-                        "entry": [
-                          0.0,
-                          12.5,
-                          {
-                            "type": "binary",
-                            "operator": "+",
-                            "left": {
-                              "type": "dimensioned_literal",
-                              "value": 6.0,
-                              "unit": "mm"
+                        "right": {
+                          "geometry": {
+                            "type": "revolve",
+                            "source": {
+                              "type": "sketch",
+                              "name": "Long rail bore",
+                              "plane": "XY",
+                              "entities": [
+                                {
+                                  "type": "contour",
+                                  "vertices": [
+                                    {
+                                      "point": [
+                                        -1,
+                                        0
+                                      ],
+                                      "name": "vertex1"
+                                    },
+                                    {
+                                      "point": [
+                                        -1,
+                                        4.65
+                                      ],
+                                      "name": "vertex2"
+                                    },
+                                    {
+                                      "point": [
+                                        0,
+                                        4.65
+                                      ],
+                                      "name": "vertex3"
+                                    },
+                                    {
+                                      "point": [
+                                        0.4,
+                                        4.25
+                                      ],
+                                      "name": "vertex4"
+                                    },
+                                    {
+                                      "point": [
+                                        4.6000000000000005,
+                                        4.25
+                                      ],
+                                      "name": "vertex5"
+                                    },
+                                    {
+                                      "point": [
+                                        5,
+                                        4.65
+                                      ],
+                                      "name": "vertex6"
+                                    },
+                                    {
+                                      "point": [
+                                        6,
+                                        4.65
+                                      ],
+                                      "name": "vertex7"
+                                    },
+                                    {
+                                      "point": [
+                                        6,
+                                        0.0
+                                      ],
+                                      "name": "vertex8"
+                                    }
+                                  ],
+                                  "segments": [
+                                    {
+                                      "type": "line",
+                                      "name": "line1"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line2"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line3"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line4"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line5"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line6"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line7"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line8"
+                                    }
+                                  ],
+                                  "position": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              ],
+                              "origin": [
+                                0.0,
+                                12.5,
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 6.0,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 13.5
+                                  }
+                                }
+                              ]
                             },
-                            "right": {
-                              "type": "literal",
-                              "value": 13.5
-                            }
-                          }
-                        ],
-                        "direction": [
-                          1.0,
-                          0.0,
-                          0.0
-                        ],
-                        "options": {
-                          "type": "countersink",
-                          "diameter": 9.3,
-                          "angle": 90.0
+                            "axis": {
+                              "origin": [
+                                0.0,
+                                12.5,
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "dimensioned_literal",
+                                    "value": 6.0,
+                                    "unit": "mm"
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 13.5
+                                  }
+                                }
+                              ],
+                              "direction": [
+                                1.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "angle": 360.0,
+                            "sym": false
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
                         }
                       },
                       "position": [
@@ -1941,7 +1539,7 @@
                     "type": "revolve",
                     "source": {
                       "type": "sketch",
-                      "name": "Driver and screw seat",
+                      "name": "M8 access and flat washer seat",
                       "plane": "XZ",
                       "entities": [
                         {
@@ -1956,21 +1554,21 @@
                             },
                             {
                               "point": [
-                                7.4,
+                                9.4,
                                 0
                               ],
                               "name": "vertex2"
                             },
                             {
                               "point": [
-                                7.0,
+                                9.0,
                                 0.4
                               ],
                               "name": "vertex3"
                             },
                             {
                               "point": [
-                                7.0,
+                                9.0,
                                 {
                                   "type": "binary",
                                   "operator": "+",
@@ -1981,53 +1579,6 @@
                                   "right": {
                                     "type": "binary",
                                     "operator": "-",
-                                    "left": {
-                                      "type": "binary",
-                                      "operator": "-",
-                                      "left": {
-                                        "type": "binary",
-                                        "operator": "-",
-                                        "left": {
-                                          "type": "binary",
-                                          "operator": "+",
-                                          "left": {
-                                            "type": "literal",
-                                            "value": 27.0
-                                          },
-                                          "right": {
-                                            "type": "dimensioned_literal",
-                                            "value": 6.0,
-                                            "unit": "mm"
-                                          }
-                                        },
-                                        "right": {
-                                          "type": "literal",
-                                          "value": 5.0
-                                        }
-                                      },
-                                      "right": {
-                                        "type": "literal",
-                                        "value": 1.75
-                                      }
-                                    },
-                                    "right": {
-                                      "type": "literal",
-                                      "value": 0.4
-                                    }
-                                  }
-                                }
-                              ],
-                              "name": "vertex4"
-                            },
-                            {
-                              "point": [
-                                2.75,
-                                {
-                                  "type": "binary",
-                                  "operator": "-",
-                                  "left": {
-                                    "type": "binary",
-                                    "operator": "+",
                                     "left": {
                                       "type": "binary",
                                       "operator": "-",
@@ -2051,12 +1602,51 @@
                                     },
                                     "right": {
                                       "type": "literal",
-                                      "value": 5.25
+                                      "value": 0.4
                                     }
+                                  }
+                                }
+                              ],
+                              "name": "vertex4"
+                            },
+                            {
+                              "point": [
+                                4.25,
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "literal",
+                                    "value": 0.4
                                   },
                                   "right": {
-                                    "type": "literal",
-                                    "value": 2.75
+                                    "type": "binary",
+                                    "operator": "-",
+                                    "left": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 27.0
+                                        },
+                                        "right": {
+                                          "type": "dimensioned_literal",
+                                          "value": 6.0,
+                                          "unit": "mm"
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 5.0
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 0.4
+                                    }
                                   }
                                 }
                               ],
@@ -2064,16 +1654,20 @@
                             },
                             {
                               "point": [
-                                2.75,
+                                4.25,
                                 {
                                   "type": "binary",
                                   "operator": "+",
                                   "left": {
                                     "type": "binary",
-                                    "operator": "-",
+                                    "operator": "+",
                                     "left": {
+                                      "type": "literal",
+                                      "value": 0.4
+                                    },
+                                    "right": {
                                       "type": "binary",
-                                      "operator": "+",
+                                      "operator": "-",
                                       "left": {
                                         "type": "binary",
                                         "operator": "-",
@@ -2097,12 +1691,8 @@
                                       },
                                       "right": {
                                         "type": "literal",
-                                        "value": 5.25
+                                        "value": 0.4
                                       }
-                                    },
-                                    "right": {
-                                      "type": "literal",
-                                      "value": 2.75
                                     }
                                   },
                                   "right": {
@@ -2125,46 +1715,30 @@
                                         }
                                       },
                                       "right": {
-                                        "type": "literal",
-                                        "value": 0.4
-                                      }
-                                    },
-                                    "right": {
-                                      "type": "binary",
-                                      "operator": "-",
-                                      "left": {
                                         "type": "binary",
-                                        "operator": "+",
+                                        "operator": "-",
                                         "left": {
                                           "type": "binary",
-                                          "operator": "-",
+                                          "operator": "+",
                                           "left": {
-                                            "type": "binary",
-                                            "operator": "+",
-                                            "left": {
-                                              "type": "literal",
-                                              "value": 27.0
-                                            },
-                                            "right": {
-                                              "type": "dimensioned_literal",
-                                              "value": 6.0,
-                                              "unit": "mm"
-                                            }
+                                            "type": "literal",
+                                            "value": 27.0
                                           },
                                           "right": {
-                                            "type": "literal",
-                                            "value": 5.0
+                                            "type": "dimensioned_literal",
+                                            "value": 6.0,
+                                            "unit": "mm"
                                           }
                                         },
                                         "right": {
                                           "type": "literal",
-                                          "value": 5.25
+                                          "value": 5.0
                                         }
-                                      },
-                                      "right": {
-                                        "type": "literal",
-                                        "value": 2.75
                                       }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 0.4
                                     }
                                   }
                                 }
@@ -2173,7 +1747,7 @@
                             },
                             {
                               "point": [
-                                3.15,
+                                4.65,
                                 {
                                   "type": "binary",
                                   "operator": "+",
@@ -2192,57 +1766,22 @@
                             },
                             {
                               "point": [
-                                3.15,
-                                {
-                                  "type": "binary",
-                                  "operator": "+",
-                                  "left": {
-                                    "type": "binary",
-                                    "operator": "+",
-                                    "left": {
-                                      "type": "literal",
-                                      "value": 27.0
-                                    },
-                                    "right": {
-                                      "type": "dimensioned_literal",
-                                      "value": 6.0,
-                                      "unit": "mm"
-                                    }
-                                  },
-                                  "right": {
-                                    "type": "literal",
-                                    "value": 1.0
-                                  }
-                                }
-                              ],
-                              "name": "vertex8"
-                            },
-                            {
-                              "point": [
                                 0.0,
                                 {
                                   "type": "binary",
                                   "operator": "+",
                                   "left": {
-                                    "type": "binary",
-                                    "operator": "+",
-                                    "left": {
-                                      "type": "literal",
-                                      "value": 27.0
-                                    },
-                                    "right": {
-                                      "type": "dimensioned_literal",
-                                      "value": 6.0,
-                                      "unit": "mm"
-                                    }
+                                    "type": "literal",
+                                    "value": 27.0
                                   },
                                   "right": {
-                                    "type": "literal",
-                                    "value": 1.0
+                                    "type": "dimensioned_literal",
+                                    "value": 6.0,
+                                    "unit": "mm"
                                   }
                                 }
                               ],
-                              "name": "vertex9"
+                              "name": "vertex8"
                             }
                           ],
                           "segments": [
@@ -2277,10 +1816,6 @@
                             {
                               "type": "line",
                               "name": "line8"
-                            },
-                            {
-                              "type": "line",
-                              "name": "line9"
                             }
                           ],
                           "position": [
@@ -2290,15 +1825,15 @@
                         }
                       ],
                       "origin": [
-                        20.0,
-                        20.0,
+                        34.0,
+                        118.0,
                         0.0
                       ]
                     },
                     "axis": {
                       "origin": [
-                        20.0,
-                        20.0,
+                        34.0,
+                        118.0,
                         0.0
                       ],
                       "direction": [
