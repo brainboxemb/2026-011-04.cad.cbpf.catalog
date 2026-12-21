@@ -21,8 +21,8 @@ have 40 openings each. The two left corners use identical brackets with
 
 | Part | Quantity | Material or dimensions |
 | --- | ---: | --- |
-| Rear board | 1 | Wood, 675.4 × 18 × 57 mm |
-| Low bearing board | 2 | Wood, 193.2 × 18 × 45 mm |
+| Rear board | 1 | Wood, 800 × 18 × 65 mm |
+| Low bearing board | 2 | Wood, 200 × 18 × 45 mm |
 | Guide stop | 2 | Handed PETG, three countersunk screw holes each |
 | Sliding stop | 1 | PETG, 40 mm wide |
 | Clamp screw | 1 | M6, provisional |
