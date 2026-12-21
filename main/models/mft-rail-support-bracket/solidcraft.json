@@ -10,7 +10,7 @@
       "command": "parameters.add",
       "params": {
         "name": "length_mm",
-        "expression": 75.0,
+        "expression": 125.0,
         "unit": "mm"
       }
     },
@@ -25,8 +25,24 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "support_depth_mm",
+        "name": "fixing_x_mm",
         "expression": 35.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pad_width_mm",
+        "expression": 30.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fixing_y_mm",
+        "expression": 118.0,
         "unit": "mm"
       }
     },
@@ -41,8 +57,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "rail_bolt_end_offset_mm",
-        "expression": 12.5,
+        "name": "rib_width_mm",
+        "expression": 6.0,
         "unit": "mm"
       }
     },
@@ -57,8 +73,16 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "rail_bolt_end_offset_mm",
+        "expression": 12.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "screwdriver_clearance_diameter_mm",
-        "expression": 14.0,
+        "expression": 18.0,
         "unit": "mm"
       }
     },
@@ -73,24 +97,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "mft_screw_head_diameter_mm",
-        "expression": 10.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
         "name": "mft_screw_diameter_mm",
-        "expression": 5.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "mft_screw_y_mm",
-        "expression": 22.0,
+        "expression": 8.5,
         "unit": "mm"
       }
     },
@@ -114,7 +122,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Tapered support",
+        "name": "Rail wall and M8 pad outline",
         "plane": "XY"
       }
     },
@@ -135,12 +143,24 @@
             "wall_thickness_mm"
           ],
           [
-            "(length_mm - (length_mm * 0.3))",
-            "support_depth_mm"
+            "(length_mm - 20 mm)",
+            "wall_thickness_mm"
           ],
           [
-            "((length_mm - (length_mm * 0.3)) + (-(length_mm - (2 * (length_mm * 0.3)))))",
-            "support_depth_mm"
+            "(fixing_x_mm + (pad_width_mm / 2))",
+            "(fixing_y_mm - (pad_width_mm / 2))"
+          ],
+          [
+            "(fixing_x_mm + (pad_width_mm / 2))",
+            "(fixing_y_mm + (pad_width_mm / 2))"
+          ],
+          [
+            "((fixing_x_mm + (pad_width_mm / 2)) + (-pad_width_mm))",
+            "(fixing_y_mm + (pad_width_mm / 2))"
+          ],
+          [
+            "(fixing_x_mm - (pad_width_mm / 2))",
+            "wall_thickness_mm"
           ],
           [
             0,
@@ -151,8 +171,62 @@
       }
     },
     {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l5",
+        "b": "l6",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l6",
+        "b": "l7",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l7",
+        "b": "l8",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l9",
+        "radius": 2.0
+      }
+    },
+    {
       "command": "sketch.finish",
       "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
     },
     {
       "command": "solid.extrude",
@@ -164,79 +238,9 @@
       }
     },
     {
-      "command": "model.edges",
-      "params": {
-        "body": "Body1"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body1"
-      }
-    },
-    {
-      "command": "solid.chamfer",
-      "params": {
-        "body": "Body1",
-        "edges": [
-          {
-            "body": "Body1",
-            "index": 6
-          },
-          {
-            "body": "Body1",
-            "index": 8
-          },
-          {
-            "body": "Body1",
-            "index": 10
-          },
-          {
-            "body": "Body1",
-            "index": 12
-          },
-          {
-            "body": "Body1",
-            "index": 14
-          },
-          {
-            "body": "Body1",
-            "index": 16
-          },
-          {
-            "body": "Body1",
-            "index": 0
-          },
-          {
-            "body": "Body1",
-            "index": 1
-          },
-          {
-            "body": "Body1",
-            "index": 2
-          },
-          {
-            "body": "Body1",
-            "index": 3
-          },
-          {
-            "body": "Body1",
-            "index": 4
-          },
-          {
-            "body": "Body1",
-            "index": 5
-          }
-        ],
-        "tangent_chain": false,
-        "distance": 0.8
-      }
-    },
-    {
       "command": "sketch.create",
       "params": {
-        "name": "Rail seat",
+        "name": "Open space between webs",
         "plane": "XY"
       }
     },
@@ -245,23 +249,55 @@
       "params": {
         "points": [
           [
-            0,
-            0
+            "((fixing_x_mm - (pad_width_mm / 2)) + rib_width_mm)",
+            "wall_thickness_mm"
           ],
           [
-            "length_mm",
-            0
+            "((length_mm - 20 mm) - rib_width_mm)",
+            "wall_thickness_mm"
           ],
           [
-            "length_mm",
-            -18.0
+            "((fixing_x_mm + (pad_width_mm / 2)) - rib_width_mm)",
+            "(fixing_y_mm - (pad_width_mm / 2))"
           ],
           [
-            "(length_mm + (-length_mm))",
-            -18.0
+            "((fixing_x_mm - (pad_width_mm / 2)) + rib_width_mm)",
+            "(fixing_y_mm - (pad_width_mm / 2))"
           ]
         ],
         "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l4",
+        "b": "l1",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 2.0
       }
     },
     {
@@ -269,78 +305,24 @@
       "params": {}
     },
     {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 6,
-        "direction": "positive",
-        "operation": "new",
-        "distance": "foot_thickness_mm"
-      }
-    },
-    {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 6
+        "sketch": 5
       }
     },
     {
-      "command": "model.edges",
+      "command": "solid.extrude",
       "params": {
-        "body": "Body2"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body2"
-      }
-    },
-    {
-      "command": "model.edges",
-      "params": {
-        "body": "Body2"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Body2"
-      }
-    },
-    {
-      "command": "solid.chamfer",
-      "params": {
-        "body": "Body2",
-        "edges": [
-          {
-            "body": "Body2",
-            "index": 0
-          },
-          {
-            "body": "Body2",
-            "index": 3
-          },
-          {
-            "body": "Body2",
-            "index": 2
-          },
-          {
-            "body": "Body2",
-            "index": 6
-          },
-          {
-            "body": "Body2",
-            "index": 4
-          }
-        ],
-        "tangent_chain": false,
-        "distance": 0.8
+        "sketch": 5,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(27 mm + foot_thickness_mm)"
       }
     },
     {
       "command": "solid.combine",
       "params": {
-        "operation": "join",
+        "operation": "cut",
         "target": "Body1",
         "tools": [
           "Body2"
@@ -436,6 +418,26 @@
           {
             "body": "Body1",
             "index": 17
+          },
+          {
+            "body": "Body1",
+            "index": 18
+          },
+          {
+            "body": "Body1",
+            "index": 19
+          },
+          {
+            "body": "Body1",
+            "index": 20
+          },
+          {
+            "body": "Body1",
+            "index": 21
+          },
+          {
+            "body": "Body1",
+            "index": 22
           }
         ],
         "tangent_chain": false,
@@ -445,12 +447,263 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Bolt access",
+        "name": "Rail seat",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "length_mm",
+            0
+          ],
+          [
+            "length_mm",
+            -18.0
+          ],
+          [
+            "(length_mm + (-length_mm))",
+            -18.0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 9
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 9,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "foot_thickness_mm"
+      }
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 9
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body3"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body3"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body3"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body3",
+        "edges": [
+          {
+            "body": "Body3",
+            "index": 0
+          },
+          {
+            "body": "Body3",
+            "index": 4
+          },
+          {
+            "body": "Body3",
+            "index": 2
+          }
+        ],
+        "tangent_chain": true,
+        "distance": 0.8
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          {
+            "body": "Body1",
+            "index": 70
+          },
+          {
+            "body": "Body1",
+            "index": 72
+          },
+          {
+            "body": "Body1",
+            "index": 75
+          },
+          {
+            "body": "Body1",
+            "index": 77
+          },
+          {
+            "body": "Body1",
+            "index": 79
+          },
+          {
+            "body": "Body1",
+            "index": 81
+          },
+          {
+            "body": "Body1",
+            "index": 83
+          },
+          {
+            "body": "Body1",
+            "index": 84
+          },
+          {
+            "body": "Body1",
+            "index": 85
+          },
+          {
+            "body": "Body1",
+            "index": 86
+          },
+          {
+            "body": "Body1",
+            "index": 87
+          },
+          {
+            "body": "Body1",
+            "index": 88
+          },
+          {
+            "body": "Body1",
+            "index": 89
+          },
+          {
+            "body": "Body1",
+            "index": 90
+          },
+          {
+            "body": "Body1",
+            "index": 91
+          },
+          {
+            "body": "Body1",
+            "index": 92
+          },
+          {
+            "body": "Body1",
+            "index": 93
+          },
+          {
+            "body": "Body1",
+            "index": 94
+          },
+          {
+            "body": "Body1",
+            "index": 95
+          },
+          {
+            "body": "Body1",
+            "index": 96
+          },
+          {
+            "body": "Body1",
+            "index": 97
+          },
+          {
+            "body": "Body1",
+            "index": 98
+          },
+          {
+            "body": "Body1",
+            "index": 99
+          },
+          {
+            "body": "Body1",
+            "index": 100
+          },
+          {
+            "body": "Body1",
+            "index": 101
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 0.8
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rail bore with entry bevels",
         "plane": {
           "origin": [
-            0,
-            "(-(-wall_thickness_mm))",
-            0
+            "rail_bolt_end_offset_mm",
+            0.0,
+            "(foot_thickness_mm + 13.5 mm)"
           ],
           "x_dir": [
             1,
@@ -459,8 +712,8 @@
           ],
           "y_dir": [
             0,
-            0,
-            1
+            1,
+            0
           ]
         },
         "frame": "component"
@@ -471,52 +724,28 @@
       "params": {
         "points": [
           [
-            "(rail_bolt_end_offset_mm - 7 mm)",
-            "((foot_thickness_mm + 13.5 mm) - 7 mm)"
+            0,
+            0
           ],
           [
-            "((rail_bolt_end_offset_mm - 7 mm) + 14 mm)",
-            "((foot_thickness_mm + 13.5 mm) - 7 mm)"
+            "((rail_bolt_diameter_mm / 2) + 0.4 mm)",
+            0
           ],
           [
-            "((rail_bolt_end_offset_mm - 7 mm) + 14 mm)",
-            "(((foot_thickness_mm + 13.5 mm) - 7 mm) + 10 mm)"
+            "(rail_bolt_diameter_mm / 2)",
+            0.4
           ],
           [
-            "rail_bolt_end_offset_mm",
-            "(((foot_thickness_mm + 13.5 mm) + 3 mm) + 7 mm)"
+            "(rail_bolt_diameter_mm / 2)",
+            "(0.4 mm + (wall_thickness_mm - 0.8 mm))"
           ],
           [
-            "(rail_bolt_end_offset_mm - 7 mm)",
-            "((foot_thickness_mm + 13.5 mm) + 3 mm)"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "((length_mm - rail_bolt_end_offset_mm) - 7 mm)",
-            "((foot_thickness_mm + 13.5 mm) - 7 mm)"
+            "((rail_bolt_diameter_mm / 2) + 0.4 mm)",
+            "wall_thickness_mm"
           ],
           [
-            "(((length_mm - rail_bolt_end_offset_mm) - 7 mm) + 14 mm)",
-            "((foot_thickness_mm + 13.5 mm) - 7 mm)"
-          ],
-          [
-            "(((length_mm - rail_bolt_end_offset_mm) - 7 mm) + 14 mm)",
-            "(((foot_thickness_mm + 13.5 mm) - 7 mm) + 10 mm)"
-          ],
-          [
-            "(length_mm - rail_bolt_end_offset_mm)",
-            "(((foot_thickness_mm + 13.5 mm) + 3 mm) + 7 mm)"
-          ],
-          [
-            "((length_mm - rail_bolt_end_offset_mm) - 7 mm)",
-            "((foot_thickness_mm + 13.5 mm) + 3 mm)"
+            "(((rail_bolt_diameter_mm / 2) + 0.4 mm) + (-((rail_bolt_diameter_mm / 2) + 0.4 mm)))",
+            "wall_thickness_mm"
           ]
         ],
         "closed": true
@@ -527,44 +756,32 @@
       "params": {}
     },
     {
-      "command": "solid.extrude",
+      "command": "solid.revolve",
       "params": {
-        "sketch": 11,
-        "direction": "positive",
+        "sketch": 14,
+        "axis": {
+          "origin": [
+            "rail_bolt_end_offset_mm",
+            0.0,
+            "(foot_thickness_mm + 13.5 mm)"
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "angle": 360.0,
         "operation": "cut",
-        "distance": "(-support_depth_mm)",
         "targets": [
           "Body1"
         ]
       }
     },
     {
-      "command": "solid.hole",
-      "params": {
-        "targets": [
-          "Body1"
-        ],
-        "position": [
-          "rail_bolt_end_offset_mm",
-          0.0,
-          "(foot_thickness_mm + 13.5 mm)"
-        ],
-        "direction": [
-          0.0,
-          1.0,
-          0.0
-        ],
-        "diameter": "rail_bolt_diameter_mm",
-        "type": "countersink",
-        "cs_diameter": "(rail_bolt_diameter_mm + 0.8 mm)",
-        "cs_angle": 90.0,
-        "depth": "wall_thickness_mm"
-      }
-    },
-    {
       "command": "timeline.inspect",
       "params": {
-        "feature": 13
+        "feature": 15
       }
     },
     {
@@ -580,18 +797,18 @@
           0.0
         ],
         "features": [
-          "Hole1"
+          "Revolve1"
         ]
       }
     },
     {
       "command": "sketch.create",
       "params": {
-        "name": "Wood screw and driver",
+        "name": "M8 access and flat washer seat",
         "plane": {
           "origin": [
-            "((length_mm / 2) - 12.5 mm)",
-            "mft_screw_y_mm",
+            "fixing_x_mm",
+            "fixing_y_mm",
             0.0
           ],
           "x_dir": [
@@ -626,131 +843,23 @@
           ],
           [
             "(screwdriver_clearance_diameter_mm / 2)",
-            "(0.4 mm + (((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) - (screwdriver_clearance_diameter_mm / 2)) + (mft_screw_head_diameter_mm / 2)) - 0.4 mm))"
+            "(0.4 mm + (((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) - 0.4 mm))"
           ],
           [
-            "(mft_screw_diameter_mm / 2)",
-            "((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) + (mft_screw_head_diameter_mm / 2)) - (mft_screw_diameter_mm / 2))"
+            "((screwdriver_clearance_diameter_mm / 2) + (-((screwdriver_clearance_diameter_mm / 2) - (mft_screw_diameter_mm / 2))))",
+            "(0.4 mm + (((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) - 0.4 mm))"
           ],
           [
-            "(mft_screw_diameter_mm / 2)",
-            "(((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) + (mft_screw_head_diameter_mm / 2)) - (mft_screw_diameter_mm / 2)) + (((27 mm + foot_thickness_mm) - 0.4 mm) - ((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) + (mft_screw_head_diameter_mm / 2)) - (mft_screw_diameter_mm / 2))))"
-          ],
-          [
-            "((mft_screw_diameter_mm / 2) + 0.4 mm)",
-            "(27 mm + foot_thickness_mm)"
-          ],
-          [
-            "((mft_screw_diameter_mm / 2) + 0.4 mm)",
-            "((27 mm + foot_thickness_mm) + 1 mm)"
-          ],
-          [
-            "(((mft_screw_diameter_mm / 2) + 0.4 mm) + (-((mft_screw_diameter_mm / 2) + 0.4 mm)))",
-            "((27 mm + foot_thickness_mm) + 1 mm)"
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.revolve",
-      "params": {
-        "sketch": 15,
-        "axis": {
-          "origin": [
-            "((length_mm / 2) - 12.5 mm)",
-            "mft_screw_y_mm",
-            0.0
-          ],
-          "dir": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "angle": 360.0,
-        "operation": "cut",
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Wood screw and driver (2)",
-        "plane": {
-          "origin": [
-            "((length_mm / 2) + 12.5 mm)",
-            "mft_screw_y_mm",
-            0.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            0,
-            0
-          ],
-          [
-            "((screwdriver_clearance_diameter_mm / 2) + 0.4 mm)",
-            0
-          ],
-          [
-            "(screwdriver_clearance_diameter_mm / 2)",
-            0.4
-          ],
-          [
-            "(screwdriver_clearance_diameter_mm / 2)",
-            "(0.4 mm + (((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) - (screwdriver_clearance_diameter_mm / 2)) + (mft_screw_head_diameter_mm / 2)) - 0.4 mm))"
-          ],
-          [
-            "(mft_screw_diameter_mm / 2)",
-            "((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) + (mft_screw_head_diameter_mm / 2)) - (mft_screw_diameter_mm / 2))"
-          ],
-          [
-            "(mft_screw_diameter_mm / 2)",
-            "(((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) + (mft_screw_head_diameter_mm / 2)) - (mft_screw_diameter_mm / 2)) + (((27 mm + foot_thickness_mm) - 0.4 mm) - ((((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) + (mft_screw_head_diameter_mm / 2)) - (mft_screw_diameter_mm / 2))))"
+            "((screwdriver_clearance_diameter_mm / 2) + (-((screwdriver_clearance_diameter_mm / 2) - (mft_screw_diameter_mm / 2))))",
+            "((0.4 mm + (((27 mm + foot_thickness_mm) - screw_seat_thickness_mm) - 0.4 mm)) + (((27 mm + foot_thickness_mm) - ((27 mm + foot_thickness_mm) - screw_seat_thickness_mm)) - 0.4 mm))"
           ],
           [
             "((mft_screw_diameter_mm / 2) + 0.4 mm)",
             "(27 mm + foot_thickness_mm)"
           ],
           [
-            "((mft_screw_diameter_mm / 2) + 0.4 mm)",
-            "((27 mm + foot_thickness_mm) + 1 mm)"
-          ],
-          [
             "(((mft_screw_diameter_mm / 2) + 0.4 mm) + (-((mft_screw_diameter_mm / 2) + 0.4 mm)))",
-            "((27 mm + foot_thickness_mm) + 1 mm)"
+            "(27 mm + foot_thickness_mm)"
           ]
         ],
         "closed": true
@@ -766,8 +875,8 @@
         "sketch": 17,
         "axis": {
           "origin": [
-            "((length_mm / 2) + 12.5 mm)",
-            "mft_screw_y_mm",
+            "fixing_x_mm",
+            "fixing_y_mm",
             0.0
           ],
           "dir": [
@@ -820,6 +929,95 @@
       "command": "parameters.list",
       "params": {
         "filter": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              12.5,
+              5.6,
+              19.5
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              12.5,
+              -0.6,
+              19.5
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              112.5,
+              5.6,
+              19.5
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              112.5,
+              -0.6,
+              19.5
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              35,
+              118,
+              33.6
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              35,
+              118,
+              27
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
       }
     },
     {
