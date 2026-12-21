@@ -1,4 +1,4 @@
-# MFT rail corner assembly — Change 0244
+# MFT rail corner assembly — Change 0249
 
 Four closed bodies retain the original frames: linked 150 mm rails,
 front M8 corner bracket and separate clip-in insert. The bracket has

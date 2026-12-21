@@ -27,5 +27,9 @@ Check independent world bounds and frame origins in assembly and fence contracts
 ## Scope and risks
 No change to the work surface, support rail lengths, guide profile or CBPF pin. Combine the pending M8 brackets from #649 (Changes 0243 and 0249); do not merge an assembly still using the obsolete four supports. The low-board bolts avoid the new rail fixing stations at X=328 and 428 mm. The independent bracket reference discrepancies remain open; do not substitute observed volumes or relax limits. A 131.4 mm left board overhang follows from the existing 800 mm board and requested nominal 1000 mm range. The nominal cut line again crosses both steel support rails below the worktop; this geometry is not proof of safe blade depth or physical workpiece support. The leftmost stop lies outside the board surface. Loaded stiffness and actual cutting clearance require physical assessment. Do not claim a usable one-metre physical capacity merely from the datum distance.
 
+## Candidate evidence
+
+Exact source `895de7f348a9c51e1e8249cc8e080d0694f41562`, run [50805052180](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50805052180): all 24 full variants passed (163.15 s pipeline, 149.62 s CAD, three workers, six SolidCraft starts). The complete assembly passed its five saved edits and original STEP comparison. Each corner bracket passed 20 saved edits, each seam bracket 16, and the corner assembly three. TEST publication receipt binds the exact source. Physical blade clearance and unsupported fence overhang remain unresolved prototype considerations, not CAD certification.
+
 ## Rollout
 Implement on an issue branch, qualify the existing MFT targets, publish TEST, review the corrected layout, then integrate through the existing policy. MAIN promotion is separate. A reviewed revert restores the preceding geometry.
