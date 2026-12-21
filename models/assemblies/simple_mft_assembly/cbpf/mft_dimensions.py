@@ -27,11 +27,11 @@ INSERT_END_CLEARANCE_MM = 0.2
 BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
 INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM
 
-# Nominal cut datum is the right edge of the measured guide section.
-# Keep it 5 mm beyond the end of the metal support rails.
-CUT_END_CLEARANCE_MM = 5
-CUT_DATUM_X_MM = RAIL_START_X_MM + SUPPORT_LENGTH_MM + CUT_END_CLEARANCE_MM
-GUIDE_LEFT_X_MM = CUT_DATUM_X_MM - FESTOOL_WIDTH_MM
+# Preserve the original guide center from the retained assembly reference.
+# The nominal cutting edge is not a measured blade envelope.
+GUIDE_CENTER_X_MM = 414
+GUIDE_LEFT_X_MM = GUIDE_CENTER_X_MM - FESTOOL_WIDTH_MM / 2
+CUT_DATUM_X_MM = GUIDE_CENTER_X_MM + FESTOOL_WIDTH_MM / 2
 
 LEFT_SECTION_LENGTH_MM = CROSS_LENGTH_MM / 2
 LEFT_COUPLER_LENGTH_MM = 120
