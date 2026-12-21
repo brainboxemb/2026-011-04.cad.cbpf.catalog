@@ -206,10 +206,10 @@ def _check_original_assembly_reference(model: NativeModelProbe) -> None:
                 "measure_regions": False,
             })
             if isclose(candidate.volume_mm3, 106440.77072947191, abs_tol=0.05, rel_tol=0):
-                # Change 0244 intentionally changes the corner envelope and
+                # Change 0249 intentionally changes the corner envelope and
                 # anchors its open ribs to the measured insert.
                 near(reference.volume_mm3, 50452.76362585045, 0.05)
-                near(candidate.volume_mm3 - reference.volume_mm3, 55999.6680140938, 0.05)
+                near(candidate.volume_mm3 - reference.volume_mm3, 55988.00710362146, 0.05)
                 assert comparison["identical"] is False
                 kind = "m8_corner_delta"
             else:

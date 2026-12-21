@@ -10,7 +10,7 @@ short-stock suppression remains a standalone rail-owner requirement.
 
 The original STEP is retained. The rail profile and insert checks are
 unchanged. The original bracket volume 50452.76362585045 mm³ and new
-reference volume define an intentional delta of 55999.6680140938
+reference volume define an intentional delta of 55988.00710362146
 mm³; matching its former envelope is no longer a design requirement.
 Compare the original and new bracket for nonidentity, preserve the
 unchanged insert comparison and original rail profiles. Physical load

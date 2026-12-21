@@ -72,9 +72,21 @@ def corner(arm=75, long=145, wall=5, foot=6, x=34, y=118, pad=30,
     return body
 
 
+def check_rail_access(body):
+    """Check the complete local shaft envelope, not a ray to infinity."""
+    for axis in ("x", "y"):
+        for station in (12.5, 62.5):
+            point = cq.Vector(-1, station, 19.5) if axis == "x" else cq.Vector(station, -1, 19.5)
+            direction = cq.Vector(1, 0, 0) if axis == "x" else cq.Vector(0, 1, 0)
+            cylinder = cq.Solid.makeCylinder(4.25, 26, point, direction)
+            assert body.intersect(cylinder).Volume() < 1e-7
+
+
 if __name__ == "__main__":
     for parameters in ({}, {"foot":7}, {"wall":6}, {"arm":80}, {"long":150},
                        {"x":36}, {"y":120}, {"rib":7}, {"rail_bore":9},
                        {"driver":19}, {"seat":4.5}):
         body = corner(**parameters)
+        if not parameters:
+            check_rail_access(body)
         print(parameters, body.Volume(), flush=True)

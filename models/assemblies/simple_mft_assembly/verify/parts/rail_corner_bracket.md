@@ -1,4 +1,4 @@
-# MFT corner support — Change 0244
+# MFT corner support — Change 0249
 
 The handed open frames connect the original rail corner to the measured
 M8 insert. Short/long arms are 75/145 mm, wall 5 mm, foot 6 mm and height
@@ -18,3 +18,5 @@ The full assembly verifies both handed insert axes, unchanged rails and
 inserts, physical clearance and edited assembly placement. The original
 closed corner and earlier STEP remain immutable historical references.
 Physical bolt and washer fit, strength, creep and slicer behaviour are open.
+
+The four rail bores have a locally clear Ø8.5 shaft envelope for 26 mm (-1 to 25 mm along each axis). A distant rib need not leave an infinite line of sight. The independent solid intersection and bidirectional center/radial native rays verify this finite requirement; real bolt and driver clearance remains open.

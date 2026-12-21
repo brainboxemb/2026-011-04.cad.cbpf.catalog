@@ -44,6 +44,30 @@ def check_corner(model):
                        for a, b in zip(actual, wanted, strict=True)), (name, value, actual, wanted)
         body.require_presentation(model.contract["presentation"])
 
+    # A distant web is allowed beyond the local 26 mm clearance cylinder.
+    # Check both directions through the wall, plus four shaft-radius witnesses.
+    clearance_rays = []
+    for axis in (0, 1):
+        transverse = 1-axis
+        for station in (12.5, 62.5):
+            for lateral, vertical in ((0, 0), (4, 0), (-4, 0), (0, 4), (0, -4)):
+                for start, direction in ((-1, 1), (25, -1)):
+                    origin = [0, 0, 19.5+vertical]
+                    origin[axis] = start
+                    origin[transverse] = station+lateral
+                    vector = [0, 0, 0]
+                    vector[axis] = direction
+                    clearance_rays.append({"origin": hand(origin), "dir": hand(vector)})
+    result = query(body.backend, "view.pick", {
+        "rays": clearance_rays, "bodies": [body.body["name"]], "clouds": False,
+    })
+    assert result["frame"] == "rays" and not result.get("warnings")
+    assert len(result["hits"]) == len(clearance_rays)
+    for ray, hit in zip(clearance_rays, result["hits"], strict=True):
+        assert hit is None or dist(hit["point"], ray["origin"]) >= 26-body.tolerance, (ray, hit)
+    body.observations.append({"kind": "local_rail_bore_clearance", "length_mm": 26,
+                              "rays": clearance_rays, "hits": result["hits"]})
+
     samples = [
         ((20, 54, 34), (0, 0, -1), None),
         ((12, 90, 34), (0, 0, -1), None),
