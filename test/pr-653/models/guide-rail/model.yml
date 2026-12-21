@@ -1,0 +1,52 @@
+status: concept
+maturity: low
+license: null
+purpose: [example]
+section: components
+group: mft
+source_files: [cbpf/component.py, cbpf/profiles.py, cbpf/materials.py]
+variants:
+  guide-rail:
+    priority: 40
+    title: Guide Rail — Festool profile
+    tagline: Adjustable-length Festool guide rail reference
+    description: >
+      Aluminium guide rail for assembly layout and clearance checks. The
+      cross-section is based on a third-party reference; the length is adjustable.
+    parameters: 184.20 × 10.50 mm profile; 600 mm standalone example; editable length
+    stages:
+      - Load the fixed Festool cross-section profile
+      - Create one detailed XZ Polygon2D
+      - Extrude symmetrically along Y by the editable length
+      - Keep profile choice outside the native parameter list
+    warning:
+      title: WARNING — measured/reference geometry, not an official specification
+      body: >
+        The dimensions used to calibrate this guide rail profile are based on
+        measurements published by TSO Products. They have not been independently
+        verified against a physical rail or an official manufacturer drawing.
+        The detailed profile shape also comes from third-party STEP/reference
+        material. Treat this model as a practical assembly/layout reference, not
+        as verified manufacturing geometry or authoritative Festool dimensions.
+  guide-rail-makita:
+    priority: 50
+    title: Guide Rail — Makita profile
+    tagline: Adjustable-length Makita guide rail reference
+    description: >
+      Aluminium guide rail with the Makita reference cross-section. Intended
+      for assembly layout rather than manufacture.
+    parameters: 182.50 × 10.28 mm profile; 600 mm standalone example
+    stages:
+      - Select the fixed Makita cross-section at build time
+      - Create one detailed XZ Polygon2D
+      - Approximate the STEP's small round edges with short line segments
+      - Extrude symmetrically along Y to the 600 mm example length
+    warning:
+      title: WARNING — measured/reference geometry, not an official dimensional specification
+      body: >
+        The Makita cross-section is based on a third-party STEP reference and
+        calibrated to the 182.50 × 10.28 mm envelope measured by TSO Products.
+        It has not been independently verified against a physical rail or an
+        official Makita extrusion drawing. Treat this model as an
+        assembly/layout reference, not as verified manufacturing geometry or
+        authoritative Makita dimensions.

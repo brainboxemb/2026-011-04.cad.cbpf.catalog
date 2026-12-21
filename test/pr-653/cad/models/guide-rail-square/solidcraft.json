@@ -1,0 +1,3517 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_channel_offset_mm",
+        "expression": 50.063,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_slot_width_mm",
+        "expression": 8.428,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "jaw_width_mm",
+        "expression": 86.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 80.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "guide_spacing_mm",
+        "expression": 38.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "dovetail_clearance_mm",
+        "expression": 0.35,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slide_travel_mm",
+        "expression": 0.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "GuideRailSquare",
+        "parent": 0,
+        "activate": true,
+        "grounded": false
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "GuideRailSquareBase",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "((((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 39.781 mm) - (0.09299213127116851 mm - jaw_width_mm))",
+        "width": "width_mm",
+        "height": 12.0,
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          6.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Box"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Box",
+        "edges": [
+          {
+            "body": "Box",
+            "index": 4
+          },
+          {
+            "body": "Box",
+            "index": 6
+          },
+          {
+            "body": "Box",
+            "index": 8
+          },
+          {
+            "body": "Box",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "translate": [
+          "(((0.09299213127116851 mm - jaw_width_mm) + (((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 39.781 mm)) / 2)",
+          "((-width_mm) / 2)",
+          -12.0
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess",
+        "plane": {
+          "origin": [
+            "((((0.09299213127116851 mm - jaw_width_mm) + 4 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 13 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
+            -7.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -2.5,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            3.0,
+            -4.5
+          ],
+          [
+            3.5,
+            -5
+          ],
+          [
+            3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -5
+          ],
+          [
+            -3.0,
+            -4.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 8
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 8,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 13 mm) - ((0.09299213127116851 mm - jaw_width_mm) + 4 mm))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body1"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 10
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
+        "spacing1": 10,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine1"
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess (2)",
+        "plane": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 13 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 13 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
+            -7.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -2.5,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            3.0,
+            -4.5
+          ],
+          [
+            3.5,
+            -5
+          ],
+          [
+            3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -5
+          ],
+          [
+            -3.0,
+            -4.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 12
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 12,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 13 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 13 mm))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 14
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
+        "spacing1": 10,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine2"
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess (3)",
+        "plane": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
+            -7.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -2.5,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            3.0,
+            -4.5
+          ],
+          [
+            3.5,
+            -5
+          ],
+          [
+            3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -5
+          ],
+          [
+            -3.0,
+            -4.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 16
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 16,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 18
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
+        "spacing1": 10,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine3"
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess (4)",
+        "plane": {
+          "origin": [
+            "(((((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 4.781 mm) + ((((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 39.781 mm) - 4 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
+            -7.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -2.5,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            3.0,
+            -4.5
+          ],
+          [
+            3.5,
+            -5
+          ],
+          [
+            3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -5
+          ],
+          [
+            -3.0,
+            -4.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 20
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 20,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(((((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 39.781 mm) - 4 mm) - (((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 4.781 mm))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 22
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
+        "spacing1": 10,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine4"
+        ]
+      }
+    },
+    {
+      "command": "construct.plane.at_angle",
+      "params": {
+        "name": "ConstructionPlane1_1",
+        "base": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "((-width_mm) / 2)",
+            -7.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "((-width_mm) / 2)",
+            -7.0
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "angle": "(-atan(((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Diagonal reinforcing rib",
+        "plane": 24
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            2.0,
+            -4.5
+          ],
+          [
+            1.5,
+            -5
+          ],
+          [
+            -1.5,
+            -5
+          ],
+          [
+            -2.0,
+            -4.5
+          ],
+          [
+            -2.5,
+            0
+          ],
+          [
+            -4.0,
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l9",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 25
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 25,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "((((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))) * ((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Box",
+        "tools": [
+          "Body5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "construct.plane.at_angle",
+      "params": {
+        "name": "ConstructionPlane2_1",
+        "base": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "((-width_mm) / 2)",
+            -7.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+            "((-width_mm) / 2)",
+            -7.0
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "angle": "atan(((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))))"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Diagonal reinforcing rib (2)",
+        "plane": 28
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            2.0,
+            -4.5
+          ],
+          [
+            1.5,
+            -5
+          ],
+          [
+            -1.5,
+            -5
+          ],
+          [
+            -2.0,
+            -4.5
+          ],
+          [
+            -2.5,
+            0
+          ],
+          [
+            -4.0,
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l9",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 29
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 29,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "((((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))) * ((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Box",
+        "tools": [
+          "Body6"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Through dovetail groove",
+        "plane": {
+          "origin": [
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
+            0.0
+          ],
+          "x_dir": [
+            0.9986295347545738,
+            -0.052335956242943835,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-((6 mm + dovetail_clearance_mm) + 2.64 mm))",
+            -5.4
+          ],
+          [
+            "((-((6 mm + dovetail_clearance_mm) + 2.64 mm)) + (2 * ((6 mm + dovetail_clearance_mm) + 2.64 mm)))",
+            -5.4
+          ],
+          [
+            "(6 mm + dovetail_clearance_mm)",
+            -1
+          ],
+          [
+            "(6 mm + dovetail_clearance_mm)",
+            -0.5
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(6 mm + dovetail_clearance_mm)",
+          -0.5
+        ],
+        "end": [
+          "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
+          0
+        ],
+        "through": [
+          "(((6 mm + dovetail_clearance_mm) + 0.5 mm) - 0.35355339059327373 mm)",
+          -0.14644660940672627
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
+            0
+          ],
+          [
+            "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
+            1
+          ],
+          [
+            "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
+            1
+          ],
+          [
+            "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
+          0
+        ],
+        "end": [
+          "(-(6 mm + dovetail_clearance_mm))",
+          -0.5
+        ],
+        "through": [
+          "((-((6 mm + dovetail_clearance_mm) + 0.5 mm)) + 0.35355339059327373 mm)",
+          -0.14644660940672627
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(6 mm + dovetail_clearance_mm))",
+            -0.5
+          ],
+          [
+            "(-(6 mm + dovetail_clearance_mm))",
+            -1
+          ],
+          [
+            "(-((6 mm + dovetail_clearance_mm) + 2.64 mm))",
+            -5.4
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 0.8
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 0.8
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l7",
+        "b": "l8",
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 32
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 32,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(width_mm + 10 mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Through dovetail groove (2)",
+        "plane": {
+          "origin": [
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
+            0.0
+          ],
+          "x_dir": [
+            0.9986295347545738,
+            -0.052335956242943835,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-((6 mm + dovetail_clearance_mm) + 2.64 mm))",
+            -5.4
+          ],
+          [
+            "((-((6 mm + dovetail_clearance_mm) + 2.64 mm)) + (2 * ((6 mm + dovetail_clearance_mm) + 2.64 mm)))",
+            -5.4
+          ],
+          [
+            "(6 mm + dovetail_clearance_mm)",
+            -1
+          ],
+          [
+            "(6 mm + dovetail_clearance_mm)",
+            -0.5
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(6 mm + dovetail_clearance_mm)",
+          -0.5
+        ],
+        "end": [
+          "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
+          0
+        ],
+        "through": [
+          "(((6 mm + dovetail_clearance_mm) + 0.5 mm) - 0.35355339059327373 mm)",
+          -0.14644660940672627
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
+            0
+          ],
+          [
+            "((6 mm + dovetail_clearance_mm) + 0.5 mm)",
+            1
+          ],
+          [
+            "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
+            1
+          ],
+          [
+            "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "(((6 mm + dovetail_clearance_mm) + 0.5 mm) + (-(2 * ((6 mm + dovetail_clearance_mm) + 0.5 mm))))",
+          0
+        ],
+        "end": [
+          "(-(6 mm + dovetail_clearance_mm))",
+          -0.5
+        ],
+        "through": [
+          "((-((6 mm + dovetail_clearance_mm) + 0.5 mm)) + 0.35355339059327373 mm)",
+          -0.14644660940672627
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(6 mm + dovetail_clearance_mm))",
+            -0.5
+          ],
+          [
+            "(-(6 mm + dovetail_clearance_mm))",
+            -1
+          ],
+          [
+            "(-((6 mm + dovetail_clearance_mm) + 2.64 mm))",
+            -5.4
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 0.8
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 0.8
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l7",
+        "b": "l8",
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 35
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 35,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(width_mm + 10 mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Box",
+        "tools": [
+          "Body8"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Locator neck",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            -1.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm) + 1 mm)",
+            "(-width_mm)"
+          ],
+          [
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            "(-width_mm)"
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            "((-width_mm) + 1 mm)"
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            -1
+          ],
+          [
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            0
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm) + 1 mm)",
+            0
+          ],
+          [
+            "(((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm)",
+            -1
+          ],
+          [
+            "(((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm)",
+            "((-width_mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 38,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 3.1
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Box",
+        "tools": [
+          "Body9"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Locator ramp start",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            2.1
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm) + 1 mm)",
+            "(-width_mm)"
+          ],
+          [
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            "(-width_mm)"
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            "((-width_mm) + 1 mm)"
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            -1
+          ],
+          [
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            0
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm) + 1 mm)",
+            0
+          ],
+          [
+            "(((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm)",
+            -1
+          ],
+          [
+            "(((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + 0.25 mm)",
+            "((-width_mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Locator ramp end",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            4.256
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((rail_channel_offset_mm + 0.25 mm) + 1 mm)",
+            "(-width_mm)"
+          ],
+          [
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            "(-width_mm)"
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            "((-width_mm) + 1 mm)"
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            -1
+          ],
+          [
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            0
+          ],
+          [
+            "((rail_channel_offset_mm + 0.25 mm) + 1 mm)",
+            0
+          ],
+          [
+            "(rail_channel_offset_mm + 0.25 mm)",
+            -1
+          ],
+          [
+            "(rail_channel_offset_mm + 0.25 mm)",
+            "((-width_mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.loft",
+      "params": {
+        "sections": [
+          {
+            "sketch": 41
+          },
+          {
+            "sketch": 42
+          }
+        ],
+        "operation": "join",
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Locator bearing face",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            4.256
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((rail_channel_offset_mm + 0.25 mm) + 1 mm)",
+            "(-width_mm)"
+          ],
+          [
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            "(-width_mm)"
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            "((-width_mm) + 1 mm)"
+          ],
+          [
+            "((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm)",
+            -1
+          ],
+          [
+            "(((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) - 1 mm)",
+            0
+          ],
+          [
+            "((rail_channel_offset_mm + 0.25 mm) + 1 mm)",
+            0
+          ],
+          [
+            "(rail_channel_offset_mm + 0.25 mm)",
+            -1
+          ],
+          [
+            "(rail_channel_offset_mm + 0.25 mm)",
+            "((-width_mm) + 1 mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 44,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 3.5439999999999996
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Box",
+        "tools": [
+          "Body10"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "color": "#ECEAE2"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "GuideRailSquareJaw",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "jaw_width_mm",
+        "width": "width_mm",
+        "height": 12.0,
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          6.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body11"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body11"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body11",
+        "edges": [
+          {
+            "body": "Body11",
+            "index": 4
+          },
+          {
+            "body": "Body11",
+            "index": 6
+          },
+          {
+            "body": "Body11",
+            "index": 8
+          },
+          {
+            "body": "Body11",
+            "index": 10
+          }
+        ],
+        "tangent_chain": false,
+        "distance": 1.0
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body11"
+        ],
+        "translate": [
+          "(0.09299213127116851 mm - (jaw_width_mm / 2))",
+          "((-width_mm) / 2)",
+          0.25
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess (5)",
+        "plane": {
+          "origin": [
+            "((((0.09299213127116851 mm - jaw_width_mm) + 4 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
+            5.25
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -2.5,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            3.0,
+            -4.5
+          ],
+          [
+            3.5,
+            -5
+          ],
+          [
+            3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -5
+          ],
+          [
+            -3.0,
+            -4.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 52
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 52,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 10 mm) - ((0.09299213127116851 mm - jaw_width_mm) + 4 mm))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body11",
+        "tools": [
+          "Body12"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 54
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
+        "spacing1": 10,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine11"
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess (6)",
+        "plane": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
+            5.25
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -2.5,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            3.0,
+            -4.5
+          ],
+          [
+            3.5,
+            -5
+          ],
+          [
+            3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -5
+          ],
+          [
+            -3.0,
+            -4.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 56
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 56,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body11",
+        "tools": [
+          "Body13"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 58
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
+        "spacing1": 10,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine12"
+        ]
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded rib recess (7)",
+        "plane": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 10 mm) + -7.907007868728831 mm) / 2)",
+            "(((-width_mm) / 2) - ((((floor(((width_mm - 20 mm) / 10 mm)) + 1) - 1) * 10 mm) / 2))",
+            5.25
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -2.5,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            3.0,
+            -4.5
+          ],
+          [
+            3.5,
+            -5
+          ],
+          [
+            3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -6
+          ],
+          [
+            -3.5,
+            -5
+          ],
+          [
+            -3.0,
+            -4.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l1",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 60
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 60,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(-7.907007868728831 mm - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 10 mm))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body11",
+        "tools": [
+          "Body14"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 62
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": "(floor(((width_mm - 20 mm) / 10 mm)) + 1)",
+        "spacing1": 10,
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine13"
+        ]
+      }
+    },
+    {
+      "command": "construct.plane.at_angle",
+      "params": {
+        "name": "ConstructionPlane3_1",
+        "base": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "((-width_mm) / 2)",
+            5.25
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "((-width_mm) / 2)",
+            5.25
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "angle": "(-atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Diagonal reinforcing rib (3)",
+        "plane": 64
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            2.0,
+            -4.5
+          ],
+          [
+            1.5,
+            -5
+          ],
+          [
+            -1.5,
+            -5
+          ],
+          [
+            -2.0,
+            -4.5
+          ],
+          [
+            -2.5,
+            0
+          ],
+          [
+            -4.0,
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l9",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 65
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 65,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body11",
+        "tools": [
+          "Body15"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "construct.plane.at_angle",
+      "params": {
+        "name": "ConstructionPlane4_1",
+        "base": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "((-width_mm) / 2)",
+            5.25
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "axis": {
+          "origin": [
+            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+            "((-width_mm) / 2)",
+            5.25
+          ],
+          "dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "angle": "atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))))"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Diagonal reinforcing rib (4)",
+        "plane": 68
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0.5
+          ],
+          [
+            4.0,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            2.0,
+            -4.5
+          ],
+          [
+            1.5,
+            -5
+          ],
+          [
+            -1.5,
+            -5
+          ],
+          [
+            -2.0,
+            -4.5
+          ],
+          [
+            -2.5,
+            0
+          ],
+          [
+            -4.0,
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l9",
+        "radius": 1.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 69
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 69,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body11",
+        "tools": [
+          "Body16"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Downward dovetail key",
+        "plane": {
+          "origin": [
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
+            0.0
+          ],
+          "x_dir": [
+            0.9986295347545738,
+            -0.052335956242943835,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -8.4,
+            -5
+          ],
+          [
+            8.4,
+            -5
+          ],
+          [
+            6.0,
+            -1
+          ],
+          [
+            6.0,
+            1
+          ],
+          [
+            -6.0,
+            1
+          ],
+          [
+            -6.0,
+            -1
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l6",
+        "b": "l1",
+        "radius": 0.8
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 0.8
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l5",
+        "b": "l6",
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 72
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 72,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(width_mm + 10 mm)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Square ends with insertion bevels",
+        "plane": {
+          "origin": [
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2))",
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((-width_mm) + 3 mm)",
+            -3.5
+          ],
+          [
+            "(((-width_mm) + 3 mm) + 1.5 mm)",
+            -5
+          ],
+          [
+            -4.5,
+            -5
+          ],
+          [
+            -3,
+            -3.5
+          ],
+          [
+            -3,
+            2
+          ],
+          [
+            "((-width_mm) + 3 mm)",
+            2
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 74,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "jaw_width_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "intersect",
+        "target": "Body17",
+        "tools": [
+          "Body18"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body17"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body17"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body17",
+        "edges": [
+          {
+            "body": "Body17",
+            "index": 17
+          },
+          {
+            "body": "Body17",
+            "index": 19
+          },
+          {
+            "body": "Body17",
+            "index": 23
+          },
+          {
+            "body": "Body17",
+            "index": 34
+          }
+        ],
+        "tangent_chain": true,
+        "distance": 0.25
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body11",
+        "tools": [
+          "Body17"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Downward dovetail key (2)",
+        "plane": {
+          "origin": [
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2))",
+            "((-width_mm) / 2)",
+            0.0
+          ],
+          "x_dir": [
+            0.9986295347545738,
+            -0.052335956242943835,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -8.4,
+            -5
+          ],
+          [
+            8.4,
+            -5
+          ],
+          [
+            6.0,
+            -1
+          ],
+          [
+            6.0,
+            1
+          ],
+          [
+            -6.0,
+            1
+          ],
+          [
+            -6.0,
+            -1
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l6",
+        "b": "l1",
+        "radius": 0.8
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 0.8
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l5",
+        "b": "l6",
+        "radius": 0.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 79
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 79,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(width_mm + 10 mm)"
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Square ends with insertion bevels (2)",
+        "plane": {
+          "origin": [
+            "(((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2))",
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((-width_mm) + 3 mm)",
+            -3.5
+          ],
+          [
+            "(((-width_mm) + 3 mm) + 1.5 mm)",
+            -5
+          ],
+          [
+            -4.5,
+            -5
+          ],
+          [
+            -3,
+            -3.5
+          ],
+          [
+            -3,
+            2
+          ],
+          [
+            "((-width_mm) + 3 mm)",
+            2
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 81,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "jaw_width_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "intersect",
+        "target": "Body19",
+        "tools": [
+          "Body20"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "model.edges",
+      "params": {
+        "body": "Body19"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body19"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body19",
+        "edges": [
+          {
+            "body": "Body19",
+            "index": 17
+          },
+          {
+            "body": "Body19",
+            "index": 19
+          },
+          {
+            "body": "Body19",
+            "index": 23
+          },
+          {
+            "body": "Body19",
+            "index": 34
+          }
+        ],
+        "tangent_chain": true,
+        "distance": 0.25
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body11",
+        "tools": [
+          "Body19"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body11"
+        ],
+        "color": "#515861"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "GuideRail",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Guide rail cross-section",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            16.052,
+            0.0
+          ],
+          [
+            16.052,
+            1.6
+          ],
+          [
+            48.207,
+            1.6
+          ],
+          [
+            48.207,
+            0.0
+          ],
+          [
+            51.969,
+            0.0
+          ],
+          [
+            51.969,
+            1.9
+          ],
+          [
+            50.063,
+            1.9
+          ],
+          [
+            50.063,
+            8.6
+          ],
+          [
+            62.303,
+            8.6
+          ],
+          [
+            62.303,
+            1.9
+          ],
+          [
+            60.397,
+            1.9
+          ],
+          [
+            60.397,
+            0.0
+          ],
+          [
+            64.159,
+            0.0
+          ],
+          [
+            64.159,
+            1.6
+          ],
+          [
+            85.228,
+            1.6
+          ],
+          [
+            85.228,
+            1.0
+          ],
+          [
+            87.084,
+            1.0
+          ],
+          [
+            87.084,
+            1.6
+          ],
+          [
+            165.941,
+            1.6
+          ],
+          [
+            167.144,
+            0.4
+          ],
+          [
+            167.144,
+            2.05
+          ],
+          [
+            184.2,
+            2.05
+          ],
+          [
+            184.2,
+            3.9
+          ],
+          [
+            153.099,
+            3.9
+          ],
+          [
+            153.099,
+            3.1
+          ],
+          [
+            140.909,
+            3.1
+          ],
+          [
+            140.909,
+            3.9
+          ],
+          [
+            129.572,
+            3.9
+          ],
+          [
+            129.572,
+            3.65
+          ],
+          [
+            117.382,
+            3.65
+          ],
+          [
+            117.382,
+            3.9
+          ],
+          [
+            112.517,
+            3.9
+          ],
+          [
+            112.517,
+            3.65
+          ],
+          [
+            75.245,
+            3.65
+          ],
+          [
+            75.245,
+            3.9
+          ],
+          [
+            63.708,
+            3.9
+          ],
+          [
+            63.708,
+            5.9
+          ],
+          [
+            64.209,
+            5.9
+          ],
+          [
+            64.209,
+            10.5
+          ],
+          [
+            48.157,
+            10.5
+          ],
+          [
+            48.157,
+            5.9
+          ],
+          [
+            48.658,
+            5.9
+          ],
+          [
+            48.658,
+            3.9
+          ],
+          [
+            35.265,
+            3.9
+          ],
+          [
+            35.265,
+            3.1
+          ],
+          [
+            23.075,
+            3.1
+          ],
+          [
+            23.075,
+            3.9
+          ],
+          [
+            16.052,
+            3.9
+          ],
+          [
+            16.052,
+            10.5
+          ],
+          [
+            12.29,
+            10.5
+          ],
+          [
+            12.29,
+            8.6
+          ],
+          [
+            14.447,
+            8.6
+          ],
+          [
+            14.447,
+            1.9
+          ],
+          [
+            1.605,
+            1.9
+          ],
+          [
+            1.605,
+            8.6
+          ],
+          [
+            3.762,
+            8.6
+          ],
+          [
+            3.762,
+            10.5
+          ],
+          [
+            0.0,
+            10.5
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 88,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": 300.0
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "Aluminium",
+        "density_g_cm3": 2.7,
+        "color": "#C4C8CB"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body21"
+        ],
+        "material": "Aluminium"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 48,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "((-slide_travel_mm) * 0.052335956242943835)"
+          ],
+          [
+            0,
+            1,
+            0,
+            "((-slide_travel_mm) * 0.9986295347545738)"
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 87,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            0.25
+          ],
+          [
+            0,
+            1,
+            0,
+            "(150 mm - width_mm)"
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "slide_travel_mm"
+        ]
+      }
+    },
+    {
+      "command": "config.table",
+      "params": {}
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Default",
+        "rename": "Ready"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Ready",
+        "values": {
+          "param:slide_travel_mm": "0 mm"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Closed",
+        "values": {
+          "param:slide_travel_mm": "-3 mm"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Open",
+        "values": {
+          "param:slide_travel_mm": "20 mm"
+        }
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "Ready"
+      }
+    },
+    {
+      "command": "config.table",
+      "params": {}
+    },
+    {
+      "command": "explode.create",
+      "params": {
+        "name": "Exploded",
+        "moves": [
+          {
+            "occurrence": 48,
+            "translate": [
+              0,
+              -55,
+              20
+            ]
+          },
+          {
+            "occurrence": 87,
+            "translate": [
+              0,
+              0,
+              35
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "explode.show",
+      "params": {
+        "view": null
+      }
+    }
+  ]
+}
