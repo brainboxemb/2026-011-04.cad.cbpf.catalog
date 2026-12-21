@@ -414,10 +414,7 @@ def _add_cross_ribs(plate, web_z_mm, width_mm, span):
     # The small flange overlaps the web, so the R1 transitions are
     # concave root fillets rather than rounded unsupported rib feet.
     for rib_angle_deg in (-angle_deg, angle_deg):
-        plane = Plane.YZ.rotate(z=rib_angle_deg).move(
-            x=(left_mm + right_mm) / 2, y=-width_mm / 2, z=web_z_mm,
-        )
-        with Sketch("Diagonal reinforcing rib", plane=plane) as section:
+        with Sketch("Diagonal reinforcing rib", plane=Plane.YZ) as section:
             Polygon2D([
                 (-flange_half_mm, RIB_JOIN_MM),
                 (flange_half_mm, RIB_JOIN_MM),
@@ -430,5 +427,8 @@ def _add_cross_ribs(plate, web_z_mm, width_mm, span):
                 (-foot_half_mm, 0, RIB_ROOT_RADIUS_MM),
                 (-flange_half_mm, 0),
             ])
-        plate = plate + section.extrude(length_mm, dir=Direction.BOTH)
+        rib = section.extrude(length_mm, dir=Direction.BOTH).rotate(z=rib_angle_deg)
+        plate = plate + rib.move(
+            x=(left_mm + right_mm) / 2, y=-width_mm / 2, z=web_z_mm,
+        )
     return plate
