@@ -1,4 +1,4 @@
-"""Standalone bracket instance for the retained PETG prototype."""
+"""Front handed M8 corner support."""
 
 from cbpf import Material
 from mft_rail_corner_bracket import MFTRailCornerBracket
