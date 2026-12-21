@@ -2316,219 +2316,348 @@
                                     },
                                     "right": {
                                       "geometry": {
-                                        "type": "extrude",
+                                        "type": "body_move",
                                         "source": {
-                                          "type": "sketch",
-                                          "name": "Diagonal reinforcing rib",
-                                          "plane": {
-                                            "type": "construction_plane",
-                                            "base": "YZ",
-                                            "origin": [
-                                              {
-                                                "type": "binary",
-                                                "operator": "/",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "+",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "literal",
-                                                            "value": 0.25
-                                                          },
-                                                          "right": {
-                                                            "type": "binary",
-                                                            "operator": "/",
-                                                            "left": {
-                                                              "type": "parameter",
-                                                              "name": "jaw_width_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 86.0
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 2.0
-                                                            }
-                                                          }
+                                          "geometry": {
+                                            "type": "body_rotate",
+                                            "source": {
+                                              "geometry": {
+                                                "type": "extrude",
+                                                "source": {
+                                                  "type": "sketch",
+                                                  "name": "Diagonal reinforcing rib",
+                                                  "plane": "YZ",
+                                                  "entities": [
+                                                    {
+                                                      "type": "contour",
+                                                      "vertices": [
+                                                        {
+                                                          "point": [
+                                                            -4.0,
+                                                            0.5
+                                                          ],
+                                                          "name": "vertex1"
                                                         },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 3.25
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "binary",
-                                                        "operator": "/",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "guide_spacing_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 38.0
-                                                          }
+                                                        {
+                                                          "point": [
+                                                            4.0,
+                                                            0.5
+                                                          ],
+                                                          "name": "vertex2"
                                                         },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 2.0
+                                                        {
+                                                          "point": [
+                                                            4.0,
+                                                            0
+                                                          ],
+                                                          "name": "vertex3"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            2.5,
+                                                            0
+                                                          ],
+                                                          "name": "vertex4",
+                                                          "radius": 1.0
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            2.0,
+                                                            -4.5
+                                                          ],
+                                                          "name": "vertex5"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            1.5,
+                                                            -5
+                                                          ],
+                                                          "name": "vertex6"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            -1.5,
+                                                            -5
+                                                          ],
+                                                          "name": "vertex7"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            -2.0,
+                                                            -4.5
+                                                          ],
+                                                          "name": "vertex8"
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            -2.5,
+                                                            0
+                                                          ],
+                                                          "name": "vertex9",
+                                                          "radius": 1.0
+                                                        },
+                                                        {
+                                                          "point": [
+                                                            -4.0,
+                                                            0
+                                                          ],
+                                                          "name": "vertex10"
                                                         }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 13.0
+                                                      ],
+                                                      "segments": [
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line1"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line2"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line3"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line4"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line5"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line6"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line7"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line8"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line9"
+                                                        },
+                                                        {
+                                                          "type": "line",
+                                                          "name": "line10"
+                                                        }
+                                                      ],
+                                                      "position": [
+                                                        0,
+                                                        0
+                                                      ]
                                                     }
-                                                  },
-                                                  "right": {
+                                                  ]
+                                                },
+                                                "distance": {
+                                                  "type": "binary",
+                                                  "operator": "*",
+                                                  "left": {
                                                     "type": "binary",
                                                     "operator": "-",
                                                     "left": {
                                                       "type": "binary",
-                                                      "operator": "+",
+                                                      "operator": "-",
                                                       "left": {
-                                                        "type": "parameter",
-                                                        "name": "rail_channel_offset_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "rail_channel_offset_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 50.063
+                                                          }
+                                                        },
+                                                        "right": {
                                                           "type": "literal",
-                                                          "value": 50.063
+                                                          "value": 0.25
                                                         }
                                                       },
                                                       "right": {
                                                         "type": "literal",
-                                                        "value": 0.25
+                                                        "value": 4.313
                                                       }
                                                     },
                                                     "right": {
-                                                      "type": "literal",
-                                                      "value": 4.313
-                                                    }
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "literal",
-                                                  "value": 2.0
-                                                }
-                                              },
-                                              {
-                                                "type": "binary",
-                                                "operator": "/",
-                                                "left": {
-                                                  "type": "negate",
-                                                  "operand": {
-                                                    "type": "parameter",
-                                                    "name": "width_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 80.0
-                                                    }
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "literal",
-                                                  "value": 2.0
-                                                }
-                                              },
-                                              -7.0
-                                            ],
-                                            "rotations": [
-                                              [
-                                                0.0,
-                                                0.0,
-                                                {
-                                                  "type": "negate",
-                                                  "operand": {
-                                                    "type": "function",
-                                                    "name": "atan",
-                                                    "arguments": [
-                                                      {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
                                                         "type": "binary",
-                                                        "operator": "/",
+                                                        "operator": "+",
                                                         "left": {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "parameter",
-                                                            "name": "width_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 80.0
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 8.0
-                                                          }
-                                                        },
-                                                        "right": {
                                                           "type": "binary",
                                                           "operator": "-",
                                                           "left": {
                                                             "type": "binary",
                                                             "operator": "-",
                                                             "left": {
+                                                              "type": "literal",
+                                                              "value": 0.25
+                                                            },
+                                                            "right": {
                                                               "type": "binary",
-                                                              "operator": "+",
+                                                              "operator": "/",
                                                               "left": {
                                                                 "type": "parameter",
-                                                                "name": "rail_channel_offset_mm",
+                                                                "name": "jaw_width_mm",
                                                                 "unit": "mm",
                                                                 "expression": {
                                                                   "type": "literal",
-                                                                  "value": 50.063
+                                                                  "value": 86.0
                                                                 }
                                                               },
                                                               "right": {
                                                                 "type": "literal",
-                                                                "value": 0.25
+                                                                "value": 2.0
                                                               }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 4.313
                                                             }
                                                           },
                                                           "right": {
+                                                            "type": "literal",
+                                                            "value": 3.25
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "binary",
+                                                          "operator": "/",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "guide_spacing_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 38.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "literal",
+                                                            "value": 2.0
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 13.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "function",
+                                                    "name": "sqrt",
+                                                    "arguments": [
+                                                      {
+                                                        "type": "binary",
+                                                        "operator": "+",
+                                                        "left": {
+                                                          "type": "literal",
+                                                          "value": 1.0
+                                                        },
+                                                        "right": {
+                                                          "type": "binary",
+                                                          "operator": "*",
+                                                          "left": {
                                                             "type": "binary",
-                                                            "operator": "+",
+                                                            "operator": "/",
                                                             "left": {
                                                               "type": "binary",
-                                                              "operator": "+",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "width_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 80.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "literal",
+                                                                "value": 8.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "binary",
+                                                              "operator": "-",
                                                               "left": {
                                                                 "type": "binary",
                                                                 "operator": "-",
                                                                 "left": {
                                                                   "type": "binary",
-                                                                  "operator": "-",
+                                                                  "operator": "+",
                                                                   "left": {
+                                                                    "type": "parameter",
+                                                                    "name": "rail_channel_offset_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 50.063
+                                                                    }
+                                                                  },
+                                                                  "right": {
                                                                     "type": "literal",
                                                                     "value": 0.25
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "literal",
+                                                                  "value": 4.313
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "+",
+                                                                  "left": {
+                                                                    "type": "binary",
+                                                                    "operator": "-",
+                                                                    "left": {
+                                                                      "type": "binary",
+                                                                      "operator": "-",
+                                                                      "left": {
+                                                                        "type": "literal",
+                                                                        "value": 0.25
+                                                                      },
+                                                                      "right": {
+                                                                        "type": "binary",
+                                                                        "operator": "/",
+                                                                        "left": {
+                                                                          "type": "parameter",
+                                                                          "name": "jaw_width_mm",
+                                                                          "unit": "mm",
+                                                                          "expression": {
+                                                                            "type": "literal",
+                                                                            "value": 86.0
+                                                                          }
+                                                                        },
+                                                                        "right": {
+                                                                          "type": "literal",
+                                                                          "value": 2.0
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "right": {
+                                                                      "type": "literal",
+                                                                      "value": 3.25
+                                                                    }
                                                                   },
                                                                   "right": {
                                                                     "type": "binary",
                                                                     "operator": "/",
                                                                     "left": {
                                                                       "type": "parameter",
-                                                                      "name": "jaw_width_mm",
+                                                                      "name": "guide_spacing_mm",
                                                                       "unit": "mm",
                                                                       "expression": {
                                                                         "type": "literal",
-                                                                        "value": 86.0
+                                                                        "value": 38.0
                                                                       }
                                                                     },
                                                                     "right": {
@@ -2539,528 +2668,269 @@
                                                                 },
                                                                 "right": {
                                                                   "type": "literal",
-                                                                  "value": 3.25
+                                                                  "value": 13.0
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "/",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "width_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 80.0
                                                                 }
                                                               },
                                                               "right": {
+                                                                "type": "literal",
+                                                                "value": 8.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "binary",
+                                                              "operator": "-",
+                                                              "left": {
                                                                 "type": "binary",
-                                                                "operator": "/",
+                                                                "operator": "-",
                                                                 "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "guide_spacing_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
+                                                                  "type": "binary",
+                                                                  "operator": "+",
+                                                                  "left": {
+                                                                    "type": "parameter",
+                                                                    "name": "rail_channel_offset_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 50.063
+                                                                    }
+                                                                  },
+                                                                  "right": {
                                                                     "type": "literal",
-                                                                    "value": 38.0
+                                                                    "value": 0.25
                                                                   }
                                                                 },
                                                                 "right": {
                                                                   "type": "literal",
-                                                                  "value": 2.0
+                                                                  "value": 4.313
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "binary",
+                                                                "operator": "+",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "+",
+                                                                  "left": {
+                                                                    "type": "binary",
+                                                                    "operator": "-",
+                                                                    "left": {
+                                                                      "type": "binary",
+                                                                      "operator": "-",
+                                                                      "left": {
+                                                                        "type": "literal",
+                                                                        "value": 0.25
+                                                                      },
+                                                                      "right": {
+                                                                        "type": "binary",
+                                                                        "operator": "/",
+                                                                        "left": {
+                                                                          "type": "parameter",
+                                                                          "name": "jaw_width_mm",
+                                                                          "unit": "mm",
+                                                                          "expression": {
+                                                                            "type": "literal",
+                                                                            "value": 86.0
+                                                                          }
+                                                                        },
+                                                                        "right": {
+                                                                          "type": "literal",
+                                                                          "value": 2.0
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "right": {
+                                                                      "type": "literal",
+                                                                      "value": 3.25
+                                                                    }
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "binary",
+                                                                    "operator": "/",
+                                                                    "left": {
+                                                                      "type": "parameter",
+                                                                      "name": "guide_spacing_mm",
+                                                                      "unit": "mm",
+                                                                      "expression": {
+                                                                        "type": "literal",
+                                                                        "value": 38.0
+                                                                      }
+                                                                    },
+                                                                    "right": {
+                                                                      "type": "literal",
+                                                                      "value": 2.0
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "literal",
+                                                                  "value": 13.0
                                                                 }
                                                               }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 13.0
                                                             }
                                                           }
                                                         }
                                                       }
                                                     ]
                                                   }
-                                                }
-                                              ]
-                                            ]
-                                          },
-                                          "entities": [
-                                            {
-                                              "type": "contour",
-                                              "vertices": [
-                                                {
-                                                  "point": [
-                                                    -4.0,
-                                                    0.5
-                                                  ],
-                                                  "name": "vertex1"
                                                 },
-                                                {
-                                                  "point": [
-                                                    4.0,
-                                                    0.5
-                                                  ],
-                                                  "name": "vertex2"
-                                                },
-                                                {
-                                                  "point": [
-                                                    4.0,
-                                                    0
-                                                  ],
-                                                  "name": "vertex3"
-                                                },
-                                                {
-                                                  "point": [
-                                                    2.5,
-                                                    0
-                                                  ],
-                                                  "name": "vertex4",
-                                                  "radius": 1.0
-                                                },
-                                                {
-                                                  "point": [
-                                                    2.0,
-                                                    -4.5
-                                                  ],
-                                                  "name": "vertex5"
-                                                },
-                                                {
-                                                  "point": [
-                                                    1.5,
-                                                    -5
-                                                  ],
-                                                  "name": "vertex6"
-                                                },
-                                                {
-                                                  "point": [
-                                                    -1.5,
-                                                    -5
-                                                  ],
-                                                  "name": "vertex7"
-                                                },
-                                                {
-                                                  "point": [
-                                                    -2.0,
-                                                    -4.5
-                                                  ],
-                                                  "name": "vertex8"
-                                                },
-                                                {
-                                                  "point": [
-                                                    -2.5,
-                                                    0
-                                                  ],
-                                                  "name": "vertex9",
-                                                  "radius": 1.0
-                                                },
-                                                {
-                                                  "point": [
-                                                    -4.0,
-                                                    0
-                                                  ],
-                                                  "name": "vertex10"
-                                                }
-                                              ],
-                                              "segments": [
-                                                {
-                                                  "type": "line",
-                                                  "name": "line1"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line2"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line3"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line4"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line5"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line6"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line7"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line8"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line9"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line10"
-                                                }
-                                              ],
-                                              "position": [
-                                                0,
-                                                0
-                                              ]
-                                            }
-                                          ]
-                                        },
-                                        "distance": {
-                                          "type": "binary",
-                                          "operator": "*",
-                                          "left": {
-                                            "type": "binary",
-                                            "operator": "-",
-                                            "left": {
-                                              "type": "binary",
-                                              "operator": "-",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "parameter",
-                                                  "name": "rail_channel_offset_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 50.063
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "literal",
-                                                  "value": 0.25
-                                                }
+                                                "direction": "both"
                                               },
-                                              "right": {
-                                                "type": "literal",
-                                                "value": 4.313
-                                              }
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ]
                                             },
-                                            "right": {
-                                              "type": "binary",
-                                              "operator": "+",
-                                              "left": {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "-",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "literal",
-                                                      "value": 0.25
-                                                    },
-                                                    "right": {
+                                            "angles": [
+                                              0.0,
+                                              0.0,
+                                              {
+                                                "type": "negate",
+                                                "operand": {
+                                                  "type": "function",
+                                                  "name": "atan",
+                                                  "arguments": [
+                                                    {
                                                       "type": "binary",
                                                       "operator": "/",
                                                       "left": {
-                                                        "type": "parameter",
-                                                        "name": "jaw_width_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "width_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 80.0
+                                                          }
+                                                        },
+                                                        "right": {
                                                           "type": "literal",
-                                                          "value": 86.0
+                                                          "value": 8.0
                                                         }
                                                       },
                                                       "right": {
-                                                        "type": "literal",
-                                                        "value": 2.0
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 3.25
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "binary",
-                                                  "operator": "/",
-                                                  "left": {
-                                                    "type": "parameter",
-                                                    "name": "guide_spacing_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 38.0
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 2.0
-                                                  }
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "literal",
-                                                "value": 13.0
-                                              }
-                                            }
-                                          },
-                                          "right": {
-                                            "type": "function",
-                                            "name": "sqrt",
-                                            "arguments": [
-                                              {
-                                                "type": "binary",
-                                                "operator": "+",
-                                                "left": {
-                                                  "type": "literal",
-                                                  "value": 1.0
-                                                },
-                                                "right": {
-                                                  "type": "binary",
-                                                  "operator": "*",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "/",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "width_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 80.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 8.0
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
                                                         "type": "binary",
                                                         "operator": "-",
                                                         "left": {
                                                           "type": "binary",
-                                                          "operator": "+",
+                                                          "operator": "-",
                                                           "left": {
-                                                            "type": "parameter",
-                                                            "name": "rail_channel_offset_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "rail_channel_offset_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 50.063
+                                                              }
+                                                            },
+                                                            "right": {
                                                               "type": "literal",
-                                                              "value": 50.063
+                                                              "value": 0.25
                                                             }
                                                           },
                                                           "right": {
                                                             "type": "literal",
-                                                            "value": 0.25
+                                                            "value": 4.313
                                                           }
                                                         },
                                                         "right": {
-                                                          "type": "literal",
-                                                          "value": 4.313
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
                                                           "type": "binary",
                                                           "operator": "+",
                                                           "left": {
                                                             "type": "binary",
-                                                            "operator": "-",
+                                                            "operator": "+",
                                                             "left": {
                                                               "type": "binary",
                                                               "operator": "-",
                                                               "left": {
-                                                                "type": "literal",
-                                                                "value": 0.25
-                                                              },
-                                                              "right": {
                                                                 "type": "binary",
-                                                                "operator": "/",
+                                                                "operator": "-",
                                                                 "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "jaw_width_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 86.0
-                                                                  }
+                                                                  "type": "literal",
+                                                                  "value": 0.25
                                                                 },
                                                                 "right": {
-                                                                  "type": "literal",
-                                                                  "value": 2.0
+                                                                  "type": "binary",
+                                                                  "operator": "/",
+                                                                  "left": {
+                                                                    "type": "parameter",
+                                                                    "name": "jaw_width_mm",
+                                                                    "unit": "mm",
+                                                                    "expression": {
+                                                                      "type": "literal",
+                                                                      "value": 86.0
+                                                                    }
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "literal",
+                                                                    "value": 2.0
+                                                                  }
                                                                 }
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 3.25
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "binary",
-                                                            "operator": "/",
-                                                            "left": {
-                                                              "type": "parameter",
-                                                              "name": "guide_spacing_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
+                                                              },
+                                                              "right": {
                                                                 "type": "literal",
-                                                                "value": 38.0
+                                                                "value": 3.25
                                                               }
                                                             },
                                                             "right": {
-                                                              "type": "literal",
-                                                              "value": 2.0
-                                                            }
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 13.0
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "binary",
-                                                    "operator": "/",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "width_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 80.0
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 8.0
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "binary",
-                                                      "operator": "-",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "parameter",
-                                                            "name": "rail_channel_offset_mm",
-                                                            "unit": "mm",
-                                                            "expression": {
-                                                              "type": "literal",
-                                                              "value": 50.063
+                                                              "type": "binary",
+                                                              "operator": "/",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "guide_spacing_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 38.0
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "literal",
+                                                                "value": 2.0
+                                                              }
                                                             }
                                                           },
                                                           "right": {
                                                             "type": "literal",
-                                                            "value": 0.25
+                                                            "value": 13.0
                                                           }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 4.313
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "+",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
-                                                              "type": "binary",
-                                                              "operator": "-",
-                                                              "left": {
-                                                                "type": "literal",
-                                                                "value": 0.25
-                                                              },
-                                                              "right": {
-                                                                "type": "binary",
-                                                                "operator": "/",
-                                                                "left": {
-                                                                  "type": "parameter",
-                                                                  "name": "jaw_width_mm",
-                                                                  "unit": "mm",
-                                                                  "expression": {
-                                                                    "type": "literal",
-                                                                    "value": 86.0
-                                                                  }
-                                                                },
-                                                                "right": {
-                                                                  "type": "literal",
-                                                                  "value": 2.0
-                                                                }
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 3.25
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "binary",
-                                                            "operator": "/",
-                                                            "left": {
-                                                              "type": "parameter",
-                                                              "name": "guide_spacing_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 38.0
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 2.0
-                                                            }
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 13.0
                                                         }
                                                       }
                                                     }
-                                                  }
+                                                  ]
                                                 }
                                               }
                                             ]
-                                          }
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
                                         },
-                                        "direction": "both"
-                                      },
-                                      "position": [
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                      ]
-                                    }
-                                  },
-                                  "position": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                  ]
-                                },
-                                "right": {
-                                  "geometry": {
-                                    "type": "extrude",
-                                    "source": {
-                                      "type": "sketch",
-                                      "name": "Diagonal reinforcing rib",
-                                      "plane": {
-                                        "type": "construction_plane",
-                                        "base": "YZ",
-                                        "origin": [
+                                        "offset": [
                                           {
                                             "type": "binary",
                                             "operator": "/",
@@ -3181,112 +3051,217 @@
                                             }
                                           },
                                           -7.0
-                                        ],
-                                        "rotations": [
-                                          [
-                                            0.0,
-                                            0.0,
-                                            {
-                                              "type": "function",
-                                              "name": "atan",
-                                              "arguments": [
+                                        ]
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    }
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "right": {
+                                  "geometry": {
+                                    "type": "body_move",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "body_rotate",
+                                        "source": {
+                                          "geometry": {
+                                            "type": "extrude",
+                                            "source": {
+                                              "type": "sketch",
+                                              "name": "Diagonal reinforcing rib",
+                                              "plane": "YZ",
+                                              "entities": [
                                                 {
+                                                  "type": "contour",
+                                                  "vertices": [
+                                                    {
+                                                      "point": [
+                                                        -4.0,
+                                                        0.5
+                                                      ],
+                                                      "name": "vertex1"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        4.0,
+                                                        0.5
+                                                      ],
+                                                      "name": "vertex2"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        4.0,
+                                                        0
+                                                      ],
+                                                      "name": "vertex3"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        2.5,
+                                                        0
+                                                      ],
+                                                      "name": "vertex4",
+                                                      "radius": 1.0
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        2.0,
+                                                        -4.5
+                                                      ],
+                                                      "name": "vertex5"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        1.5,
+                                                        -5
+                                                      ],
+                                                      "name": "vertex6"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        -1.5,
+                                                        -5
+                                                      ],
+                                                      "name": "vertex7"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        -2.0,
+                                                        -4.5
+                                                      ],
+                                                      "name": "vertex8"
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        -2.5,
+                                                        0
+                                                      ],
+                                                      "name": "vertex9",
+                                                      "radius": 1.0
+                                                    },
+                                                    {
+                                                      "point": [
+                                                        -4.0,
+                                                        0
+                                                      ],
+                                                      "name": "vertex10"
+                                                    }
+                                                  ],
+                                                  "segments": [
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line1"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line2"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line3"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line4"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line5"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line6"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line7"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line8"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line9"
+                                                    },
+                                                    {
+                                                      "type": "line",
+                                                      "name": "line10"
+                                                    }
+                                                  ],
+                                                  "position": [
+                                                    0,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "distance": {
+                                              "type": "binary",
+                                              "operator": "*",
+                                              "left": {
+                                                "type": "binary",
+                                                "operator": "-",
+                                                "left": {
                                                   "type": "binary",
-                                                  "operator": "/",
+                                                  "operator": "-",
                                                   "left": {
                                                     "type": "binary",
-                                                    "operator": "-",
+                                                    "operator": "+",
                                                     "left": {
                                                       "type": "parameter",
-                                                      "name": "width_mm",
+                                                      "name": "rail_channel_offset_mm",
                                                       "unit": "mm",
                                                       "expression": {
                                                         "type": "literal",
-                                                        "value": 80.0
+                                                        "value": 50.063
                                                       }
                                                     },
                                                     "right": {
                                                       "type": "literal",
-                                                      "value": 8.0
+                                                      "value": 0.25
                                                     }
                                                   },
                                                   "right": {
+                                                    "type": "literal",
+                                                    "value": 4.313
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
                                                     "type": "binary",
-                                                    "operator": "-",
+                                                    "operator": "+",
                                                     "left": {
                                                       "type": "binary",
                                                       "operator": "-",
                                                       "left": {
                                                         "type": "binary",
-                                                        "operator": "+",
+                                                        "operator": "-",
                                                         "left": {
-                                                          "type": "parameter",
-                                                          "name": "rail_channel_offset_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 50.063
-                                                          }
-                                                        },
-                                                        "right": {
                                                           "type": "literal",
                                                           "value": 0.25
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 4.313
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "+",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "binary",
-                                                            "operator": "-",
-                                                            "left": {
-                                                              "type": "literal",
-                                                              "value": 0.25
-                                                            },
-                                                            "right": {
-                                                              "type": "binary",
-                                                              "operator": "/",
-                                                              "left": {
-                                                                "type": "parameter",
-                                                                "name": "jaw_width_mm",
-                                                                "unit": "mm",
-                                                                "expression": {
-                                                                  "type": "literal",
-                                                                  "value": 86.0
-                                                                }
-                                                              },
-                                                              "right": {
-                                                                "type": "literal",
-                                                                "value": 2.0
-                                                              }
-                                                            }
-                                                          },
-                                                          "right": {
-                                                            "type": "literal",
-                                                            "value": 3.25
-                                                          }
                                                         },
                                                         "right": {
                                                           "type": "binary",
                                                           "operator": "/",
                                                           "left": {
                                                             "type": "parameter",
-                                                            "name": "guide_spacing_mm",
+                                                            "name": "jaw_width_mm",
                                                             "unit": "mm",
                                                             "expression": {
                                                               "type": "literal",
-                                                              "value": 38.0
+                                                              "value": 86.0
                                                             }
                                                           },
                                                           "right": {
@@ -3297,174 +3272,418 @@
                                                       },
                                                       "right": {
                                                         "type": "literal",
-                                                        "value": 13.0
+                                                        "value": 3.25
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "binary",
+                                                      "operator": "/",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "guide_spacing_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 38.0
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 2.0
+                                                      }
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 13.0
+                                                  }
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "function",
+                                                "name": "sqrt",
+                                                "arguments": [
+                                                  {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "literal",
+                                                      "value": 1.0
+                                                    },
+                                                    "right": {
+                                                      "type": "binary",
+                                                      "operator": "*",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "/",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "width_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 80.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "literal",
+                                                            "value": 8.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "rail_channel_offset_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 50.063
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "literal",
+                                                                "value": 0.25
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "literal",
+                                                              "value": 4.313
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "-",
+                                                                  "left": {
+                                                                    "type": "literal",
+                                                                    "value": 0.25
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "binary",
+                                                                    "operator": "/",
+                                                                    "left": {
+                                                                      "type": "parameter",
+                                                                      "name": "jaw_width_mm",
+                                                                      "unit": "mm",
+                                                                      "expression": {
+                                                                        "type": "literal",
+                                                                        "value": 86.0
+                                                                      }
+                                                                    },
+                                                                    "right": {
+                                                                      "type": "literal",
+                                                                      "value": 2.0
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "literal",
+                                                                  "value": 3.25
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "binary",
+                                                                "operator": "/",
+                                                                "left": {
+                                                                  "type": "parameter",
+                                                                  "name": "guide_spacing_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 38.0
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "literal",
+                                                                  "value": 2.0
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "literal",
+                                                              "value": 13.0
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "binary",
+                                                        "operator": "/",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "parameter",
+                                                            "name": "width_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 80.0
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "literal",
+                                                            "value": 8.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "binary",
+                                                            "operator": "-",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "parameter",
+                                                                "name": "rail_channel_offset_mm",
+                                                                "unit": "mm",
+                                                                "expression": {
+                                                                  "type": "literal",
+                                                                  "value": 50.063
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "literal",
+                                                                "value": 0.25
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "literal",
+                                                              "value": 4.313
+                                                            }
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "+",
+                                                            "left": {
+                                                              "type": "binary",
+                                                              "operator": "+",
+                                                              "left": {
+                                                                "type": "binary",
+                                                                "operator": "-",
+                                                                "left": {
+                                                                  "type": "binary",
+                                                                  "operator": "-",
+                                                                  "left": {
+                                                                    "type": "literal",
+                                                                    "value": 0.25
+                                                                  },
+                                                                  "right": {
+                                                                    "type": "binary",
+                                                                    "operator": "/",
+                                                                    "left": {
+                                                                      "type": "parameter",
+                                                                      "name": "jaw_width_mm",
+                                                                      "unit": "mm",
+                                                                      "expression": {
+                                                                        "type": "literal",
+                                                                        "value": 86.0
+                                                                      }
+                                                                    },
+                                                                    "right": {
+                                                                      "type": "literal",
+                                                                      "value": 2.0
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "literal",
+                                                                  "value": 3.25
+                                                                }
+                                                              },
+                                                              "right": {
+                                                                "type": "binary",
+                                                                "operator": "/",
+                                                                "left": {
+                                                                  "type": "parameter",
+                                                                  "name": "guide_spacing_mm",
+                                                                  "unit": "mm",
+                                                                  "expression": {
+                                                                    "type": "literal",
+                                                                    "value": 38.0
+                                                                  }
+                                                                },
+                                                                "right": {
+                                                                  "type": "literal",
+                                                                  "value": 2.0
+                                                                }
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "literal",
+                                                              "value": 13.0
+                                                            }
+                                                          }
+                                                        }
                                                       }
                                                     }
                                                   }
-                                                }
-                                              ]
-                                            }
-                                          ]
-                                        ]
-                                      },
-                                      "entities": [
-                                        {
-                                          "type": "contour",
-                                          "vertices": [
-                                            {
-                                              "point": [
-                                                -4.0,
-                                                0.5
-                                              ],
-                                              "name": "vertex1"
-                                            },
-                                            {
-                                              "point": [
-                                                4.0,
-                                                0.5
-                                              ],
-                                              "name": "vertex2"
-                                            },
-                                            {
-                                              "point": [
-                                                4.0,
-                                                0
-                                              ],
-                                              "name": "vertex3"
-                                            },
-                                            {
-                                              "point": [
-                                                2.5,
-                                                0
-                                              ],
-                                              "name": "vertex4",
-                                              "radius": 1.0
-                                            },
-                                            {
-                                              "point": [
-                                                2.0,
-                                                -4.5
-                                              ],
-                                              "name": "vertex5"
-                                            },
-                                            {
-                                              "point": [
-                                                1.5,
-                                                -5
-                                              ],
-                                              "name": "vertex6"
-                                            },
-                                            {
-                                              "point": [
-                                                -1.5,
-                                                -5
-                                              ],
-                                              "name": "vertex7"
-                                            },
-                                            {
-                                              "point": [
-                                                -2.0,
-                                                -4.5
-                                              ],
-                                              "name": "vertex8"
-                                            },
-                                            {
-                                              "point": [
-                                                -2.5,
-                                                0
-                                              ],
-                                              "name": "vertex9",
-                                              "radius": 1.0
-                                            },
-                                            {
-                                              "point": [
-                                                -4.0,
-                                                0
-                                              ],
-                                              "name": "vertex10"
-                                            }
-                                          ],
-                                          "segments": [
-                                            {
-                                              "type": "line",
-                                              "name": "line1"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line2"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line3"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line4"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line5"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line6"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line7"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line8"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line9"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line10"
-                                            }
-                                          ],
-                                          "position": [
-                                            0,
-                                            0
-                                          ]
-                                        }
-                                      ]
-                                    },
-                                    "distance": {
-                                      "type": "binary",
-                                      "operator": "*",
-                                      "left": {
-                                        "type": "binary",
-                                        "operator": "-",
-                                        "left": {
-                                          "type": "binary",
-                                          "operator": "-",
-                                          "left": {
-                                            "type": "binary",
-                                            "operator": "+",
-                                            "left": {
-                                              "type": "parameter",
-                                              "name": "rail_channel_offset_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 50.063
+                                                ]
                                               }
                                             },
-                                            "right": {
-                                              "type": "literal",
-                                              "value": 0.25
-                                            }
+                                            "direction": "both"
                                           },
-                                          "right": {
-                                            "type": "literal",
-                                            "value": 4.313
-                                          }
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ]
                                         },
-                                        "right": {
+                                        "angles": [
+                                          0.0,
+                                          0.0,
+                                          {
+                                            "type": "function",
+                                            "name": "atan",
+                                            "arguments": [
+                                              {
+                                                "type": "binary",
+                                                "operator": "/",
+                                                "left": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "width_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 80.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "literal",
+                                                    "value": 8.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "binary",
+                                                  "operator": "-",
+                                                  "left": {
+                                                    "type": "binary",
+                                                    "operator": "-",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "rail_channel_offset_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 50.063
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "literal",
+                                                        "value": 0.25
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 4.313
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "binary",
+                                                      "operator": "+",
+                                                      "left": {
+                                                        "type": "binary",
+                                                        "operator": "-",
+                                                        "left": {
+                                                          "type": "binary",
+                                                          "operator": "-",
+                                                          "left": {
+                                                            "type": "literal",
+                                                            "value": 0.25
+                                                          },
+                                                          "right": {
+                                                            "type": "binary",
+                                                            "operator": "/",
+                                                            "left": {
+                                                              "type": "parameter",
+                                                              "name": "jaw_width_mm",
+                                                              "unit": "mm",
+                                                              "expression": {
+                                                                "type": "literal",
+                                                                "value": 86.0
+                                                              }
+                                                            },
+                                                            "right": {
+                                                              "type": "literal",
+                                                              "value": 2.0
+                                                            }
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "literal",
+                                                          "value": 3.25
+                                                        }
+                                                      },
+                                                      "right": {
+                                                        "type": "binary",
+                                                        "operator": "/",
+                                                        "left": {
+                                                          "type": "parameter",
+                                                          "name": "guide_spacing_mm",
+                                                          "unit": "mm",
+                                                          "expression": {
+                                                            "type": "literal",
+                                                            "value": 38.0
+                                                          }
+                                                        },
+                                                        "right": {
+                                                          "type": "literal",
+                                                          "value": 2.0
+                                                        }
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 13.0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    "offset": [
+                                      {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
                                           "type": "binary",
                                           "operator": "+",
                                           "left": {
@@ -3472,305 +3691,116 @@
                                             "operator": "+",
                                             "left": {
                                               "type": "binary",
-                                              "operator": "-",
+                                              "operator": "+",
                                               "left": {
                                                 "type": "binary",
                                                 "operator": "-",
                                                 "left": {
-                                                  "type": "literal",
-                                                  "value": 0.25
-                                                },
-                                                "right": {
                                                   "type": "binary",
-                                                  "operator": "/",
+                                                  "operator": "-",
                                                   "left": {
-                                                    "type": "parameter",
-                                                    "name": "jaw_width_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 86.0
-                                                    }
+                                                    "type": "literal",
+                                                    "value": 0.25
                                                   },
                                                   "right": {
-                                                    "type": "literal",
-                                                    "value": 2.0
+                                                    "type": "binary",
+                                                    "operator": "/",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "jaw_width_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 86.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "literal",
+                                                      "value": 2.0
+                                                    }
                                                   }
+                                                },
+                                                "right": {
+                                                  "type": "literal",
+                                                  "value": 3.25
                                                 }
                                               },
                                               "right": {
-                                                "type": "literal",
-                                                "value": 3.25
+                                                "type": "binary",
+                                                "operator": "/",
+                                                "left": {
+                                                  "type": "parameter",
+                                                  "name": "guide_spacing_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 38.0
+                                                  }
+                                                },
+                                                "right": {
+                                                  "type": "literal",
+                                                  "value": 2.0
+                                                }
                                               }
                                             },
                                             "right": {
-                                              "type": "binary",
-                                              "operator": "/",
-                                              "left": {
-                                                "type": "parameter",
-                                                "name": "guide_spacing_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 38.0
-                                                }
-                                              },
-                                              "right": {
-                                                "type": "literal",
-                                                "value": 2.0
-                                              }
+                                              "type": "literal",
+                                              "value": 13.0
                                             }
                                           },
                                           "right": {
-                                            "type": "literal",
-                                            "value": 13.0
-                                          }
-                                        }
-                                      },
-                                      "right": {
-                                        "type": "function",
-                                        "name": "sqrt",
-                                        "arguments": [
-                                          {
                                             "type": "binary",
-                                            "operator": "+",
+                                            "operator": "-",
                                             "left": {
-                                              "type": "literal",
-                                              "value": 1.0
-                                            },
-                                            "right": {
                                               "type": "binary",
-                                              "operator": "*",
+                                              "operator": "+",
                                               "left": {
-                                                "type": "binary",
-                                                "operator": "/",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "-",
-                                                  "left": {
-                                                    "type": "parameter",
-                                                    "name": "width_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 80.0
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 8.0
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "binary",
-                                                  "operator": "-",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "rail_channel_offset_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 50.063
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 0.25
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 4.313
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "literal",
-                                                            "value": 0.25
-                                                          },
-                                                          "right": {
-                                                            "type": "binary",
-                                                            "operator": "/",
-                                                            "left": {
-                                                              "type": "parameter",
-                                                              "name": "jaw_width_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 86.0
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 2.0
-                                                            }
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 3.25
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "binary",
-                                                        "operator": "/",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "guide_spacing_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 38.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 2.0
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 13.0
-                                                    }
-                                                  }
+                                                "type": "parameter",
+                                                "name": "rail_channel_offset_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 50.063
                                                 }
                                               },
                                               "right": {
-                                                "type": "binary",
-                                                "operator": "/",
-                                                "left": {
-                                                  "type": "binary",
-                                                  "operator": "-",
-                                                  "left": {
-                                                    "type": "parameter",
-                                                    "name": "width_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 80.0
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "literal",
-                                                    "value": 8.0
-                                                  }
-                                                },
-                                                "right": {
-                                                  "type": "binary",
-                                                  "operator": "-",
-                                                  "left": {
-                                                    "type": "binary",
-                                                    "operator": "-",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "parameter",
-                                                        "name": "rail_channel_offset_mm",
-                                                        "unit": "mm",
-                                                        "expression": {
-                                                          "type": "literal",
-                                                          "value": 50.063
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "literal",
-                                                        "value": 0.25
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 4.313
-                                                    }
-                                                  },
-                                                  "right": {
-                                                    "type": "binary",
-                                                    "operator": "+",
-                                                    "left": {
-                                                      "type": "binary",
-                                                      "operator": "+",
-                                                      "left": {
-                                                        "type": "binary",
-                                                        "operator": "-",
-                                                        "left": {
-                                                          "type": "binary",
-                                                          "operator": "-",
-                                                          "left": {
-                                                            "type": "literal",
-                                                            "value": 0.25
-                                                          },
-                                                          "right": {
-                                                            "type": "binary",
-                                                            "operator": "/",
-                                                            "left": {
-                                                              "type": "parameter",
-                                                              "name": "jaw_width_mm",
-                                                              "unit": "mm",
-                                                              "expression": {
-                                                                "type": "literal",
-                                                                "value": 86.0
-                                                              }
-                                                            },
-                                                            "right": {
-                                                              "type": "literal",
-                                                              "value": 2.0
-                                                            }
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 3.25
-                                                        }
-                                                      },
-                                                      "right": {
-                                                        "type": "binary",
-                                                        "operator": "/",
-                                                        "left": {
-                                                          "type": "parameter",
-                                                          "name": "guide_spacing_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
-                                                            "type": "literal",
-                                                            "value": 38.0
-                                                          }
-                                                        },
-                                                        "right": {
-                                                          "type": "literal",
-                                                          "value": 2.0
-                                                        }
-                                                      }
-                                                    },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 13.0
-                                                    }
-                                                  }
-                                                }
+                                                "type": "literal",
+                                                "value": 0.25
                                               }
+                                            },
+                                            "right": {
+                                              "type": "literal",
+                                              "value": 4.313
                                             }
                                           }
-                                        ]
-                                      }
-                                    },
-                                    "direction": "both"
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "negate",
+                                          "operand": {
+                                            "type": "parameter",
+                                            "name": "width_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 80.0
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      -7.0
+                                    ]
                                   },
                                   "position": [
                                     0.0,

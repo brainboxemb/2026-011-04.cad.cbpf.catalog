@@ -714,46 +714,10 @@
       }
     },
     {
-      "command": "construct.plane.at_angle",
-      "params": {
-        "name": "ConstructionPlane1_1",
-        "base": {
-          "origin": [
-            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
-            "((-width_mm) / 2)",
-            -7.0
-          ],
-          "x_dir": [
-            0,
-            1,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "axis": {
-          "origin": [
-            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
-            "((-width_mm) / 2)",
-            -7.0
-          ],
-          "dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "angle": "(-atan(((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))"
-      }
-    },
-    {
       "command": "sketch.create",
       "params": {
         "name": "Diagonal reinforcing rib",
-        "plane": 24
+        "plane": "YZ"
       }
     },
     {
@@ -827,16 +791,48 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 25
+        "sketch": 24
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 25,
+        "sketch": 24,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))) * ((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))))"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body5"
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "angle": "(-atan(((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body5"
+        ],
+        "translate": [
+          "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+          "((-width_mm) / 2)",
+          -7.0
+        ]
       }
     },
     {
@@ -848,42 +844,6 @@
           "Body5"
         ],
         "keep_tools": false
-      }
-    },
-    {
-      "command": "construct.plane.at_angle",
-      "params": {
-        "name": "ConstructionPlane2_1",
-        "base": {
-          "origin": [
-            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
-            "((-width_mm) / 2)",
-            -7.0
-          ],
-          "x_dir": [
-            0,
-            1,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "axis": {
-          "origin": [
-            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
-            "((-width_mm) / 2)",
-            -7.0
-          ],
-          "dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "angle": "atan(((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))))"
       }
     },
     {
@@ -899,7 +859,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Diagonal reinforcing rib (2)",
-        "plane": 28
+        "plane": "YZ"
       }
     },
     {
@@ -983,6 +943,38 @@
         "direction": "symmetric",
         "operation": "new",
         "distance": "((((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))) * ((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm)))))))"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body6"
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "angle": "atan(((width_mm - 8 mm) / (((rail_channel_offset_mm + 0.25 mm) - 4.313 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm))))",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body6"
+        ],
+        "translate": [
+          "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 13 mm) + ((rail_channel_offset_mm + 0.25 mm) - 4.313 mm)) / 2)",
+          "((-width_mm) / 2)",
+          -7.0
+        ]
       }
     },
     {
@@ -1163,13 +1155,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 32
+        "sketch": 34
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 32,
+        "sketch": 34,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(width_mm + 10 mm)"
@@ -1362,13 +1354,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 35
+        "sketch": 37
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 35,
+        "sketch": 37,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(width_mm + 10 mm)"
@@ -1456,7 +1448,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 38,
+        "sketch": 40,
         "direction": "positive",
         "operation": "new",
         "distance": 3.1
@@ -1614,10 +1606,10 @@
       "params": {
         "sections": [
           {
-            "sketch": 41
+            "sketch": 43
           },
           {
-            "sketch": 42
+            "sketch": 44
           }
         ],
         "operation": "join",
@@ -1697,7 +1689,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 44,
+        "sketch": 46,
         "direction": "positive",
         "operation": "new",
         "distance": 3.5439999999999996
@@ -1899,13 +1891,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 52
+        "sketch": 54
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 52,
+        "sketch": 54,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 10 mm) - ((0.09299213127116851 mm - jaw_width_mm) + 4 mm))"
@@ -1925,7 +1917,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 54
+        "feature": 56
       }
     },
     {
@@ -2041,13 +2033,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 56
+        "sketch": 58
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 56,
+        "sketch": 58,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))"
@@ -2067,7 +2059,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 58
+        "feature": 60
       }
     },
     {
@@ -2183,13 +2175,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 60
+        "sketch": 62
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 60,
+        "sketch": 62,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(-7.907007868728831 mm - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 10 mm))"
@@ -2209,7 +2201,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 62
+        "feature": 64
       }
     },
     {
@@ -2230,42 +2222,6 @@
       }
     },
     {
-      "command": "construct.plane.at_angle",
-      "params": {
-        "name": "ConstructionPlane3_1",
-        "base": {
-          "origin": [
-            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
-            "((-width_mm) / 2)",
-            5.25
-          ],
-          "x_dir": [
-            0,
-            1,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "axis": {
-          "origin": [
-            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
-            "((-width_mm) / 2)",
-            5.25
-          ],
-          "dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "angle": "(-atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))"
-      }
-    },
-    {
       "command": "document.inspect",
       "params": {
         "timeline": "summary",
@@ -2278,7 +2234,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Diagonal reinforcing rib (3)",
-        "plane": 64
+        "plane": "YZ"
       }
     },
     {
@@ -2352,16 +2308,48 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 65
+        "sketch": 66
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 65,
+        "sketch": 66,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body15"
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "angle": "(-atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body15"
+        ],
+        "translate": [
+          "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+          "((-width_mm) / 2)",
+          5.25
+        ]
       }
     },
     {
@@ -2373,42 +2361,6 @@
           "Body15"
         ],
         "keep_tools": false
-      }
-    },
-    {
-      "command": "construct.plane.at_angle",
-      "params": {
-        "name": "ConstructionPlane4_1",
-        "base": {
-          "origin": [
-            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
-            "((-width_mm) / 2)",
-            5.25
-          ],
-          "x_dir": [
-            0,
-            1,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "axis": {
-          "origin": [
-            "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
-            "((-width_mm) / 2)",
-            5.25
-          ],
-          "dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "angle": "atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))))"
       }
     },
     {
@@ -2424,7 +2376,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Diagonal reinforcing rib (4)",
-        "plane": 68
+        "plane": "YZ"
       }
     },
     {
@@ -2498,16 +2450,48 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 69
+        "sketch": 71
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 69,
+        "sketch": 71,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body16"
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "angle": "atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))))",
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body16"
+        ],
+        "translate": [
+          "((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm) + ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm)) / 2)",
+          "((-width_mm) / 2)",
+          5.25
+        ]
       }
     },
     {
@@ -2616,13 +2600,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 72
+        "sketch": 76
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 72,
+        "sketch": 76,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(width_mm + 10 mm)"
@@ -2691,7 +2675,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 74,
+        "sketch": 78,
         "direction": "symmetric",
         "operation": "new",
         "distance": "jaw_width_mm"
@@ -2861,13 +2845,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 79
+        "sketch": 83
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 79,
+        "sketch": 83,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(width_mm + 10 mm)"
@@ -2945,7 +2929,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 81,
+        "sketch": 85,
         "direction": "symmetric",
         "operation": "new",
         "distance": "jaw_width_mm"
@@ -3318,7 +3302,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 88,
+        "sketch": 92,
         "direction": "symmetric",
         "operation": "new",
         "distance": 300.0
@@ -3360,7 +3344,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 48,
+        "occurrence": 50,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -3395,7 +3379,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 87,
+        "occurrence": 91,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -3489,7 +3473,7 @@
         "name": "Exploded",
         "moves": [
           {
-            "occurrence": 48,
+            "occurrence": 50,
             "translate": [
               0,
               -55,
@@ -3497,7 +3481,7 @@
             ]
           },
           {
-            "occurrence": 87,
+            "occurrence": 91,
             "translate": [
               0,
               0,
