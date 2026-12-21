@@ -20,10 +20,10 @@ GUIDE_STOP_END_LIP_WIDTH_MM = 2
 GUIDE_SCREW_DIAMETER_MM = 4.5
 GUIDE_SCREW_HEAD_MM = 9
 GUIDE_JOIN_OVERLAP_MM = 1
-LOW_BOARD_FIRST_BOLT_OFFSET_MM = 65
+LOW_BOARD_FIRST_BOLT_OFFSET_MM = 30
 RAIL_DEPTH_MM = 27
 RAIL_CENTER_Z_MM = -RAIL_DEPTH_MM/2
-CORNER_RELIEF_OFFSET_MM = 37
+CORNER_RELIEF_OFFSET_MM = 151.4
 CORNER_RELIEF_DIAMETER_MM = 16
 CORNER_RELIEF_DEPTH_MM = 1
 M8_CLEARANCE_MM = 8.5
@@ -82,7 +82,7 @@ class MFTWoodFenceStrip:
 def mounting_stations(length_mm, style):
     """Keep the M8 nuts away from the existing corner and seam brackets."""
     if style is WoodStripStyle.FENCE:
-        return (-length_mm/2+130, 0, length_mm/2-100)
+        return (-length_mm/2+244.4, 0, length_mm/2-100)
     stations = (-length_mm/2+LOW_BOARD_FIRST_BOLT_OFFSET_MM, length_mm/2-20)
     if style is WoodStripStyle.BEARING_FRONT:
         return (-stations[1], -stations[0])
