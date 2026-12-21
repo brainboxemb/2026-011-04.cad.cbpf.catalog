@@ -81,3 +81,7 @@ The long lever arm changes the load path. A geometrically valid part may still f
 - [ ] Independent CAD and assembled fit checks.
 - [ ] Physical prototype and load evaluation.
 
+
+## Geometry robustness correction
+
+The nominal vertical rib edge becomes almost collinear after an independent fixing-X edit. For each fixed handed configuration, align the adjacent rib root with the corresponding pad edge and omit the redundant intermediate vertex. This preserves the nominal geometry of both supports and changes the edited geometry intentionally. Recompute independent edit volumes with the same CadQuery reference process. Retain all fastener axes, web width, pad geometry, access checks and original tolerances.

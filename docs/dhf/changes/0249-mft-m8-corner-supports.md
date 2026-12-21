@@ -61,3 +61,7 @@ Longer plastic frames change the load path and are not load-rated. Check physica
 - [ ] Physical fasteners, tool access and strength.
 - [x] Main corner shape visually approved; extra slanted cross web requested.
 - [ ] Review the added web and complete exact CBPF geometry verification.
+
+## Geometry robustness correction
+
+Exact STEP from failed run 50763629776 and independent CadQuery reconstruction have 137 faces each, but differ in the top/bottom bevel junction at the almost-collinear outer right edge (49,103). Remove that unnecessary kink: connect the pad's right edge vertically to the rail wall, with the inner window's corresponding right edge vertical. At nominal geometry the rail-web root moves 2 mm. Keep all fastener centers, pad, cross web, clearances and bevel radii. Recompute the full independent nominal/edit volumes from the updated reference geometry, not from observed SolidCraft values. No tolerance changes.
