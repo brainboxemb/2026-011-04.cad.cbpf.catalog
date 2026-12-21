@@ -50,27 +50,27 @@ def _check_stock_height_preserves_lateral_guide_stops(model):
     for stock, state in zip(heights, model.edit_sequence(changes), strict=True):
         _check_edited_placements(state, model.contract, 800, stock)
         guide = state.part("Guide rail")
-        near(guide.minimum[0], 436.3)
-        near(guide.maximum[0], 620.5)
+        near(guide.minimum[0], 321.9)
+        near(guide.maximum[0], 506.1)
         fence = state.part("Rear fence")
         near(fence.size[0], 800)
         near(fence.maximum[2]-18, 20)
         # Right face of the fully supported leftmost 40 mm stop.
         near(guide.maximum[0] - (fence.minimum[0]+state.part("Stop block").size[0]), 1000)
-        near(guide.maximum[0] - state.part("Upper rail").maximum[0], 5)
-        near(guide.maximum[0] - state.part("Lower rail").maximum[0], 5)
+        near(state.part("Upper rail").maximum[0] - guide.maximum[0], 109.4)
+        near(state.part("Lower rail").maximum[0] - guide.maximum[0], 109.4)
         near(guide.minimum[2], 18+stock)
         near(guide.maximum[2], 28.5+stock)
-        near(state.part("Stop block").maximum[0], 380.5)
+        near(state.part("Stop block").maximum[0], 266.1)
         for side in ("Front", "Rear"):
             board = state.part(f"{side} bearing")
             stop = state.part(f"{side} guide stop")
-            near(board.minimum[0], 415.3)
+            near(board.minimum[0], 300.9)
             near(board.size[0], 200)
             near(guide.maximum[0]-board.maximum[0], 5.2)
             near(board.maximum[2], 18)
-            near(stop.minimum[0], 413.3)
-            near(stop.maximum[0], 480.3)
+            near(stop.minimum[0], 298.9)
+            near(stop.maximum[0], 365.9)
             near(stop.origin[0], guide.minimum[0])
             near(stop.maximum[2]-board.maximum[2], 25)
             near(stop.minimum[2], -16)
@@ -457,7 +457,7 @@ def _check_original_reference(model: NativeModelProbe) -> None:
             # The guide is shown raised for the low fence review pose.
             # Compare the historical pose explicitly, not by weakening bounds.
             guide_lift = 18 if candidate.name == guide_name else 0
-            guide_shift = 114.4 if candidate.name == guide_name else 0
+            guide_shift = 0
             (reference,) = [b for b in remaining if all(
                 isclose(a-(guide_lift if axis == 2 else guide_shift if axis == 0 else 0), e,
                         abs_tol=0.0001, rel_tol=0)
