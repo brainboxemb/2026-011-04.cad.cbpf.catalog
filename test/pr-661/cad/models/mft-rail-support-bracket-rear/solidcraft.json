@@ -143,12 +143,8 @@
             "wall_thickness_mm"
           ],
           [
-            "(length_mm - 20 mm)",
-            "wall_thickness_mm"
-          ],
-          [
             "(fixing_x_mm + (pad_width_mm / 2))",
-            "(fixing_y_mm - (pad_width_mm / 2))"
+            "wall_thickness_mm"
           ],
           [
             "(fixing_x_mm + (pad_width_mm / 2))",
@@ -193,6 +189,14 @@
     {
       "command": "sketch.fillet",
       "params": {
+        "a": "l4",
+        "b": "l5",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
         "a": "l5",
         "b": "l6",
         "radius": 2.0
@@ -201,8 +205,8 @@
     {
       "command": "sketch.fillet",
       "params": {
-        "a": "l6",
-        "b": "l7",
+        "a": "l7",
+        "b": "l8",
         "radius": 2.0
       }
     },
@@ -211,14 +215,6 @@
       "params": {
         "a": "l8",
         "b": "l9",
-        "radius": 2.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l9",
-        "b": "l10",
         "radius": 2.0
       }
     },
@@ -257,7 +253,7 @@
             "wall_thickness_mm"
           ],
           [
-            "((length_mm - 20 mm) - rib_width_mm)",
+            "((fixing_x_mm + (pad_width_mm / 2)) - rib_width_mm)",
             "wall_thickness_mm"
           ],
           [

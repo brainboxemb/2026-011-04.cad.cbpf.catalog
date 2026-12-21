@@ -160,10 +160,6 @@
           ],
           [
             "(fixing_x_mm - (pad_width_mm / 2))",
-            "(fixing_y_mm - (pad_width_mm / 2))"
-          ],
-          [
-            20,
             "wall_thickness_mm"
           ],
           [
@@ -209,16 +205,16 @@
     {
       "command": "sketch.fillet",
       "params": {
-        "a": "l8",
-        "b": "l9",
+        "a": "l7",
+        "b": "l8",
         "radius": 2.0
       }
     },
     {
       "command": "sketch.fillet",
       "params": {
-        "a": "l9",
-        "b": "l10",
+        "a": "l8",
+        "b": "l9",
         "radius": 2.0
       }
     },
@@ -253,7 +249,7 @@
       "params": {
         "points": [
           [
-            "(20 mm + rib_width_mm)",
+            "((fixing_x_mm - (pad_width_mm / 2)) + rib_width_mm)",
             "wall_thickness_mm"
           ],
           [
