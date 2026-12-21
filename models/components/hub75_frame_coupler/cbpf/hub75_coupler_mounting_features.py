@@ -18,8 +18,11 @@ def mounting_seat(base_depth_mm, screw_d_mm, *, x_mm, z_mm):
     #                  |    |
     # rear             |----+--+     relief
     # Y=-base_depth    +-------+
-    plane = Plane.XY.move(x=x_mm, y=-base_depth_mm, z=z_mm)
-    with Sketch("Mounting seat section", plane=plane) as section:
+    with Sketch(
+        "Mounting seat section",
+        plane=Plane.XY,
+        origin=(x_mm, -base_depth_mm, z_mm),
+    ) as section:
         Path2D([
             Start(0, 0),
             Right(relief_radius_mm),
@@ -43,8 +46,11 @@ def stepped_locator(pad_overlap_mm, *, x_mm, z_mm):
     # Y=2.4           |--+------+
     #                 |         |  pad
     # Y=-overlap      +---------+
-    plane = Plane.XY.move(x=x_mm, y=-pad_overlap_mm, z=z_mm)
-    with Sketch("Stepped locator section", plane=plane) as section:
+    with Sketch(
+        "Stepped locator section",
+        plane=Plane.XY,
+        origin=(x_mm, -pad_overlap_mm, z_mm),
+    ) as section:
         Path2D([
             Start(0, 0),
             Right(dims.PAD_RADIUS_MM),

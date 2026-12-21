@@ -281,8 +281,11 @@ class GuideRailSquareJaw:
         front_mm = -JAW_KEY_END_INSET_MM
         foot_mm = -GUIDE_DEPTH_MM
         lead_mm = JAW_KEY_LEAD_IN_MM
-        with Sketch("Square ends with insertion bevels",
-                    plane=Plane.YZ.move(x=station_x_mm)) as section:
+        with Sketch(
+            "Square ends with insertion bevels",
+            plane=Plane.YZ,
+            origin=(station_x_mm, 0, 0),
+        ) as section:
             Polygon2D([
                 (rear_mm, foot_mm + lead_mm),
                 (rear_mm + lead_mm, foot_mm),
@@ -309,9 +312,6 @@ def _dovetail_prism(name, station_x_mm, center_y_mm, length_mm,
     foot_half_mm = neck_half_mm + (
         depth_mm - GUIDE_NECK_DEPTH_MM
     ) * GUIDE_FLANK_SLOPE
-    plane = Plane.XZ.rotate(z=-GUIDE_ANGLE_DEG).move(
-        x=station_x_mm, y=center_y_mm,
-    )
     outline = [
         Start(-foot_half_mm, -depth_mm, radius=GUIDE_FOOT_RADIUS_MM),
         Right(2 * foot_half_mm),
@@ -344,7 +344,12 @@ def _dovetail_prism(name, station_x_mm, center_y_mm, length_mm,
             LineTo(-neck_half_mm, -GUIDE_NECK_DEPTH_MM),
         ])
     outline.append(Close(radius=GUIDE_SHOULDER_RADIUS_MM))
-    with Sketch(name, plane=plane) as section:
+    with Sketch(
+        name,
+        plane=Plane.XZ,
+        origin=(station_x_mm, center_y_mm, 0),
+        rotation=(0, 0, -GUIDE_ANGLE_DEG),
+    ) as section:
         Path2D(outline)
     return section.extrude(length_mm, dir=Direction.BOTH)
 
@@ -369,9 +374,11 @@ def _reinforce_underside(plate, face_z_mm, width_mm, recess_spans, cross_span):
     ) + 1
     first_y_mm = -width_mm / 2 - (recess_count - 1) * RIB_PITCH_MM / 2
     for left_mm, right_mm in recess_spans:
-        plane = Plane.YZ.move(x=(left_mm + right_mm) / 2,
-                              y=first_y_mm, z=web_z_mm)
-        with Sketch("Rounded rib recess", plane=plane) as section:
+        with Sketch(
+            "Rounded rib recess",
+            plane=Plane.YZ,
+            origin=((left_mm + right_mm) / 2, first_y_mm, web_z_mm),
+        ) as section:
             Polygon2D([
                 (-foot_half_mm, 0, RIB_ROOT_RADIUS_MM),
                 (foot_half_mm, 0, RIB_ROOT_RADIUS_MM),
@@ -407,10 +414,7 @@ def _add_cross_ribs(plate, web_z_mm, width_mm, span):
     # The small flange overlaps the web, so the R1 transitions are
     # concave root fillets rather than rounded unsupported rib feet.
     for rib_angle_deg in (-angle_deg, angle_deg):
-        plane = Plane.YZ.rotate(z=rib_angle_deg).move(
-            x=(left_mm + right_mm) / 2, y=-width_mm / 2, z=web_z_mm,
-        )
-        with Sketch("Diagonal reinforcing rib", plane=plane) as section:
+        with Sketch("Diagonal reinforcing rib", plane=Plane.YZ) as section:
             Polygon2D([
                 (-flange_half_mm, RIB_JOIN_MM),
                 (flange_half_mm, RIB_JOIN_MM),
@@ -423,5 +427,8 @@ def _add_cross_ribs(plate, web_z_mm, width_mm, span):
                 (-foot_half_mm, 0, RIB_ROOT_RADIUS_MM),
                 (-flange_half_mm, 0),
             ])
-        plate = plate + section.extrude(length_mm, dir=Direction.BOTH)
+        rib = section.extrude(length_mm, dir=Direction.BOTH).rotate(z=rib_angle_deg)
+        plate = plate + rib.move(
+            x=(left_mm + right_mm) / 2, y=-width_mm / 2, z=web_z_mm,
+        )
     return plate

@@ -244,3 +244,7 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0240](0240-wood-leddisplay-basic-default.md) | Generate one default Wood LED Display variant per cabinet |
 | [0241](0241-search-indexing.md) | Keep non-production catalog pages out of Google Search |
 | [0242](0242-report-only-work.md) | Run only report checks and avoid redundant DEV Pages renders |
+| [0244](0244-direct-sketch-frames.md) | Position sketches without unnecessary construction planes |
+| [0245](0245-guide-rail-square-sketch-frames.md) | Position Guide Rail Square sketches directly |
+| [0246](0246-hub75-direct-radial-sections.md) | Position HUB75 coupler radial sections directly |
+| [0247](0247-guide-rail-square-diagonal-ribs.md) | Remove angled construction planes from Guide Rail Square ribs |
