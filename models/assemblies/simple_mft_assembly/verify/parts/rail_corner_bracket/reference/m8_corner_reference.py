@@ -28,13 +28,13 @@ def corner(arm=75, long=145, wall=5, foot=6, x=34, y=118, pad=30,
     h = 27 + foot
     left, right = x-pad/2, x+pad/2
     near, far = y-pad/2, y+pad/2
-    outline = [(0,0), (arm,0), (arm,wall), (47,wall), (right,near),
+    outline = [(0,0), (arm,0), (arm,wall), (right,wall),
                (right,far), (left,far), (wall,far+2), (wall,long), (0,long)]
     windows = [
-        [(wall,wall), (47-rib,wall), (right-rib,near), (left,near), (wall,near-8)],
+        [(wall,wall), (right-rib,wall), (right-rib,near), (left,near), (wall,near-8)],
         [(wall,near-8+rib), (left,near+rib), (left,far-rib), (wall,far+2-rib)],
     ]
-    stock = prism(outline, (2,3,5,6,7,8), h)
+    stock = prism(outline, (2,3,4,5,6,7), h)
     for window in windows:
         stock = stock.cut(prism(window, range(len(window)), h))
     stock = stock.chamfer(0.8, None, flat_edges(stock, h))

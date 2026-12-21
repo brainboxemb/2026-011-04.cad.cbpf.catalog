@@ -2,7 +2,7 @@
 
 Four closed bodies retain the original frames: linked 150 mm rails,
 front M8 corner bracket and separate clip-in insert. The bracket has
-75/145 mm arms and volume 106452.43163994425 mm³. Rail length edits 145, 175,
+75/145 mm arms and volume 106440.77072947191 mm³. Rail length edits 145, 175,
 150 mm retain the complete opening patterns and linked definition,
 interference checks and all four independent placements. Save and reopen
 the 145 mm state. The old 85 mm state cannot support the new long arm;

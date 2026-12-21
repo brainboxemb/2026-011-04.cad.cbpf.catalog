@@ -10,7 +10,7 @@ access leaves a flat 5 mm seat below the Ø8.5 bore. R2 rounds the profile
 corners, R18 retains the outer rail seat, 0.8 mm bevels finish the exposed
 rims and 0.4 mm bevels finish the bore mouths.
 
-Independent CadQuery reference volume: 106452.43163994425 mm³. Reference source
+Independent CadQuery reference volume: 106440.77072947191 mm³. Reference source
 `rail_corner_bracket/reference/m8_corner_reference.py` reproduces the
 geometry and edit states. Standalone contracts verify envelopes, material,
 cylindrical axes, open window, tool access and edit/restore geometry.

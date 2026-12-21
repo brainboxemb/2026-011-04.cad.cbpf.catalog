@@ -3,18 +3,18 @@ from math import dist, isclose
 from cad_model_build.snapshot_batch import query
 
 # Independent CadQuery construction: reference/m8_corner_reference.py.
-VOLUME = 106452.43163994425
+VOLUME = 106440.77072947191
 STATES = (
-    ("foot_thickness_mm", 7, 113148.5158965314),
-    ("wall_thickness_mm", 6, 112537.62024672198),
-    ("arm_length_mm", 80, 107809.42925624884),
-    ("long_arm_mm", 150, 107809.4316642653),
-    ("fixing_x_mm", 36, 107244.42053884026),
-    ("fixing_y_mm", 120, 106845.63683063147),
-    ("rib_width_mm", 7, 110614.2720268631),
-    ("rail_bolt_diameter_mm", 9, 106313.98382811827),
-    ("screwdriver_clearance_diameter_mm", 19, 105638.50778070604),
-    ("screw_seat_thickness_mm", 4.5, 106353.57011250197),
+    ("foot_thickness_mm", 7, 113136.49499615996),
+    ("wall_thickness_mm", 6, 112525.82858097936),
+    ("arm_length_mm", 80, 107797.77072947197),
+    ("long_arm_mm", 150, 107797.77072947183),
+    ("fixing_x_mm", 36, 107220.26730748058),
+    ("fixing_y_mm", 120, 106834.21072947186),
+    ("rib_width_mm", 7, 110602.61072947191),
+    ("rail_bolt_diameter_mm", 9, 106302.32074122831),
+    ("screwdriver_clearance_diameter_mm", 19, 105626.8469047798),
+    ("screw_seat_thickness_mm", 4.5, 106341.90873565417),
 )
 
 

@@ -7,7 +7,6 @@ import mft_dimensions as d
 CORNER_RADIUS_MM = 2
 EDGE_CHAMFER_MM = 0.8
 ENTRY_CHAMFER_MM = 0.4
-WEB_START_MM = 47
 CROSS_WEB_SLOPE_MM = 8
 
 
@@ -63,9 +62,8 @@ class MFTRailCornerBracket:
         with Sketch("Corner frame outline", plane=Plane.XY) as outline:
             Path2D([
                 Start(0, 0), Right(arm), Up(wall),
-                LineTo(WEB_START_MM, wall, radius=r),
-                LineTo(right, near, radius=r),
-                LineTo(right, far), Left(pad, radius=r),
+                LineTo(right, wall, radius=r),
+                LineTo(right, far, radius=r), Left(pad, radius=r),
                 LineTo(wall, far+2, radius=r),
                 LineTo(wall, long, radius=r),
                 LineTo(0, long, radius=r), Close(),
@@ -78,7 +76,7 @@ class MFTRailCornerBracket:
         with Sketch("Lower corner window", plane=Plane.XY) as opening:
             Path2D([
                 Start(wall, wall, radius=r),
-                LineTo(WEB_START_MM-rib, wall),
+                LineTo(right-rib, wall),
                 LineTo(right-rib, near, radius=r),
                 LineTo(left, near, radius=r),
                 LineTo(wall, cross, radius=r),
