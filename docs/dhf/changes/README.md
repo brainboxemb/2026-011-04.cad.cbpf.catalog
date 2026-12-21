@@ -248,3 +248,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0245](0245-guide-rail-square-sketch-frames.md) | Position Guide Rail Square sketches directly |
 | [0246](0246-hub75-direct-radial-sections.md) | Position HUB75 coupler radial sections directly |
 | [0247](0247-guide-rail-square-diagonal-ribs.md) | Remove angled construction planes from Guide Rail Square ribs |
+| [0248](0248-restore-mft-cut-datum.md) | Restore the original Simple MFT cutting datum |
