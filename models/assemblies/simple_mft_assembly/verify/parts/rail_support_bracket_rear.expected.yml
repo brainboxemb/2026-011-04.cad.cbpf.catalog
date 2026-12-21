@@ -1,0 +1,55 @@
+# Independent prismatic area and cylindrical removal calculation (Change 0243).
+tolerance_mm: 0.0001
+tolerance_mm3: 0.01
+bodies:
+  - closed: true
+    minimum: [0, -18, 0]
+    maximum: [125, 133, 33]
+    volume_mm3: 94656.69260207636
+parameters:
+  length_mm:
+    unit: "mm"
+    value: 125
+  wall_thickness_mm:
+    unit: "mm"
+    value: 5
+  foot_thickness_mm:
+    unit: "mm"
+    value: 6
+  rail_bolt_diameter_mm:
+    unit: "mm"
+    value: 8.5
+  rail_bolt_end_offset_mm:
+    unit: "mm"
+    value: 12.5
+  fixing_x_mm:
+    unit: "mm"
+    value: 90
+  fixing_y_mm:
+    unit: "mm"
+    value: 118
+  pad_width_mm:
+    unit: "mm"
+    value: 30
+  rib_width_mm:
+    unit: "mm"
+    value: 6
+  mft_screw_diameter_mm:
+    unit: "mm"
+    value: 8.5
+  screwdriver_clearance_diameter_mm:
+    unit: "mm"
+    value: 18
+  screw_seat_thickness_mm:
+    unit: "mm"
+    value: 5
+cylindrical_walls:
+  - {axis: y, center_mm: [12.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0, 5], through: true}
+  - {axis: y, center_mm: [112.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0, 5], through: true}
+  - {axis: z, center_mm: [90, 118], radius_mm: 9, axial_interval_mm: [0, 28]}
+  - {axis: z, center_mm: [90, 118], radius_mm: 4.25, axial_interval_mm: [28, 33], through: true}
+presentation:
+  material: "PETG prototype"
+  density_g_cm3: 1.27
+  color: "#30343B"
+model_checks: true

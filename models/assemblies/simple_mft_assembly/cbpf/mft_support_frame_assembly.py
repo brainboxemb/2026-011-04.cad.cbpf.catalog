@@ -64,13 +64,20 @@ class MFTSupportFrameAssembly:
         )
 
     def _seam_supports(self):
-        """Install two linked supports across the worktop transition."""
+        """Install two handed supports on the measured right-hand inserts."""
         start_x = d.RAIL_START_X_MM + d.SEAM_SUPPORT_START_MM
-        support = MFTRailSupportBracket.with_material(PETG).instance(
+        end_x = start_x + d.SEAM_SUPPORT_LENGTH_MM
+        bracket = MFTRailSupportBracket.with_material(PETG)
+        bracket.instance(
             name="Lower seam support", length_mm=d.SEAM_SUPPORT_LENGTH_MM,
             foot_thickness_mm=d.BRACKET_FOOT_MM,
+            fixing_x_mm=d.SEAM_FIXING_X_MM-start_x,
+            fixing_y_mm=d.SEAM_FIXING_Y_MM,
         ).at(x=start_x, y=-d.RAIL_SIDE_Y_MM, z=d.BRACKET_Z_MM)
-        support.copy(name="Upper seam support").at(
-            x=start_x + d.SEAM_SUPPORT_LENGTH_MM, y=d.RAIL_SIDE_Y_MM,
-            z=d.BRACKET_Z_MM, rotation=(0, 0, 180),
-        )
+        bracket.instance(
+            name="Upper seam support", length_mm=d.SEAM_SUPPORT_LENGTH_MM,
+            foot_thickness_mm=d.BRACKET_FOOT_MM,
+            fixing_x_mm=end_x-d.SEAM_FIXING_X_MM,
+            fixing_y_mm=d.SEAM_FIXING_Y_MM,
+        ).at(x=end_x, y=d.RAIL_SIDE_Y_MM, z=d.BRACKET_Z_MM,
+             rotation=(0, 0, 180))

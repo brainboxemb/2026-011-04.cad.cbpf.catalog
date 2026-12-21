@@ -20,9 +20,15 @@ CROSS_LENGTH_MM = WORKTOP_DEPTH_MM - 2 * PROFILE_HEIGHT_MM
 # Retain the accepted corner placements. The bracket has a 6 mm support
 # foot below the rail; the insert has 0.2 mm bottom and top clearances.
 BRACKET_FOOT_MM = 6
-# Round holes 762.5 and 812.5 straddle the seam at rail station 787.
-SEAM_SUPPORT_START_MM = 750
-SEAM_SUPPORT_LENGTH_MM = 75
+# Round holes 712.5 and 812.5 anchor the support across station 787.
+SEAM_SUPPORT_START_MM = 700
+SEAM_SUPPORT_LENGTH_MM = 125
+# Measured interface from Change 0237; independent assembly checks verify
+# the actual worktop and bracket axes coincide.
+WORKTOP_INSERT_SIDE_OFFSET_MM = 52
+WORKTOP_INSERT_END_OFFSET_MM = 136
+SEAM_FIXING_X_MM = WORKTOP_WIDTH_MM / 2 - WORKTOP_INSERT_SIDE_OFFSET_MM
+SEAM_FIXING_Y_MM = WORKTOP_INSERT_END_OFFSET_MM - PROFILE_HEIGHT_MM
 INSERT_END_CLEARANCE_MM = 0.2
 BRACKET_Z_MM = -PROFILE_WIDTH_MM - BRACKET_FOOT_MM
 INSERT_Z_MM = -PROFILE_WIDTH_MM + INSERT_END_CLEARANCE_MM

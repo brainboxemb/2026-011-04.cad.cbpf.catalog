@@ -380,26 +380,28 @@ def _check_left_corners(state):
 
 
 def _check_seam_supports(state):
-    """Check linked supports and both rail and wood screw axes."""
+    """Check the handed support axes against the measured board inserts."""
     lower = state.part("Lower seam support")
     upper = state.part("Upper seam support")
-    assert lower.component == upper.component
-    for part in (lower, upper):
-        near(part.minimum[0], 365.5)
+    assert lower.component != upper.component
+    for part, x in ((lower, 35), (upper, 90)):
+        near(part.minimum[0], 315.5)
         near(part.maximum[0], 440.5)
         near(part.maximum[2], 0)
-        near(part.volume, 56659.98315766949, 0.05)
+        near(part.volume, 94656.69260207636, 0.05)
         part.require_bores([
-            *({"axis": "y", "point_mm": [x, 0, 19.5], "radius_mm": 4.25}
-              for x in (12.5, 62.5)),
-            *({"axis": "z", "point_mm": [x, 22, 0], "radius_mm": 7}
-              for x in (25, 50)),
-            *({"axis": "z", "point_mm": [x, 22, 33], "radius_mm": 2.75}
-              for x in (25, 50)),
+            *({"axis": "y", "point_mm": [station, 0, 19.5], "radius_mm": 4.25}
+              for station in (12.5, 112.5)),
+            {"axis": "z", "point_mm": [x, 118, 0], "radius_mm": 9},
+            {"axis": "z", "point_mm": [x, 118, 33], "radius_mm": 4.25},
         ])
-    near(lower.origin[0]+12.5, -384.5+762.5)
-    near(lower.origin[0]+62.5, -384.5+812.5)
-    near(upper.origin[0]-62.5, -384.5+762.5)
+    near(lower.origin[0]+35, 350.5)
+    near(upper.origin[0]-90, 350.5)
+    near(lower.origin[1]+118, -141.5)
+    near(upper.origin[1]-118, 141.5)
+    near(lower.origin[0]+12.5, -384.5+712.5)
+    near(lower.origin[0]+112.5, -384.5+812.5)
+    near(upper.origin[0]-112.5, -384.5+712.5)
     near(upper.origin[0]-12.5, -384.5+812.5)
 
 

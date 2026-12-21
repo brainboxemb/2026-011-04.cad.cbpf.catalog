@@ -1,150 +1,99 @@
-"""Straight MFT rail support with its print-bed datum at local Z=0."""
+"""Open M8 worktop support; local Z=0 is the print-bed datum."""
 
 from cbpf import *
-
 from mounting_rail_m8 import (
     PROFILE_WIDTH_MM as RAIL_HEIGHT_MM,
     PROFILE_HEIGHT_MM as RAIL_DEPTH_MM,
 )
 
-SHOULDER_RATIO = 0.3
-ACCESS_HALF_MM = 7
-ACCESS_SHOULDER_MM = 3
-OUTER_CHAMFER_MM = 0.8
-ENTRY_CHAMFER_MM = 0.4
-WOOD_SCREW_SPACING_MM = 25
+RIB_START_MM = 20
 
 
 @component
 class MFTRailSupportBracket:
-    """Support one long rail and provide two optional upward fixings beside the worktop seam."""
+    """Connect a measured worktop insert to a rail spanning the board seam."""
 
-    length_mm = 75
-    support_depth_mm = 35
+    length_mm = 125
     wall_thickness_mm = 5
     foot_thickness_mm = 6
     rail_bolt_diameter_mm = 8.5
     rail_bolt_end_offset_mm = 12.5
-    mft_screw_y_mm = 22
-    mft_screw_diameter_mm = 5.5
-    mft_screw_head_diameter_mm = 10.5
-    screwdriver_clearance_diameter_mm = 14
+    fixing_x_mm = 35
+    fixing_y_mm = 118
+    pad_width_mm = 30
+    rib_width_mm = 6
+    mft_screw_diameter_mm = 8.5
+    screwdriver_clearance_diameter_mm = 18
     screw_seat_thickness_mm = 5
 
     def build(self):
-        """Close and finish the support before opening its fastener passages."""
         height = RAIL_HEIGHT_MM + self.foot_thickness_mm
-        body = self._stock(height) + self._foot()
-        body = body.chamfer(OUTER_CHAMFER_MM, edges=Edges.from_faces(Faces.BOTTOM))
-        body = self._bolt_access(body)
+        body = self._open_frame(height) + self._foot()
         body = self._rail_holes(body)
-        return self._wood_screw_access(body, height)
+        return self._worktop_fixing(body, height)
 
-    def _stock(self, height):
-        """Make a symmetric tapered support, with the rail on local Y=0."""
+    def _open_frame(self, height):
+        """Join a square fixing pad to the rail wall by two full-height webs."""
         length = self.length_mm
-        shoulder = length * SHOULDER_RATIO
+        wall = self.wall_thickness_mm
+        pad = self.pad_width_mm
+        left = self.fixing_x_mm - half(pad)
+        right = self.fixing_x_mm + half(pad)
+        near = self.fixing_y_mm - half(pad)
+        far = self.fixing_y_mm + half(pad)
+        rib_left = RIB_START_MM
+        rib_right = length - RIB_START_MM
+        rib = self.rib_width_mm
 
-        #                 inward +Y
-        #            _________
-        #           /    o    \\
-        #          /           \\
-        #         |_____________|
-        #         |  rail foot  |
-        #         +-------------> +X
-        with Sketch("Tapered support", plane=Plane.XY) as sketch:
+        # The rail wall lies on Y=0. The webs leave both end bolt paths clear.
+        with Sketch("Rail wall and M8 pad outline", plane=Plane.XY) as outline:
             Path2D([
-                Start(0, 0),
-                Right(length),
-                Up(self.wall_thickness_mm),
-                LineTo(length - shoulder, self.support_depth_mm),
-                Left(length - 2 * shoulder),
-                LineTo(0, self.wall_thickness_mm),
+                Start(0, 0), Right(length), Up(wall),
+                LineTo(rib_right, wall), LineTo(right, near),
+                LineTo(right, far), Left(pad),
+                LineTo(left, near), LineTo(rib_left, wall),
+                LineTo(0, wall), Close(),
+            ])
+        body = outline.extrude(height)
+
+        with Sketch("Open space between webs", plane=Plane.XY) as opening:
+            Path2D([
+                Start(rib_left + rib, wall),
+                LineTo(rib_right - rib, wall),
+                LineTo(right - rib, near),
+                LineTo(left + rib, near),
                 Close(),
             ])
-        stock = sketch.extrude(height)
-        return stock.chamfer(
-            OUTER_CHAMFER_MM,
-            edges=Edges.VERTICAL + Edges.from_faces(Faces.TOP),
-        )
+        return body - opening.extrude(height)
 
     def _foot(self):
-        """Retain the flat bearing surface beneath the 18 mm rail depth."""
+        """Keep the original rail-depth bearing surface and 6 mm foot."""
         with Sketch("Rail seat", plane=Plane.XY) as sketch:
             Path2D([
-                Start(0, 0),
-                Right(self.length_mm, name="rail_joint"),
-                Down(RAIL_DEPTH_MM, name="end_right"),
-                Left(self.length_mm, name="outer"),
-                Close(name="end_left"),
+                Start(0, 0), Right(self.length_mm),
+                Down(RAIL_DEPTH_MM), Left(self.length_mm), Close(),
             ])
-        foot = sketch.extrude(self.foot_thickness_mm)
-        return foot.chamfer(
-            OUTER_CHAMFER_MM,
-            edges=(Edges.from_profile("end_right", sides="top")
-                   + Edges.from_profile("outer", sides="top")
-                   + Edges.from_profile("end_left", sides="top")
-                   + Edges.at_end("end_right") + Edges.at_start("end_left")),
-        )
-
-    def _bolt_access(self, body):
-        """Open two tool passages with roofs rising at 45 degrees."""
-        z = self.foot_thickness_mm + half(RAIL_HEIGHT_MM)
-        first = self.rail_bolt_end_offset_mm
-        second = self.length_mm - first
-        with Sketch("Bolt access", plane=Plane.XZ, offset=-self.wall_thickness_mm) as sketch:
-            for station in (first, second):
-                Path2D([
-                    Start(station - ACCESS_HALF_MM, z - ACCESS_HALF_MM),
-                    Right(2 * ACCESS_HALF_MM),
-                    Up(ACCESS_HALF_MM + ACCESS_SHOULDER_MM),
-                    LineTo(station, z + ACCESS_SHOULDER_MM + ACCESS_HALF_MM),
-                    LineTo(station - ACCESS_HALF_MM, z + ACCESS_SHOULDER_MM),
-                    Close(),
-                ])
-        return body - sketch.extrude(-self.support_depth_mm)
+        return sketch.extrude(self.foot_thickness_mm)
 
     def _rail_holes(self, body):
-        """Pattern the two rail clearance holes with shallow entry bevels."""
+        """Use two round rail openings 100 mm apart at nominal length."""
         first = self.rail_bolt_end_offset_mm
-        hole = CountersinkHole(
+        hole = Hole(
             d=self.rail_bolt_diameter_mm,
-            countersink_d=self.rail_bolt_diameter_mm + 2 * ENTRY_CHAMFER_MM,
             depth=self.wall_thickness_mm,
-            direction=Vector(0, 1, 0),
+            direction=Axis.Y,
         ).at(first, 0, self.foot_thickness_mm + half(RAIL_HEIGHT_MM))
         body = body + hole
         return body.linear_pattern(
-            hole, count=2, spacing=self.length_mm - 2 * first, direction=Axis.X,
+            hole, count=2, spacing=self.length_mm - 2*first,
+            direction=Axis.X,
         )
 
-    def _wood_screw_access(self, body, height):
-        """Keep continuous 45-degree seats and accessible driver entries."""
-        radius = half(self.screwdriver_clearance_diameter_mm)
-        head = half(self.mft_screw_head_diameter_mm)
-        bore = half(self.mft_screw_diameter_mm)
-        seat = height - self.screw_seat_thickness_mm
-        lower = seat - radius + head
-        upper = seat + head - bore
-        entry = ENTRY_CHAMFER_MM
-        # The seam lies at the bracket centre. Keep the two optional
-        # wood fixings to either side, not through the seam itself.
-        middle = half(self.length_mm)
-        half_spacing = half(WOOD_SCREW_SPACING_MM)
-        for x in (middle - half_spacing, middle + half_spacing):
-            with Sketch("Wood screw and driver", plane=Plane.XZ,
-                        origin=(x, self.mft_screw_y_mm, 0)) as section:
-                Path2D([
-                    Start(0, 0),
-                    Right(radius + entry),
-                    LineTo(radius, entry),
-                    Up(lower - entry),
-                    LineTo(bore, upper),
-                    Up(height - entry - upper),
-                    LineTo(bore + entry, height),
-                    Up(1),
-                    Left(bore + entry),
-                    Close(),
-                ])
-            body = body - section.revolve(axis=Axis.Z)
-        return body
+    def _worktop_fixing(self, body, height):
+        """Drill from below, leaving a flat 5 mm seat beneath the board."""
+        return body + CounterboreHole(
+            d=self.mft_screw_diameter_mm,
+            counterbore_d=self.screwdriver_clearance_diameter_mm,
+            counterbore_depth=height-self.screw_seat_thickness_mm,
+            through_all=True, direction=Axis.Z,
+        ).at(self.fixing_x_mm, self.fixing_y_mm, 0)

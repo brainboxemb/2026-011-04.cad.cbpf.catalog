@@ -1,29 +1,27 @@
-# MFT Rail Support Bracket — design verification
+# MFT seam supports — Change 0243 prototype
 
-This symmetric PETG concept supports one 27 × 18 mm rail beneath the
-transition between the two worktop planks. A 6 mm foot and a tapered solid block contact the
-rail and plank. Both optional screws are accessible from below. No fastening method
-between the two planks has been selected.
+Two handed configurations attach to the measured right-hand worktop inserts.
+The rail seat spans stations 700–825; 38 mm extends beyond the board seam.
 
 | Dimension | Nominal |
-|---|---:|
-| Length / inward depth | 75 / 35 mm |
+| --- | --- |
+| Rail length / inward reach / height | 125 / 133 / 33 mm |
 | Rail wall / foot | 5 / 6 mm |
-| Height | 33 mm |
-| Rail bore diameter / stations | Ø8.5 / 12.5 and 62.5 mm |
-| Screw center / through bore | (25,22) and (50,22) / Ø5.5 mm |
-| Driver entry / head diameter | Ø14 / Ø10.5 mm |
-| Exterior / entry bevels | 0.8 / 0.4 mm |
+| Rail bolt positions | 12.5 and 112.5 mm; Ø8.5 |
+| Pad / web width in X | 30 × 30 / 6 mm |
+| Front / rear fixing centers | (35,118) / (90,118) |
+| Shaft / access / seat thickness | Ø8.5 / Ø18 / 5 mm |
 
-| ID | Independent expected result and check |
-|---|---|
-| MS-01 | A single valid closed body, initial reference volume 56659.983158 mm³; bounds (0,−18,0)..(75,35,33). Volume tolerance 0.01 mm³ and dimensional tolerance 0.0001 mm. |
-| MS-02 | Two clear Ø14 tool envelopes and two unobstructed Ø10.5 screw-head insertions. A continuous 0.1 mm radial witness shell at each actual 90-degree screw seat must remain supported. Check on the independent solid. |
-| MS-03 | Seven independent dimension edits and restorations; compare the saved-model measurements with independent CAD volumes and physical bounds. |
-| MS-04 | Two support occurrences span the worktop seam at rail stations 750..825; round rail holes are at 762.5 and 812.5; independent Boolean intersection with every existing assembly body must have zero positive volume. |
-| MS-05 | Support-free print intent: 45-degree tunnel roofs and tapered screw access. Inspect actual slicer layers and print PETG before manufacture. |
+The independent nominal volume is 94656.69260207636 mm³. It is the
+sum of four disjoint prismatic stock regions (rail wall, two webs,
+square pad and foot) less the two rail bores and stepped M8 bore.
+The geometry contract checks closed body, limits, material and bore axes.
+The Python checks repeat the independent calculation after eight parameter
+edits and restores, and check the open frame and accessible washer seat
+with targeted rays. The installed model checks both world fixing axes,
+rail alignment, existing assembly clearance and saved-model edit states.
 
-Reference: `reference/straight_support_reference.py`. Initial CAD kernel
-comparison may expose different chamfer miter styles; resolve by geometry
-rather than adjusting acceptance tolerances. The component is a concept
-and not permanently integrated into the assembly.
+The previous tapered support reference remains unchanged in history and
+in its original reference source. It is not the reference for this new
+shape. Square edges are intentional for the first review; finish bevels,
+fastener fit, printability and loaded strength are not yet established.
