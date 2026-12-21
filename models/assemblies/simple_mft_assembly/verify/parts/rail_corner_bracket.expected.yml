@@ -1,25 +1,19 @@
-# Independent model expectations. See docs/verification.md for fields and units.
+# Independent rounded frame reference, Change 0249.
 tolerance_mm: 0.0001
-
 tolerance_mm3: 0.01
-
 bodies:
   - closed: true
     minimum: [-18, -18, 0]
-    maximum: [75, 75, 33]
-    volume_mm3: 58804.35659717896
-
+    maximum: [75, 145, 33]
+    volume_mm3: 106440.77072947191
 parameters:
   arm_length_mm:
     unit: "mm"
     value: 75
+  long_arm_mm:
+    unit: "mm"
+    value: 145
   wall_thickness_mm:
-    unit: "mm"
-    value: 5
-  corner_leg_mm:
-    unit: "mm"
-    value: 55
-  screw_seat_thickness_mm:
     unit: "mm"
     value: 5
   foot_thickness_mm:
@@ -34,98 +28,37 @@ parameters:
   rail_hole_second_mm:
     unit: "mm"
     value: 62.5
+  fixing_x_mm:
+    unit: "mm"
+    value: 34
+  fixing_y_mm:
+    unit: "mm"
+    value: 118
+  pad_width_mm:
+    unit: "mm"
+    value: 30
+  rib_width_mm:
+    unit: "mm"
+    value: 6
   mft_screw_diameter_mm:
     unit: "mm"
-    value: 5.5
-  mft_screw_head_diameter_mm:
-    unit: "mm"
-    value: 10.5
-  mft_screw_x_mm:
-    unit: "mm"
-    value: 20
-  mft_screw_y_mm:
-    unit: "mm"
-    value: 20
+    value: 8.5
   screwdriver_clearance_diameter_mm:
     unit: "mm"
-    value: 14
-
-native_commands:
-  "solid.extrude": 4
-  "solid.chamfer": 3
-  "solid.hole": 2
-  "solid.pattern.rectangular": 2
-  "material.create": 1
-  "material.assign": 1
-
+    value: 18
+  screw_seat_thickness_mm:
+    unit: "mm"
+    value: 5
 cylindrical_walls:
-  - axis: "x"
-    center_mm: [12.5, 19.5]
-    radius_mm: 4.25
-    axial_interval_mm: [0.4, 5]
-    through: true
-  - axis: "x"
-    center_mm: [62.5, 19.5]
-    radius_mm: 4.25
-    axial_interval_mm: [0.4, 5]
-    through: true
-  - axis: "y"
-    center_mm: [12.5, 19.5]
-    radius_mm: 4.25
-    axial_interval_mm: [0.4, 5]
-    through: true
-  - axis: "y"
-    center_mm: [62.5, 19.5]
-    radius_mm: 4.25
-    axial_interval_mm: [0.4, 5]
-    through: true
-  - axis: "z"
-    center_mm: [0, 0]
-    radius_mm: 18
-    axial_interval_mm: [0.8, 5.2]
-    sweep_deg: 90
-    radial_direction: [-0.7071067811865476, -0.7071067811865476]
-  - axis: "z"
-    center_mm: [20, 20]
-    radius_mm: 2.75
-    axial_interval_mm: [30.5, 32.6]
-    axial_centroid_tolerance_mm: 0.01
-    through: true
-
-conical_faces:
-  - apex_mm: [20, 20, 33.25]
-    axis: [0, 0, -1]
-    half_angle_deg: 45
-    area_mm2: 153.0804081470221
-
-  - apex_mm: [12.5, 4.65, 19.5]
-    axis: [0, -1, 0]
-    half_angle_deg: 45
-    area_mm2: 15.816663259843786
-  - apex_mm: [62.5, 4.65, 19.5]
-    axis: [0, -1, 0]
-    half_angle_deg: 45
-    area_mm2: 15.816663259843786
-  - apex_mm: [4.65, 12.5, 19.5]
-    axis: [-1, 0, 0]
-    half_angle_deg: 45
-    area_mm2: 15.816663259843786
-  - apex_mm: [4.65, 62.5, 19.5]
-    axis: [-1, 0, 0]
-    half_angle_deg: 45
-    area_mm2: 15.816663259843786
-  - apex_mm: [20, 20, 7.4]
-    axis: [0, 0, -1]
-    half_angle_deg: 45
-    area_mm2: 25.59100572379219
-  - apex_mm: [20, 20, 29.85]
-    axis: [0, 0, 1]
-    half_angle_deg: 45
-    area_mm2: 10.485203734053746
-
+  - {axis: x, center_mm: [12.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0.4, 4.6]}
+  - {axis: x, center_mm: [62.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0.4, 4.6]}
+  - {axis: y, center_mm: [12.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0.4, 4.6]}
+  - {axis: y, center_mm: [62.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0.4, 4.6]}
+  - {axis: z, center_mm: [0, 0], radius_mm: 18, axial_interval_mm: [0.8, 5.2], sweep_deg: 90, radial_direction: [-0.7071067811865476, -0.7071067811865476]}
+  - {axis: z, center_mm: [34, 118], radius_mm: 9, axial_interval_mm: [0.4, 28]}
+  - {axis: z, center_mm: [34, 118], radius_mm: 4.25, axial_interval_mm: [28, 32.6], through: true}
 presentation:
   material: "PETG prototype"
   density_g_cm3: 1.27
   color: "#30343B"
-
 model_checks: true

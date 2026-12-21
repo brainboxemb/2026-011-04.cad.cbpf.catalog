@@ -3,9 +3,9 @@ from cbpf import *
 from mft_materials import STEEL, PETG
 import mft_dimensions as d
 from mounting_rail_m8 import MountingRailM8
-from mft_rail_corner_bracket import MFTRailCornerBracket
+from mft_rail_corner_bracket import MFTRailCornerBracket, CornerSide
 from mft_rail_corner_insert import MFTRailCornerInsert
-from mft_rail_support_bracket import MFTRailSupportBracket
+from mft_rail_support_bracket import MFTRailSupportBracket, SupportSide
 from mft_rail_straight_coupler import MFTRailStraightCoupler
 
 
@@ -48,7 +48,9 @@ class MFTSupportFrameAssembly:
         """Fit two brackets and two linked inserts at the rail intersections."""
         bracket = MFTRailCornerBracket.with_material(PETG)
         insert = MFTRailCornerInsert.with_material(PETG)
-        bracket.instance(name="Lower left bracket", foot_thickness_mm=d.BRACKET_FOOT_MM).at(
+        bracket.instance(name="Lower left bracket", foot_thickness_mm=d.BRACKET_FOOT_MM,
+                         fixing_x_mm=d.WORKTOP_INSERT_SIDE_OFFSET_MM-d.PROFILE_HEIGHT_MM,
+                         fixing_y_mm=d.SEAM_FIXING_Y_MM).at(
             x=d.RAIL_START_X_MM, y=-d.RAIL_SIDE_Y_MM, z=d.BRACKET_Z_MM,
         )
         insert.instance(name="Lower left insert").at(
@@ -58,19 +60,28 @@ class MFTSupportFrameAssembly:
         # Both corners now use the same standard hole positions.
         bracket.instance(
             name="Upper left bracket", foot_thickness_mm=d.BRACKET_FOOT_MM,
+            fixing_x_mm=d.WORKTOP_INSERT_SIDE_OFFSET_MM-d.PROFILE_HEIGHT_MM,
+            fixing_y_mm=d.SEAM_FIXING_Y_MM, side=CornerSide.REAR,
         ).at(x=d.RAIL_START_X_MM, y=d.RAIL_SIDE_Y_MM, z=d.BRACKET_Z_MM, rotation=(0, 0, -90))
         insert.instance(name="Upper left insert").at(
             x=d.RAIL_START_X_MM, y=d.RAIL_SIDE_Y_MM, z=d.INSERT_Z_MM, rotation=(0, 0, -90),
         )
 
     def _seam_supports(self):
-        """Install two linked supports across the worktop transition."""
+        """Install two handed supports on the measured right-hand inserts."""
         start_x = d.RAIL_START_X_MM + d.SEAM_SUPPORT_START_MM
-        support = MFTRailSupportBracket.with_material(PETG).instance(
+        end_x = start_x + d.SEAM_SUPPORT_LENGTH_MM
+        bracket = MFTRailSupportBracket.with_material(PETG)
+        bracket.instance(
             name="Lower seam support", length_mm=d.SEAM_SUPPORT_LENGTH_MM,
             foot_thickness_mm=d.BRACKET_FOOT_MM,
+            fixing_x_mm=d.SEAM_FIXING_X_MM-start_x,
+            fixing_y_mm=d.SEAM_FIXING_Y_MM,
         ).at(x=start_x, y=-d.RAIL_SIDE_Y_MM, z=d.BRACKET_Z_MM)
-        support.copy(name="Upper seam support").at(
-            x=start_x + d.SEAM_SUPPORT_LENGTH_MM, y=d.RAIL_SIDE_Y_MM,
-            z=d.BRACKET_Z_MM, rotation=(0, 0, 180),
-        )
+        bracket.instance(
+            name="Upper seam support", length_mm=d.SEAM_SUPPORT_LENGTH_MM,
+            foot_thickness_mm=d.BRACKET_FOOT_MM,
+            fixing_x_mm=end_x-d.SEAM_FIXING_X_MM, side=SupportSide.REAR,
+            fixing_y_mm=d.SEAM_FIXING_Y_MM,
+        ).at(x=end_x, y=d.RAIL_SIDE_Y_MM, z=d.BRACKET_Z_MM,
+             rotation=(0, 0, 180))

@@ -50,27 +50,27 @@ def _check_stock_height_preserves_lateral_guide_stops(model):
     for stock, state in zip(heights, model.edit_sequence(changes), strict=True):
         _check_edited_placements(state, model.contract, 800, stock)
         guide = state.part("Guide rail")
-        near(guide.minimum[0], 436.3)
-        near(guide.maximum[0], 620.5)
+        near(guide.minimum[0], 321.9)
+        near(guide.maximum[0], 506.1)
         fence = state.part("Rear fence")
         near(fence.size[0], 800)
         near(fence.maximum[2]-18, 20)
         # Right face of the fully supported leftmost 40 mm stop.
         near(guide.maximum[0] - (fence.minimum[0]+state.part("Stop block").size[0]), 1000)
-        near(guide.maximum[0] - state.part("Upper rail").maximum[0], 5)
-        near(guide.maximum[0] - state.part("Lower rail").maximum[0], 5)
+        near(state.part("Upper rail").maximum[0] - guide.maximum[0], 109.4)
+        near(state.part("Lower rail").maximum[0] - guide.maximum[0], 109.4)
         near(guide.minimum[2], 18+stock)
         near(guide.maximum[2], 28.5+stock)
-        near(state.part("Stop block").maximum[0], 380.5)
+        near(state.part("Stop block").maximum[0], 266.1)
         for side in ("Front", "Rear"):
             board = state.part(f"{side} bearing")
             stop = state.part(f"{side} guide stop")
-            near(board.minimum[0], 415.3)
+            near(board.minimum[0], 300.9)
             near(board.size[0], 200)
             near(guide.maximum[0]-board.maximum[0], 5.2)
             near(board.maximum[2], 18)
-            near(stop.minimum[0], 413.3)
-            near(stop.maximum[0], 480.3)
+            near(stop.minimum[0], 298.9)
+            near(stop.maximum[0], 365.9)
             near(stop.origin[0], guide.minimum[0])
             near(stop.maximum[2]-board.maximum[2], 25)
             near(stop.minimum[2], -16)
@@ -356,50 +356,56 @@ def _check_support_rails(state):
 
 
 def _check_left_corners(state):
-    """Check the identical corner interfaces and their standard bolt stations."""
+    """Check the handed corners, unchanged inserts and all four rail axes."""
     lower_insert = state.part("Lower left insert")
     upper_insert = state.part("Upper left insert")
     assert lower_insert.component == upper_insert.component
-    assert state.part("Lower left bracket").component == state.part("Upper left bracket").component
-    for side, positions in (("Lower", (12.5, 62.5)), ("Upper", (12.5, 62.5))):
-        bracket = state.part(f"{side} left bracket")
-        insert = state.part(f"{side} left insert")
-        near(bracket.volume, 58804.35659717896, 0.05)
+    lower = state.part("Lower left bracket")
+    upper = state.part("Upper left bracket")
+    assert lower.component != upper.component
+    for bracket, insert, x, y in ((lower, lower_insert, 34, 118),
+                                  (upper, upper_insert, 118, 34)):
+        near(bracket.volume, 106440.77072947191, 0.05)
         near(bracket.maximum[2], 0)
         near(insert.volume, 6544.030830062914, 0.05)
         near(insert.maximum[2], -0.2)
         bracket.require_bores([
             *({"axis": "y", "point_mm": [p, 0, 19.5], "radius_mm": 4.25}
-              for p in positions),
+              for p in (12.5, 62.5)),
             *({"axis": "x", "point_mm": [0, p, 19.5], "radius_mm": 4.25}
               for p in (12.5, 62.5)),
-            {"axis": "z", "point_mm": [20, 20, 0], "radius_mm": 7},
-            {"axis": "z", "point_mm": [20, 20, 33], "radius_mm": 2.75},
+            {"axis": "z", "point_mm": [x, y, 0], "radius_mm": 9},
+            {"axis": "z", "point_mm": [x, y, 33], "radius_mm": 4.25},
         ])
-    # Both rail patterns start at their respective outside corners.
+    near(lower.origin[0]+34, -350.5)
+    near(lower.origin[1]+118, -141.5)
+    near(upper.origin[0]+34, -350.5)
+    near(upper.origin[1]-118, 141.5)
 
 
 def _check_seam_supports(state):
-    """Check linked supports and both rail and wood screw axes."""
+    """Check the handed support axes against the measured board inserts."""
     lower = state.part("Lower seam support")
     upper = state.part("Upper seam support")
-    assert lower.component == upper.component
-    for part in (lower, upper):
-        near(part.minimum[0], 365.5)
+    assert lower.component != upper.component
+    for part, x in ((lower, 35), (upper, 90)):
+        near(part.minimum[0], 315.5)
         near(part.maximum[0], 440.5)
         near(part.maximum[2], 0)
-        near(part.volume, 56659.98315766949, 0.05)
+        near(part.volume, 94152.32520618026, 0.05)
         part.require_bores([
-            *({"axis": "y", "point_mm": [x, 0, 19.5], "radius_mm": 4.25}
-              for x in (12.5, 62.5)),
-            *({"axis": "z", "point_mm": [x, 22, 0], "radius_mm": 7}
-              for x in (25, 50)),
-            *({"axis": "z", "point_mm": [x, 22, 33], "radius_mm": 2.75}
-              for x in (25, 50)),
+            *({"axis": "y", "point_mm": [station, 0, 19.5], "radius_mm": 4.25}
+              for station in (12.5, 112.5)),
+            {"axis": "z", "point_mm": [x, 118, 0], "radius_mm": 9},
+            {"axis": "z", "point_mm": [x, 118, 33], "radius_mm": 4.25},
         ])
-    near(lower.origin[0]+12.5, -384.5+762.5)
-    near(lower.origin[0]+62.5, -384.5+812.5)
-    near(upper.origin[0]-62.5, -384.5+762.5)
+    near(lower.origin[0]+35, 350.5)
+    near(upper.origin[0]-90, 350.5)
+    near(lower.origin[1]+118, -141.5)
+    near(upper.origin[1]-118, 141.5)
+    near(lower.origin[0]+12.5, -384.5+712.5)
+    near(lower.origin[0]+112.5, -384.5+812.5)
+    near(upper.origin[0]-112.5, -384.5+712.5)
     near(upper.origin[0]-12.5, -384.5+812.5)
 
 
@@ -457,7 +463,7 @@ def _check_original_reference(model: NativeModelProbe) -> None:
             # The guide is shown raised for the low fence review pose.
             # Compare the historical pose explicitly, not by weakening bounds.
             guide_lift = 18 if candidate.name == guide_name else 0
-            guide_shift = 114.4 if candidate.name == guide_name else 0
+            guide_shift = 0
             (reference,) = [b for b in remaining if all(
                 isclose(a-(guide_lift if axis == 2 else guide_shift if axis == 0 else 0), e,
                         abs_tol=0.0001, rel_tol=0)
