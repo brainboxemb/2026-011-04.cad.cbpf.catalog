@@ -81,3 +81,4 @@ The original records remain available at immutable Git revisions. The retrospect
 - [Changes 0230–0232 and 0234 — CI selection and publication cleanup](change0230-0232-ci-publication-cleanup.md) — accepted report-only selection, retirement of superseded writers and corrective MAIN publication; no new milestone.
 - [Change 0238 — Developer-selected CAD targets](change0238-cad-target-selection.md) — accepted on DEV with the MFT use case; no new milestone.
 - [Change 0242 — Report-only CI and website dispatch](change0242-report-only-work.md) — accepted on DEV; no new milestone.
+- [Changes 0244–0247 — Construction-plane simplification](change0244-0247-construction-planes.md) — accepted DEV geometry and command evidence; no new milestone.
