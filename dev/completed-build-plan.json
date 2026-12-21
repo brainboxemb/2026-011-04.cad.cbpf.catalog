@@ -14,82 +14,139 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "fcc631b3282f2f10b64988034cff37a470b27fe9",
-      "commands": "models/simple-mft/solidcraft.json",
+      "built_source_sha": "86cf472f2cf327996dfb0f344bb49ed24ca6be56",
+      "commands": "models/guide-rail/solidcraft.json",
       "dependencies": [],
       "drawings": [],
       "execution_dependencies": [],
-      "id": "simple-mft",
+      "id": "guide-rail",
       "native": {
-        "png": "models/simple-mft/model.png",
-        "sc": "models/simple-mft/model.sc",
-        "step": "models/simple-mft/model.step",
+        "png": "models/guide-rail/model.png",
+        "sc": "models/guide-rail/model.sc",
+        "step": "models/guide-rail/model.step",
         "stl": null
       },
-      "owner": "simple-mft",
+      "owner": "guide-rail",
       "priority": 20,
-      "root": "models/components/simple_mft",
+      "root": "models/components/guide_rail",
       "snapshot": {
         "camera": null
       },
-      "snapshots": [
-        {
-          "camera": {
-            "distance": 1288,
-            "fov": 0,
-            "pitch": -1.5,
-            "target": [
-              0,
-              0,
-              0
-            ],
-            "yaw": 0
-          },
-          "name": "underside.png",
-          "path": "models/simple-mft/underside.png"
-        }
-      ],
-      "source": "models/components/simple_mft/cbpf/model.py",
+      "snapshots": [],
+      "source": "models/components/guide_rail/cbpf/festool.py",
       "verification": "full"
     },
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": "fcc631b3282f2f10b64988034cff37a470b27fe9",
-      "commands": "models/mft-work-surface-assembly/solidcraft.json",
-      "dependencies": [
-        "simple-mft",
-        "guide-rail",
-        "mounting-rail-m8",
-        "flex-bench-dog"
-      ],
+      "built_source_sha": "86cf472f2cf327996dfb0f344bb49ed24ca6be56",
+      "commands": "models/guide-rail-makita/solidcraft.json",
+      "dependencies": [],
       "drawings": [],
       "execution_dependencies": [],
-      "id": "mft-work-surface-assembly",
+      "id": "guide-rail-makita",
       "native": {
-        "png": "models/mft-work-surface-assembly/model.png",
-        "sc": "models/mft-work-surface-assembly/model.sc",
-        "step": "models/mft-work-surface-assembly/model.step",
+        "png": "models/guide-rail-makita/model.png",
+        "sc": "models/guide-rail-makita/model.sc",
+        "step": "models/guide-rail-makita/model.step",
         "stl": null
       },
-      "owner": "simple-mft-assembly",
-      "priority": 40,
-      "root": "models/assemblies/simple_mft_assembly",
+      "owner": "guide-rail",
+      "priority": 20,
+      "root": "models/components/guide_rail",
+      "snapshot": {
+        "camera": null
+      },
+      "snapshots": [],
+      "source": "models/components/guide_rail/cbpf/makita.py",
+      "verification": "full"
+    },
+    {
+      "artifact_options": {},
+      "artifacts": [],
+      "built_source_sha": "86cf472f2cf327996dfb0f344bb49ed24ca6be56",
+      "commands": "models/guide-rail-square/solidcraft.json",
+      "dependencies": [
+        "guide-rail"
+      ],
+      "drawings": [],
+      "execution_dependencies": [
+        "guide-rail"
+      ],
+      "id": "guide-rail-square",
+      "native": {
+        "png": "models/guide-rail-square/model.png",
+        "sc": "models/guide-rail-square/model.sc",
+        "step": "models/guide-rail-square/model.step",
+        "stl": null
+      },
+      "owner": "guide-rail-square",
+      "priority": 30,
+      "root": "models/subassemblies/guide_rail_square",
       "snapshot": {
         "camera": {
-          "distance": 1250,
+          "distance": 480,
           "fov": 0,
           "pitch": 0.55,
           "target": [
-            97.5,
+            38,
             0,
-            9
+            0
           ],
           "yaw": -0.75
         }
       },
-      "snapshots": [],
-      "source": "models/assemblies/simple_mft_assembly/cbpf/subassemblies/work_surface.py",
+      "snapshots": [
+        {
+          "camera": {
+            "distance": 350,
+            "fov": 0,
+            "pitch": 1.48,
+            "target": [
+              38,
+              -20,
+              0
+            ],
+            "yaw": 0
+          },
+          "configuration": "Closed",
+          "name": "top.png",
+          "path": "models/guide-rail-square/top.png"
+        },
+        {
+          "camera": {
+            "distance": 480,
+            "fov": 0,
+            "pitch": 0.55,
+            "target": [
+              38,
+              -20,
+              12
+            ],
+            "yaw": -0.75
+          },
+          "exploded_view": "Exploded",
+          "name": "exploded.png",
+          "path": "models/guide-rail-square/exploded.png"
+        },
+        {
+          "camera": {
+            "distance": 480,
+            "fov": 0,
+            "pitch": 0.55,
+            "target": [
+              38,
+              -20,
+              0
+            ],
+            "yaw": -0.75
+          },
+          "configuration": "Open",
+          "name": "open.png",
+          "path": "models/guide-rail-square/open.png"
+        }
+      ],
+      "source": "models/subassemblies/guide_rail_square/cbpf/model.py",
       "verification": "full"
     },
     {
@@ -97,35 +154,34 @@
       "artifacts": [
         "stl"
       ],
-      "built_source_sha": "fcc631b3282f2f10b64988034cff37a470b27fe9",
-      "commands": "models/mft-worktop-805/solidcraft.json",
+      "built_source_sha": "86cf472f2cf327996dfb0f344bb49ed24ca6be56",
+      "commands": "models/guide-rail-square-base/solidcraft.json",
       "dependencies": [
-        "simple-mft",
-        "guide-rail",
-        "mounting-rail-m8",
-        "flex-bench-dog"
+        "guide-rail"
       ],
       "drawings": [],
-      "execution_dependencies": [],
-      "id": "mft-worktop-805",
+      "execution_dependencies": [
+        "guide-rail"
+      ],
+      "id": "guide-rail-square-base",
       "native": {
-        "png": "models/mft-worktop-805/model.png",
-        "sc": "models/mft-worktop-805/model.sc",
-        "step": "models/mft-worktop-805/model.step",
-        "stl": "models/mft-worktop-805/model.stl"
+        "png": "models/guide-rail-square-base/model.png",
+        "sc": "models/guide-rail-square-base/model.sc",
+        "step": "models/guide-rail-square-base/model.step",
+        "stl": "models/guide-rail-square-base/model.stl"
       },
-      "owner": "simple-mft-assembly",
-      "priority": 40,
-      "root": "models/assemblies/simple_mft_assembly",
+      "owner": "guide-rail-square",
+      "priority": 30,
+      "root": "models/subassemblies/guide_rail_square",
       "snapshot": {
         "camera": {
-          "distance": 1288,
+          "distance": 250,
           "fov": 0,
           "pitch": 0.55,
           "target": [
-            0,
-            0,
-            9
+            7,
+            -40,
+            0
           ],
           "yaw": -0.75
         }
@@ -133,239 +189,89 @@
       "snapshots": [
         {
           "camera": {
-            "distance": 1288,
+            "distance": 250,
             "fov": 0,
-            "pitch": -1.5,
+            "pitch": -0.85,
             "target": [
-              0,
-              0,
-              0
+              5,
+              -40,
+              -7
             ],
-            "yaw": 0
+            "yaw": -0.75
           },
           "name": "underside.png",
-          "path": "models/mft-worktop-805/underside.png"
+          "path": "models/guide-rail-square-base/underside.png"
         }
       ],
-      "source": "models/assemblies/simple_mft_assembly/cbpf/parts/worktop.py",
+      "source": "models/subassemblies/guide_rail_square/cbpf/parts/base.py",
       "verification": "full"
     },
     {
       "artifact_options": {},
-      "artifacts": [],
-      "built_source_sha": "fcc631b3282f2f10b64988034cff37a470b27fe9",
-      "commands": "models/simple-mft-assembly/solidcraft.json",
+      "artifacts": [
+        "stl"
+      ],
+      "built_source_sha": "86cf472f2cf327996dfb0f344bb49ed24ca6be56",
+      "commands": "models/guide-rail-square-jaw/solidcraft.json",
       "dependencies": [
-        "simple-mft",
-        "guide-rail",
-        "mounting-rail-m8",
-        "flex-bench-dog"
+        "guide-rail"
       ],
       "drawings": [],
-      "execution_dependencies": [],
-      "id": "simple-mft-assembly",
+      "execution_dependencies": [
+        "guide-rail"
+      ],
+      "id": "guide-rail-square-jaw",
       "native": {
-        "png": "models/simple-mft-assembly/model.png",
-        "sc": "models/simple-mft-assembly/model.sc",
-        "step": "models/simple-mft-assembly/model.step",
-        "stl": null
+        "png": "models/guide-rail-square-jaw/model.png",
+        "sc": "models/guide-rail-square-jaw/model.sc",
+        "step": "models/guide-rail-square-jaw/model.step",
+        "stl": "models/guide-rail-square-jaw/model.stl"
       },
-      "owner": "simple-mft-assembly",
-      "priority": 40,
-      "root": "models/assemblies/simple_mft_assembly",
+      "owner": "guide-rail-square",
+      "priority": 30,
+      "root": "models/subassemblies/guide_rail_square",
       "snapshot": {
         "camera": {
-          "distance": 1250,
+          "distance": 175,
           "fov": 0,
-          "pitch": 0.55,
+          "pitch": 0.65,
           "target": [
-            90,
-            0,
-            0
+            -43,
+            -45,
+            3
           ],
-          "yaw": -0.65
+          "yaw": -0.75
         }
       },
       "snapshots": [
         {
           "camera": {
-            "distance": 2050,
-            "fov": 0,
-            "pitch": 0.35,
-            "target": [
-              40,
-              0,
-              150
-            ],
-            "yaw": -0.75
-          },
-          "exploded_view": "Assembly review",
-          "name": "exploded.png",
-          "path": "models/simple-mft-assembly/exploded.png"
-        },
-        {
-          "camera": {
-            "distance": 1250,
-            "fov": 0,
-            "pitch": 1.5,
-            "target": [
-              97.5,
-              0,
-              0
-            ],
-            "yaw": 0
-          },
-          "name": "support-rails-top.png",
-          "path": "models/simple-mft-assembly/support-rails-top.png"
-        },
-        {
-          "camera": {
-            "distance": 720,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              500,
-              0,
-              -5
-            ],
-            "yaw": 1.5708
-          },
-          "name": "support-rails-right.png",
-          "path": "models/simple-mft-assembly/support-rails-right.png"
-        },
-        {
-          "camera": {
-            "distance": 750,
-            "fov": 0,
-            "pitch": -0.55,
-            "target": [
-              -350,
-              0,
-              -13.5
-            ],
-            "yaw": -0.75
-          },
-          "name": "support-corners-underneath.png",
-          "path": "models/simple-mft-assembly/support-corners-underneath.png"
-        },
-        {
-          "camera": {
-            "distance": 750,
+            "distance": 175,
             "fov": 0,
             "pitch": -0.65,
             "target": [
-              402.5,
-              0,
-              -15
+              -43,
+              -40,
+              0
             ],
             "yaw": -0.75
           },
-          "name": "seam-supports-underneath.png",
-          "path": "models/simple-mft-assembly/seam-supports-underneath.png"
-        },
-        {
-          "camera": {
-            "distance": 260,
-            "fov": 0,
-            "pitch": 0,
-            "target": [
-              -393,
-              0,
-              -13.5
-            ],
-            "yaw": 1.5708
-          },
-          "name": "left-rail-joint.png",
-          "path": "models/simple-mft-assembly/left-rail-joint.png"
-        },
-        {
-          "camera": {
-            "distance": 180,
-            "fov": 0,
-            "pitch": -0.5,
-            "target": [
-              -382,
-              0,
-              -16.5
-            ],
-            "yaw": -1.5708
-          },
-          "name": "left-rail-joint-inside.png",
-          "path": "models/simple-mft-assembly/left-rail-joint-inside.png"
-        },
-        {
-          "camera": {
-            "distance": 180,
-            "fov": 0,
-            "pitch": 0.3,
-            "target": [
-              -631,
-              0,
-              -66.5
-            ],
-            "yaw": 1.2
-          },
-          "exploded_view": "Assembly review",
-          "name": "left-rail-coupler-exploded.png",
-          "path": "models/simple-mft-assembly/left-rail-coupler-exploded.png"
-        },
-        {
-          "camera": {
-            "distance": 220,
-            "fov": 0,
-            "pitch": 0.4,
-            "target": [
-              380,
-              290,
-              30
-            ],
-            "yaw": 2.35
-          },
-          "name": "rear-detail.png",
-          "path": "models/simple-mft-assembly/rear-detail.png"
-        },
-        {
-          "camera": {
-            "distance": 440,
-            "fov": 0,
-            "pitch": 0.55,
-            "target": [
-              435,
-              295,
-              23
-            ],
-            "yaw": 2.35
-          },
-          "name": "guide-detail.png",
-          "path": "models/simple-mft-assembly/guide-detail.png"
-        },
-        {
-          "camera": {
-            "distance": 220,
-            "fov": 0,
-            "pitch": 0.18,
-            "target": [
-              435,
-              -295,
-              17
-            ],
-            "yaw": 0.79
-          },
-          "name": "front-guide-detail.png",
-          "path": "models/simple-mft-assembly/front-guide-detail.png"
+          "name": "underside.png",
+          "path": "models/guide-rail-square-jaw/underside.png"
         }
       ],
-      "source": "models/assemblies/simple_mft_assembly/cbpf/model.py",
+      "source": "models/subassemblies/guide_rail_square/cbpf/parts/jaw.py",
       "verification": "full"
     }
   ],
   "namespace": "dev",
   "schema": 1,
   "selected_targets": [
-    "mft-work-surface-assembly",
-    "mft-worktop-805",
-    "simple-mft",
-    "simple-mft-assembly"
+    "guide-rail",
+    "guide-rail-makita",
+    "guide-rail-square",
+    "guide-rail-square-base",
+    "guide-rail-square-jaw"
   ],
   "solidcraft": {
     "allowed_paths": [
@@ -375,6 +281,6 @@
     "version": "0.61.0"
   },
   "source_ref": "dev",
-  "source_sha": "fcc631b3282f2f10b64988034cff37a470b27fe9",
+  "source_sha": "86cf472f2cf327996dfb0f344bb49ed24ca6be56",
   "verification": "full"
 }

@@ -1,0 +1,575 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 251,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 251,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"534f587c49e3807a2c40d4d554e2db90-23\",\n  \"revision\": 2424231632871885\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 252,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 252,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 253,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 253,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"534f587c49e3807a2c40d4d554e2db90-24\",\n  \"revision\": 2424231632871887\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 254,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 254,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 255,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 255,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 256,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 256,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 257,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 257,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 258,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/output/models/guide-rail-square-jaw/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 258,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 37,\n  \"name\": \"model\",\n  \"path\": \"/output/models/guide-rail-square-jaw/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 259,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 259,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          0.09299213127116701,\n          0.0,\n          12.25\n        ],\n        \"min\": [\n          -85.90700786872884,\n          -80.0,\n          -5.000000000002234\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 394,\n      \"name\": \"Box\",\n      \"volume_mm3\": 88063.34481518382\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 88063.34481518382\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 260,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 260,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 3,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"86\",\n      \"favorite\": false,\n      \"name\": \"jaw_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\",\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d36\",\n        \"d43\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 80.0,\n      \"error\": null,\n      \"expression\": \"80\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d11\",\n        \"d16\",\n        \"d2\",\n        \"d21\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d35\",\n        \"d42\",\n        \"d6\",\n        \"Feature:Square ends with insertion bevels\",\n        \"Feature:Square ends with insertion bevels (2)\"\n      ],\n      \"uses\": [],\n      \"value\": 80.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 38.0,\n      \"error\": null,\n      \"expression\": \"38\",\n      \"favorite\": false,\n      \"name\": \"guide_spacing_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\"\n      ],\n      \"uses\": [],\n      \"value\": 38.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 261,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 261,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 47,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"86\",\n      \"favorite\": false,\n      \"name\": \"jaw_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\",\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d36\",\n        \"d43\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 80.0,\n      \"error\": null,\n      \"expression\": \"80\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d11\",\n        \"d16\",\n        \"d2\",\n        \"d21\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d35\",\n        \"d42\",\n        \"d6\",\n        \"Feature:Square ends with insertion bevels\",\n        \"Feature:Square ends with insertion bevels (2)\"\n      ],\n      \"uses\": [],\n      \"value\": 80.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 38.0,\n      \"error\": null,\n      \"expression\": \"38\",\n      \"favorite\": false,\n      \"name\": \"guide_spacing_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\"\n      ],\n      \"uses\": [],\n      \"value\": 38.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d8\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d9\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d13\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d14\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d18\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d19\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d24\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d25\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d28\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d29\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d31\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d32\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d33\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d34\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d38\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d39\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d40\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d41\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"jaw_width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 80.0,\n      \"error\": null,\n      \"expression\": \"width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 80.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.0,\n      \"error\": null,\n      \"expression\": \"12\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Chamfer1\",\n      \"input\": \"Distance\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -42.9070078687,\n      \"error\": null,\n      \"expression\": \"(0.09299213127116851 mm - (jaw_width_mm / 2))\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"X distance\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": -42.9070078687\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -40.0,\n      \"error\": null,\n      \"expression\": \"((-width_mm) / 2)\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"Y distance\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -40.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.25,\n      \"error\": null,\n      \"expression\": \"0.25\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"Z distance\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.90700786873,\n      \"error\": null,\n      \"expression\": \"(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 10 mm) - ((0.09299213127116851 mm - jaw_width_mm) + 4 mm))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 6.90700786873\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(floor(((width_mm - 20 mm) / 10 mm)) + 1)\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Quantity\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Spacing\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 18.0,\n      \"error\": null,\n      \"expression\": \"(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 18.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(floor(((width_mm - 20 mm) / 10 mm)) + 1)\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern2\",\n      \"input\": \"Quantity\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern2\",\n      \"input\": \"Spacing\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 9.09299213127,\n      \"error\": null,\n      \"expression\": \"(-7.907007868728831 mm - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 10 mm))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 9.09299213127\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(floor(((width_mm - 20 mm) / 10 mm)) + 1)\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern3\",\n      \"input\": \"Quantity\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern3\",\n      \"input\": \"Spacing\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -75.9637565321,\n      \"error\": null,\n      \"expression\": \"(-atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))\",\n      \"favorite\": false,\n      \"feature\": \"ConstructionPlane1_1\",\n      \"input\": \"Angle\",\n      \"name\": \"d23\",\n      \"source\": \"feature\",\n      \"unit\": \"deg\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\",\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": -75.9637565321\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 74.2159012611,\n      \"error\": null,\n      \"expression\": \"((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d26\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\",\n        \"width_mm\"\n      ],\n      \"value\": 74.2159012611\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 75.9637565321,\n      \"error\": null,\n      \"expression\": \"atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))))\",\n      \"favorite\": false,\n      \"feature\": \"ConstructionPlane2_1\",\n      \"input\": \"Angle\",\n      \"name\": \"d27\",\n      \"source\": \"feature\",\n      \"unit\": \"deg\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\",\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 75.9637565321\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 74.2159012611,\n      \"error\": null,\n      \"expression\": \"((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude5\",\n      \"input\": \"Distance\",\n      \"name\": \"d30\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\",\n        \"width_mm\"\n      ],\n      \"value\": 74.2159012611\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"(width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude6\",\n      \"input\": \"Distance\",\n      \"name\": \"d35\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"jaw_width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude7\",\n      \"input\": \"Distance\",\n      \"name\": \"d36\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.25,\n      \"error\": null,\n      \"expression\": \"0.25\",\n      \"favorite\": false,\n      \"feature\": \"Chamfer2\",\n      \"input\": \"Distance\",\n      \"name\": \"d37\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"(width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude8\",\n      \"input\": \"Distance\",\n      \"name\": \"d42\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"jaw_width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude9\",\n      \"input\": \"Distance\",\n      \"name\": \"d43\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.25,\n      \"error\": null,\n      \"expression\": \"0.25\",\n      \"favorite\": false,\n      \"feature\": \"Chamfer3\",\n      \"input\": \"Distance\",\n      \"name\": \"d44\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.25\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 262,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "changes": {
+              "width_mm": 90,
+              "jaw_width_mm": 90,
+              "guide_spacing_mm": 40
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 262,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed\": {\n    \"guide_spacing_mm\": 40.0,\n    \"jaw_width_mm\": 90.0,\n    \"width_mm\": 90.0\n  },\n  \"errors\": [],\n  \"recomputed\": 37,\n  \"restored\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 263,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 263,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 3,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"90\",\n      \"favorite\": false,\n      \"name\": \"jaw_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\",\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d36\",\n        \"d43\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"90\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d11\",\n        \"d16\",\n        \"d2\",\n        \"d21\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d35\",\n        \"d42\",\n        \"d6\",\n        \"Feature:Square ends with insertion bevels\",\n        \"Feature:Square ends with insertion bevels (2)\"\n      ],\n      \"uses\": [],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 40.0,\n      \"error\": null,\n      \"expression\": \"40\",\n      \"favorite\": false,\n      \"name\": \"guide_spacing_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\"\n      ],\n      \"uses\": [],\n      \"value\": 40.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 264,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 264,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 47,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"90\",\n      \"favorite\": false,\n      \"name\": \"jaw_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\",\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d36\",\n        \"d43\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"90\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d11\",\n        \"d16\",\n        \"d2\",\n        \"d21\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d35\",\n        \"d42\",\n        \"d6\",\n        \"Feature:Square ends with insertion bevels\",\n        \"Feature:Square ends with insertion bevels (2)\"\n      ],\n      \"uses\": [],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 40.0,\n      \"error\": null,\n      \"expression\": \"40\",\n      \"favorite\": false,\n      \"name\": \"guide_spacing_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\"\n      ],\n      \"uses\": [],\n      \"value\": 40.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d8\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d9\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d13\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d14\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d18\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d19\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d24\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d25\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d28\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d29\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d31\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d32\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d33\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d34\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d38\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d39\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d40\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d41\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"jaw_width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.0,\n      \"error\": null,\n      \"expression\": \"12\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Chamfer1\",\n      \"input\": \"Distance\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -44.9070078687,\n      \"error\": null,\n      \"expression\": \"(0.09299213127116851 mm - (jaw_width_mm / 2))\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"X distance\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": -44.9070078687\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -45.0,\n      \"error\": null,\n      \"expression\": \"((-width_mm) / 2)\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"Y distance\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -45.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.25,\n      \"error\": null,\n      \"expression\": \"0.25\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"Z distance\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.90700786873,\n      \"error\": null,\n      \"expression\": \"(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 10 mm) - ((0.09299213127116851 mm - jaw_width_mm) + 4 mm))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 7.90700786873\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"(floor(((width_mm - 20 mm) / 10 mm)) + 1)\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Quantity\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Spacing\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 20.0,\n      \"error\": null,\n      \"expression\": \"(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 20.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"(floor(((width_mm - 20 mm) / 10 mm)) + 1)\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern2\",\n      \"input\": \"Quantity\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern2\",\n      \"input\": \"Spacing\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0929921313,\n      \"error\": null,\n      \"expression\": \"(-7.907007868728831 mm - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 10 mm))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 10.0929921313\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 8.0,\n      \"error\": null,\n      \"expression\": \"(floor(((width_mm - 20 mm) / 10 mm)) + 1)\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern3\",\n      \"input\": \"Quantity\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 8.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern3\",\n      \"input\": \"Spacing\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -76.2930389959,\n      \"error\": null,\n      \"expression\": \"(-atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))\",\n      \"favorite\": false,\n      \"feature\": \"ConstructionPlane1_1\",\n      \"input\": \"Angle\",\n      \"name\": \"d23\",\n      \"source\": \"feature\",\n      \"unit\": \"deg\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\",\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": -76.2930389959\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 84.403791384,\n      \"error\": null,\n      \"expression\": \"((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d26\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\",\n        \"width_mm\"\n      ],\n      \"value\": 84.403791384\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 76.2930389959,\n      \"error\": null,\n      \"expression\": \"atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))))\",\n      \"favorite\": false,\n      \"feature\": \"ConstructionPlane2_1\",\n      \"input\": \"Angle\",\n      \"name\": \"d27\",\n      \"source\": \"feature\",\n      \"unit\": \"deg\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\",\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 76.2930389959\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 84.403791384,\n      \"error\": null,\n      \"expression\": \"((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude5\",\n      \"input\": \"Distance\",\n      \"name\": \"d30\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\",\n        \"width_mm\"\n      ],\n      \"value\": 84.403791384\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 100.0,\n      \"error\": null,\n      \"expression\": \"(width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude6\",\n      \"input\": \"Distance\",\n      \"name\": \"d35\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"jaw_width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude7\",\n      \"input\": \"Distance\",\n      \"name\": \"d36\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.25,\n      \"error\": null,\n      \"expression\": \"0.25\",\n      \"favorite\": false,\n      \"feature\": \"Chamfer2\",\n      \"input\": \"Distance\",\n      \"name\": \"d37\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 100.0,\n      \"error\": null,\n      \"expression\": \"(width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude8\",\n      \"input\": \"Distance\",\n      \"name\": \"d42\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 100.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"jaw_width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude9\",\n      \"input\": \"Distance\",\n      \"name\": \"d43\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.25,\n      \"error\": null,\n      \"expression\": \"0.25\",\n      \"favorite\": false,\n      \"feature\": \"Chamfer3\",\n      \"input\": \"Distance\",\n      \"name\": \"d44\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.25\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 265,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 265,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          0.09299213127116701,\n          0.0,\n          12.25\n        ],\n        \"min\": [\n          -89.90700786872884,\n          -90.0,\n          -5.0000000000003455\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 440,\n      \"name\": \"Box\",\n      \"volume_mm3\": 102559.73597261691\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 102559.73597261691\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 266,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "changes": {
+              "width_mm": 80,
+              "jaw_width_mm": 86,
+              "guide_spacing_mm": 38
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 266,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed\": {\n    \"guide_spacing_mm\": 38.0,\n    \"jaw_width_mm\": 86.0,\n    \"width_mm\": 80.0\n  },\n  \"errors\": [],\n  \"recomputed\": 25,\n  \"restored\": 12\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 267,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 267,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 3,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"86\",\n      \"favorite\": false,\n      \"name\": \"jaw_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\",\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d36\",\n        \"d43\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 80.0,\n      \"error\": null,\n      \"expression\": \"80\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d11\",\n        \"d16\",\n        \"d2\",\n        \"d21\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d35\",\n        \"d42\",\n        \"d6\",\n        \"Feature:Square ends with insertion bevels\",\n        \"Feature:Square ends with insertion bevels (2)\"\n      ],\n      \"uses\": [],\n      \"value\": 80.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 38.0,\n      \"error\": null,\n      \"expression\": \"38\",\n      \"favorite\": false,\n      \"name\": \"guide_spacing_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\"\n      ],\n      \"uses\": [],\n      \"value\": 38.0\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 268,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 268,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 47,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"86\",\n      \"favorite\": false,\n      \"name\": \"jaw_width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\",\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d36\",\n        \"d43\",\n        \"d5\"\n      ],\n      \"uses\": [],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 80.0,\n      \"error\": null,\n      \"expression\": \"80\",\n      \"favorite\": false,\n      \"name\": \"width_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d11\",\n        \"d16\",\n        \"d2\",\n        \"d21\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\",\n        \"d35\",\n        \"d42\",\n        \"d6\",\n        \"Feature:Square ends with insertion bevels\",\n        \"Feature:Square ends with insertion bevels (2)\"\n      ],\n      \"uses\": [],\n      \"value\": 80.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 38.0,\n      \"error\": null,\n      \"expression\": \"38\",\n      \"favorite\": false,\n      \"name\": \"guide_spacing_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d10\",\n        \"d15\",\n        \"d20\",\n        \"d23\",\n        \"d26\",\n        \"d27\",\n        \"d30\"\n      ],\n      \"uses\": [],\n      \"value\": 38.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d8\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d9\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d13\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d14\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d18\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d19\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d24\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d25\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d28\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"name\": \"d29\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d31\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d32\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d33\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d34\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d38\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.8,\n      \"error\": null,\n      \"expression\": \"0.8\",\n      \"favorite\": false,\n      \"name\": \"d39\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.8\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d40\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.6,\n      \"error\": null,\n      \"expression\": \"0.6\",\n      \"favorite\": false,\n      \"name\": \"d41\",\n      \"source\": \"sketch\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.6\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"jaw_width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Length\",\n      \"name\": \"d1\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 80.0,\n      \"error\": null,\n      \"expression\": \"width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Width\",\n      \"name\": \"d2\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 80.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 12.0,\n      \"error\": null,\n      \"expression\": \"12\",\n      \"favorite\": false,\n      \"feature\": \"Box1\",\n      \"input\": \"Height\",\n      \"name\": \"d3\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 12.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 1.0,\n      \"error\": null,\n      \"expression\": \"1\",\n      \"favorite\": false,\n      \"feature\": \"Chamfer1\",\n      \"input\": \"Distance\",\n      \"name\": \"d4\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 1.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -42.9070078687,\n      \"error\": null,\n      \"expression\": \"(0.09299213127116851 mm - (jaw_width_mm / 2))\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"X distance\",\n      \"name\": \"d5\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": -42.9070078687\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -40.0,\n      \"error\": null,\n      \"expression\": \"((-width_mm) / 2)\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"Y distance\",\n      \"name\": \"d6\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": -40.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.25,\n      \"error\": null,\n      \"expression\": \"0.25\",\n      \"favorite\": false,\n      \"feature\": \"Move1\",\n      \"input\": \"Z distance\",\n      \"name\": \"d7\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 6.90700786873,\n      \"error\": null,\n      \"expression\": \"(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) - 10 mm) - ((0.09299213127116851 mm - jaw_width_mm) + 4 mm))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude1\",\n      \"input\": \"Distance\",\n      \"name\": \"d10\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 6.90700786873\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(floor(((width_mm - 20 mm) / 10 mm)) + 1)\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Quantity\",\n      \"name\": \"d11\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern1\",\n      \"input\": \"Spacing\",\n      \"name\": \"d12\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 18.0,\n      \"error\": null,\n      \"expression\": \"(((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude2\",\n      \"input\": \"Distance\",\n      \"name\": \"d15\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 18.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(floor(((width_mm - 20 mm) / 10 mm)) + 1)\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern2\",\n      \"input\": \"Quantity\",\n      \"name\": \"d16\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern2\",\n      \"input\": \"Spacing\",\n      \"name\": \"d17\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 9.09299213127,\n      \"error\": null,\n      \"expression\": \"(-7.907007868728831 mm - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) + 10 mm))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude3\",\n      \"input\": \"Distance\",\n      \"name\": \"d20\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 9.09299213127\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 7.0,\n      \"error\": null,\n      \"expression\": \"(floor(((width_mm - 20 mm) / 10 mm)) + 1)\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern3\",\n      \"input\": \"Quantity\",\n      \"name\": \"d21\",\n      \"source\": \"feature\",\n      \"unit\": \"\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 7.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"feature\": \"RectangularPattern3\",\n      \"input\": \"Spacing\",\n      \"name\": \"d22\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": -75.9637565321,\n      \"error\": null,\n      \"expression\": \"(-atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))\",\n      \"favorite\": false,\n      \"feature\": \"ConstructionPlane1_1\",\n      \"input\": \"Angle\",\n      \"name\": \"d23\",\n      \"source\": \"feature\",\n      \"unit\": \"deg\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\",\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": -75.9637565321\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 74.2159012611,\n      \"error\": null,\n      \"expression\": \"((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude4\",\n      \"input\": \"Distance\",\n      \"name\": \"d26\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\",\n        \"width_mm\"\n      ],\n      \"value\": 74.2159012611\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 75.9637565321,\n      \"error\": null,\n      \"expression\": \"atan(((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))))\",\n      \"favorite\": false,\n      \"feature\": \"ConstructionPlane2_1\",\n      \"input\": \"Angle\",\n      \"name\": \"d27\",\n      \"source\": \"feature\",\n      \"unit\": \"deg\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\",\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\"\n      ],\n      \"value\": 75.9637565321\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 74.2159012611,\n      \"error\": null,\n      \"expression\": \"((((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)) * sqrt((1 + (((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm))) * ((width_mm - 8 mm) / (((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) + (guide_spacing_mm / 2)) - 10 mm) - ((((0.25 mm - (jaw_width_mm / 2)) - 3.25 mm) - (guide_spacing_mm / 2)) + 10 mm)))))))\",\n      \"favorite\": false,\n      \"feature\": \"Extrude5\",\n      \"input\": \"Distance\",\n      \"name\": \"d30\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\",\n        \"guide_spacing_mm\",\n        \"width_mm\"\n      ],\n      \"value\": 74.2159012611\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"(width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude6\",\n      \"input\": \"Distance\",\n      \"name\": \"d35\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"jaw_width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude7\",\n      \"input\": \"Distance\",\n      \"name\": \"d36\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.25,\n      \"error\": null,\n      \"expression\": \"0.25\",\n      \"favorite\": false,\n      \"feature\": \"Chamfer2\",\n      \"input\": \"Distance\",\n      \"name\": \"d37\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.25\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 90.0,\n      \"error\": null,\n      \"expression\": \"(width_mm + 10 mm)\",\n      \"favorite\": false,\n      \"feature\": \"Extrude8\",\n      \"input\": \"Distance\",\n      \"name\": \"d42\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"width_mm\"\n      ],\n      \"value\": 90.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 86.0,\n      \"error\": null,\n      \"expression\": \"jaw_width_mm\",\n      \"favorite\": false,\n      \"feature\": \"Extrude9\",\n      \"input\": \"Distance\",\n      \"name\": \"d43\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [\n        \"jaw_width_mm\"\n      ],\n      \"value\": 86.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.25,\n      \"error\": null,\n      \"expression\": \"0.25\",\n      \"favorite\": false,\n      \"feature\": \"Chamfer3\",\n      \"input\": \"Distance\",\n      \"name\": \"d44\",\n      \"source\": \"feature\",\n      \"unit\": \"mm\",\n      \"used_by\": [],\n      \"uses\": [],\n      \"value\": 0.25\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 269,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 269,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          0.09299213127116701,\n          0.0,\n          12.25\n        ],\n        \"min\": [\n          -85.90700786872884,\n          -80.0,\n          -5.000000000002234\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 394,\n      \"name\": \"Box\",\n      \"volume_mm3\": 88063.34481518382\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 88063.34481518382\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
