@@ -246,3 +246,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0242](0242-report-only-work.md) | Run only report checks and avoid redundant DEV Pages renders |
 | [0244](0244-direct-sketch-frames.md) | Position sketches without unnecessary construction planes |
 | [0245](0245-guide-rail-square-sketch-frames.md) | Position Guide Rail Square sketches directly |
+| [0247](0247-guide-rail-square-diagonal-ribs.md) | Remove angled construction planes from Guide Rail Square ribs |
