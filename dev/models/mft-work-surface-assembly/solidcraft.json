@@ -94,10 +94,10 @@
       }
     },
     {
-      "command": "construct.plane.offset",
+      "command": "sketch.create",
       "params": {
-        "name": "ConstructionPlane1",
-        "base": {
+        "name": "Dog hole section",
+        "plane": {
           "origin": [
             -304.0,
             -228.0,
@@ -114,14 +114,7 @@
             1
           ]
         },
-        "offset": 0
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Dog hole section",
-        "plane": 7
+        "frame": "component"
       }
     },
     {
@@ -159,7 +152,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 8,
+        "sketch": 7,
         "axis": {
           "origin": [
             -304.0,
@@ -182,7 +175,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 9
+        "feature": 8
       }
     },
     {
@@ -282,7 +275,7 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 11
+        "sketch": 10
       }
     },
     {
@@ -294,7 +287,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 11,
+        "sketch": 10,
         "direction": "negative",
         "operation": "cut",
         "through_all": true,
@@ -312,7 +305,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 12
+        "feature": 11
       }
     },
     {
@@ -356,7 +349,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 13
+        "feature": 12
       }
     },
     {
@@ -380,7 +373,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 14
+        "feature": 13
       }
     },
     {
@@ -397,7 +390,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 15
+        "feature": 14
       }
     },
     {
@@ -439,7 +432,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 17
+        "feature": 16
       }
     },
     {
@@ -586,7 +579,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 20,
+        "occurrence": 19,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -643,18 +636,6 @@
       "command": "appearance.list",
       "params": {
         "body": "Body1"
-      }
-    },
-    {
-      "command": "parameters.list",
-      "params": {
-        "filter": "user"
-      }
-    },
-    {
-      "command": "parameters.list",
-      "params": {
-        "filter": "all"
       }
     }
   ]

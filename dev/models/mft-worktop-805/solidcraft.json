@@ -77,10 +77,10 @@
       }
     },
     {
-      "command": "construct.plane.offset",
+      "command": "sketch.create",
       "params": {
-        "name": "ConstructionPlane1",
-        "base": {
+        "name": "Dog hole section",
+        "plane": {
           "origin": [
             -304.0,
             -228.0,
@@ -97,14 +97,7 @@
             1
           ]
         },
-        "offset": 0
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Dog hole section",
-        "plane": 5
+        "frame": "component"
       }
     },
     {
@@ -142,7 +135,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 6,
+        "sketch": 5,
         "axis": {
           "origin": [
             -304.0,
@@ -165,7 +158,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 7
+        "feature": 6
       }
     },
     {
@@ -265,7 +258,7 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 9
+        "sketch": 8
       }
     },
     {
@@ -277,7 +270,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 9,
+        "sketch": 8,
         "direction": "negative",
         "operation": "cut",
         "through_all": true,
@@ -295,7 +288,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 10
+        "feature": 9
       }
     },
     {
@@ -339,7 +332,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 11
+        "feature": 10
       }
     },
     {
@@ -363,7 +356,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 12
+        "feature": 11
       }
     },
     {
@@ -380,7 +373,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 13
+        "feature": 12
       }
     },
     {
@@ -422,7 +415,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 15
+        "feature": 14
       }
     },
     {
@@ -476,101 +469,6 @@
       "command": "component.activate",
       "params": {
         "component": 0
-      }
-    },
-    {
-      "command": "parameters.list",
-      "params": {
-        "filter": "user"
-      }
-    },
-    {
-      "command": "parameters.list",
-      "params": {
-        "filter": "all"
-      }
-    },
-    {
-      "command": "model.faces",
-      "params": {
-        "body": "Box"
-      }
-    },
-    {
-      "command": "view.pick",
-      "params": {
-        "rays": [
-          {
-            "origin": [
-              -350.5,
-              -141.5,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              -350.5,
-              141.5,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              350.5,
-              -141.5,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          },
-          {
-            "origin": [
-              350.5,
-              141.5,
-              -1
-            ],
-            "dir": [
-              0,
-              0,
-              1
-            ]
-          }
-        ],
-        "bodies": [
-          "Box"
-        ],
-        "clouds": false
-      }
-    },
-    {
-      "command": "assembly.mass_properties",
-      "params": {
-        "every_placement": true
-      }
-    },
-    {
-      "command": "material.inspect",
-      "params": {
-        "material": "MDF"
-      }
-    },
-    {
-      "command": "appearance.list",
-      "params": {
-        "body": "Box"
       }
     }
   ]
