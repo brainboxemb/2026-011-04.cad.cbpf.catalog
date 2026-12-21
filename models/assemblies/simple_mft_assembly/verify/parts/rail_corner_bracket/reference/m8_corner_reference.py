@@ -62,6 +62,9 @@ def corner(arm=75, long=145, wall=5, foot=6, x=34, y=118, pad=30,
             body = body.cut(cq.Solid.makeCylinder(radius,wall,start,axis))
             body = body.cut(cq.Solid.makeCone(radius+0.4,radius,0.4,start,axis))
             body = body.cut(cq.Solid.makeCone(radius,radius+0.4,0.4,start+axis*(wall-0.4),axis))
+            # The extra tool length avoids coplanar caps at the wall faces.
+            body = body.cut(cq.Solid.makeCylinder(radius+0.4,1,start-axis,axis))
+            body = body.cut(cq.Solid.makeCylinder(radius+0.4,1,start+axis*wall,axis))
     axis = cq.Vector(0,0,1)
     a, b = driver/2, bore/2
     body = body.cut(cq.Solid.makeCylinder(a,h-seat,cq.Vector(x,y,0),axis))

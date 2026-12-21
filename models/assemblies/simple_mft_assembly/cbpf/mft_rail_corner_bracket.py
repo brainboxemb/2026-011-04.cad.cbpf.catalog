@@ -131,8 +131,8 @@ class MFTRailCornerBracket:
         z = self.foot_thickness_mm + half(d.PROFILE_WIDTH_MM)
         with Sketch("Short rail bore", plane=Plane.XY, origin=(first, 0, z)) as section:
             Path2D([
-                Start(0, 0), Right(radius+c), LineTo(radius, c),
-                Up(wall-2*c), LineTo(radius+c, wall), Left(radius+c), Close(),
+                Start(0, -1), Right(radius+c), Up(1), LineTo(radius, c),
+                Up(wall-2*c), LineTo(radius+c, wall), Up(1), Left(radius+c), Close(),
             ])
         bore = section.revolve(axis=Axis.Y)
         body = body - bore
@@ -140,8 +140,8 @@ class MFTRailCornerBracket:
 
         with Sketch("Long rail bore", plane=Plane.XY, origin=(0, first, z)) as section:
             Path2D([
-                Start(0, 0), Up(radius+c), LineTo(c, radius),
-                Right(wall-2*c), LineTo(wall, radius+c), Down(radius+c), Close(),
+                Start(-1, 0), Up(radius+c), Right(1), LineTo(c, radius),
+                Right(wall-2*c), LineTo(wall, radius+c), Right(1), Down(radius+c), Close(),
             ])
         bore = section.revolve(axis=Axis.X)
         body = body - bore

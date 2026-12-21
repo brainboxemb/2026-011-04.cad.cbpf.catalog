@@ -6,7 +6,7 @@ from cad_model_build.snapshot_batch import query
 VOLUME = 106440.77072947191
 STATES = (
     ("foot_thickness_mm", 7, 113136.49499615996),
-    ("wall_thickness_mm", 6, 112525.82858097936),
+    ("wall_thickness_mm", 6, 112525.8282778785),
     ("arm_length_mm", 80, 107797.77072947197),
     ("long_arm_mm", 150, 107797.77072947183),
     ("fixing_x_mm", 36, 107220.26730748058),
