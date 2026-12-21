@@ -8,6 +8,7 @@ CORNER_RADIUS_MM = 2
 EDGE_CHAMFER_MM = 0.8
 ENTRY_CHAMFER_MM = 0.4
 WEB_START_MM = 47
+CROSS_WEB_SLOPE_MM = 8
 
 
 class CornerSide(Enum):
@@ -47,7 +48,7 @@ class MFTRailCornerBracket:
         return body
 
     def _open_frame(self, height):
-        """One rounded outside outline and a large through window."""
+        """Rounded outline with two windows separated by a diagonal cross web."""
         wall = self.wall_thickness_mm
         arm = self.arm_length_mm
         long = self.long_arm_mm
@@ -71,12 +72,23 @@ class MFTRailCornerBracket:
             ])
         body = outline.extrude(height)
 
-        with Sketch("Open corner window", plane=Plane.XY) as opening:
+        # A second web rises toward the fixing pad. Define the two
+        # windows directly so the rib is integral to the finished frame.
+        cross = near-CROSS_WEB_SLOPE_MM
+        with Sketch("Lower corner window", plane=Plane.XY) as opening:
             Path2D([
                 Start(wall, wall, radius=r),
                 LineTo(WEB_START_MM-rib, wall),
                 LineTo(right-rib, near, radius=r),
                 LineTo(left, near, radius=r),
+                LineTo(wall, cross, radius=r),
+                Close(radius=r),
+            ])
+        body = body - opening.extrude(height)
+        with Sketch("Upper corner window", plane=Plane.XY) as opening:
+            Path2D([
+                Start(wall, cross+rib, radius=r),
+                LineTo(left, near+rib),
                 LineTo(left, far-rib, radius=r),
                 LineTo(wall, far+2-rib, radius=r),
                 Close(radius=r),

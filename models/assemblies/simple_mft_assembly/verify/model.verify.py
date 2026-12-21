@@ -365,7 +365,7 @@ def _check_left_corners(state):
     assert lower.component != upper.component
     for bracket, insert, x, y in ((lower, lower_insert, 34, 118),
                                   (upper, upper_insert, 118, 34)):
-        near(bracket.volume, 103559.93202487352, 0.05)
+        near(bracket.volume, 106452.43163994425, 0.05)
         near(bracket.maximum[2], 0)
         near(insert.volume, 6544.030830062914, 0.05)
         near(insert.maximum[2], -0.2)

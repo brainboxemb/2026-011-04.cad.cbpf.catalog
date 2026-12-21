@@ -30,9 +30,13 @@ def corner(arm=75, long=145, wall=5, foot=6, x=34, y=118, pad=30,
     near, far = y-pad/2, y+pad/2
     outline = [(0,0), (arm,0), (arm,wall), (47,wall), (right,near),
                (right,far), (left,far), (wall,far+2), (wall,long), (0,long)]
-    window = [(wall,wall), (47-rib,wall), (right-rib,near), (left,near),
-              (left,far-rib), (wall,far+2-rib)]
-    stock = prism(outline, (2,3,5,6,7,8), h).cut(prism(window, range(6), h))
+    windows = [
+        [(wall,wall), (47-rib,wall), (right-rib,near), (left,near), (wall,near-8)],
+        [(wall,near-8+rib), (left,near+rib), (left,far-rib), (wall,far+2-rib)],
+    ]
+    stock = prism(outline, (2,3,5,6,7,8), h)
+    for window in windows:
+        stock = stock.cut(prism(window, range(len(window)), h))
     stock = stock.chamfer(0.8, None, flat_edges(stock, h))
 
     wire = (cq.Workplane("XY").moveTo(0,0).lineTo(arm,0).lineTo(arm,-18)

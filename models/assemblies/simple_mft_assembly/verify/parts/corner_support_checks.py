@@ -3,18 +3,18 @@ from math import dist, isclose
 from cad_model_build.snapshot_batch import query
 
 # Independent CadQuery construction: reference/m8_corner_reference.py.
-VOLUME = 103559.93202487352
+VOLUME = 106452.43163994425
 STATES = (
-    ("foot_thickness_mm", 7, 110167.98626724671),
-    ("wall_thickness_mm", 6, 109836.53078749307),
-    ("arm_length_mm", 80, 104916.92927445575),
-    ("long_arm_mm", 150, 104916.93205293613),
-    ("fixing_x_mm", 36, 103966.12610706684),
-    ("fixing_y_mm", 120, 103953.13763213344),
-    ("rib_width_mm", 7, 107258.49246676298),
-    ("rail_bolt_diameter_mm", 9, 103421.48454788097),
-    ("screwdriver_clearance_diameter_mm", 19, 102746.00816032031),
-    ("screw_seat_thickness_mm", 4.5, 103461.07056918109),
+    ("foot_thickness_mm", 7, 113148.5158965314),
+    ("wall_thickness_mm", 6, 112537.62024672198),
+    ("arm_length_mm", 80, 107809.42925624884),
+    ("long_arm_mm", 150, 107809.4316642653),
+    ("fixing_x_mm", 36, 107244.42053884026),
+    ("fixing_y_mm", 120, 106845.63683063147),
+    ("rib_width_mm", 7, 110614.2720268631),
+    ("rail_bolt_diameter_mm", 9, 106313.98382811827),
+    ("screwdriver_clearance_diameter_mm", 19, 105638.50778070604),
+    ("screw_seat_thickness_mm", 4.5, 106353.57011250197),
 )
 
 
@@ -46,6 +46,9 @@ def check_corner(model):
 
     samples = [
         ((20, 54, 34), (0, 0, -1), None),
+        ((12, 90, 34), (0, 0, -1), None),
+        ((12, 102, 34), (0, 0, -1), (12, 102, 33)),
+        ((12, 115, 34), (0, 0, -1), None),
         ((34, 118, -1), (0, 0, 1), None),
         ((41, 118, -1), (0, 0, 1), (41, 118, 28)),
         ((43.2, 118, -1), (0, 0, 1), (43.2, 118, 0.2)),

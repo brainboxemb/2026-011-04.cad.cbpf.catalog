@@ -24,7 +24,7 @@ Replace the 75 mm closed triangular corner brackets with asymmetric open frames 
 | Four rail bores at 12.5 and 62.5 on both arms | Same four axes, same 6 mm rail feet and R18 corner |
 | Identical rotated parts | Mirrored complete body; rear rotated −90° during installation |
 
-The front rail corner datum is (−384.5,−259.5) and the existing insert is (−350.5,−141.5). The rear corner has the mirrored local configuration so the world insert is (−350.5,141.5). The diagonal web reaches the 30 mm square pad from the short arm; a second 6 mm web connects the pad to the long wall. The opening provides access from below to the rail bolt heads. Apply R2 profile rounds, 0.8 mm exposed rim chamfers and 0.4 mm bore-mouth chamfers. Leave the two rail-side mating edges square.
+The front rail corner datum is (−384.5,−259.5) and the existing insert is (−350.5,−141.5). The rear corner has the mirrored local configuration so the world insert is (−350.5,141.5). The diagonal web reaches the 30 mm square pad from the short arm; a second 6 mm web connects the pad to the long wall. Following the maintainer's annotated visual review, add another full-height cross web between the lower side of the M8 pad and the long rail wall. Use the existing 6 mm rib dimension (measured in Y), with the wall end 8 mm lower than the pad end. At nominal dimensions the lower edge runs from (5,95) to (19,103). Round both windows R2 and finish their rims like the original frame. This retains both tool access and two open spaces. Apply R2 profile rounds, 0.8 mm exposed rim chamfers and 0.4 mm bore-mouth chamfers. Leave the two rail-side mating edges square.
 
 ## Requirements and verification
 
@@ -57,4 +57,5 @@ Longer plastic frames change the load path and are not load-rated. Check physica
 ## Open questions
 
 - [ ] Physical fasteners, tool access and strength.
-- [ ] Visual approval and exact CBPF geometry verification.
+- [x] Main corner shape visually approved; extra slanted cross web requested.
+- [ ] Review the added web and complete exact CBPF geometry verification.
