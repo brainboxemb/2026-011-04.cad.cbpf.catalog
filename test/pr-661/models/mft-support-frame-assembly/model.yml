@@ -1,0 +1,276 @@
+status: concept
+maturity: low
+license: CC-BY-NC-SA-4.0
+purpose: [example]
+section: assemblies
+group: mft
+priority: 20
+title: Simple MFT Assembly
+tagline: One-metre MFT with wooden fence and lateral guide stops
+description: >
+  A modular MFT extended to one metre using standard steel mounting rails
+  and printed brackets. Three straight wooden boards attach to the rails.
+  The raised rear fence carries an adjustable stop. Two handed printed
+  T-stops locate the saw guide laterally, while the workpiece sets its height.
+  Actual fit, fastening strength and saw clearance remain to be checked.
+parameters: 1000 × 555 × 18 mm fixed work surface; 800 mm rear board; two 200 mm low boards; editable guide length and workpiece thickness
+stages:
+  - Extend the perforated worktop to one metre
+  - Support the worktop with standard rails and printed brackets
+  - Attach the wooden boards to the existing rails
+  - Fit the sliding stop and two lateral guide stops
+
+variant_groups:
+  - title: Complete MFT
+    variants: [simple-mft-assembly]
+  - title: Work surface
+    variants: [mft-work-surface-assembly, mft-worktop-805, mft-right-extension]
+  - title: Support frame
+    variants: [mft-support-frame-assembly, mft-rail-corner-assembly, mft-support-rail-1000, mft-cross-rail-259-5, mft-rail-corner-bracket, mft-rail-corner-insert, mft-rail-support-bracket, mft-rail-straight-coupler]
+  - title: Wooden fence
+    variants: [mft-fence-assembly, mft-wood-rear-strip, mft-wood-front-strip, mft-fence-stop-assembly, mft-fence-stop, mft-fence-stop-screw, mft-wood-guide-stop-rear, mft-wood-guide-stop-front]
+  - title: Guide and accessories
+    variants: [mft-guide-rail-800, mft-bench-dog-installed]
+
+variants:
+  simple-mft-assembly:
+    title: Simple MFT Complete Assembly
+    parameters: "1000 × 555 × 18 mm fixed MDF; 800 mm guide; editable guide length and workpiece thickness"
+    source_files: [cbpf/mft_work_surface_assembly.py, cbpf/mft_support_frame_assembly.py, cbpf/mft_wood_fence_assembly.py, cbpf/mft_wood_fence_parts.py, cbpf/mft_dimensions.py, cbpf/mft_materials.py, cbpf/mft_right_extension.py, cbpf/mft_rail_straight_coupler.py]
+    extra_views:
+      title: Design details
+      items:
+        - kind: build
+          src: support-rails-top.png
+          alt: Top view of the extended work surface
+          caption: The original MFT and its 195 mm extension form a one-metre surface.
+        - kind: build
+          src: support-corners-underneath.png
+          alt: Underside showing the left corner brackets
+          caption: Printed corner brackets connect the outward-facing steel rails.
+        - kind: build
+          src: left-rail-joint.png
+          alt: Printed support joining the two left rail sections
+          caption: A common foot supports the two left rail sections and keeps the channel clear.
+        - kind: build
+          src: seam-supports-underneath.png
+          alt: Printed supports below the worktop seam
+          caption: Two brackets support the joint between the original top and its extension.
+        - kind: build
+          src: exploded.png
+          alt: Exploded view of the complete assembly
+          caption: The complete assembly, with its individual parts separated for review.
+        - kind: build
+          src: guide-detail.png
+          alt: Guide crossing the lowered rear strip
+          caption: A rounded T-stop locates the guide laterally. Short lips align it to the wood.
+        - kind: build
+          src: front-guide-detail.png
+          alt: Front printed guide stop
+          caption: The guide crosses the front bearing board. See the separate fence assembly for an unobstructed view of the mounting face.
+        - kind: build
+          src: rear-detail.png
+          alt: Rear stop and screw
+          caption: The stop is shown at its rightmost fully supported position.
+  mft-work-surface-assembly:
+    title: MFT Work Surface Assembly
+    tagline: "Perforated worktop and right extension"
+    description: "The two MDF boards form the one-metre work surface. The original dog-hole layout is retained; the joint hardware remains open."
+    parameters: "1000 × 555 × 18 mm; editable board thickness"
+    stages: []
+    source_files: [cbpf/mft_work_surface_assembly.py]
+  mft-support-frame-assembly:
+    title: MFT Support Frame Assembly
+    tagline: "Steel support rails with printed joints and brackets"
+    description: "Two long rails and two left cross rails support the work surface. Printed corner brackets, inserts, coupler and seam supports connect the rails."
+    parameters: "Two 1000 mm rails; two 259.5 mm cross rails; 33 mm installed depth"
+    stages: []
+    source_files: [cbpf/mft_support_frame_assembly.py]
+  mft-rail-corner-bracket:
+    title: MFT Rail Corner Bracket
+    tagline: Closed PETG corner bracket designed for flat printing without supports
+    description: >
+      A printed corner bracket supports two perpendicular steel rails beneath
+      the worktop. The triangular body stiffens the joint and leaves access
+      to the four rail bolts and the worktop screw. Designed for flat PETG
+      printing; slicer settings, fit and strength remain untested.
+    parameters: 75 mm arms; 5 mm walls; 55 mm closed triangular block; 33 mm full-height walls to foot underside; 6 mm under-rail feet; exact R18 lower corner; 4 × Ø8.5 rail holes; 1 × Ø5.5 / Ø10.5 countersunk MFT underside fixing
+    source_files:
+      - cbpf/mft_rail_corner_bracket.py
+    stages:
+      - Form the two arms and supporting feet
+      - Add the triangular reinforcement and fastener passages
+      - Bevel the exposed edges and hole entries
+    extra_views:
+      title: Prototype corner review
+      note: Dimensions other than the existing rail-hole positions are provisional until physical measurement.
+      items:
+        - kind: build
+          src: underside.png
+          alt: Underside view of the MFT rail corner bracket
+          caption: Underside — flat base, driver opening and rail fixing holes
+  mft-rail-corner-insert:
+    title: MFT Rail Corner Insert
+    tagline: Replaceable printable outside-corner filler with two integral clip lips
+    description: >
+      A removable printed insert rounds the exposed corner between the rails.
+      Two clip lips hold it in place, independently of the structural bracket.
+    parameters: R18 outer corner; 26.6 mm body height; v2 inner notch; enlarged clip lips; two upright C-profile lugs; R0.8 lip-root fillets; PETG prototype
+    source_files:
+      - cbpf/mft_rail_corner_insert.py
+    stages:
+      - Form the rounded corner shell
+      - Add the retaining lips and their lead-ins
+    extra_views:
+      title: Insert fit review
+      verified_only: true
+      items:
+        - kind: build
+          src: top.png
+          alt: Top view of the MFT rail corner insert
+          caption: Top — R18 outside corner and source inner notch
+        - kind: build
+          src: underside.png
+          alt: Underside view of the MFT rail corner insert
+          caption: Underside — two independent clip lips
+  mft-rail-support-bracket:
+    title: MFT Rail Support Bracket
+    tagline: Straight PETG support across the MFT worktop seam
+    description: >
+      A symmetric single-rail bracket intended for the two long rails beneath
+      the transition between the two worktop planks. The tapered block includes two M8 fixing holes,
+      a flat 6 mm rail foot and two accessible upward countersunk screw seats, one on either side of the seam.
+      The screw length and plank joint remain open design decisions.
+      The part is designed to print with Z=0 on the bed.
+      Slicer performance and physical load and fit are not yet qualified.
+    parameters: 75 mm length; 35 mm inward support depth; 33 mm installed height; 2 × Ø8.5 rail holes; 2 × Ø5.5 optional upward screw bores
+    source_files:
+      - cbpf/mft_rail_support_bracket.py
+    stages:
+      - Tapered block — one symmetric full-height support
+      - Rail seat — 6 mm under the existing 18 mm rail depth
+      - Bolt access — 45-degree roofs and patterned M8 clearance holes
+      - Worktop fixing — two Ø14 driver entries and continuous countersunk seats
+      - Finishing — 0.8 mm outer and 0.4 mm opening bevels
+    extra_views:
+      title: Prototype review
+      note: The final plank joint and hardware have not been selected.
+      items:
+        - kind: build
+          src: underside.png
+          alt: Underside of the straight MFT support bracket
+          caption: Upward screw and tool access
+  mft-rail-corner-assembly:
+    title: MFT Rail Corner Assembly
+    tagline: Two perpendicular Mounting Rail M8 profiles with structural bracket and replaceable PETG corner insert
+    description: >
+      Two perpendicular steel rails connect through a printed corner bracket.
+      A separate clip-in insert closes the exposed outside corner. The rail
+      channels remain accessible for sliding nuts and accessories.
+    parameters: one shared rail_length_mm input (150 mm nominal); 2 linked rails; 75 mm bracket arms; 6 mm under-rail feet; exact R18 bracket foot corner; separate PETG corner insert; rail holes at 12.5 / 62.5 mm
+    stages:
+      - Position the two rails at 90 degrees
+      - Fit the supporting corner bracket
+      - Clip in the outside corner insert
+    extra_views:
+      title: Corner fit review
+      items:
+        - kind: build
+          src: top.png
+          alt: Top view of two perpendicular M8 rails and corner bracket
+          caption: Top view — bracket remains inside the rail corner
+        - kind: build
+          src: outside.png
+          alt: Outside view of the MFT rail corner assembly
+          caption: Outside view — both C-openings remain accessible
+  mft-right-extension:
+    title: "Right Extension"
+    tagline: "MDF worktop extension"
+    description: "Extends the original perforated worktop to one metre. The plank joint and final hardware remain open."
+    parameters: "195 × 555 × 18 mm nominal envelope"
+    stages: []
+    source_files: [cbpf/mft_right_extension.py]
+  mft-rail-straight-coupler:
+    title: "Rail Straight Coupler"
+    tagline: "Printed joint support for the left rails"
+    description: "Supports both short rail sections from below and leaves their mounting channels accessible. One is required."
+    parameters: "23 × 120 × 33 mm nominal envelope"
+    stages: []
+    source_files: [cbpf/mft_rail_straight_coupler.py]
+  mft-worktop-805:
+    title: "MFT Worktop (805 mm)"
+    tagline: "Original perforated MDF worktop"
+    description: "The 805 mm worktop is the base of the extended MFT."
+    parameters: "805 × 555 × 18 mm nominal envelope"
+    stages: []
+  mft-support-rail-1000:
+    license: null
+    title: "Support Rail (1000 mm)"
+    tagline: "Long steel support rail"
+    description: "Two one-metre rails support the worktop and provide mounting channels."
+    parameters: "27 × 1000 × 18 mm nominal envelope"
+    stages: []
+  mft-cross-rail-259-5:
+    license: null
+    title: "Cross Rail (259.5 mm)"
+    tagline: "Short steel cross rail"
+    description: "Two short rail sections form the left support, joined by the printed straight coupler."
+    parameters: "27 × 259.5 × 18 mm nominal envelope"
+    stages: []
+  mft-guide-rail-800:
+    license: null
+    title: "Guide Rail (800 mm)"
+    tagline: "Purchased aluminium saw guide"
+    description: "The 800 mm guide is represented for assembly layout and clearance review, not manufacture."
+    parameters: "184.2 × 800 × 10.5 mm nominal envelope"
+    stages: []
+  mft-bench-dog-installed:
+    title: "Flex Bench Dog (Installed)"
+    tagline: "Bench dog in its installed state"
+    description: "This model represents the installed shape. Use the free Flex Bench Dog model for printing."
+    parameters: "22 × 22 × 40 mm nominal envelope"
+    stages: []
+  mft-fence-assembly:
+    title: Wooden Fence Assembly
+    parameters: 800 mm rear fence; two 200 mm low boards; 18 mm wood; M8 rail mount
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+    extra_views:
+      title: Guide-stop mounting details (guide removed)
+      items:
+        - kind: build
+          src: front-mount-detail.png
+          alt: Front sideways T-stop attached to the low bearing board
+          caption: Front stop mounting face without the guide rail obscuring the screw pattern.
+        - kind: build
+          src: rear-mount-detail.png
+          alt: Rear sideways T-stop attached to the low bearing board
+          caption: Rear stop mounting face and alignment to the wooden boards.
+  mft-fence-stop-assembly:
+    title: Adjustable Stop Assembly
+    parameters: 40 mm wide saddle; M6 rear clamp screw
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-rear-strip:
+    title: Rear Wooden Fence
+    parameters: 800 x 18 x 65 mm at nominal MDF; three M8 holes and an inner corner clearance recess
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-wood-front-strip:
+    title: Low Wooden Bearing Board
+    parameters: 200 x 18 x 45 mm at nominal MDF; two M8 holes
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-fence-stop:
+    title: Printed Stop Block
+    parameters: 40 mm wide; 18.5 mm slot; 5.2 mm tap pilot
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+  mft-fence-stop-screw:
+    title: M6 Clamp Screw
+    parameters: M6 nominal screw; 22 mm knob; thread core only
+    source_files: [cbpf/mft_wood_fence_parts.py, cbpf/mft_wood_fence_assembly.py]
+    license: null
+  mft-wood-guide-stop-rear:
+    title: Rear Guide Stop
+    parameters: 60 mm sideways T; 8 mm plate; 25 mm projection; three countersunk holes; alignment lips
+    source_files: [cbpf/mft_wood_fence_parts.py]
+  mft-wood-guide-stop-front:
+    title: Front Guide Stop
+    parameters: 60 mm sideways T; 8 mm plate; 25 mm projection; three countersunk holes; alignment lips
+    source_files: [cbpf/mft_wood_fence_parts.py]
