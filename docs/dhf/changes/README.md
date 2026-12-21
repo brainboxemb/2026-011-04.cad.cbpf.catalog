@@ -245,3 +245,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0241](0241-search-indexing.md) | Keep non-production catalog pages out of Google Search |
 | [0242](0242-report-only-work.md) | Run only report checks and avoid redundant DEV Pages renders |
 | [0243](0243-mft-m8-seam-support.md) | Anchor MFT seam supports to existing M8 inserts |
+| [0244](0244-mft-m8-corner-supports.md) | Anchor left MFT corner brackets to existing M8 inserts |
