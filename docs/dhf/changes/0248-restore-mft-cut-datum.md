@@ -18,14 +18,14 @@ Change 0225 displaced the guide by 114.4 mm to achieve a nominal one-metre stop 
 | R1 | Guide X=436.3..620.5 mm | X=321.9..506.1 mm, original nominal edge restored; Y and Z unchanged |
 | R2 | Rear board X=-419.5..380.5 mm | X=-533.9..266.1 mm, retain 800 × 18 × 65 mm and nominal 1000 mm from the right face of a 40 mm stop at the left end |
 | R3 | Low boards X=415.3..615.3 mm | X=300.9..500.9 mm, retain 200 × 18 × 45 mm and guide-stop registration; 5.2 mm nominal edge margin |
-| R4 | Mounting holes and corner relief positioned for previous layout | Rear bolt axes X=-289.5, -133.9, 166.1 mm; low board axes X=330.9, 480.9 mm; corner relief stays at world X=-382.5 mm |
+| R4 | Mounting holes and corner relief positioned for previous layout | Rear bolt axes X=-289.5, -133.9, 166.1 mm; low board axes X=375.9, 480.9 mm; corner relief stays at world X=-382.5 mm |
 | R5 | Guide historical comparison offsets X by 114.4 mm | Compare at original X directly; retain stock height, 36-body inventory, volume limits and five saved edits |
 
 ## Verification
 Check independent world bounds and frame origins in assembly and fence contracts, nominal stop distance and board end margin, all current interference checks and original STEP profiles. Standalone wood parts retain dimensions and volume; holes move but do not change shape. Keep 0.01 mm and 0.05 mm³ limits and all other reference checks. Select existing MFT owner for full TEST candidate; verify affected permanent DEV outputs after merge. Review top and guide details.
 
 ## Scope and risks
-No change to the work surface, support rail lengths, printed supports, guide profile, CBPF pin, or unrelated draft #649. A 131.4 mm left board overhang follows from the existing 800 mm board and requested nominal 1000 mm range. The nominal cut line again crosses both steel support rails below the worktop; this geometry is not proof of safe blade depth or physical workpiece support. The leftmost stop lies outside the board surface. Loaded stiffness and actual cutting clearance require physical assessment. Do not claim a usable one-metre physical capacity merely from the datum distance.
+No change to the work surface, support rail lengths, guide profile or CBPF pin. Combine the pending M8 brackets from #649 (Changes 0243 and 0249); do not merge an assembly still using the obsolete four supports. The low-board bolts avoid the new rail fixing stations at X=328 and 428 mm. The independent bracket reference discrepancies remain open; do not substitute observed volumes or relax limits. A 131.4 mm left board overhang follows from the existing 800 mm board and requested nominal 1000 mm range. The nominal cut line again crosses both steel support rails below the worktop; this geometry is not proof of safe blade depth or physical workpiece support. The leftmost stop lies outside the board surface. Loaded stiffness and actual cutting clearance require physical assessment. Do not claim a usable one-metre physical capacity merely from the datum distance.
 
 ## Rollout
 Implement on an issue branch, qualify the existing MFT targets, publish TEST, review the corrected layout, then integrate through the existing policy. MAIN promotion is separate. A reviewed revert restores the preceding geometry.

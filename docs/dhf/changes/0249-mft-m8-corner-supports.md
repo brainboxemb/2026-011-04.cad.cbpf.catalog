@@ -1,0 +1,63 @@
+# Change 0249 — Anchor the two left MFT corner brackets to the existing inserts
+
+| Field | Value |
+| --- | --- |
+| Status | Approved for prototype implementation; combined MFT correction |
+| Date | 2026-12-21 |
+| Author | ChatGPT, at maintainer request |
+| Decision | Extend the M8 support redesign to both left corners |
+| Issue | [#535](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/535) |
+| Base | `d7c38507a68d542fc9ad6de199e4f1bb4147afa4` (draft #649, Change 0243) |
+| Dependencies | Changes 0237, 0243; CBPF step0159 |
+
+The original draft number 0244 collided with an accepted unrelated change. This request is now 0249; source history remains in PR #649.
+
+## Summary
+
+Replace the 75 mm closed triangular corner brackets with asymmetric open frames reaching the measured left-hand M8 inserts. Retain the steel rail and clip-in corner interfaces. Provide front and rear handed configurations of one component, with the same edge finish as the seam supports.
+
+## Current and intended construction
+
+| Current | Intended |
+| --- | --- |
+| Two 75 mm arms, triangular closed core | Short 75 mm arm, long 145 mm arm, open rib frame |
+| Optional wood screw at (20,20) | Existing M8 insert at (34,118) on front, (118,34) on rear |
+| Ø5.5 countersunk hole | Ø8.5 through bore, Ø18 underside access, flat 5 mm seat |
+| Four rail bores at 12.5 and 62.5 on both arms | Same four axes, same 6 mm rail feet and R18 corner |
+| Identical rotated parts | Mirrored complete body; rear rotated −90° during installation |
+
+The front rail corner datum is (−384.5,−259.5) and the existing insert is (−350.5,−141.5). The rear corner has the mirrored local configuration so the world insert is (−350.5,141.5). The diagonal web reaches the 30 mm square pad from the short arm; a second 6 mm web connects the pad to the long wall. Following the maintainer's annotated visual review, add another full-height cross web between the lower side of the M8 pad and the long rail wall. Use the existing 6 mm rib dimension (measured in Y), with the wall end 8 mm lower than the pad end. At nominal dimensions the lower edge runs from (5,95) to (19,103). Round both windows R2 and finish their rims like the original frame. This retains both tool access and two open spaces. Apply R2 profile rounds, 0.8 mm exposed rim chamfers and 0.4 mm bore-mouth chamfers. Leave the two rail-side mating edges square.
+
+## Requirements and verification
+
+| ID | Requirement and independent check |
+| --- | --- |
+| R1 | Both installed M8 axes match measured insert centers within 0.01 mm. Verify local bores and installed transforms. |
+| R2 | Retain four Ø8.5 rail axes, 12.5/62.5 stations, 5 mm walls, 6 mm feet and 33 mm installed height. Preserve original rail/insert reference checks. |
+| R3 | One closed PETG body with open frame; front bounds (−18,−18,0)..(75,145,33), rear swapped X/Y. Independent CadQuery construction and edit volumes at existing limits. |
+| R4 | Ø18 access, Ø8.5 shaft, flat 5 mm seat; verify access and chamfer dimensions using geometry and rays. |
+| R5 | Build both standalone variants, corner assembly, support frame and complete assembly. Preserve all unchanged parts, complete interference checks, material, parameter edit and reopen evidence. |
+| R6 | The standalone corner assembly uses linked 150 mm rails; exercise 145,175,150 mm lengths. The former 85 mm short-stock case cannot support the new 145 mm arm. Preserve rail opening verification and edited reopen at 145 mm; zero-count suppression remains covered in the rail owner's independent tests. |
+| R7 | Keep the prior bracket and STEP reference immutable. Document intentional geometry difference rather than requiring identical old bounds. |
+
+## Out of scope
+
+Steel rail, corner insert, coupler, worktop, fence and guide redesign; physical load rating; additional drilling. No CI changes.
+
+## Rollout
+
+1. Reserve this request on the existing draft MFT branch.
+2. Implement the front and mirrored rear model with the pinned public Path2D, chamfer, revolve and mirror operations.
+3. Independently construct and measure the reference; update the affected contracts and consumer placements.
+4. Verify the changed targets, retaining Change 0243 checks and resolving its outstanding parameter edit failure before merge.
+5. Present the finished TEST geometry for visual approval.
+
+## Risks and rollback
+
+Longer plastic frames change the load path and are not load-rated. Check physical rail bolt tools, screw length, washer fit, printed strength and creep. The original source remains on DEV until review and all required checks pass.
+
+## Open questions
+
+- [ ] Physical fasteners, tool access and strength.
+- [x] Main corner shape visually approved; extra slanted cross web requested.
+- [ ] Review the added web and complete exact CBPF geometry verification.

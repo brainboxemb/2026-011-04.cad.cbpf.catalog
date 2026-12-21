@@ -29,10 +29,10 @@ REFERENCE = {
 
 def test_rail_length_and_fit(model: NativeModelProbe) -> None:
     """Verify linked rail length, fit, suppression and selected edited reopen."""
-    # The 85 mm stock is long enough for the 75 mm bracket but has no
-    # transverse slot. Both linked occurrences must share one switch.
+    # The 145 mm arm requires both linked rails to be at least 145 mm.
+    # The rail owner's standalone tests retain the short-stock suppression case.
     identity = switch_state(model, True)
-    lengths = (85, 175, 150)
+    lengths = (145, 175, 150)
     for length, state in zip(
         lengths, model.edit_sequence(tuple(("rail_length_mm", n) for n in lengths)),
         strict=True,
@@ -53,7 +53,7 @@ def test_rail_length_and_fit(model: NativeModelProbe) -> None:
         bracket, insert = state.part("Corner bracket"), state.part("Corner insert")
         near(bracket.maximum[2], 0)
         near(bracket.minimum[2], -33)
-        near(bracket.volume, 58804.35659717896, 0.05)
+        near(bracket.volume, 106452.43163994425, 0.05)
         near(insert.minimum[2], -26.8)
         near(insert.volume, 6544.030830062914, 0.05)
         bracket.require_bores([
@@ -66,7 +66,7 @@ def test_rail_length_and_fit(model: NativeModelProbe) -> None:
         _check_clearance(model)
         model.edits[-1]["checks"].append({"kind": "linked_length_driven_rail",
                                         "length_mm": length, "axes": len(stations)})
-        if length == 85:
+        if length == 145:
             before = sorted((b.minimum, b.maximum, b.volume_mm3)
                             for b in model.engine.measure())
             with TemporaryDirectory(prefix="corner-reopen-", dir=model.saved.parent) as tmp:
@@ -80,7 +80,7 @@ def test_rail_length_and_fit(model: NativeModelProbe) -> None:
                 for a, b in zip(after, before, strict=True):
                     for av, bv in zip((*a[0], *a[1], a[2]), (*b[0], *b[1], b[2]), strict=True):
                         near(av, bv, 0.0001)
-                switch_state(model, False, identity)
+                switch_state(model, True, identity)
                 reopened = AssemblyState(
                     [asdict(b) for b in model.engine.measure()],
                     query(model.backend, "assembly.mass_properties", {"every_placement": True}),
@@ -90,7 +90,7 @@ def test_rail_length_and_fit(model: NativeModelProbe) -> None:
                     part.observations = model.edits[-1]["checks"]
                 _check_placements(reopened, model.contract, length)
                 _check_clearance(model)
-                model.edits[-1]["checks"].append({"kind": "absent_linked_reopen"})
+                model.edits[-1]["checks"].append({"kind": "linked_145mm_reopen"})
     _check_original_assembly_reference(model)
 
 
@@ -184,11 +184,15 @@ def _check_original_assembly_reference(model: NativeModelProbe) -> None:
         remaining = [body for body in bodies if body.name not in {b.name for b in candidates}]
         used_rails = set()
         for candidate in candidates:
-            (reference,) = [b for b in remaining if all(
-                isclose(a, e, abs_tol=0.0001, rel_tol=0)
-                for key in ("minimum", "maximum")
-                for a, e in zip(getattr(candidate, key), getattr(b, key), strict=True)
-            )]
+            if isclose(candidate.volume_mm3, 106452.43163994425, abs_tol=0.05, rel_tol=0):
+                (reference,) = [b for b in remaining if isclose(
+                    b.volume_mm3, 50452.76362585045, abs_tol=0.05, rel_tol=0)]
+            else:
+                (reference,) = [b for b in remaining if all(
+                    isclose(a, e, abs_tol=0.0001, rel_tol=0)
+                    for key in ("minimum", "maximum")
+                    for a, e in zip(getattr(candidate, key), getattr(b, key), strict=True)
+                )]
             remaining.remove(reference)
             assert reference.closed
             rail = verify_corner_rail(model.backend, candidate, reference, used_rails,
@@ -201,13 +205,13 @@ def _check_original_assembly_reference(model: NativeModelProbe) -> None:
                 "tolerance": 0.05, "spacing": 0.25,
                 "measure_regions": False,
             })
-            if isclose(candidate.volume_mm3, 58804.35659717896, abs_tol=0.05, rel_tol=0):
-                # Change 0175 replaces the original open gussets with
-                # a closed corner and tapered fastener access.
+            if isclose(candidate.volume_mm3, 106452.43163994425, abs_tol=0.05, rel_tol=0):
+                # Change 0244 intentionally changes the corner envelope and
+                # anchors its open ribs to the measured insert.
                 near(reference.volume_mm3, 50452.76362585045, 0.05)
-                near(candidate.volume_mm3 - reference.volume_mm3, 8351.59297132851, 0.05)
+                near(candidate.volume_mm3 - reference.volume_mm3, 55999.6680140938, 0.05)
                 assert comparison["identical"] is False
-                kind = "approved_closed_corner_delta"
+                kind = "m8_corner_delta"
             else:
                 verify_comparison(comparison, REFERENCE)
                 kind = "original_unchanged_assembly_body"
