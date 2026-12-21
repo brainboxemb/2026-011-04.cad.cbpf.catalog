@@ -84,8 +84,11 @@ def reference_hole(base_depth_mm, *, x_mm, z_mm):
     #            |   \\
     #            |    | bore radius
     # rear face  |----+
-    plane = Plane.XY.move(x=x_mm, y=-base_depth_mm, z=z_mm)
-    with Sketch("Reference hole section", plane=plane) as section:
+    with Sketch(
+        "Reference hole section",
+        plane=Plane.XY,
+        origin=(x_mm, -base_depth_mm, z_mm),
+    ) as section:
         Path2D([
             Start(0, 0),
             Right(radius_mm),
