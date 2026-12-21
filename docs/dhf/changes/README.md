@@ -244,3 +244,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0240](0240-wood-leddisplay-basic-default.md) | Generate one default Wood LED Display variant per cabinet |
 | [0241](0241-search-indexing.md) | Keep non-production catalog pages out of Google Search |
 | [0242](0242-report-only-work.md) | Run only report checks and avoid redundant DEV Pages renders |
+| [0244](0244-direct-sketch-frames.md) | Position sketches without unnecessary construction planes |
