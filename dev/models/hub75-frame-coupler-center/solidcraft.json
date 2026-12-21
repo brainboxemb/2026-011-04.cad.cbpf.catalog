@@ -596,10 +596,10 @@
       }
     },
     {
-      "command": "construct.plane.offset",
+      "command": "sketch.create",
       "params": {
-        "name": "ConstructionPlane1",
-        "base": {
+        "name": "Mounting seat section",
+        "plane": {
           "origin": [
             "(-1 * screw_x_mm)",
             "(-base_depth_mm)",
@@ -616,14 +616,7 @@
             0
           ]
         },
-        "offset": 0
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Mounting seat section",
-        "plane": 13
+        "frame": "component"
       }
     },
     {
@@ -673,7 +666,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 14,
+        "sketch": 13,
         "axis": {
           "origin": [
             "(-1 * screw_x_mm)",
@@ -691,30 +684,6 @@
         "targets": [
           "Center"
         ]
-      }
-    },
-    {
-      "command": "construct.plane.offset",
-      "params": {
-        "name": "ConstructionPlane2",
-        "base": {
-          "origin": [
-            "(1 * screw_x_mm)",
-            "(-base_depth_mm)",
-            0.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "offset": 0
       }
     },
     {
@@ -730,7 +699,24 @@
       "command": "sketch.create",
       "params": {
         "name": "Mounting seat section (2)",
-        "plane": 16
+        "plane": {
+          "origin": [
+            "(1 * screw_x_mm)",
+            "(-base_depth_mm)",
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
       }
     },
     {
@@ -780,7 +766,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 17,
+        "sketch": 15,
         "axis": {
           "origin": [
             "(1 * screw_x_mm)",
@@ -801,10 +787,10 @@
       }
     },
     {
-      "command": "construct.plane.offset",
+      "command": "sketch.create",
       "params": {
-        "name": "ConstructionPlane3",
-        "base": {
+        "name": "Stepped locator section",
+        "plane": {
           "origin": [
             "(-1 * screw_x_mm)",
             0.0,
@@ -821,14 +807,7 @@
             0
           ]
         },
-        "offset": 0
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Stepped locator section",
-        "plane": 19
+        "frame": "component"
       }
     },
     {
@@ -870,7 +849,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 20,
+        "sketch": 17,
         "axis": {
           "origin": [
             "(-1 * screw_x_mm)",
@@ -891,10 +870,19 @@
       }
     },
     {
-      "command": "construct.plane.offset",
+      "command": "document.inspect",
       "params": {
-        "name": "ConstructionPlane4",
-        "base": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Stepped locator section (2)",
+        "plane": {
           "origin": [
             "(1 * screw_x_mm)",
             0.0,
@@ -911,23 +899,7 @@
             0
           ]
         },
-        "offset": 0
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Stepped locator section (2)",
-        "plane": 22
+        "frame": "component"
       }
     },
     {
@@ -969,7 +941,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 23,
+        "sketch": 19,
         "axis": {
           "origin": [
             "(1 * screw_x_mm)",
@@ -1034,7 +1006,7 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 25
+        "sketch": 21
       }
     },
     {
@@ -1082,7 +1054,7 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 26
+        "sketch": 22
       }
     },
     {
@@ -1090,10 +1062,10 @@
       "params": {
         "sections": [
           {
-            "sketch": 25
+            "sketch": 21
           },
           {
-            "sketch": 26
+            "sketch": 22
           }
         ],
         "operation": "join",

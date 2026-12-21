@@ -575,10 +575,10 @@
       }
     },
     {
-      "command": "construct.plane.offset",
+      "command": "sketch.create",
       "params": {
-        "name": "ConstructionPlane1",
-        "base": {
+        "name": "Mounting seat section",
+        "plane": {
           "origin": [
             "screw_x_mm",
             "(-base_depth_mm)",
@@ -595,14 +595,7 @@
             0
           ]
         },
-        "offset": 0
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Mounting seat section",
-        "plane": 14
+        "frame": "component"
       }
     },
     {
@@ -652,7 +645,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 15,
+        "sketch": 14,
         "axis": {
           "origin": [
             "screw_x_mm",
@@ -673,10 +666,10 @@
       }
     },
     {
-      "command": "construct.plane.offset",
+      "command": "sketch.create",
       "params": {
-        "name": "ConstructionPlane2",
-        "base": {
+        "name": "Stepped locator section",
+        "plane": {
           "origin": [
             "screw_x_mm",
             -0.05,
@@ -693,14 +686,7 @@
             0
           ]
         },
-        "offset": 0
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Stepped locator section",
-        "plane": 17
+        "frame": "component"
       }
     },
     {
@@ -742,7 +728,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 18,
+        "sketch": 16,
         "axis": {
           "origin": [
             "screw_x_mm",
@@ -900,7 +886,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 23,
+        "sketch": 21,
         "direction": "positive",
         "operation": "new",
         "distance": 18.7
