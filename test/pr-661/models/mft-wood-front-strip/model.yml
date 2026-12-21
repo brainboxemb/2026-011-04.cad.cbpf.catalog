@@ -26,7 +26,7 @@ variant_groups:
   - title: Work surface
     variants: [mft-work-surface-assembly, mft-worktop-805, mft-right-extension]
   - title: Support frame
-    variants: [mft-support-frame-assembly, mft-rail-corner-assembly, mft-support-rail-1000, mft-cross-rail-259-5, mft-rail-corner-bracket, mft-rail-corner-insert, mft-rail-support-bracket, mft-rail-straight-coupler]
+    variants: [mft-support-frame-assembly, mft-rail-corner-assembly, mft-support-rail-1000, mft-cross-rail-259-5, mft-rail-corner-bracket, mft-rail-corner-bracket-rear, mft-rail-corner-insert, mft-rail-support-bracket, mft-rail-support-bracket-rear, mft-rail-straight-coupler]
   - title: Wooden fence
     variants: [mft-fence-assembly, mft-wood-rear-strip, mft-wood-front-strip, mft-fence-stop-assembly, mft-fence-stop, mft-fence-stop-screw, mft-wood-guide-stop-rear, mft-wood-guide-stop-front]
   - title: Guide and accessories
@@ -87,28 +87,51 @@ variants:
     stages: []
     source_files: [cbpf/mft_support_frame_assembly.py]
   mft-rail-corner-bracket:
-    title: MFT Rail Corner Bracket
-    tagline: Closed PETG corner bracket designed for flat printing without supports
+    title: MFT Rail Corner Bracket — Front
+    tagline: Open PETG corner support with M8 insert fixing
     description: >
-      A printed corner bracket supports two perpendicular steel rails beneath
-      the worktop. The triangular body stiffens the joint and leaves access
-      to the four rail bolts and the worktop screw. Designed for flat PETG
-      printing; slicer settings, fit and strength remain untested.
-    parameters: 75 mm arms; 5 mm walls; 55 mm closed triangular block; 33 mm full-height walls to foot underside; 6 mm under-rail feet; exact R18 lower corner; 4 × Ø8.5 rail holes; 1 × Ø5.5 / Ø10.5 countersunk MFT underside fixing
-    source_files:
-      - cbpf/mft_rail_corner_bracket.py
+      Front handed support for two perpendicular rails. An elongated cross-rail
+      arm and open ribs reach the existing M8 insert; a second slanted web
+      supports the fixing pad directly from the side wall. Retains the R18 rail seat,
+      four rail bores and a flat upward fixing seat. R2 profile rounds, 0.8 mm
+      exposed rim bevels and 0.4 mm bore entries. Physical fit and strength remain open.
+    parameters: 75 and 145 mm arms; 5 mm wall; 6 mm foot; 33 mm high; Ø8.5 M8 clearance; Ø18 access
+    source_files: [cbpf/mft_rail_corner_bracket.py]
     stages:
-      - Form the two arms and supporting feet
-      - Add the triangular reinforcement and fastener passages
-      - Bevel the exposed edges and hole entries
+      - Open corner frame with fixing pad
+      - Two perpendicular rail seats
+      - Four rail bores and M8 fixing seat
+      - Rounded corners and bevelled exposed rims
     extra_views:
       title: Prototype corner review
-      note: Dimensions other than the existing rail-hole positions are provisional until physical measurement.
       items:
         - kind: build
           src: underside.png
-          alt: Underside view of the MFT rail corner bracket
-          caption: Underside — flat base, driver opening and rail fixing holes
+          alt: Underside of the open MFT corner support
+          caption: Open ribs and upward bolt access
+  mft-rail-corner-bracket-rear:
+    title: MFT Rail Corner Bracket — Rear
+    tagline: Open PETG corner support with M8 insert fixing
+    description: >
+      Rear handed support for two perpendicular rails. An elongated cross-rail
+      arm and open ribs reach the existing M8 insert; a second slanted web
+      supports the fixing pad directly from the side wall. Retains the R18 rail seat,
+      four rail bores and a flat upward fixing seat. R2 profile rounds, 0.8 mm
+      exposed rim bevels and 0.4 mm bore entries. Physical fit and strength remain open.
+    parameters: 75 and 145 mm arms; 5 mm wall; 6 mm foot; 33 mm high; Ø8.5 M8 clearance; Ø18 access
+    source_files: [cbpf/mft_rail_corner_bracket.py]
+    stages:
+      - Open corner frame with fixing pad
+      - Two perpendicular rail seats
+      - Four rail bores and M8 fixing seat
+      - Rounded corners and bevelled exposed rims
+    extra_views:
+      title: Prototype corner review
+      items:
+        - kind: build
+          src: underside.png
+          alt: Underside of the open MFT corner support
+          caption: Open ribs and upward bolt access
   mft-rail-corner-insert:
     title: MFT Rail Corner Insert
     tagline: Replaceable printable outside-corner filler with two integral clip lips
@@ -134,32 +157,51 @@ variants:
           alt: Underside view of the MFT rail corner insert
           caption: Underside — two independent clip lips
   mft-rail-support-bracket:
-    title: MFT Rail Support Bracket
-    tagline: Straight PETG support across the MFT worktop seam
+    title: MFT Rail Support Bracket — Front
+    tagline: Ribbed PETG support anchored to the existing M8 insert
     description: >
-      A symmetric single-rail bracket intended for the two long rails beneath
-      the transition between the two worktop planks. The tapered block includes two M8 fixing holes,
-      a flat 6 mm rail foot and two accessible upward countersunk screw seats, one on either side of the seam.
-      The screw length and plank joint remain open design decisions.
-      The part is designed to print with Z=0 on the bed.
-      Slicer performance and physical load and fit are not yet qualified.
-    parameters: 75 mm length; 35 mm inward support depth; 33 mm installed height; 2 × Ø8.5 rail holes; 2 × Ø5.5 optional upward screw bores
-    source_files:
-      - cbpf/mft_rail_support_bracket.py
+      Front handed support spanning the worktop seam, with two open-frame webs
+      reaching the measured M8 insert 118 mm inboard of the steel rail.
+      Two M8 rail clearances and a flat upward fixing seat leave access from below.
+      R2 corner rounds, 0.8 mm rim bevels and 0.4 mm bore entry bevels finish the frame.
+      Washer and driver fit, printability and load behaviour remain open.
+    parameters: 125 mm along rail; 133 mm inward; 33 mm high; Ø8.5 M8 clearance; Ø18 access pocket
+    source_files: [cbpf/mft_rail_support_bracket.py]
     stages:
-      - Tapered block — one symmetric full-height support
-      - Rail seat — 6 mm under the existing 18 mm rail depth
-      - Bolt access — 45-degree roofs and patterned M8 clearance holes
-      - Worktop fixing — two Ø14 driver entries and continuous countersunk seats
-      - Finishing — 0.8 mm outer and 0.4 mm opening bevels
+      - Open web frame and fixing pad
+      - Six millimetre rail foot
+      - Two rail bores and one upward M8 fixing seat
+      - Rounded corners and bevelled exposed rims
     extra_views:
       title: Prototype review
-      note: The final plank joint and hardware have not been selected.
       items:
         - kind: build
           src: underside.png
-          alt: Underside of the straight MFT support bracket
-          caption: Upward screw and tool access
+          alt: Underside showing the flat M8 seat and open rib frame
+          caption: M8 bolt and tool access from below
+  mft-rail-support-bracket-rear:
+    title: MFT Rail Support Bracket — Rear
+    tagline: Ribbed PETG support anchored to the existing M8 insert
+    description: >
+      Rear handed support spanning the worktop seam, with two open-frame webs
+      reaching the measured M8 insert 118 mm inboard of the steel rail.
+      Two M8 rail clearances and a flat upward fixing seat leave access from below.
+      R2 corner rounds, 0.8 mm rim bevels and 0.4 mm bore entry bevels finish the frame.
+      Washer and driver fit, printability and load behaviour remain open.
+    parameters: 125 mm along rail; 133 mm inward; 33 mm high; Ø8.5 M8 clearance; Ø18 access pocket
+    source_files: [cbpf/mft_rail_support_bracket.py]
+    stages:
+      - Open web frame and fixing pad
+      - Six millimetre rail foot
+      - Two rail bores and one upward M8 fixing seat
+      - Rounded corners and bevelled exposed rims
+    extra_views:
+      title: Prototype review
+      items:
+        - kind: build
+          src: underside.png
+          alt: Underside showing the flat M8 seat and open rib frame
+          caption: M8 bolt and tool access from below
   mft-rail-corner-assembly:
     title: MFT Rail Corner Assembly
     tagline: Two perpendicular Mounting Rail M8 profiles with structural bracket and replaceable PETG corner insert
@@ -167,7 +209,7 @@ variants:
       Two perpendicular steel rails connect through a printed corner bracket.
       A separate clip-in insert closes the exposed outside corner. The rail
       channels remain accessible for sliding nuts and accessories.
-    parameters: one shared rail_length_mm input (150 mm nominal); 2 linked rails; 75 mm bracket arms; 6 mm under-rail feet; exact R18 bracket foot corner; separate PETG corner insert; rail holes at 12.5 / 62.5 mm
+    parameters: one shared rail_length_mm input (150 mm nominal); 2 linked rails; 75 and 145 mm bracket arms; 6 mm under-rail feet; exact R18 bracket foot corner; separate PETG corner insert; rail holes at 12.5 / 62.5 mm
     stages:
       - Position the two rails at 90 degrees
       - Fit the supporting corner bracket
