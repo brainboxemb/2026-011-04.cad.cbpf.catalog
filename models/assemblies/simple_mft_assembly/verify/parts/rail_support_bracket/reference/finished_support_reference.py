@@ -26,16 +26,23 @@ def flat_edges(body, z, exclude_y=None):
 
 
 def support(length=125, wall=5, foot=6, rail_bore=8.5, first=12.5,
-            x=35, y=118, pad=30, rib=6, bore=8.5, driver=18, seat=5):
+            x=35, y=118, pad=30, rib=6, bore=8.5, driver=18, seat=5, rear=False):
     height = 27+foot
     left, right = x-pad/2, x+pad/2
     near, far = y-pad/2, y+pad/2
-    outer = [(0,0), (length,0), (length,wall), (length-20,wall),
-             (right,near), (right,far), (left,far), (left,near),
-             (20,wall), (0,wall)]
-    inner = [(20+rib,wall), (length-20-rib,wall),
+    root_left = 20 if rear else left
+    root_right = right if rear else length-20
+    if rear:
+        outer = [(0,0), (length,0), (length,wall), (root_right,wall),
+                 (right,far), (left,far), (left,near), (root_left,wall), (0,wall)]
+        rounds = (2,3,4,5,7,8)
+    else:
+        outer = [(0,0), (length,0), (length,wall), (root_right,wall),
+                 (right,near), (right,far), (left,far), (root_left,wall), (0,wall)]
+        rounds = (2,3,5,6,7,8)
+    inner = [(root_left+rib,wall), (root_right-rib,wall),
              (right-rib,near), (left+rib,near)]
-    frame = prism(outer, (2,3,5,6,8,9), height).cut(prism(inner, range(4), height))
+    frame = prism(outer, rounds, height).cut(prism(inner, range(4), height))
     frame = frame.chamfer(BEVEL, None, flat_edges(frame, height))
     base = prism([(0,0), (length,0), (length,-18), (0,-18)], (2,3), foot)
     base = base.chamfer(BEVEL, None, flat_edges(base, foot, 0))
@@ -65,5 +72,5 @@ if __name__ == "__main__":
     for x in (35,90):
         for p in ({}, {"foot":7}, {"wall":6}, {"y":121}, {"x":x+2},
                   {"rib":7}, {"length":130}, {"rail_bore":9}, {"driver":19}):
-            args = {"x":x, **p}
+            args = {"x":x, "rear":x == 90, **p}
             print(args, support(**args).Volume(), flush=True)

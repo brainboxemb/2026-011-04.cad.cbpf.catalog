@@ -1,5 +1,7 @@
 """Open M8 worktop support; local Z=0 is the print-bed datum."""
 
+from enum import Enum
+
 from cbpf import *
 from mounting_rail_m8 import (
     PROFILE_WIDTH_MM as RAIL_HEIGHT_MM,
@@ -10,6 +12,11 @@ RIB_START_MM = 20
 CORNER_RADIUS_MM = 2
 EDGE_CHAMFER_MM = 0.8
 ENTRY_CHAMFER_MM = 0.4
+
+
+class SupportSide(Enum):
+    FRONT = "front"
+    REAR = "rear"
 
 
 @component
@@ -28,6 +35,7 @@ class MFTRailSupportBracket:
     mft_screw_diameter_mm = 8.5
     screwdriver_clearance_diameter_mm = 18
     screw_seat_thickness_mm = 5
+    side = SupportSide.FRONT
 
     def build(self):
         height = RAIL_HEIGHT_MM + self.foot_thickness_mm
@@ -45,19 +53,33 @@ class MFTRailSupportBracket:
         right = self.fixing_x_mm + half(pad)
         near = self.fixing_y_mm - half(pad)
         far = self.fixing_y_mm + half(pad)
-        rib_left = RIB_START_MM
-        rib_right = length - RIB_START_MM
+        rear = self.side is SupportSide.REAR
+        rib_left = RIB_START_MM if rear else left
+        rib_right = right if rear else length - RIB_START_MM
         rib = self.rib_width_mm
 
         # The rail wall lies on Y=0. The webs leave both end bolt paths clear.
+        # The pad-side straight rib has one continuous edge, including
+        # after a saved fixing-position edit.
         with Sketch("Rail wall and M8 pad outline", plane=Plane.XY) as outline:
+            right_edge = (
+                [LineTo(right, far, radius=CORNER_RADIUS_MM)]
+                if rear else [
+                    LineTo(right, near, radius=CORNER_RADIUS_MM),
+                    LineTo(right, far),
+                ]
+            )
+            left_edge = (
+                [LineTo(left, near, radius=CORNER_RADIUS_MM),
+                 LineTo(rib_left, wall)]
+                if rear else [LineTo(rib_left, wall, radius=CORNER_RADIUS_MM)]
+            )
             Path2D([
                 Start(0, 0), Right(length), Up(wall),
                 LineTo(rib_right, wall, radius=CORNER_RADIUS_MM),
-                LineTo(right, near, radius=CORNER_RADIUS_MM),
-                LineTo(right, far), Left(pad, radius=CORNER_RADIUS_MM),
-                LineTo(left, near, radius=CORNER_RADIUS_MM),
-                LineTo(rib_left, wall),
+                *right_edge,
+                Left(pad, radius=CORNER_RADIUS_MM),
+                *left_edge,
                 LineTo(0, wall, radius=CORNER_RADIUS_MM),
                 Close(radius=CORNER_RADIUS_MM),
             ])
