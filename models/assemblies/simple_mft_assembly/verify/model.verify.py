@@ -356,27 +356,31 @@ def _check_support_rails(state):
 
 
 def _check_left_corners(state):
-    """Check the identical corner interfaces and their standard bolt stations."""
+    """Check the handed corners, unchanged inserts and all four rail axes."""
     lower_insert = state.part("Lower left insert")
     upper_insert = state.part("Upper left insert")
     assert lower_insert.component == upper_insert.component
-    assert state.part("Lower left bracket").component == state.part("Upper left bracket").component
-    for side, positions in (("Lower", (12.5, 62.5)), ("Upper", (12.5, 62.5))):
-        bracket = state.part(f"{side} left bracket")
-        insert = state.part(f"{side} left insert")
-        near(bracket.volume, 58804.35659717896, 0.05)
+    lower = state.part("Lower left bracket")
+    upper = state.part("Upper left bracket")
+    assert lower.component != upper.component
+    for bracket, insert, x, y in ((lower, lower_insert, 34, 118),
+                                  (upper, upper_insert, 118, 34)):
+        near(bracket.volume, 103559.93202487352, 0.05)
         near(bracket.maximum[2], 0)
         near(insert.volume, 6544.030830062914, 0.05)
         near(insert.maximum[2], -0.2)
         bracket.require_bores([
             *({"axis": "y", "point_mm": [p, 0, 19.5], "radius_mm": 4.25}
-              for p in positions),
+              for p in (12.5, 62.5)),
             *({"axis": "x", "point_mm": [0, p, 19.5], "radius_mm": 4.25}
               for p in (12.5, 62.5)),
-            {"axis": "z", "point_mm": [20, 20, 0], "radius_mm": 7},
-            {"axis": "z", "point_mm": [20, 20, 33], "radius_mm": 2.75},
+            {"axis": "z", "point_mm": [x, y, 0], "radius_mm": 9},
+            {"axis": "z", "point_mm": [x, y, 33], "radius_mm": 4.25},
         ])
-    # Both rail patterns start at their respective outside corners.
+    near(lower.origin[0]+34, -350.5)
+    near(lower.origin[1]+118, -141.5)
+    near(upper.origin[0]+34, -350.5)
+    near(upper.origin[1]-118, 141.5)
 
 
 def _check_seam_supports(state):

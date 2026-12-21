@@ -1,211 +1,153 @@
-"""Printable MFT rail corner bracket; support-foot underside at local Z=0."""
+"""Handed open-frame corner support anchored to the measured M8 insert."""
+from enum import Enum
 
 from cbpf import *
+import mft_dimensions as d
 
-# The installed rail turns its local X vertical and its local Z horizontal.
-from mounting_rail_m8 import (
-    PROFILE_WIDTH_MM as RAIL_HEIGHT_MM,
-    PROFILE_HEIGHT_MM as RAIL_DEPTH_MM,
-)
-
-
-BOLT_ACCESS_HALF_MM = 7
-BOLT_ACCESS_SHOULDER_MM = 3
-OUTER_CHAMFER_MM = 0.8
+CORNER_RADIUS_MM = 2
+EDGE_CHAMFER_MM = 0.8
 ENTRY_CHAMFER_MM = 0.4
+WEB_START_MM = 47
+
+
+class CornerSide(Enum):
+    FRONT = "front"
+    REAR = "rear"
 
 
 @component
 class MFTRailCornerBracket:
-    """Support and fasten two perpendicular M8 rails beneath a worktop."""
+    """Two perpendicular rail seats and an open frame reaching the M8 pad."""
 
     arm_length_mm = 75
+    long_arm_mm = 145
     wall_thickness_mm = 5
-    corner_leg_mm = 55
-    screw_seat_thickness_mm = 5
     foot_thickness_mm = 6
-
     rail_bolt_diameter_mm = 8.5
     rail_hole_first_mm = 12.5
     rail_hole_second_mm = 62.5
-
-    # Optional independent X-arm centres for a cut-to-length rail end.
-    rail_hole_first_x_mm = None
-    rail_hole_second_x_mm = None
-
-    mft_screw_diameter_mm = 5.5
-    mft_screw_head_diameter_mm = 10.5
-    screwdriver_clearance_diameter_mm = 14
-    mft_screw_x_mm = 20
-    mft_screw_y_mm = 20
+    fixing_x_mm = 34
+    fixing_y_mm = 118
+    pad_width_mm = 30
+    rib_width_mm = 6
+    mft_screw_diameter_mm = 8.5
+    screwdriver_clearance_diameter_mm = 18
+    screw_seat_thickness_mm = 5
+    side = CornerSide.FRONT
 
     def build(self):
-        """Finish the stock before drilling and opening the tool passages."""
-        arm_height_mm = RAIL_HEIGHT_MM + self.foot_thickness_mm
-        body = self._corner_stock(arm_height_mm) + self._support_foot()
-        # One uninterrupted bottom face before the holes are cut. This
-        # edge break also keeps first-layer expansion off the outer rim.
-        body = body.chamfer(OUTER_CHAMFER_MM, edges=Edges.from_faces(Faces.BOTTOM))
-        body = self._bolt_access(body)
+        height = d.PROFILE_WIDTH_MM + self.foot_thickness_mm
+        body = self._open_frame(height) + self._foot()
+        body = body.chamfer(EDGE_CHAMFER_MM, edges=Edges.from_faces(Faces.BOTTOM))
         body = self._rail_holes(body)
-        return self._worktop_screw_access(body, arm_height_mm)
+        body = self._worktop_fixing(body, height)
+        if self.side is CornerSide.REAR:
+            # Swap X and Y; retain the original installed -90 degree rotation.
+            body = body.mirror(Plane.XZ.rotate(z=45))
+        return body
 
-    def _corner_stock(self, arm_height_mm):
-        """Extrude the two fixing arms and the triangular core as one outline."""
-        arm = self.arm_length_mm
+    def _open_frame(self, height):
+        """One rounded outside outline and a large through window."""
         wall = self.wall_thickness_mm
-        shoulder = self.corner_leg_mm - wall
-
-        # Y
-        # ^  ┌──┐
-        # |  │  │
-        # |  │  ╲  diagonal: X + Y = corner_leg_mm
-        # |  │    ╲__________
-        # |  └───────────────┘ -> X
-        #    (0,0)         arm
-        with Sketch("Closed corner stock", plane=Plane.XY) as sketch:
-            Path2D([
-                Start(0, 0),
-                Right(arm, name="rail_x"),
-                Up(wall, name="end_x"),
-                Left(arm - shoulder, name="inside_x"),
-                LineTo(wall, shoulder, name="diagonal"),
-                Up(arm - shoulder, name="inside_y"),
-                Left(wall, name="end_y"),
-                Close(name="rail_y"),
-            ])
-        stock = sketch.extrude(arm_height_mm)
-        # Bevel the worktop perimeter and four arm-end edges. Leave
-        # the inside rail corner and diagonal shoulder junctions sharp.
-        return stock.chamfer(
-            OUTER_CHAMFER_MM,
-            edges=(Edges.from_faces(Faces.TOP)
-                   + Edges.at_start("end_x") + Edges.at_end("end_x")
-                   + Edges.at_start("end_y") + Edges.at_end("end_y")),
-        )
-
-    def _support_foot(self):
-        """Build the R18 rail seat and bevel only its exposed outside edges."""
         arm = self.arm_length_mm
-        depth = RAIL_DEPTH_MM
-        diagonal = -depth / cadmath.sqrt(2)
-        with Sketch("Support feet", plane=Plane.XY) as sketch:
+        long = self.long_arm_mm
+        pad = self.pad_width_mm
+        rib = self.rib_width_mm
+        left = self.fixing_x_mm - half(pad)
+        right = self.fixing_x_mm + half(pad)
+        near = self.fixing_y_mm - half(pad)
+        far = self.fixing_y_mm + half(pad)
+        r = CORNER_RADIUS_MM
+
+        with Sketch("Corner frame outline", plane=Plane.XY) as outline:
             Path2D([
-                Start(0, 0),
-                Right(arm, name="seat_x"),
+                Start(0, 0), Right(arm), Up(wall),
+                LineTo(WEB_START_MM, wall, radius=r),
+                LineTo(right, near, radius=r),
+                LineTo(right, far), Left(pad, radius=r),
+                LineTo(wall, far+2, radius=r),
+                LineTo(wall, long, radius=r),
+                LineTo(0, long, radius=r), Close(),
+            ])
+        body = outline.extrude(height)
+
+        with Sketch("Open corner window", plane=Plane.XY) as opening:
+            Path2D([
+                Start(wall, wall, radius=r),
+                LineTo(WEB_START_MM-rib, wall),
+                LineTo(right-rib, near, radius=r),
+                LineTo(left, near, radius=r),
+                LineTo(left, far-rib, radius=r),
+                LineTo(wall, far+2-rib, radius=r),
+                Close(radius=r),
+            ])
+        body = body - opening.extrude(height)
+        return body.chamfer(EDGE_CHAMFER_MM, edges=Edges.from_faces(Faces.TOP))
+
+    def _foot(self):
+        """Preserve the R18 outside corner and both flat rail seats."""
+        arm = self.arm_length_mm
+        long = self.long_arm_mm
+        depth = d.PROFILE_HEIGHT_MM
+        diagonal = -depth / cadmath.sqrt(2)
+        with Sketch("Two rail seats", plane=Plane.XY) as sketch:
+            Path2D([
+                Start(0, 0), Right(arm, name="seat_x"),
                 Down(depth, name="end_x"),
-                Left(arm, name="outer_x"),
+                Left(arm, radius=CORNER_RADIUS_MM, name="outer_x"),
                 ArcTo(through=(diagonal, diagonal), end=(-depth, 0), name="round"),
-                Up(arm, name="outer_y"),
-                Right(depth, name="end_y"),
+                Up(long, name="outer_y"),
+                Right(depth, radius=CORNER_RADIUS_MM, name="end_y"),
                 Close(name="seat_y"),
             ])
         foot = sketch.extrude(self.foot_thickness_mm)
-        # The edges against the fixing arms must remain square so the
-        # joined stock has no groove below the rail.
         return foot.chamfer(
-            OUTER_CHAMFER_MM,
+            EDGE_CHAMFER_MM,
             edges=(Edges.from_profile("end_x", sides="top")
                    + Edges.from_profile("outer_x", sides="top")
                    + Edges.from_profile("round", sides="top")
                    + Edges.from_profile("outer_y", sides="top")
-                   + Edges.from_profile("end_y", sides="top")
-                   + Edges.at_end("end_x") + Edges.at_start("end_y")),
+                   + Edges.from_profile("end_y", sides="top")),
+            tangent_chain=True,
         )
-
-    def _x_stations(self):
-        """Use the installed X-arm bolt stations when they differ."""
-        return (
-            self.rail_hole_first_mm if self.rail_hole_first_x_mm is None
-            else self.rail_hole_first_x_mm,
-            self.rail_hole_second_mm if self.rail_hole_second_x_mm is None
-            else self.rail_hole_second_x_mm,
-        )
-
-    def _bolt_access(self, body):
-        """Open the two perpendicular rows of support-free tool passages."""
-        body = self._access_passages(
-            body, Plane.XZ, -self.wall_thickness_mm,
-            -self.arm_length_mm, self._x_stations(),
-        )
-        return self._access_passages(
-            body, Plane.YZ, self.wall_thickness_mm, self.arm_length_mm,
-            (self.rail_hole_first_mm, self.rail_hole_second_mm),
-        )
-
-    def _access_passages(self, body, plane, offset, distance, stations):
-        center_z = self.foot_thickness_mm + half(RAIL_HEIGHT_MM)
-        half_width = BOLT_ACCESS_HALF_MM
-        shoulder = BOLT_ACCESS_SHOULDER_MM
-        #          /\
-        #         /  \   45 degree roof
-        #        |    |
-        #        |____|  14 mm wide
-        # Clip the near edge to the adjacent rail wall. This retains
-        # both fixing walls even when wall_thickness_mm grows to 6 mm.
-        with Sketch("Bolt tool passages", plane=plane, offset=offset) as sketch:
-            for station in stations:
-                left = cadmath.max(station - half_width, self.wall_thickness_mm)
-                with_roof = center_z + shoulder + left - (station - half_width)
-                Path2D([
-                    Start(left, center_z - half_width),
-                    LineTo(station + half_width, center_z - half_width),
-                    Up(half_width + shoulder),
-                    LineTo(station, center_z + shoulder + half_width),
-                    LineTo(left, with_roof),
-                    Close(),
-                ])
-        return body - sketch.extrude(distance)
 
     def _rail_holes(self, body):
-        """Drill the rails' clearance holes with shallow 45-degree entry rims."""
+        """Two pairs of beveled rail bores in the original fixing walls."""
+        first = self.rail_hole_first_mm
+        spacing = self.rail_hole_second_mm-first
         wall = self.wall_thickness_mm
-        hole_z = self.foot_thickness_mm + half(RAIL_HEIGHT_MM)
-        diameter = self.rail_bolt_diameter_mm
-        first_x, second_x = self._x_stations()
-        first_y = self.rail_hole_first_mm
-        # Drill from the rail side: the small relief is not the bolt seat.
-        hole = CountersinkHole(
-            d=diameter, countersink_d=diameter + 2 * ENTRY_CHAMFER_MM,
-            depth=wall, direction=Vector(0, 1, 0),
-        ).at(first_x, 0, hole_z)
-        body = body + hole
-        body = body.linear_pattern(
-            hole, count=2, spacing=second_x - first_x, direction=Axis.X,
-        )
-
-        hole = CountersinkHole(
-            d=diameter, countersink_d=diameter + 2 * ENTRY_CHAMFER_MM,
-            depth=wall, direction=Vector(1, 0, 0),
-        ).at(0, first_y, hole_z)
-        body = body + hole
-        return body.linear_pattern(
-            hole, count=2, spacing=self.rail_hole_second_mm - first_y, direction=Axis.Y,
-        )
-
-    def _worktop_screw_access(self, body, arm_height_mm):
-        """Revolve the entry reliefs, driver access and original screw seat."""
-        radius = half(self.screwdriver_clearance_diameter_mm)
-        head = half(self.mft_screw_head_diameter_mm)
-        bore = half(self.mft_screw_diameter_mm)
-        seat_z = arm_height_mm - self.screw_seat_thickness_mm
-        lower = seat_z - (radius - head)
-        upper = seat_z + head - bore
-        entry = ENTRY_CHAMFER_MM
-        # The lower and upper 0.4 mm bevels are separate from the
-        # original 45-degree cone that seats the countersunk screw.
-        with Sketch("Driver and screw seat", plane=Plane.XZ,
-                    origin=(self.mft_screw_x_mm, self.mft_screw_y_mm, 0)) as section:
+        radius = half(self.rail_bolt_diameter_mm)
+        c = ENTRY_CHAMFER_MM
+        z = self.foot_thickness_mm + half(d.PROFILE_WIDTH_MM)
+        with Sketch("Short rail bore", plane=Plane.XY, origin=(first, 0, z)) as section:
             Path2D([
-                Start(0, 0),
-                Right(radius + entry),
-                LineTo(radius, entry),
-                Up(lower - entry),
-                LineTo(bore, upper),
-                Up(arm_height_mm - entry - upper),
-                LineTo(bore + entry, arm_height_mm),
-                Up(1),
-                Left(bore + entry),
-                Close(),
+                Start(0, 0), Right(radius+c), LineTo(radius, c),
+                Up(wall-2*c), LineTo(radius+c, wall), Left(radius+c), Close(),
             ])
-        return body - section.revolve(axis=Axis.Z)
+        bore = section.revolve(axis=Axis.Y)
+        body = body - bore
+        body = body.linear_pattern(bore, count=2, spacing=spacing, direction=Axis.X)
+
+        with Sketch("Long rail bore", plane=Plane.XY, origin=(0, first, z)) as section:
+            Path2D([
+                Start(0, 0), Up(radius+c), LineTo(c, radius),
+                Right(wall-2*c), LineTo(wall, radius+c), Down(radius+c), Close(),
+            ])
+        bore = section.revolve(axis=Axis.X)
+        body = body - bore
+        return body.linear_pattern(bore, count=2, spacing=spacing, direction=Axis.Y)
+
+    def _worktop_fixing(self, body, height):
+        """Flat washer seat and the same two entry bevels as the seam support."""
+        shaft = half(self.mft_screw_diameter_mm)
+        access = half(self.screwdriver_clearance_diameter_mm)
+        seat = height-self.screw_seat_thickness_mm
+        c = ENTRY_CHAMFER_MM
+        with Sketch("M8 access and flat washer seat", plane=Plane.XZ,
+                    origin=(self.fixing_x_mm, self.fixing_y_mm, 0)) as section:
+            Path2D([
+                Start(0, 0), Right(access+c), LineTo(access, c),
+                Up(seat-c), Left(access-shaft), Up(height-seat-c),
+                LineTo(shaft+c, height), Left(shaft+c), Close(),
+            ])
+        return body-section.revolve(axis=Axis.Z)

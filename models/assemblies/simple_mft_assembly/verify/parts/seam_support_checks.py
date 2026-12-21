@@ -33,7 +33,7 @@ def check_edits_and_access(model):
     ):
         current[name] = value
         assert isclose(body.volume, expected_volume, rel_tol=0,
-                       abs_tol=model.contract["tolerance_mm3"])
+                       abs_tol=model.contract["tolerance_mm3"]), (name, value, body.volume, expected_volume)
         for actual, wanted in (
             (body.minimum, (0, -18, 0)),
             (body.maximum, (current["length_mm"],
@@ -41,7 +41,7 @@ def check_edits_and_access(model):
                             27+current["foot_thickness_mm"])),
         ):
             assert all(isclose(a, b, rel_tol=0, abs_tol=body.tolerance)
-                       for a, b in zip(actual, wanted, strict=True))
+                       for a, b in zip(actual, wanted, strict=True)), (name, value, actual, wanted)
         body.require_presentation(model.contract["presentation"])
 
     # After restoring the nominal state, observe open web space and tool access.
