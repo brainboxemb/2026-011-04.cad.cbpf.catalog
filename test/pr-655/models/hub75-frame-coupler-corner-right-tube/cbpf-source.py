@@ -1,0 +1,5 @@
+"""Standalone tube-interface Corner Coupler."""
+from hub75_coupler_appearance import SOURCE_RED
+from hub75_corner_tube_components import CornerCouplerTubeRail
+
+model = CornerCouplerTubeRail(right=True, reference_pattern=False).with_appearance(SOURCE_RED)
