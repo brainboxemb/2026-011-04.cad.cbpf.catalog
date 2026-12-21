@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Approved for initial design and TEST review |
+| Status | Initial geometry approved; finishing under verification |
 | Date | 2026-12-21 |
 | Author | ChatGPT, at maintainer request |
 | Decision | Redesign the straight supports first; review the corner brackets separately |
@@ -43,16 +43,16 @@ Top view of the front bracket (dimensions in local coordinates; not to scale):
        0  12.5             112.5 125
 ```
 
-The two full-height webs are 6 mm wide measured along X. Each starts between the two rail bolt paths and ends at an edge of the pad. The hole is bored from the print-bed side; the washer bears on the flat underside of the 5 mm top seat. The first geometry uses square edges to establish reach and fit; finish bevels and possible rib-height/material reduction follow visual review. The sketch is a prototype, not a load-rated bracket.
+The two full-height webs are 6 mm wide measured along X. Each starts between the two rail bolt paths and ends at an edge of the pad. The hole is bored from the print-bed side; the washer bears on the flat underside of the 5 mm top seat. The first square-edged design passed all four CAD targets in run 50753468113. The maintainer approved the main shape and requested corner rounds and chamfers. Finish with R2 at the window, rail shoulders, pad end and outer foot corners, 0.8 mm exposed horizontal rim bevels and 0.4 mm bore-mouth bevels. Preserve rail and washer seats, the rail-wall/foot joint and almost collinear pad-to-web side transitions. No rib-height or material reduction requested. The sketch is a prototype, not a load-rated bracket.
 
 ## Requirements and independent verification
 
 | ID | Requirement | Test and expected result |
 | --- | --- | --- |
 | R1 | Both support bores must be coaxial with the right-hand M8 insert cores. | Standalone centers (35,118), (90,118); installed axes (350.5,±141.5); position tolerance 0.01 mm. |
-| R2 | Retain rail seat and both round-hole connections and span the seam. | Local foot X=0..125, Y=-18..0, Z=0..6; bores at X=12.5,112.5, Z=19.5, diameter 8.5 through 5 mm wall. Installed rail stations 712.5,812.5. |
-| R3 | Use an open connected frame instead of a solid inward block. | One closed body, bounds (0,-18,0)..(125,133,33); independent analytical area and volume, 0.01 mm³ limit. Verify both handed models and the interior opening. |
-| R4 | Provide a flat washer seat and driver access. | Ø18 cylindrical access Z=0..28 and Ø8.5 bore Z=28..33, no material along the axis. Physical washer, socket/driver and bolt length are [TO CONFIRM]. |
+| R2 | Retain rail seat and both round-hole connections and span the seam. | Local foot X=0..125, Y=-18..0, Z=0..6; bores at X=12.5,112.5, Z=19.5, diameter 8.5 through 5 mm wall, with 0.4 mm entry bevels at both ends. Installed rail stations 712.5,812.5. |
+| R3 | Use an open connected frame instead of a solid inward block. | One closed body, bounds (0,-18,0)..(125,133,33); independent CadQuery 2.8 finished reference volume 94152.325206 mm³, 0.01 mm³ limit. Verify both handed models and the interior opening. |
+| R4 | Provide a flat washer seat and driver access. | Ø18 cylindrical access Z=0.4..28 and Ø8.5 bore Z=28..32.6, with 0.4 mm entry bevels, no material along the axis. Physical washer, socket/driver and bolt length are [TO CONFIRM]. |
 | R5 | Keep worktop, left corners, inserts, coupler, rails, fence and guide unchanged. | Exact unchanged source except support configuration, shared assembly placements, affected contracts and descriptions. Test full support frame and complete assembly, including existing interference, edit and reopen checks. |
 | R6 | Preserve useful design parameters and provide the two printable configurations. | Independent parameter edits and restore; exact front/rear target entries, STL and TEST views. |
 | R7 | Do not claim physical strength or support-free manufacture. | Review print orientation, head-seat bridging and PETG stiffness/creep after CAD; no load rating without physical tests. |
@@ -66,7 +66,7 @@ Redesign of left corner brackets, drilling extra holes in either board, changing
 1. Reserve this request and inspect the pinned public Path2D, sketch extrusion, Hole, CounterboreHole and feature pattern APIs.
 2. Implement the two handed configurations, verify standalone geometry and publish the exact TEST targets for review.
 3. Update installed positions, assembly contracts and independent edit/interference checks. Build only the changed support variants, support frame and complete assembly.
-4. Refine the finish after maintainer review. Do not merge until the reviewed geometry and affected checks pass.
+4. Apply the requested R2 rounds and edge/bore bevels. Do not merge until the finished geometry and affected checks pass.
 5. Address the two left corner supports in a separate approved change.
 
 ## Risks and rollback
@@ -76,7 +76,8 @@ The long lever arm changes the load path. A geometrically valid part may still f
 ## Open questions
 
 - [ ] Physical insert depth, washer and bolt dimensions; actual printer fit.
-- [ ] Visual approval of the open frame, bevels and rib geometry.
+- [x] Main open-frame shape approved after TEST review.
+- [ ] Review finished bevels and rounds.
 - [ ] Independent CAD and assembled fit checks.
 - [ ] Physical prototype and load evaluation.
 

@@ -1,20 +1,18 @@
-"""Independent prismatic volume, edit and access checks for both handed supports."""
-from math import dist, isclose, pi
+"""Independent reference volume, edit and access checks for both handed supports."""
+from math import dist, isclose
 from cad_model_build.snapshot_batch import query
 
 
-def expected_volume(p):
-    # The wall, two constant-width webs, pad and foot are disjoint prisms.
-    length, wall, foot = (p[k] for k in ("length_mm", "wall_thickness_mm", "foot_thickness_mm"))
-    pad, rib, y = (p[k] for k in ("pad_width_mm", "rib_width_mm", "fixing_y_mm"))
-    height = 27 + foot
-    web_length = y - pad/2 - wall
-    stock = height*(length*wall + 2*rib*web_length + pad*pad) + length*18*foot
-    rail = 2*pi*(p["rail_bolt_diameter_mm"]/2)**2*wall
-    seat = p["screw_seat_thickness_mm"]
-    access = pi*(p["screwdriver_clearance_diameter_mm"]/2)**2*(height-seat)
-    shaft = pi*(p["mft_screw_diameter_mm"]/2)**2*seat
-    return stock-rail-access-shaft
+# CadQuery 2.8 independent rounded-profile, bevel and cylindrical/conical-cut
+# reference; see reference/finished_support_reference.py.
+VOLUMES = {
+    35: (94152.32520618026, 98849.39481555863, 97769.61428708585,
+         95331.25282557795, 94153.70505627335, 100622.88520618025,
+         95512.19566817263, 94083.10021205845, 93338.40138148825),
+    90: (94152.32520618025, 98849.39481555855, 97769.61428708589,
+         95331.25282557803, 94173.99800665527, 100622.88520618026,
+         95459.3683093488, 94083.10021205846, 93338.4013814883),
+}
 
 
 def check_edits_and_access(model):
@@ -28,9 +26,13 @@ def check_edits_and_access(model):
     ):
         edits.extend(((name, value), (name, nominal[name])))
     current = dict(nominal)
-    for (name, value), body in zip(edits, model.edit_sequence(tuple(edits)), strict=True):
+    base, *changed = VOLUMES[nominal["fixing_x_mm"]]
+    volumes = [v for edited in changed for v in (edited, base)]
+    for (name, value), body, expected_volume in zip(
+        edits, model.edit_sequence(tuple(edits)), volumes, strict=True,
+    ):
         current[name] = value
-        assert isclose(body.volume, expected_volume(current), rel_tol=0,
+        assert isclose(body.volume, expected_volume, rel_tol=0,
                        abs_tol=model.contract["tolerance_mm3"])
         for actual, wanted in (
             (body.minimum, (0, -18, 0)),
@@ -52,8 +54,14 @@ def check_edits_and_access(model):
         {"origin": [12.5, 134, 19.5], "dir": [0, -1, 0]},
         {"origin": [112.5, 134, 19.5], "dir": [0, -1, 0]},
         {"origin": [62.5, -9, 34], "dir": [0, 0, -1]},
+        {"origin": [12.5+4.45, -1, 19.5], "dir": [0, 1, 0]},
+        {"origin": [112.5+4.45, 134, 19.5], "dir": [0, -1, 0]},
+        {"origin": [x+9.2, 118, -1], "dir": [0, 0, 1]},
+        {"origin": [x+4.45, 118, 34], "dir": [0, 0, -1]},
     ]
-    expected = [None, None, (x+7, 118, 28), None, None, (62.5, -9, 6)]
+    expected = [None, None, (x+7, 118, 28), None, None, (62.5, -9, 6),
+                (12.5+4.45, 0.2, 19.5), (112.5+4.45, 4.8, 19.5),
+                (x+9.2, 118, 0.2), (x+4.45, 118, 32.8)]
     result = query(body.backend, "view.pick", {
         "rays": rays, "bodies": [body.body["name"]], "clouds": False,
     })

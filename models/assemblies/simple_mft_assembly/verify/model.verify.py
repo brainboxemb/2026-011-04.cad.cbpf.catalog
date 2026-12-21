@@ -388,7 +388,7 @@ def _check_seam_supports(state):
         near(part.minimum[0], 315.5)
         near(part.maximum[0], 440.5)
         near(part.maximum[2], 0)
-        near(part.volume, 94656.69260207636, 0.05)
+        near(part.volume, 94152.32520618026, 0.05)
         part.require_bores([
             *({"axis": "y", "point_mm": [station, 0, 19.5], "radius_mm": 4.25}
               for station in (12.5, 112.5)),

@@ -12,16 +12,20 @@ The rail seat spans stations 700–825; 38 mm extends beyond the board seam.
 | Front / rear fixing centers | (35,118) / (90,118) |
 | Shaft / access / seat thickness | Ø8.5 / Ø18 / 5 mm |
 
-The independent nominal volume is 94656.69260207636 mm³. It is the
-sum of four disjoint prismatic stock regions (rail wall, two webs,
-square pad and foot) less the two rail bores and stepped M8 bore.
+The independent nominal volume is 94152.32520618026 mm³. The finished reference is calculated independently using CadQuery 2.8.
+R2 rounds the window corners, rail shoulders, pad end corners and foot
+outer corners. The almost collinear pad-to-web side junctions and the
+rail wall/foot joint are retained as functional straight datums.
+A 0.8 mm bevel finishes the upper and lower open-frame rims and the
+exposed foot rim; 0.4 mm bevels finish both ends of all fastener bores.
 The geometry contract checks closed body, limits, material and bore axes.
-The Python checks repeat the independent calculation after eight parameter
+The Python checks use independent reference volumes for eight parameter
 edits and restores, and check the open frame and accessible washer seat
 with targeted rays. The installed model checks both world fixing axes,
 rail alignment, existing assembly clearance and saved-model edit states.
 
 The previous tapered support reference remains unchanged in history and
 in its original reference source. It is not the reference for this new
-shape. Square edges are intentional for the first review; finish bevels,
-fastener fit, printability and loaded strength are not yet established.
+shape. See `rail_support_bracket/reference/finished_support_reference.py` for the
+new rounded reference and edit values. Fastener fit, printability and
+loaded strength remain open.
