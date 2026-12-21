@@ -1,0 +1,64 @@
+# Independent rounded frame reference, Change 0249.
+tolerance_mm: 0.0001
+tolerance_mm3: 0.01
+bodies:
+  - closed: true
+    minimum: [-18, -18, 0]
+    maximum: [145, 75, 33]
+    volume_mm3: 106440.77072947191
+parameters:
+  arm_length_mm:
+    unit: "mm"
+    value: 75
+  long_arm_mm:
+    unit: "mm"
+    value: 145
+  wall_thickness_mm:
+    unit: "mm"
+    value: 5
+  foot_thickness_mm:
+    unit: "mm"
+    value: 6
+  rail_bolt_diameter_mm:
+    unit: "mm"
+    value: 8.5
+  rail_hole_first_mm:
+    unit: "mm"
+    value: 12.5
+  rail_hole_second_mm:
+    unit: "mm"
+    value: 62.5
+  fixing_x_mm:
+    unit: "mm"
+    value: 34
+  fixing_y_mm:
+    unit: "mm"
+    value: 118
+  pad_width_mm:
+    unit: "mm"
+    value: 30
+  rib_width_mm:
+    unit: "mm"
+    value: 6
+  mft_screw_diameter_mm:
+    unit: "mm"
+    value: 8.5
+  screwdriver_clearance_diameter_mm:
+    unit: "mm"
+    value: 18
+  screw_seat_thickness_mm:
+    unit: "mm"
+    value: 5
+cylindrical_walls:
+  - {axis: x, center_mm: [12.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0.4, 4.6]}
+  - {axis: x, center_mm: [62.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0.4, 4.6]}
+  - {axis: y, center_mm: [12.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0.4, 4.6]}
+  - {axis: y, center_mm: [62.5, 19.5], radius_mm: 4.25, axial_interval_mm: [0.4, 4.6]}
+  - {axis: z, center_mm: [0, 0], radius_mm: 18, axial_interval_mm: [0.8, 5.2], sweep_deg: 90, radial_direction: [-0.7071067811865476, -0.7071067811865476]}
+  - {axis: z, center_mm: [118, 34], radius_mm: 9, axial_interval_mm: [0.4, 28]}
+  - {axis: z, center_mm: [118, 34], radius_mm: 4.25, axial_interval_mm: [28, 32.6], through: true}
+presentation:
+  material: "PETG prototype"
+  density_g_cm3: 1.27
+  color: "#30343B"
+model_checks: true
