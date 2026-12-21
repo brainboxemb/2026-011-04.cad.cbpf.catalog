@@ -1,0 +1,393 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length_mm",
+        "expression": 125.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall_thickness_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fixing_x_mm",
+        "expression": 90.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pad_width_mm",
+        "expression": 30.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fixing_y_mm",
+        "expression": 118.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "foot_thickness_mm",
+        "expression": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rib_width_mm",
+        "expression": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_bolt_diameter_mm",
+        "expression": 8.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_bolt_end_offset_mm",
+        "expression": 12.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mft_screw_diameter_mm",
+        "expression": 8.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screwdriver_clearance_diameter_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_seat_thickness_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "MFTRailSupportBracket",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rail wall and M8 pad outline",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "length_mm",
+            0
+          ],
+          [
+            "length_mm",
+            "wall_thickness_mm"
+          ],
+          [
+            "(length_mm - 20 mm)",
+            "wall_thickness_mm"
+          ],
+          [
+            "(fixing_x_mm + (pad_width_mm / 2))",
+            "(fixing_y_mm - (pad_width_mm / 2))"
+          ],
+          [
+            "(fixing_x_mm + (pad_width_mm / 2))",
+            "(fixing_y_mm + (pad_width_mm / 2))"
+          ],
+          [
+            "((fixing_x_mm + (pad_width_mm / 2)) + (-pad_width_mm))",
+            "(fixing_y_mm + (pad_width_mm / 2))"
+          ],
+          [
+            "(fixing_x_mm - (pad_width_mm / 2))",
+            "(fixing_y_mm - (pad_width_mm / 2))"
+          ],
+          [
+            20,
+            "wall_thickness_mm"
+          ],
+          [
+            0,
+            "wall_thickness_mm"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(27 mm + foot_thickness_mm)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Open space between webs",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(20 mm + rib_width_mm)",
+            "wall_thickness_mm"
+          ],
+          [
+            "((length_mm - 20 mm) - rib_width_mm)",
+            "wall_thickness_mm"
+          ],
+          [
+            "((fixing_x_mm + (pad_width_mm / 2)) - rib_width_mm)",
+            "(fixing_y_mm - (pad_width_mm / 2))"
+          ],
+          [
+            "((fixing_x_mm - (pad_width_mm / 2)) + rib_width_mm)",
+            "(fixing_y_mm - (pad_width_mm / 2))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(27 mm + foot_thickness_mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rail seat",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "length_mm",
+            0
+          ],
+          [
+            "length_mm",
+            -18.0
+          ],
+          [
+            "(length_mm + (-length_mm))",
+            -18.0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 8,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "foot_thickness_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "rail_bolt_end_offset_mm",
+          0.0,
+          "(foot_thickness_mm + 13.5 mm)"
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "diameter": "rail_bolt_diameter_mm",
+        "depth": "wall_thickness_mm"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 11
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": "(length_mm - (2 * rail_bolt_end_offset_mm))",
+        "dir1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "features": [
+          "Hole1"
+        ]
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "fixing_x_mm",
+          "fixing_y_mm",
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diameter": "mft_screw_diameter_mm",
+        "type": "counterbore",
+        "cb_diameter": "screwdriver_clearance_diameter_mm",
+        "cb_depth": "((27 mm + foot_thickness_mm) - screw_seat_thickness_mm)"
+      }
+    },
+    {
+      "command": "material.list",
+      "params": {}
+    },
+    {
+      "command": "material.create",
+      "params": {
+        "name": "PETG prototype",
+        "density_g_cm3": 1.27,
+        "color": "#30343B"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "material": "PETG prototype"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}
