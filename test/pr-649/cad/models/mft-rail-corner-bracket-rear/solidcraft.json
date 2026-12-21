@@ -260,7 +260,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Open corner window",
+        "name": "Lower corner window",
         "plane": "XY"
       }
     },
@@ -285,12 +285,8 @@
             "(fixing_y_mm - (pad_width_mm / 2))"
           ],
           [
-            "(fixing_x_mm - (pad_width_mm / 2))",
-            "((fixing_y_mm + (pad_width_mm / 2)) - rib_width_mm)"
-          ],
-          [
             "wall_thickness_mm",
-            "(((fixing_y_mm + (pad_width_mm / 2)) + 2 mm) - rib_width_mm)"
+            "((fixing_y_mm - (pad_width_mm / 2)) - 8 mm)"
           ]
         ],
         "closed": true
@@ -299,7 +295,7 @@
     {
       "command": "sketch.fillet",
       "params": {
-        "a": "l6",
+        "a": "l5",
         "b": "l1",
         "radius": 2.0
       }
@@ -337,14 +333,6 @@
       }
     },
     {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l5",
-        "b": "l6",
-        "radius": 2.0
-      }
-    },
-    {
       "command": "sketch.finish",
       "params": {}
     },
@@ -370,6 +358,99 @@
         "target": "Body1",
         "tools": [
           "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Upper corner window",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "wall_thickness_mm",
+            "(((fixing_y_mm - (pad_width_mm / 2)) - 8 mm) + rib_width_mm)"
+          ],
+          [
+            "(fixing_x_mm - (pad_width_mm / 2))",
+            "((fixing_y_mm - (pad_width_mm / 2)) + rib_width_mm)"
+          ],
+          [
+            "(fixing_x_mm - (pad_width_mm / 2))",
+            "((fixing_y_mm + (pad_width_mm / 2)) - rib_width_mm)"
+          ],
+          [
+            "wall_thickness_mm",
+            "(((fixing_y_mm + (pad_width_mm / 2)) + 2 mm) - rib_width_mm)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l4",
+        "b": "l1",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 8
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 8,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(27 mm + foot_thickness_mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body3"
         ],
         "keep_tools": false
       }
@@ -502,6 +583,30 @@
           {
             "body": "Body1",
             "index": 27
+          },
+          {
+            "body": "Body1",
+            "index": 28
+          },
+          {
+            "body": "Body1",
+            "index": 29
+          },
+          {
+            "body": "Body1",
+            "index": 30
+          },
+          {
+            "body": "Body1",
+            "index": 31
+          },
+          {
+            "body": "Body1",
+            "index": 32
+          },
+          {
+            "body": "Body1",
+            "index": 33
           }
         ],
         "tangent_chain": false,
@@ -604,13 +709,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 9
+        "sketch": 12
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 9,
+        "sketch": 12,
         "direction": "positive",
         "operation": "new",
         "distance": "foot_thickness_mm"
@@ -619,56 +724,56 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 9
+        "sketch": 12
       }
     },
     {
       "command": "model.edges",
       "params": {
-        "body": "Body3"
+        "body": "Body4"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body3"
+        "body": "Body4"
       }
     },
     {
       "command": "model.edges",
       "params": {
-        "body": "Body3"
+        "body": "Body4"
       }
     },
     {
       "command": "model.faces",
       "params": {
-        "body": "Body3"
+        "body": "Body4"
       }
     },
     {
       "command": "solid.chamfer",
       "params": {
-        "body": "Body3",
+        "body": "Body4",
         "edges": [
           {
-            "body": "Body3",
+            "body": "Body4",
             "index": 0
           },
           {
-            "body": "Body3",
+            "body": "Body4",
             "index": 7
           },
           {
-            "body": "Body3",
+            "body": "Body4",
             "index": 6
           },
           {
-            "body": "Body3",
+            "body": "Body4",
             "index": 5
           },
           {
-            "body": "Body3",
+            "body": "Body4",
             "index": 3
           }
         ],
@@ -682,7 +787,7 @@
         "operation": "join",
         "target": "Body1",
         "tools": [
-          "Body3"
+          "Body4"
         ],
         "keep_tools": false
       }
@@ -706,127 +811,151 @@
         "edges": [
           {
             "body": "Body1",
-            "index": 85
+            "index": 2
           },
           {
             "body": "Body1",
-            "index": 88
+            "index": 5
           },
           {
             "body": "Body1",
-            "index": 90
+            "index": 8
           },
           {
             "body": "Body1",
-            "index": 91
+            "index": 11
           },
           {
             "body": "Body1",
-            "index": 93
+            "index": 14
           },
           {
             "body": "Body1",
-            "index": 95
+            "index": 17
           },
           {
             "body": "Body1",
-            "index": 97
+            "index": 20
           },
           {
             "body": "Body1",
-            "index": 99
+            "index": 23
           },
           {
             "body": "Body1",
-            "index": 101
+            "index": 24
           },
           {
             "body": "Body1",
-            "index": 103
+            "index": 25
           },
           {
             "body": "Body1",
-            "index": 105
+            "index": 26
           },
           {
             "body": "Body1",
-            "index": 107
+            "index": 27
           },
           {
             "body": "Body1",
-            "index": 108
+            "index": 28
           },
           {
             "body": "Body1",
-            "index": 109
+            "index": 29
           },
           {
             "body": "Body1",
-            "index": 110
+            "index": 30
           },
           {
             "body": "Body1",
-            "index": 111
+            "index": 31
           },
           {
             "body": "Body1",
-            "index": 112
+            "index": 32
           },
           {
             "body": "Body1",
-            "index": 113
+            "index": 33
           },
           {
             "body": "Body1",
-            "index": 114
+            "index": 34
           },
           {
             "body": "Body1",
-            "index": 115
+            "index": 35
           },
           {
             "body": "Body1",
-            "index": 116
+            "index": 36
           },
           {
             "body": "Body1",
-            "index": 117
+            "index": 37
           },
           {
             "body": "Body1",
-            "index": 118
+            "index": 38
           },
           {
             "body": "Body1",
-            "index": 119
+            "index": 39
           },
           {
             "body": "Body1",
-            "index": 120
+            "index": 40
           },
           {
             "body": "Body1",
-            "index": 121
+            "index": 41
           },
           {
             "body": "Body1",
-            "index": 122
+            "index": 42
           },
           {
             "body": "Body1",
-            "index": 123
+            "index": 43
           },
           {
             "body": "Body1",
-            "index": 124
+            "index": 44
           },
           {
             "body": "Body1",
-            "index": 125
+            "index": 45
           },
           {
             "body": "Body1",
-            "index": 126
+            "index": 46
+          },
+          {
+            "body": "Body1",
+            "index": 47
+          },
+          {
+            "body": "Body1",
+            "index": 48
+          },
+          {
+            "body": "Body1",
+            "index": 49
+          },
+          {
+            "body": "Body1",
+            "index": 50
+          },
+          {
+            "body": "Body1",
+            "index": 51
+          },
+          {
+            "body": "Body1",
+            "index": 52
           }
         ],
         "tangent_chain": false,
@@ -896,7 +1025,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 14,
+        "sketch": 17,
         "axis": {
           "origin": [
             "rail_hole_first_mm",
@@ -919,7 +1048,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 15
+        "feature": 18
       }
     },
     {
@@ -1002,7 +1131,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 17,
+        "sketch": 20,
         "axis": {
           "origin": [
             0.0,
@@ -1025,7 +1154,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 18
+        "feature": 21
       }
     },
     {
@@ -1116,7 +1245,7 @@
     {
       "command": "solid.revolve",
       "params": {
-        "sketch": 20,
+        "sketch": 23,
         "axis": {
           "origin": [
             "fixing_x_mm",
@@ -1178,7 +1307,7 @@
         "bodies": [
           "Body1"
         ],
-        "plane": 22,
+        "plane": 25,
         "combine": false
       }
     },
