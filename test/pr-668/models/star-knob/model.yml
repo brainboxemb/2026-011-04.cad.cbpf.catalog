@@ -1,0 +1,53 @@
+status: concept
+maturity: low
+license: CC-BY-NC-SA-4.0
+purpose: [example]
+section: basic
+priority: 56
+title: Star Knob
+tagline: Six-lobed hand knob in two finishes
+source_files:
+  - cbpf/star_knob.py
+description: >
+  A Ø54 mm hand knob with six grip recesses, a rounded crown and a Ø10 × 20 mm blind hole underneath. Choose the standard shape or the Luxury variant with additional R2 edge rounds.
+parameters: Ø54 head; Ø28 stem; height 35 mm; rim 16 mm; crown R130; relief R17; inner grip radius 22 mm
+stages:
+  - Revolve the knob profile
+  - Cut the six grip recesses
+  - Finish the edges and central blind hole
+
+extra_views: &star_knob_views
+  title: Source and functional detail
+  note: Orthographic views and original tutorial reference.
+  verified_only: true
+  items:
+    - kind: asset
+      src: youtube-4-mcu9bwiks-w320.webp
+      href: https://www.youtube.com/watch?v=4-Mcu9bwIks
+      alt: Original Star Knob tutorial
+      caption: Original tutorial reference
+    - kind: build
+      src: side.png
+      alt: Star Knob viewed from the side
+      caption: Side view — R130 crown and 16 mm rim
+
+    - kind: build
+      src: top.png
+      alt: Six grip reliefs in top view
+      caption: Top view — six R17 reliefs, 22 mm inner grip radius
+
+    - kind: build
+      src: underside.png
+      alt: Blind bore and rounded stem shoulder
+      caption: Underside — Ø10 bore, R2 shoulder and lower bevel
+
+variants:
+  star-knob:
+    title: Star Knob — Standard
+    tagline: Sharp grip junctions and upper perimeter
+    extra_views: *star_knob_views
+  star-knob-luxury:
+    title: Star Knob — Luxury
+    tagline: R2 vertical grip junctions and R2 upper perimeter
+    extra_views: *star_knob_views
+    parameters: Ø54 head; Ø28 stem; 35 mm height; R2 grip side and top fillets
