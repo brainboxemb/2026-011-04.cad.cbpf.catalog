@@ -251,3 +251,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0247](0247-guide-rail-square-diagonal-ribs.md) | Remove angled construction planes from Guide Rail Square ribs |
 | [0248](0248-restore-mft-cut-datum.md) | Restore the original Simple MFT cutting datum |
 | [0249](0249-mft-m8-corner-supports.md) | Anchor left MFT corner brackets to existing M8 inserts |
+| [0250](0250-compact-sitemap.md) | Limit the MAIN sitemap to catalog and model pages |
