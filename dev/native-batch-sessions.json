@@ -5,69 +5,32 @@
     {
       "worker": 1,
       "variants": [
-        "simple-mft-assembly"
+        "star-knob-luxury"
       ],
-      "estimated_seconds": 49.749,
+      "estimated_seconds": 23.862,
       "returncode": 0,
-      "python_pid": 12,
-      "elapsed_seconds": 62.79947296199998,
+      "python_pid": 9,
+      "elapsed_seconds": 12.517942943000008,
       "process_starts": [
         {
           "role": "build",
-          "pid": 14
+          "pid": 11
         }
       ]
     },
     {
       "worker": 2,
       "variants": [
-        "mft-bench-dog-installed",
-        "mft-cross-rail-259-5",
-        "mft-fence-assembly",
-        "mft-fence-stop-assembly",
-        "mft-fence-stop-screw",
-        "mft-rail-corner-bracket-rear",
-        "mft-rail-corner-insert",
-        "mft-support-rail-1000",
-        "mft-wood-guide-stop-front",
-        "mft-wood-rear-strip",
-        "mft-work-surface-assembly",
-        "mft-worktop-805"
+        "star-knob"
       ],
-      "estimated_seconds": 45.150999999999996,
+      "estimated_seconds": 6.211,
       "returncode": 0,
       "python_pid": 10,
-      "elapsed_seconds": 57.97604708900002,
+      "elapsed_seconds": 2.892781723000013,
       "process_starts": [
         {
           "role": "build",
-          "pid": 28
-        }
-      ]
-    },
-    {
-      "worker": 3,
-      "variants": [
-        "mft-fence-stop",
-        "mft-guide-rail-800",
-        "mft-rail-corner-assembly",
-        "mft-rail-corner-bracket",
-        "mft-rail-straight-coupler",
-        "mft-rail-support-bracket",
-        "mft-rail-support-bracket-rear",
-        "mft-right-extension",
-        "mft-support-frame-assembly",
-        "mft-wood-front-strip",
-        "mft-wood-guide-stop-rear"
-      ],
-      "estimated_seconds": 44.888,
-      "returncode": 0,
-      "python_pid": 13,
-      "elapsed_seconds": 62.854544973,
-      "process_starts": [
-        {
-          "role": "build",
-          "pid": 26
+          "pid": 12
         }
       ]
     }
@@ -75,8 +38,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 14,
-      "startup_seconds": 0.007504001999990351,
+      "pid": 11,
+      "startup_seconds": 0.006930750999998736,
       "initialization": [
         {
           "request": {
@@ -131,64 +94,8 @@
     },
     {
       "role": "build",
-      "pid": 28,
-      "startup_seconds": 0.0070861540000066725,
-      "initialization": [
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-              "protocolVersion": "2025-06-18",
-              "capabilities": {},
-              "clientInfo": {
-                "name": "forge-dev",
-                "version": "0.1.0"
-              }
-            }
-          }
-        },
-        {
-          "response": {
-            "id": 1,
-            "jsonrpc": "2.0",
-            "result": {
-              "capabilities": {
-                "completions": {},
-                "prompts": {
-                  "listChanged": false
-                },
-                "resources": {
-                  "listChanged": true,
-                  "subscribe": true
-                },
-                "tools": {
-                  "listChanged": false
-                }
-              },
-              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-              "protocolVersion": "2025-06-18",
-              "serverInfo": {
-                "name": "solidcraft",
-                "title": "SolidCraft",
-                "version": "0.61.0"
-              }
-            }
-          }
-        },
-        {
-          "request": {
-            "jsonrpc": "2.0",
-            "method": "notifications/initialized"
-          }
-        }
-      ]
-    },
-    {
-      "role": "build",
-      "pid": 26,
-      "startup_seconds": 0.009633745999991561,
+      "pid": 12,
+      "startup_seconds": 0.006686223000002656,
       "initialization": [
         {
           "request": {
@@ -244,908 +151,146 @@
   ],
   "models": [
     {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/bench_dog_installed.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-2",
-      "elapsed_seconds": 2.7025394450000135,
-      "id": "mft-bench-dog-installed"
+      "source": "/workspace/models/basic/star_knob/cbpf/model.py",
+      "document_id": "ba5c0fee22a547dd2b0227b7dfae0ba0-2",
+      "elapsed_seconds": 2.799669286000011,
+      "id": "star-knob"
     },
     {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/cross_rail.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-3",
-      "elapsed_seconds": 2.332168187999997,
-      "id": "mft-cross-rail-259-5"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/fence.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-4",
-      "elapsed_seconds": 11.387790484000021,
-      "id": "mft-fence-assembly"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/fence_stop.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-2",
-      "elapsed_seconds": 1.9794667419999996,
-      "id": "mft-fence-stop"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/fence_stop.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-5",
-      "elapsed_seconds": 0.8281220599999983,
-      "id": "mft-fence-stop-assembly"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/fence_stop_screw.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-6",
-      "elapsed_seconds": 0.5726002330000028,
-      "id": "mft-fence-stop-screw"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/guide_rail.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-3",
-      "elapsed_seconds": 10.200487834,
-      "id": "mft-guide-rail-800"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/rail_corner.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-4",
-      "elapsed_seconds": 10.038303362000022,
-      "id": "mft-rail-corner-assembly"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_corner_bracket.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-5",
-      "elapsed_seconds": 6.157509258000005,
-      "id": "mft-rail-corner-bracket"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_corner_bracket_rear.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-7",
-      "elapsed_seconds": 7.886546918000022,
-      "id": "mft-rail-corner-bracket-rear"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_corner_insert.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-8",
-      "elapsed_seconds": 2.0686748250000164,
-      "id": "mft-rail-corner-insert"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_straight_coupler.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-6",
-      "elapsed_seconds": 0.9897629260000258,
-      "id": "mft-rail-straight-coupler"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_support_bracket.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-7",
-      "elapsed_seconds": 4.577247881000005,
-      "id": "mft-rail-support-bracket"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rail_support_bracket_rear.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-8",
-      "elapsed_seconds": 4.0582407850000095,
-      "id": "mft-rail-support-bracket-rear"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/right_extension.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-9",
-      "elapsed_seconds": 0.42373285500002567,
-      "id": "mft-right-extension"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/support_frame.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-10",
-      "elapsed_seconds": 21.877582193000023,
-      "id": "mft-support-frame-assembly"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/support_rail_1000.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-9",
-      "elapsed_seconds": 5.1140846890000375,
-      "id": "mft-support-rail-1000"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/front_strip.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-11",
-      "elapsed_seconds": 0.6537094000000252,
-      "id": "mft-wood-front-strip"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/guide_stop_front.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-10",
-      "elapsed_seconds": 1.7847140740000214,
-      "id": "mft-wood-guide-stop-front"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/guide_stop_rear.py",
-      "document_id": "696850e821abdec8d1581549c77d6d32-12",
-      "elapsed_seconds": 1.6858000849999826,
-      "id": "mft-wood-guide-stop-rear"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/rear_strip.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-11",
-      "elapsed_seconds": 0.8291374219999739,
-      "id": "mft-wood-rear-strip"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/subassemblies/work_surface.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-12",
-      "elapsed_seconds": 12.242446354000037,
-      "id": "mft-work-surface-assembly"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/parts/worktop.py",
-      "document_id": "ee070f9985c54b4abab7a2b99c1aa539-13",
-      "elapsed_seconds": 10.009619444999998,
-      "id": "mft-worktop-805"
-    },
-    {
-      "source": "/workspace/models/assemblies/simple_mft_assembly/cbpf/model.py",
-      "document_id": "91fdd346a0452335a8b4bb280a57df2e-2",
-      "elapsed_seconds": 62.487292335999996,
-      "id": "simple-mft-assembly"
+      "source": "/workspace/models/basic/star_knob/cbpf/variants/luxury.py",
+      "document_id": "49031587910f50977a83e759c3ff124b-2",
+      "elapsed_seconds": 12.425825850999985,
+      "id": "star-knob-luxury"
     }
   ],
   "snapshot_cli_invocations": [],
   "native_snapshots": [
     {
-      "path": "/output/models/simple-mft-assembly/model.png",
-      "camera": {
-        "distance": 1250,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          90,
-          0,
-          0
-        ],
-        "yaw": -0.65
-      },
-      "bytes": 238732,
-      "git_blob": "703d1501eb9580d8d24813a2a8f97b614ec40569",
-      "sha256": "e44e263de3475782c78a5b581d643eb51bc4585b2490925f66c7eade8660bee1",
-      "elapsed_seconds": 0.9857569210000179
+      "path": "/output/models/star-knob-luxury/model.png",
+      "camera": null,
+      "bytes": 86335,
+      "git_blob": "d660ed6373a5168b8806af59b751f50dd77e7f31",
+      "sha256": "33c26b267c261cdb1df614e4992e107a6460a1f61c66f0d5f4ed9ff2702a14f0",
+      "elapsed_seconds": 0.15512355100000264
     },
     {
-      "path": "/output/models/simple-mft-assembly/exploded.png",
+      "path": "/output/models/star-knob-luxury/side.png",
       "camera": {
-        "distance": 2050,
-        "fov": 0,
-        "pitch": 0.35,
-        "target": [
-          40,
-          0,
-          150
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 179100,
-      "git_blob": "238081e6dbae16299fb0604a63d164f033f521e7",
-      "sha256": "4649ec04b7a9b706bfae0d0763d020cba22d4f0eae8e0880988aeaa0a6e2238a",
-      "elapsed_seconds": 0.3694578070000034,
-      "exploded_view": "Assembly review",
-      "view_id": 266,
-      "assembled_restored": true
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/support-rails-top.png",
-      "camera": {
-        "distance": 1250,
-        "fov": 0,
-        "pitch": 1.5,
-        "target": [
-          97.5,
-          0,
-          0
-        ],
-        "yaw": 0
-      },
-      "bytes": 98477,
-      "git_blob": "b5733ceda71579cb9a363145e0547cb87ce748b1",
-      "sha256": "d3abc512d9a6466e5c74682d91a8af80ee3ae16cb235acc4d348b906c2018470",
-      "elapsed_seconds": 0.5515122200000064
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/support-rails-right.png",
-      "camera": {
-        "distance": 720,
+        "distance": 100,
         "fov": 0,
         "pitch": 0,
         "target": [
-          500,
           0,
-          -5
+          0,
+          17.5
         ],
-        "yaw": 1.5708
+        "yaw": 0
       },
-      "bytes": 43848,
-      "git_blob": "3f6fde48360a1920c127cc918ab5c41a900dbf22",
-      "sha256": "fc711bd8acdc72abf416cc47cf1670bbf490f87316efb310794df7d6dda4b511",
-      "elapsed_seconds": 0.33732527099999743
+      "bytes": 57167,
+      "git_blob": "451981906ef07205fa1436e2a779b236cc900cd0",
+      "sha256": "805599509279be26718899f76f3c1c5352b2e1f28eee364ed2f54286b12273a8",
+      "elapsed_seconds": 0.13655961599999955
     },
     {
-      "path": "/output/models/simple-mft-assembly/support-corners-underneath.png",
+      "path": "/output/models/star-knob-luxury/top.png",
       "camera": {
-        "distance": 750,
+        "distance": 100,
         "fov": 0,
-        "pitch": -0.55,
+        "pitch": 1.57079632679,
         "target": [
-          -350,
           0,
-          -13.5
+          0,
+          17.5
         ],
-        "yaw": -0.75
+        "yaw": 0
       },
-      "bytes": 205224,
-      "git_blob": "9cf1a7731c132449ad1c0a5e5e00777cb5bc2d6a",
-      "sha256": "a6480e33b2b2906afce20a10bb851afd4cd447331e6970300ea3a2c08a4521c8",
-      "elapsed_seconds": 0.9047050880000143
+      "bytes": 133379,
+      "git_blob": "c7d7bc77e63d8e1232acc63eb9ddcd88b2e89ee8",
+      "sha256": "f247065ad2f26b787c25e5d3abb09b0dd6bd78da710aa0cd7483e4f245cf380d",
+      "elapsed_seconds": 0.1809703039999988
     },
     {
-      "path": "/output/models/simple-mft-assembly/seam-supports-underneath.png",
+      "path": "/output/models/star-knob-luxury/underside.png",
       "camera": {
-        "distance": 750,
+        "distance": 100,
         "fov": 0,
         "pitch": -0.65,
         "target": [
-          402.5,
           0,
-          -15
+          0,
+          17.5
         ],
         "yaw": -0.75
       },
-      "bytes": 249211,
-      "git_blob": "2cf2c6672d114bb7022ac60e72b05e3ced99c80c",
-      "sha256": "b2a0d0a4f812f7f6eb37de127a8cc3b8f30b1a15c61a7ff16a39c6aa2eecf82a",
-      "elapsed_seconds": 1.765833826000005
+      "bytes": 88620,
+      "git_blob": "944310a45f4dd23c0b6c3a7d3e3ad5f88ed9aa0a",
+      "sha256": "75a9190231fbcbf3e81d53e793c7c6bdd5c8bafa59f44de759b27a73c70e9d20",
+      "elapsed_seconds": 0.15656811299999163
     },
     {
-      "path": "/output/models/simple-mft-assembly/left-rail-joint.png",
+      "path": "/output/models/star-knob/model.png",
+      "camera": null,
+      "bytes": 62350,
+      "git_blob": "34b05d197473d72cb791aad77bc37410b58774cb",
+      "sha256": "0ccf6e501747feee55296d4d60595869231fb3a13cadcdb1584d563391830f71",
+      "elapsed_seconds": 0.1591969100000199
+    },
+    {
+      "path": "/output/models/star-knob/side.png",
       "camera": {
-        "distance": 260,
+        "distance": 100,
         "fov": 0,
         "pitch": 0,
         "target": [
-          -393,
-          0,
-          -13.5
-        ],
-        "yaw": 1.5708
-      },
-      "bytes": 46261,
-      "git_blob": "0233c1f6177bb2037e82aaf34864b2866be56ffa",
-      "sha256": "9fc2fd9da42e05237a633e06228a51a4410987c4466caa5d9c2b70ef5096e248",
-      "elapsed_seconds": 0.757085367000002
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/left-rail-joint-inside.png",
-      "camera": {
-        "distance": 180,
-        "fov": 0,
-        "pitch": -0.5,
-        "target": [
-          -382,
-          0,
-          -16.5
-        ],
-        "yaw": -1.5708
-      },
-      "bytes": 51541,
-      "git_blob": "4f6f88810312c38dba264e17a54aa452b89d5a92",
-      "sha256": "75116d9b904faae15fd81afe92d9f500ffed89504547a74d8ac4bf88195c794f",
-      "elapsed_seconds": 0.7061110249999842
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/left-rail-coupler-exploded.png",
-      "camera": {
-        "distance": 180,
-        "fov": 0,
-        "pitch": 0.3,
-        "target": [
-          -631,
-          0,
-          -66.5
-        ],
-        "yaw": 1.2
-      },
-      "bytes": 91690,
-      "git_blob": "598cd794dd2270996550bfbcad2597eda2e356af",
-      "sha256": "fc1330becd479cf58cc596bc08e700572f91c48734480d8d56eee9de7674bb29",
-      "elapsed_seconds": 0.35165670800000726,
-      "exploded_view": "Assembly review",
-      "view_id": 266,
-      "assembled_restored": true
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/rear-detail.png",
-      "camera": {
-        "distance": 220,
-        "fov": 0,
-        "pitch": 0.4,
-        "target": [
-          266,
-          290,
-          30
-        ],
-        "yaw": 2.35
-      },
-      "bytes": 287896,
-      "git_blob": "0a41807131a432578e038769023891d71139f229",
-      "sha256": "bbead5e3b8436675e7e3bc61e1b99d79b0d4cc9987512dc0419e3486a151330d",
-      "elapsed_seconds": 2.805465449000053
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/guide-detail.png",
-      "camera": {
-        "distance": 440,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          321,
-          295,
-          23
-        ],
-        "yaw": 2.35
-      },
-      "bytes": 319927,
-      "git_blob": "44ab5bbc53e21a88c51d6398b774361f0c8d4cbf",
-      "sha256": "f8e536d4a56d429372346f415ca1b5305e8790fbe0632a82fc0d3bf2f2311620",
-      "elapsed_seconds": 1.953012785999988
-    },
-    {
-      "path": "/output/models/simple-mft-assembly/front-guide-detail.png",
-      "camera": {
-        "distance": 220,
-        "fov": 0,
-        "pitch": 0.18,
-        "target": [
-          321,
-          -295,
-          17
-        ],
-        "yaw": 0.79
-      },
-      "bytes": 300123,
-      "git_blob": "490e2c06226f9bac5a46b83b2a29516c8f95e0a5",
-      "sha256": "b555a045006cbf24b23e227feb265b521c1416cb70dc41542328f04ebf047e41",
-      "elapsed_seconds": 1.6297634080000307
-    },
-    {
-      "path": "/output/models/mft-bench-dog-installed/model.png",
-      "camera": {
-        "distance": 64,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
           0,
           0,
-          0
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 79984,
-      "git_blob": "13ee36cf90f9ab794f1a58d3c67f904f630b7fcd",
-      "sha256": "9481217d67662f6a39f67aff77a048670ffed74d522801bfd856e326ea245ebc",
-      "elapsed_seconds": 0.29856396399998175
-    },
-    {
-      "path": "/output/models/mft-cross-rail-259-5/model.png",
-      "camera": {
-        "distance": 415.20000000000005,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          0,
-          129.75,
-          9
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 80095,
-      "git_blob": "5abe4a0463d1b148d18ab553eadef61ed47e9188",
-      "sha256": "39805a1295cbf67ce08dcb0d645c118f3cf42519d6139bb52ab02966664fdbc0",
-      "elapsed_seconds": 0.22380406499999594
-    },
-    {
-      "path": "/output/models/mft-fence-assembly/model.png",
-      "camera": null,
-      "bytes": 50803,
-      "git_blob": "7cae6bd494631a1dad8ab2e77cd91370493ff10d",
-      "sha256": "dbeeb38a8d10d71e296aac6e60a8ff31297642c9a2471171a532766ffeb89b8b",
-      "elapsed_seconds": 0.18043967200003408
-    },
-    {
-      "path": "/output/models/mft-fence-assembly/front-mount-detail.png",
-      "camera": {
-        "distance": 155,
-        "fov": 0,
-        "pitch": 0.15,
-        "target": [
-          335,
-          -295,
-          10
-        ],
-        "yaw": 0.35
-      },
-      "bytes": 67527,
-      "git_blob": "94d8305e4e306cc57f24e68a460ef96445b2d777",
-      "sha256": "8ba130946da57cb767b34d998c40e0ebd6bbd27eb993021868f9df89510bccbf",
-      "elapsed_seconds": 0.4423585440000011
-    },
-    {
-      "path": "/output/models/mft-fence-assembly/rear-mount-detail.png",
-      "camera": {
-        "distance": 155,
-        "fov": 0,
-        "pitch": 0.15,
-        "target": [
-          335,
-          295,
-          10
-        ],
-        "yaw": 2.35
-      },
-      "bytes": 93549,
-      "git_blob": "5de1594d60f5dacd8efb237db5d42e9421780f5b",
-      "sha256": "a38b3003e9a7438227c2b4d80b75912d410bf1059c2032aa67267b6bc4e5ad22",
-      "elapsed_seconds": 0.630709754999998
-    },
-    {
-      "path": "/output/models/mft-fence-stop-assembly/model.png",
-      "camera": null,
-      "bytes": 66200,
-      "git_blob": "9b2dd3e9664b069df1dd4b1c0b4f97ac31a238c0",
-      "sha256": "6b79c78c904daf7f285b9f3c98408628e4d3b914d9f8f3d35a736a2bc6688dbe",
-      "elapsed_seconds": 0.3003961610000374
-    },
-    {
-      "path": "/output/models/mft-fence-stop-screw/model.png",
-      "camera": null,
-      "bytes": 108997,
-      "git_blob": "a8665c1f38188bf87596099fb3ecbb77d8a0ce01",
-      "sha256": "2bf0d47ae20b6dbbb40ae887e55896850944f4502b7bb0674809d522f7f4d4d7",
-      "elapsed_seconds": 0.22658484300001192
-    },
-    {
-      "path": "/output/models/mft-rail-corner-bracket-rear/model.png",
-      "camera": {
-        "distance": 340,
-        "fov": 0,
-        "pitch": 0.65,
-        "target": [
-          63.5,
-          28,
-          16.5
-        ],
-        "yaw": -0.78
-      },
-      "bytes": 64619,
-      "git_blob": "699bd821e97a5e9206c468b057da61388d217cd5",
-      "sha256": "75382982cce36b8c4255dd7b2af8ad2321a238685adb2adc3b04a4a1a45d0310",
-      "elapsed_seconds": 0.25750935100001016
-    },
-    {
-      "path": "/output/models/mft-rail-corner-bracket-rear/underside.png",
-      "camera": {
-        "distance": 340,
-        "fov": 0,
-        "pitch": -0.65,
-        "target": [
-          63.5,
-          28,
-          16.5
-        ],
-        "yaw": -0.78
-      },
-      "bytes": 54959,
-      "git_blob": "5e67bad5174dcf84328d6a97b8aa578c2cb6bdce",
-      "sha256": "a57f9e45d99ae6061c8a6531e8692e56b02d0b58dd50cb1cfe2c360033f4b3de",
-      "elapsed_seconds": 0.251015246999998
-    },
-    {
-      "path": "/output/models/mft-rail-corner-insert/model.png",
-      "camera": {
-        "distance": 90,
-        "fov": 0,
-        "pitch": 0.4,
-        "target": [
-          -9,
-          -9,
-          13.3
-        ],
-        "yaw": -0.78
-      },
-      "bytes": 30181,
-      "git_blob": "c536c2e08ef2ce6a5096b95d23312ca6c2e500c8",
-      "sha256": "b3ea407d23d50298ac95651b13b6990c51873ea09d0b057ac33e5bcf95871386",
-      "elapsed_seconds": 0.24501696200002243
-    },
-    {
-      "path": "/output/models/mft-rail-corner-insert/top.png",
-      "camera": {
-        "distance": 85,
-        "fov": 0,
-        "pitch": 1.48,
-        "target": [
-          -9,
-          -9,
-          13.3
+          17.5
         ],
         "yaw": 0
       },
-      "bytes": 36845,
-      "git_blob": "88a716a7796785307f1ad9e6a2e5af205ab7bbbf",
-      "sha256": "95b5b5d3d412e5a6ea12e227146fd805054e607314f8dc9284ff68781a3feb82",
-      "elapsed_seconds": 0.20643891600002462
+      "bytes": 42488,
+      "git_blob": "99bd1564baf49f6b7551028289b4aba19f97dd16",
+      "sha256": "762697bd06d081780e84235ca1708a94b227f28adaee17ef7a8e23c81cc4bc42",
+      "elapsed_seconds": 0.1542472989999908
     },
     {
-      "path": "/output/models/mft-rail-corner-insert/underside.png",
+      "path": "/output/models/star-knob/top.png",
       "camera": {
-        "distance": 90,
+        "distance": 100,
         "fov": 0,
-        "pitch": -0.5,
-        "target": [
-          -9,
-          -9,
-          9.8
-        ],
-        "yaw": -0.78
-      },
-      "bytes": 31723,
-      "git_blob": "f707f16b9df41fef8854cd8d85c699a50bbe7dad",
-      "sha256": "c1dc97d5a3922e5300880c2b54a012e981af182fe7f3373f3b3544c4742d36f0",
-      "elapsed_seconds": 0.2637148750000051
-    },
-    {
-      "path": "/output/models/mft-support-rail-1000/model.png",
-      "camera": {
-        "distance": 1600,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          0,
-          500,
-          9
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 50356,
-      "git_blob": "806f5b86beb46c746f9546fd6cc6db1566646bcf",
-      "sha256": "1013e5706aaed254a734dbdb540a2e49334b26ed9476206979b48b7af6b66726",
-      "elapsed_seconds": 0.2085156280000433
-    },
-    {
-      "path": "/output/models/mft-wood-guide-stop-front/model.png",
-      "camera": null,
-      "bytes": 67554,
-      "git_blob": "248a95720a080edf9aa2d496f1ee4eb317232a25",
-      "sha256": "24ad07f2f4885eb93d056d253b964b2868af8275505afeb0836ea0792f7eb06e",
-      "elapsed_seconds": 0.1528982049999854
-    },
-    {
-      "path": "/output/models/mft-wood-rear-strip/model.png",
-      "camera": null,
-      "bytes": 44613,
-      "git_blob": "14713341fa62324713608cac730af9ec61dffa48",
-      "sha256": "49bccfab3cc47e23338ae60732c0d3cb596e80a7fa3f72db751b3fad6c9e5af5",
-      "elapsed_seconds": 0.15039206500000546
-    },
-    {
-      "path": "/output/models/mft-work-surface-assembly/model.png",
-      "camera": {
-        "distance": 1250,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          97.5,
-          0,
-          9
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 95960,
-      "git_blob": "cccfafd75fb5a6aff8f23aeb3d7e885bd6c142d7",
-      "sha256": "8e6b06545f65b82a60c1eceed53122bc7792bb0bb77b8a4fdc72a801ac7b211c",
-      "elapsed_seconds": 0.4038876250000385
-    },
-    {
-      "path": "/output/models/mft-worktop-805/model.png",
-      "camera": {
-        "distance": 1288,
-        "fov": 0,
-        "pitch": 0.55,
+        "pitch": 1.57079632679,
         "target": [
           0,
           0,
-          9
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 83722,
-      "git_blob": "d83392b3b26a3f724d529b7dde2ab345023ea3cf",
-      "sha256": "cc6f8e47d66302234df8d9b838d3712938fbf0d31306d1a95b22ea9634bd5d6b",
-      "elapsed_seconds": 0.3702824499999906
-    },
-    {
-      "path": "/output/models/mft-worktop-805/underside.png",
-      "camera": {
-        "distance": 1288,
-        "fov": 0,
-        "pitch": -1.5,
-        "target": [
-          0,
-          0,
-          0
+          17.5
         ],
         "yaw": 0
       },
-      "bytes": 79429,
-      "git_blob": "3e6d962d3fd3409553a7fc1ab8877b0ff0b3a267",
-      "sha256": "91eecf6eaa327b6fdcd72541465043b160ced15101483688e0fe9fc0412257db",
-      "elapsed_seconds": 0.606689662000008
+      "bytes": 88527,
+      "git_blob": "159a6c960c32efc6dc8a66b932a7ae8a93fe6630",
+      "sha256": "074fcb16784a004b9e8bccbfaa478da4552d075d33e3c183c0ffe8a6c24c8ced",
+      "elapsed_seconds": 0.1997298869999895
     },
     {
-      "path": "/output/models/mft-fence-stop/model.png",
-      "camera": null,
-      "bytes": 51657,
-      "git_blob": "3d6ee0618c2d781cb7061588a8f21ae2b4fa2218",
-      "sha256": "936d9aebdb7bd8b91a510665bf21c1835a9c6666b2272a3b00a12b700279f003",
-      "elapsed_seconds": 0.31122282500001575
-    },
-    {
-      "path": "/output/models/mft-guide-rail-800/model.png",
+      "path": "/output/models/star-knob/underside.png",
       "camera": {
-        "distance": 1280,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          92.1,
-          0,
-          5.25
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 127818,
-      "git_blob": "0df19f8c1b2e93ee17eddd114fb060214f2bf70f",
-      "sha256": "7353bad9bdf81bc44e38ca1d6d8b3c4c3becd65dc7f69f863f207c7e1ee044c6",
-      "elapsed_seconds": 0.7316242869999883
-    },
-    {
-      "path": "/output/models/mft-rail-corner-assembly/model.png",
-      "camera": {
-        "distance": 245,
-        "fov": 0,
-        "pitch": 0.45,
-        "target": [
-          45,
-          45,
-          -13.5
-        ],
-        "yaw": -0.78
-      },
-      "bytes": 149483,
-      "git_blob": "d8ae1d32a3bb2cf4867e2abaafa22a5702c62fa4",
-      "sha256": "d6b29cbb4a12eaea32b4d0aa6a625d184d66e896c6f5a440bb1b0ad71ff11c84",
-      "elapsed_seconds": 0.523547662999988
-    },
-    {
-      "path": "/output/models/mft-rail-corner-assembly/top.png",
-      "camera": {
-        "distance": 245,
-        "fov": 0,
-        "pitch": 1.48,
-        "target": [
-          45,
-          45,
-          -5
-        ],
-        "yaw": 0
-      },
-      "bytes": 42569,
-      "git_blob": "ca86d4a977de323f18e1e1b1ffc54b025b6fef33",
-      "sha256": "e51135e6e18072cd0d26233058dc20a31563530cd40562180fe53401196c737d",
-      "elapsed_seconds": 0.37988611899999114
-    },
-    {
-      "path": "/output/models/mft-rail-corner-assembly/outside.png",
-      "camera": {
-        "distance": 230,
-        "fov": 0,
-        "pitch": 0.18,
-        "target": [
-          20,
-          20,
-          -13.5
-        ],
-        "yaw": 2.35
-      },
-      "bytes": 111482,
-      "git_blob": "791ad5d0d3fff790f980ecd581c9dbd040542965",
-      "sha256": "8f32118f492704bc42d818c49c24e280f207b8db9c7c252dc7055e256afc7dfe",
-      "elapsed_seconds": 0.4666602489999718
-    },
-    {
-      "path": "/output/models/mft-rail-corner-bracket/model.png",
-      "camera": {
-        "distance": 340,
-        "fov": 0,
-        "pitch": 0.65,
-        "target": [
-          28,
-          63.5,
-          16.5
-        ],
-        "yaw": -0.78
-      },
-      "bytes": 58512,
-      "git_blob": "c1fb33814f40c16ce4bea57a256c97a1d03f8d45",
-      "sha256": "b31ee6717538c401c21751a3030ad79ec377e22c318b3f785ceb299db62081c9",
-      "elapsed_seconds": 0.25690684199997804
-    },
-    {
-      "path": "/output/models/mft-rail-corner-bracket/underside.png",
-      "camera": {
-        "distance": 340,
+        "distance": 100,
         "fov": 0,
         "pitch": -0.65,
         "target": [
-          28,
-          63.5,
-          16.5
-        ],
-        "yaw": -0.78
-      },
-      "bytes": 58382,
-      "git_blob": "060e38ade332dc35c7dd6e1a4f466d022fe5f152",
-      "sha256": "7c12e50311a91799206ec4bf5f92d21290fa687c7eda75e9eb89d54632201768",
-      "elapsed_seconds": 0.25418098700004066
-    },
-    {
-      "path": "/output/models/mft-rail-straight-coupler/model.png",
-      "camera": {
-        "distance": 192,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          -6.5,
           0,
-          16.5
+          0,
+          17.5
         ],
         "yaw": -0.75
       },
-      "bytes": 45446,
-      "git_blob": "956adca8fa82d5d98884d3f0d89ffe07839ff74c",
-      "sha256": "ec273951beb593c4581637f3c939439f71dcb18fba6c2b431fc0af437909f268",
-      "elapsed_seconds": 0.24600324599998658
-    },
-    {
-      "path": "/output/models/mft-rail-support-bracket/model.png",
-      "camera": {
-        "distance": 340,
-        "fov": 0,
-        "pitch": 0.65,
-        "target": [
-          62.5,
-          57.5,
-          16.5
-        ],
-        "yaw": 2.2
-      },
-      "bytes": 50367,
-      "git_blob": "92481f8bee57cd010dc22ec0b426fc6959bbc817",
-      "sha256": "483aa3fa883a6abfd1275117656374dafc0b00dd3c3732890f721fcca84cb563",
-      "elapsed_seconds": 0.21946605199997293
-    },
-    {
-      "path": "/output/models/mft-rail-support-bracket/underside.png",
-      "camera": {
-        "distance": 340,
-        "fov": 0,
-        "pitch": -0.65,
-        "target": [
-          62.5,
-          57.5,
-          16.5
-        ],
-        "yaw": 2.2
-      },
-      "bytes": 57947,
-      "git_blob": "16f2328553cb387deadc6d669da12d355b03a7c6",
-      "sha256": "5bf57cc06a4ccaa8eaa0cdfd9d5a98521980e9ed0473084e5bf302e95c3c101b",
-      "elapsed_seconds": 0.24888674699997182
-    },
-    {
-      "path": "/output/models/mft-rail-support-bracket-rear/model.png",
-      "camera": {
-        "distance": 340,
-        "fov": 0,
-        "pitch": 0.65,
-        "target": [
-          62.5,
-          57.5,
-          16.5
-        ],
-        "yaw": 2.2
-      },
-      "bytes": 47428,
-      "git_blob": "872dadca43113f2f9c2a834ac2c65d64be86be86",
-      "sha256": "15322e22e2f9840d831d1fe9f57dc8ee9d7c2b039be26307c081c2f9c2b6f099",
-      "elapsed_seconds": 0.2512494800000127
-    },
-    {
-      "path": "/output/models/mft-rail-support-bracket-rear/underside.png",
-      "camera": {
-        "distance": 340,
-        "fov": 0,
-        "pitch": -0.65,
-        "target": [
-          62.5,
-          57.5,
-          16.5
-        ],
-        "yaw": 2.2
-      },
-      "bytes": 50748,
-      "git_blob": "27f0fbee8de58e1a8a34772474606daec97b096f",
-      "sha256": "a8f1680b88835a795325de35634dc760690534faab7fca88d4a92411b53b0d31",
-      "elapsed_seconds": 0.27950320100001136
-    },
-    {
-      "path": "/output/models/mft-right-extension/model.png",
-      "camera": {
-        "distance": 888,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          0,
-          0,
-          9
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 46120,
-      "git_blob": "b94499767fd1827b622aeab9b21d3100fd8252f2",
-      "sha256": "19f9465976b6aa56b4a585ab9f7f1af0d9c03a4fc986b80a2aad14345910f480",
-      "elapsed_seconds": 0.18714902100003883
-    },
-    {
-      "path": "/output/models/mft-support-frame-assembly/model.png",
-      "camera": {
-        "distance": 1250,
-        "fov": 0,
-        "pitch": 0.55,
-        "target": [
-          97.5,
-          0,
-          -13.5
-        ],
-        "yaw": -0.75
-      },
-      "bytes": 147515,
-      "git_blob": "633067e238141a289eb2d518c2896ebfbe66578a",
-      "sha256": "e531e4e9ced2f5babc4d59a336b4df74d23b036d64b6669bf10c6a2ea75f5c37",
-      "elapsed_seconds": 0.26353385300001264
-    },
-    {
-      "path": "/output/models/mft-wood-front-strip/model.png",
-      "camera": null,
-      "bytes": 48747,
-      "git_blob": "a31faad35cedf498773bcf8fcc34f8ed950599ea",
-      "sha256": "088b6468df830c83bd5592cd32cc2a7d444d93f8103bec025e2a72ae682e19ce",
-      "elapsed_seconds": 0.1380791920000206
-    },
-    {
-      "path": "/output/models/mft-wood-guide-stop-rear/model.png",
-      "camera": null,
-      "bytes": 55783,
-      "git_blob": "c3223e3b754fe9830d08057571f9b8f0e529d210",
-      "sha256": "f71bd8f285e1e2ec15f60310cbb74487777998d33c84b0f7571f743a9d86da7d",
-      "elapsed_seconds": 0.1677980439999942
+      "bytes": 80535,
+      "git_blob": "c114d3150fedcb5597a40236b07df863b3a7c0f6",
+      "sha256": "4bf9383fd6f0a08c82d1d368086a3c3fbab820081838d704636615d7c408f0ad",
+      "elapsed_seconds": 0.232189223000006
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 63.263318578999986,
+  "elapsed_seconds": 12.739934462000008,
   "worker_errors": []
 }
