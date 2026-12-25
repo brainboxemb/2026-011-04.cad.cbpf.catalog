@@ -16,7 +16,7 @@ rib_depth_mm = Parameter("rib_depth_mm", 5)
 rib_width_mm = Parameter("rib_width_mm", 3)
 bracket_spacing_mm = Parameter("bracket_spacing_mm", 130)
 
-model = shelf.BathroomGapShelf(
+model = shelf.FixedShelf(
     gap_mm=gap_mm,
     drop_mm=drop_mm,
     bracket_width_mm=bracket_width_mm,

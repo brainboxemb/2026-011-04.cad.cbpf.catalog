@@ -12,7 +12,7 @@ rim_width_mm = Parameter("rim_width_mm", 2.5)
 bracket_spacing_mm = Parameter("bracket_spacing_mm", 130)
 travel_mm = Parameter("travel_mm", 20)
 
-model = wedges.BathroomShelfAdjustable(
+model = wedges.AdjustableShelf(
     gap_mm=gap_mm,
     drop_mm=drop_mm,
     bracket_width_mm=bracket_width_mm,

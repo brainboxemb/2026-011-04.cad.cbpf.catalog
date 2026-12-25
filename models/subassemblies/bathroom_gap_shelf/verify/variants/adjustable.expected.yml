@@ -4,8 +4,8 @@ tolerance_mm3: 0.1
 unordered_bodies: true
 assembly:
   placements:
-    - label: "Cabinet Plate A Left"
-      definition: "BathroomShelfCabinetWedge"
+    - label: "Support L"
+      definition: "SupportA"
       frame:
         origin: [0,-65,0]
         x: [1, 0, 0]
@@ -13,10 +13,10 @@ assembly:
         z: [0, 0, 1]
       closed: true
       minimum: [8,-71,-120]
-      maximum: [100,-59,2.5]
-      volume_mm3: 59025.83119993
-    - label: "Cabinet Plate A Right"
-      definition: "BathroomShelfCabinetWedge"
+      maximum: [100,-59,3.1]
+      volume_mm3: 59291.13476278
+    - label: "Support R"
+      definition: "SupportA"
       frame:
         origin: [0,65,0]
         x: [1, 0, 0]
@@ -24,10 +24,10 @@ assembly:
         z: [0, 0, 1]
       closed: true
       minimum: [8,59,-120]
-      maximum: [100,71,2.5]
-      volume_mm3: 59025.83119993
-    - label: "Wall Cheek B1 Left"
-      definition: "BathroomShelfWallWedge"
+      maximum: [100,71,3.1]
+      volume_mm3: 59291.13476278
+    - label: "Housing L"
+      definition: "HousingB1"
       frame:
         origin: [-5,-74.3,-20]
         x: [1, 0, 0]
@@ -37,8 +37,8 @@ assembly:
       minimum: [0,-77.3,-138]
       maximum: [71,-55.7,-36]
       volume_mm3: 46027.57748924
-    - label: "Wall Cheek B2 Left"
-      definition: "BathroomShelfWallCover"
+    - label: "Cover L"
+      definition: "CoverB2"
       frame:
         origin: [-5,-55.7,-20]
         x: [1, 0, 0]
@@ -48,8 +48,8 @@ assembly:
       minimum: [0,-58.7,-138]
       maximum: [71,-52.7,-36]
       volume_mm3: 28461.87724317
-    - label: "Wall Cheek B1 Right"
-      definition: "BathroomShelfWallWedge"
+    - label: "Housing R"
+      definition: "HousingB1"
       frame:
         origin: [-5,55.7,-20]
         x: [1, 0, 0]
@@ -59,8 +59,8 @@ assembly:
       minimum: [0,52.7,-138]
       maximum: [71,74.3,-36]
       volume_mm3: 46027.57748924
-    - label: "Wall Cheek B2 Right"
-      definition: "BathroomShelfWallCover"
+    - label: "Cover R"
+      definition: "CoverB2"
       frame:
         origin: [-5,74.3,-20]
         x: [1, 0, 0]
@@ -70,8 +70,8 @@ assembly:
       minimum: [0,71.3,-138]
       maximum: [71,77.3,-36]
       volume_mm3: 28461.87724317
-    - label: "Guide Left 1"
-      definition: "BathroomShelfGuideReference"
+    - label: "Guide L1"
+      definition: "GuideBolt"
       frame:
         origin: [46,-65,-106]
         x: [1, 0, 0]
@@ -81,8 +81,8 @@ assembly:
       minimum: [40,-79.3,-112]
       maximum: [52,-49.7,-100]
       volume_mm3: 1349.62820398
-    - label: "Guide Left 2"
-      definition: "BathroomShelfGuideReference"
+    - label: "Guide L2"
+      definition: "GuideBolt"
       frame:
         origin: [53.5,-65,-76]
         x: [1, 0, 0]
@@ -92,8 +92,8 @@ assembly:
       minimum: [47.5,-79.3,-82]
       maximum: [59.5,-49.7,-70]
       volume_mm3: 1349.62820398
-    - label: "Guide Right 1"
-      definition: "BathroomShelfGuideReference"
+    - label: "Guide R1"
+      definition: "GuideBolt"
       frame:
         origin: [46,65,-106]
         x: [1, 0, 0]
@@ -103,8 +103,8 @@ assembly:
       minimum: [40,50.7,-112]
       maximum: [52,80.3,-100]
       volume_mm3: 1349.62820398
-    - label: "Guide Right 2"
-      definition: "BathroomShelfGuideReference"
+    - label: "Guide R2"
+      definition: "GuideBolt"
       frame:
         origin: [53.5,65,-76]
         x: [1, 0, 0]
@@ -114,8 +114,8 @@ assembly:
       minimum: [47.5,50.7,-82]
       maximum: [59.5,80.3,-70]
       volume_mm3: 1349.62820398
-    - label: "Shelf Board"
-      definition: "BathroomShelfAdjustableBoard"
+    - label: "Tray"
+      definition: "Tray"
       frame:
         origin: [5,0,0]
         x: [1, 0, 0]
@@ -124,7 +124,7 @@ assembly:
       closed: true
       minimum: [6,-90,0]
       maximum: [120,90,10]
-      volume_mm3: 138489.30330114
+      volume_mm3: 141300.06330114
   contacts: []
 parameters:
   gap_mm: {unit: mm, value: 100}
@@ -141,57 +141,57 @@ edits:
   - changes: {travel_mm: 0}
     zero_counter_issue: brainboxemb/lib.py.cad.cbpf#494
     placement_changes:
-      Wall Cheek B1 Left:
+      Housing L:
         origin: [0,-74.3,0]
         minimum: [5,-77.3,-118]
         maximum: [76,-55.7,-16]
-      Wall Cheek B2 Left:
+      Cover L:
         origin: [0,-55.7,0]
         minimum: [5,-58.7,-118]
         maximum: [76,-52.7,-16]
-      Wall Cheek B1 Right:
+      Housing R:
         origin: [0,55.7,0]
         minimum: [5,52.7,-118]
         maximum: [76,74.3,-16]
-      Wall Cheek B2 Right:
+      Cover R:
         origin: [0,74.3,0]
         minimum: [5,71.3,-118]
         maximum: [76,77.3,-16]
   - changes: {travel_mm: 40}
     zero_counter_issue: brainboxemb/lib.py.cad.cbpf#494
     placement_changes:
-      Wall Cheek B1 Left:
+      Housing L:
         origin: [-10,-74.3,-40]
         minimum: [-5,-77.3,-158]
         maximum: [66,-55.7,-56]
-      Wall Cheek B2 Left:
+      Cover L:
         origin: [-10,-55.7,-40]
         minimum: [-5,-58.7,-158]
         maximum: [66,-52.7,-56]
-      Wall Cheek B1 Right:
+      Housing R:
         origin: [-10,55.7,-40]
         minimum: [-5,52.7,-158]
         maximum: [66,74.3,-56]
-      Wall Cheek B2 Right:
+      Cover R:
         origin: [-10,74.3,-40]
         minimum: [-5,71.3,-158]
         maximum: [66,77.3,-56]
   - changes: {travel_mm: 20}
     zero_counter_issue: brainboxemb/lib.py.cad.cbpf#494
     placement_changes:
-      Wall Cheek B1 Left:
+      Housing L:
         origin: [-5,-74.3,-20]
         minimum: [0,-77.3,-138]
         maximum: [71,-55.7,-36]
-      Wall Cheek B2 Left:
+      Cover L:
         origin: [-5,-55.7,-20]
         minimum: [0,-58.7,-138]
         maximum: [71,-52.7,-36]
-      Wall Cheek B1 Right:
+      Housing R:
         origin: [-5,55.7,-20]
         minimum: [0,52.7,-138]
         maximum: [71,74.3,-36]
-      Wall Cheek B2 Right:
+      Cover R:
         origin: [-5,74.3,-20]
         minimum: [0,71.3,-138]
         maximum: [71,77.3,-36]

@@ -35,7 +35,7 @@ def screw_stations(gap_mm, clearance_mm):
 
 
 @component
-class BathroomShelfBracket:
+class FixedBracket:
     """One flat-printable square frame contained within the gap."""
 
     gap_mm = 100
@@ -48,12 +48,12 @@ class BathroomShelfBracket:
     def build(self):
         bracket = self._form_frame()
         bracket = self._cut_square_pattern(bracket)
-        return self._cut_screw_pilots(bracket)
+        return self._cut_screw_pilots(bracket).rename("Bracket")
 
     def _form_frame(self):
         # The lower wall-side edge is recessed, so the upper wall pad
         # and lower vanity-side pad form the intended opposing contacts.
-        with Sketch("Frame outline", plane=Plane.XZ) as outline:
+        with Sketch("Outline", plane=Plane.XZ) as outline:
             Path2D([
                 Start(0, -WALL_CONTACT_HEIGHT_MM),
                 Right(WALL_RELIEF_MM, name="Wall relief"),
@@ -75,7 +75,7 @@ class BathroomShelfBracket:
         # Cut the four fixed openings separately, retaining the central cross.
         for row, z in enumerate((center_z - row_offset, center_z + row_offset)):
             for column, x in enumerate(screw_stations(self.gap_mm, self.clearance_mm)):
-                with Sketch(f"Square opening {row + 1}.{column + 1}", plane=Plane.XZ) as opening:
+                with Sketch(f"Opening {row + 1}.{column + 1}", plane=Plane.XZ) as opening:
                     RoundedRectangle2D(size, height, radius=OPENING_RADIUS_MM).move(x=x, y=z)
                 bracket = bracket - opening.extrude(
                     self.bracket_width_mm + 2 * CUT_MARGIN_MM, dir=Direction.BOTH,
@@ -92,7 +92,7 @@ class BathroomShelfBracket:
 
 
 @component
-class BathroomShelfBoard:
+class FixedTray:
     """Printable shallow tray with four flush screw holes."""
 
     gap_mm = 100
@@ -110,7 +110,7 @@ class BathroomShelfBoard:
     def build(self):
         board = self._form_tray()
         board = self._reinforce_underside(board)
-        return self._cut_screw_holes(board).rename("Shelf tray")
+        return self._cut_screw_holes(board).rename("Tray")
 
     def _form_tray(self):
         front_x = self.gap_mm + self.overlap_mm
@@ -118,13 +118,13 @@ class BathroomShelfBoard:
         center_x = (front_x + BOARD_WALL_CLEARANCE_MM) / 2
         total_height = self.board_thickness_mm + self.rim_height_mm
 
-        with Sketch("Rounded tray outline") as outline:
+        with Sketch("Outline") as outline:
             RoundedRectangle2D(
                 width, self.shelf_length_mm, radius=BOARD_CORNER_RADIUS_MM,
             ).move(x=center_x)
         board = outline.extrude(total_height)
 
-        with Sketch("Tray recess", offset=total_height) as recess:
+        with Sketch("Recess", offset=total_height) as recess:
             RoundedRectangle2D(
                 width - 2 * self.rim_width_mm,
                 self.shelf_length_mm - 2 * self.rim_width_mm,
@@ -161,7 +161,7 @@ class BathroomShelfBoard:
 
 
 @assembly
-class BathroomGapShelf:
+class FixedShelf:
     """Two linked bracket occurrences and one removable board."""
 
     gap_mm = 100
@@ -180,8 +180,8 @@ class BathroomGapShelf:
     bracket_spacing_mm = 130
 
     def build(self):
-        bracket = BathroomShelfBracket.instance(
-            name="Bracket Left",
+        bracket = FixedBracket.instance(
+            name="Bracket L",
             gap_mm=self.gap_mm,
             drop_mm=self.drop_mm,
             bracket_width_mm=self.bracket_width_mm,
@@ -189,11 +189,11 @@ class BathroomGapShelf:
             pilot_diameter_mm=self.pilot_diameter_mm,
             pilot_depth_mm=self.pilot_depth_mm,
         )
-        right = bracket.copy(name="Bracket Right")
+        right = bracket.copy(name="Bracket R")
         bracket.at(y=-self.bracket_spacing_mm / 2)
         right.at(y=self.bracket_spacing_mm / 2)
-        BathroomShelfBoard.instance(
-            name="Shelf Board",
+        FixedTray.instance(
+            name="Tray",
             gap_mm=self.gap_mm,
             overlap_mm=self.overlap_mm,
             clearance_mm=self.clearance_mm,

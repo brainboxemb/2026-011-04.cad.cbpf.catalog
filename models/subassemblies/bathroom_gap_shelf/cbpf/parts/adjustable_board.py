@@ -10,7 +10,7 @@ rim_width_mm = Parameter("rim_width_mm", 2.5)
 bracket_spacing_mm = Parameter("bracket_spacing_mm", 130)
 bracket_width_mm = Parameter("bracket_width_mm", 18)
 
-model = wedges.BathroomShelfAdjustableBoard(
+model = wedges.Tray(
     gap_mm=gap_mm,
     overlap_mm=overlap_mm,
     shelf_length_mm=shelf_length_mm,
