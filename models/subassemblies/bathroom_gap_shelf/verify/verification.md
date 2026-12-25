@@ -65,7 +65,7 @@ No load rating is established. Keep the owner outside permanent builds until acc
 
 ## Adjustable housing — experimental alternative
 
-A is fixed to the tray and cabinet side. Its 12 mm thickness is enclosed by two 6 mm B cheeks with 0.3 mm side clearance. Both B cheeks move together. The wall-side bridge and open-ended dovetail join the halves into a rigid housing; two independent direct screws retain the dovetail. Guide bolts are fixed to A through Ø4.5 holes at X/Z (42,-87) and (49.5,-57). Their Ø8 spacer envelopes run through identical 8.5 mm slots in B, with cap centers (42,-87) and (59.5,-17). The slots are in B, not A. The reference guide hardware has 0.3 mm axial clearance on each side and is not an actual fastener specification.
+A is fixed to the tray and cabinet side. Its 12 mm thickness is enclosed by two 6 mm B cheeks with 0.3 mm side clearance. Both B cheeks move together. The wall-side bridge carries two rounded dovetail segments. The cover has a bottom-entry groove with a blind upper end and a trial snap detent. No separate housing screws are used; fixed guide bolts remain. Guide bolts are fixed to A through Ø4.5 holes at X/Z (42,-87) and (49.5,-57). Their Ø8 spacer envelopes run through identical 8.5 mm slots in B, with cap centers (42,-87) and (59.5,-17). The slots are in B, not A. The reference guide hardware has 0.3 mm axial clearance on each side and is not an actual fastener specification.
 
 | Downward B travel | B offset X/Z | Lower bolt in B X/Z | Upper bolt in B X/Z | Width |
 | ---: | --- | --- | --- | ---: |
@@ -75,8 +75,19 @@ A is fixed to the tray and cabinet side. Its 12 mm thickness is enclosed by two 
 
 X increases from wall to cabinet. Viewed with cabinet left, wall right, the slots slope down and right. B moving down and towards the wall increases width. A, tray and guide bolts do not move. The end centers are nominal limits; 0.25 mm radial clearance means actual hard stops are not exact at those centers.
 
-B1's 5 mm wall runs along X=5..10 over the 93 mm cheek height and bridges 12.6 mm. At raised B, A's left edge at Z=-9 is X=10.775, leaving 0.775 mm clearance, increasing as B lowers. Local fastening pads reach X=22 over Z=-96..-84 and -76..-64; A's minimum X in those regions is at least 27.73 mm when raised. The male dovetail has root/tip widths 2.5/4.5 mm, depth 3 mm; B2 groove widths 3.1/5.3 mm and depth 3.3 mm. Two Ø2.8×10 direct screw pilots in B1 and Ø4 holes in B2 are centered X=17, Z=-90/-70. Proposed 3.5×16 mm screws are not modeled; check actual fit. Install B1 beside A, slide B2 onto B1 from below, then install housing screws and the fixed guide hardware.
+### Housing and open pattern
 
-Independent volumes: A = (92+55)/2×120×12 minus two Ø2.8×10 pilots and two Ø4.5×12 guide bores. Base B = (71+56)/2×93×6 minus slot area [8.5×sqrt(17.5²+70²)+π×4.25²]×6. B1 adds 5×12.6×93 bridge, two 12×12×12.6 pads, and (2.5+4.5)/2×3×93 key, then subtracts two Ø2.8×10 pilots. B2 subtracts (3.1+5.3)/2×3.3×93 groove and two Ø4×6 holes. Guide reference volume = π×(2²×12+4²×2×6.3+6²×5). All volumes and placements are independently specified in expected YAML.
+- B1's wall spans X=5..10, height 93 mm and depth 12.6 mm. It clears A by at least 0.775 mm at the raised state. The detent pad spans X=10..23 and Z=-96..-84, outside the swept central plate.
+- Male dovetail root/tip widths 2.4/4.2 mm, depth 3 mm, tip radius 0.35 mm. The two segments run from Z=-92 to -52 and -42 to -20. Their common center X=8.8. The female groove has widths 3.0/4.8, depth 3.3 and corner radius 0.25. It enters at Z=-102 and stops at -19.7. The upper segment is a second engagement near the top; there is no cross-bridge over A's swept region.
+- The trial snap bump is a spherical cap R3, height 0.3 mm, on the low pad at X/Z (19,-90). The matching R3.3 pocket is 0.6 mm deep. A blind stop alone does not prevent reverse sliding. The detent and installed guide bolts must be checked for retention and relative motion. No screw-free lock has been physically established.
+- A has three R3 windows: vertices (23,-16),(49,-16),(35,-43); (63,-16),(90,-16),(90,-53); (63,-58),(90,-58),(90,-108),(57,-108). Both B cheeks have two R2.5 triangular windows: (15,-76),(33,-76),(24,-49) and (15,-41),(38,-16),(15,-16). The cutouts do not enter the guide slots, wall bridge or detent pad.
 
-Check actual print orientation, dovetail fit, assembly path, full stroke, guide hardware, retention, contact pads and progressive 2 kg loading. Geometry alone does not establish self-locking or a load rating. Do not load before physical qualification.
+### Independent volume calculation
+
+For a rounded convex polygon, subtract r²[cot(theta/2)−(π−theta)/2] at each vertex from its sharp polygon area. The three A openings remove 331.907744, 473.463960, 1492.145197 mm²; multiply by 12 mm. The two B windows remove 226.542131, 270.617697 mm²; multiply by 6 mm. The rounded male cross-sectional area above the mating plane is 9.79883850 mm² over 62 mm. The female area is 12.82115923 mm² over 82.3 mm. The added low pad area is 13×12 mm² over 12.6 mm. Spherical cap volume is πh²(R−h/3). All independent nominal volumes and existing travel placements are recorded in expected YAML.
+
+### Print and assembly acceptance
+
+- Print A and the two B parts flat on their broad faces, B1 with the wall up and B2 with the groove up. Male flanks expand 0.9 mm per 3 mm height; female groove flanks have the same shallow expansion with clearance. Inspect the rounded tips and blind-end bridge in a slicer. Support-free printing is an objective, not yet established.
+- Slide B2 down over the two aligned key segments from above. Verify the actual insertion path, snap retention, release force, and absence of relative B1/B2 movement. A perpendicular upper dovetail is excluded because it would need a different insertion direction or occupy the moving plate's swept space.
+- Check actual guide hardware, clearances throughout the stroke, contact pads, printed strength and progressive 2 kg loading. Geometry alone does not establish self-locking or a load rating. Do not load before physical qualification.
