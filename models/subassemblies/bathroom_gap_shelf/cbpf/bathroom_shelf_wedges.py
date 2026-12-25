@@ -38,6 +38,7 @@ TRAY_RAIL_START_MM = 12
 TRAY_RAIL_END_INSET_MM = 6
 TRAY_RAIL_ROOT_MM = 9
 TRAY_RAIL_HEIGHT_MM = 2.5
+TRAY_RAIL_HEAD_MM = 1
 TRAY_RAIL_TIP_RADIUS_MM = 0.35
 TRAY_GROOVE_DEPTH_MM = 2.8
 TRAY_GROOVE_ROOF_WIDTH_MM = 9
@@ -99,9 +100,11 @@ class BathroomShelfCabinetWedge:
                 Start(-root, -JOIN_MM),
                 Right(TRAY_RAIL_ROOT_MM),
                 Up(JOIN_MM),
-                LineTo(tip, TRAY_RAIL_HEIGHT_MM),
+                LineTo(tip, TRAY_RAIL_HEIGHT_MM - TRAY_RAIL_HEAD_MM),
+                Up(TRAY_RAIL_HEAD_MM),
                 Left(thickness, radius=TRAY_RAIL_TIP_RADIUS_MM),
-                LineTo(-root, 0, radius=TRAY_RAIL_TIP_RADIUS_MM),
+                Down(TRAY_RAIL_HEAD_MM, radius=TRAY_RAIL_TIP_RADIUS_MM),
+                LineTo(-root, 0),
                 Close(),
             ])
         length = self.gap_mm - TRAY_RAIL_END_INSET_MM - TRAY_RAIL_START_MM
@@ -214,10 +217,8 @@ class BathroomShelfAdjustableBoard:
         # Inward roof slopes reduce the only flat bridge to 9 mm.
         center = -self.bracket_spacing_mm / 2
         root = TRAY_RAIL_ROOT_MM / 2 + DOVETAIL_CLEARANCE_MM
-        tip = (self.bracket_width_mm / 3 + DOVETAIL_CLEARANCE_MM
-               + (self.bracket_width_mm / 3 - TRAY_RAIL_ROOT_MM / 2)
-               * (TRAY_GROOVE_DEPTH_MM - TRAY_RAIL_HEIGHT_MM)
-               / TRAY_RAIL_HEIGHT_MM)
+        tip = self.bracket_width_mm / 3 + DOVETAIL_CLEARANCE_MM
+        shoulder_z = TRAY_RAIL_HEIGHT_MM - TRAY_RAIL_HEAD_MM
         roof = TRAY_GROOVE_ROOF_WIDTH_MM / 2
         roof_z = TRAY_GROOVE_DEPTH_MM + tip - roof
         with Sketch("Recessed tray dovetail", plane=Plane.YZ) as profile:
@@ -225,10 +226,12 @@ class BathroomShelfAdjustableBoard:
                 Start(center - root, -JOIN_MM),
                 Right(2 * root),
                 Up(JOIN_MM),
+                LineTo(center + tip, shoulder_z),
                 LineTo(center + tip, TRAY_GROOVE_DEPTH_MM),
                 LineTo(center + roof, roof_z),
                 Left(TRAY_GROOVE_ROOF_WIDTH_MM),
                 LineTo(center - tip, TRAY_GROOVE_DEPTH_MM),
+                LineTo(center - tip, shoulder_z),
                 LineTo(center - root, 0),
                 Close(),
             ])
