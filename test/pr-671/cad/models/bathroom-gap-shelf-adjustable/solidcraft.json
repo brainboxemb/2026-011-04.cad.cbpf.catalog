@@ -85,7 +85,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "BathroomShelfAdjustable",
+        "name": "AdjustableShelf",
         "parent": 0,
         "activate": true,
         "grounded": false
@@ -94,7 +94,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "BathroomShelfCabinetWedge",
+        "name": "SupportA",
         "parent": 1,
         "activate": true
       }
@@ -111,7 +111,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Plate A outline",
+        "name": "Outline",
         "plane": {
           "origin": [
             0,
@@ -356,7 +356,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Upper spine window",
+        "name": "Upper opening",
         "plane": {
           "origin": [
             0,
@@ -466,7 +466,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Lower frame window",
+        "name": "Lower opening",
         "plane": {
           "origin": [
             0,
@@ -576,7 +576,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Tray dovetail rail",
+        "name": "Dovetail",
         "plane": {
           "origin": [
             12.0,
@@ -602,35 +602,35 @@
       "params": {
         "points": [
           [
-            -4.5,
+            -3.5,
             -0.5
           ],
           [
-            4.5,
+            3.5,
             -0.5
           ],
           [
-            4.5,
+            3.5,
             0.0
           ],
           [
             "(((bracket_width_mm * 2) / 3) / 2)",
-            1.5
+            2.5
           ],
           [
             "(((bracket_width_mm * 2) / 3) / 2)",
-            2.5
+            3.1
+          ],
+          [
+            "((((bracket_width_mm * 2) / 3) / 2) + (-((bracket_width_mm * 2) / 3)))",
+            3.1
           ],
           [
             "((((bracket_width_mm * 2) / 3) / 2) + (-((bracket_width_mm * 2) / 3)))",
             2.5
           ],
           [
-            "((((bracket_width_mm * 2) / 3) / 2) + (-((bracket_width_mm * 2) / 3)))",
-            1.5
-          ],
-          [
-            -4.5,
+            -3.5,
             0
           ]
         ],
@@ -642,7 +642,7 @@
       "params": {
         "a": "l4",
         "b": "l5",
-        "radius": 0.35
+        "radius": 0.2
       }
     },
     {
@@ -650,7 +650,7 @@
       "params": {
         "a": "l5",
         "b": "l6",
-        "radius": 0.35
+        "radius": 0.2
       }
     },
     {
@@ -687,7 +687,7 @@
       "command": "body.rename",
       "params": {
         "body": "Body1",
-        "name": "Fixed cabinet plate A"
+        "name": "Support A"
       }
     },
     {
@@ -699,7 +699,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "BathroomShelfWallWedge",
+        "name": "HousingB1",
         "parent": 1,
         "activate": true
       }
@@ -716,7 +716,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Plate B outline",
+        "name": "Outline (2)",
         "plane": {
           "origin": [
             0,
@@ -791,7 +791,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Inclined guide slot",
+        "name": "Guide slot",
         "plane": {
           "origin": [
             0,
@@ -865,9 +865,18 @@
       }
     },
     {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
       "command": "sketch.create",
       "params": {
-        "name": "Lower triangular window",
+        "name": "Lower opening (2)",
         "plane": {
           "origin": [
             0,
@@ -965,7 +974,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Middle triangular window",
+        "name": "Middle opening",
         "plane": {
           "origin": [
             0,
@@ -1061,9 +1070,18 @@
       }
     },
     {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
       "command": "sketch.create",
       "params": {
-        "name": "Upper triangular window",
+        "name": "Upper opening (2)",
         "plane": {
           "origin": [
             0,
@@ -1200,7 +1218,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Full upper bridge",
+        "name": "Top wall",
         "plane": {
           "origin": [
             0,
@@ -1272,7 +1290,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Vertical male dovetail",
+        "name": "Side key 1",
         "plane": {
           "origin": [
             0,
@@ -1372,18 +1390,9 @@
       }
     },
     {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
       "command": "sketch.create",
       "params": {
-        "name": "Vertical male dovetail (2)",
+        "name": "Side key 2",
         "plane": {
           "origin": [
             0,
@@ -1483,18 +1492,9 @@
       }
     },
     {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
       "command": "sketch.create",
       "params": {
-        "name": "Vertical male dovetail (3)",
+        "name": "Top key",
         "plane": {
           "origin": [
             0,
@@ -1596,7 +1596,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Upper wall corner bevel",
+        "name": "Top bevel",
         "plane": {
           "origin": [
             0,
@@ -1664,7 +1664,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Lower wall corner bevel",
+        "name": "Bottom bevel",
         "plane": {
           "origin": [
             0,
@@ -1733,7 +1733,7 @@
       "command": "body.rename",
       "params": {
         "body": "Body5",
-        "name": "Sliding housing B1"
+        "name": "Housing B1"
       }
     },
     {
@@ -1745,7 +1745,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "BathroomShelfWallCover",
+        "name": "CoverB2",
         "parent": 1,
         "activate": true
       }
@@ -1762,7 +1762,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Plate B outline (2)",
+        "name": "Outline (3)",
         "plane": {
           "origin": [
             0,
@@ -1846,7 +1846,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Inclined guide slot (2)",
+        "name": "Guide slot (2)",
         "plane": {
           "origin": [
             0,
@@ -1931,7 +1931,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Lower triangular window (2)",
+        "name": "Lower opening (3)",
         "plane": {
           "origin": [
             0,
@@ -2038,7 +2038,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Middle triangular window (2)",
+        "name": "Middle opening (2)",
         "plane": {
           "origin": [
             0,
@@ -2145,7 +2145,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Upper triangular window (2)",
+        "name": "Upper opening (3)",
         "plane": {
           "origin": [
             0,
@@ -2243,7 +2243,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Vertical female dovetail",
+        "name": "Side groove",
         "plane": {
           "origin": [
             0,
@@ -2343,18 +2343,9 @@
       }
     },
     {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
       "command": "sketch.create",
       "params": {
-        "name": "Vertical female dovetail (2)",
+        "name": "Top groove",
         "plane": {
           "origin": [
             0,
@@ -2465,7 +2456,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Upper wall corner bevel (2)",
+        "name": "Top bevel (2)",
         "plane": {
           "origin": [
             0,
@@ -2542,7 +2533,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Lower wall corner bevel (2)",
+        "name": "Bottom bevel (2)",
         "plane": {
           "origin": [
             0,
@@ -2611,7 +2602,7 @@
       "command": "body.rename",
       "params": {
         "body": "Body16",
-        "name": "Sliding cover B2"
+        "name": "Cover B2"
       }
     },
     {
@@ -2623,7 +2614,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "BathroomShelfGuideReference",
+        "name": "GuideBolt",
         "parent": 1,
         "activate": true
       }
@@ -2803,7 +2794,7 @@
       "command": "body.rename",
       "params": {
         "body": "Cylinder",
-        "name": "Guide bolt reference"
+        "name": "Guide bolt"
       }
     },
     {
@@ -2815,7 +2806,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "BathroomShelfAdjustableBoard",
+        "name": "Tray",
         "parent": 1,
         "activate": true
       }
@@ -2832,7 +2823,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Rounded tray outline",
+        "name": "Outline (4)",
         "plane": "XY"
       }
     },
@@ -2872,7 +2863,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Tray recess",
+        "name": "Recess",
         "plane": {
           "origin": [
             0,
@@ -2940,7 +2931,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Recessed tray dovetail",
+        "name": "Dovetail groove",
         "plane": "YZ"
       }
     },
@@ -2949,43 +2940,35 @@
       "params": {
         "points": [
           [
-            "(((-bracket_spacing_mm) / 2) - 4.8 mm)",
+            "(((-bracket_spacing_mm) / 2) - 3.8 mm)",
             -0.5
           ],
           [
-            "((((-bracket_spacing_mm) / 2) - 4.8 mm) + 9.6 mm)",
+            "((((-bracket_spacing_mm) / 2) - 3.8 mm) + 7.6 mm)",
             -0.5
           ],
           [
-            "((((-bracket_spacing_mm) / 2) - 4.8 mm) + 9.6 mm)",
+            "((((-bracket_spacing_mm) / 2) - 3.8 mm) + 7.6 mm)",
             0.0
           ],
           [
             "(((-bracket_spacing_mm) / 2) + ((bracket_width_mm / 3) + 0.3 mm))",
-            1.5
+            2.5
           ],
           [
             "(((-bracket_spacing_mm) / 2) + ((bracket_width_mm / 3) + 0.3 mm))",
-            2.8
+            3.4
           ],
           [
-            "(((-bracket_spacing_mm) / 2) + 4.5 mm)",
-            "((2.8 mm + ((bracket_width_mm / 3) + 0.3 mm)) - 4.5 mm)"
-          ],
-          [
-            "((((-bracket_spacing_mm) / 2) + 4.5 mm) + -9 mm)",
-            "((2.8 mm + ((bracket_width_mm / 3) + 0.3 mm)) - 4.5 mm)"
+            "((((-bracket_spacing_mm) / 2) + ((bracket_width_mm / 3) + 0.3 mm)) + (-(2 * ((bracket_width_mm / 3) + 0.3 mm))))",
+            3.4
           ],
           [
             "(((-bracket_spacing_mm) / 2) - ((bracket_width_mm / 3) + 0.3 mm))",
-            2.8
+            2.5
           ],
           [
-            "(((-bracket_spacing_mm) / 2) - ((bracket_width_mm / 3) + 0.3 mm))",
-            1.5
-          ],
-          [
-            "(((-bracket_spacing_mm) / 2) - 4.8 mm)",
+            "(((-bracket_spacing_mm) / 2) - 3.8 mm)",
             0
           ]
         ],
@@ -3043,7 +3026,7 @@
       "command": "body.rename",
       "params": {
         "body": "Body25",
-        "name": "Shelf tray"
+        "name": "Tray"
       }
     },
     {

@@ -18,7 +18,7 @@ The shelf fills the space between the bathroom cabinet and the wall, without dri
 Each adjustable support consists of three printed parts.
 
 - A slides into a recessed dovetail groove in the tray and rests against the cabinet side. No tray screws are needed.
-- The adjustable tray has a flat 7 mm floor, a raised 3 mm rim and two recessed grooves. Print with its underside on the bed; the groove roof slopes reduce the flat bridge to 9 mm. No downward ribs or screw holes.
+- The adjustable tray has a flat 7 mm floor, a raised 3 mm rim and two recessed grooves. Print with its underside on the bed; the straight dovetail groove has a 12.6 mm bridge. No downward ribs or screw holes.
 - B1 has two short vertical dovetails along the wall-side bridge and one wide upper dovetail. Slide B2 upwards from below to engage both connection regions.
 - The fixed guide bolts retain the assembled halves during use. No extra housing screws or snap bump are used.
 - Rounded openings leave a solid upper flange on A, a cabinet-side spine and solid material around the guide slots.

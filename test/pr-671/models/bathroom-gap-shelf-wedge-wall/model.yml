@@ -8,7 +8,7 @@ title: Bathroom Gap Shelf
 tagline: A small bathroom shelf, without drilling
 description: >
   Make use of the narrow space next to a bathroom cabinet.
-  Print the shelf and its supports, then screw the parts together.
+  Print the tray and supports. The fixed version uses screws; the adjustable version slides together.
 parameters: "100 mm gap; 20 mm tray overlap; 180 mm length; 4 mm floor; 3 mm rim; 5 mm underside ribs; 100 mm bracket drop; 18 mm bracket width; 130 mm bracket spacing"
 source_files: [cbpf/bathroom_gap_shelf.py, cbpf/bathroom_shelf_wedges.py]
 stages:
@@ -19,10 +19,10 @@ stages:
   - Place two linked brackets beneath the tray
 variants:
   bathroom-gap-shelf:
-    title: Bathroom Gap Shelf
+    title: Fixed shelf
     description: A small shelf that rests on the cabinet and fits between the cabinet and the wall.
   bathroom-gap-shelf-bracket:
-    title: Bathroom Gap Shelf Bracket
+    title: Fixed bracket
     tagline: Print two supports
     description: The square bracket fits inside the gap. Its four openings save material and give it an open appearance.
     extra_views:
@@ -33,7 +33,7 @@ variants:
           alt: Side view of the square bracket
           caption: Four rounded-square openings
   bathroom-gap-shelf-board:
-    title: Bathroom Gap Shelf Board
+    title: Fixed tray
     tagline: Print one shelf
     description: A thin tray with a small raised edge to keep items in place. Ribs underneath reinforce the base.
     extra_views:
@@ -44,7 +44,7 @@ variants:
           alt: Underside of the tray
           caption: Four ribs between the flat bracket seats
   bathroom-gap-shelf-adjustable:
-    title: Bathroom Gap Shelf — Adjustable A/B support
+    title: Adjustable shelf
     tagline: A sliding housing assembled from two printed parts
     description: Two patterned halves slide vertically together around A. Fixed guide bolts run through the inclined slots. Push B down to tighten.
     extra_views:
@@ -70,7 +70,7 @@ variants:
       title: Prototype only
       body: Screw guidance, retention, contact pads and load capacity have not been tested. Do not use this version as a loaded shelf.
   bathroom-gap-shelf-wedge-wall:
-    title: Bathroom Gap Shelf — Cheek B1
+    title: Housing B1
     tagline: Housing half with top and side dovetails
     description: Print flat with the raised walls up. Two vertical dovetail segments on the wall bridge and a wide upper key join the two cheeks.
     extra_views:
@@ -84,14 +84,21 @@ variants:
       title: Prototype only
       body: Check printed fit and retention before use. Prototype only.
   bathroom-gap-shelf-wedge-cabinet:
-    title: Bathroom Gap Shelf — Plate A
-    tagline: Fixed cabinet plate A
+    title: Support A
+    tagline: Fixed support with a tray dovetail
     description: Slide the upper dovetail into the tray groove. Two guide bolts stay fixed in A; the slots move with B.
+    extra_views:
+      title: Tray connection
+      items:
+        - kind: build
+          src: tray-rail.png
+          alt: Straight dovetail on the top of support A
+          caption: Conventional 45-degree dovetail with a short print land
     warning:
       title: Prototype only
       body: Check rail fit and guide retention before use. Prototype only.
   bathroom-gap-shelf-adjustable-board:
-    title: Bathroom Gap Shelf — Adjustable board
+    title: Adjustable tray
     tagline: Flat-bottom tray with two recessed dovetails
     description: Slide the two supports into the underside grooves. No tray screws or underside ribs. The 7 mm floor preserves material over the grooves; the cabinet overlap stays at 20 mm.
     extra_views:
@@ -102,7 +109,7 @@ variants:
           alt: Two recessed dovetail grooves opening at the wall edge
           caption: Flat bottom with two sliding mounts and no screw holes
   bathroom-gap-shelf-wall-cover:
-    title: Bathroom Gap Shelf — Cheek B2
+    title: Cover B2
     tagline: Sliding dovetail cover
     description: Print flat with the grooves up. Slide upwards from below, along the side groove, until the wide upper key reaches its stop.
     warning:

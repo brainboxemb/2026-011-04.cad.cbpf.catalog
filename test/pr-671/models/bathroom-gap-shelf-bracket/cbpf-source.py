@@ -8,7 +8,7 @@ clearance_mm = Parameter("clearance_mm", 1)
 pilot_diameter_mm = Parameter("pilot_diameter_mm", 2.8)
 pilot_depth_mm = Parameter("pilot_depth_mm", 10)
 
-model = shelf.BathroomShelfBracket(
+model = shelf.FixedBracket(
     gap_mm=gap_mm,
     drop_mm=drop_mm,
     bracket_width_mm=bracket_width_mm,
