@@ -13,8 +13,9 @@ CROSS_RIB_MM = 8
 OPENING_RADIUS_MM = 4
 CUT_MARGIN_MM = 1
 BOARD_WALL_CLEARANCE_MM = 1
-SCREW_CLEARANCE_D_MM = 4.5
-SCREW_HEAD_D_MM = 9
+SCREW_CLEARANCE_D_MM = 4
+SCREW_HEAD_D_MM = 7.5
+BOARD_CORNER_RADIUS_MM = 5
 
 
 def opening_size(gap_mm, clearance_mm):
@@ -24,7 +25,7 @@ def opening_size(gap_mm, clearance_mm):
 
 
 def screw_stations(gap_mm, clearance_mm):
-    """Two X stations shared by the bracket inserts and board holes."""
+    """Two X stations shared by the bracket screw pilots and board holes."""
     size = opening_size(gap_mm, clearance_mm)
     first = WALL_RELIEF_MM + FRAME_BORDER_MM + size / 2
     return first, first + size + CROSS_RIB_MM
@@ -39,13 +40,13 @@ class BathroomShelfBracket:
     drop_mm = 100
     bracket_width_mm = 18
     clearance_mm = 1
-    insert_diameter_mm = 5.6
-    insert_depth_mm = 8
+    pilot_diameter_mm = 2.8
+    pilot_depth_mm = 12
 
     def build(self):
         bracket = self._form_frame()
         bracket = self._cut_square_pattern(bracket)
-        return self._cut_insert_seats(bracket)
+        return self._cut_screw_pilots(bracket)
 
     def _form_frame(self):
         # The lower wall-side edge is recessed, so the upper wall pad
@@ -80,36 +81,55 @@ class BathroomShelfBracket:
                 )
         return bracket
 
-    def _cut_insert_seats(self, bracket):
-        # Blind, flat-bottom pockets for trial M4 heat-set inserts.
+    def _cut_screw_pilots(self, bracket):
+        # Blind pilot holes for direct thread-forming screws.
         for index, x in enumerate(screw_stations(self.gap_mm, self.clearance_mm)):
-            with Sketch(f"Insert seat {index + 1}", plane=Plane.XY,
+            with Sketch(f"Screw pilot {index + 1}", plane=Plane.XY,
                         offset=LIP_THICKNESS_MM) as seat:
-                Circle2D(d=self.insert_diameter_mm).move(x=x)
-            bracket = bracket - seat.extrude(-self.insert_depth_mm)
+                Circle2D(d=self.pilot_diameter_mm).move(x=x)
+            bracket = bracket - seat.extrude(-self.pilot_depth_mm)
         return bracket
 
 
 @component
 class BathroomShelfBoard:
-    """Separate board with four countersunk fastener holes."""
+    """Printable shallow tray with four flush screw holes."""
 
     gap_mm = 100
     overlap_mm = 20
     clearance_mm = 1
     shelf_length_mm = 180
-    board_thickness_mm = 12
+    board_thickness_mm = 6
+    rim_height_mm = 3
+    rim_width_mm = 2.5
     bracket_spacing_mm = 130
 
     def build(self):
-        front_x = self.gap_mm + self.overlap_mm
-        board = Box(
-            front_x - BOARD_WALL_CLEARANCE_MM,
-            self.shelf_length_mm,
-            self.board_thickness_mm,
-            anchor=Anchor.BOTTOM,
-        ).at(x=(front_x + BOARD_WALL_CLEARANCE_MM) / 2)
+        board = self._form_tray()
+        return self._cut_screw_holes(board)
 
+    def _form_tray(self):
+        front_x = self.gap_mm + self.overlap_mm
+        width = front_x - BOARD_WALL_CLEARANCE_MM
+        center_x = (front_x + BOARD_WALL_CLEARANCE_MM) / 2
+        total_height = self.board_thickness_mm + self.rim_height_mm
+
+        with Sketch("Rounded tray outline") as outline:
+            RoundedRectangle2D(
+                width, self.shelf_length_mm, radius=BOARD_CORNER_RADIUS_MM,
+            ).move(x=center_x)
+        board = outline.extrude(total_height)
+
+        with Sketch("Tray recess", offset=total_height) as recess:
+            RoundedRectangle2D(
+                width - 2 * self.rim_width_mm,
+                self.shelf_length_mm - 2 * self.rim_width_mm,
+                radius=BOARD_CORNER_RADIUS_MM - self.rim_width_mm,
+            ).move(x=center_x)
+        return board - recess.extrude(-self.rim_height_mm)
+
+    def _cut_screw_holes(self, board):
+        # Enter from the recessed floor, not the top of the rim.
         for y in (-self.bracket_spacing_mm / 2, self.bracket_spacing_mm / 2):
             for x in screw_stations(self.gap_mm, self.clearance_mm):
                 board = board + CountersinkHole(
@@ -129,10 +149,12 @@ class BathroomGapShelf:
     drop_mm = 100
     bracket_width_mm = 18
     clearance_mm = 1
-    insert_diameter_mm = 5.6
-    insert_depth_mm = 8
+    pilot_diameter_mm = 2.8
+    pilot_depth_mm = 12
     shelf_length_mm = 180
-    board_thickness_mm = 12
+    board_thickness_mm = 6
+    rim_height_mm = 3
+    rim_width_mm = 2.5
     bracket_spacing_mm = 130
 
     def build(self):
@@ -143,8 +165,8 @@ class BathroomGapShelf:
             drop_mm=self.drop_mm,
             bracket_width_mm=self.bracket_width_mm,
             clearance_mm=self.clearance_mm,
-            insert_diameter_mm=self.insert_diameter_mm,
-            insert_depth_mm=self.insert_depth_mm,
+            pilot_diameter_mm=self.pilot_diameter_mm,
+            pilot_depth_mm=self.pilot_depth_mm,
         )
         right = bracket.copy(name="Bracket Right")
         bracket.at(y=-self.bracket_spacing_mm / 2)
@@ -156,5 +178,7 @@ class BathroomGapShelf:
             clearance_mm=self.clearance_mm,
             shelf_length_mm=self.shelf_length_mm,
             board_thickness_mm=self.board_thickness_mm,
+            rim_height_mm=self.rim_height_mm,
+            rim_width_mm=self.rim_width_mm,
             bracket_spacing_mm=self.bracket_spacing_mm,
         ).at(z=LIP_THICKNESS_MM)

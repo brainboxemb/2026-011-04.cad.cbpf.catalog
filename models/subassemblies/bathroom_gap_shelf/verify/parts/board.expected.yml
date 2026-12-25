@@ -1,28 +1,36 @@
-# Independent board envelope and countersunk-hole volume.
+# Independent rounded tray area, recess and countersunk-hole volume.
 tolerance_mm: 0.01
 tolerance_mm3: 0.1
 bodies:
   - closed: true
     minimum: [1, -90, 0]
-    maximum: [120, 90, 12]
-    volume_mm3: 256085.74123147
+    maximum: [120, 90, 9]
+    volume_mm3: 132351.94227254
 parameters:
   gap_mm: {unit: mm, value: 100}
   overlap_mm: {unit: mm, value: 20}
   clearance_mm: {unit: mm, value: 1}
   shelf_length_mm: {unit: mm, value: 180}
-  board_thickness_mm: {unit: mm, value: 12}
+  board_thickness_mm: {unit: mm, value: 6}
+  rim_height_mm: {unit: mm, value: 3}
+  rim_width_mm: {unit: mm, value: 2.5}
   bracket_spacing_mm: {unit: mm, value: 130}
 edits:
   - changes: {gap_mm: 110}
     bodies:
       - closed: true
         minimum: [1, -90, 0]
-        maximum: [130, 90, 12]
-        volume_mm3: 277685.74123147
-  - changes: {gap_mm: 100}
+        maximum: [130, 90, 9]
+        volume_mm3: 143301.94227254
+  - changes: {gap_mm: 100, rim_height_mm: 5}
     bodies:
       - closed: true
         minimum: [1, -90, 0]
-        maximum: [120, 90, 12]
-        volume_mm3: 256085.74123147
+        maximum: [120, 90, 11]
+        volume_mm3: 135259.75199705
+  - changes: {rim_height_mm: 3}
+    bodies:
+      - closed: true
+        minimum: [1, -90, 0]
+        maximum: [120, 90, 9]
+        volume_mm3: 132351.94227254
