@@ -1,0 +1,73 @@
+status: wip
+maturity: low
+license: CC-BY-NC-SA-4.0
+purpose: [example]
+section: subassemblies
+priority: 90
+title: Bathroom Gap Shelf
+tagline: A small bathroom shelf, without drilling
+description: >
+  Make use of the narrow space next to a bathroom cabinet.
+  Print the shelf and its supports, then screw the parts together.
+parameters: "100 mm gap; 20 mm tray overlap; 180 mm length; 4 mm floor; 3 mm rim; 5 mm underside ribs; 100 mm bracket drop; 18 mm bracket width; 130 mm bracket spacing"
+source_files: [cbpf/bathroom_gap_shelf.py, cbpf/bathroom_shelf_wedges.py]
+stages:
+  - Form two square frames contained within the gap
+  - Cut four rounded openings and two blind screw pilots per bracket
+  - Form the thin rounded tray and raised rim
+  - Reinforce the tray with four underside ribs and cut four countersunk holes
+  - Place two linked brackets beneath the tray
+variants:
+  bathroom-gap-shelf:
+    title: Bathroom Gap Shelf
+    description: A small shelf that rests on the cabinet and fits between the cabinet and the wall.
+  bathroom-gap-shelf-bracket:
+    title: Bathroom Gap Shelf Bracket
+    tagline: Print two supports
+    description: The square bracket fits inside the gap. Its four openings save material and give it an open appearance.
+    extra_views:
+      title: Frame pattern
+      items:
+        - kind: build
+          src: side.png
+          alt: Side view of the square bracket
+          caption: Four rounded-square openings
+  bathroom-gap-shelf-board:
+    title: Bathroom Gap Shelf Board
+    tagline: Print one shelf
+    description: A thin tray with a small raised edge to keep items in place. Ribs underneath reinforce the base.
+    extra_views:
+      title: Underside reinforcement
+      items:
+        - kind: build
+          src: underside.png
+          alt: Underside of the tray
+          caption: Four ribs between the flat bracket seats
+  bathroom-gap-shelf-adjustable:
+    title: Bathroom Gap Shelf — Adjustable wedge concept
+    tagline: Two-piece supports for small variations in the gap
+    description: Two sloping parts slide against each other to change the support width. This is a geometry study, not a finished locking mechanism.
+    extra_views:
+      title: Wedge mechanism
+      items:
+        - kind: build
+          src: side.png
+          alt: Side view of the two-piece adjustable support
+          caption: Inclined interface between the two wedges
+    warning:
+      title: Prototype only
+      body: The wedge guide, travel stop, contact pads and load retention have not been qualified. Do not use this version as a loaded shelf.
+  bathroom-gap-shelf-wedge-wall:
+    title: Bathroom Gap Shelf — Wall wedge
+    tagline: Upper part of the adjustable support
+    description: This part attaches to the shelf and slides against the cabinet wedge.
+    warning:
+      title: Prototype only
+      body: For fit studies; a captive guide and reliable load retention are still required.
+  bathroom-gap-shelf-wedge-cabinet:
+    title: Bathroom Gap Shelf — Cabinet wedge
+    tagline: Moving part of the adjustable support
+    description: The inclined face moves against the wall wedge to vary the support width.
+    warning:
+      title: Prototype only
+      body: For fit studies; a captive guide and reliable load retention are still required.

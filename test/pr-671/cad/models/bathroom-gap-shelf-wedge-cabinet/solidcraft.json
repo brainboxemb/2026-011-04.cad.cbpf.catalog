@@ -1,0 +1,114 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gap_mm",
+        "expression": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "drop_mm",
+        "expression": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bracket_width_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "BathroomShelfCabinetWedge",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Cabinet wedge outline",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((gap_mm - 20 mm) - (drop_mm * 0.4))",
+            "(-drop_mm)"
+          ],
+          [
+            "(((gap_mm - 20 mm) - (drop_mm * 0.4)) + ((gap_mm - 3.2 mm) - ((gap_mm - 20 mm) - (drop_mm * 0.4))))",
+            "(-drop_mm)"
+          ],
+          [
+            "(((gap_mm - 20 mm) - (drop_mm * 0.4)) + ((gap_mm - 3.2 mm) - ((gap_mm - 20 mm) - (drop_mm * 0.4))))",
+            "((-drop_mm) + (drop_mm - 12 mm))"
+          ],
+          [
+            "((((gap_mm - 20 mm) - (drop_mm * 0.4)) + ((gap_mm - 3.2 mm) - ((gap_mm - 20 mm) - (drop_mm * 0.4)))) + (-((gap_mm - 3.2 mm) - ((gap_mm - 20 mm) - 4.800000000000001 mm))))",
+            "((-drop_mm) + (drop_mm - 12 mm))"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "bracket_width_mm"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}
