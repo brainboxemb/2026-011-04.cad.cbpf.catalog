@@ -1,0 +1,184 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gap_mm",
+        "expression": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "overlap_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shelf_length_mm",
+        "expression": 180.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_thickness_mm",
+        "expression": 12.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_mm",
+        "expression": 1.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bracket_spacing_mm",
+        "expression": 130.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "BathroomShelfBoard",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "((gap_mm + overlap_mm) - 1 mm)",
+        "width": "shelf_length_mm",
+        "height": "board_thickness_mm",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-(board_thickness_mm * 0.5)))"
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "translate": [
+          "(((gap_mm + overlap_mm) + 1 mm) / 2)",
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Box"
+        ],
+        "position": [
+          "(13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2))",
+          "((-bracket_spacing_mm) / 2)",
+          "board_thickness_mm"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": 4.5,
+        "type": "countersink",
+        "cs_diameter": 9.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Box"
+        ],
+        "position": [
+          "(((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm)",
+          "((-bracket_spacing_mm) / 2)",
+          "board_thickness_mm"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": 4.5,
+        "type": "countersink",
+        "cs_diameter": 9.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Box"
+        ],
+        "position": [
+          "(13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2))",
+          "(bracket_spacing_mm / 2)",
+          "board_thickness_mm"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": 4.5,
+        "type": "countersink",
+        "cs_diameter": 9.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Box"
+        ],
+        "position": [
+          "(((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm)",
+          "(bracket_spacing_mm / 2)",
+          "board_thickness_mm"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": 4.5,
+        "type": "countersink",
+        "cs_diameter": 9.0,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}
