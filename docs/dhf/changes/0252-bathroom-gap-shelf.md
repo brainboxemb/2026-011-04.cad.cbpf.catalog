@@ -90,3 +90,7 @@ The maintainer also requested readable website language and bullet points.
 Use short variant descriptions and the existing owner-local page.md
 Markdown resource for practical explanations, assembly and prototype warnings.
 No shared site template changes are needed.
+
+### Adjustable candidate — native placement counters
+
+[CI 51778529819](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/51778529819), head `877cd1145ef8fac30105ffbf8ce30caf06c16125`: five targets passed; adjustable assembly built and its nominal placement was recorded, but the first travel edit returned zero recomputed/restored counters. CAD build and verification time 5.19 s; total build pipeline time 18.18 s. The TEST publication includes the current experimental assembly and both wedge parts, with the failed verification banner. The existing model-specific exception for [CBPF #494](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/494) is applied to the three rigid placement edits only. The verifier still requires changed physical geometry matching independent assembly bounds, volume and placement expectations. If geometry fails to move, the test must still fail. No tolerance or expected geometry is changed. The new candidate must demonstrate the result; physical retention is still unqualified.
