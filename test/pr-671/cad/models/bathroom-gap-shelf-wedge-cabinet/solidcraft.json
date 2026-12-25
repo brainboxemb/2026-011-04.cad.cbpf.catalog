@@ -96,32 +96,40 @@
       "params": {
         "points": [
           [
-            "(gap_mm - 55 mm)",
+            "(gap_mm - 62 mm)",
             "(-drop_mm)"
           ],
           [
-            "((gap_mm - 55 mm) + 55 mm)",
+            "((gap_mm - 62 mm) + 62 mm)",
             "(-drop_mm)"
           ],
           [
-            "((gap_mm - 55 mm) + 55 mm)",
+            "((gap_mm - 62 mm) + 62 mm)",
             "((-drop_mm) + drop_mm)"
           ],
           [
-            "(((gap_mm - 55 mm) + 55 mm) + -70 mm)",
+            "(((gap_mm - 62 mm) + 62 mm) + -92 mm)",
             "((-drop_mm) + drop_mm)"
           ],
           [
-            "(((gap_mm - 55 mm) + 55 mm) + -70 mm)",
-            "(((-drop_mm) + drop_mm) + -15 mm)"
+            "(((gap_mm - 62 mm) + 62 mm) + -92 mm)",
+            "(((-drop_mm) + drop_mm) + -13 mm)"
           ],
           [
-            "(gap_mm - 76.5 mm)",
-            -46
+            "((((gap_mm - 62 mm) + 62 mm) + -92 mm) + 72 mm)",
+            "(((-drop_mm) + drop_mm) + -13 mm)"
           ],
           [
-            "(gap_mm - 76.5 mm)",
-            -50
+            "((((gap_mm - 62 mm) + 62 mm) + -92 mm) + 72 mm)",
+            "((((-drop_mm) + drop_mm) + -13 mm) + -51 mm)"
+          ],
+          [
+            "(gap_mm - 58 mm)",
+            -70
+          ],
+          [
+            "(gap_mm - 62 mm)",
+            -91
           ]
         ],
         "closed": true
@@ -130,7 +138,7 @@
     {
       "command": "sketch.fillet",
       "params": {
-        "a": "l7",
+        "a": "l9",
         "b": "l1",
         "radius": 2.0
       }
@@ -164,7 +172,7 @@
       "params": {
         "a": "l5",
         "b": "l6",
-        "radius": 1.0
+        "radius": 2.0
       }
     },
     {
@@ -172,7 +180,23 @@
       "params": {
         "a": "l6",
         "b": "l7",
-        "radius": 1.0
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l7",
+        "b": "l8",
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l8",
+        "b": "l9",
+        "radius": 2.0
       }
     },
     {
@@ -231,7 +255,7 @@
         "edges": [
           {
             "body": "Body1",
-            "index": 23
+            "index": 27
           }
         ],
         "tangent_chain": false,
@@ -365,7 +389,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Upper wall-side window",
+        "name": "Spine window",
         "plane": {
           "origin": [
             0,
@@ -387,47 +411,25 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.draw.dimensioned",
       "params": {
-        "points": [
-          [
-            "(gap_mm - 61 mm)",
-            -16
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            "(gap_mm - 10 mm)",
+            -53
           ],
-          [
-            "(gap_mm - 45 mm)",
-            -16
+          "p1": [
+            "(gap_mm - 10 mm)",
+            -25
           ],
-          [
-            "(gap_mm - 63 mm)",
-            -43
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 3.0
+          "width": 8.0,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 8.0
+        },
+        "locate": false
       }
     },
     {
@@ -463,7 +465,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Upper cabinet-side window",
+        "name": "Lower frame window",
         "plane": {
           "origin": [
             0,
@@ -489,117 +491,19 @@
       "params": {
         "points": [
           [
-            "(gap_mm - 37 mm)",
-            -16
+            "(gap_mm - 32 mm)",
+            -76
           ],
           [
             "(gap_mm - 10 mm)",
-            -16
-          ],
-          [
-            "(gap_mm - 10 mm)",
-            -53
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 17
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 17,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": "(((bracket_width_mm * 2) / 3) + 2 mm)"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body3"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Lower cabinet-side window",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            "(gap_mm - 37 mm)",
-            -58
-          ],
-          [
-            "(gap_mm - 10 mm)",
-            -58
+            -76
           ],
           [
             "(gap_mm - 10 mm)",
             "((-drop_mm) + 12 mm)"
           ],
           [
-            "(gap_mm - 43 mm)",
+            "(gap_mm - 37 mm)",
             "((-drop_mm) + 12 mm)"
           ]
         ],
@@ -645,13 +549,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 20
+        "sketch": 17
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 20,
+        "sketch": 17,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(((bracket_width_mm * 2) / 3) + 2 mm)"
@@ -663,7 +567,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body4"
+          "Body3"
         ],
         "keep_tools": false
       }
