@@ -1,7 +1,7 @@
 """Experimental adjustable wedge support for the bathroom gap shelf.
 
 The wall wedge is attached to the existing tray. The cabinet wedge
-slides along the common inclined face. No captive guide or load-rated
+slides downward and outward along the common inclined face. No captive guide or load-rated
 locking feature is represented by this geometry study.
 """
 from cbpf import *
@@ -9,7 +9,10 @@ import bathroom_gap_shelf as shelf
 
 WEDGE_RUN_RATIO = 0.4
 WEDGE_TOP_SETBACK_MM = 20
-CABINET_TOP_RELIEF_MM = 12
+TOP_SEAT_DEPTH_MM = 14
+SLIDE_START_SETBACK_MM = 60
+CABINET_TOP_CLEARANCE_MM = 2
+MAX_TRAVEL_MM = 10
 NOMINAL_TRAVEL_MM = 8
 
 
@@ -26,14 +29,22 @@ class BathroomShelfWallWedge:
 
     def build(self):
         top_width = self.gap_mm - WEDGE_TOP_SETBACK_MM
-        bottom_width = top_width - self.drop_mm * WEDGE_RUN_RATIO
+        slide_start_x = self.gap_mm - SLIDE_START_SETBACK_MM
+        bottom_width = slide_start_x + (self.drop_mm - TOP_SEAT_DEPTH_MM) * WEDGE_RUN_RATIO
+
+        # The top seat retains both shelf screws. Below it, the slide
+        # slopes towards the cabinet as it descends.
         with Sketch("Wall wedge outline", plane=Plane.XZ) as outline:
             Path2D([
-                Start(0, -self.drop_mm),
-                Right(bottom_width, name="Bottom"),
-                LineTo(top_width, 0, name="Inclined slide"),
+                Start(shelf.WALL_RELIEF_MM, -self.drop_mm),
+                Right(bottom_width - shelf.WALL_RELIEF_MM, name="Bottom"),
+                LineTo(slide_start_x, -TOP_SEAT_DEPTH_MM, name="Inclined slide"),
+                Right(top_width - slide_start_x, name="Seat underside"),
+                Up(TOP_SEAT_DEPTH_MM, name="Seat edge"),
                 Left(top_width, name="Shelf seat"),
-                Close(name="Wall contact"),
+                Down(shelf.WALL_CONTACT_HEIGHT_MM, name="Upper wall contact"),
+                Right(shelf.WALL_RELIEF_MM, name="Wall relief"),
+                Close(name="Lower wall clearance"),
             ])
         wedge = outline.extrude(self.bracket_width_mm, dir=Direction.BOTH)
         for index, x in enumerate(shelf.screw_stations(self.gap_mm, self.clearance_mm)):
@@ -52,15 +63,20 @@ class BathroomShelfCabinetWedge:
     bracket_width_mm = 18
 
     def build(self):
-        top_width = self.gap_mm - WEDGE_TOP_SETBACK_MM
-        bottom_x = top_width - self.drop_mm * WEDGE_RUN_RATIO
-        top_x = top_width - CABINET_TOP_RELIEF_MM * WEDGE_RUN_RATIO
+        slide_start_x = self.gap_mm - SLIDE_START_SETBACK_MM
+        top_depth = TOP_SEAT_DEPTH_MM + CABINET_TOP_CLEARANCE_MM
+        bottom_depth = self.drop_mm - MAX_TRAVEL_MM
+        top_x = slide_start_x + CABINET_TOP_CLEARANCE_MM * WEDGE_RUN_RATIO
+        bottom_x = slide_start_x + (bottom_depth - TOP_SEAT_DEPTH_MM) * WEDGE_RUN_RATIO
         outer_x = self.gap_mm - NOMINAL_TRAVEL_MM * WEDGE_RUN_RATIO
+
+        # Leave room to travel down 10 mm without extending below the
+        # wall wedge. The upper end stays below the screw mounting seat.
         with Sketch("Cabinet wedge outline", plane=Plane.XZ) as outline:
             Path2D([
-                Start(bottom_x, -self.drop_mm),
+                Start(bottom_x, -bottom_depth),
                 Right(outer_x - bottom_x, name="Bottom"),
-                Up(self.drop_mm - CABINET_TOP_RELIEF_MM, name="Cabinet contact"),
+                Up(bottom_depth - top_depth, name="Cabinet contact"),
                 Left(outer_x - top_x, name="Top relief"),
                 Close(name="Inclined slide"),
             ])
@@ -128,5 +144,5 @@ class BathroomShelfAdjustable:
         )
         right = left.copy(name="Cabinet Wedge Right")
         horizontal_travel = self.travel_mm * WEDGE_RUN_RATIO
-        left.at(x=horizontal_travel, y=-self.bracket_spacing_mm / 2, z=self.travel_mm)
-        right.at(x=horizontal_travel, y=self.bracket_spacing_mm / 2, z=self.travel_mm)
+        left.at(x=horizontal_travel, y=-self.bracket_spacing_mm / 2, z=-self.travel_mm)
+        right.at(x=horizontal_travel, y=self.bracket_spacing_mm / 2, z=-self.travel_mm)

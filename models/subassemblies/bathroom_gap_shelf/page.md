@@ -19,8 +19,9 @@ The alternative support is split along an inclined face into two separate wedge-
 
 - The wall wedge attaches to the shelf.
 - The cabinet wedge slides along the inclined face.
-- Moving the cabinet wedge 8 mm upwards relative to the wall wedge increases the combined width by 3.2 mm.
-- A downward load may increase sideways contact pressure while the wedges can move. Once the shelf sits on the cabinet, that movement is limited.
+- Push the cabinet wedge down to increase the width. Lift it to release the clamp.
+- An 8 mm downward movement increases the width by 3.2 mm.
+- The weight of the moving wedge acts in the tightening direction. Loading the shelf itself does not necessarily tighten it.
 
 A captive guide, a travel stop and suitable contact pads are still needed. This version is a study of the geometry, not a finished or load-rated mechanism.
 

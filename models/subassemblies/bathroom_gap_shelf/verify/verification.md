@@ -66,25 +66,37 @@ No load rating is established. Keep the owner outside permanent builds until acc
 ## Adjustable wedge concept — separate experimental targets
 
 The alternative assembly retains the same tray, screws and spacing. Each
-fixed bracket is replaced by a wall wedge and an opposing cabinet wedge.
-Their common straight interface has a horizontal-to-vertical slope of 0.4,
-or about 21.8 degrees from vertical. The wall wedge is 100 mm high and
-80 mm wide at the top, 40 mm at the bottom. Its two existing screw pilot
-stations remain within the top region. The cabinet wedge is 88 mm high,
-56.8 mm wide at the bottom and 21.6 mm at the top in its local frame.
+support comprises a wall wedge attached to the tray and a moving cabinet wedge.
+The slide slopes towards the cabinet as it descends (0.4 mm horizontally
+per 1 mm vertically, about 21.8 degrees from vertical).
 
-The independent areas are (80+40)/2 × 100 and (56.8+21.6)/2 × 88 mm².
-Multiply by 18 mm and subtract the two wall-wedge screw pilots. At 8 mm
-travel, both cabinet wedges translate 3.2 mm in X and 8 mm in Z.
-The combined support width is 100 mm. At 0 and 10 mm travel, the widths
-are 96.8 and 100.8 mm respectively; only the moving wedges change position.
-The native assembly edit must verify those positions, then restore 8 mm.
+- The wall wedge has an 80 × 14 mm top seat for the two screw pilots.
+  Its sloping face runs from X=40 at Z=-14 to X=74.4 at Z=-100.
+  The lower wall-side edge is recessed by 3 mm below Z=-12.
+- In the cabinet wedge's local frame, the top is Z=-16 and bottom Z=-90.
+  Its sloping edge runs from X=40.8 to X=70.4; outer edge X=96.8.
+- The independent wall section area is 80×14 + (40+74.4)/2×86
+  − 3×88 mm². Multiply by 18 mm and subtract two Ø2.8 × 10 mm pilots.
+  The cabinet section area is (56+26.4)/2×74 mm²; multiply by 18 mm.
 
-This is a geometry study only. No captive slide, end stop, contact pads
-or friction model is included. In an ideal frictionless interface, the
-slope converts downward relative motion to lateral spreading, but the
-actual contact forces and load retention depend on the friction and
-constraints at both cabinet and wall. The board limits downward motion
-once it rests on the cabinet. A guide, travel stop, physical preloading
-method and anti-drop retention must be designed and demonstrated before
-any loaded use. No automatic self-locking or safe load rating is claimed.
+Verify the nominal and edited assembly states:
+
+| Downward travel (mm) | X offset (mm) | Z offset (mm) | Combined width (mm) |
+| ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 96.8 |
+| 8 | 3.2 | -8 | 100 |
+| 10 | 4 | -10 | 100.8 |
+
+Only the moving wedges change position. Restore nominal after the edits.
+The nominal profiles are complementary along the slide for all three
+states; verify face alignment and interference independently before use.
+The nominal moving wedge has 2 mm lower-end clearance and cannot
+extend below the fixed wedge within the proposed travel range. There
+is no physical stop yet, so the CAD range is not a mechanical limit.
+
+The moving wedge's own weight acts in the tightening direction. The
+shelf load acts on the fixed wedge and does not inherently produce
+additional preload. Friction, contact geometry and the cabinet seat
+determine actual retention. No captive guide, end stop, contact pads
+or reliable locking mechanism is included. Do not use this concept
+under load before those features and physical retention are demonstrated.

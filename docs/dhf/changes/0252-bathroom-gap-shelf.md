@@ -80,7 +80,7 @@ small gap variations and explore load-driven lateral clamping. Retain the
 accepted candidate geometry as a separate fixed-bracket option. Add three
 experimental targets: the complete alternative assembly and both wedge
 parts. The existing tray and its fastener pattern remain unchanged.
-The wedge interface has a 0.4 horizontal-to-vertical slope. Independent
+The wedge interface has a 0.4 horizontal-to-vertical slope; the corrected design widens as the cabinet wedge descends. Independent
 verification specifies both wedge volumes and the assembly placements at
 0, 8 and 10 mm travel. The geometry is not a captive or self-locking
 mechanism; a guide, stop, pads and a physical test of friction, preload
@@ -94,3 +94,7 @@ No shared site template changes are needed.
 ### Adjustable candidate — native placement counters
 
 [CI 51778529819](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/51778529819), head `877cd1145ef8fac30105ffbf8ce30caf06c16125`: five targets passed; adjustable assembly built and its nominal placement was recorded, but the first travel edit returned zero recomputed/restored counters. CAD build and verification time 5.19 s; total build pipeline time 18.18 s. The TEST publication includes the current experimental assembly and both wedge parts, with the failed verification banner. The existing model-specific exception for [CBPF #494](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/494) is applied to the three rigid placement edits only. The verifier still requires changed physical geometry matching independent assembly bounds, volume and placement expectations. If geometry fails to move, the test must still fail. No tolerance or expected geometry is changed. The new candidate must demonstrate the result; physical retention is still unqualified.
+
+### Reverse wedge direction
+
+The earlier concept widened as the cabinet wedge rose. The maintainer correctly identified that a free cabinet wedge could descend and loosen the support. Reverse the inclined face and translate the cabinet wedge down and outward. Retain the tray screw stations with a 14 mm stepped top seat and a 2 mm entry clearance. Independent expectations now require combined widths 96.8, 100 and 100.8 mm at downward travel 0, 8 and 10 mm respectively. The prior candidate [CI 51779544907](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/51779544907) passed all six CAD targets (4.63 s CAD, 24.89 s pipeline), including three independently observed wedge placement edits with the tracked zero-counter discrepancy. This does not qualify the reversed geometry. The moving wedge's own weight can assist tightening; shelf load on the fixed wedge does not guarantee increased preload. Captive guide, stop, contact pads and physical tests remain open.
