@@ -63,18 +63,10 @@ or bracket seats. The valid parameter range is not yet qualified.
 
 No load rating is established. Keep the owner outside permanent builds until accepted.
 
-## Adjustable A/B plates — experimental alternative
+## Adjustable sandwich — experimental alternative
 
-A is fixed to the tray and cabinet side. B slides against the wall in an adjacent layer. A is 12 mm thick and 120 mm high, B is 6 mm thick and 93 mm high. The previous 16 mm vertical pin spacing was too close compared with the drawing. The revised fixed screw centers in A are (42,-84) and (49.5,-54) in X/Z. Their separation along the slot is sqrt(7.5²+30²)=30.923 mm. B's closed 4.5 mm slot has cap centers (42,-84) and (59.5,-14); center distance sqrt(17.5²+70²)=72.154 mm. Both screws must lie on the slot axis throughout the 40 mm downward, 10 mm horizontal stroke.
+A is fixed to the tray and cabinet side. Its 12 mm thickness is enclosed by two 6 mm B cheeks with 0.3 mm clearance per side. The two cheeks move together. B1 has two integral Ø8 × 12.6 mm spacing sleeves with Ø4.5 bores; B2 has two Ø4.5 holes. The sleeves pass through the closed 8.5 mm slot in A. Cap centers in A are (42,-84) and (59.5,-14) in X/Z. Local B sleeve centers are (52,-44) and (59.5,-14). At travel 0,20,40 mm both B cheeks and the bolts translate in X/Z by (0,0),(-5,-20),(-10,-40). Widths are 95,100,105 mm. Nominal stack is 24.6 mm, without bolt heads. The modeled bolt envelope is a simplified Ø4 shaft with Ø8 head and nut envelopes; it is not a hardware specification.
 
-| Travel | B translation X/Z | Lower screw local X/Z | Upper screw local X/Z | Width |
-| --- | --- | --- | --- | --- |
-| 0 | 0 / 0 | 42 / -84 | 49.5 / -54 | 95 |
-| 20 | -5 / -20 | 47 / -64 | 54.5 / -34 | 100 |
-| 40 | -10 / -40 | 52 / -44 | 59.5 / -14 | 105 |
+Independent volumes: A = (92+55)/2×120×12 minus two Ø2.8×10 pilots and slot area [8.5×sqrt(17.5²+70²)+π×4.25²]×12. Each B cheek = (71+56)/2×93×6 minus two Ø4.5×6 bores. B1 adds two annular sleeves π×(4²−2.25²)×12.6. Bolt = π×(2²×24.6+4²×5). All envelopes, volumes and three travel states are independently specified in expected YAML.
 
-At 95 mm the lower screw reaches the lower cap; at 105 mm the upper screw reaches the upper cap. These are nominal center positions, not exact hard stops: the 4 mm reference shank has 0.25 mm radial clearance in the slot. The 8 mm head spans the slot, with 0.3 mm axial clearance above B. The simplified core fits the pilot and does not model threads or actual hardware. Guide volumes and fixed placements are checked in every assembly state.
-
-A area: (92+55)/2 × 120; extrude 12 and subtract two 10 mm and two 9 mm deep Ø2.8 pilots. B area: (71+56)/2 × 93; extrude 6 and subtract slot area [4.5 × sqrt(17.5²+70²) + π × 2.25²] × 6. Reference guide volume is π × (1.4²×8 + 2²×6.3 + 4²×2). The tray is unchanged from the previous A/B revision. At full travel B reaches Z=-142, 22 mm below A.
-
-Verify nominal geometry, the three travel positions, and configuration previews from the exposed B side. Check actual fastener fit, free motion, end retention and contact pads physically. Do not load before the 2 kg physical qualification. Shelf load does not automatically increase clamp force.
+Print B1 with its sleeves up and B2 flat; check fit before assembly. Physical checks still needed: sleeve print strength, clearance through slot, hardware engagement and retention, contact pads, full travel, and progressive 2 kg loading. A nominal clearance is not proof of print fit. Do not load before physical qualification.

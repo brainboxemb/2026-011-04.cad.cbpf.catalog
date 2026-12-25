@@ -15,17 +15,15 @@ The shelf fills the space between the bathroom cabinet and the wall, without dri
 
 ## Adjustable support — design study
 
-Two overlapping plates replace each square bracket.
+Each adjustable support consists of three printed parts.
 
-- Plate A screws to the shelf and rests against the cabinet side.
-- Plate B slides towards the wall. Two guide screws in A pass through its inclined slot.
-- Push B down to tighten; lift B to release.
-- The proposed range is 95–105 mm, with 40 mm of vertical movement.
-- Both screw centers stay fixed in A. The lower screw reaches the lower slot end at 95 mm; the upper screw reaches the upper end at 105 mm.
-- The CAD views include simplified screw envelopes and both end positions.
-- Use the shorter adjustable tray so it does not hit the wall at the narrowest setting.
+- Plate A attaches to the shelf and rests against the cabinet side.
+- Cheeks B1 and B2 surround A on both sides. Print them separately, flat on the print bed.
+- Two spacer sleeves on B1 run through the inclined slot in A. Two M4 bolts and nuts join the cheeks without squeezing A.
+- Push the joined cheeks down to tighten; lift them to release.
+- The proposed range remains 95–105 mm, with 40 mm of vertical movement.
 
-The guide screws and washers must retain B without jamming the slide. Fit, friction and load retention still need physical testing. The weight of B acts in the tightening direction, but shelf load does not automatically increase clamping force.
+The CAD clearances are trial dimensions. Check the slide, screw length, sleeve strength and retention on a printed sample. The weight of the moving parts acts in the tightening direction, but shelf load does not automatically increase clamping force.
 
 ## Before use
 
