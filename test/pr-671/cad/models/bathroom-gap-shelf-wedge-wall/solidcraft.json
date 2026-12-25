@@ -96,20 +96,36 @@
       "params": {
         "points": [
           [
-            0,
+            3,
             "(-drop_mm)"
           ],
           [
-            "((gap_mm - 20 mm) - (drop_mm * 0.4))",
+            "(3 mm + (((gap_mm - 60 mm) + ((drop_mm - 14 mm) * 0.4)) - 3 mm))",
             "(-drop_mm)"
           ],
           [
-            "(gap_mm - 20 mm)",
+            "(gap_mm - 60 mm)",
+            -14
+          ],
+          [
+            "((gap_mm - 60 mm) + ((gap_mm - 20 mm) - (gap_mm - 60 mm)))",
+            -14
+          ],
+          [
+            "((gap_mm - 60 mm) + ((gap_mm - 20 mm) - (gap_mm - 60 mm)))",
             0
           ],
           [
-            "((gap_mm - 20 mm) + (-(gap_mm - 20 mm)))",
+            "(((gap_mm - 60 mm) + ((gap_mm - 20 mm) - (gap_mm - 60 mm))) + (-(gap_mm - 20 mm)))",
             0
+          ],
+          [
+            "(((gap_mm - 60 mm) + ((gap_mm - 20 mm) - (gap_mm - 60 mm))) + (-(gap_mm - 20 mm)))",
+            -12
+          ],
+          [
+            "((((gap_mm - 60 mm) + ((gap_mm - 20 mm) - (gap_mm - 60 mm))) + (-(gap_mm - 20 mm))) + 3 mm)",
+            -12
           ]
         ],
         "closed": true
