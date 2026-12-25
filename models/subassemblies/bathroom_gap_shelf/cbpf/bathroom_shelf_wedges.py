@@ -1,9 +1,9 @@
 """Fixed A and a sliding housing B assembled from two printable halves.
 
-The full upper edge and continuous wall-side bridge join B1 to B2.
+The continuous wall-side bridge joins B1 to B2 without crossing A.
 The housing dovetails slide along Z; the tray dovetails slide along X.
 The guide bolts remain fixed to A.
-A's upper flange passes above the moving bridge throughout travel.
+A retains its straight diagonal and full upper seat throughout travel.
 """
 from cbpf import *
 
@@ -22,17 +22,11 @@ KEY_ROOT_MM = 2.4
 KEY_TIP_MM = 4.2
 KEY_DEPTH_MM = 3
 TOP_Z_MM = -16
-TOP_WALL_HEIGHT_MM = 8
 TOP_EDGE_INSET_MM = 24
-TOP_WALL_BOTTOM_INSET_MM = 25.2
 SIDE_KEY_CENTER_X_MM = 8.5
-SIDE_KEY_LOWER_Z_MM = -108
-SIDE_KEY_LOWER_LENGTH_MM = 22
-SIDE_KEY_UPPER_Z_MM = -72
-SIDE_KEY_UPPER_LENGTH_MM = 24
-TOP_KEY_LEFT_MM = 13
-TOP_KEY_RIGHT_INSET_MM = 28
-SHELF_FLANGE_MM = 13
+SIDE_KEY_FIRST_Z_MM = -108
+SIDE_KEY_LENGTH_MM = 22
+SIDE_KEY_PITCH_MM = 32
 TRAY_WALL_CLEARANCE_MM = 1
 TRAY_CORNER_RADIUS_MM = 5
 TRAY_RAIL_START_MM = 12
@@ -77,19 +71,14 @@ class SupportA:
         return self._cut_pad_seats(plate).rename("Support A")
 
     def _form_plate(self, thickness):
-        # The full upper flange carries the tray. Its cabinet-side spine
-        # clears B's complete upper bridge, including at the raised state.
+        # Broad top seat and straight diagonal: the original tapered support.
         with Sketch("Outline", plane=Plane.XZ) as outline:
             Path2D([
-                Start(self.gap_mm - 62, -self.drop_mm, radius=2),
-                Right(62, name="Bottom"),
+                Start(self.gap_mm - 55, -self.drop_mm, radius=2),
+                Right(55, name="Bottom"),
                 Up(self.drop_mm, radius=3, name="Cabinet contact"),
                 Left(92, name="Shelf seat"),
-                Down(SHELF_FLANGE_MM, radius=2),
-                Right(72, radius=2),
-                LineTo(self.gap_mm - 32, -64, radius=2),
-                LineTo(self.gap_mm - 62, -73, radius=2),
-                Close(radius=2, name="Lower wall-side edge"),
+                Close(radius=2, name="Diagonal"),
             ])
         plate = outline.extrude(thickness, dir=Direction.BOTH)
         return plate.chamfer(2, edges=Edges.between("Cabinet contact", "Shelf seat"))
@@ -145,7 +134,7 @@ class HousingB1:
         thickness = self.bracket_width_mm / 3
         plate = _form_cheek(self.gap_mm, self.drop_mm, thickness)
         plate = _form_housing(
-            plate, self.gap_mm, self.drop_mm, thickness,
+            plate, self.drop_mm, thickness,
             self.bracket_width_mm * 2 / 3 + 2 * SIDE_CLEARANCE_MM,
         )
         plate = _bevel_wall_corners(
@@ -175,7 +164,7 @@ class CoverB2:
     def build(self):
         thickness = self.bracket_width_mm / 3
         plate = _form_cheek(self.gap_mm, self.drop_mm, thickness)
-        plate = _form_cover(plate, self.gap_mm, thickness)
+        plate = _form_cover(plate, thickness)
         return _bevel_wall_corners(
             plate, self.drop_mm, thickness, housing=False,
         ).rename("Cover B2")
@@ -305,7 +294,7 @@ class AdjustableShelf:
         fixed.at(y=-self.bracket_spacing_mm / 2)
         right.at(y=self.bracket_spacing_mm / 2)
 
-        # Two vertical side rails and a wide upper key join B1 and B2.
+        # Three aligned side keys join B1 and B2 without crossing A.
         # Both slots move together relative to A's fixed guide bolts.
         lateral = self.bracket_width_mm / 2 + SIDE_CLEARANCE_MM
         horizontal = PAD_WIDTH_ALLOWANCE_MM - self.travel_mm * SLIDE_RATIO
@@ -350,15 +339,14 @@ class AdjustableShelf:
 
 
 def _cut_cabinet_windows(plate, gap_mm, drop_mm, thickness):
-    """Two rounded rectangles with a consistent corner radius."""
-    with Sketch("Upper opening", plane=Plane.XZ) as window:
-        RoundedRectangle2D(8, 28, radius=3).move(x=gap_mm - 10, y=-39)
-    plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
-    with Sketch("Lower opening", plane=Plane.XZ) as window:
-        RoundedRectangle2D(26, 30, radius=4).move(
-            x=gap_mm - 23, y=-drop_mm + 28,
+    """Three matching openings along the cabinet-side load path."""
+    with Sketch("Opening", plane=Plane.XZ) as window:
+        RoundedRectangle2D(24, 20, radius=4).move(
+            x=gap_mm - 22, y=-drop_mm + 28,
         )
-    return plate - window.extrude(thickness + 2, dir=Direction.BOTH)
+    opening = window.extrude(thickness + 2, dir=Direction.BOTH)
+    plate = plate - opening
+    return plate.linear_pattern(opening, count=3, spacing=32, direction=Axis.Z)
 
 
 def _cut_cheek_windows(plate, thickness):
@@ -406,8 +394,8 @@ def _form_cheek(gap_mm, drop_mm, thickness):
     return _cut_cheek_windows(plate, thickness)
 
 
-def _form_housing(plate, gap_mm, drop_mm, thickness, space):
-    """Continuous L-shaped bridge with three vertically sliding keys."""
+def _form_housing(plate, drop_mm, thickness, space):
+    """Continuous wall-side bridge; the central upper edge stays open."""
     bottom = -drop_mm + CHEEK_BOTTOM_RELIEF_MM
     height = TOP_Z_MM - bottom
     mating_y = thickness / 2 + space
@@ -416,38 +404,23 @@ def _form_housing(plate, gap_mm, drop_mm, thickness, space):
         x=7.5, y=wall_y, z=bottom + height / 2,
     )
 
-    # The upper bridge follows the full upper edge of the cheek.
-    # Its sloped end stays inside the cheek footprint at nominal size.
-    with Sketch("Top wall", plane=Plane.XZ, offset=-mating_y) as wall:
-        Path2D([
-            Start(9.5, TOP_Z_MM - TOP_WALL_HEIGHT_MM),
-            LineTo(gap_mm - TOP_WALL_BOTTOM_INSET_MM,
-                   TOP_Z_MM - TOP_WALL_HEIGHT_MM),
-            LineTo(gap_mm - TOP_EDGE_INSET_MM, TOP_Z_MM),
-            LineTo(9.5, TOP_Z_MM),
-            Close(),
-        ])
-    plate = plate + wall.extrude(space + JOIN_MM)
-
-    # Restore a normal longitudinal wall-side dovetail. Two shorter
-    # segments share the same vertical insertion direction.
+    # The upper segment joins the top region at the wall-side corner.
+    # A full transverse bridge would collide with the diagonal of A.
+    # The pinned backend does not qualify additive patterns of these
+    # extrusions, so the three joins are explicit.
     plate = _add_vertical_key(
         plate, mating_y, SIDE_KEY_CENTER_X_MM, KEY_ROOT_MM,
-        SIDE_KEY_LOWER_Z_MM, SIDE_KEY_LOWER_LENGTH_MM, name="Side key 1",
+        SIDE_KEY_FIRST_Z_MM, SIDE_KEY_LENGTH_MM, name="Side key 1",
     )
     plate = _add_vertical_key(
         plate, mating_y, SIDE_KEY_CENTER_X_MM, KEY_ROOT_MM,
-        SIDE_KEY_UPPER_Z_MM, SIDE_KEY_UPPER_LENGTH_MM, name="Side key 2",
+        SIDE_KEY_FIRST_Z_MM + SIDE_KEY_PITCH_MM, SIDE_KEY_LENGTH_MM,
+        name="Side key 2",
     )
-
-    # The upper key is wide across the bridge, but its engagement is
-    # vertical too. It is not a horizontal rail at right angles to
-    # the side rail. B2 slides upwards into all three keys.
-    width = gap_mm - TOP_KEY_RIGHT_INSET_MM - TOP_KEY_LEFT_MM
     return _add_vertical_key(
-        plate, mating_y, TOP_KEY_LEFT_MM + width / 2, width,
-        TOP_Z_MM - TOP_WALL_HEIGHT_MM + KEY_END_CLEARANCE_MM,
-        TOP_WALL_HEIGHT_MM - 2 * KEY_END_CLEARANCE_MM, name="Top key",
+        plate, mating_y, SIDE_KEY_CENTER_X_MM, KEY_ROOT_MM,
+        SIDE_KEY_FIRST_Z_MM + 2 * SIDE_KEY_PITCH_MM, SIDE_KEY_LENGTH_MM,
+        name="Side key 3",
     )
 
 
@@ -468,23 +441,14 @@ def _add_vertical_key(plate, mating_y, center_x, root_width, bottom_z, length, *
     return plate + key.extrude(length)
 
 
-def _form_cover(plate, gap_mm, thickness):
-    """Two top-entry grooves; the side groove has a blind lower stop."""
-    inner_y = -thickness / 2
-    bottom = SIDE_KEY_LOWER_Z_MM - KEY_END_CLEARANCE_MM
+def _form_cover(plate, thickness):
+    """One top-entry groove with a blind lower stop."""
+    bottom = SIDE_KEY_FIRST_Z_MM - KEY_END_CLEARANCE_MM
     side = _vertical_groove(
-        inner_y, SIDE_KEY_CENTER_X_MM, KEY_ROOT_MM, bottom,
+        -thickness / 2, SIDE_KEY_CENTER_X_MM, KEY_ROOT_MM, bottom,
         TOP_Z_MM + KEY_ENTRY_CLEARANCE_MM - bottom, name="Side groove",
     )
-    plate = plate - side
-
-    width = gap_mm - TOP_KEY_RIGHT_INSET_MM - TOP_KEY_LEFT_MM
-    top = _vertical_groove(
-        inner_y, TOP_KEY_LEFT_MM + width / 2, width,
-        TOP_Z_MM - TOP_WALL_HEIGHT_MM,
-        TOP_WALL_HEIGHT_MM + KEY_ENTRY_CLEARANCE_MM, name="Top groove",
-    )
-    return plate - top
+    return plate - side
 
 
 def _vertical_groove(inner_y, center_x, root_width, bottom_z, length, *, name):
