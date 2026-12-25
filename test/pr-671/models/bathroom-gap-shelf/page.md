@@ -18,13 +18,13 @@ The shelf fills the space between the bathroom cabinet and the wall, without dri
 Each adjustable support consists of three printed parts.
 
 - A slides into a recessed dovetail groove in the tray and rests against the cabinet side. No tray screws are needed.
-- The adjustable tray is 220 mm wide along the wall, with supports 130 mm apart. It has a flat 7 mm floor, a raised 3 mm rim and two recessed grooves. Print with its underside on the bed; the straight dovetail groove has a 12.6 mm bridge. No downward ribs or screw holes.
+- The adjustable tray fits a nominal 140 mm gap. It is 220 mm wide along the wall and 154 mm deep, with supports 130 mm apart. It has a flat 7 mm floor, a raised 3 mm rim and two recessed grooves. Print with its underside on the bed; the straight dovetail groove has a 12.6 mm bridge. No downward ribs or screw holes.
 - B1 has three vertical dovetails on the continuous wall-side bridge. Slide B2 upwards from below. The upper side key connects the top region, while the top stays open for the triangular A.
 - The fixed guide bolts retain the assembled halves during use. No extra housing screws or snap bump are used.
-- Matching rounded rectangles give the two wedge shapes a regular open pattern, with solid material around the guide slots.
+- Six rounded rectangular openings in each wedge keep a regular open pattern, with solid material around the guide slots.
 - Two guide bolts stay fixed in A. The inclined slots in both sides of B slide over the guide spacers.
 - Push B down towards the wall to tighten. Lift B to release.
-- The width increases from 95 to 105 mm over 40 mm of downward travel. The shelf remains level.
+- The width increases from 135 to 145 mm over 40 mm of downward travel. The shelf remains level.
 - Print the three support parts flat. The wall-side bridge grows directly from B1's broad face, without a transverse roof. The dovetail flanks have shallow overhangs.
 
 Use the narrow and wide views to compare the two positions. With the cabinet on the left and the wall on the right, the slots slope down to the right.

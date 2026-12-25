@@ -1,7 +1,7 @@
 from cbpf import *
 import bathroom_shelf_wedges as wedges
 
-gap_mm = Parameter("gap_mm", 100)
+gap_mm = Parameter("gap_mm", 140)
 drop_mm = Parameter("drop_mm", 120)
 bracket_width_mm = Parameter("bracket_width_mm", 18)
 
