@@ -17,13 +17,16 @@ The shelf fills the space between the bathroom cabinet and the wall, without dri
 
 Each adjustable support consists of three printed parts.
 
-- Plate A attaches to the shelf and rests against the cabinet side.
-- Cheeks B1 and B2 surround A on both sides. Print them separately, flat on the print bed.
-- Two spacer sleeves on B1 run through the inclined slot in A. Two M4 bolts and nuts join the cheeks without squeezing A.
-- Push the joined cheeks down to tighten; lift them to release.
-- The proposed range remains 95–105 mm, with 40 mm of vertical movement.
+- A screws to the shelf and rests against the cabinet side.
+- B1 has a raised wall and a dovetail along its edge. Slide B2 onto it and secure the halves with two screws.
+- Two guide bolts stay fixed in A. The inclined slots in both sides of B slide over the guide spacers.
+- Push B down towards the wall to tighten. Lift B to release.
+- The width increases from 95 to 105 mm over 40 mm of downward travel. The shelf remains level.
+- Print B1 with its raised wall up and B2 with its groove up.
 
-The CAD clearances are trial dimensions. Check the slide, screw length, sleeve strength and retention on a printed sample. The weight of the moving parts acts in the tightening direction, but shelf load does not automatically increase clamping force.
+Use the narrow and wide views to compare the two positions. With the cabinet on the left and the wall on the right, the slots slope down to the right.
+
+The guide bolts and spacers shown in CAD are simplified references. Screw fit, sliding clearance, printability and load retention still need physical testing. Shelf load does not automatically increase clamping force.
 
 ## Before use
 

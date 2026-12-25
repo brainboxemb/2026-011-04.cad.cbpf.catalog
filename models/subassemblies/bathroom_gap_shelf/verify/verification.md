@@ -63,10 +63,20 @@ or bracket seats. The valid parameter range is not yet qualified.
 
 No load rating is established. Keep the owner outside permanent builds until accepted.
 
-## Adjustable sandwich — experimental alternative
+## Adjustable housing — experimental alternative
 
-A is fixed to the tray and cabinet side. Its 12 mm thickness is enclosed by two 6 mm B cheeks with 0.3 mm clearance per side. The two cheeks move together. B1 has two integral Ø8 × 12.6 mm spacing sleeves with Ø4.5 bores; B2 has two Ø4.5 holes. The sleeves pass through the closed 8.5 mm slot in A. Cap centers in A are (42,-84) and (59.5,-14) in X/Z. Local B sleeve centers are (52,-44) and (59.5,-14). At travel 0,20,40 mm both B cheeks and the bolts translate in X/Z by (0,0),(-5,-20),(-10,-40). Widths are 95,100,105 mm. Nominal stack is 24.6 mm, without bolt heads. The modeled bolt envelope is a simplified Ø4 shaft with Ø8 head and nut envelopes; it is not a hardware specification.
+A is fixed to the tray and cabinet side. Its 12 mm thickness is enclosed by two 6 mm B cheeks with 0.3 mm side clearance. Both B cheeks move together. The wall-side bridge and open-ended dovetail join the halves into a rigid housing; two independent direct screws retain the dovetail. Guide bolts are fixed to A through Ø4.5 holes at X/Z (42,-87) and (49.5,-57). Their Ø8 spacer envelopes run through identical 8.5 mm slots in B, with cap centers (42,-87) and (59.5,-17). The slots are in B, not A. The reference guide hardware has 0.3 mm axial clearance on each side and is not an actual fastener specification.
 
-Independent volumes: A = (92+55)/2×120×12 minus two Ø2.8×10 pilots and slot area [8.5×sqrt(17.5²+70²)+π×4.25²]×12. Each B cheek = (71+56)/2×93×6 minus two Ø4.5×6 bores. B1 adds two annular sleeves π×(4²−2.25²)×12.6. Bolt = π×(2²×24.6+4²×5). All envelopes, volumes and three travel states are independently specified in expected YAML.
+| Downward B travel | B offset X/Z | Lower bolt in B X/Z | Upper bolt in B X/Z | Width |
+| ---: | --- | --- | --- | ---: |
+| 0 | 0 / 0 | 42 / -87 | 49.5 / -57 | 95 |
+| 20 | -5 / -20 | 47 / -67 | 54.5 / -37 | 100 |
+| 40 | -10 / -40 | 52 / -47 | 59.5 / -17 | 105 |
 
-Print B1 with its sleeves up and B2 flat; check fit before assembly. Physical checks still needed: sleeve print strength, clearance through slot, hardware engagement and retention, contact pads, full travel, and progressive 2 kg loading. A nominal clearance is not proof of print fit. Do not load before physical qualification.
+X increases from wall to cabinet. Viewed with cabinet left, wall right, the slots slope down and right. B moving down and towards the wall increases width. A, tray and guide bolts do not move. The end centers are nominal limits; 0.25 mm radial clearance means actual hard stops are not exact at those centers.
+
+B1's 5 mm wall runs along X=5..10 over the 93 mm cheek height and bridges 12.6 mm. At raised B, A's left edge at Z=-9 is X=10.775, leaving 0.775 mm clearance, increasing as B lowers. Local fastening pads reach X=22 over Z=-96..-84 and -76..-64; A's minimum X in those regions is at least 27.73 mm when raised. The male dovetail has root/tip widths 2.5/4.5 mm, depth 3 mm; B2 groove widths 3.1/5.3 mm and depth 3.3 mm. Two Ø2.8×10 direct screw pilots in B1 and Ø4 holes in B2 are centered X=17, Z=-90/-70. Proposed 3.5×16 mm screws are not modeled; check actual fit. Install B1 beside A, slide B2 onto B1 from below, then install housing screws and the fixed guide hardware.
+
+Independent volumes: A = (92+55)/2×120×12 minus two Ø2.8×10 pilots and two Ø4.5×12 guide bores. Base B = (71+56)/2×93×6 minus slot area [8.5×sqrt(17.5²+70²)+π×4.25²]×6. B1 adds 5×12.6×93 bridge, two 12×12×12.6 pads, and (2.5+4.5)/2×3×93 key, then subtracts two Ø2.8×10 pilots. B2 subtracts (3.1+5.3)/2×3.3×93 groove and two Ø4×6 holes. Guide reference volume = π×(2²×12+4²×2×6.3+6²×5). All volumes and placements are independently specified in expected YAML.
+
+Check actual print orientation, dovetail fit, assembly path, full stroke, guide hardware, retention, contact pads and progressive 2 kg loading. Geometry alone does not establish self-locking or a load rating. Do not load before physical qualification.
