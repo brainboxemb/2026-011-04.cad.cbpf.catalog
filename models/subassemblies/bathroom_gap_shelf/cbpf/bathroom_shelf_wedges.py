@@ -14,6 +14,15 @@ BOARD_SHIFT_MM = 5
 SLOT_WIDTH_MM = 8.5
 GUIDE_OUTER_D_MM = 8
 GUIDE_BORE_D_MM = 4.5
+SLEEVE_BORE_MM = 4.3
+BOLT_D_MM = 4
+BOLT_LENGTH_MM = 35
+BOLT_HEAD_D_MM = 7
+BOLT_HEAD_H_MM = 4
+WASHER_D_MM = 12
+WASHER_H_MM = 1
+NUT_FLATS_MM = 7
+NUT_H_MM = 5
 SIDE_CLEARANCE_MM = 0.3
 JOIN_MM = 0.5
 WALL_BRIDGE_MM = 5
@@ -171,23 +180,47 @@ class CoverB2:
 
 @component
 class GuideBolt:
-    """Simplified M4 through-bolt, head and nut envelope."""
-
-    bracket_width_mm = 18
+    """Purchased M4×35 socket head screw, without modeled threads."""
 
     def build(self):
-        # Reference only: an M4 bolt with two external shoulder spacers.
-        # The spacers bear on A, not on the moving housing cheeks.
-        center = self.bracket_width_mm / 3
-        shoulder = self.bracket_width_mm / 3 + SIDE_CLEARANCE_MM
-        half_stack = center + shoulder
-        core = Cylinder(d=4, h=2 * half_stack, axis=Axis.Y)
-        spacer = Cylinder(d=GUIDE_OUTER_D_MM, h=shoulder, axis=Axis.Y)
-        core = core + spacer.at(y=-center - shoulder / 2)
-        core = core + spacer.at(y=center + shoulder / 2)
-        head = Cylinder(d=12, h=2, axis=Axis.Y).at(y=-half_stack - 1)
-        nut = Cylinder(d=12, h=3, axis=Axis.Y).at(y=half_stack + 1.5)
-        return (core + head + nut).rename("Guide bolt")
+        shaft = Cylinder(d=BOLT_D_MM, h=BOLT_LENGTH_MM + JOIN_MM,
+                         axis=Axis.Y).at(y=(BOLT_LENGTH_MM - JOIN_MM) / 2)
+        head = Cylinder(d=BOLT_HEAD_D_MM, h=BOLT_HEAD_H_MM,
+                        axis=Axis.Y).at(y=-BOLT_HEAD_H_MM / 2)
+        bolt = head + shaft
+        with Sketch("Hex socket", plane=Plane.XZ) as socket:
+            RegularPolygon2D(sides=6, across_flats=3)
+        return (bolt - socket.extrude(3, dir=Direction.BOTH).at(y=-3)).rename("Bolt")
+
+
+@component
+class GuideSleeve:
+    """Printable sleeve: print eight, standing on a circular end."""
+
+    length_mm = 6.6
+
+    def build(self):
+        return _ring(GUIDE_OUTER_D_MM, self.length_mm).rename("Sleeve")
+
+
+@component
+class GuideWasher:
+    """Purchased large M4 washer, nominal dimensions."""
+
+    def build(self):
+        return _ring(WASHER_D_MM, WASHER_H_MM).rename("Washer")
+
+
+@component
+class GuideNut:
+    """Purchased M4 locking nut, simplified thread-free envelope."""
+
+    def build(self):
+        with Sketch("Hex", plane=Plane.XZ) as profile:
+            RegularPolygon2D(sides=6, across_flats=NUT_FLATS_MM)
+        nut = profile.extrude(NUT_H_MM, dir=Direction.BOTH)
+        bore = Cylinder(d=SLEEVE_BORE_MM, h=NUT_H_MM + 2, axis=Axis.Y)
+        return (nut - bore).rename("Locknut")
 
 
 @component
@@ -314,14 +347,11 @@ class AdjustableShelf:
             right.at(x=horizontal, y=self.bracket_spacing_mm / 2 + sign * lateral,
                      z=-self.travel_mm)
 
-        # Guide bolts stay fixed to A at every travel position.
+        # Each station contains real, separate fastener parts.
         for side, station in (("L", -self.bracket_spacing_mm / 2),
                               ("R", self.bracket_spacing_mm / 2)):
             for index, (x, z) in enumerate(_guide_stations(self.gap_mm)):
-                GuideBolt.instance(
-                    name=f"Guide {side}{index + 1}",
-                    bracket_width_mm=self.bracket_width_mm,
-                ).at(x=x, y=station, z=z)
+                self._place_guide(f"{side}{index + 1}", x, station, z)
 
         # Shorten the tray on its wall side by 5 mm so it clears the
         # narrowest gap. Preserve the 20 mm cabinet overlap.
@@ -338,6 +368,41 @@ class AdjustableShelf:
         ).at(x=BOARD_SHIFT_MM)
 
 
+    def _place_guide(self, label, x, y, z):
+        # The screw clamps the sleeves and A. Washers clear both
+        # moving cheeks by 0.3 mm; the sleeves run in the slots.
+        center = self.bracket_width_mm / 3
+        sleeve_length = center + 2 * SIDE_CLEARANCE_MM
+        sleeve_center = center + sleeve_length / 2
+        washer_center = center + sleeve_length + WASHER_H_MM / 2
+        under_head = center + sleeve_length + WASHER_H_MM
+
+        GuideBolt.instance(name=f"Bolt {label}").at(
+            x=x, y=y - under_head, z=z,
+        )
+        sleeve = GuideSleeve.instance(
+            name=f"Sleeve {label}-1", length_mm=sleeve_length,
+        )
+        other_sleeve = sleeve.copy(name=f"Sleeve {label}-2")
+        sleeve.at(x=x, y=y - sleeve_center, z=z)
+        other_sleeve.at(x=x, y=y + sleeve_center, z=z)
+
+        washer = GuideWasher.instance(name=f"Washer {label}-1")
+        other_washer = washer.copy(name=f"Washer {label}-2")
+        washer.at(x=x, y=y - washer_center, z=z)
+        other_washer.at(x=x, y=y + washer_center, z=z)
+        GuideNut.instance(name=f"Nut {label}").at(
+            x=x, y=y + under_head + NUT_H_MM / 2, z=z,
+        )
+
+
+def _ring(diameter, length):
+    """Through-bored sleeve or washer in its installed Y-axis frame."""
+    ring = Cylinder(d=diameter, h=length, axis=Axis.Y)
+    bore = Cylinder(d=SLEEVE_BORE_MM, h=length + 2, axis=Axis.Y)
+    return ring - bore
+
+
 def _cut_cabinet_windows(plate, gap_mm, drop_mm, thickness):
     """Three matching openings along the cabinet-side load path."""
     with Sketch("Opening", plane=Plane.XZ) as window:
@@ -346,7 +411,15 @@ def _cut_cabinet_windows(plate, gap_mm, drop_mm, thickness):
         )
     opening = window.extrude(thickness + 2, dir=Direction.BOTH)
     plate = plate - opening
-    return plate.linear_pattern(opening, count=3, spacing=32, direction=Axis.Z)
+    plate = plate.linear_pattern(opening, count=3, spacing=32, direction=Axis.Z)
+
+    # A second row fills the wide part of the wedge without entering
+    # either guide bore or the straight diagonal.
+    with Sketch("Inner opening", plane=Plane.XZ) as window:
+        RoundedRectangle2D(24, 20, radius=4).move(x=gap_mm - 54, y=-60)
+    opening = window.extrude(thickness + 2, dir=Direction.BOTH)
+    plate = plate - opening
+    return plate.linear_pattern(opening, count=2, spacing=32, direction=Axis.Z)
 
 
 def _cut_cheek_windows(plate, thickness):
