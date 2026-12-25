@@ -347,11 +347,7 @@ class AdjustableShelf:
             right.at(x=horizontal, y=self.bracket_spacing_mm / 2 + sign * lateral,
                      z=-self.travel_mm)
 
-        # Each station contains real, separate fastener parts.
-        for side, station in (("L", -self.bracket_spacing_mm / 2),
-                              ("R", self.bracket_spacing_mm / 2)):
-            for index, (x, z) in enumerate(_guide_stations(self.gap_mm)):
-                self._place_guide(f"{side}{index + 1}", x, station, z)
+        self._place_guides()
 
         # Shorten the tray on its wall side by 5 mm so it clears the
         # narrowest gap. Preserve the 20 mm cabinet overlap.
@@ -368,7 +364,7 @@ class AdjustableShelf:
         ).at(x=BOARD_SHIFT_MM)
 
 
-    def _place_guide(self, label, x, y, z):
+    def _place_guides(self):
         # The screw clamps the sleeves and A. Washers clear both
         # moving cheeks by 0.3 mm; the sleeves run in the slots.
         center = self.bracket_width_mm / 3
@@ -377,23 +373,44 @@ class AdjustableShelf:
         washer_center = center + sleeve_length + WASHER_H_MM / 2
         under_head = center + sleeve_length + WASHER_H_MM
 
-        GuideBolt.instance(name=f"Bolt {label}").at(
-            x=x, y=y - under_head, z=z,
-        )
-        sleeve = GuideSleeve.instance(
-            name=f"Sleeve {label}-1", length_mm=sleeve_length,
-        )
-        other_sleeve = sleeve.copy(name=f"Sleeve {label}-2")
-        sleeve.at(x=x, y=y - sleeve_center, z=z)
-        other_sleeve.at(x=x, y=y + sleeve_center, z=z)
+        stations = [
+            (f"{side}{index + 1}", x, y, z)
+            for side, y in (("L", -self.bracket_spacing_mm / 2),
+                            ("R", self.bracket_spacing_mm / 2))
+            for index, (x, z) in enumerate(_guide_stations(self.gap_mm))
+        ]
 
-        washer = GuideWasher.instance(name=f"Washer {label}-1")
-        other_washer = washer.copy(name=f"Washer {label}-2")
-        washer.at(x=x, y=y - washer_center, z=z)
-        other_washer.at(x=x, y=y + washer_center, z=z)
-        GuideNut.instance(name=f"Nut {label}").at(
-            x=x, y=y + under_head + NUT_H_MM / 2, z=z,
+        # One definition for each hardware type. Create all linked
+        # occurrences at the origin before applying parameterized poses.
+        first = stations[0][0]
+        bolt = GuideBolt.instance(name=f"Bolt {first}")
+        sleeve = GuideSleeve.instance(
+            name=f"Sleeve {first}-1", length_mm=sleeve_length,
         )
+        washer = GuideWasher.instance(name=f"Washer {first}-1")
+        nut = GuideNut.instance(name=f"Nut {first}")
+        guides = [(
+            bolt, sleeve, sleeve.copy(name=f"Sleeve {first}-2"),
+            washer, washer.copy(name=f"Washer {first}-2"), nut,
+        )]
+        for label, _, _, _ in stations[1:]:
+            guides.append((
+                bolt.copy(name=f"Bolt {label}"),
+                sleeve.copy(name=f"Sleeve {label}-1"),
+                sleeve.copy(name=f"Sleeve {label}-2"),
+                washer.copy(name=f"Washer {label}-1"),
+                washer.copy(name=f"Washer {label}-2"),
+                nut.copy(name=f"Nut {label}"),
+            ))
+
+        for (_, x, y, z), guide in zip(stations, guides):
+            bolt, left_sleeve, right_sleeve, left_washer, right_washer, nut = guide
+            bolt.at(x=x, y=y - under_head, z=z)
+            left_sleeve.at(x=x, y=y - sleeve_center, z=z)
+            right_sleeve.at(x=x, y=y + sleeve_center, z=z)
+            left_washer.at(x=x, y=y - washer_center, z=z)
+            right_washer.at(x=x, y=y + washer_center, z=z)
+            nut.at(x=x, y=y + under_head + NUT_H_MM / 2, z=z)
 
 
 def _ring(diameter, length):
