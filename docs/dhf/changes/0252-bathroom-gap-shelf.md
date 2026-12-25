@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Prototype planned; physical acceptance open |
+| Status | Prototype source authored; candidate and physical acceptance open |
 | Author | ChatGPT, at maintainer request, 2026-12-25 |
 | Decision | Trial C-section with opposing contact surfaces |
 | Issue | [#670](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/670) |
