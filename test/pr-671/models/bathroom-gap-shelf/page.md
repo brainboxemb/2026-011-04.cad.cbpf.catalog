@@ -21,7 +21,7 @@ Each adjustable support consists of three printed parts.
 - The adjustable tray is 220 mm wide along the wall, with supports 130 mm apart. It has a flat 7 mm floor, a raised 3 mm rim and two recessed grooves. Print with its underside on the bed; the straight dovetail groove has a 12.6 mm bridge. No downward ribs or screw holes.
 - B1 has two short vertical dovetails along the wall-side bridge and one wide upper dovetail. Slide B2 upwards from below to engage both connection regions.
 - The fixed guide bolts retain the assembled halves during use. No extra housing screws or snap bump are used.
-- Rounded openings leave a solid upper flange on A, a cabinet-side spine and solid material around the guide slots.
+- Matching rounded rectangles give the side frames a regular open pattern, with solid material around the guide slots.
 - Two guide bolts stay fixed in A. The inclined slots in both sides of B slide over the guide spacers.
 - Push B down towards the wall to tighten. Lift B to release.
 - The width increases from 95 to 105 mm over 40 mm of downward travel. The shelf remains level.
@@ -30,6 +30,10 @@ Each adjustable support consists of three printed parts.
 Use the narrow and wide views to compare the two positions. With the cabinet on the left and the wall on the right, the slots slope down to the right.
 
 The guide bolts and spacers shown in CAD are simplified references. Screw fit, sliding clearance, printability and load retention still need physical testing. Shelf load does not automatically increase clamping force.
+
+## Protective pads (adjustable version)
+
+Use tesa Protect 57898 self-adhesive transparent pads, diameter 8 mm (28 per pack, EAN 4042448885067). The print has 15 recessed seats: three under the cabinet overlap and three on each wall and cabinet contact face of each support. The pockets are Ø8.4 mm and 1 mm deep. Check the actual pad thickness and adhesion before assembly; the nominal slide positions assume 1 mm exposed pad height on each side. The pads are not printed and are not structural fasteners. The manufacturer does not rate this product as moisture-resistant. Keep contact surfaces dry and inspect pads regularly.
 
 ## Before use
 

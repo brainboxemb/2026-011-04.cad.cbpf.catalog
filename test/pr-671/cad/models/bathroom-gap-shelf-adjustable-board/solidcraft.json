@@ -286,6 +286,68 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.4,
+        "height": 1.5,
+        "base": [
+          0.0,
+          0.0,
+          -0.75
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder7"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder7"
+        ],
+        "translate": [
+          "((gap_mm + (overlap_mm / 2)) - 5 mm)",
+          "(((-shelf_length_mm) / 2) + 30 mm)",
+          0.25
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Cylinder7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 14
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 3,
+        "spacing1": "((shelf_length_mm - 60 mm) / 2)",
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine3"
+        ]
+      }
+    },
+    {
       "command": "body.rename",
       "params": {
         "body": "Body1",

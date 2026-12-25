@@ -148,11 +148,11 @@
         "command": "sketch.slot.center_to_center",
         "params": {
           "p0": [
-            "(gap_mm - 54 mm)",
+            "((gap_mm - 54 mm) - 2 mm)",
             -106
           ],
           "p1": [
-            "(((gap_mm - 54 mm) + 7.5 mm) + 10 mm)",
+            "((((gap_mm - 54 mm) + 7.5 mm) + 10 mm) - 2 mm)",
             -36
           ],
           "width": 8.5,
@@ -197,7 +197,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Lower opening",
+        "name": "Opening",
         "plane": {
           "origin": [
             0,
@@ -219,47 +219,48 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.rounded",
       "params": {
-        "points": [
-          [
-            15,
-            -106
-          ],
-          [
-            33,
-            -106
-          ],
-          [
-            24,
-            -84
-          ]
+        "p0": [
+          16.0,
+          -109.0
         ],
-        "closed": true
+        "p1": [
+          32.0,
+          -91.0
+        ],
+        "radius": 4.0
       }
     },
     {
-      "command": "sketch.fillet",
+      "command": "sketch.constraint.fix",
       "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 2.5
+        "entities": [
+          "p13"
+        ],
+        "fixed": true
       }
     },
     {
-      "command": "sketch.fillet",
+      "command": "sketch.dimension",
       "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.5
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": 8.0,
+        "scale_sketch": false
       }
     },
     {
-      "command": "sketch.fillet",
+      "command": "sketch.dimension",
       "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.5
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": 10.0,
+        "scale_sketch": false
       }
     },
     {
@@ -293,199 +294,26 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "timeline.inspect",
       "params": {
-        "name": "Middle opening",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
+        "feature": 10
       }
     },
     {
-      "command": "sketch.line",
+      "command": "solid.pattern.rectangular",
       "params": {
-        "points": [
-          [
-            15,
-            -76
-          ],
-          [
-            33,
-            -76
-          ],
-          [
-            24,
-            -49
-          ]
+        "alignment": "right",
+        "reversed": false,
+        "count1": 3,
+        "spacing1": 32,
+        "dir1": [
+          0.0,
+          0.0,
+          1.0
         ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 11
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 11,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": "((bracket_width_mm / 3) + 2 mm)"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body4"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Upper opening",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            15,
-            -44
-          ],
-          [
-            43,
-            -29
-          ],
-          [
-            15,
-            -29
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 14
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 14,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": "((bracket_width_mm / 3) + 2 mm)"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body5"
-        ],
-        "keep_tools": false
+        "features": [
+          "Combine2"
+        ]
       }
     },
     {
@@ -567,13 +395,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 17
+        "sketch": 12
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 17,
+        "sketch": 12,
         "direction": "positive",
         "operation": "new",
         "distance": 92.8
@@ -585,7 +413,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body6"
+          "Body4"
         ],
         "keep_tools": false
       }
@@ -669,13 +497,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 20
+        "sketch": 15
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 20,
+        "sketch": 15,
         "direction": "positive",
         "operation": "new",
         "distance": 8.5
@@ -687,7 +515,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body7"
+          "Body5"
         ],
         "keep_tools": false
       }
@@ -743,7 +571,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 23,
+        "sketch": 18,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((4 * (bracket_width_mm / 3)) + 2 mm)"
@@ -755,7 +583,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body8"
+          "Body6"
         ],
         "keep_tools": false
       }
@@ -811,7 +639,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 26,
+        "sketch": 21,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((4 * (bracket_width_mm / 3)) + 2 mm)"
@@ -823,7 +651,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body9"
+          "Body7"
         ],
         "keep_tools": false
       }

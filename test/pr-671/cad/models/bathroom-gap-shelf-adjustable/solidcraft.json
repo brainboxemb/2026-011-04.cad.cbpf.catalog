@@ -378,59 +378,17 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.rounded",
       "params": {
-        "points": [
-          [
-            "(gap_mm - 14 mm)",
-            -23
-          ],
-          [
-            "((gap_mm - 14 mm) + 6 mm)",
-            -23
-          ],
-          [
-            "((gap_mm - 14 mm) + 6 mm)",
-            -55
-          ],
-          [
-            "(((gap_mm - 14 mm) + 6 mm) + -14 mm)",
-            -55
-          ]
+        "p0": [
+          "((gap_mm - 10 mm) + -4 mm)",
+          -53.0
         ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l4",
-        "b": "l1",
-        "radius": 2.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l4",
-        "radius": 2.0
+        "p1": [
+          "((gap_mm - 10 mm) + 4 mm)",
+          -25.0
+        ],
+        "radius": 3.0
       }
     },
     {
@@ -488,59 +446,17 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.rounded",
       "params": {
-        "points": [
-          [
-            "(gap_mm - 32 mm)",
-            -76
-          ],
-          [
-            "(gap_mm - 10 mm)",
-            -76
-          ],
-          [
-            "(gap_mm - 10 mm)",
-            "((-drop_mm) + 12 mm)"
-          ],
-          [
-            "(gap_mm - 37 mm)",
-            "((-drop_mm) + 12 mm)"
-          ]
+        "p0": [
+          "((gap_mm - 23 mm) + -13 mm)",
+          "(((-drop_mm) + 28 mm) + -15 mm)"
         ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l4",
-        "b": "l1",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l4",
-        "radius": 3.0
+        "p1": [
+          "((gap_mm - 23 mm) + 13 mm)",
+          "(((-drop_mm) + 28 mm) + 15 mm)"
+        ],
+        "radius": 4.0
       }
     },
     {
@@ -684,6 +600,68 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.4,
+        "height": 1.5,
+        "base": [
+          -0.75,
+          0.0,
+          0.0
+        ],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Cylinder13"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder13"
+        ],
+        "translate": [
+          "(gap_mm - 0.25 mm)",
+          0.0,
+          -96.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Cylinder13"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 23
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 3,
+        "spacing1": 36,
+        "dir1": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "features": [
+          "Combine5"
+        ]
+      }
+    },
+    {
       "command": "body.rename",
       "params": {
         "body": "Body1",
@@ -776,13 +754,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 23
+        "sketch": 27
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 23,
+        "sketch": 27,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(bracket_width_mm / 3)"
@@ -818,11 +796,11 @@
         "command": "sketch.slot.center_to_center",
         "params": {
           "p0": [
-            "(gap_mm - 54 mm)",
+            "((gap_mm - 54 mm) - 2 mm)",
             -106
           ],
           "p1": [
-            "(((gap_mm - 54 mm) + 7.5 mm) + 10 mm)",
+            "((((gap_mm - 54 mm) + 7.5 mm) + 10 mm) - 2 mm)",
             -36
           ],
           "width": 8.5,
@@ -841,13 +819,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 25
+        "sketch": 29
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 25,
+        "sketch": 29,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((bracket_width_mm / 3) + 2 mm)"
@@ -865,18 +843,9 @@
       }
     },
     {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
       "command": "sketch.create",
       "params": {
-        "name": "Lower opening (2)",
+        "name": "Opening",
         "plane": {
           "origin": [
             0,
@@ -898,47 +867,48 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.rounded",
       "params": {
-        "points": [
-          [
-            15,
-            -106
-          ],
-          [
-            33,
-            -106
-          ],
-          [
-            24,
-            -84
-          ]
+        "p0": [
+          16.0,
+          -109.0
         ],
-        "closed": true
+        "p1": [
+          32.0,
+          -91.0
+        ],
+        "radius": 4.0
       }
     },
     {
-      "command": "sketch.fillet",
+      "command": "sketch.constraint.fix",
       "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 2.5
+        "entities": [
+          "p13"
+        ],
+        "fixed": true
       }
     },
     {
-      "command": "sketch.fillet",
+      "command": "sketch.dimension",
       "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.5
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": 8.0,
+        "scale_sketch": false
       }
     },
     {
-      "command": "sketch.fillet",
+      "command": "sketch.dimension",
       "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.5
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": 10.0,
+        "scale_sketch": false
       }
     },
     {
@@ -948,13 +918,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 28
+        "sketch": 32
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 28,
+        "sketch": 32,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((bracket_width_mm / 3) + 2 mm)"
@@ -972,208 +942,26 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "timeline.inspect",
       "params": {
-        "name": "Middle opening",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
+        "feature": 34
       }
     },
     {
-      "command": "sketch.line",
+      "command": "solid.pattern.rectangular",
       "params": {
-        "points": [
-          [
-            15,
-            -76
-          ],
-          [
-            33,
-            -76
-          ],
-          [
-            24,
-            -49
-          ]
+        "alignment": "right",
+        "reversed": false,
+        "count1": 3,
+        "spacing1": 32,
+        "dir1": [
+          0.0,
+          0.0,
+          1.0
         ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 31
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 31,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": "((bracket_width_mm / 3) + 2 mm)"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body5",
-        "tools": [
-          "Body8"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Upper opening (2)",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            15,
-            -44
-          ],
-          [
-            43,
-            -29
-          ],
-          [
-            15,
-            -29
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 34
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 34,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": "((bracket_width_mm / 3) + 2 mm)"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body5",
-        "tools": [
-          "Body9"
-        ],
-        "keep_tools": false
+        "features": [
+          "Combine7"
+        ]
       }
     },
     {
@@ -1188,14 +976,14 @@
           0.0,
           0.0
         ],
-        "body_name": "Box10"
+        "body_name": "Box7"
       }
     },
     {
       "command": "solid.move",
       "params": {
         "bodies": [
-          "Box10"
+          "Box7"
         ],
         "translate": [
           7.5,
@@ -1210,7 +998,7 @@
         "operation": "join",
         "target": "Body5",
         "tools": [
-          "Box10"
+          "Box7"
         ],
         "keep_tools": false
       }
@@ -1270,7 +1058,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 40,
+        "sketch": 39,
         "direction": "positive",
         "operation": "new",
         "distance": "((((bracket_width_mm * 2) / 3) + 0.6 mm) + 0.5 mm)"
@@ -1282,7 +1070,7 @@
         "operation": "join",
         "target": "Body5",
         "tools": [
-          "Body10"
+          "Body8"
         ],
         "keep_tools": false
       }
@@ -1366,13 +1154,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 43
+        "sketch": 42
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 43,
+        "sketch": 42,
         "direction": "positive",
         "operation": "new",
         "distance": 22
@@ -1384,7 +1172,7 @@
         "operation": "join",
         "target": "Body5",
         "tools": [
-          "Body11"
+          "Body9"
         ],
         "keep_tools": false
       }
@@ -1468,13 +1256,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 46
+        "sketch": 45
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 46,
+        "sketch": 45,
         "direction": "positive",
         "operation": "new",
         "distance": 24
@@ -1486,7 +1274,7 @@
         "operation": "join",
         "target": "Body5",
         "tools": [
-          "Body12"
+          "Body10"
         ],
         "keep_tools": false
       }
@@ -1570,13 +1358,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 49
+        "sketch": 48
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 49,
+        "sketch": 48,
         "direction": "positive",
         "operation": "new",
         "distance": 7.4
@@ -1588,7 +1376,7 @@
         "operation": "join",
         "target": "Body5",
         "tools": [
-          "Body13"
+          "Body11"
         ],
         "keep_tools": false
       }
@@ -1644,7 +1432,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 52,
+        "sketch": 51,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((8 * (bracket_width_mm / 3)) + 4 mm)"
@@ -1656,7 +1444,7 @@
         "operation": "cut",
         "target": "Body5",
         "tools": [
-          "Body14"
+          "Body12"
         ],
         "keep_tools": false
       }
@@ -1712,7 +1500,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 55,
+        "sketch": 54,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((8 * (bracket_width_mm / 3)) + 4 mm)"
@@ -1724,9 +1512,71 @@
         "operation": "cut",
         "target": "Body5",
         "tools": [
-          "Body15"
+          "Body13"
         ],
         "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.4,
+        "height": 1.5,
+        "base": [
+          -0.75,
+          0.0,
+          0.0
+        ],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Cylinder22"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder22"
+        ],
+        "translate": [
+          5.25,
+          "((bracket_width_mm / 3) + 0.3 mm)",
+          -100.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body5",
+        "tools": [
+          "Cylinder22"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 59
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 3,
+        "spacing1": 32,
+        "dir1": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "features": [
+          "Combine15"
+        ]
       }
     },
     {
@@ -1822,13 +1672,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 60
+        "sketch": 63
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 60,
+        "sketch": 63,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(bracket_width_mm / 3)"
@@ -1873,11 +1723,11 @@
         "command": "sketch.slot.center_to_center",
         "params": {
           "p0": [
-            "(gap_mm - 54 mm)",
+            "((gap_mm - 54 mm) - 2 mm)",
             -106
           ],
           "p1": [
-            "(((gap_mm - 54 mm) + 7.5 mm) + 10 mm)",
+            "((((gap_mm - 54 mm) + 7.5 mm) + 10 mm) - 2 mm)",
             -36
           ],
           "width": 8.5,
@@ -1887,113 +1737,6 @@
           "width": 8.5
         },
         "locate": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 62
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 62,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": "((bracket_width_mm / 3) + 2 mm)"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body16",
-        "tools": [
-          "Body17"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Lower opening (3)",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            15,
-            -106
-          ],
-          [
-            33,
-            -106
-          ],
-          [
-            24,
-            -84
-          ]
-        ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.5
       }
     },
     {
@@ -2019,9 +1762,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body16",
+        "target": "Body14",
         "tools": [
-          "Body18"
+          "Body15"
         ],
         "keep_tools": false
       }
@@ -2038,7 +1781,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Middle opening (2)",
+        "name": "Opening (2)",
         "plane": {
           "origin": [
             0,
@@ -2060,47 +1803,48 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.rounded",
       "params": {
-        "points": [
-          [
-            15,
-            -76
-          ],
-          [
-            33,
-            -76
-          ],
-          [
-            24,
-            -49
-          ]
+        "p0": [
+          16.0,
+          -109.0
         ],
-        "closed": true
+        "p1": [
+          32.0,
+          -91.0
+        ],
+        "radius": 4.0
       }
     },
     {
-      "command": "sketch.fillet",
+      "command": "sketch.constraint.fix",
       "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 2.5
+        "entities": [
+          "p13"
+        ],
+        "fixed": true
       }
     },
     {
-      "command": "sketch.fillet",
+      "command": "sketch.dimension",
       "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.5
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": 8.0,
+        "scale_sketch": false
       }
     },
     {
-      "command": "sketch.fillet",
+      "command": "sketch.dimension",
       "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.5
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": 10.0,
+        "scale_sketch": false
       }
     },
     {
@@ -2126,118 +1870,34 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body16",
+        "target": "Body14",
         "tools": [
-          "Body19"
+          "Body16"
         ],
         "keep_tools": false
       }
     },
     {
-      "command": "document.inspect",
+      "command": "timeline.inspect",
       "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
+        "feature": 70
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.pattern.rectangular",
       "params": {
-        "name": "Upper opening (3)",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.line",
-      "params": {
-        "points": [
-          [
-            15,
-            -44
-          ],
-          [
-            43,
-            -29
-          ],
-          [
-            15,
-            -29
-          ]
+        "alignment": "right",
+        "reversed": false,
+        "count1": 3,
+        "spacing1": 32,
+        "dir1": [
+          0.0,
+          0.0,
+          1.0
         ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l1",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.5
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 71
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 71,
-        "direction": "symmetric",
-        "operation": "new",
-        "distance": "((bracket_width_mm / 3) + 2 mm)"
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body16",
-        "tools": [
-          "Body20"
-        ],
-        "keep_tools": false
+        "features": [
+          "Combine17"
+        ]
       }
     },
     {
@@ -2319,13 +1979,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 74
+        "sketch": 72
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 74,
+        "sketch": 72,
         "direction": "positive",
         "operation": "new",
         "distance": 92.8
@@ -2335,9 +1995,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body16",
+        "target": "Body14",
         "tools": [
-          "Body21"
+          "Body17"
         ],
         "keep_tools": false
       }
@@ -2421,13 +2081,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 77
+        "sketch": 75
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 77,
+        "sketch": 75,
         "direction": "positive",
         "operation": "new",
         "distance": 8.5
@@ -2437,9 +2097,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body16",
+        "target": "Body14",
         "tools": [
-          "Body22"
+          "Body18"
         ],
         "keep_tools": false
       }
@@ -2504,7 +2164,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 80,
+        "sketch": 78,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((4 * (bracket_width_mm / 3)) + 2 mm)"
@@ -2514,9 +2174,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body16",
+        "target": "Body14",
         "tools": [
-          "Body23"
+          "Body19"
         ],
         "keep_tools": false
       }
@@ -2581,7 +2241,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 83,
+        "sketch": 81,
         "direction": "symmetric",
         "operation": "new",
         "distance": "((4 * (bracket_width_mm / 3)) + 2 mm)"
@@ -2591,9 +2251,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body16",
+        "target": "Body14",
         "tools": [
-          "Body24"
+          "Body20"
         ],
         "keep_tools": false
       }
@@ -2601,7 +2261,7 @@
     {
       "command": "body.rename",
       "params": {
-        "body": "Body16",
+        "body": "Body14",
         "name": "Cover B2"
       }
     },
@@ -2848,13 +2508,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 103
+        "sketch": 101
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 103,
+        "sketch": 101,
         "direction": "positive",
         "operation": "new",
         "distance": "(board_thickness_mm + rim_height_mm)"
@@ -2905,13 +2565,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 105
+        "sketch": 103
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 105,
+        "sketch": 103,
         "direction": "positive",
         "operation": "new",
         "distance": "(-rim_height_mm)"
@@ -2921,9 +2581,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body25",
+        "target": "Body21",
         "tools": [
-          "Body26"
+          "Body22"
         ],
         "keep_tools": false
       }
@@ -2982,7 +2642,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 108,
+        "sketch": 106,
         "direction": "positive",
         "operation": "new",
         "distance": "(((gap_mm - 6 mm) + 0.5 mm) - 5 mm)"
@@ -2992,9 +2652,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body25",
+        "target": "Body21",
         "tools": [
-          "Body27"
+          "Body23"
         ],
         "keep_tools": false
       }
@@ -3002,7 +2662,7 @@
     {
       "command": "timeline.inspect",
       "params": {
-        "feature": 110
+        "feature": 108
       }
     },
     {
@@ -3018,14 +2678,76 @@
           0.0
         ],
         "features": [
-          "Combine29"
+          "Combine27"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.4,
+        "height": 1.5,
+        "base": [
+          0.0,
+          0.0,
+          -0.75
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder7"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder7"
+        ],
+        "translate": [
+          "((gap_mm + (overlap_mm / 2)) - 5 mm)",
+          "(((-shelf_length_mm) / 2) + 30 mm)",
+          0.25
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body21",
+        "tools": [
+          "Cylinder7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 112
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 3,
+        "spacing1": "((shelf_length_mm - 60 mm) / 2)",
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine28"
         ]
       }
     },
     {
       "command": "body.rename",
       "params": {
-        "body": "Body25",
+        "body": "Body21",
         "name": "Tray"
       }
     },
@@ -3050,31 +2772,31 @@
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 22
+        "occurrence": 26
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 59
+        "occurrence": 62
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 87
+        "occurrence": 85
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 87
+        "occurrence": 85
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 87
+        "occurrence": 85
       }
     },
     {
@@ -3119,7 +2841,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 112,
+        "occurrence": 114,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -3154,7 +2876,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 22,
+        "occurrence": 26,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -3162,7 +2884,7 @@
             1,
             0,
             0,
-            "((-travel_mm) * 0.25)"
+            "(2 mm - (travel_mm * 0.25))"
           ],
           [
             0,
@@ -3189,7 +2911,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 113,
+        "occurrence": 115,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -3197,7 +2919,7 @@
             1,
             0,
             0,
-            "((-travel_mm) * 0.25)"
+            "(2 mm - (travel_mm * 0.25))"
           ],
           [
             0,
@@ -3224,7 +2946,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 59,
+        "occurrence": 62,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -3232,7 +2954,7 @@
             1,
             0,
             0,
-            "((-travel_mm) * 0.25)"
+            "(2 mm - (travel_mm * 0.25))"
           ],
           [
             0,
@@ -3259,7 +2981,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 114,
+        "occurrence": 116,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -3267,7 +2989,7 @@
             1,
             0,
             0,
-            "((-travel_mm) * 0.25)"
+            "(2 mm - (travel_mm * 0.25))"
           ],
           [
             0,
@@ -3294,7 +3016,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 87,
+        "occurrence": 85,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -3309,76 +3031,6 @@
             1,
             0,
             "((-bracket_spacing_mm) / 2)"
-          ],
-          [
-            0,
-            0,
-            1,
-            -106
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ],
-        "space": "local"
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 115,
-        "capture": true,
-        "move_grounded": true,
-        "matrix": [
-          [
-            1,
-            0,
-            0,
-            "((gap_mm - 54 mm) + 7.5 mm)"
-          ],
-          [
-            0,
-            1,
-            0,
-            "((-bracket_spacing_mm) / 2)"
-          ],
-          [
-            0,
-            0,
-            1,
-            -76
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ],
-        "space": "local"
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 116,
-        "capture": true,
-        "move_grounded": true,
-        "matrix": [
-          [
-            1,
-            0,
-            0,
-            "(gap_mm - 54 mm)"
-          ],
-          [
-            0,
-            1,
-            0,
-            "(bracket_spacing_mm / 2)"
           ],
           [
             0,
@@ -3413,6 +3065,76 @@
             0,
             1,
             0,
+            "((-bracket_spacing_mm) / 2)"
+          ],
+          [
+            0,
+            0,
+            1,
+            -76
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 118,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "(gap_mm - 54 mm)"
+          ],
+          [
+            0,
+            1,
+            0,
+            "(bracket_spacing_mm / 2)"
+          ],
+          [
+            0,
+            0,
+            1,
+            -106
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 119,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "((gap_mm - 54 mm) + 7.5 mm)"
+          ],
+          [
+            0,
+            1,
+            0,
             "(bracket_spacing_mm / 2)"
           ],
           [
@@ -3434,7 +3156,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 102,
+        "occurrence": 100,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [

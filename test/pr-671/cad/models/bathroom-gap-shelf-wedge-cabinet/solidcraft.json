@@ -313,59 +313,17 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.rounded",
       "params": {
-        "points": [
-          [
-            "(gap_mm - 14 mm)",
-            -23
-          ],
-          [
-            "((gap_mm - 14 mm) + 6 mm)",
-            -23
-          ],
-          [
-            "((gap_mm - 14 mm) + 6 mm)",
-            -55
-          ],
-          [
-            "(((gap_mm - 14 mm) + 6 mm) + -14 mm)",
-            -55
-          ]
+        "p0": [
+          "((gap_mm - 10 mm) + -4 mm)",
+          -53.0
         ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l4",
-        "b": "l1",
-        "radius": 2.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 2.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 2.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l4",
-        "radius": 2.0
+        "p1": [
+          "((gap_mm - 10 mm) + 4 mm)",
+          -25.0
+        ],
+        "radius": 3.0
       }
     },
     {
@@ -423,59 +381,17 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.rounded",
       "params": {
-        "points": [
-          [
-            "(gap_mm - 32 mm)",
-            -76
-          ],
-          [
-            "(gap_mm - 10 mm)",
-            -76
-          ],
-          [
-            "(gap_mm - 10 mm)",
-            "((-drop_mm) + 12 mm)"
-          ],
-          [
-            "(gap_mm - 37 mm)",
-            "((-drop_mm) + 12 mm)"
-          ]
+        "p0": [
+          "((gap_mm - 23 mm) + -13 mm)",
+          "(((-drop_mm) + 28 mm) + -15 mm)"
         ],
-        "closed": true
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l4",
-        "b": "l1",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l1",
-        "b": "l2",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l2",
-        "b": "l3",
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.fillet",
-      "params": {
-        "a": "l3",
-        "b": "l4",
-        "radius": 3.0
+        "p1": [
+          "((gap_mm - 23 mm) + 13 mm)",
+          "(((-drop_mm) + 28 mm) + 15 mm)"
+        ],
+        "radius": 4.0
       }
     },
     {
@@ -616,6 +532,68 @@
           "Body4"
         ],
         "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.4,
+        "height": 1.5,
+        "base": [
+          -0.75,
+          0.0,
+          0.0
+        ],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Cylinder13"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder13"
+        ],
+        "translate": [
+          "(gap_mm - 0.25 mm)",
+          0.0,
+          -96.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Cylinder13"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 21
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 3,
+        "spacing1": 36,
+        "dir1": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "features": [
+          "Combine5"
+        ]
       }
     },
     {
