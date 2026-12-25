@@ -18,9 +18,9 @@ The shelf fills the space between the bathroom cabinet and the wall, without dri
 Each adjustable support consists of three printed parts.
 
 - A screws to the shelf and rests against the cabinet side.
-- B1 has a full connection across its straight upper edge and two short side pads, each with a rounded dovetail. Slide B2 sideways onto all three.
+- B1 has a full upper rail and a continuous wall-side bridge with three short dovetail keys. Slide B2 towards the wall to engage all four joints together.
 - The fixed guide bolts retain the assembled halves during use. No extra housing screws or snap bump are used.
-- Rounded triangular openings reduce material while leaving solid edges and material around the guide slots.
+- Rounded openings leave a solid upper flange on A, a cabinet-side spine and solid material around the guide slots.
 - Two guide bolts stay fixed in A. The inclined slots in both sides of B slide over the guide spacers.
 - Push B down towards the wall to tighten. Lift B to release.
 - The width increases from 95 to 105 mm over 40 mm of downward travel. The shelf remains level.
