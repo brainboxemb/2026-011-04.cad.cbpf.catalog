@@ -38,3 +38,14 @@ Use tesa Protect 57898 self-adhesive transparent pads, diameter 8 mm (28 per pac
 ## Before use
 
 Check the actual gap and the shape of the cabinet edge. The target load is 2 kg, but printed strength, fit and resistance to slipping have not yet been tested. The adjustable version must not be used under load until its retention has been resolved.
+
+## Guide hardware (adjustable version)
+
+The round ends are real screw and washer heads, not printed knobs. For the two supports, use four M4 × 35 mm socket head screws, four M4 locking nuts and eight large M4 washers (nominal Ø12 × 1 mm, hole Ø4.3 mm). Print eight [guide sleeves](../bathroom-gap-shelf-guide-sleeve/), Ø8 × 6.6 mm with a Ø4.3 mm through bore.
+
+1. Assemble B1 and B2 around A, with the slots aligned with A's holes.
+2. Insert a sleeve from each outside face of B, into the slot until it meets A.
+3. Pass the screw through a washer, both sleeves and A. Add the second washer and locking nut.
+4. Tighten against the sleeves, not against B. Check both plates slide freely. The sleeve ends project 0.3 mm beyond the outer cheek faces.
+
+The metal parts are purchased, not printed. The CAD model omits actual threads and the nylon insert. Check dimensions of the purchased parts, sleeve fit, nut engagement and free movement before load testing.

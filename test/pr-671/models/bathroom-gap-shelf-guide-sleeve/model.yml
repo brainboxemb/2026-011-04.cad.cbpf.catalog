@@ -1,0 +1,121 @@
+status: wip
+maturity: low
+license: CC-BY-NC-SA-4.0
+purpose: [example]
+section: subassemblies
+priority: 90
+title: Bathroom Gap Shelf
+tagline: A small bathroom shelf, without drilling
+description: >
+  Make use of the narrow space next to a bathroom cabinet.
+  Print the tray and supports. The fixed version uses screws; the adjustable version slides together.
+parameters: "100 mm gap; 20 mm tray overlap; 180 mm fixed / 220 mm adjustable length; 4 mm fixed / 7 mm adjustable floor; 3 mm rim; 5 mm underside ribs; 100 mm bracket drop; 18 mm bracket width; 130 mm bracket spacing"
+source_files: [cbpf/bathroom_gap_shelf.py, cbpf/bathroom_shelf_wedges.py]
+stages:
+  - Form two square frames contained within the gap
+  - Cut four rounded openings and two blind screw pilots per bracket
+  - Form the thin rounded tray and raised rim
+  - Reinforce the tray with four underside ribs and cut four countersunk holes
+  - Place two linked brackets beneath the tray
+variants:
+  bathroom-gap-shelf:
+    title: Fixed shelf
+    description: A small shelf that rests on the cabinet and fits between the cabinet and the wall.
+  bathroom-gap-shelf-bracket:
+    title: Fixed bracket
+    tagline: Print two supports
+    description: The square bracket fits inside the gap. Its four openings save material and give it an open appearance.
+    extra_views:
+      title: Frame pattern
+      items:
+        - kind: build
+          src: side.png
+          alt: Side view of the square bracket
+          caption: Four rounded-square openings
+  bathroom-gap-shelf-board:
+    title: Fixed tray
+    tagline: Print one shelf
+    description: A thin tray with a small raised edge to keep items in place. Ribs underneath reinforce the base.
+    extra_views:
+      title: Underside reinforcement
+      items:
+        - kind: build
+          src: underside.png
+          alt: Underside of the tray
+          caption: Four ribs between the flat bracket seats
+  bathroom-gap-shelf-adjustable:
+    title: Adjustable shelf
+    tagline: A sliding housing assembled from two printed parts
+    description: A 220 mm wide tray rests on two supports. Two halves with regular rounded openings slide vertically together around A. Separate M4 bolts, sleeves, washers and locknuts guide the inclined slots. Push B down to tighten.
+    extra_views:
+      title: Sliding housing
+      items:
+        - kind: build
+          src: side.png
+          alt: Side view of the two-piece adjustable support
+          caption: Fixed guide bolts and matching inclined slots
+        - kind: build
+          src: housing.png
+          alt: View of the joined housing from the wall side
+          caption: Open top with three vertical side keys
+        - kind: build
+          src: narrow.png
+          alt: Sliding support at 95 mm
+          caption: Raised plate B — 95 mm
+        - kind: build
+          src: wide.png
+          alt: Sliding support at 105 mm
+          caption: Lowered plate B — 105 mm
+    warning:
+      title: Prototype only
+      body: Screw guidance, retention, contact pads and load capacity have not been tested. Do not use this version as a loaded shelf.
+  bathroom-gap-shelf-wedge-wall:
+    title: Housing B1
+    tagline: Housing half with three side dovetails
+    description: Print flat with the raised walls up. Three recessed seats on the wall face accept Ø8 mm tesa pads. Three vertical dovetail segments on the wall bridge join the two cheeks. The top stays open so the triangular support can slide freely.
+    extra_views:
+      title: Side connection
+      items:
+        - kind: build
+          src: top-joint.png
+          alt: Upper side key and open top
+          caption: Upper side key connects the top region without crossing the support
+    warning:
+      title: Prototype only
+      body: Check printed fit and retention before use. Prototype only.
+  bathroom-gap-shelf-wedge-cabinet:
+    title: Support A
+    tagline: Triangular support with a tray dovetail
+    description: Slide the upper dovetail into the tray groove. Five rounded openings lighten the support. Three pad seats protect the cabinet face. Two guide bolts stay fixed in A; the slots move with B.
+    extra_views:
+      title: Tray connection
+      items:
+        - kind: build
+          src: tray-rail.png
+          alt: Straight dovetail on the top of support A
+          caption: Conventional 45-degree dovetail with a short print land
+    warning:
+      title: Prototype only
+      body: Check rail fit and guide retention before use. Prototype only.
+  bathroom-gap-shelf-adjustable-board:
+    title: Adjustable tray
+    tagline: Flat-bottom tray with two recessed dovetails
+    description: The tray is 220 mm wide along the wall. Slide the two supports into the underside grooves. No tray screws or underside ribs. Three recessed seats accept Ø8 mm tesa pads. The 7 mm floor preserves material over the grooves; the cabinet overlap stays at 20 mm.
+    extra_views:
+      title: Recessed mounting grooves
+      items:
+        - kind: build
+          src: underside.png
+          alt: Two recessed dovetail grooves opening at the wall edge
+          caption: Flat bottom with two sliding mounts and no screw holes
+  bathroom-gap-shelf-wall-cover:
+    title: Cover B2
+    tagline: Sliding dovetail cover
+    description: Print flat with the grooves up. Slide upwards from below, along the side groove, until the lower key reaches its stop.
+    warning:
+      title: Prototype only
+      body: Verify clearance and retention before use.
+  bathroom-gap-shelf-guide-sleeve:
+    title: Guide sleeve
+    tagline: Print eight identical sleeves
+    description: A through-bored sleeve, Ø8 × 6.6 mm with a Ø4.3 mm hole. Fit two around each M4 bolt so the washers clamp the sleeves against A instead of clamping the moving cheeks. Print on a circular end. Check the fit before assembly.
