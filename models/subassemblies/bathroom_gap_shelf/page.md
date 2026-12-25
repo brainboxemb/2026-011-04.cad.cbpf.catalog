@@ -6,7 +6,7 @@ The shelf fills the space between the bathroom cabinet and the wall, without dri
 - Two supports fit completely inside the gap.
 - The upper contact near the wall and the lower contact near the cabinet help prevent the shelf from tipping.
 
-## Printing and assembly
+## Fixed version — printing and assembly
 
 - Print one shelf and two square brackets in PETG.
 - The shelf has a 4 mm base, a small 3 mm raised edge and four reinforcing ribs underneath.
@@ -17,14 +17,15 @@ The shelf fills the space between the bathroom cabinet and the wall, without dri
 
 Each adjustable support consists of three printed parts.
 
-- A screws to the shelf and rests against the cabinet side.
+- A slides into a recessed dovetail groove in the tray and rests against the cabinet side. No tray screws are needed.
+- The adjustable tray has a flat 7 mm floor, a raised 3 mm rim and two recessed grooves. Print with its underside on the bed; the groove roof slopes reduce the flat bridge to 9 mm. No downward ribs or screw holes.
 - B1 has two short vertical dovetails along the wall-side bridge and one wide upper dovetail. Slide B2 upwards from below to engage both connection regions.
 - The fixed guide bolts retain the assembled halves during use. No extra housing screws or snap bump are used.
 - Rounded openings leave a solid upper flange on A, a cabinet-side spine and solid material around the guide slots.
 - Two guide bolts stay fixed in A. The inclined slots in both sides of B slide over the guide spacers.
 - Push B down towards the wall to tighten. Lift B to release.
 - The width increases from 95 to 105 mm over 40 mm of downward travel. The shelf remains level.
-- Print all three parts flat. The complete upper wall grows directly from B1's broad face, rather than hanging over empty space. The dovetail flanks have shallow overhangs.
+- Print the three support parts flat. The complete upper wall grows directly from B1's broad face, rather than hanging over empty space. The dovetail flanks have shallow overhangs.
 
 Use the narrow and wide views to compare the two positions. With the cabinet on the left and the wall on the right, the slots slope down to the right.
 

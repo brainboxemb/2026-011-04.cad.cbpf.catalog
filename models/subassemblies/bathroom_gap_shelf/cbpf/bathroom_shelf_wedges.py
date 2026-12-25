@@ -5,7 +5,6 @@ All dovetails slide vertically along Z; guide bolts remain fixed to A.
 A's upper flange passes above the moving bridge throughout travel.
 """
 from cbpf import *
-import bathroom_gap_shelf as shelf
 
 SLIDE_RATIO = 0.25
 MAX_TRAVEL_MM = 40
@@ -33,6 +32,16 @@ SIDE_KEY_UPPER_LENGTH_MM = 24
 TOP_KEY_LEFT_MM = 13
 TOP_KEY_RIGHT_INSET_MM = 28
 SHELF_FLANGE_MM = 13
+TRAY_WALL_CLEARANCE_MM = 1
+TRAY_CORNER_RADIUS_MM = 5
+TRAY_RAIL_START_MM = 12
+TRAY_RAIL_END_INSET_MM = 6
+TRAY_RAIL_ROOT_MM = 9
+TRAY_RAIL_HEIGHT_MM = 2.5
+TRAY_RAIL_TIP_RADIUS_MM = 0.35
+TRAY_GROOVE_DEPTH_MM = 2.8
+TRAY_GROOVE_ROOF_WIDTH_MM = 9
+TRAY_GROOVE_END_CLEARANCE_MM = 0.5
 OUTER_CORNER_RADIUS_MM = 2
 OUTER_BEVEL_MM = 1
 KEY_RADIUS_MM = 0.35
@@ -51,18 +60,15 @@ class BathroomShelfCabinetWedge:
     gap_mm = 100
     drop_mm = 120
     bracket_width_mm = 18
-    clearance_mm = 1
-    pilot_diameter_mm = 2.8
-    pilot_depth_mm = 10
 
     def build(self):
         thickness = self.bracket_width_mm * 2 / 3
         plate = self._form_plate(thickness)
-        plate = self._cut_mounting_pilots(plate)
         plate = self._cut_guide_bores(plate, thickness)
-        return _cut_cabinet_windows(
+        plate = _cut_cabinet_windows(
             plate, self.gap_mm, self.drop_mm, thickness,
-        ).rename("Fixed cabinet plate A")
+        )
+        return self._add_tray_rail(plate, thickness).rename("Fixed cabinet plate A")
 
     def _form_plate(self, thickness):
         # The full upper flange carries the tray. Its cabinet-side spine
@@ -75,22 +81,31 @@ class BathroomShelfCabinetWedge:
                 Left(92, name="Shelf seat"),
                 Down(SHELF_FLANGE_MM, radius=2),
                 Right(72, radius=2),
-                Down(51, radius=2),
-                LineTo(self.gap_mm - 58, -70, radius=2),
-                LineTo(self.gap_mm - 62, -91, radius=2),
+                LineTo(self.gap_mm - 32, -64, radius=2),
+                LineTo(self.gap_mm - 62, -73, radius=2),
                 Close(radius=2, name="Lower wall-side edge"),
             ])
         plate = outline.extrude(thickness, dir=Direction.BOTH)
         return plate.chamfer(2, edges=Edges.between("Cabinet contact", "Shelf seat"))
 
-    def _cut_mounting_pilots(self, plate):
-        first, second = shelf.screw_stations(self.gap_mm, self.clearance_mm)
-        pilot = Cylinder(d=self.pilot_diameter_mm, h=self.pilot_depth_mm).at(
-            x=first + BOARD_SHIFT_MM, z=-self.pilot_depth_mm / 2,
-        )
-        plate = plate - pilot
-        return plate.linear_pattern(pilot, count=2, spacing=second-first,
-                                    direction=Axis.X)
+    def _add_tray_rail(self, plate, thickness):
+        # The rail tip reaches the broad print faces of A. Both flanks
+        # are symmetric; the short neck merges into the shelf seat.
+        root = TRAY_RAIL_ROOT_MM / 2
+        tip = thickness / 2
+        with Sketch("Tray dovetail rail", plane=Plane.YZ,
+                    offset=TRAY_RAIL_START_MM) as rail:
+            Path2D([
+                Start(-root, -JOIN_MM),
+                Right(TRAY_RAIL_ROOT_MM),
+                Up(JOIN_MM),
+                LineTo(tip, TRAY_RAIL_HEIGHT_MM),
+                Left(thickness, radius=TRAY_RAIL_TIP_RADIUS_MM),
+                LineTo(-root, 0, radius=TRAY_RAIL_TIP_RADIUS_MM),
+                Close(),
+            ])
+        length = self.gap_mm - TRAY_RAIL_END_INSET_MM - TRAY_RAIL_START_MM
+        return plate + rail.extrude(length)
 
     def _cut_guide_bores(self, plate, thickness):
         lower, _ = _guide_stations(self.gap_mm)
@@ -158,6 +173,74 @@ class BathroomShelfGuideReference:
         return (core + head + nut).rename("Guide bolt reference")
 
 
+@component
+class BathroomShelfAdjustableBoard:
+    """Flat-bottom tray with two recessed sliding dovetail grooves."""
+
+    gap_mm = 100
+    overlap_mm = 20
+    shelf_length_mm = 180
+    board_thickness_mm = 7
+    rim_height_mm = 3
+    rim_width_mm = 2.5
+    bracket_spacing_mm = 130
+    bracket_width_mm = 18
+
+    def build(self):
+        board = self._form_tray()
+        return self._cut_mounting_grooves(board).rename("Shelf tray")
+
+    def _form_tray(self):
+        end_x = self.gap_mm + self.overlap_mm - BOARD_SHIFT_MM
+        width = end_x - TRAY_WALL_CLEARANCE_MM
+        center_x = (end_x + TRAY_WALL_CLEARANCE_MM) / 2
+        height = self.board_thickness_mm + self.rim_height_mm
+        with Sketch("Rounded tray outline") as outline:
+            RoundedRectangle2D(
+                width, self.shelf_length_mm, radius=TRAY_CORNER_RADIUS_MM,
+            ).move(x=center_x)
+        board = outline.extrude(height)
+
+        with Sketch("Tray recess", offset=height) as recess:
+            RoundedRectangle2D(
+                width - 2 * self.rim_width_mm,
+                self.shelf_length_mm - 2 * self.rim_width_mm,
+                radius=TRAY_CORNER_RADIUS_MM - self.rim_width_mm,
+            ).move(x=center_x)
+        return board - recess.extrude(-self.rim_height_mm)
+
+    def _cut_mounting_grooves(self, board):
+        # The groove opens at the underside and at the wall-side end.
+        # Inward roof slopes reduce the only flat bridge to 9 mm.
+        center = -self.bracket_spacing_mm / 2
+        root = TRAY_RAIL_ROOT_MM / 2 + DOVETAIL_CLEARANCE_MM
+        tip = (self.bracket_width_mm / 3 + DOVETAIL_CLEARANCE_MM
+               + (self.bracket_width_mm / 3 - TRAY_RAIL_ROOT_MM / 2)
+               * (TRAY_GROOVE_DEPTH_MM - TRAY_RAIL_HEIGHT_MM)
+               / TRAY_RAIL_HEIGHT_MM)
+        roof = TRAY_GROOVE_ROOF_WIDTH_MM / 2
+        roof_z = TRAY_GROOVE_DEPTH_MM + tip - roof
+        with Sketch("Recessed tray dovetail", plane=Plane.YZ) as profile:
+            Path2D([
+                Start(center - root, -JOIN_MM),
+                Right(2 * root),
+                Up(JOIN_MM),
+                LineTo(center + tip, TRAY_GROOVE_DEPTH_MM),
+                LineTo(center + roof, roof_z),
+                Left(TRAY_GROOVE_ROOF_WIDTH_MM),
+                LineTo(center - tip, TRAY_GROOVE_DEPTH_MM),
+                LineTo(center - root, 0),
+                Close(),
+            ])
+        end = (self.gap_mm - TRAY_RAIL_END_INSET_MM
+               + TRAY_GROOVE_END_CLEARANCE_MM - BOARD_SHIFT_MM)
+        groove = profile.extrude(end)
+        board = board - groove
+        return board.linear_pattern(
+            groove, count=2, spacing=self.bracket_spacing_mm, direction=Axis.Y,
+        )
+
+
 @assembly
 class BathroomShelfAdjustable:
     """Two fixed plates, two rigid sliding housings and one tray."""
@@ -166,15 +249,10 @@ class BathroomShelfAdjustable:
     overlap_mm = 20
     drop_mm = 120
     bracket_width_mm = 18
-    clearance_mm = 1
-    pilot_diameter_mm = 2.8
-    pilot_depth_mm = 10
     shelf_length_mm = 180
-    board_thickness_mm = 4
+    board_thickness_mm = 7
     rim_height_mm = 3
     rim_width_mm = 2.5
-    rib_depth_mm = 5
-    rib_width_mm = 3
     bracket_spacing_mm = 130
     travel_mm = 20
 
@@ -184,9 +262,6 @@ class BathroomShelfAdjustable:
             gap_mm=self.gap_mm,
             drop_mm=self.drop_mm,
             bracket_width_mm=self.bracket_width_mm,
-            clearance_mm=self.clearance_mm,
-            pilot_diameter_mm=self.pilot_diameter_mm,
-            pilot_depth_mm=self.pilot_depth_mm,
         )
         right = fixed.copy(name="Cabinet Plate A Right")
         fixed.at(y=-self.bracket_spacing_mm / 2)
@@ -223,28 +298,29 @@ class BathroomShelfAdjustable:
 
         # Shorten the tray on its wall side by 5 mm so it clears the
         # narrowest gap. Preserve the 20 mm cabinet overlap.
-        shelf.BathroomShelfBoard.instance(
+        BathroomShelfAdjustableBoard.instance(
             name="Shelf Board",
             gap_mm=self.gap_mm,
-            overlap_mm=self.overlap_mm - BOARD_SHIFT_MM,
-            clearance_mm=self.clearance_mm,
+            overlap_mm=self.overlap_mm,
             shelf_length_mm=self.shelf_length_mm,
             board_thickness_mm=self.board_thickness_mm,
             rim_height_mm=self.rim_height_mm,
             rim_width_mm=self.rim_width_mm,
-            rib_depth_mm=self.rib_depth_mm,
-            rib_width_mm=self.rib_width_mm,
             bracket_spacing_mm=self.bracket_spacing_mm,
             bracket_width_mm=self.bracket_width_mm,
         ).at(x=BOARD_SHIFT_MM)
 
 
 def _cut_cabinet_windows(plate, gap_mm, drop_mm, thickness):
-    """Open the cabinet-side spine and lower web, away from the guide bores."""
-    with Sketch("Spine window", plane=Plane.XZ) as window:
-        SlotCenterToCenter2D(
-            (gap_mm - 10, -53), (gap_mm - 10, -25), 8,
-        )
+    """Two tapered rounded openings follow the load path."""
+    with Sketch("Upper spine window", plane=Plane.XZ) as window:
+        Path2D([
+            Start(gap_mm - 14, -23, radius=2),
+            Right(6),
+            Down(32, radius=2),
+            Left(14, radius=2),
+            Close(radius=2),
+        ])
     plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
     with Sketch("Lower frame window", plane=Plane.XZ) as window:
         Path2D([
