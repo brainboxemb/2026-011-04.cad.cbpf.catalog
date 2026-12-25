@@ -1,7 +1,7 @@
 """Fixed A and a sliding housing B assembled from two printable halves.
 
 The full upper edge and continuous wall-side bridge join B1 to B2.
-All dovetails slide along X; guide bolts remain fixed to A.
+All dovetails slide vertically along Z; guide bolts remain fixed to A.
 A's upper flange passes above the moving bridge throughout travel.
 """
 from cbpf import *
@@ -24,11 +24,14 @@ KEY_DEPTH_MM = 3
 TOP_Z_MM = -16
 TOP_WALL_HEIGHT_MM = 8
 TOP_EDGE_INSET_MM = 24
-TOP_GROOVE_INSET_MM = 25.3
 TOP_WALL_BOTTOM_INSET_MM = 25.2
-SIDE_KEY_END_MM = 10
-SIDE_KEY_PITCH_MM = 32
-SIDE_KEY_FIRST_Z_MM = -100
+SIDE_KEY_CENTER_X_MM = 8.5
+SIDE_KEY_LOWER_Z_MM = -108
+SIDE_KEY_LOWER_LENGTH_MM = 22
+SIDE_KEY_UPPER_Z_MM = -72
+SIDE_KEY_UPPER_LENGTH_MM = 24
+TOP_KEY_LEFT_MM = 13
+TOP_KEY_RIGHT_INSET_MM = 28
 SHELF_FLANGE_MM = 13
 OUTER_CORNER_RADIUS_MM = 2
 OUTER_BEVEL_MM = 1
@@ -189,7 +192,7 @@ class BathroomShelfAdjustable:
         fixed.at(y=-self.bracket_spacing_mm / 2)
         right.at(y=self.bracket_spacing_mm / 2)
 
-        # One full upper rail and three short side keys join B1 and B2.
+        # Two vertical side rails and a wide upper key join B1 and B2.
         # Both slots move together relative to A's fixed guide bolts.
         lateral = self.bracket_width_mm / 2 + SIDE_CLEARANCE_MM
         horizontal = -self.travel_mm * SLIDE_RATIO
@@ -311,7 +314,7 @@ def _form_cheek(gap_mm, drop_mm, thickness):
 
 
 def _form_housing(plate, gap_mm, drop_mm, thickness, space):
-    """One continuous L-shaped bridge and four parallel sliding keys."""
+    """Continuous L-shaped bridge with three vertically sliding keys."""
     bottom = -drop_mm + CHEEK_BOTTOM_RELIEF_MM
     height = TOP_Z_MM - bottom
     mating_y = thickness / 2 + space
@@ -333,72 +336,79 @@ def _form_housing(plate, gap_mm, drop_mm, thickness, space):
         ])
     plate = plate + wall.extrude(space + JOIN_MM)
 
-    plate = _add_dovetail(
-        plate, mating_y, TOP_Z_MM - TOP_WALL_HEIGHT_MM / 2,
-        gap_mm - TOP_GROOVE_INSET_MM,
+    # Restore a normal longitudinal wall-side dovetail. Two shorter
+    # segments share the same vertical insertion direction.
+    plate = _add_vertical_key(
+        plate, mating_y, SIDE_KEY_CENTER_X_MM, KEY_ROOT_MM,
+        SIDE_KEY_LOWER_Z_MM, SIDE_KEY_LOWER_LENGTH_MM,
     )
-    # Each short key lies within the continuous wall bridge. All enter
-    # their matching grooves from the same direction as the upper rail.
-    # The pinned CBPF cannot pattern these undrafted additive extrusions.
-    plate = _add_dovetail(plate, mating_y, SIDE_KEY_FIRST_Z_MM, SIDE_KEY_END_MM)
-    plate = _add_dovetail(
-        plate, mating_y, SIDE_KEY_FIRST_Z_MM + SIDE_KEY_PITCH_MM,
-        SIDE_KEY_END_MM,
+    plate = _add_vertical_key(
+        plate, mating_y, SIDE_KEY_CENTER_X_MM, KEY_ROOT_MM,
+        SIDE_KEY_UPPER_Z_MM, SIDE_KEY_UPPER_LENGTH_MM,
     )
-    return _add_dovetail(
-        plate, mating_y, SIDE_KEY_FIRST_Z_MM + 2 * SIDE_KEY_PITCH_MM,
-        SIDE_KEY_END_MM,
+
+    # The upper key is wide across the bridge, but its engagement is
+    # vertical too. It is not a horizontal rail at right angles to
+    # the side rail. B2 slides upwards into all three keys.
+    width = gap_mm - TOP_KEY_RIGHT_INSET_MM - TOP_KEY_LEFT_MM
+    return _add_vertical_key(
+        plate, mating_y, TOP_KEY_LEFT_MM + width / 2, width,
+        TOP_Z_MM - TOP_WALL_HEIGHT_MM + KEY_END_CLEARANCE_MM,
+        TOP_WALL_HEIGHT_MM - 2 * KEY_END_CLEARANCE_MM,
     )
 
 
-def _add_dovetail(plate, mating_y, z, end_x):
-    """Rounded male key with shallow flanks in the Y print direction."""
-    root = KEY_ROOT_MM / 2
-    tip = KEY_TIP_MM / 2
-    start_x = 5 + KEY_ENTRY_CLEARANCE_MM
-    with Sketch("Male dovetail section", plane=Plane.YZ, offset=start_x) as key:
+def _add_vertical_key(plate, mating_y, center_x, root_width, bottom_z, length):
+    """Rounded dovetail section in XY, extruded along the Z assembly axis."""
+    root = root_width / 2
+    tip = root + (KEY_TIP_MM - KEY_ROOT_MM) / 2
+    with Sketch("Vertical male dovetail", plane=Plane.XY, offset=bottom_z) as key:
         Path2D([
-            Start(mating_y - JOIN_MM, z - root),
-            Right(JOIN_MM),
-            LineTo(mating_y + KEY_DEPTH_MM, z - tip),
-            Up(KEY_TIP_MM, radius=KEY_RADIUS_MM),
-            LineTo(mating_y, z + root, radius=KEY_RADIUS_MM),
-            Left(JOIN_MM),
+            Start(center_x - root, mating_y - JOIN_MM),
+            Right(2 * root),
+            Up(JOIN_MM),
+            LineTo(center_x + tip, mating_y + KEY_DEPTH_MM),
+            Left(2 * tip, radius=KEY_RADIUS_MM),
+            LineTo(center_x - root, mating_y, radius=KEY_RADIUS_MM),
             Close(),
         ])
-    return plate + key.extrude(end_x - KEY_END_CLEARANCE_MM - start_x)
+    return plate + key.extrude(length)
 
 
 def _form_cover(plate, gap_mm, thickness):
-    """Full upper groove and a row of short side grooves."""
+    """Two top-entry grooves; the side groove has a blind lower stop."""
     inner_y = -thickness / 2
-    top = _dovetail_groove(
-        inner_y, TOP_Z_MM - TOP_WALL_HEIGHT_MM / 2,
-        gap_mm - TOP_GROOVE_INSET_MM,
+    bottom = SIDE_KEY_LOWER_Z_MM - KEY_END_CLEARANCE_MM
+    side = _vertical_groove(
+        inner_y, SIDE_KEY_CENTER_X_MM, KEY_ROOT_MM, bottom,
+        TOP_Z_MM + KEY_ENTRY_CLEARANCE_MM - bottom,
     )
-    plate = plate - top
-    side = _dovetail_groove(inner_y, SIDE_KEY_FIRST_Z_MM, SIDE_KEY_END_MM)
     plate = plate - side
-    return plate.linear_pattern(
-        side, count=3, spacing=SIDE_KEY_PITCH_MM, direction=Axis.Z,
+
+    width = gap_mm - TOP_KEY_RIGHT_INSET_MM - TOP_KEY_LEFT_MM
+    top = _vertical_groove(
+        inner_y, TOP_KEY_LEFT_MM + width / 2, width,
+        TOP_Z_MM - TOP_WALL_HEIGHT_MM,
+        TOP_WALL_HEIGHT_MM + KEY_ENTRY_CLEARANCE_MM,
     )
+    return plate - top
 
 
-def _dovetail_groove(inner_y, z, end_x):
-    root = KEY_ROOT_MM / 2 + DOVETAIL_CLEARANCE_MM
-    tip = KEY_TIP_MM / 2 + DOVETAIL_CLEARANCE_MM
+def _vertical_groove(inner_y, center_x, root_width, bottom_z, length):
+    root = root_width / 2 + DOVETAIL_CLEARANCE_MM
+    tip = root + (KEY_TIP_MM - KEY_ROOT_MM) / 2
     depth = KEY_DEPTH_MM + DOVETAIL_CLEARANCE_MM
-    with Sketch("Female dovetail section", plane=Plane.YZ, offset=4.5) as groove:
+    with Sketch("Vertical female dovetail", plane=Plane.XY, offset=bottom_z) as groove:
         Path2D([
-            Start(inner_y - JOIN_MM, z - root),
-            Right(JOIN_MM),
-            LineTo(inner_y + depth, z - tip),
-            Up(2 * tip, radius=GROOVE_RADIUS_MM),
-            LineTo(inner_y, z + root, radius=GROOVE_RADIUS_MM),
-            Left(JOIN_MM),
+            Start(center_x - root, inner_y - JOIN_MM),
+            Right(2 * root),
+            Up(JOIN_MM),
+            LineTo(center_x + tip, inner_y + depth),
+            Left(2 * tip, radius=GROOVE_RADIUS_MM),
+            LineTo(center_x - root, inner_y, radius=GROOVE_RADIUS_MM),
             Close(),
         ])
-    return groove.extrude(end_x - 4.5)
+    return groove.extrude(length)
 
 
 def _bevel_wall_corners(plate, drop_mm, thickness, *, housing):
