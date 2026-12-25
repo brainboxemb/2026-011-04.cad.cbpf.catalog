@@ -45,16 +45,16 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "insert_diameter_mm",
-        "expression": 5.6,
+        "name": "pilot_diameter_mm",
+        "expression": 2.8,
         "unit": "mm"
       }
     },
     {
       "command": "parameters.add",
       "params": {
-        "name": "insert_depth_mm",
-        "expression": 8.0,
+        "name": "pilot_depth_mm",
+        "expression": 12.0,
         "unit": "mm"
       }
     },
@@ -427,7 +427,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Insert seat 1",
+        "name": "Screw pilot 1",
         "plane": {
           "origin": [
             0,
@@ -455,7 +455,7 @@
           "(13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2))",
           0
         ],
-        "diameter": "insert_diameter_mm"
+        "diameter": "pilot_diameter_mm"
       }
     },
     {
@@ -468,7 +468,7 @@
         "sketch": 17,
         "direction": "positive",
         "operation": "new",
-        "distance": "(-insert_depth_mm)"
+        "distance": "(-pilot_depth_mm)"
       }
     },
     {
@@ -485,7 +485,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Insert seat 2",
+        "name": "Screw pilot 2",
         "plane": {
           "origin": [
             0,
@@ -513,7 +513,7 @@
           "(((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm)",
           0
         ],
-        "diameter": "insert_diameter_mm"
+        "diameter": "pilot_diameter_mm"
       }
     },
     {
@@ -526,7 +526,7 @@
         "sketch": 20,
         "direction": "positive",
         "operation": "new",
-        "distance": "(-insert_depth_mm)"
+        "distance": "(-pilot_depth_mm)"
       }
     },
     {
