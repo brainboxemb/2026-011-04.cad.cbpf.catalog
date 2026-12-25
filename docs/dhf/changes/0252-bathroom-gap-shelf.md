@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Thin ribbed tray revision; candidate and physical acceptance open |
+| Status | Fixed-bracket CAD passed; adjustable wedge study and physical acceptance open |
 | Author | ChatGPT, at maintainer request, 2026-12-25 |
 | Decision | Two patterned brackets and a printed tray with direct screws |
 | Issue | [#670](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/670) |
@@ -70,3 +70,23 @@ Wall irregularity, cabinet overhang, creep, printed strength, surface marking an
 
 - Printed tray revision: [CI 51759880091](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/51759880091), head `bdaeb2f8c365ec0b63286fff3c0930732fb20cd5`. CAD build and verification time 3.90 s, failed on the bracket gap edit. Observed volume exceeded the independent expectation by 12.315043 mm³ (two Ø2.8 × 1 mm pilot segments). The prior height followed the opening width, so a 10 mm gap increase moved the upper opening 5 mm upward and intersected the 12 mm pilots. The new design separates opening height from width, fixes the nominal top border at 14 mm, and shortens the pilots to 10 mm; it retains the independent volume check instead of relaxing the limit. Pages review passed, not evidence of CAD acceptance.
 - Maintainer requested no projecting bracket lip and a thinner reinforced tray. The trial now has a flat 20 mm tray-only vanity overlap, 4 mm floor and four 3 × 5 mm ribs spanning 111 mm between bracket seats. The entire underside overlap stays flat. Trial fastener length is reduced to 12 mm. Support-free tray printing and the 2 kg load remain unverified.
+
+- Thin ribbed tray candidate [CI 51760538697](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/51760538697), head `98554fe5818bccb8eef33caf9d4c29636f8a4de6`: all three variants passed full CAD checks, including six part parameter edits, in 6.49 s CAD build and verification time. TEST publication receipt identifies the same source. Physical and print qualification remain open.
+
+## Adjustable support concept and catalog presentation
+
+The maintainer requested an alternative using two inclined parts to allow
+small gap variations and explore load-driven lateral clamping. Retain the
+accepted candidate geometry as a separate fixed-bracket option. Add three
+experimental targets: the complete alternative assembly and both wedge
+parts. The existing tray and its fastener pattern remain unchanged.
+The wedge interface has a 0.4 horizontal-to-vertical slope. Independent
+verification specifies both wedge volumes and the assembly placements at
+0, 8 and 10 mm travel. The geometry is not a captive or self-locking
+mechanism; a guide, stop, pads and a physical test of friction, preload
+and retention remain required before loaded use. Keep process:false.
+
+The maintainer also requested readable website language and bullet points.
+Use short variant descriptions and the existing owner-local page.md
+Markdown resource for practical explanations, assembly and prototype warnings.
+No shared site template changes are needed.

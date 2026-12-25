@@ -1,0 +1,109 @@
+# Independent wedge section areas and rigid sliding placements.
+tolerance_mm: 0.01
+tolerance_mm3: 0.1
+unordered_bodies: true
+assembly:
+  placements:
+    - label: "Wall Wedge Left"
+      definition: "BathroomShelfWallWedge"
+      frame:
+        origin: [0, -65, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [0, -74, -100]
+      maximum: [80, -56, 0]
+      volume_mm3: 107876.84956798
+    - label: "Wall Wedge Right"
+      definition: "BathroomShelfWallWedge"
+      frame:
+        origin: [0, 65, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [0, 56, -100]
+      maximum: [80, 74, 0]
+      volume_mm3: 107876.84956798
+    - label: "Cabinet Wedge Left"
+      definition: "BathroomShelfCabinetWedge"
+      frame:
+        origin: [3.2, -65, 8]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [43.2, -74, -92]
+      maximum: [100, -56, -4]
+      volume_mm3: 62092.80000000
+    - label: "Cabinet Wedge Right"
+      definition: "BathroomShelfCabinetWedge"
+      frame:
+        origin: [3.2, 65, 8]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [43.2, 56, -92]
+      maximum: [100, 74, -4]
+      volume_mm3: 62092.80000000
+    - label: "Shelf Board"
+      definition: "BathroomShelfBoard"
+      frame:
+        origin: [0, 0, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [1, -90, -5]
+      maximum: [120, 90, 7]
+      volume_mm3: 96315.39360478
+  contacts: []
+parameters:
+  gap_mm: {unit: mm, value: 100}
+  drop_mm: {unit: mm, value: 100}
+  bracket_width_mm: {unit: mm, value: 18}
+  clearance_mm: {unit: mm, value: 1}
+  pilot_diameter_mm: {unit: mm, value: 2.8}
+  pilot_depth_mm: {unit: mm, value: 10}
+  overlap_mm: {unit: mm, value: 20}
+  shelf_length_mm: {unit: mm, value: 180}
+  board_thickness_mm: {unit: mm, value: 4}
+  rim_height_mm: {unit: mm, value: 3}
+  rim_width_mm: {unit: mm, value: 2.5}
+  rib_depth_mm: {unit: mm, value: 5}
+  rib_width_mm: {unit: mm, value: 3}
+  bracket_spacing_mm: {unit: mm, value: 130}
+  travel_mm: {unit: mm, value: 8}
+edits:
+  - changes: {travel_mm: 0}
+    placement_changes:
+      Cabinet Wedge Left:
+        origin: [0.00, -65, 0]
+        minimum: [40.00, -74, -100]
+        maximum: [96.80, -56, -12]
+      Cabinet Wedge Right:
+        origin: [0.00, 65, 0]
+        minimum: [40.00, 56, -100]
+        maximum: [96.80, 74, -12]
+  - changes: {travel_mm: 10}
+    placement_changes:
+      Cabinet Wedge Left:
+        origin: [4.00, -65, 10]
+        minimum: [44.00, -74, -90]
+        maximum: [100.80, -56, -2]
+      Cabinet Wedge Right:
+        origin: [4.00, 65, 10]
+        minimum: [44.00, 56, -90]
+        maximum: [100.80, 74, -2]
+  - changes: {travel_mm: 8}
+    placement_changes:
+      Cabinet Wedge Left:
+        origin: [3.20, -65, 8]
+        minimum: [43.20, -74, -92]
+        maximum: [100.00, -56, -4]
+      Cabinet Wedge Right:
+        origin: [3.20, 65, 8]
+        minimum: [43.20, 56, -92]
+        maximum: [100.00, 74, -4]

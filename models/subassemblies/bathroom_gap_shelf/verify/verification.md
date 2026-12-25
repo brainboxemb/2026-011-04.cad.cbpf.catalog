@@ -62,3 +62,29 @@ or bracket seats. The valid parameter range is not yet qualified.
   before acceptance; inspect slip, rotation, marks and damage.
 
 No load rating is established. Keep the owner outside permanent builds until accepted.
+
+## Adjustable wedge concept — separate experimental targets
+
+The alternative assembly retains the same tray, screws and spacing. Each
+fixed bracket is replaced by a wall wedge and an opposing cabinet wedge.
+Their common straight interface has a horizontal-to-vertical slope of 0.4,
+or about 21.8 degrees from vertical. The wall wedge is 100 mm high and
+80 mm wide at the top, 40 mm at the bottom. Its two existing screw pilot
+stations remain within the top region. The cabinet wedge is 88 mm high,
+56.8 mm wide at the bottom and 21.6 mm at the top in its local frame.
+
+The independent areas are (80+40)/2 × 100 and (56.8+21.6)/2 × 88 mm².
+Multiply by 18 mm and subtract the two wall-wedge screw pilots. At 8 mm
+travel, both cabinet wedges translate 3.2 mm in X and 8 mm in Z.
+The combined support width is 100 mm. At 0 and 10 mm travel, the widths
+are 96.8 and 100.8 mm respectively; only the moving wedges change position.
+The native assembly edit must verify those positions, then restore 8 mm.
+
+This is a geometry study only. No captive slide, end stop, contact pads
+or friction model is included. In an ideal frictionless interface, the
+slope converts downward relative motion to lateral spreading, but the
+actual contact forces and load retention depend on the friction and
+constraints at both cabinet and wall. The board limits downward motion
+once it rests on the cabinet. A guide, travel stop, physical preloading
+method and anti-drop retention must be designed and demonstrated before
+any loaded use. No automatic self-locking or safe load rating is claimed.
