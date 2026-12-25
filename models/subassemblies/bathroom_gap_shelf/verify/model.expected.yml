@@ -1,0 +1,51 @@
+# Independent nominal component dimensions and placements.
+tolerance_mm: 0.01
+tolerance_mm3: 0.1
+unordered_bodies: true
+assembly:
+  placements:
+    - label: "Bracket Left"
+      definition: "BathroomShelfBracket"
+      frame:
+        origin: [0, -65, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [0, -74, -100]
+      maximum: [120, -56, 8]
+      volume_mm3: 108090.80388060
+    - label: "Bracket Right"
+      definition: "BathroomShelfBracket"
+      frame:
+        origin: [0, 65, 0]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [0, 56, -100]
+      maximum: [120, 74, 8]
+      volume_mm3: 108090.80388060
+    - label: "Shelf Board"
+      definition: "BathroomShelfBoard"
+      frame:
+        origin: [0, 0, 8]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [1, -90, 8]
+      maximum: [120, 90, 20]
+      volume_mm3: 256085.74123147
+  contacts: []
+parameters:
+  gap_mm: {unit: mm, value: 100}
+  overlap_mm: {unit: mm, value: 20}
+  drop_mm: {unit: mm, value: 100}
+  bracket_width_mm: {unit: mm, value: 18}
+  clearance_mm: {unit: mm, value: 1}
+  insert_diameter_mm: {unit: mm, value: 5.6}
+  insert_depth_mm: {unit: mm, value: 8}
+  shelf_length_mm: {unit: mm, value: 180}
+  board_thickness_mm: {unit: mm, value: 12}
+  bracket_spacing_mm: {unit: mm, value: 130}
