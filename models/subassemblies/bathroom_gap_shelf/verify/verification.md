@@ -1,57 +1,64 @@
 # Bathroom Gap Shelf — verification specification
 
 The shelf uses two identical patterned brackets and a separate printed tray.
-The wall is X=0 and the vanity top Z=0. The nominal gap is 100 mm, lip
-overlap 20 mm, lower side clearance 1 mm and lower wall relief 3 mm.
-No screws enter the vanity or wall. Four direct screws join the tray
-to the brackets; no threaded inserts or special installation tools are required.
+The wall is X=0 and the vanity top Z=0. The nominal gap is 100 mm.
+The brackets remain inside the gap; only the tray overlaps the vanity
+by 20 mm. Lower cabinet-side clearance is 1 mm and lower wall relief
+is 3 mm. Four direct screws join the tray to the brackets without inserts.
 
 ## Independent nominal CAD expectations
 
-- Brackets: closed solids with 120 × 18 × 108 mm envelopes, four
-  34 × 34 mm R4 square openings, 8 mm cross ribs, and two flat-bottom
-  Ø2.8 × 12 mm screw pilots at X=30 and 72, Y=0, starting at Z=8.
-  The upper web is 16 mm deep at these stations, leaving 4 mm below the pilot.
-- Tray: 119 × 180 × 9 mm, X=1–120. The rounded outer corners are R5,
-  the floor is 6 mm thick, the perimeter rim rises 3 mm and is 2.5 mm wide.
-  Four Ø4 mm through holes with Ø7.5 mm 90° countersinks start at the floor
-  surface, at X=30 and 72, Y=±65. Installed tray bottom is Z=8.
+- Brackets: closed solids with 99 × 18 × 100 mm envelopes, X=0–99,
+  Z=-100–0. Four 34 × 34 mm R4 openings have an 8 mm central cross,
+  a 14 mm top border and 10 mm bottom border. Two Ø2.8 × 10 mm screw
+  pilots at X=30 and 72, Y=0, start at Z=0 and retain 4 mm of material
+  below the pilot.
+- Tray: 119 × 180 mm, X=1–120. R5 external corners, 4 mm floor,
+  3 mm raised perimeter rim of width 2.5 mm. Four Ø4 mm through holes
+  with Ø7.5 mm 90° countersinks start at Z=4, at X=30 and 72, Y=±65.
+- Four underside ribs: each 3 × 111 × 5 mm below the floor, from
+  Y=-55.5 to +55.5. Centers X=12, 37.333333, 62.666667 and 88.
+  Their ends clear the bracket faces by 0.5 mm. The ribs stay within
+  the gap (X≤89.5) and do not touch the vanity overlap (X≥100).
+  The full tray envelope is X=1–120, Y=-90–90, Z=-5–7.
 - Assembly: three separate closed bodies, bracket centers at Y=±65.
-  Tray underside meets the bracket tops at Z=8. No wall, vanity or
-  fastener geometry is included.
+  Tray underside and bracket tops meet at Z=0. The 20 mm vanity seat
+  is flat at Z=0. No wall, vanity or fastener geometry is included.
 
-Bracket volume: subtract four rounded-square openings from the outer
-section area (120×8 + 96×100 + 3×12 mm²), extrude 18 mm and subtract
-two Ø2.8 × 12 mm cylinders. Tray volume: subtract the inner rounded
-rectangle (114 × 175, R2.5) extruded 3 mm from the outer rounded
-rectangle (119 × 180, R5) extruded 9 mm. Subtract four countersunk
-holes: a Ø4 cylinder up to the conical recess and a 1.75 mm deep
-frustum between radii 2 and 3.75 mm. Use A=width×length−(4−π)r²
-for both rounded rectangles. The independently calculated volumes
-and bounds are stored in the expected YAML. CAD tolerances are
-0.01 mm and 0.1 mm³; these are not print tolerances.
+Bracket volume: subtract four rounded rectangular openings from
+(96×100 + 3×12) mm², extrude 18 mm and subtract two Ø2.8 × 10 mm
+cylinders. The nominal opening area is 34²−(4−π)×4². Tray volume:
+outer rounded rectangle (119 × 180, R5) extruded 7 mm minus the
+inner rectangle (114 × 175, R2.5) extruded 3 mm, minus four
+countersunk holes and plus four 3 × 111 × 5 mm external ribs.
+For the countersinks subtract the Ø4 cylinder below a 1.75 mm
+frustum between radii 2 and 3.75 mm. The rib attachment overlap
+inside the floor adds no external volume. CAD limits are 0.01 mm
+and 0.1 mm³; these are not print tolerances.
 
-Edit gap to 110 mm: opening side becomes 39 mm, screw centers
-X=32.5 and 79.5, tray width 129 mm. Edit rim height to 5 mm:
-tray height becomes 11 mm, floor and screw geometry are unchanged.
-Restore nominal values. The supported parameter range remains open;
-larger openings or deeper pilots may reduce the upper web.
+Edit gap to 110 mm: opening width becomes 39 mm while height stays
+34 mm. Top web remains 14 mm, screw centers become X=32.5 and 79.5,
+tray width becomes 129 mm and rib pitch increases. Edit rim to 5 mm
+and rib depth to 7 mm; check the resulting separate envelopes and
+volumes and restore nominal. No change may consume the vanity seat
+or bracket seats. The valid parameter range is not yet qualified.
 
 ## Physical acceptance and remaining checks
 
-- Inspect the openings, pilots, countersinks, tray rim and screw alignment;
-  verify save/reopen and relevant edited states.
-- Confirm actual gap, vanity edge overhang, available drop and contact fit.
-- Trial corrosion-resistant 3.5 × 16 mm countersunk self-tapping or
-  plastic-thread-forming screws. With a 6 mm tray floor, nominal engagement
-  is 10 mm. Confirm actual screw dimensions, pilot fit and retention
-  with a printed test piece; avoid excessive tightening.
-- Print both brackets flat on their XZ faces and the tray flat on its base.
-  PETG is the trial material. Assess layer adhesion and creep. The raised
-  perimeter is intended to retain objects, not to seal water; dry the tray
-  after wet use.
-- Incrementally test the fitted shelf to 2 kg, including eccentric and
-  sustained loading. Agree numerical deflection and dwell limits before
-  acceptance; inspect slip, rotation, surface marks and damage.
+- Inspect the openings, pilots, countersinks, rim, ribs and screw
+  alignment, and verify save/reopen and relevant edited states.
+  Envelope and volume alone do not prove these interfaces.
+- Confirm actual gap, vanity edge overhang, available drop and contact
+  fit. Check that the tray itself rests on the vanity without rocking.
+- Trial corrosion-resistant 3.5 × 12 mm countersunk self-tapping or
+  plastic-thread-forming screws, nominally 8 mm engagement in the
+  10 mm pilots. Confirm actual screw head and pilot fit on a sample.
+- Print both brackets flat on their XZ faces. PETG is the trial material.
+  The tray ribs require slicer assessment of bridging and supports;
+  support-free printing is not yet established. Assess layer adhesion,
+  screw retention, deflection, creep and water exposure.
+- Incrementally test the fitted shelf to 2 kg, including eccentric
+  and sustained loading. Agree numerical deflection and dwell limits
+  before acceptance; inspect slip, rotation, marks and damage.
 
 No load rating is established. Keep the owner outside permanent builds until accepted.

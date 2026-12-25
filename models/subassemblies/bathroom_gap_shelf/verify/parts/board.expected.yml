@@ -1,36 +1,45 @@
-# Independent rounded tray area, recess and countersunk-hole volume.
+# Independent rounded tray area, recess, countersunk holes and rib volume.
 tolerance_mm: 0.01
 tolerance_mm3: 0.1
 bodies:
   - closed: true
-    minimum: [1, -90, 0]
-    maximum: [120, 90, 9]
-    volume_mm3: 132351.94227254
+    minimum: [1, -90, -5]
+    maximum: [120, 90, 7]
+    volume_mm3: 96315.39360478
 parameters:
   gap_mm: {unit: mm, value: 100}
   overlap_mm: {unit: mm, value: 20}
   clearance_mm: {unit: mm, value: 1}
   shelf_length_mm: {unit: mm, value: 180}
-  board_thickness_mm: {unit: mm, value: 6}
+  board_thickness_mm: {unit: mm, value: 4}
   rim_height_mm: {unit: mm, value: 3}
   rim_width_mm: {unit: mm, value: 2.5}
+  rib_depth_mm: {unit: mm, value: 5}
+  rib_width_mm: {unit: mm, value: 3}
   bracket_spacing_mm: {unit: mm, value: 130}
+  bracket_width_mm: {unit: mm, value: 18}
 edits:
   - changes: {gap_mm: 110}
     bodies:
       - closed: true
-        minimum: [1, -90, 0]
-        maximum: [130, 90, 9]
-        volume_mm3: 143301.94227254
+        minimum: [1, -90, -5]
+        maximum: [130, 90, 7]
+        volume_mm3: 103665.39360478
   - changes: {gap_mm: 100, rim_height_mm: 5}
     bodies:
       - closed: true
-        minimum: [1, -90, 0]
-        maximum: [120, 90, 11]
-        volume_mm3: 135259.75199705
-  - changes: {rim_height_mm: 3}
+        minimum: [1, -90, -5]
+        maximum: [120, 90, 9]
+        volume_mm3: 99223.20332929
+  - changes: {rim_height_mm: 3, rib_depth_mm: 7}
     bodies:
       - closed: true
-        minimum: [1, -90, 0]
-        maximum: [120, 90, 9]
-        volume_mm3: 132351.94227254
+        minimum: [1, -90, -7]
+        maximum: [120, 90, 7]
+        volume_mm3: 98979.39360478
+  - changes: {rib_depth_mm: 5}
+    bodies:
+      - closed: true
+        minimum: [1, -90, -5]
+        maximum: [120, 90, 7]
+        volume_mm3: 96315.39360478

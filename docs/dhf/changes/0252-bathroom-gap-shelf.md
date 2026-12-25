@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Printed tray revision; candidate and physical acceptance open |
+| Status | Thin ribbed tray revision; candidate and physical acceptance open |
 | Author | ChatGPT, at maintainer request, 2026-12-25 |
 | Decision | Two patterned brackets and a printed tray with direct screws |
 | Issue | [#670](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/670) |
@@ -11,23 +11,23 @@
 
 ## Summary
 
-A small shelf bridges the approximately 100 mm gap between a wall and vanity. Two identical square brackets replace the initial full-width C-section prototype at the maintainer's request. Each bracket has four rounded-square openings and a short lip resting on the vanity. A printed tray with a shallow raised rim attaches with four countersunk screws directly into pilot holes; the wall and vanity remain unmodified.
+A small shelf bridges the approximately 100 mm gap between a wall and vanity. Two identical square brackets replace the initial full-width C-section prototype at the maintainer's request. Each bracket has four rounded-square openings and stays within the gap. Only the tray extends over the vanity. A printed tray with a shallow raised rim attaches with four countersunk screws directly into pilot holes; the wall and vanity remain unmodified.
 
 ## Problem and behaviour
 
 | Earlier proposal | Revised design |
 | --- | --- |
 | One full-width printed C-section | Two identical open square frames |
-| Integrated shelf surface | Removable printed tray with raised rim |
-| Continuous wall-side support | Recessed lower wall edge, upper wall contact, lower vanity contact |
+| Integrated shelf surface | Removable thin printed tray with raised rim and underside ribs |
+| Continuous wall-side support | Recessed lower wall edge, upper wall contact, lower vanity contact; no projecting bracket lip |
 
 ## Requirements
 
 | ID | Requirement |
 | --- | --- |
 | R1 | Nominal gap 100 mm, overlap 20 mm and lower side clearance 1 mm, all editable trial dimensions. |
-| R2 | Two identical closed brackets with a nominal 100 mm drop, 18 mm width and four R4 rounded-square openings. |
-| R3 | Separate 119 × 180 × 9 mm printed tray with 6 mm floor, 3 mm rim, 2.5 mm rim width and four countersunk holes aligned to direct screw pilots at Y=±65 mm. No inserts. |
+| R2 | Two identical closed brackets with nominal 99 × 18 × 100 mm envelopes and four R4 rounded-square openings. No projection over the vanity. |
+| R3 | Separate 119 × 180 mm printed tray, 4 mm floor, 3 mm rim, 2.5 mm rim width, four 5 mm deep underside ribs and four countersunk holes aligned to direct screw pilots at Y=±65 mm. Only the tray overlaps the vanity by 20 mm. No inserts. |
 | R4 | Under downward load up to 2 kg the installed shelf must remain supported without slipping or excessive rotation, subject to physical qualification. |
 | R5 | Keep the prototype outside permanent builds until accepted. |
 
@@ -40,8 +40,8 @@ No upstream library changes, other models, furniture modifications, production r
 | Check | Covers | Expected result |
 | --- | --- | --- |
 | Native dimensions and volumes | R1–R3 | Three closed assembly bodies, independent bounds and analytical volumes in owner-local YAML. |
-| Edit gap to 110 mm, edit rim to 5 mm, restore | R1–R3 | Bracket and board bounds and volumes match independently derived changed states. |
-| Native interface inspection and save/reopen | R1–R3 | Four openings, two direct screw pilots per bracket, four aligned countersunk holes and matching geometry after reopen. Pending. |
+| Edit gap to 110 mm, rim to 5 mm, rib depth to 7 mm, restore | R1–R3 | Bracket and board bounds and volumes match independently derived changed states. |
+| Native interface inspection and save/reopen | R1–R3 | Four openings, two direct screw pilots per bracket, four aligned countersunk holes, unobstructed flat support seats, four underside ribs and matching geometry after reopen. Pending. |
 | Installed trial and load test | R4 | Actual contacts fit; incremental eccentric and sustained load up to 2 kg without loss of support or damage; duration/deflection limit pending. |
 | Configuration inspection | R5 | process: false; explicit candidate selection only. |
 
@@ -67,3 +67,6 @@ Wall irregularity, cabinet overhang, creep, printed strength, surface marking an
 
 - Prior square-bracket and flat-board revision: [CI 51759423802](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/51759423802), head `f77c2b3baf21eb63100557cbf37c3442f316dcfd`. Three variants passed; CAD build and verification time 3.15 s. Both part targets passed two parameter edits. Pages review passed. This does not qualify the revised tray or direct screw pilots.
 - Maintainer requested a printed board with a small rim and no heat-set inserts. The revised trial uses a 6 mm floor, 3 mm raised perimeter, 2.5 mm rim width, R5 external corners and Ø2.8 × 12 mm direct screw pilots for trial 3.5 × 16 mm fasteners. Board STL export is enabled. Revised native and physical acceptance are pending.
+
+- Printed tray revision: [CI 51759880091](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/51759880091), head `bdaeb2f8c365ec0b63286fff3c0930732fb20cd5`. CAD build and verification time 3.90 s, failed on the bracket gap edit. Observed volume exceeded the independent expectation by 12.315043 mm³ (two Ø2.8 × 1 mm pilot segments). The prior height followed the opening width, so a 10 mm gap increase moved the upper opening 5 mm upward and intersected the 12 mm pilots. The new design separates opening height from width, fixes the nominal top border at 14 mm, and shortens the pilots to 10 mm; it retains the independent volume check instead of relaxing the limit. Pages review passed, not evidence of CAD acceptance.
+- Maintainer requested no projecting bracket lip and a thinner reinforced tray. The trial now has a flat 20 mm tray-only vanity overlap, 4 mm floor and four 3 × 5 mm ribs spanning 111 mm between bracket seats. The entire underside overlap stays flat. Trial fastener length is reduced to 12 mm. Support-free tray printing and the 2 kg load remain unverified.

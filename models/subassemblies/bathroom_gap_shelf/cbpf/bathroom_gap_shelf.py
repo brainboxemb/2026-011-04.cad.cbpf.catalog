@@ -1,14 +1,14 @@
 """Square-pattern brackets and separate screw-mounted shelf.
 
 X spans the gap from the wall; Y follows the wall; Z=0 is the vanity top.
-The upper lip rests on the vanity, and the lower stop approaches its side.
+Only the tray overhang rests on the vanity; the brackets end inside the gap.
 """
 from cbpf import *
 
-LIP_THICKNESS_MM = 8
 WALL_RELIEF_MM = 3
 WALL_CONTACT_HEIGHT_MM = 12
 FRAME_BORDER_MM = 10
+TOP_BORDER_MM = 14
 CROSS_RIB_MM = 8
 OPENING_RADIUS_MM = 4
 CUT_MARGIN_MM = 1
@@ -16,10 +16,13 @@ BOARD_WALL_CLEARANCE_MM = 1
 SCREW_CLEARANCE_D_MM = 4
 SCREW_HEAD_D_MM = 7.5
 BOARD_CORNER_RADIUS_MM = 5
+RIB_END_CLEARANCE_MM = 0.5
+RIB_EDGE_MARGIN_MM = 12
+RIB_JOIN_MM = 0.5
 
 
 def opening_size(gap_mm, clearance_mm):
-    """Side of each of the four square openings."""
+    """Width of each of the four openings."""
     frame_width = gap_mm - clearance_mm - WALL_RELIEF_MM
     return (frame_width - 2 * FRAME_BORDER_MM - CROSS_RIB_MM) / 2
 
@@ -33,15 +36,14 @@ def screw_stations(gap_mm, clearance_mm):
 
 @component
 class BathroomShelfBracket:
-    """One flat-printable square frame with a vanity support lip."""
+    """One flat-printable square frame contained within the gap."""
 
     gap_mm = 100
-    overlap_mm = 20
     drop_mm = 100
     bracket_width_mm = 18
     clearance_mm = 1
     pilot_diameter_mm = 2.8
-    pilot_depth_mm = 12
+    pilot_depth_mm = 10
 
     def build(self):
         bracket = self._form_frame()
@@ -58,24 +60,23 @@ class BathroomShelfBracket:
                 Down(self.drop_mm - WALL_CONTACT_HEIGHT_MM),
                 Right(self.gap_mm - self.clearance_mm - WALL_RELIEF_MM),
                 Up(self.drop_mm, name="Vanity side contact"),
-                Right(self.overlap_mm + self.clearance_mm, name="Vanity seat"),
-                Up(LIP_THICKNESS_MM),
-                Left(self.gap_mm + self.overlap_mm, name="Board seat"),
+                Left(self.gap_mm - self.clearance_mm, name="Board seat"),
                 Close(name="Upper wall contact"),
             ])
         return outline.extrude(self.bracket_width_mm, dir=Direction.BOTH)
 
     def _cut_square_pattern(self, bracket):
         size = opening_size(self.gap_mm, self.clearance_mm)
-        center_z = (LIP_THICKNESS_MM - self.drop_mm) / 2
-        row_offset = (size + CROSS_RIB_MM) / 2
+        height = (self.drop_mm - TOP_BORDER_MM - FRAME_BORDER_MM - CROSS_RIB_MM) / 2
+        center_z = -(self.drop_mm + TOP_BORDER_MM - FRAME_BORDER_MM) / 2
+        row_offset = (height + CROSS_RIB_MM) / 2
 
         # The pinned sketch API supports single-region finite cuts.
         # Cut the four fixed openings separately, retaining the central cross.
         for row, z in enumerate((center_z - row_offset, center_z + row_offset)):
             for column, x in enumerate(screw_stations(self.gap_mm, self.clearance_mm)):
                 with Sketch(f"Square opening {row + 1}.{column + 1}", plane=Plane.XZ) as opening:
-                    RoundedRectangle2D(size, size, radius=OPENING_RADIUS_MM).move(x=x, y=z)
+                    RoundedRectangle2D(size, height, radius=OPENING_RADIUS_MM).move(x=x, y=z)
                 bracket = bracket - opening.extrude(
                     self.bracket_width_mm + 2 * CUT_MARGIN_MM, dir=Direction.BOTH,
                 )
@@ -84,8 +85,7 @@ class BathroomShelfBracket:
     def _cut_screw_pilots(self, bracket):
         # Blind pilot holes for direct thread-forming screws.
         for index, x in enumerate(screw_stations(self.gap_mm, self.clearance_mm)):
-            with Sketch(f"Screw pilot {index + 1}", plane=Plane.XY,
-                        offset=LIP_THICKNESS_MM) as seat:
+            with Sketch(f"Screw pilot {index + 1}", plane=Plane.XY) as seat:
                 Circle2D(d=self.pilot_diameter_mm).move(x=x)
             bracket = bracket - seat.extrude(-self.pilot_depth_mm)
         return bracket
@@ -99,13 +99,17 @@ class BathroomShelfBoard:
     overlap_mm = 20
     clearance_mm = 1
     shelf_length_mm = 180
-    board_thickness_mm = 6
+    board_thickness_mm = 4
     rim_height_mm = 3
     rim_width_mm = 2.5
+    rib_depth_mm = 5
+    rib_width_mm = 3
     bracket_spacing_mm = 130
+    bracket_width_mm = 18
 
     def build(self):
         board = self._form_tray()
+        board = self._reinforce_underside(board)
         return self._cut_screw_holes(board)
 
     def _form_tray(self):
@@ -127,6 +131,22 @@ class BathroomShelfBoard:
                 radius=BOARD_CORNER_RADIUS_MM - self.rim_width_mm,
             ).move(x=center_x)
         return board - recess.extrude(-self.rim_height_mm)
+
+    def _reinforce_underside(self, board):
+        # Four longitudinal ribs span between the brackets. Keep the
+        # bracket seats and the 20 mm vanity overlap flat and unobstructed.
+        span = self.bracket_spacing_mm - self.bracket_width_mm - 2 * RIB_END_CLEARANCE_MM
+        pitch = (self.gap_mm - 2 * RIB_EDGE_MARGIN_MM) / 3
+
+        for index in range(4):
+            rib = Box(
+                self.rib_width_mm,
+                span,
+                self.rib_depth_mm + RIB_JOIN_MM,
+                anchor=Anchor.BOTTOM,
+            ).at(x=RIB_EDGE_MARGIN_MM + index * pitch, z=-self.rib_depth_mm)
+            board = board + rib
+        return board
 
     def _cut_screw_holes(self, board):
         # Enter from the recessed floor, not the top of the rim.
@@ -150,18 +170,19 @@ class BathroomGapShelf:
     bracket_width_mm = 18
     clearance_mm = 1
     pilot_diameter_mm = 2.8
-    pilot_depth_mm = 12
+    pilot_depth_mm = 10
     shelf_length_mm = 180
-    board_thickness_mm = 6
+    board_thickness_mm = 4
     rim_height_mm = 3
     rim_width_mm = 2.5
+    rib_depth_mm = 5
+    rib_width_mm = 3
     bracket_spacing_mm = 130
 
     def build(self):
         bracket = BathroomShelfBracket.instance(
             name="Bracket Left",
             gap_mm=self.gap_mm,
-            overlap_mm=self.overlap_mm,
             drop_mm=self.drop_mm,
             bracket_width_mm=self.bracket_width_mm,
             clearance_mm=self.clearance_mm,
@@ -180,5 +201,8 @@ class BathroomGapShelf:
             board_thickness_mm=self.board_thickness_mm,
             rim_height_mm=self.rim_height_mm,
             rim_width_mm=self.rim_width_mm,
+            rib_depth_mm=self.rib_depth_mm,
+            rib_width_mm=self.rib_width_mm,
             bracket_spacing_mm=self.bracket_spacing_mm,
-        ).at(z=LIP_THICKNESS_MM)
+            bracket_width_mm=self.bracket_width_mm,
+        )
