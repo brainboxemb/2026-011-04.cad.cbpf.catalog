@@ -14,7 +14,7 @@
       "command": "parameters.add",
       "params": {
         "name": "drop_mm",
-        "expression": 100.0,
+        "expression": 120.0,
         "unit": "mm"
       }
     },
@@ -177,19 +177,19 @@
       "params": {
         "points": [
           [
-            "(gap_mm - 45 mm)",
+            "(gap_mm - 55 mm)",
             "(-drop_mm)"
           ],
           [
-            "((gap_mm - 45 mm) + 45 mm)",
+            "((gap_mm - 55 mm) + 55 mm)",
             "(-drop_mm)"
           ],
           [
-            "((gap_mm - 45 mm) + 45 mm)",
+            "((gap_mm - 55 mm) + 55 mm)",
             "((-drop_mm) + drop_mm)"
           ],
           [
-            "(((gap_mm - 45 mm) + 45 mm) + -85 mm)",
+            "(((gap_mm - 55 mm) + 55 mm) + -92 mm)",
             "((-drop_mm) + drop_mm)"
           ]
         ],
@@ -319,8 +319,8 @@
       "command": "sketch.circle.center",
       "params": {
         "center": [
-          "(gap_mm - 40 mm)",
-          -68
+          "(gap_mm - 58 mm)",
+          -84
         ],
         "diameter": "pilot_diameter_mm"
       }
@@ -377,8 +377,8 @@
       "command": "sketch.circle.center",
       "params": {
         "center": [
-          "(gap_mm - 36 mm)",
-          -52
+          "(gap_mm - 50.5 mm)",
+          -54
         ],
         "diameter": "pilot_diameter_mm"
       }
@@ -460,19 +460,19 @@
         "points": [
           [
             5,
-            "((-drop_mm) + 20 mm)"
+            "((-drop_mm) + 18 mm)"
           ],
           [
-            "(gap_mm - 35 mm)",
-            "((-drop_mm) + 20 mm)"
+            "(gap_mm - 39 mm)",
+            "((-drop_mm) + 18 mm)"
           ],
           [
-            "(gap_mm - 15 mm)",
-            -6
+            "(gap_mm - 24 mm)",
+            -9
           ],
           [
             5,
-            -6
+            -9
           ]
         ],
         "closed": true
@@ -521,12 +521,12 @@
         "command": "sketch.slot.center_to_center",
         "params": {
           "p0": [
-            "(gap_mm - 40 mm)",
-            -68
+            "(gap_mm - 58 mm)",
+            -84
           ],
           "p1": [
-            "((gap_mm - 36 mm) + 10 mm)",
-            -12
+            "((gap_mm - 50.5 mm) + 10 mm)",
+            -14
           ],
           "width": 4.5,
           "connect": false
@@ -563,6 +563,113 @@
         "target": "Body6",
         "tools": [
           "Body7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "BathroomShelfGuideReference",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "pilot_diameter_mm",
+        "height": 8.0,
+        "base": [
+          0.0,
+          -8.0,
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.0,
+        "height": "((bracket_width_mm / 3) + 0.3 mm)",
+        "base": [
+          0.0,
+          "(0 mm - (((bracket_width_mm / 3) + 0.3 mm)) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder2"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder2"
+        ],
+        "translate": [
+          0.0,
+          "(((bracket_width_mm / 3) + 0.3 mm) / 2)",
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Cylinder",
+        "tools": [
+          "Cylinder2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": 2.0,
+        "base": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder5"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder5"
+        ],
+        "translate": [
+          0.0,
+          "(((bracket_width_mm / 3) + 0.3 mm) + 1 mm)",
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Cylinder",
+        "tools": [
+          "Cylinder5"
         ],
         "keep_tools": false
       }
@@ -618,13 +725,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 28
+        "sketch": 37
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 28,
+        "sketch": 37,
         "direction": "positive",
         "operation": "new",
         "distance": "(board_thickness_mm + rim_height_mm)"
@@ -675,13 +782,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 30
+        "sketch": 39
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 30,
+        "sketch": 39,
         "direction": "positive",
         "operation": "new",
         "distance": "(-rim_height_mm)"
@@ -967,6 +1074,24 @@
       }
     },
     {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 27
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 27
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 27
+      }
+    },
+    {
       "command": "component.list",
       "params": {}
     },
@@ -1008,7 +1133,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 49,
+        "occurrence": 58,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1078,7 +1203,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 50,
+        "occurrence": 59,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1116,6 +1241,146 @@
         "occurrence": 27,
         "capture": true,
         "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "(gap_mm - 58 mm)"
+          ],
+          [
+            0,
+            1,
+            0,
+            "(((-bracket_spacing_mm) / 2) + (bracket_width_mm / 3))"
+          ],
+          [
+            0,
+            0,
+            1,
+            -84
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 60,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "(gap_mm - 50.5 mm)"
+          ],
+          [
+            0,
+            1,
+            0,
+            "(((-bracket_spacing_mm) / 2) + (bracket_width_mm / 3))"
+          ],
+          [
+            0,
+            0,
+            1,
+            -54
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 61,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "(gap_mm - 58 mm)"
+          ],
+          [
+            0,
+            1,
+            0,
+            "((bracket_spacing_mm / 2) + (bracket_width_mm / 3))"
+          ],
+          [
+            0,
+            0,
+            1,
+            -84
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 62,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "(gap_mm - 50.5 mm)"
+          ],
+          [
+            0,
+            1,
+            0,
+            "((bracket_spacing_mm / 2) + (bracket_width_mm / 3))"
+          ],
+          [
+            0,
+            0,
+            1,
+            -54
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 36,
+        "capture": true,
+        "move_grounded": true,
         "to_matrix": [
           [
             1,
@@ -1146,6 +1411,62 @@
     },
     {
       "command": "component.list",
+      "params": {}
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "travel_mm"
+        ]
+      }
+    },
+    {
+      "command": "config.table",
+      "params": {}
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Default",
+        "rename": "Narrow 95 mm"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Narrow 95 mm",
+        "values": {
+          "param:travel_mm": "0 mm"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Nominal",
+        "values": {
+          "param:travel_mm": "20 mm"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "Wide 105 mm",
+        "values": {
+          "param:travel_mm": "40 mm"
+        }
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "Nominal"
+      }
+    },
+    {
+      "command": "config.table",
       "params": {}
     }
   ]

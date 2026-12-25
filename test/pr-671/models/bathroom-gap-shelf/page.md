@@ -21,6 +21,8 @@ Two overlapping plates replace each square bracket.
 - Plate B slides towards the wall. Two guide screws in A pass through its inclined slot.
 - Push B down to tighten; lift B to release.
 - The proposed range is 95–105 mm, with 40 mm of vertical movement.
+- Both screw centers stay fixed in A. The lower screw reaches the lower slot end at 95 mm; the upper screw reaches the upper end at 105 mm.
+- The CAD views include simplified screw envelopes and both end positions.
 - Use the shorter adjustable tray so it does not hit the wall at the narrowest setting.
 
 The guide screws and washers must retain B without jamming the slide. Fit, friction and load retention still need physical testing. The weight of B acts in the tightening direction, but shelf load does not automatically increase clamping force.

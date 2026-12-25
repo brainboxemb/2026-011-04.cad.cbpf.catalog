@@ -2,7 +2,7 @@ from cbpf import *
 import bathroom_shelf_wedges as wedges
 
 gap_mm = Parameter("gap_mm", 100)
-drop_mm = Parameter("drop_mm", 100)
+drop_mm = Parameter("drop_mm", 120)
 bracket_width_mm = Parameter("bracket_width_mm", 18)
 clearance_mm = Parameter("clearance_mm", 1)
 pilot_diameter_mm = Parameter("pilot_diameter_mm", 2.8)
@@ -33,4 +33,10 @@ model = wedges.BathroomShelfAdjustable(
     rib_width_mm=rib_width_mm,
     bracket_spacing_mm=bracket_spacing_mm,
     travel_mm=travel_mm,
+)
+
+model.configure(
+    active="Nominal",
+    columns=(travel_mm,),
+    rows={"Narrow 95 mm": (0,), "Nominal": (20,), "Wide 105 mm": (40,)},
 )
