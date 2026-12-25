@@ -183,7 +183,203 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Female dovetail section",
+        "name": "Lower triangular window",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            15,
+            -76
+          ],
+          [
+            33,
+            -76
+          ],
+          [
+            24,
+            -49
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l1",
+        "radius": 2.5
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 2.5
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 8
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 8,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "((bracket_width_mm / 3) + 2 mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Upper triangular window",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            15,
+            -41
+          ],
+          [
+            38,
+            -16
+          ],
+          [
+            15,
+            -16
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l1",
+        "radius": 2.5
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l1",
+        "b": "l2",
+        "radius": 2.5
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l2",
+        "b": "l3",
+        "radius": 2.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 11
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 11,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "((bracket_width_mm / 3) + 2 mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Blind female dovetail section",
         "plane": {
           "origin": [
             0,
@@ -209,23 +405,47 @@
       "params": {
         "points": [
           [
-            6.7,
+            7.300000000000001,
+            "(((-(bracket_width_mm / 3)) / 2) - 0.5 mm)"
+          ],
+          [
+            10.3,
+            "(((-(bracket_width_mm / 3)) / 2) - 0.5 mm)"
+          ],
+          [
+            10.3,
+            "((((-(bracket_width_mm / 3)) / 2) - 0.5 mm) + 0.5 mm)"
+          ],
+          [
+            11.200000000000001,
+            "(((-(bracket_width_mm / 3)) / 2) + 3.3 mm)"
+          ],
+          [
+            6.400000000000001,
+            "(((-(bracket_width_mm / 3)) / 2) + 3.3 mm)"
+          ],
+          [
+            7.300000000000001,
             "((-(bracket_width_mm / 3)) / 2)"
-          ],
-          [
-            9.8,
-            "((-(bracket_width_mm / 3)) / 2)"
-          ],
-          [
-            12.0,
-            "((((-(bracket_width_mm / 3)) / 2) + 3 mm) + 0.3 mm)"
-          ],
-          [
-            6.7,
-            "((((-(bracket_width_mm / 3)) / 2) + 3 mm) + 0.3 mm)"
           ]
         ],
         "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l3",
+        "b": "l4",
+        "radius": 0.25
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "a": "l4",
+        "b": "l5",
+        "radius": 0.25
       }
     },
     {
@@ -233,12 +453,18 @@
       "params": {}
     },
     {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 14
+      }
+    },
+    {
       "command": "solid.extrude",
       "params": {
-        "sketch": 8,
+        "sketch": 14,
         "direction": "positive",
         "operation": "new",
-        "distance": "((drop_mm - 27 mm) + 1 mm)"
+        "distance": "((-19.7 mm - ((-drop_mm) + 18 mm)) + 0.5 mm)"
       }
     },
     {
@@ -247,43 +473,46 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body3"
+          "Body5"
         ],
         "keep_tools": false
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "solid.sphere",
       "params": {
-        "diameter": 4.0,
-        "height": "((bracket_width_mm / 3) + 2 mm)",
-        "base": [
-          17.0,
-          "(0 mm - (((bracket_width_mm / 3) + 2 mm)) * 0.5)",
-          -90.0
+        "radius": 3.3,
+        "center": [
+          0.0,
+          0.0,
+          0.0
         ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Body1"
+        "operation": "new",
+        "body_name": "Sphere10"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Sphere10"
+        ],
+        "translate": [
+          19.0,
+          "((((-(bracket_width_mm / 3)) / 2) - 3 mm) + 0.3 mm)",
+          -90.0
         ]
       }
     },
     {
-      "command": "solid.cylinder",
+      "command": "solid.combine",
       "params": {
-        "diameter": 4.0,
-        "height": "((bracket_width_mm / 3) + 2 mm)",
-        "base": [
-          17.0,
-          "(0 mm - (((bracket_width_mm / 3) + 2 mm)) * 0.5)",
-          -70.0
-        ],
-        "axis": "Y",
         "operation": "cut",
-        "targets": [
-          "Body1"
-        ]
+        "target": "Body1",
+        "tools": [
+          "Sphere10"
+        ],
+        "keep_tools": false
       }
     },
     {
