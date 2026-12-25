@@ -1,24 +1,27 @@
-"""Experimental adjustable wedge support for the bathroom gap shelf.
+"""Overlapping sliding plates based on the maintainer's A/B sketch.
 
-The wall wedge is attached to the existing tray. The cabinet wedge
-slides downward and outward along the common inclined face. No captive guide or load-rated
-locking feature is represented by this geometry study.
+X points from wall towards cabinet. A is fixed to the tray and cabinet
+side; B slides down towards the wall. The two parts overlap in XZ
+but occupy adjacent Y layers. Two screws in A guide the slot in B.
 """
 from cbpf import *
 import bathroom_gap_shelf as shelf
 
-WEDGE_RUN_RATIO = 0.4
-WEDGE_TOP_SETBACK_MM = 20
-TOP_SEAT_DEPTH_MM = 14
-SLIDE_START_SETBACK_MM = 60
-CABINET_TOP_CLEARANCE_MM = 2
-MAX_TRAVEL_MM = 10
-NOMINAL_TRAVEL_MM = 8
+SLIDE_RATIO = 0.25
+MAX_TRAVEL_MM = 40
+NOMINAL_TRAVEL_MM = 20
+BOARD_SHIFT_MM = 5
+SLOT_WIDTH_MM = 4.5
+GUIDE_PILOT_DEPTH_MM = 9
+
+
+def guide_stations(gap_mm):
+    return ((gap_mm - 40, -68), (gap_mm - 36, -52))
 
 
 @component
-class BathroomShelfWallWedge:
-    """Upper wall-side wedge with two direct screw pilots."""
+class BathroomShelfCabinetWedge:
+    """Fixed plate A, attached to the tray."""
 
     gap_mm = 100
     drop_mm = 100
@@ -28,64 +31,61 @@ class BathroomShelfWallWedge:
     pilot_depth_mm = 10
 
     def build(self):
-        top_width = self.gap_mm - WEDGE_TOP_SETBACK_MM
-        slide_start_x = self.gap_mm - SLIDE_START_SETBACK_MM
-        bottom_width = slide_start_x + (self.drop_mm - TOP_SEAT_DEPTH_MM) * WEDGE_RUN_RATIO
-
-        # The top seat retains both shelf screws. Below it, the slide
-        # slopes towards the cabinet as it descends.
-        with Sketch("Wall wedge outline", plane=Plane.XZ) as outline:
+        thickness = self.bracket_width_mm * 2 / 3
+        with Sketch("Plate A outline", plane=Plane.XZ) as outline:
             Path2D([
-                Start(shelf.WALL_RELIEF_MM, -self.drop_mm),
-                Right(bottom_width - shelf.WALL_RELIEF_MM, name="Bottom"),
-                LineTo(slide_start_x, -TOP_SEAT_DEPTH_MM, name="Inclined slide"),
-                Right(top_width - slide_start_x, name="Seat underside"),
-                Up(TOP_SEAT_DEPTH_MM, name="Seat edge"),
-                Left(top_width, name="Shelf seat"),
-                Down(shelf.WALL_CONTACT_HEIGHT_MM, name="Upper wall contact"),
-                Right(shelf.WALL_RELIEF_MM, name="Wall relief"),
-                Close(name="Lower wall clearance"),
+                Start(self.gap_mm - 45, -self.drop_mm),
+                Right(45),
+                Up(self.drop_mm),
+                Left(85),
+                Close(name="Sloping edge"),
             ])
-        wedge = outline.extrude(self.bracket_width_mm, dir=Direction.BOTH)
+        plate = outline.extrude(thickness, dir=Direction.BOTH)
         for index, x in enumerate(shelf.screw_stations(self.gap_mm, self.clearance_mm)):
-            with Sketch(f"Screw pilot {index + 1}") as pilot:
-                Circle2D(d=self.pilot_diameter_mm).move(x=x)
-            wedge = wedge - pilot.extrude(-self.pilot_depth_mm)
-        return wedge
+            with Sketch(f"Tray pilot {index + 1}") as pilot:
+                Circle2D(d=self.pilot_diameter_mm).move(x=x + BOARD_SHIFT_MM)
+            plate = plate - pilot.extrude(-self.pilot_depth_mm)
+        for index, (x, z) in enumerate(guide_stations(self.gap_mm)):
+            with Sketch(f"Guide pilot {index + 1}", plane=Plane.XZ,
+                        offset=-thickness / 2) as pilot:
+                Circle2D(d=self.pilot_diameter_mm).move(x=x, y=z)
+            plate = plate - pilot.extrude(GUIDE_PILOT_DEPTH_MM)
+        return plate
 
 
 @component
-class BathroomShelfCabinetWedge:
-    """Opposing cabinet-side wedge, free to move in the study."""
+class BathroomShelfWallWedge:
+    """Moving plate B, with one closed inclined guide slot."""
 
     gap_mm = 100
     drop_mm = 100
     bracket_width_mm = 18
 
     def build(self):
-        slide_start_x = self.gap_mm - SLIDE_START_SETBACK_MM
-        top_depth = TOP_SEAT_DEPTH_MM + CABINET_TOP_CLEARANCE_MM
-        bottom_depth = self.drop_mm - MAX_TRAVEL_MM
-        top_x = slide_start_x + CABINET_TOP_CLEARANCE_MM * WEDGE_RUN_RATIO
-        bottom_x = slide_start_x + (bottom_depth - TOP_SEAT_DEPTH_MM) * WEDGE_RUN_RATIO
-        outer_x = self.gap_mm - NOMINAL_TRAVEL_MM * WEDGE_RUN_RATIO
-
-        # Leave room to travel down 10 mm without extending below the
-        # wall wedge. The upper end stays below the screw mounting seat.
-        with Sketch("Cabinet wedge outline", plane=Plane.XZ) as outline:
+        thickness = self.bracket_width_mm / 3
+        with Sketch("Plate B outline", plane=Plane.XZ) as outline:
             Path2D([
-                Start(bottom_x, -bottom_depth),
-                Right(outer_x - bottom_x, name="Bottom"),
-                Up(bottom_depth - top_depth, name="Cabinet contact"),
-                Left(outer_x - top_x, name="Top relief"),
-                Close(name="Inclined slide"),
+                Start(5, -self.drop_mm + 20),
+                LineTo(self.gap_mm - 35, -self.drop_mm + 20),
+                LineTo(self.gap_mm - 15, -6),
+                LineTo(5, -6),
+                Close(name="Wall contact"),
             ])
-        return outline.extrude(self.bracket_width_mm, dir=Direction.BOTH)
+        plate = outline.extrude(thickness, dir=Direction.BOTH)
+        lower, upper = guide_stations(self.gap_mm)
+        with Sketch("Closed guide slot", plane=Plane.XZ) as slot:
+            SlotCenterToCenter2D(
+                lower,
+                (upper[0] + MAX_TRAVEL_MM * SLIDE_RATIO,
+                 upper[1] + MAX_TRAVEL_MM),
+                SLOT_WIDTH_MM,
+            )
+        return plate - slot.extrude(thickness + 2, dir=Direction.BOTH)
 
 
 @assembly
 class BathroomShelfAdjustable:
-    """Existing tray with two experimental adjustable support pairs."""
+    """Two fixed cabinet plates, two moving wall plates and one tray."""
 
     gap_mm = 100
     overlap_mm = 20
@@ -101,15 +101,42 @@ class BathroomShelfAdjustable:
     rib_depth_mm = 5
     rib_width_mm = 3
     bracket_spacing_mm = 130
-    travel_mm = 8
+    travel_mm = 20
 
     def build(self):
-        self._place_wall_wedges()
-        self._place_cabinet_wedges()
+        fixed = BathroomShelfCabinetWedge.instance(
+            name="Cabinet Plate A Left",
+            gap_mm=self.gap_mm,
+            drop_mm=self.drop_mm,
+            bracket_width_mm=self.bracket_width_mm,
+            clearance_mm=self.clearance_mm,
+            pilot_diameter_mm=self.pilot_diameter_mm,
+            pilot_depth_mm=self.pilot_depth_mm,
+        )
+        right = fixed.copy(name="Cabinet Plate A Right")
+        fixed.at(y=-self.bracket_spacing_mm / 2)
+        right.at(y=self.bracket_spacing_mm / 2)
+
+        moving = BathroomShelfWallWedge.instance(
+            name="Wall Plate B Left",
+            gap_mm=self.gap_mm,
+            drop_mm=self.drop_mm,
+            bracket_width_mm=self.bracket_width_mm,
+        )
+        right = moving.copy(name="Wall Plate B Right")
+        # A is 12 mm thick and B is 6 mm thick at nominal width.
+        # B sits beside A, not inside its material.
+        lateral = self.bracket_width_mm / 2
+        horizontal = -self.travel_mm * SLIDE_RATIO
+        moving.at(x=horizontal, y=-self.bracket_spacing_mm / 2 + lateral, z=-self.travel_mm)
+        right.at(x=horizontal, y=self.bracket_spacing_mm / 2 + lateral, z=-self.travel_mm)
+
+        # Shorten the tray on its wall side by 5 mm so it clears the
+        # narrowest gap. Preserve the 20 mm cabinet overlap.
         shelf.BathroomShelfBoard.instance(
             name="Shelf Board",
             gap_mm=self.gap_mm,
-            overlap_mm=self.overlap_mm,
+            overlap_mm=self.overlap_mm - BOARD_SHIFT_MM,
             clearance_mm=self.clearance_mm,
             shelf_length_mm=self.shelf_length_mm,
             board_thickness_mm=self.board_thickness_mm,
@@ -119,30 +146,4 @@ class BathroomShelfAdjustable:
             rib_width_mm=self.rib_width_mm,
             bracket_spacing_mm=self.bracket_spacing_mm,
             bracket_width_mm=self.bracket_width_mm,
-        )
-
-    def _place_wall_wedges(self):
-        left = BathroomShelfWallWedge.instance(
-            name="Wall Wedge Left",
-            gap_mm=self.gap_mm,
-            drop_mm=self.drop_mm,
-            bracket_width_mm=self.bracket_width_mm,
-            clearance_mm=self.clearance_mm,
-            pilot_diameter_mm=self.pilot_diameter_mm,
-            pilot_depth_mm=self.pilot_depth_mm,
-        )
-        right = left.copy(name="Wall Wedge Right")
-        left.at(y=-self.bracket_spacing_mm / 2)
-        right.at(y=self.bracket_spacing_mm / 2)
-
-    def _place_cabinet_wedges(self):
-        left = BathroomShelfCabinetWedge.instance(
-            name="Cabinet Wedge Left",
-            gap_mm=self.gap_mm,
-            drop_mm=self.drop_mm,
-            bracket_width_mm=self.bracket_width_mm,
-        )
-        right = left.copy(name="Cabinet Wedge Right")
-        horizontal_travel = self.travel_mm * WEDGE_RUN_RATIO
-        left.at(x=horizontal_travel, y=-self.bracket_spacing_mm / 2, z=-self.travel_mm)
-        right.at(x=horizontal_travel, y=self.bracket_spacing_mm / 2, z=-self.travel_mm)
+        ).at(x=BOARD_SHIFT_MM)

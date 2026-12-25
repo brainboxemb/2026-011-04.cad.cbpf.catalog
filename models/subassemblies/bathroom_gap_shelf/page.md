@@ -15,15 +15,15 @@ The shelf fills the space between the bathroom cabinet and the wall, without dri
 
 ## Adjustable support — design study
 
-The alternative support is split along an inclined face into two separate wedge-shaped parts.
+Two overlapping plates replace each square bracket.
 
-- The wall wedge attaches to the shelf.
-- The cabinet wedge slides along the inclined face.
-- Push the cabinet wedge down to increase the width. Lift it to release the clamp.
-- An 8 mm downward movement increases the width by 3.2 mm.
-- The weight of the moving wedge acts in the tightening direction. Loading the shelf itself does not necessarily tighten it.
+- Plate A screws to the shelf and rests against the cabinet side.
+- Plate B slides towards the wall. Two guide screws in A pass through its inclined slot.
+- Push B down to tighten; lift B to release.
+- The proposed range is 95–105 mm, with 40 mm of vertical movement.
+- Use the shorter adjustable tray so it does not hit the wall at the narrowest setting.
 
-A captive guide, a travel stop and suitable contact pads are still needed. This version is a study of the geometry, not a finished or load-rated mechanism.
+The guide screws and washers must retain B without jamming the slide. Fit, friction and load retention still need physical testing. The weight of B acts in the tightening direction, but shelf load does not automatically increase clamping force.
 
 ## Before use
 

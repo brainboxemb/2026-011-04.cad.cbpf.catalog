@@ -63,40 +63,13 @@ or bracket seats. The valid parameter range is not yet qualified.
 
 No load rating is established. Keep the owner outside permanent builds until accepted.
 
-## Adjustable wedge concept — separate experimental targets
+## Adjustable A/B plates — experimental alternative
 
-The alternative assembly retains the same tray, screws and spacing. Each
-support comprises a wall wedge attached to the tray and a moving cabinet wedge.
-The slide slopes towards the cabinet as it descends (0.4 mm horizontally
-per 1 mm vertically, about 21.8 degrees from vertical).
+Based on the maintainer's drawing: A attaches to the tray at the cabinet side, B moves towards the wall in a separate adjacent layer. A is 12 mm thick; B is 6 mm thick. Two guide screw pilots in A at X/Z (60,-68) and (64,-52) align with the closed 4.5 mm slot in B. Slot cap centers are (60,-68) and (74,-12). The slot center distance is sqrt(14²+56²). The guide screws and washers are not modeled; their fit and retention are unverified.
 
-- The wall wedge has an 80 × 14 mm top seat for the two screw pilots.
-  Its sloping face runs from X=40 at Z=-14 to X=74.4 at Z=-100.
-  The lower wall-side edge is recessed by 3 mm below Z=-12.
-- In the cabinet wedge's local frame, the top is Z=-16 and bottom Z=-90.
-  Its sloping edge runs from X=40.8 to X=70.4; outer edge X=96.8.
-- The independent wall section area is 80×14 + (40+74.4)/2×86
-  − 3×88 mm². Multiply by 18 mm and subtract two Ø2.8 × 10 mm pilots.
-  The cabinet section area is (56+26.4)/2×74 mm²; multiply by 18 mm.
+- A area: (85+45)/2 × 100 mm²; extrude 12 mm, subtract two 10 mm and two 9 mm deep Ø2.8 pilots.
+- B area: (80+60)/2 × 74 mm²; extrude 6 mm, subtract the slot area [4.5 × sqrt(14²+56²) + π × 2.25²] × 6.
+- The two plates meet at their side faces without overlapping material. At travel 0, 20, 40 mm, B translates in X by 0, −5, −10 mm and Z by 0, −20, −40 mm; combined widths are 95, 100, 105 mm.
+- The adjustable tray is 5 mm shorter than the fixed tray, with volume reduction 5×(180×7−175×3) mm³. Its assembly origin moves +5 mm in X. At the narrowest position wall X=5 and tray begins at X=6; overlap on cabinet stays 20 mm. Ribs remain above B at the raised position.
 
-Verify the nominal and edited assembly states:
-
-| Downward travel (mm) | X offset (mm) | Z offset (mm) | Combined width (mm) |
-| ---: | ---: | ---: | ---: |
-| 0 | 0 | 0 | 96.8 |
-| 8 | 3.2 | -8 | 100 |
-| 10 | 4 | -10 | 100.8 |
-
-Only the moving wedges change position. Restore nominal after the edits.
-The nominal profiles are complementary along the slide for all three
-states; verify face alignment and interference independently before use.
-The nominal moving wedge has 2 mm lower-end clearance and cannot
-extend below the fixed wedge within the proposed travel range. There
-is no physical stop yet, so the CAD range is not a mechanical limit.
-
-The moving wedge's own weight acts in the tightening direction. The
-shelf load acts on the fixed wedge and does not inherently produce
-additional preload. Friction, contact geometry and the cabinet seat
-determine actual retention. No captive guide, end stop, contact pads
-or reliable locking mechanism is included. Do not use this concept
-under load before those features and physical retention are demonstrated.
+Verify the six existing targets plus the separate adjustable tray. CAD expectations retain all three sliding positions and independent volumes. Inspect slot/pilot alignment, screw engagement, contact, travel limits, physical interference and print fit. The 40 mm CAD travel does not establish a safe physical working range. B extends 20 mm below A at full travel. No automatic load-driven tightening is established. Do not load before physical retention and 2 kg testing.
