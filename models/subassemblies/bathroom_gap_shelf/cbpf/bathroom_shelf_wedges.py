@@ -53,6 +53,10 @@ GUIDE_PITCH_MM = 30.923292192132454
 GUIDE_VERTICAL_PITCH_MM = 30
 GUIDE_HORIZONTAL_PITCH_MM = 7.5
 CHEEK_BOTTOM_RELIEF_MM = 2
+PAD_D_MM = 8.4
+PAD_DEPTH_MM = 1
+PAD_NOMINAL_PROJECTION_MM = 1
+PAD_WIDTH_ALLOWANCE_MM = 2 * PAD_NOMINAL_PROJECTION_MM
 
 @component
 class SupportA:
@@ -69,7 +73,8 @@ class SupportA:
         plate = _cut_cabinet_windows(
             plate, self.gap_mm, self.drop_mm, thickness,
         )
-        return self._add_tray_rail(plate, thickness).rename("Support A")
+        plate = self._add_tray_rail(plate, thickness)
+        return self._cut_pad_seats(plate).rename("Support A")
 
     def _form_plate(self, thickness):
         # The full upper flange carries the tray. Its cabinet-side spine
@@ -109,6 +114,15 @@ class SupportA:
         length = self.gap_mm - TRAY_RAIL_END_INSET_MM - TRAY_RAIL_START_MM
         return plate + rail.extrude(length)
 
+    def _cut_pad_seats(self, plate):
+        pocket = _pad_pocket(Axis.X).at(
+            x=self.gap_mm - _pad_offset(), z=-96,
+        )
+        plate = plate - pocket
+        return plate.linear_pattern(
+            pocket, count=3, spacing=36, direction=Axis.Z,
+        )
+
     def _cut_guide_bores(self, plate, thickness):
         lower, _ = _guide_stations(self.gap_mm)
         bore = Cylinder(d=GUIDE_BORE_D_MM, h=thickness + 2, axis=Axis.Y).at(
@@ -134,9 +148,21 @@ class HousingB1:
             plate, self.gap_mm, self.drop_mm, thickness,
             self.bracket_width_mm * 2 / 3 + 2 * SIDE_CLEARANCE_MM,
         )
-        return _bevel_wall_corners(
+        plate = _bevel_wall_corners(
             plate, self.drop_mm, thickness, housing=True,
-        ).rename("Housing B1")
+        )
+        return self._cut_pad_seats(plate).rename("Housing B1")
+
+    def _cut_pad_seats(self, plate):
+        # Center the seats on the solid wall bridge, away from the keys.
+        pocket = _pad_pocket(Axis.X).at(
+            x=5 + _pad_offset(),
+            y=self.bracket_width_mm / 3 + SIDE_CLEARANCE_MM, z=-100,
+        )
+        plate = plate - pocket
+        return plate.linear_pattern(
+            pocket, count=3, spacing=32, direction=Axis.Z,
+        )
 
 @component
 class CoverB2:
@@ -190,7 +216,8 @@ class Tray:
 
     def build(self):
         board = self._form_tray()
-        return self._cut_mounting_grooves(board).rename("Tray")
+        board = self._cut_mounting_grooves(board)
+        return self._cut_pad_seats(board).rename("Tray")
 
     def _form_tray(self):
         end_x = self.gap_mm + self.overlap_mm - BOARD_SHIFT_MM
@@ -239,6 +266,19 @@ class Tray:
         )
 
 
+    def _cut_pad_seats(self, board):
+        # Three pads within the cabinet overlap, not over the gap.
+        pocket = _pad_pocket(Axis.Z).at(
+            x=self.gap_mm + self.overlap_mm / 2 - BOARD_SHIFT_MM,
+            y=-self.shelf_length_mm / 2 + 30, z=_pad_offset(),
+        )
+        board = board - pocket
+        return board.linear_pattern(
+            pocket, count=3, spacing=(self.shelf_length_mm - 60) / 2,
+            direction=Axis.Y,
+        )
+
+
 @assembly
 class AdjustableShelf:
     """Two fixed plates, two rigid sliding housings and one tray."""
@@ -268,7 +308,7 @@ class AdjustableShelf:
         # Two vertical side rails and a wide upper key join B1 and B2.
         # Both slots move together relative to A's fixed guide bolts.
         lateral = self.bracket_width_mm / 2 + SIDE_CLEARANCE_MM
-        horizontal = -self.travel_mm * SLIDE_RATIO
+        horizontal = PAD_WIDTH_ALLOWANCE_MM - self.travel_mm * SLIDE_RATIO
         for cheek_type, label, sign in (
             (HousingB1, "Housing", -1),
             (CoverB2, "Cover", 1),
@@ -310,61 +350,40 @@ class AdjustableShelf:
 
 
 def _cut_cabinet_windows(plate, gap_mm, drop_mm, thickness):
-    """Two tapered rounded openings follow the load path."""
+    """Two rounded rectangles with a consistent corner radius."""
     with Sketch("Upper opening", plane=Plane.XZ) as window:
-        Path2D([
-            Start(gap_mm - 14, -23, radius=2),
-            Right(6),
-            Down(32, radius=2),
-            Left(14, radius=2),
-            Close(radius=2),
-        ])
+        RoundedRectangle2D(8, 28, radius=3).move(x=gap_mm - 10, y=-39)
     plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
     with Sketch("Lower opening", plane=Plane.XZ) as window:
-        Path2D([
-            Start(gap_mm - 32, -76, radius=3),
-            LineTo(gap_mm - 10, -76),
-            LineTo(gap_mm - 10, -drop_mm + 12, radius=3),
-            LineTo(gap_mm - 37, -drop_mm + 12, radius=3),
-            Close(radius=3),
-        ])
+        RoundedRectangle2D(26, 30, radius=4).move(
+            x=gap_mm - 23, y=-drop_mm + 28,
+        )
     return plate - window.extrude(thickness + 2, dir=Direction.BOTH)
 
 
 def _cut_cheek_windows(plate, thickness):
-    """Rounded openings leave the wall, top bridge and guide slot solid."""
-    with Sketch("Lower opening", plane=Plane.XZ) as window:
-        Path2D([
-            Start(15, -106, radius=2.5),
-            LineTo(33, -106),
-            LineTo(24, -84, radius=2.5),
-            Close(radius=2.5),
-        ])
-    plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
-    with Sketch("Middle opening", plane=Plane.XZ) as window:
-        Path2D([
-            Start(15, -76, radius=2.5),
-            LineTo(33, -76),
-            LineTo(24, -49, radius=2.5),
-            Close(radius=2.5),
-        ])
-    plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
-    with Sketch("Upper opening", plane=Plane.XZ) as window:
-        Path2D([
-            Start(15, -44, radius=2.5),
-            LineTo(43, -29),
-            LineTo(15, -29, radius=2.5),
-            Close(radius=2.5),
-        ])
-    return plate - window.extrude(thickness + 2, dir=Direction.BOTH)
+    """Three identical rounded openings in a regular row."""
+    with Sketch("Opening", plane=Plane.XZ) as window:
+        RoundedRectangle2D(16, 18, radius=4).move(x=24, y=-100)
+    opening = window.extrude(thickness + 2, dir=Direction.BOTH)
+    plate = plate - opening
+    return plate.linear_pattern(opening, count=3, spacing=32, direction=Axis.Z)
+
+
+def _pad_pocket(axis):
+    return Cylinder(d=PAD_D_MM, h=PAD_DEPTH_MM + JOIN_MM, axis=axis)
+
+
+def _pad_offset():
+    return (PAD_DEPTH_MM - JOIN_MM) / 2
 
 
 def _cut_guide_slot(plate, gap_mm, thickness):
     lower, upper = _guide_stations(gap_mm)
     with Sketch("Guide slot", plane=Plane.XZ) as slot:
         SlotCenterToCenter2D(
-            lower,
-            (upper[0] + MAX_TRAVEL_MM * SLIDE_RATIO,
+            (lower[0] - PAD_WIDTH_ALLOWANCE_MM, lower[1]),
+            (upper[0] + MAX_TRAVEL_MM * SLIDE_RATIO - PAD_WIDTH_ALLOWANCE_MM,
              upper[1] + MAX_TRAVEL_MM),
             SLOT_WIDTH_MM,
         )
