@@ -181,7 +181,7 @@ class Tray:
 
     gap_mm = 100
     overlap_mm = 20
-    shelf_length_mm = 180
+    shelf_length_mm = 220
     board_thickness_mm = 7
     rim_height_mm = 3
     rim_width_mm = 2.5
@@ -247,7 +247,7 @@ class AdjustableShelf:
     overlap_mm = 20
     drop_mm = 120
     bracket_width_mm = 18
-    shelf_length_mm = 180
+    shelf_length_mm = 220
     board_thickness_mm = 7
     rim_height_mm = 3
     rim_width_mm = 2.5

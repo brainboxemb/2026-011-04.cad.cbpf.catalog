@@ -3,7 +3,7 @@ import bathroom_shelf_wedges as wedges
 
 gap_mm = Parameter("gap_mm", 100)
 overlap_mm = Parameter("overlap_mm", 20)
-shelf_length_mm = Parameter("shelf_length_mm", 180)
+shelf_length_mm = Parameter("shelf_length_mm", 220)
 board_thickness_mm = Parameter("board_thickness_mm", 7)
 rim_height_mm = Parameter("rim_height_mm", 3)
 rim_width_mm = Parameter("rim_width_mm", 2.5)
