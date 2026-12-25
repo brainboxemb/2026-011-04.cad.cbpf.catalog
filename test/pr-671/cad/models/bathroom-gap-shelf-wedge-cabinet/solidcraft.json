@@ -27,6 +27,30 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "pilot_diameter_mm",
+        "expression": 2.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_mm",
+        "expression": 1.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pilot_depth_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "BathroomShelfCabinetWedge",
@@ -46,7 +70,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Cabinet wedge outline",
+        "name": "Plate A outline",
         "plane": {
           "origin": [
             0,
@@ -72,20 +96,20 @@
       "params": {
         "points": [
           [
-            "((gap_mm - 60 mm) + (((drop_mm - 10 mm) - 14 mm) * 0.4))",
-            "(-(drop_mm - 10 mm))"
+            "(gap_mm - 45 mm)",
+            "(-drop_mm)"
           ],
           [
-            "(((gap_mm - 60 mm) + (((drop_mm - 10 mm) - 14 mm) * 0.4)) + ((gap_mm - 3.2 mm) - ((gap_mm - 60 mm) + (((drop_mm - 10 mm) - 14 mm) * 0.4))))",
-            "(-(drop_mm - 10 mm))"
+            "((gap_mm - 45 mm) + 45 mm)",
+            "(-drop_mm)"
           ],
           [
-            "(((gap_mm - 60 mm) + (((drop_mm - 10 mm) - 14 mm) * 0.4)) + ((gap_mm - 3.2 mm) - ((gap_mm - 60 mm) + (((drop_mm - 10 mm) - 14 mm) * 0.4))))",
-            "((-(drop_mm - 10 mm)) + ((drop_mm - 10 mm) - 16 mm))"
+            "((gap_mm - 45 mm) + 45 mm)",
+            "((-drop_mm) + drop_mm)"
           ],
           [
-            "((((gap_mm - 60 mm) + (((drop_mm - 10 mm) - 14 mm) * 0.4)) + ((gap_mm - 3.2 mm) - ((gap_mm - 60 mm) + (((drop_mm - 10 mm) - 14 mm) * 0.4)))) + (-((gap_mm - 3.2 mm) - ((gap_mm - 60 mm) + 0.8 mm))))",
-            "((-(drop_mm - 10 mm)) + ((drop_mm - 10 mm) - 16 mm))"
+            "(((gap_mm - 45 mm) + 45 mm) + -85 mm)",
+            "((-drop_mm) + drop_mm)"
           ]
         ],
         "closed": true
@@ -101,7 +125,205 @@
         "sketch": 3,
         "direction": "symmetric",
         "operation": "new",
-        "distance": "bracket_width_mm"
+        "distance": "((bracket_width_mm * 2) / 3)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Tray pilot 1",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + 5 mm)",
+          0
+        ],
+        "diameter": "pilot_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(-pilot_depth_mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Tray pilot 2",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "((((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm) + 5 mm)",
+          0
+        ],
+        "diameter": "pilot_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 8,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(-pilot_depth_mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Guide pilot 1",
+        "plane": {
+          "origin": [
+            0,
+            "(-((-((bracket_width_mm * 2) / 3)) / 2))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "(gap_mm - 40 mm)",
+          -68
+        ],
+        "diameter": "pilot_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 11,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 9
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Guide pilot 2",
+        "plane": {
+          "origin": [
+            0,
+            "(-((-((bracket_width_mm * 2) / 3)) / 2))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "(gap_mm - 36 mm)",
+          -52
+        ],
+        "diameter": "pilot_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 14,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 9
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body5"
+        ],
+        "keep_tools": false
       }
     },
     {

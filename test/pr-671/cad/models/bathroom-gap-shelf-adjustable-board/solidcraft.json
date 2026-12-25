@@ -1,0 +1,469 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gap_mm",
+        "expression": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "overlap_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shelf_length_mm",
+        "expression": 180.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_thickness_mm",
+        "expression": 4.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_height_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_width_mm",
+        "expression": 2.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rib_width_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bracket_spacing_mm",
+        "expression": 130.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bracket_width_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rib_depth_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_mm",
+        "expression": 1.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "BathroomShelfBoard",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Rounded tray outline",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          "((((gap_mm + (overlap_mm - 5 mm)) + 1 mm) / 2) + ((-((gap_mm + (overlap_mm - 5 mm)) - 1 mm))) / 2)",
+          "(0 mm + ((-shelf_length_mm)) / 2)"
+        ],
+        "p1": [
+          "((((gap_mm + (overlap_mm - 5 mm)) + 1 mm) / 2) + (((gap_mm + (overlap_mm - 5 mm)) - 1 mm)) / 2)",
+          "(0 mm + (shelf_length_mm) / 2)"
+        ],
+        "radius": 5.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(board_thickness_mm + rim_height_mm)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Tray recess",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(board_thickness_mm + rim_height_mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          "((((gap_mm + (overlap_mm - 5 mm)) + 1 mm) / 2) + ((-(((gap_mm + (overlap_mm - 5 mm)) - 1 mm) - (2 * rim_width_mm)))) / 2)",
+          "(0 mm + ((-(shelf_length_mm - (2 * rim_width_mm)))) / 2)"
+        ],
+        "p1": [
+          "((((gap_mm + (overlap_mm - 5 mm)) + 1 mm) / 2) + ((((gap_mm + (overlap_mm - 5 mm)) - 1 mm) - (2 * rim_width_mm))) / 2)",
+          "(0 mm + ((shelf_length_mm - (2 * rim_width_mm))) / 2)"
+        ],
+        "radius": "(5 mm - rim_width_mm)"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 5
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(-rim_height_mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box4"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box4"
+        ],
+        "translate": [
+          "(12 mm + (0 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Box4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box7"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box7"
+        ],
+        "translate": [
+          "(12 mm + (1 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Box7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box10"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box10"
+        ],
+        "translate": [
+          "(12 mm + (2 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Box10"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box13"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box13"
+        ],
+        "translate": [
+          "(12 mm + (3 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Box13"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "(13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2))",
+          "((-bracket_spacing_mm) / 2)",
+          "board_thickness_mm"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": 4.0,
+        "type": "countersink",
+        "cs_diameter": 7.5,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "(((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm)",
+          "((-bracket_spacing_mm) / 2)",
+          "board_thickness_mm"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": 4.0,
+        "type": "countersink",
+        "cs_diameter": 7.5,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "(13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2))",
+          "(bracket_spacing_mm / 2)",
+          "board_thickness_mm"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": 4.0,
+        "type": "countersink",
+        "cs_diameter": 7.5,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          "(((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm)",
+          "(bracket_spacing_mm / 2)",
+          "board_thickness_mm"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": 4.0,
+        "type": "countersink",
+        "cs_diameter": 7.5,
+        "cs_angle": 90.0
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}
