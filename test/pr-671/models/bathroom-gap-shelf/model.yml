@@ -5,21 +5,23 @@ purpose: [example]
 section: subassemblies
 priority: 90
 title: Bathroom Gap Shelf
-tagline: Two patterned clamping brackets and a removable printed tray
+tagline: Two patterned clamping brackets and a thin ribbed printed tray
 description: >
   A removable shelf bridges the gap between a bathroom wall and vanity.
-  Two identical square frames have four rounded-square openings and a
-  short lip resting on the vanity top. Upper wall and lower vanity contacts
-  are intended to resist rotation. Four countersunk screws attach the
-  separate printed tray directly to pilot holes in the brackets. Fit and the 2 kg load target
-  remain unverified.
-parameters: "100 mm gap; 20 mm overlap; 180 mm shelf length; 6 mm tray floor; 3 mm rim; 2.5 mm rim width; 100 mm bracket drop; 18 mm bracket width; 130 mm bracket spacing"
+  Two identical square frames remain entirely inside the gap. Only the
+  tray overlaps and rests on the vanity top. Upper wall and lower vanity
+  contacts are intended to resist rotation. Four underside ribs reinforce
+  the thin tray floor between the brackets, leaving the vanity seat flat.
+  Four countersunk screws attach the tray directly to pilot holes in the
+  brackets without inserts. Fit and the 2 kg load target remain unverified.
+parameters: "100 mm gap; 20 mm tray overlap; 180 mm length; 4 mm floor; 3 mm rim; 5 mm underside ribs; 100 mm bracket drop; 18 mm bracket width; 130 mm bracket spacing"
 source_files: [cbpf/bathroom_gap_shelf.py]
 stages:
-  - Form the square frame and vanity support lip
-  - Cut four rounded-square openings and two blind screw pilots
-  - Form a rounded tray with a raised rim and four countersunk screw holes
-  - Place two linked brackets beneath the board
+  - Form two square frames contained within the gap
+  - Cut four rounded openings and two blind screw pilots per bracket
+  - Form the thin rounded tray and raised rim
+  - Reinforce the tray with four underside ribs and cut four countersunk holes
+  - Place two linked brackets beneath the tray
 variants:
   bathroom-gap-shelf:
     title: Bathroom Gap Shelf
@@ -35,4 +37,11 @@ variants:
           caption: Four rounded-square openings
   bathroom-gap-shelf-board:
     title: Bathroom Gap Shelf Board
-    tagline: Printable rounded tray with a raised rim and four flush screw holes
+    tagline: Thin printed tray with a raised rim and underside ribs
+    extra_views:
+      title: Underside reinforcement
+      items:
+        - kind: build
+          src: underside.png
+          alt: Underside of the tray
+          caption: Four ribs between the flat bracket seats

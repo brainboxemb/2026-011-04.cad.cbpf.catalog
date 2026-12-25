@@ -29,14 +29,6 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "overlap_mm",
-        "expression": 20.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
         "name": "bracket_width_mm",
         "expression": 18.0,
         "unit": "mm"
@@ -54,7 +46,7 @@
       "command": "parameters.add",
       "params": {
         "name": "pilot_depth_mm",
-        "expression": 12.0,
+        "expression": 10.0,
         "unit": "mm"
       }
     },
@@ -124,16 +116,8 @@
             "((-12 mm + (-(drop_mm - 12 mm))) + drop_mm)"
           ],
           [
-            "((3 mm + ((gap_mm - clearance_mm) - 3 mm)) + (overlap_mm + clearance_mm))",
+            "((3 mm + ((gap_mm - clearance_mm) - 3 mm)) + (-(gap_mm - clearance_mm)))",
             "((-12 mm + (-(drop_mm - 12 mm))) + drop_mm)"
-          ],
-          [
-            "((3 mm + ((gap_mm - clearance_mm) - 3 mm)) + (overlap_mm + clearance_mm))",
-            "(((-12 mm + (-(drop_mm - 12 mm))) + drop_mm) + 8 mm)"
-          ],
-          [
-            "(((3 mm + ((gap_mm - clearance_mm) - 3 mm)) + (overlap_mm + clearance_mm)) + (-(gap_mm + overlap_mm)))",
-            "(((-12 mm + (-(drop_mm - 12 mm))) + drop_mm) + 8 mm)"
           ]
         ],
         "closed": true
@@ -181,11 +165,11 @@
       "params": {
         "p0": [
           "((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)",
-          "((((8 mm - drop_mm) / 2) - (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) - ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2))) / 2)"
         ],
         "p1": [
           "((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)",
-          "((((8 mm - drop_mm) / 2) - (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) - ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + (((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2)) / 2)"
         ],
         "radius": 4.0
       }
@@ -249,11 +233,11 @@
       "params": {
         "p0": [
           "((((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)",
-          "((((8 mm - drop_mm) / 2) - (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) - ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2))) / 2)"
         ],
         "p1": [
           "((((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)",
-          "((((8 mm - drop_mm) / 2) - (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) - ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + (((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2)) / 2)"
         ],
         "radius": 4.0
       }
@@ -317,11 +301,11 @@
       "params": {
         "p0": [
           "((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)",
-          "((((8 mm - drop_mm) / 2) + (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) + ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2))) / 2)"
         ],
         "p1": [
           "((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)",
-          "((((8 mm - drop_mm) / 2) + (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) + ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + (((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2)) / 2)"
         ],
         "radius": 4.0
       }
@@ -385,11 +369,11 @@
       "params": {
         "p0": [
           "((((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)",
-          "((((8 mm - drop_mm) / 2) + (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) + ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2))) / 2)"
         ],
         "p1": [
           "((((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)",
-          "((((8 mm - drop_mm) / 2) + (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) + ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + (((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2)) / 2)"
         ],
         "radius": 4.0
       }
@@ -428,24 +412,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Screw pilot 1",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            8.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
+        "plane": "XY"
       }
     },
     {
@@ -486,24 +453,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Screw pilot 2",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            8.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
+        "plane": "XY"
       }
     },
     {

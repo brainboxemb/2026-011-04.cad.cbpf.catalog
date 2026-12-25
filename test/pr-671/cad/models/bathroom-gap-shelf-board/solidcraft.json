@@ -30,7 +30,7 @@
       "command": "parameters.add",
       "params": {
         "name": "board_thickness_mm",
-        "expression": 6.0,
+        "expression": 4.0,
         "unit": "mm"
       }
     },
@@ -53,8 +53,8 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "clearance_mm",
-        "expression": 1.0,
+        "name": "rib_width_mm",
+        "expression": 3.0,
         "unit": "mm"
       }
     },
@@ -63,6 +63,30 @@
       "params": {
         "name": "bracket_spacing_mm",
         "expression": 130.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bracket_width_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rib_depth_mm",
+        "expression": 5.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_mm",
+        "expression": 1.0,
         "unit": "mm"
       }
     },
@@ -187,6 +211,162 @@
         "target": "Body1",
         "tools": [
           "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box4"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box4"
+        ],
+        "translate": [
+          "(12 mm + (0 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Box4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box7"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box7"
+        ],
+        "translate": [
+          "(12 mm + (1 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Box7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box10"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box10"
+        ],
+        "translate": [
+          "(12 mm + (2 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Box10"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box13"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box13"
+        ],
+        "translate": [
+          "(12 mm + (3 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Box13"
         ],
         "keep_tools": false
       }

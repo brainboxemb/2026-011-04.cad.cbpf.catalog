@@ -29,14 +29,6 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "overlap_mm",
-        "expression": 20.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
         "name": "bracket_width_mm",
         "expression": 18.0,
         "unit": "mm"
@@ -54,7 +46,7 @@
       "command": "parameters.add",
       "params": {
         "name": "pilot_depth_mm",
-        "expression": 12.0,
+        "expression": 10.0,
         "unit": "mm"
       }
     },
@@ -63,6 +55,14 @@
       "params": {
         "name": "bracket_spacing_mm",
         "expression": 130.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "overlap_mm",
+        "expression": 20.0,
         "unit": "mm"
       }
     },
@@ -78,7 +78,7 @@
       "command": "parameters.add",
       "params": {
         "name": "board_thickness_mm",
-        "expression": 6.0,
+        "expression": 4.0,
         "unit": "mm"
       }
     },
@@ -95,6 +95,22 @@
       "params": {
         "name": "rim_width_mm",
         "expression": 2.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rib_width_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rib_depth_mm",
+        "expression": 5.0,
         "unit": "mm"
       }
     },
@@ -173,16 +189,8 @@
             "((-12 mm + (-(drop_mm - 12 mm))) + drop_mm)"
           ],
           [
-            "((3 mm + ((gap_mm - clearance_mm) - 3 mm)) + (overlap_mm + clearance_mm))",
+            "((3 mm + ((gap_mm - clearance_mm) - 3 mm)) + (-(gap_mm - clearance_mm)))",
             "((-12 mm + (-(drop_mm - 12 mm))) + drop_mm)"
-          ],
-          [
-            "((3 mm + ((gap_mm - clearance_mm) - 3 mm)) + (overlap_mm + clearance_mm))",
-            "(((-12 mm + (-(drop_mm - 12 mm))) + drop_mm) + 8 mm)"
-          ],
-          [
-            "(((3 mm + ((gap_mm - clearance_mm) - 3 mm)) + (overlap_mm + clearance_mm)) + (-(gap_mm + overlap_mm)))",
-            "(((-12 mm + (-(drop_mm - 12 mm))) + drop_mm) + 8 mm)"
           ]
         ],
         "closed": true
@@ -230,11 +238,11 @@
       "params": {
         "p0": [
           "((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)",
-          "((((8 mm - drop_mm) / 2) - (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) - ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2))) / 2)"
         ],
         "p1": [
           "((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)",
-          "((((8 mm - drop_mm) / 2) - (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) - ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + (((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2)) / 2)"
         ],
         "radius": 4.0
       }
@@ -298,11 +306,11 @@
       "params": {
         "p0": [
           "((((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)",
-          "((((8 mm - drop_mm) / 2) - (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) - ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2))) / 2)"
         ],
         "p1": [
           "((((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)",
-          "((((8 mm - drop_mm) / 2) - (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) - ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + (((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2)) / 2)"
         ],
         "radius": 4.0
       }
@@ -366,11 +374,11 @@
       "params": {
         "p0": [
           "((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)",
-          "((((8 mm - drop_mm) / 2) + (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) + ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2))) / 2)"
         ],
         "p1": [
           "((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)",
-          "((((8 mm - drop_mm) / 2) + (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) + ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + (((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2)) / 2)"
         ],
         "radius": 4.0
       }
@@ -434,11 +442,11 @@
       "params": {
         "p0": [
           "((((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)",
-          "((((8 mm - drop_mm) / 2) + (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-(((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2))) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) + ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((-((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2))) / 2)"
         ],
         "p1": [
           "((((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)",
-          "((((8 mm - drop_mm) / 2) + (((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) + 8 mm) / 2)) + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) / 2)"
+          "((((-((drop_mm + 14 mm) - 10 mm)) / 2) + ((((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2) + 8 mm) / 2)) + (((((drop_mm - 14 mm) - 10 mm) - 8 mm) / 2)) / 2)"
         ],
         "radius": 4.0
       }
@@ -477,24 +485,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Screw pilot 1",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            8.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
+        "plane": "XY"
       }
     },
     {
@@ -535,24 +526,7 @@
       "command": "sketch.create",
       "params": {
         "name": "Screw pilot 2",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            8.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        },
-        "frame": "component"
+        "plane": "XY"
       }
     },
     {
@@ -721,6 +695,162 @@
       }
     },
     {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box4"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box4"
+        ],
+        "translate": [
+          "(12 mm + (0 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body8",
+        "tools": [
+          "Box4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box7"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box7"
+        ],
+        "translate": [
+          "(12 mm + (1 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body8",
+        "tools": [
+          "Box7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box10"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box10"
+        ],
+        "translate": [
+          "(12 mm + (2 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body8",
+        "tools": [
+          "Box10"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rib_width_mm",
+        "width": "((bracket_spacing_mm - bracket_width_mm) - 1 mm)",
+        "height": "(rib_depth_mm + 0.5 mm)",
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          "(-(-((rib_depth_mm + 0.5 mm) * 0.5)))"
+        ],
+        "body_name": "Box13"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Box13"
+        ],
+        "translate": [
+          "(12 mm + (3 * ((gap_mm - 24 mm) / 3)))",
+          0.0,
+          "(-rib_depth_mm)"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body8",
+        "tools": [
+          "Box13"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
       "command": "solid.hole",
       "params": {
         "targets": [
@@ -868,7 +998,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 36,
+        "occurrence": 48,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -898,40 +1028,6 @@
           ]
         ],
         "space": "local"
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 26,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            1,
-            8
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
       }
     },
     {
