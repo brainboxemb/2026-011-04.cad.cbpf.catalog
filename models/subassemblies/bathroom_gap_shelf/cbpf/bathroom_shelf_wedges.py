@@ -1,9 +1,8 @@
-"""Fixed A and a rigid, two-piece sliding housing B.
+"""Fixed A and a sliding housing B assembled from two printable halves.
 
-The guide bolts stay in A. Downward B travel increases the support width.
-B1 and B2 assemble horizontally along X, with matching dovetails on the
-upper cross-wall and two short wall-side pads. All raised features grow
-from the flat print faces; the joint is separate from the inclined guide.
+The upper edge of B is entirely connected by a horizontal dovetail.
+Its shorter upper edge clears A throughout the downward travel.
+Both guide bolts remain fixed to A.
 """
 from cbpf import *
 import bathroom_gap_shelf as shelf
@@ -31,12 +30,10 @@ KEY_RADIUS_MM = 0.35
 GROOVE_RADIUS_MM = 0.25
 KEY_END_CLEARANCE_MM = 0.3
 KEY_ENTRY_CLEARANCE_MM = 0.5
-DETENT_RADIUS_MM = 3
-DETENT_PROTRUSION_MM = 0.3
-
-
-def guide_stations(gap_mm):
-    return ((gap_mm - 58, -87), (gap_mm - 50.5, -57))
+GUIDE_PITCH_MM = 30.923292192132454
+GUIDE_VERTICAL_PITCH_MM = 30
+GUIDE_HORIZONTAL_PITCH_MM = 7.5
+CHEEK_BOTTOM_RELIEF_MM = 2
 
 
 @component
@@ -52,6 +49,14 @@ class BathroomShelfCabinetWedge:
 
     def build(self):
         thickness = self.bracket_width_mm * 2 / 3
+        plate = self._form_plate(thickness)
+        plate = self._cut_mounting_pilots(plate)
+        plate = self._cut_guide_bores(plate, thickness)
+        return _cut_cabinet_windows(
+            plate, self.gap_mm, self.drop_mm, thickness,
+        ).rename("Fixed cabinet plate A")
+
+    def _form_plate(self, thickness):
         with Sketch("Plate A outline", plane=Plane.XZ) as outline:
             Path2D([
                 Start(self.gap_mm - 55, -self.drop_mm, radius=2),
@@ -64,196 +69,26 @@ class BathroomShelfCabinetWedge:
                 Close(radius=1, name="Sloping edge"),
             ])
         plate = outline.extrude(thickness, dir=Direction.BOTH)
-        plate = plate.chamfer(2, edges=Edges.between("Cabinet contact", "Shelf seat"))
-        for index, x in enumerate(shelf.screw_stations(self.gap_mm, self.clearance_mm)):
-            with Sketch(f"Tray pilot {index + 1}") as pilot:
-                Circle2D(d=self.pilot_diameter_mm).move(x=x + BOARD_SHIFT_MM)
-            plate = plate - pilot.extrude(-self.pilot_depth_mm)
-        for x, z in guide_stations(self.gap_mm):
-            plate = plate - Cylinder(d=GUIDE_BORE_D_MM,
-                                     h=thickness + 2, axis=Axis.Y).at(x=x, z=z)
-        return cut_cabinet_windows(plate, self.gap_mm, self.drop_mm, thickness)
+        return plate.chamfer(2, edges=Edges.between("Cabinet contact", "Shelf seat"))
 
-
-def cut_cabinet_windows(plate, gap_mm, drop_mm, thickness):
-    """Rounded openings leave a continuous rim and diagonal load paths."""
-    with Sketch("Upper wall-side window", plane=Plane.XZ) as window:
-        Path2D([
-            Start(gap_mm - 61, -16, radius=3),
-            LineTo(gap_mm - 45, -16),
-            LineTo(gap_mm - 63, -43, radius=3),
-            Close(radius=3),
-        ])
-    # Start radius is specified once, at Start; Close rounds the last vertex.
-    plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
-    with Sketch("Upper cabinet-side window", plane=Plane.XZ) as window:
-        Path2D([
-            Start(gap_mm - 37, -16, radius=3),
-            LineTo(gap_mm - 10, -16),
-            LineTo(gap_mm - 10, -53, radius=3),
-            Close(radius=3),
-        ])
-    plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
-    with Sketch("Lower cabinet-side window", plane=Plane.XZ) as window:
-        Path2D([
-            Start(gap_mm - 37, -58, radius=3),
-            LineTo(gap_mm - 10, -58),
-            LineTo(gap_mm - 10, -drop_mm + 12, radius=3),
-            LineTo(gap_mm - 43, -drop_mm + 12, radius=3),
-            Close(radius=3),
-        ])
-    return plate - window.extrude(thickness + 2, dir=Direction.BOTH)
-
-
-def cut_cheek_windows(plate, thickness):
-    """Two rounded triangular openings avoid the rail, slot and detent."""
-    with Sketch("Lower triangular window", plane=Plane.XZ) as window:
-        Path2D([
-            Start(15, -76, radius=2.5),
-            LineTo(33, -76),
-            LineTo(24, -49, radius=2.5),
-            Close(radius=2.5),
-        ])
-    plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
-    with Sketch("Upper triangular window", plane=Plane.XZ) as window:
-        Path2D([
-            Start(15, -41, radius=2.5),
-            LineTo(38, -21),
-            LineTo(15, -21, radius=2.5),
-            Close(radius=2.5),
-        ])
-    return plate - window.extrude(thickness + 2, dir=Direction.BOTH)
-
-
-def cut_guide_slot(plate, gap_mm, thickness):
-    lower, upper = guide_stations(gap_mm)
-    with Sketch("Inclined guide slot", plane=Plane.XZ) as slot:
-        SlotCenterToCenter2D(
-            lower,
-            (upper[0] + MAX_TRAVEL_MM * SLIDE_RATIO,
-             upper[1] + MAX_TRAVEL_MM),
-            SLOT_WIDTH_MM,
+    def _cut_mounting_pilots(self, plate):
+        first, second = shelf.screw_stations(self.gap_mm, self.clearance_mm)
+        pilot = Cylinder(d=self.pilot_diameter_mm, h=self.pilot_depth_mm).at(
+            x=first + BOARD_SHIFT_MM, z=-self.pilot_depth_mm / 2,
         )
-    return plate - slot.extrude(thickness + 2, dir=Direction.BOTH)
+        plate = plate - pilot
+        return plate.linear_pattern(pilot, count=2, spacing=second-first,
+                                    direction=Axis.X)
 
-
-def dovetail_stations():
-    """All three keys have the same horizontal insertion direction."""
-    return ((-90, SIDE_PAD_END_MM), (-55, SIDE_PAD_END_MM),
-            (-13, TOP_WALL_END_MM))
-
-
-def add_dovetail(plate, mating_y, z, end_x):
-    """Rounded male key with shallow, self-supporting flanks."""
-    root = KEY_ROOT_MM / 2
-    tip = KEY_TIP_MM / 2
-    start_x = 5 + KEY_ENTRY_CLEARANCE_MM
-    with Sketch("Male dovetail section", plane=Plane.YZ, offset=start_x) as key:
-        Path2D([
-            Start(mating_y - JOIN_MM, z - root),
-            Right(JOIN_MM),
-            LineTo(mating_y + KEY_DEPTH_MM, z - tip),
-            Up(KEY_TIP_MM, radius=KEY_RADIUS_MM),
-            LineTo(mating_y, z + root, radius=KEY_RADIUS_MM),
-            Left(JOIN_MM),
-            Close(),
-        ])
-    return plate + key.extrude(end_x - KEY_END_CLEARANCE_MM - start_x)
-
-
-def form_housing(plate, drop_mm, thickness, space):
-    """Continuous side wall and a real upper cross-wall, grown from B1."""
-    bottom = -drop_mm + 18
-    height = drop_mm - 27
-    mating_y = thickness / 2 + space
-    wall_y = thickness / 2 + (space - JOIN_MM) / 2
-    plate = plate + Box(WALL_BRIDGE_MM, space + JOIN_MM, height).at(
-        x=7.5, y=wall_y, z=bottom + height / 2,
-    )
-
-    # The upper wall has its full footprint on B1. No cantilever roof.
-    plate = plate + Box(TOP_WALL_END_MM - 9.5, space + JOIN_MM,
-                        TOP_WALL_HEIGHT_MM).at(
-        x=(TOP_WALL_END_MM + 9.5) / 2, y=wall_y, z=-13,
-    )
-    for z in (-90, -55):
-        plate = plate + Box(SIDE_PAD_END_MM - 9.5, space + JOIN_MM, 8).at(
-            x=(SIDE_PAD_END_MM + 9.5) / 2, y=wall_y, z=z,
+    def _cut_guide_bores(self, plate, thickness):
+        lower, _ = _guide_stations(self.gap_mm)
+        bore = Cylinder(d=GUIDE_BORE_D_MM, h=thickness + 2, axis=Axis.Y).at(
+            x=lower[0], z=lower[1],
         )
-    for z, end_x in dovetail_stations():
-        plate = add_dovetail(plate, mating_y, z, end_x)
+        plate = plate - bore
+        return plate.linear_pattern(bore, count=2, spacing=GUIDE_PITCH_MM,
+                                    direction=Vector(1, 0, 4))
 
-    return plate + Sphere(r=DETENT_RADIUS_MM).at(
-        x=8, y=mating_y - DETENT_RADIUS_MM + DETENT_PROTRUSION_MM, z=-73,
-    )
-
-
-def cut_dovetail(plate, inner_y, z, end_x):
-    """Wall-side entry and a closed end in the direction of assembly."""
-    root = KEY_ROOT_MM / 2 + DOVETAIL_CLEARANCE_MM
-    tip = KEY_TIP_MM / 2 + DOVETAIL_CLEARANCE_MM
-    depth = KEY_DEPTH_MM + DOVETAIL_CLEARANCE_MM
-    with Sketch("Female dovetail section", plane=Plane.YZ, offset=4.5) as groove:
-        Path2D([
-            Start(inner_y - JOIN_MM, z - root),
-            Right(JOIN_MM),
-            LineTo(inner_y + depth, z - tip),
-            Up(2 * tip, radius=GROOVE_RADIUS_MM),
-            LineTo(inner_y, z + root, radius=GROOVE_RADIUS_MM),
-            Left(JOIN_MM),
-            Close(),
-        ])
-    return plate - groove.extrude(end_x - 4.5)
-
-
-def form_cover(plate, thickness):
-    """Three matched grooves, open towards the wall for lateral assembly."""
-    inner_y = -thickness / 2
-    for z, end_x in dovetail_stations():
-        plate = cut_dovetail(plate, inner_y, z, end_x)
-    return plate - Sphere(r=DETENT_RADIUS_MM + DOVETAIL_CLEARANCE_MM).at(
-        x=8, y=inner_y - DETENT_RADIUS_MM + DETENT_PROTRUSION_MM, z=-73,
-    )
-
-
-def bevel_wall_corners(plate, drop_mm, thickness, housing):
-    """Small bevels on the external wall-contact corners only."""
-    bottom = -drop_mm + 18
-    # The cut crosses the plate and raised wall, without touching a key.
-    span = 4 * thickness + 2
-    if housing:
-        span = 8 * thickness + 4
-    with Sketch("Upper wall corner bevel", plane=Plane.XZ) as cut:
-        Path2D([Start(5, -9), Right(OUTER_BEVEL_MM),
-                LineTo(5, -9 - OUTER_BEVEL_MM), Close()])
-    plate = plate - cut.extrude(span, dir=Direction.BOTH)
-    with Sketch("Lower wall corner bevel", plane=Plane.XZ) as cut:
-        Path2D([Start(5, bottom), Right(OUTER_BEVEL_MM),
-                LineTo(5, bottom + OUTER_BEVEL_MM), Close()])
-    return plate - cut.extrude(span, dir=Direction.BOTH)
-
-
-def cheek(gap_mm, drop_mm, bracket_width_mm, *, housing):
-    thickness = bracket_width_mm / 3
-    with Sketch("Plate B outline", plane=Plane.XZ) as outline:
-        Path2D([
-            Start(5, -drop_mm + 18),
-            LineTo(gap_mm - 39, -drop_mm + 18),
-            LineTo(gap_mm - 24 - 30 / (drop_mm - 27), -11,
-                   radius=OUTER_CORNER_RADIUS_MM),
-            LineTo(gap_mm - 26, -9),
-            LineTo(5, -9),
-            Close(name="Wall contact"),
-        ])
-    plate = cut_guide_slot(outline.extrude(thickness, dir=Direction.BOTH),
-                           gap_mm, thickness)
-    plate = cut_cheek_windows(plate, thickness)
-    if housing:
-        plate = form_housing(plate, drop_mm, thickness,
-                             bracket_width_mm * 2 / 3 + 2 * SIDE_CLEARANCE_MM)
-    else:
-        plate = form_cover(plate, thickness)
-    return bevel_wall_corners(plate, drop_mm, thickness, housing)
 
 
 @component
@@ -265,8 +100,15 @@ class BathroomShelfWallWedge:
     bracket_width_mm = 18
 
     def build(self):
-        return cheek(self.gap_mm, self.drop_mm, self.bracket_width_mm,
-                     housing=True)
+        thickness = self.bracket_width_mm / 3
+        plate = _form_cheek(self.gap_mm, self.drop_mm, thickness)
+        plate = _form_housing(
+            plate, self.drop_mm, thickness,
+            self.bracket_width_mm * 2 / 3 + 2 * SIDE_CLEARANCE_MM,
+        )
+        return _bevel_wall_corners(
+            plate, self.drop_mm, thickness, housing=True,
+        ).rename("Sliding housing B1")
 
 
 @component
@@ -278,8 +120,12 @@ class BathroomShelfWallCover:
     bracket_width_mm = 18
 
     def build(self):
-        return cheek(self.gap_mm, self.drop_mm, self.bracket_width_mm,
-                     housing=False)
+        thickness = self.bracket_width_mm / 3
+        plate = _form_cheek(self.gap_mm, self.drop_mm, thickness)
+        plate = _form_cover(plate, thickness)
+        return _bevel_wall_corners(
+            plate, self.drop_mm, thickness, housing=False,
+        ).rename("Sliding cover B2")
 
 
 @component
@@ -295,12 +141,12 @@ class BathroomShelfGuideReference:
         shoulder = self.bracket_width_mm / 3 + SIDE_CLEARANCE_MM
         half_stack = center + shoulder
         core = Cylinder(d=4, h=2 * half_stack, axis=Axis.Y)
-        for sign in (-1, 1):
-            core = core + Cylinder(d=GUIDE_OUTER_D_MM, h=shoulder,
-                                    axis=Axis.Y).at(y=sign * (center + shoulder / 2))
+        spacer = Cylinder(d=GUIDE_OUTER_D_MM, h=shoulder, axis=Axis.Y)
+        core = core + spacer.at(y=-center - shoulder / 2)
+        core = core + spacer.at(y=center + shoulder / 2)
         head = Cylinder(d=12, h=2, axis=Axis.Y).at(y=-half_stack - 1)
         nut = Cylinder(d=12, h=3, axis=Axis.Y).at(y=half_stack + 1.5)
-        return core + head + nut
+        return (core + head + nut).rename("Guide bolt reference")
 
 
 @assembly
@@ -337,7 +183,7 @@ class BathroomShelfAdjustable:
         fixed.at(y=-self.bracket_spacing_mm / 2)
         right.at(y=self.bracket_spacing_mm / 2)
 
-        # The three horizontal dovetails and trial detent join B1 and B2.
+        # The three horizontal dovetails join B1 and B2.
         # Both slots move together relative to A's fixed guide bolts.
         lateral = self.bracket_width_mm / 2 + SIDE_CLEARANCE_MM
         horizontal = -self.travel_mm * SLIDE_RATIO
@@ -360,7 +206,7 @@ class BathroomShelfAdjustable:
         # Guide bolts stay fixed to A at every travel position.
         for side, station in (("Left", -self.bracket_spacing_mm / 2),
                               ("Right", self.bracket_spacing_mm / 2)):
-            for index, (x, z) in enumerate(guide_stations(self.gap_mm)):
+            for index, (x, z) in enumerate(_guide_stations(self.gap_mm)):
                 BathroomShelfGuideReference.instance(
                     name=f"Guide {side} {index + 1}",
                     bracket_width_mm=self.bracket_width_mm,
@@ -382,3 +228,178 @@ class BathroomShelfAdjustable:
             bracket_spacing_mm=self.bracket_spacing_mm,
             bracket_width_mm=self.bracket_width_mm,
         ).at(x=BOARD_SHIFT_MM)
+
+
+def _cut_cabinet_windows(plate, gap_mm, drop_mm, thickness):
+    """Rounded openings leave a continuous rim and diagonal load paths."""
+    with Sketch("Upper wall-side window", plane=Plane.XZ) as window:
+        Path2D([
+            Start(gap_mm - 61, -16, radius=3),
+            LineTo(gap_mm - 45, -16),
+            LineTo(gap_mm - 63, -43, radius=3),
+            Close(radius=3),
+        ])
+    # Start radius is specified once, at Start; Close rounds the last vertex.
+    plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
+    with Sketch("Upper cabinet-side window", plane=Plane.XZ) as window:
+        Path2D([
+            Start(gap_mm - 37, -16, radius=3),
+            LineTo(gap_mm - 10, -16),
+            LineTo(gap_mm - 10, -53, radius=3),
+            Close(radius=3),
+        ])
+    plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
+    with Sketch("Lower cabinet-side window", plane=Plane.XZ) as window:
+        Path2D([
+            Start(gap_mm - 37, -58, radius=3),
+            LineTo(gap_mm - 10, -58),
+            LineTo(gap_mm - 10, -drop_mm + 12, radius=3),
+            LineTo(gap_mm - 43, -drop_mm + 12, radius=3),
+            Close(radius=3),
+        ])
+    return plate - window.extrude(thickness + 2, dir=Direction.BOTH)
+
+
+def _cut_cheek_windows(plate, thickness):
+    """Two rounded triangular openings avoid the rail, slot and detent."""
+    with Sketch("Lower triangular window", plane=Plane.XZ) as window:
+        Path2D([
+            Start(15, -76, radius=2.5),
+            LineTo(33, -76),
+            LineTo(24, -49, radius=2.5),
+            Close(radius=2.5),
+        ])
+    plate = plate - window.extrude(thickness + 2, dir=Direction.BOTH)
+    with Sketch("Upper triangular window", plane=Plane.XZ) as window:
+        Path2D([
+            Start(15, -41, radius=2.5),
+            LineTo(38, -21),
+            LineTo(15, -21, radius=2.5),
+            Close(radius=2.5),
+        ])
+    return plate - window.extrude(thickness + 2, dir=Direction.BOTH)
+
+
+def _cut_guide_slot(plate, gap_mm, thickness):
+    lower, upper = _guide_stations(gap_mm)
+    with Sketch("Inclined guide slot", plane=Plane.XZ) as slot:
+        SlotCenterToCenter2D(
+            lower,
+            (upper[0] + MAX_TRAVEL_MM * SLIDE_RATIO,
+             upper[1] + MAX_TRAVEL_MM),
+            SLOT_WIDTH_MM,
+        )
+    return plate - slot.extrude(thickness + 2, dir=Direction.BOTH)
+
+
+def _form_cheek(gap_mm, drop_mm, thickness):
+    """Short, fully bridged top; angled cabinet-side shoulder."""
+    with Sketch("Plate B outline", plane=Plane.XZ) as outline:
+        Path2D([
+            Start(5, -drop_mm + CHEEK_BOTTOM_RELIEF_MM),
+            LineTo(gap_mm - 39, -drop_mm + CHEEK_BOTTOM_RELIEF_MM),
+            LineTo(gap_mm - 25, -39.6, radius=OUTER_CORNER_RADIUS_MM),
+            LineTo(gap_mm - 26, -32.958333333333),
+            LineTo(TOP_WALL_END_MM, -9),
+            LineTo(5, -9),
+            Close(name="Wall contact"),
+        ])
+    plate = outline.extrude(thickness, dir=Direction.BOTH)
+    plate = _cut_guide_slot(plate, gap_mm, thickness)
+    return _cut_cheek_windows(plate, thickness)
+
+
+def _form_housing(plate, drop_mm, thickness, space):
+    """Full upper wall, two side pads, and three parallel dovetails."""
+    bottom = -drop_mm + CHEEK_BOTTOM_RELIEF_MM
+    height = -9 - bottom
+    mating_y = thickness / 2 + space
+    wall_y = thickness / 2 + (space - JOIN_MM) / 2
+    plate = plate + Box(WALL_BRIDGE_MM, space + JOIN_MM, height).at(
+        x=7.5, y=wall_y, z=bottom + height / 2,
+    )
+    # Each raised wall has its full footprint on the flat cheek.
+    plate = plate + Box(TOP_WALL_END_MM - 9.5, space + JOIN_MM,
+                        TOP_WALL_HEIGHT_MM).at(
+        x=(TOP_WALL_END_MM + 9.5) / 2, y=wall_y, z=-13,
+    )
+    plate = _add_side_pad(plate, space, wall_y, -90)
+    plate = _add_side_pad(plate, space, wall_y, -55)
+
+    # The upper key spans the entire straight top, with entry clearance.
+    # Side keys are explicit joins: this pin does not support repeating
+    # a general undrafted additive dovetail feature.
+    plate = _add_dovetail(plate, mating_y, -13, TOP_WALL_END_MM)
+    plate = _add_dovetail(plate, mating_y, -90, SIDE_PAD_END_MM)
+    return _add_dovetail(plate, mating_y, -55, SIDE_PAD_END_MM)
+
+
+def _add_side_pad(plate, space, wall_y, z):
+    return plate + Box(SIDE_PAD_END_MM - 9.5, space + JOIN_MM, 8).at(
+        x=(SIDE_PAD_END_MM + 9.5) / 2, y=wall_y, z=z,
+    )
+
+
+def _add_dovetail(plate, mating_y, z, end_x):
+    """Rounded male key with shallow flanks in the Y print direction."""
+    root = KEY_ROOT_MM / 2
+    tip = KEY_TIP_MM / 2
+    start_x = 5 + KEY_ENTRY_CLEARANCE_MM
+    with Sketch("Male dovetail section", plane=Plane.YZ, offset=start_x) as key:
+        Path2D([
+            Start(mating_y - JOIN_MM, z - root),
+            Right(JOIN_MM),
+            LineTo(mating_y + KEY_DEPTH_MM, z - tip),
+            Up(KEY_TIP_MM, radius=KEY_RADIUS_MM),
+            LineTo(mating_y, z + root, radius=KEY_RADIUS_MM),
+            Left(JOIN_MM),
+            Close(),
+        ])
+    return plate + key.extrude(end_x - KEY_END_CLEARANCE_MM - start_x)
+
+
+def _form_cover(plate, thickness):
+    """Three matching grooves, with a common horizontal insertion axis."""
+    inner_y = -thickness / 2
+    plate = _cut_dovetail(plate, inner_y, -13, TOP_WALL_END_MM)
+    plate = _cut_dovetail(plate, inner_y, -90, SIDE_PAD_END_MM)
+    return _cut_dovetail(plate, inner_y, -55, SIDE_PAD_END_MM)
+
+
+def _cut_dovetail(plate, inner_y, z, end_x):
+    root = KEY_ROOT_MM / 2 + DOVETAIL_CLEARANCE_MM
+    tip = KEY_TIP_MM / 2 + DOVETAIL_CLEARANCE_MM
+    depth = KEY_DEPTH_MM + DOVETAIL_CLEARANCE_MM
+    with Sketch("Female dovetail section", plane=Plane.YZ, offset=4.5) as groove:
+        Path2D([
+            Start(inner_y - JOIN_MM, z - root),
+            Right(JOIN_MM),
+            LineTo(inner_y + depth, z - tip),
+            Up(2 * tip, radius=GROOVE_RADIUS_MM),
+            LineTo(inner_y, z + root, radius=GROOVE_RADIUS_MM),
+            Left(JOIN_MM),
+            Close(),
+        ])
+    return plate - groove.extrude(end_x - 4.5)
+
+
+def _bevel_wall_corners(plate, drop_mm, thickness, *, housing):
+    bottom = -drop_mm + CHEEK_BOTTOM_RELIEF_MM
+    span = 8 * thickness + 4 if housing else 4 * thickness + 2
+    with Sketch("Upper wall corner bevel", plane=Plane.XZ) as cut:
+        Path2D([Start(5, -9), Right(OUTER_BEVEL_MM),
+                LineTo(5, -9 - OUTER_BEVEL_MM), Close()])
+    plate = plate - cut.extrude(span, dir=Direction.BOTH)
+    with Sketch("Lower wall corner bevel", plane=Plane.XZ) as cut:
+        Path2D([Start(5, bottom), Right(OUTER_BEVEL_MM),
+                LineTo(5, bottom + OUTER_BEVEL_MM), Close()])
+    return plate - cut.extrude(span, dir=Direction.BOTH)
+
+
+def _guide_stations(gap_mm):
+    lower_x = gap_mm - 54
+    lower_z = -106
+    return ((lower_x, lower_z),
+            (lower_x + GUIDE_HORIZONTAL_PITCH_MM, lower_z + GUIDE_VERTICAL_PITCH_MM))
+
+

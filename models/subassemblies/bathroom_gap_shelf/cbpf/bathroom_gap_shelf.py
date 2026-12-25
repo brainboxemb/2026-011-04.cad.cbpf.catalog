@@ -110,7 +110,7 @@ class BathroomShelfBoard:
     def build(self):
         board = self._form_tray()
         board = self._reinforce_underside(board)
-        return self._cut_screw_holes(board)
+        return self._cut_screw_holes(board).rename("Shelf tray")
 
     def _form_tray(self):
         front_x = self.gap_mm + self.overlap_mm

@@ -65,31 +65,30 @@ No load rating is established. Keep the owner outside permanent builds until acc
 
 ## Adjustable housing — experimental alternative
 
-A is fixed to the tray and cabinet side. Its 12 mm thickness is enclosed by two 6 mm B cheeks with 0.3 mm side clearance. Both B cheeks move together. B1 carries a top cross-wall and two side pads with rounded horizontal dovetails. The three matching grooves enter from the wall side and have closed ends. A trial detent assists assembly. No separate housing screws are used; fixed guide bolts remain. Guide bolts are fixed to A through Ø4.5 holes at X/Z (42,-87) and (49.5,-57). Their Ø8 spacer envelopes run through identical 8.5 mm slots in B, with cap centers (42,-87) and (59.5,-17). The slots are in B, not A. The reference guide hardware has 0.3 mm axial clearance on each side and is not an actual fastener specification.
+A is fixed to the tray and cabinet side. Its 12 mm thickness is enclosed by two 6 mm B cheeks with 0.3 mm side clearance. Both B cheeks move together. B1 carries a top cross-wall and two side pads with rounded horizontal dovetails. The three matching grooves enter from the wall side and have closed ends. The guide bolts retain the assembled halves. No separate housing screws are used; fixed guide bolts remain. Guide bolts are fixed to A through Ø4.5 holes at X/Z (46,-106) and (53.5,-76). Their Ø8 spacer envelopes run through identical 8.5 mm slots in B, with cap centers (46,-106) and (63.5,-36). The slots are in B, not A. The reference guide hardware has 0.3 mm axial clearance on each side and is not an actual fastener specification.
 
 | Downward B travel | B offset X/Z | Lower bolt in B X/Z | Upper bolt in B X/Z | Width |
 | ---: | --- | --- | --- | ---: |
-| 0 | 0 / 0 | 42 / -87 | 49.5 / -57 | 95 |
-| 20 | -5 / -20 | 47 / -67 | 54.5 / -37 | 100 |
-| 40 | -10 / -40 | 52 / -47 | 59.5 / -17 | 105 |
+| 0 | 0 / 0 | 46 / -106 | 53.5 / -76 | 95 |
+| 20 | -5 / -20 | 51 / -86 | 58.5 / -56 | 100 |
+| 40 | -10 / -40 | 56 / -66 | 63.5 / -36 | 105 |
 
 X increases from wall to cabinet. Viewed with cabinet left, wall right, the slots slope down and right. B moving down and towards the wall increases width. A, tray and guide bolts do not move. The end centers are nominal limits; 0.25 mm radial clearance means actual hard stops are not exact at those centers.
 
 ### Top connection and print direction
 
-- All three dovetails assemble horizontally along X. B2 slides from the cabinet side towards the wall. The two side pads and the upper cross-wall grow from B1's broad XZ face in the Y print direction. The upper cross-wall spans X=10..28, Z=-17..-9. Side pads span X=10..15, centered at Z=-90 and -55, height 8 mm. No unsupported roof is added.
-- The upper cross-wall is a genuine cross-connection along the top edge, not another vertical key. Its male key spans X=5.5..27.7; the side keys span X=5.5..14.7. Female groove ends are X=28 and 15 respectively, providing 0.3 mm end clearance. Root/tip widths 2.4/4.2 mm, depth 3 mm and R0.35 tip corners; female 3.0/4.8, depth 3.3 and R0.25 tip corners. Male overhang expands 0.9 mm per 3 mm height, about 16.7 degrees from vertical.
-- A's wall-side contour is recessed to clear the top wall throughout travel: (30,0),(30,-15),(23.5,-46),(23.5,-50),(45,-120) at nominal gap. At raised B the top wall reaches X=28 while A's left edge at Z=-17 is about 29.6 mm. At 20 mm travel the top wall reaches X=23 while A's left edge at Z=-37 is about 25.4 mm. At 40 mm travel the wall reaches X=18 while A's left edge is at least 23.5 mm. These are analytical checks, not a continuous native interference sweep.
-- A retains the two shelf pilots and guide holes. Its left upper opening is resized to (39,-16),(55,-16),(37,-43). The other two openings are unchanged. Both B upper openings end at Z=-21 to leave material under the top wall. The lower openings are unchanged.
-- The outer contour uses R1–R3 fillets on A and R2 on B's lower diagonal corner. A's cabinet-side top edge has a 2 mm chamfer. B's upper diagonal corner is clipped and both wall-contact corners have 1 mm bevels. Contact flats, guide slots and mounting surfaces are retained.
-- The R3 spherical detent at X/Z (8,-73) projects 0.3 mm, with an R3.3 pocket in B2. Installed guide hardware limits relative movement; the detent and actual joint retention must still be physically checked.
+- B's horizontal upper edge extends from X=5 to 28 at Z=-9. A raised wall spans that entire edge and carries a rounded dovetail from X=5.5 to 27.7. The cabinet-facing shoulder slopes down to X=74, Z=-32.958333; it is not an unsupported roof. The shorter horizontal edge preserves A's original shelf screw positions. Connecting across the old 71 mm top would collide with A during travel.
+- B extends down to Z=-118. Its lower right corner is rounded R2. The clipped diagonal shoulder retains maximum X=75. The two guide centers are moved down and towards the cabinet to maintain material around the slot. The 95–105 mm width range, 40 mm vertical travel and guide inclination remain unchanged.
+- The upper wall spans X=5..28, Z=-17..-9; side pads span X=10..15 at Z=-90/-55 with height 8 mm. All walls grow directly from the broad face in the Y print direction. The three key sections retain their 2.4/4.2 mm root/tip widths, 3 mm depth and R0.35 tips. Female sections retain 3.0/4.8 mm widths, 3.3 mm depth and R0.25 tips.
+- The former snap bump is omitted. After the guide bolts are installed, both matching inclined slots prevent horizontal separation of the two dovetail halves beyond their clearance. Actual retention is not yet demonstrated.
+- A retains the previous contour, windows, screw pilots and chamfer. The two guide bores and the two shelf pilots use native linear feature patterns. The general additive dovetail join is not a supported pattern source at the pinned revision; the three distinct joins are explicit. The final bodies carry functional names, including Shelf tray instead of Body18.
 
 ### Independent volume calculation
 
-Use the signed polygon area and subtract or add r²[cot(theta/2)−(π−theta)/2] at convex or concave corners respectively. A's rounded/chamfered outline is 8224.04992020 mm²; its three windows remove 184.85907721, 473.46395985, 1492.14519711 mm². Multiply net section by 12 mm and subtract two Ø2.8×10 pilots and two Ø4.5×12 bores. B's rounded/clipped outline is 5902.91523261 mm²; its two windows remove 226.54213050, 212.95535414 mm². Subtract the unchanged slot area and multiply by 6 mm. B1 adds 8681.4000 mm³ of raised wall and pads and 9.79883850 mm² of rounded key section over 40.6 mm total length, plus the 0.3 mm spherical cap. B2 subtracts 12.82115923 mm² of rounded groove area over 43 mm and the 0.6 mm pocket cap. Both wall corner bevels remove 1 mm² total section times 18.6 mm for B1 or 6 mm for B2. Nominal B maximum X is 75.67741935 mm before placement. The expected YAML retains the 95/100/105 mm states and independently calculated volumes.
+A retains its previous independent volume of 72378.12629285 mm³ because both relocated guide bores remain completely inside the solid. B outline vertices: (5,-118),(61,-118),(75,-39.6),(74,-32.958333333333),(28,-9),(5,-9). Subtract the R2 corner correction at (61,-118). The resulting area is 6502.31835228 mm². Subtract the two rounded openings (226.54213050 and 212.95535414 mm²) and unchanged slot area (8.5×sqrt(17.5²+70²)+π×4.25²); extrude 6 mm. B1 adds 9689.4000 mm³ of raised wall/pads plus 9.79883850 mm² × 40.6 mm male key section, and subtracts 18.6 mm³ for the two outer wall bevels. B2 subtracts 12.82115923 mm² × 43 mm groove section and 6 mm³ for the wall corner bevels. No spherical detent volumes remain.
 
-### Print and assembly acceptance
+### Acceptance
 
-- Print A, B1 and B2 flat on their broad faces, B1 with walls up and B2 with grooves up. Inspect the dovetail lips and first layers in a slicer. Do not claim support-free printing until checked.
-- Place B1 beside A and slide B2 sideways onto all three keys. Install the fixed guide hardware after assembly. Check insertion, retention, full travel, and whether the two halves behave as one part.
-- Verify guide hardware, physical contact and 2 kg load before use. CAD verification is not a load rating.
+- CAD: each physical part has one closed body; the full assembly contains 11 named physical bodies, including the tray, with no solid interference at the three travel positions. Verify saved design and parameter edits with the existing independent contract.
+- Desktop: confirm the tray is visible after opening the native file. Naming it is not a visibility fix by itself. The previous published commands identify Body18 as the tray, not an extra body.
+- Print the three parts flat, inspect the dovetail lips in the slicer, and check joint insertion and retention on a sample. Support-free printing and 2 kg load qualification are not established.
