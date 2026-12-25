@@ -1,7 +1,7 @@
 from cbpf import *
 import bathroom_shelf_wedges as wedges
 
-gap_mm = Parameter("gap_mm", 100)
+gap_mm = Parameter("gap_mm", 140)
 drop_mm = Parameter("drop_mm", 120)
 bracket_width_mm = Parameter("bracket_width_mm", 18)
 overlap_mm = Parameter("overlap_mm", 20)
@@ -28,5 +28,5 @@ model = wedges.AdjustableShelf(
 model.configure(
     active="Nominal",
     columns=(travel_mm,),
-    rows={"Narrow 95 mm": (0,), "Nominal": (20,), "Wide 105 mm": (40,)},
+    rows={"Narrow 135 mm": (0,), "Nominal": (20,), "Wide 145 mm": (40,)},
 )

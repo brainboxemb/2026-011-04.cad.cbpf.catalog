@@ -65,7 +65,7 @@ PAD_WIDTH_ALLOWANCE_MM = 2 * PAD_NOMINAL_PROJECTION_MM
 class SupportA:
     """Fixed plate A, attached to the tray."""
 
-    gap_mm = 100
+    gap_mm = 140
     drop_mm = 120
     bracket_width_mm = 18
 
@@ -86,7 +86,7 @@ class SupportA:
                 Start(self.gap_mm - 55, -self.drop_mm, radius=2),
                 Right(55, name="Bottom"),
                 Up(self.drop_mm, radius=3, name="Cabinet contact"),
-                Left(92, name="Shelf seat"),
+                Left(self.gap_mm - 8, name="Shelf seat"),
                 Close(radius=2, name="Diagonal"),
             ])
         plate = outline.extrude(thickness, dir=Direction.BOTH)
@@ -135,7 +135,7 @@ class SupportA:
 class HousingB1:
     """Moving housing B1, with raised wall and male dovetail."""
 
-    gap_mm = 100
+    gap_mm = 140
     drop_mm = 120
     bracket_width_mm = 18
 
@@ -166,7 +166,7 @@ class HousingB1:
 class CoverB2:
     """Moving cover B2, sliding onto B1's dovetail."""
 
-    gap_mm = 100
+    gap_mm = 140
     drop_mm = 120
     bracket_width_mm = 18
 
@@ -227,7 +227,7 @@ class GuideNut:
 class Tray:
     """Flat-bottom tray with two recessed sliding dovetail grooves."""
 
-    gap_mm = 100
+    gap_mm = 140
     overlap_mm = 20
     shelf_length_mm = 220
     board_thickness_mm = 7
@@ -305,7 +305,7 @@ class Tray:
 class AdjustableShelf:
     """Two fixed plates, two rigid sliding housings and one tray."""
 
-    gap_mm = 100
+    gap_mm = 140
     overlap_mm = 20
     drop_mm = 120
     bracket_width_mm = 18
@@ -436,16 +436,23 @@ def _cut_cabinet_windows(plate, gap_mm, drop_mm, thickness):
         RoundedRectangle2D(24, 20, radius=4).move(x=gap_mm - 54, y=-60)
     opening = window.extrude(thickness + 2, dir=Direction.BOTH)
     plate = plate - opening
-    return plate.linear_pattern(opening, count=2, spacing=32, direction=Axis.Z)
+    plate = plate.linear_pattern(opening, count=2, spacing=32, direction=Axis.Z)
+
+    # The wider 140 mm support has space for a third upper opening.
+    with Sketch("Outer opening", plane=Plane.XZ) as window:
+        RoundedRectangle2D(24, 20, radius=4).move(x=gap_mm - 86, y=-28)
+    return plate - window.extrude(thickness + 2, dir=Direction.BOTH)
 
 
 def _cut_cheek_windows(plate, thickness):
-    """Three identical rounded openings in a regular row."""
+    """Six identical openings in two regular columns."""
     with Sketch("Opening", plane=Plane.XZ) as window:
         RoundedRectangle2D(16, 18, radius=4).move(x=24, y=-100)
     opening = window.extrude(thickness + 2, dir=Direction.BOTH)
     plate = plate - opening
-    return plate.linear_pattern(opening, count=3, spacing=32, direction=Axis.Z)
+    return plate.rectangular_pattern(
+        opening, count=(2, 3), spacing=(32, 32), plane=Plane.XZ,
+    )
 
 
 def _pad_pocket(axis):
