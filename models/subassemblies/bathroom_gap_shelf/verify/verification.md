@@ -65,11 +65,16 @@ No load rating is established. Keep the owner outside permanent builds until acc
 
 ## Adjustable A/B plates — experimental alternative
 
-Based on the maintainer's drawing: A attaches to the tray at the cabinet side, B moves towards the wall in a separate adjacent layer. A is 12 mm thick; B is 6 mm thick. Two guide screw pilots in A at X/Z (60,-68) and (64,-52) align with the closed 4.5 mm slot in B. Slot cap centers are (60,-68) and (74,-12). The slot center distance is sqrt(14²+56²). The guide screws and washers are not modeled; their fit and retention are unverified.
+A is fixed to the tray and cabinet side. B slides against the wall in an adjacent layer. A is 12 mm thick and 120 mm high, B is 6 mm thick and 93 mm high. The previous 16 mm vertical pin spacing was too close compared with the drawing. The revised fixed screw centers in A are (42,-84) and (49.5,-54) in X/Z. Their separation along the slot is sqrt(7.5²+30²)=30.923 mm. B's closed 4.5 mm slot has cap centers (42,-84) and (59.5,-14); center distance sqrt(17.5²+70²)=72.154 mm. Both screws must lie on the slot axis throughout the 40 mm downward, 10 mm horizontal stroke.
 
-- A area: (85+45)/2 × 100 mm²; extrude 12 mm, subtract two 10 mm and two 9 mm deep Ø2.8 pilots.
-- B area: (80+60)/2 × 74 mm²; extrude 6 mm, subtract the slot area [4.5 × sqrt(14²+56²) + π × 2.25²] × 6.
-- The two plates meet at their side faces without overlapping material. At travel 0, 20, 40 mm, B translates in X by 0, −5, −10 mm and Z by 0, −20, −40 mm; combined widths are 95, 100, 105 mm.
-- The adjustable tray is 5 mm shorter than the fixed tray, with volume reduction 5×(180×7−175×3) mm³. Its assembly origin moves +5 mm in X. At the narrowest position wall X=5 and tray begins at X=6; overlap on cabinet stays 20 mm. Ribs remain above B at the raised position.
+| Travel | B translation X/Z | Lower screw local X/Z | Upper screw local X/Z | Width |
+| --- | --- | --- | --- | --- |
+| 0 | 0 / 0 | 42 / -84 | 49.5 / -54 | 95 |
+| 20 | -5 / -20 | 47 / -64 | 54.5 / -34 | 100 |
+| 40 | -10 / -40 | 52 / -44 | 59.5 / -14 | 105 |
 
-Verify the six existing targets plus the separate adjustable tray. CAD expectations retain all three sliding positions and independent volumes. Inspect slot/pilot alignment, screw engagement, contact, travel limits, physical interference and print fit. The 40 mm CAD travel does not establish a safe physical working range. B extends 20 mm below A at full travel. No automatic load-driven tightening is established. Do not load before physical retention and 2 kg testing.
+At 95 mm the lower screw reaches the lower cap; at 105 mm the upper screw reaches the upper cap. These are nominal center positions, not exact hard stops: the 4 mm reference shank has 0.25 mm radial clearance in the slot. The 8 mm head spans the slot, with 0.3 mm axial clearance above B. The simplified core fits the pilot and does not model threads or actual hardware. Guide volumes and fixed placements are checked in every assembly state.
+
+A area: (92+55)/2 × 120; extrude 12 and subtract two 10 mm and two 9 mm deep Ø2.8 pilots. B area: (71+56)/2 × 93; extrude 6 and subtract slot area [4.5 × sqrt(17.5²+70²) + π × 2.25²] × 6. Reference guide volume is π × (1.4²×8 + 2²×6.3 + 4²×2). The tray is unchanged from the previous A/B revision. At full travel B reaches Z=-142, 22 mm below A.
+
+Verify nominal geometry, the three travel positions, and configuration previews from the exposed B side. Check actual fastener fit, free motion, end retention and contact pads physically. Do not load before the 2 kg physical qualification. Shelf load does not automatically increase clamp force.

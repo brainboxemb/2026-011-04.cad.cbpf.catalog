@@ -16,7 +16,7 @@ GUIDE_PILOT_DEPTH_MM = 9
 
 
 def guide_stations(gap_mm):
-    return ((gap_mm - 40, -68), (gap_mm - 36, -52))
+    return ((gap_mm - 58, -84), (gap_mm - 50.5, -54))
 
 
 @component
@@ -24,7 +24,7 @@ class BathroomShelfCabinetWedge:
     """Fixed plate A, attached to the tray."""
 
     gap_mm = 100
-    drop_mm = 100
+    drop_mm = 120
     bracket_width_mm = 18
     clearance_mm = 1
     pilot_diameter_mm = 2.8
@@ -34,10 +34,10 @@ class BathroomShelfCabinetWedge:
         thickness = self.bracket_width_mm * 2 / 3
         with Sketch("Plate A outline", plane=Plane.XZ) as outline:
             Path2D([
-                Start(self.gap_mm - 45, -self.drop_mm),
-                Right(45),
+                Start(self.gap_mm - 55, -self.drop_mm),
+                Right(55),
                 Up(self.drop_mm),
-                Left(85),
+                Left(92),
                 Close(name="Sloping edge"),
             ])
         plate = outline.extrude(thickness, dir=Direction.BOTH)
@@ -58,17 +58,17 @@ class BathroomShelfWallWedge:
     """Moving plate B, with one closed inclined guide slot."""
 
     gap_mm = 100
-    drop_mm = 100
+    drop_mm = 120
     bracket_width_mm = 18
 
     def build(self):
         thickness = self.bracket_width_mm / 3
         with Sketch("Plate B outline", plane=Plane.XZ) as outline:
             Path2D([
-                Start(5, -self.drop_mm + 20),
-                LineTo(self.gap_mm - 35, -self.drop_mm + 20),
-                LineTo(self.gap_mm - 15, -6),
-                LineTo(5, -6),
+                Start(5, -self.drop_mm + 18),
+                LineTo(self.gap_mm - 39, -self.drop_mm + 18),
+                LineTo(self.gap_mm - 24, -9),
+                LineTo(5, -9),
                 Close(name="Wall contact"),
             ])
         plate = outline.extrude(thickness, dir=Direction.BOTH)
@@ -83,13 +83,30 @@ class BathroomShelfWallWedge:
         return plate - slot.extrude(thickness + 2, dir=Direction.BOTH)
 
 
+@component
+class BathroomShelfGuideReference:
+    """Simplified guide screw envelope; not an actual fastener specification."""
+
+    bracket_width_mm = 18
+    pilot_diameter_mm = 2.8
+
+    def build(self):
+        # Origin is A's outer face. The core fits the pilot and the
+        # smooth guide section passes through B with radial clearance.
+        guide_length = self.bracket_width_mm / 3 + 0.3
+        core = Cylinder(d=self.pilot_diameter_mm, h=8, axis=Axis.Y).at(y=-4)
+        guide = Cylinder(d=4, h=guide_length, axis=Axis.Y).at(y=guide_length / 2)
+        head = Cylinder(d=8, h=2, axis=Axis.Y).at(y=guide_length + 1)
+        return core + guide + head
+
+
 @assembly
 class BathroomShelfAdjustable:
     """Two fixed cabinet plates, two moving wall plates and one tray."""
 
     gap_mm = 100
     overlap_mm = 20
-    drop_mm = 100
+    drop_mm = 120
     bracket_width_mm = 18
     clearance_mm = 1
     pilot_diameter_mm = 2.8
@@ -130,6 +147,16 @@ class BathroomShelfAdjustable:
         horizontal = -self.travel_mm * SLIDE_RATIO
         moving.at(x=horizontal, y=-self.bracket_spacing_mm / 2 + lateral, z=-self.travel_mm)
         right.at(x=horizontal, y=self.bracket_spacing_mm / 2 + lateral, z=-self.travel_mm)
+
+        # Reference screw envelopes remain fixed to A at both travel limits.
+        for side, station in (("Left", -self.bracket_spacing_mm / 2),
+                              ("Right", self.bracket_spacing_mm / 2)):
+            for index, (x, z) in enumerate(guide_stations(self.gap_mm)):
+                BathroomShelfGuideReference.instance(
+                    name=f"Guide {side} {index + 1}",
+                    bracket_width_mm=self.bracket_width_mm,
+                    pilot_diameter_mm=self.pilot_diameter_mm,
+                ).at(x=x, y=station + self.bracket_width_mm / 3, z=z)
 
         # Shorten the tray on its wall side by 5 mm so it clears the
         # narrowest gap. Preserve the 20 mm cabinet overlap.

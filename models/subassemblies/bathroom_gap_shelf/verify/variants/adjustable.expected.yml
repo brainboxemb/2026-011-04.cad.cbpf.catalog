@@ -12,9 +12,9 @@ assembly:
         "y": [0, 1, 0]
         z: [0, 0, 1]
       closed: true
-      minimum: [15,-71,-100]
+      minimum: [8,-71,-120]
       maximum: [100,-59,0]
-      volume_mm3: 77766.01417916
+      volume_mm3: 105606.01417916
     - label: "Cabinet Plate A Right"
       definition: "BathroomShelfCabinetWedge"
       frame:
@@ -23,9 +23,9 @@ assembly:
         "y": [0, 1, 0]
         z: [0, 0, 1]
       closed: true
-      minimum: [15,59,-100]
+      minimum: [8,59,-120]
       maximum: [100,71,0]
-      volume_mm3: 77766.01417916
+      volume_mm3: 105606.01417916
     - label: "Wall Plate B Left"
       definition: "BathroomShelfWallWedge"
       frame:
@@ -34,9 +34,9 @@ assembly:
         "y": [0, 1, 0]
         z: [0, 0, 1]
       closed: true
-      minimum: [0,-59,-100]
-      maximum: [80,-53,-26]
-      volume_mm3: 29426.04019666
+      minimum: [0,-59,-122]
+      maximum: [71,-53,-29]
+      volume_mm3: 33389.40671504
     - label: "Wall Plate B Right"
       definition: "BathroomShelfWallWedge"
       frame:
@@ -45,9 +45,53 @@ assembly:
         "y": [0, 1, 0]
         z: [0, 0, 1]
       closed: true
-      minimum: [0,71,-100]
-      maximum: [80,77,-26]
-      volume_mm3: 29426.04019666
+      minimum: [0,71,-122]
+      maximum: [71,77,-29]
+      volume_mm3: 33389.40671504
+    - label: "Guide Left 1"
+      definition: "BathroomShelfGuideReference"
+      frame:
+        origin: [42,-59,-84]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [38,-67,-88]
+      maximum: [46,-50.7,-80]
+      volume_mm3: 228.95927259
+    - label: "Guide Left 2"
+      definition: "BathroomShelfGuideReference"
+      frame:
+        origin: [49.5,-59,-54]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [45.5,-67,-58]
+      maximum: [53.5,-50.7,-50]
+      volume_mm3: 228.95927259
+    - label: "Guide Right 1"
+      definition: "BathroomShelfGuideReference"
+      frame:
+        origin: [42,71,-84]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [38,63,-88]
+      maximum: [46,79.3,-80]
+      volume_mm3: 228.95927259
+    - label: "Guide Right 2"
+      definition: "BathroomShelfGuideReference"
+      frame:
+        origin: [49.5,71,-54]
+        x: [1, 0, 0]
+        "y": [0, 1, 0]
+        z: [0, 0, 1]
+      closed: true
+      minimum: [45.5,63,-58]
+      maximum: [53.5,79.3,-50]
+      volume_mm3: 228.95927259
     - label: "Shelf Board"
       definition: "BathroomShelfBoard"
       frame:
@@ -62,7 +106,7 @@ assembly:
   contacts: []
 parameters:
   gap_mm: {unit: mm, value: 100}
-  drop_mm: {unit: mm, value: 100}
+  drop_mm: {unit: mm, value: 120}
   bracket_width_mm: {unit: mm, value: 18}
   clearance_mm: {unit: mm, value: 1}
   pilot_diameter_mm: {unit: mm, value: 2.8}
@@ -82,31 +126,31 @@ edits:
     placement_changes:
       Wall Plate B Left:
         origin: [0,-56,0]
-        minimum: [5,-59,-80]
-        maximum: [85,-53,-6]
+        minimum: [5,-59,-102]
+        maximum: [76,-53,-9]
       Wall Plate B Right:
         origin: [0,74,0]
-        minimum: [5,71,-80]
-        maximum: [85,77,-6]
+        minimum: [5,71,-102]
+        maximum: [76,77,-9]
   - changes: {travel_mm: 40}
     zero_counter_issue: brainboxemb/lib.py.cad.cbpf#494
     placement_changes:
       Wall Plate B Left:
         origin: [-10,-56,-40]
-        minimum: [-5,-59,-120]
-        maximum: [75,-53,-46]
+        minimum: [-5,-59,-142]
+        maximum: [66,-53,-49]
       Wall Plate B Right:
         origin: [-10,74,-40]
-        minimum: [-5,71,-120]
-        maximum: [75,77,-46]
+        minimum: [-5,71,-142]
+        maximum: [66,77,-49]
   - changes: {travel_mm: 20}
     zero_counter_issue: brainboxemb/lib.py.cad.cbpf#494
     placement_changes:
       Wall Plate B Left:
         origin: [-5,-56,-20]
-        minimum: [0,-59,-100]
-        maximum: [80,-53,-26]
+        minimum: [0,-59,-122]
+        maximum: [71,-53,-29]
       Wall Plate B Right:
         origin: [-5,74,-20]
-        minimum: [0,71,-100]
-        maximum: [80,77,-26]
+        minimum: [0,71,-122]
+        maximum: [71,77,-29]
