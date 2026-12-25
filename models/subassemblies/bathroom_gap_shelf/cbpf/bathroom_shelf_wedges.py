@@ -1,9 +1,9 @@
 """Fixed A and a rigid, two-piece sliding housing B.
 
-X increases from wall to cabinet. Guide bolts are fixed to A. Both
-moving cheeks have matching slots. Downward B travel moves it towards
-the wall, increasing the assembled width. Two short rounded dovetails, a blind stop and a trial snap detent join
-B1 and B2 without extra housing screws.
+The guide bolts stay in A. Downward B travel increases the support width.
+B1 and B2 assemble horizontally along X, with matching dovetails on the
+upper cross-wall and two short wall-side pads. All raised features grow
+from the flat print faces; the joint is separate from the inclined guide.
 """
 from cbpf import *
 import bathroom_gap_shelf as shelf
@@ -22,10 +22,15 @@ DOVETAIL_CLEARANCE_MM = 0.3
 KEY_ROOT_MM = 2.4
 KEY_TIP_MM = 4.2
 KEY_DEPTH_MM = 3
-KEY_CENTER_X_MM = 8.8
+TOP_WALL_END_MM = 28
+TOP_WALL_HEIGHT_MM = 8
+SIDE_PAD_END_MM = 15
+OUTER_CORNER_RADIUS_MM = 2
+OUTER_BEVEL_MM = 1
 KEY_RADIUS_MM = 0.35
 GROOVE_RADIUS_MM = 0.25
 KEY_END_CLEARANCE_MM = 0.3
+KEY_ENTRY_CLEARANCE_MM = 0.5
 DETENT_RADIUS_MM = 3
 DETENT_PROTRUSION_MM = 0.3
 
@@ -49,13 +54,17 @@ class BathroomShelfCabinetWedge:
         thickness = self.bracket_width_mm * 2 / 3
         with Sketch("Plate A outline", plane=Plane.XZ) as outline:
             Path2D([
-                Start(self.gap_mm - 55, -self.drop_mm),
-                Right(55),
-                Up(self.drop_mm),
-                Left(92),
-                Close(name="Sloping edge"),
+                Start(self.gap_mm - 55, -self.drop_mm, radius=2),
+                Right(55, name="Bottom"),
+                Up(self.drop_mm, radius=3, name="Cabinet contact"),
+                Left(70, name="Shelf seat"),
+                Down(15, radius=2, name="Top clearance"),
+                LineTo(self.gap_mm - 76.5, -46, radius=2),
+                Down(4, radius=1),
+                Close(radius=1, name="Sloping edge"),
             ])
         plate = outline.extrude(thickness, dir=Direction.BOTH)
+        plate = plate.chamfer(2, edges=Edges.between("Cabinet contact", "Shelf seat"))
         for index, x in enumerate(shelf.screw_stations(self.gap_mm, self.clearance_mm)):
             with Sketch(f"Tray pilot {index + 1}") as pilot:
                 Circle2D(d=self.pilot_diameter_mm).move(x=x + BOARD_SHIFT_MM)
@@ -70,9 +79,9 @@ def cut_cabinet_windows(plate, gap_mm, drop_mm, thickness):
     """Rounded openings leave a continuous rim and diagonal load paths."""
     with Sketch("Upper wall-side window", plane=Plane.XZ) as window:
         Path2D([
-            Start(gap_mm - 77, -16, radius=3),
-            LineTo(gap_mm - 51, -16),
-            LineTo(gap_mm - 65, -43, radius=3),
+            Start(gap_mm - 61, -16, radius=3),
+            LineTo(gap_mm - 45, -16),
+            LineTo(gap_mm - 63, -43, radius=3),
             Close(radius=3),
         ])
     # Start radius is specified once, at Start; Close rounds the last vertex.
@@ -109,8 +118,8 @@ def cut_cheek_windows(plate, thickness):
     with Sketch("Upper triangular window", plane=Plane.XZ) as window:
         Path2D([
             Start(15, -41, radius=2.5),
-            LineTo(38, -16),
-            LineTo(15, -16, radius=2.5),
+            LineTo(38, -21),
+            LineTo(15, -21, radius=2.5),
             Close(radius=2.5),
         ])
     return plate - window.extrude(thickness + 2, dir=Direction.BOTH)
@@ -128,69 +137,100 @@ def cut_guide_slot(plate, gap_mm, thickness):
     return plate - slot.extrude(thickness + 2, dir=Direction.BOTH)
 
 
-def add_dovetail(plate, mating_y, z, length):
-    """Rounded tip corners; shallow flanks print with the outside face down."""
+def dovetail_stations():
+    """All three keys have the same horizontal insertion direction."""
+    return ((-90, SIDE_PAD_END_MM), (-55, SIDE_PAD_END_MM),
+            (-13, TOP_WALL_END_MM))
+
+
+def add_dovetail(plate, mating_y, z, end_x):
+    """Rounded male key with shallow, self-supporting flanks."""
     root = KEY_ROOT_MM / 2
     tip = KEY_TIP_MM / 2
-    with Sketch("Male dovetail section", plane=Plane.XY, offset=z) as key:
+    start_x = 5 + KEY_ENTRY_CLEARANCE_MM
+    with Sketch("Male dovetail section", plane=Plane.YZ, offset=start_x) as key:
         Path2D([
-            Start(KEY_CENTER_X_MM - root, mating_y - JOIN_MM),
-            Right(KEY_ROOT_MM),
-            Up(JOIN_MM),
-            LineTo(KEY_CENTER_X_MM + tip, mating_y + KEY_DEPTH_MM),
-            Left(KEY_TIP_MM, radius=KEY_RADIUS_MM),
-            LineTo(KEY_CENTER_X_MM - root, mating_y, radius=KEY_RADIUS_MM),
+            Start(mating_y - JOIN_MM, z - root),
+            Right(JOIN_MM),
+            LineTo(mating_y + KEY_DEPTH_MM, z - tip),
+            Up(KEY_TIP_MM, radius=KEY_RADIUS_MM),
+            LineTo(mating_y, z + root, radius=KEY_RADIUS_MM),
+            Left(JOIN_MM),
             Close(),
         ])
-    return plate + key.extrude(length)
+    return plate + key.extrude(end_x - KEY_END_CLEARANCE_MM - start_x)
 
 
 def form_housing(plate, drop_mm, thickness, space):
-    """Raised wall, two stopped keys and a small rounded retention bump."""
+    """Continuous side wall and a real upper cross-wall, grown from B1."""
     bottom = -drop_mm + 18
     height = drop_mm - 27
     mating_y = thickness / 2 + space
+    wall_y = thickness / 2 + (space - JOIN_MM) / 2
     plate = plate + Box(WALL_BRIDGE_MM, space + JOIN_MM, height).at(
-        x=7.5, y=thickness / 2 + (space - JOIN_MM) / 2,
-        z=bottom + height / 2,
+        x=7.5, y=wall_y, z=bottom + height / 2,
     )
-    # Two segments share one assembly direction. The upper segment
-    # stops against the blind end of the cover groove.
-    plate = add_dovetail(plate, mating_y, bottom + 10, drop_mm - 80)
-    plate = add_dovetail(plate, mating_y, -42, 22)
 
-    # The low pad is outside A's swept envelope. The small snap bump
-    # is a trial feature; actual retention depends on the printed fit.
-    plate = plate + Box(13.5, space + JOIN_MM, 12).at(
-        x=16.25, y=thickness / 2 + (space - JOIN_MM) / 2, z=-90,
+    # The upper wall has its full footprint on B1. No cantilever roof.
+    plate = plate + Box(TOP_WALL_END_MM - 9.5, space + JOIN_MM,
+                        TOP_WALL_HEIGHT_MM).at(
+        x=(TOP_WALL_END_MM + 9.5) / 2, y=wall_y, z=-13,
     )
+    for z in (-90, -55):
+        plate = plate + Box(SIDE_PAD_END_MM - 9.5, space + JOIN_MM, 8).at(
+            x=(SIDE_PAD_END_MM + 9.5) / 2, y=wall_y, z=z,
+        )
+    for z, end_x in dovetail_stations():
+        plate = add_dovetail(plate, mating_y, z, end_x)
+
     return plate + Sphere(r=DETENT_RADIUS_MM).at(
-        x=19, y=mating_y - DETENT_RADIUS_MM + DETENT_PROTRUSION_MM, z=-90,
+        x=8, y=mating_y - DETENT_RADIUS_MM + DETENT_PROTRUSION_MM, z=-73,
     )
 
 
-def form_cover(plate, drop_mm, thickness):
-    """Bottom entry and a closed upper end; no separate housing screws."""
-    bottom = -drop_mm + 18
-    inner_y = -thickness / 2
+def cut_dovetail(plate, inner_y, z, end_x):
+    """Wall-side entry and a closed end in the direction of assembly."""
     root = KEY_ROOT_MM / 2 + DOVETAIL_CLEARANCE_MM
     tip = KEY_TIP_MM / 2 + DOVETAIL_CLEARANCE_MM
     depth = KEY_DEPTH_MM + DOVETAIL_CLEARANCE_MM
-    with Sketch("Blind female dovetail section", plane=Plane.XY,
-                offset=bottom - JOIN_MM) as groove:
+    with Sketch("Female dovetail section", plane=Plane.YZ, offset=4.5) as groove:
         Path2D([
-            Start(KEY_CENTER_X_MM - root, inner_y - JOIN_MM),
-            Right(2 * root),
-            Up(JOIN_MM),
-            LineTo(KEY_CENTER_X_MM + tip, inner_y + depth),
-            Left(2 * tip, radius=GROOVE_RADIUS_MM),
-            LineTo(KEY_CENTER_X_MM - root, inner_y, radius=GROOVE_RADIUS_MM),
+            Start(inner_y - JOIN_MM, z - root),
+            Right(JOIN_MM),
+            LineTo(inner_y + depth, z - tip),
+            Up(2 * tip, radius=GROOVE_RADIUS_MM),
+            LineTo(inner_y, z + root, radius=GROOVE_RADIUS_MM),
+            Left(JOIN_MM),
             Close(),
         ])
-    plate = plate - groove.extrude(-20 + KEY_END_CLEARANCE_MM - bottom + JOIN_MM)
+    return plate - groove.extrude(end_x - 4.5)
+
+
+def form_cover(plate, thickness):
+    """Three matched grooves, open towards the wall for lateral assembly."""
+    inner_y = -thickness / 2
+    for z, end_x in dovetail_stations():
+        plate = cut_dovetail(plate, inner_y, z, end_x)
     return plate - Sphere(r=DETENT_RADIUS_MM + DOVETAIL_CLEARANCE_MM).at(
-        x=19, y=inner_y - DETENT_RADIUS_MM + DETENT_PROTRUSION_MM, z=-90,
+        x=8, y=inner_y - DETENT_RADIUS_MM + DETENT_PROTRUSION_MM, z=-73,
     )
+
+
+def bevel_wall_corners(plate, drop_mm, thickness, housing):
+    """Small bevels on the external wall-contact corners only."""
+    bottom = -drop_mm + 18
+    # The cut crosses the plate and raised wall, without touching a key.
+    span = 4 * thickness + 2
+    if housing:
+        span = 8 * thickness + 4
+    with Sketch("Upper wall corner bevel", plane=Plane.XZ) as cut:
+        Path2D([Start(5, -9), Right(OUTER_BEVEL_MM),
+                LineTo(5, -9 - OUTER_BEVEL_MM), Close()])
+    plate = plate - cut.extrude(span, dir=Direction.BOTH)
+    with Sketch("Lower wall corner bevel", plane=Plane.XZ) as cut:
+        Path2D([Start(5, bottom), Right(OUTER_BEVEL_MM),
+                LineTo(5, bottom + OUTER_BEVEL_MM), Close()])
+    return plate - cut.extrude(span, dir=Direction.BOTH)
 
 
 def cheek(gap_mm, drop_mm, bracket_width_mm, *, housing):
@@ -199,7 +239,9 @@ def cheek(gap_mm, drop_mm, bracket_width_mm, *, housing):
         Path2D([
             Start(5, -drop_mm + 18),
             LineTo(gap_mm - 39, -drop_mm + 18),
-            LineTo(gap_mm - 24, -9),
+            LineTo(gap_mm - 24 - 30 / (drop_mm - 27), -11,
+                   radius=OUTER_CORNER_RADIUS_MM),
+            LineTo(gap_mm - 26, -9),
             LineTo(5, -9),
             Close(name="Wall contact"),
         ])
@@ -207,9 +249,11 @@ def cheek(gap_mm, drop_mm, bracket_width_mm, *, housing):
                            gap_mm, thickness)
     plate = cut_cheek_windows(plate, thickness)
     if housing:
-        return form_housing(plate, drop_mm, thickness,
-                            bracket_width_mm * 2 / 3 + 2 * SIDE_CLEARANCE_MM)
-    return form_cover(plate, drop_mm, thickness)
+        plate = form_housing(plate, drop_mm, thickness,
+                             bracket_width_mm * 2 / 3 + 2 * SIDE_CLEARANCE_MM)
+    else:
+        plate = form_cover(plate, thickness)
+    return bevel_wall_corners(plate, drop_mm, thickness, housing)
 
 
 @component
@@ -293,7 +337,7 @@ class BathroomShelfAdjustable:
         fixed.at(y=-self.bracket_spacing_mm / 2)
         right.at(y=self.bracket_spacing_mm / 2)
 
-        # The stopped dovetail and trial snap detent join B1 and B2.
+        # The three horizontal dovetails and trial detent join B1 and B2.
         # Both slots move together relative to A's fixed guide bolts.
         lateral = self.bracket_width_mm / 2 + SIDE_CLEARANCE_MM
         horizontal = -self.travel_mm * SLIDE_RATIO
