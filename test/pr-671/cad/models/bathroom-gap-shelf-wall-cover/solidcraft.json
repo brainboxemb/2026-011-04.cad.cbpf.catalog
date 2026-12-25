@@ -1,0 +1,192 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "drop_mm",
+        "expression": 120.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gap_mm",
+        "expression": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bracket_width_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "BathroomShelfWallCover",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Plate B outline",
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            5,
+            "((-drop_mm) + 18 mm)"
+          ],
+          [
+            "(gap_mm - 39 mm)",
+            "((-drop_mm) + 18 mm)"
+          ],
+          [
+            "(gap_mm - 24 mm)",
+            -9
+          ],
+          [
+            5,
+            -9
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(bracket_width_mm / 3)"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.5,
+        "height": "(((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))",
+        "base": [
+          0.0,
+          "(0 mm - ((((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder2"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder2"
+        ],
+        "translate": [
+          "((gap_mm - 58 mm) + 10 mm)",
+          0.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Cylinder2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.5,
+        "height": "(((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))",
+        "base": [
+          0.0,
+          "(0 mm - ((((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder5"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder5"
+        ],
+        "translate": [
+          "((gap_mm - 50.5 mm) + 10 mm)",
+          0.0,
+          -14.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Cylinder5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    }
+  ]
+}

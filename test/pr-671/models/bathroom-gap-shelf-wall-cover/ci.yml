@@ -1,0 +1,52 @@
+schema: 1
+id: bathroom-gap-shelf
+builder: forge
+process: false
+variants:
+  - id: bathroom-gap-shelf
+    source: cbpf/model.py
+    artifacts: []
+    snapshot:
+      camera: {target: [60, 0, -35], yaw: -0.75, pitch: 0.55, distance: 340, fov: 0}
+  - id: bathroom-gap-shelf-bracket
+    source: cbpf/parts/bracket.py
+    artifacts: [stl]
+    snapshot:
+      camera: {target: [49.5, 0, -50], yaw: -0.75, pitch: 0.45, distance: 215, fov: 0}
+    snapshots:
+      - name: side.png
+        camera: {target: [49.5, 0, -50], yaw: -1.57079632679, pitch: 0, distance: 200, fov: 0}
+  - id: bathroom-gap-shelf-board
+    source: cbpf/parts/board.py
+    artifacts: [stl]
+    snapshot:
+      camera: {target: [60, 0, 4], yaw: -0.75, pitch: 0.75, distance: 270, fov: 0}
+    snapshots:
+      - name: underside.png
+        camera: {target: [60, 0, -1], yaw: -0.75, pitch: -0.75, distance: 270, fov: 0}
+  - id: bathroom-gap-shelf-adjustable
+    source: cbpf/variants/adjustable.py
+    artifacts: []
+    snapshot:
+      camera: {target: [60, 0, -42], yaw: -0.75, pitch: 0.45, distance: 340, fov: 0}
+    snapshots:
+      - name: side.png
+        camera: {target: [55, 0, -65], yaw: 1.57079632679, pitch: 0, distance: 260, fov: 0}
+      - name: narrow.png
+        configuration: Narrow 95 mm
+        camera: {target: [55, 0, -65], yaw: 1.57079632679, pitch: 0, distance: 260, fov: 0}
+      - name: wide.png
+        configuration: Wide 105 mm
+        camera: {target: [55, 0, -65], yaw: 1.57079632679, pitch: 0, distance: 260, fov: 0}
+  - id: bathroom-gap-shelf-wedge-wall
+    source: cbpf/parts/wall_wedge.py
+    artifacts: [stl]
+  - id: bathroom-gap-shelf-wedge-cabinet
+    source: cbpf/parts/cabinet_wedge.py
+    artifacts: [stl]
+  - id: bathroom-gap-shelf-adjustable-board
+    source: cbpf/parts/adjustable_board.py
+    artifacts: [stl]
+  - id: bathroom-gap-shelf-wall-cover
+    source: cbpf/parts/wall_cover.py
+    artifacts: [stl]

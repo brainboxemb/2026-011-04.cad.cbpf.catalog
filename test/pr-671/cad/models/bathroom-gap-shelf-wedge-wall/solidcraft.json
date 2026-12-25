@@ -105,68 +105,70 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "Closed guide slot",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.draw.dimensioned",
-      "params": {
-        "command": "sketch.slot.center_to_center",
-        "params": {
-          "p0": [
-            "(gap_mm - 58 mm)",
-            -84
-          ],
-          "p1": [
-            "((gap_mm - 50.5 mm) + 10 mm)",
-            -14
-          ],
-          "width": 4.5,
-          "connect": false
-        },
-        "dimensions": {
-          "width": 4.5
-        },
-        "locate": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 5
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 5,
-        "direction": "symmetric",
+        "diameter": 8.0,
+        "height": "((((bracket_width_mm * 2) / 3) + 0.6 mm) + 0.5 mm)",
+        "base": [
+          0.0,
+          "(0 mm - (((((bracket_width_mm * 2) / 3) + 0.6 mm) + 0.5 mm)) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
         "operation": "new",
-        "distance": "((bracket_width_mm / 3) + 2 mm)"
+        "body_name": "Cylinder2"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder2"
+        ],
+        "translate": [
+          "((gap_mm - 58 mm) + 10 mm)",
+          "(((bracket_width_mm / 3) / 2) + (((((bracket_width_mm * 2) / 3) + 0.6 mm) - 0.5 mm) / 2))",
+          -44.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Cylinder2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.5,
+        "height": "(((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))",
+        "base": [
+          0.0,
+          "(0 mm - ((((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder5"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder5"
+        ],
+        "translate": [
+          "((gap_mm - 58 mm) + 10 mm)",
+          0.0,
+          -44.0
+        ]
       }
     },
     {
@@ -175,7 +177,85 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body2"
+          "Cylinder5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": "((((bracket_width_mm * 2) / 3) + 0.6 mm) + 0.5 mm)",
+        "base": [
+          0.0,
+          "(0 mm - (((((bracket_width_mm * 2) / 3) + 0.6 mm) + 0.5 mm)) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder8"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder8"
+        ],
+        "translate": [
+          "((gap_mm - 50.5 mm) + 10 mm)",
+          "(((bracket_width_mm / 3) / 2) + (((((bracket_width_mm * 2) / 3) + 0.6 mm) - 0.5 mm) / 2))",
+          -14.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Cylinder8"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.5,
+        "height": "(((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))",
+        "base": [
+          0.0,
+          "(0 mm - ((((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder11"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder11"
+        ],
+        "translate": [
+          "((gap_mm - 50.5 mm) + 10 mm)",
+          0.0,
+          -14.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Cylinder11"
         ],
         "keep_tools": false
       }

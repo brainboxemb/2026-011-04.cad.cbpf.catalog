@@ -294,11 +294,11 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Guide pilot 1",
+        "name": "Closed guide slot",
         "plane": {
           "origin": [
             0,
-            "(-((-((bracket_width_mm * 2) / 3)) / 2))",
+            -0.0,
             0
           ],
           "x_dir": [
@@ -316,13 +316,25 @@
       }
     },
     {
-      "command": "sketch.circle.center",
+      "command": "sketch.draw.dimensioned",
       "params": {
-        "center": [
-          "(gap_mm - 58 mm)",
-          -84
-        ],
-        "diameter": "pilot_diameter_mm"
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            "(gap_mm - 58 mm)",
+            -84
+          ],
+          "p1": [
+            "((gap_mm - 50.5 mm) + 10 mm)",
+            -14
+          ],
+          "width": 8.5,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 8.5
+        },
+        "locate": false
       }
     },
     {
@@ -330,12 +342,18 @@
       "params": {}
     },
     {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 13
+      }
+    },
+    {
       "command": "solid.extrude",
       "params": {
         "sketch": 13,
-        "direction": "positive",
+        "direction": "symmetric",
         "operation": "new",
-        "distance": 9
+        "distance": "(((bracket_width_mm * 2) / 3) + 2 mm)"
       }
     },
     {
@@ -345,64 +363,6 @@
         "target": "Body1",
         "tools": [
           "Body4"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Guide pilot 2",
-        "plane": {
-          "origin": [
-            0,
-            "(-((-((bracket_width_mm * 2) / 3)) / 2))",
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          "(gap_mm - 50.5 mm)",
-          -54
-        ],
-        "diameter": "pilot_diameter_mm"
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 16,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 9
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body5"
         ],
         "keep_tools": false
       }
@@ -485,16 +445,195 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 21,
+        "sketch": 18,
         "direction": "symmetric",
         "operation": "new",
         "distance": "(bracket_width_mm / 3)"
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": "((((bracket_width_mm * 2) / 3) + 0.6 mm) + 0.5 mm)",
+        "base": [
+          0.0,
+          "(0 mm - (((((bracket_width_mm * 2) / 3) + 0.6 mm) + 0.5 mm)) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder2"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder2"
+        ],
+        "translate": [
+          "((gap_mm - 58 mm) + 10 mm)",
+          "(((bracket_width_mm / 3) / 2) + (((((bracket_width_mm * 2) / 3) + 0.6 mm) - 0.5 mm) / 2))",
+          -44.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body5",
+        "tools": [
+          "Cylinder2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.5,
+        "height": "(((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))",
+        "base": [
+          0.0,
+          "(0 mm - ((((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder5"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder5"
+        ],
+        "translate": [
+          "((gap_mm - 58 mm) + 10 mm)",
+          0.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body5",
+        "tools": [
+          "Cylinder5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": "((((bracket_width_mm * 2) / 3) + 0.6 mm) + 0.5 mm)",
+        "base": [
+          0.0,
+          "(0 mm - (((((bracket_width_mm * 2) / 3) + 0.6 mm) + 0.5 mm)) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder8"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder8"
+        ],
+        "translate": [
+          "((gap_mm - 50.5 mm) + 10 mm)",
+          "(((bracket_width_mm / 3) / 2) + (((((bracket_width_mm * 2) / 3) + 0.6 mm) - 0.5 mm) / 2))",
+          -14.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body5",
+        "tools": [
+          "Cylinder8"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.5,
+        "height": "(((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))",
+        "base": [
+          0.0,
+          "(0 mm - ((((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder11"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder11"
+        ],
+        "translate": [
+          "((gap_mm - 50.5 mm) + 10 mm)",
+          0.0,
+          -14.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body5",
+        "tools": [
+          "Cylinder11"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "BathroomShelfWallCover",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
       "command": "sketch.create",
       "params": {
-        "name": "Closed guide slot",
+        "name": "Plate B outline (2)",
         "plane": {
           "origin": [
             0,
@@ -516,25 +655,27 @@
       }
     },
     {
-      "command": "sketch.draw.dimensioned",
+      "command": "sketch.line",
       "params": {
-        "command": "sketch.slot.center_to_center",
-        "params": {
-          "p0": [
-            "(gap_mm - 58 mm)",
-            -84
+        "points": [
+          [
+            5,
+            "((-drop_mm) + 18 mm)"
           ],
-          "p1": [
-            "((gap_mm - 50.5 mm) + 10 mm)",
-            -14
+          [
+            "(gap_mm - 39 mm)",
+            "((-drop_mm) + 18 mm)"
           ],
-          "width": 4.5,
-          "connect": false
-        },
-        "dimensions": {
-          "width": 4.5
-        },
-        "locate": false
+          [
+            "(gap_mm - 24 mm)",
+            -9
+          ],
+          [
+            5,
+            -9
+          ]
+        ],
+        "closed": true
       }
     },
     {
@@ -542,18 +683,40 @@
       "params": {}
     },
     {
-      "command": "sketch.inspect",
+      "command": "solid.extrude",
       "params": {
-        "sketch": 23
+        "sketch": 34,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "(bracket_width_mm / 3)"
       }
     },
     {
-      "command": "solid.extrude",
+      "command": "solid.cylinder",
       "params": {
-        "sketch": 23,
-        "direction": "symmetric",
+        "diameter": 4.5,
+        "height": "(((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))",
+        "base": [
+          0.0,
+          "(0 mm - ((((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
         "operation": "new",
-        "distance": "((bracket_width_mm / 3) + 2 mm)"
+        "body_name": "Cylinder2"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder2"
+        ],
+        "translate": [
+          "((gap_mm - 58 mm) + 10 mm)",
+          0.0,
+          -44.0
+        ]
       }
     },
     {
@@ -562,7 +725,46 @@
         "operation": "cut",
         "target": "Body6",
         "tools": [
-          "Body7"
+          "Cylinder2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.5,
+        "height": "(((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))",
+        "base": [
+          0.0,
+          "(0 mm - ((((bracket_width_mm / 3) * 2) + ((((bracket_width_mm * 2) / 3) + 0.6 mm) * 2))) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder5"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder5"
+        ],
+        "translate": [
+          "((gap_mm - 50.5 mm) + 10 mm)",
+          0.0,
+          -14.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body6",
+        "tools": [
+          "Cylinder5"
         ],
         "keep_tools": false
       }
@@ -584,11 +786,11 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": "pilot_diameter_mm",
-        "height": 8.0,
+        "diameter": 4.0,
+        "height": "(2 * (((bracket_width_mm * 2) / 3) + 0.3 mm))",
         "base": [
           0.0,
-          -8.0,
+          "(0 mm - ((2 * (((bracket_width_mm * 2) / 3) + 0.3 mm))) * 0.5)",
           0.0
         ],
         "axis": "Y",
@@ -599,11 +801,11 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 4.0,
-        "height": "((bracket_width_mm / 3) + 0.3 mm)",
+        "diameter": 8.0,
+        "height": 2.0,
         "base": [
           0.0,
-          "(0 mm - (((bracket_width_mm / 3) + 0.3 mm)) * 0.5)",
+          -1.0,
           0.0
         ],
         "axis": "Y",
@@ -619,7 +821,7 @@
         ],
         "translate": [
           0.0,
-          "(((bracket_width_mm / 3) + 0.3 mm) / 2)",
+          "((-(((bracket_width_mm * 2) / 3) + 0.3 mm)) - 1 mm)",
           0.0
         ]
       }
@@ -639,10 +841,10 @@
       "command": "solid.cylinder",
       "params": {
         "diameter": 8.0,
-        "height": 2.0,
+        "height": 3.0,
         "base": [
           0.0,
-          -1.0,
+          -1.5,
           0.0
         ],
         "axis": "Y",
@@ -658,7 +860,7 @@
         ],
         "translate": [
           0.0,
-          "(((bracket_width_mm / 3) + 0.3 mm) + 1 mm)",
+          "((((bracket_width_mm * 2) / 3) + 0.3 mm) + 1.5 mm)",
           0.0
         ]
       }
@@ -725,13 +927,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 37
+        "sketch": 53
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 37,
+        "sketch": 53,
         "direction": "positive",
         "operation": "new",
         "distance": "(board_thickness_mm + rim_height_mm)"
@@ -782,13 +984,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 39
+        "sketch": 55
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 39,
+        "sketch": 55,
         "direction": "positive",
         "operation": "new",
         "distance": "(-rim_height_mm)"
@@ -798,9 +1000,9 @@
       "command": "solid.combine",
       "params": {
         "operation": "cut",
-        "target": "Body8",
+        "target": "Body7",
         "tools": [
-          "Body9"
+          "Body8"
         ],
         "keep_tools": false
       }
@@ -837,7 +1039,7 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body8",
+        "target": "Body7",
         "tools": [
           "Box4"
         ],
@@ -876,7 +1078,7 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body8",
+        "target": "Body7",
         "tools": [
           "Box7"
         ],
@@ -915,7 +1117,7 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body8",
+        "target": "Body7",
         "tools": [
           "Box10"
         ],
@@ -954,7 +1156,7 @@
       "command": "solid.combine",
       "params": {
         "operation": "join",
-        "target": "Body8",
+        "target": "Body7",
         "tools": [
           "Box13"
         ],
@@ -965,7 +1167,7 @@
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body8"
+          "Body7"
         ],
         "position": [
           "(13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2))",
@@ -987,7 +1189,7 @@
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body8"
+          "Body7"
         ],
         "position": [
           "(((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm)",
@@ -1009,7 +1211,7 @@
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body8"
+          "Body7"
         ],
         "position": [
           "(13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2))",
@@ -1031,7 +1233,7 @@
       "command": "solid.hole",
       "params": {
         "targets": [
-          "Body8"
+          "Body7"
         ],
         "position": [
           "(((13 mm + ((((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2) / 2)) + (((((gap_mm - clearance_mm) - 3 mm) - 20 mm) - 8 mm) / 2)) + 8 mm)",
@@ -1070,25 +1272,31 @@
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 20
+        "occurrence": 17
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 27
+        "occurrence": 33
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 27
+        "occurrence": 43
       }
     },
     {
       "command": "occurrence.copy",
       "params": {
-        "occurrence": 27
+        "occurrence": 43
+      }
+    },
+    {
+      "command": "occurrence.copy",
+      "params": {
+        "occurrence": 43
       }
     },
     {
@@ -1133,7 +1341,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 58,
+        "occurrence": 74,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1168,7 +1376,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 20,
+        "occurrence": 17,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1182,7 +1390,7 @@
             0,
             1,
             0,
-            "(((-bracket_spacing_mm) / 2) + (bracket_width_mm / 2))"
+            "(((-bracket_spacing_mm) / 2) + (-1 * ((bracket_width_mm / 2) + 0.3 mm)))"
           ],
           [
             0,
@@ -1203,7 +1411,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 59,
+        "occurrence": 75,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1217,7 +1425,7 @@
             0,
             1,
             0,
-            "((bracket_spacing_mm / 2) + (bracket_width_mm / 2))"
+            "((bracket_spacing_mm / 2) + (-1 * ((bracket_width_mm / 2) + 0.3 mm)))"
           ],
           [
             0,
@@ -1238,7 +1446,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 27,
+        "occurrence": 33,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1246,19 +1454,19 @@
             1,
             0,
             0,
-            "(gap_mm - 58 mm)"
+            "((-travel_mm) * 0.25)"
           ],
           [
             0,
             1,
             0,
-            "(((-bracket_spacing_mm) / 2) + (bracket_width_mm / 3))"
+            "(((-bracket_spacing_mm) / 2) + (1 * ((bracket_width_mm / 2) + 0.3 mm)))"
           ],
           [
             0,
             0,
             1,
-            -84
+            "(-travel_mm)"
           ],
           [
             0,
@@ -1273,7 +1481,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 60,
+        "occurrence": 76,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1281,19 +1489,19 @@
             1,
             0,
             0,
-            "(gap_mm - 50.5 mm)"
+            "((-travel_mm) * 0.25)"
           ],
           [
             0,
             1,
             0,
-            "(((-bracket_spacing_mm) / 2) + (bracket_width_mm / 3))"
+            "((bracket_spacing_mm / 2) + (1 * ((bracket_width_mm / 2) + 0.3 mm)))"
           ],
           [
             0,
             0,
             1,
-            -54
+            "(-travel_mm)"
           ],
           [
             0,
@@ -1308,7 +1516,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 61,
+        "occurrence": 43,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1316,19 +1524,19 @@
             1,
             0,
             0,
-            "(gap_mm - 58 mm)"
+            "(((gap_mm - 58 mm) + 10 mm) + ((-travel_mm) * 0.25))"
           ],
           [
             0,
             1,
             0,
-            "((bracket_spacing_mm / 2) + (bracket_width_mm / 3))"
+            "((-bracket_spacing_mm) / 2)"
           ],
           [
             0,
             0,
             1,
-            -84
+            "(-44 mm - travel_mm)"
           ],
           [
             0,
@@ -1343,7 +1551,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 62,
+        "occurrence": 77,
         "capture": true,
         "move_grounded": true,
         "matrix": [
@@ -1351,19 +1559,19 @@
             1,
             0,
             0,
-            "(gap_mm - 50.5 mm)"
+            "(((gap_mm - 50.5 mm) + 10 mm) + ((-travel_mm) * 0.25))"
           ],
           [
             0,
             1,
             0,
-            "((bracket_spacing_mm / 2) + (bracket_width_mm / 3))"
+            "((-bracket_spacing_mm) / 2)"
           ],
           [
             0,
             0,
             1,
-            -54
+            "(-14 mm - travel_mm)"
           ],
           [
             0,
@@ -1378,7 +1586,77 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 36,
+        "occurrence": 78,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "(((gap_mm - 58 mm) + 10 mm) + ((-travel_mm) * 0.25))"
+          ],
+          [
+            0,
+            1,
+            0,
+            "(bracket_spacing_mm / 2)"
+          ],
+          [
+            0,
+            0,
+            1,
+            "(-44 mm - travel_mm)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 79,
+        "capture": true,
+        "move_grounded": true,
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            "(((gap_mm - 50.5 mm) + 10 mm) + ((-travel_mm) * 0.25))"
+          ],
+          [
+            0,
+            1,
+            0,
+            "(bracket_spacing_mm / 2)"
+          ],
+          [
+            0,
+            0,
+            1,
+            "(-14 mm - travel_mm)"
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "space": "local"
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 52,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [

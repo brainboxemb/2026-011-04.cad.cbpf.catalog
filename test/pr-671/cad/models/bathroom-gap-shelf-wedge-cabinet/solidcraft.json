@@ -213,11 +213,11 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Guide pilot 1",
+        "name": "Closed guide slot",
         "plane": {
           "origin": [
             0,
-            "(-((-((bracket_width_mm * 2) / 3)) / 2))",
+            -0.0,
             0
           ],
           "x_dir": [
@@ -235,13 +235,25 @@
       }
     },
     {
-      "command": "sketch.circle.center",
+      "command": "sketch.draw.dimensioned",
       "params": {
-        "center": [
-          "(gap_mm - 58 mm)",
-          -84
-        ],
-        "diameter": "pilot_diameter_mm"
+        "command": "sketch.slot.center_to_center",
+        "params": {
+          "p0": [
+            "(gap_mm - 58 mm)",
+            -84
+          ],
+          "p1": [
+            "((gap_mm - 50.5 mm) + 10 mm)",
+            -14
+          ],
+          "width": 8.5,
+          "connect": false
+        },
+        "dimensions": {
+          "width": 8.5
+        },
+        "locate": false
       }
     },
     {
@@ -249,12 +261,18 @@
       "params": {}
     },
     {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 11
+      }
+    },
+    {
       "command": "solid.extrude",
       "params": {
         "sketch": 11,
-        "direction": "positive",
+        "direction": "symmetric",
         "operation": "new",
-        "distance": 9
+        "distance": "(((bracket_width_mm * 2) / 3) + 2 mm)"
       }
     },
     {
@@ -264,64 +282,6 @@
         "target": "Body1",
         "tools": [
           "Body4"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Guide pilot 2",
-        "plane": {
-          "origin": [
-            0,
-            "(-((-((bracket_width_mm * 2) / 3)) / 2))",
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          "(gap_mm - 50.5 mm)",
-          -54
-        ],
-        "diameter": "pilot_diameter_mm"
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 14,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 9
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body5"
         ],
         "keep_tools": false
       }
