@@ -1,0 +1,91 @@
+status: wip
+maturity: low
+license: CC-BY-NC-SA-4.0
+purpose: [example]
+section: subassemblies
+priority: 90
+title: Bathroom Gap Shelf
+tagline: A small bathroom shelf, without drilling
+description: >
+  A small shelf for the unused space between a bathroom cabinet and the wall.
+  Two adjustable supports hold the tray in place without drilling into the furniture or wall.
+  The tray slides onto the supports, and soft pads protect the contact surfaces.
+parameters: "140 mm nominal gap; 135–145 mm adjustment; 220 × 154 mm tray; 20 mm cabinet overlap"
+source_files: [cbpf/bathroom_shelf_wedges.py]
+variants:
+  bathroom-gap-shelf-adjustable:
+    title: Adjustable shelf
+    tagline: A removable shelf that fits between the wall and cabinet
+    description: The two supports expand sideways as their outer sections slide down. Lift them to release the shelf. The 220 mm tray has a small raised rim and overlaps the cabinet by 20 mm.
+    extra_views:
+      title: Sliding housing
+      items:
+        - kind: build
+          src: side.png
+          alt: Side view of the two-piece adjustable support
+          caption: Fixed guide bolts and matching inclined slots
+        - kind: build
+          src: housing.png
+          alt: View of the joined housing from the wall side
+          caption: Open top with three vertical side keys
+        - kind: build
+          src: narrow.png
+          alt: Sliding support at 135 mm
+          caption: Raised plate B — 135 mm
+        - kind: build
+          src: wide.png
+          alt: Sliding support at 145 mm
+          caption: Lowered plate B — 145 mm
+    warning:
+      title: Prototype only
+      body: CAD checks have passed, but printed fit, grip and load capacity have not been tested. Do not use under load until these checks are complete.
+  bathroom-gap-shelf-wedge-wall:
+    title: Housing B1
+    tagline: Wall-side half of the sliding support
+    description: Print two. This part rests against the wall and carries three soft pads. The cover slides onto its dovetails to form a housing around Support A.
+    extra_views:
+      title: Side connection
+      items:
+        - kind: build
+          src: top-joint.png
+          alt: Upper side key and open top
+          caption: Upper side key connects the top region without crossing the support
+    warning:
+      title: Prototype only
+      body: Check printed fit and retention before use. Prototype only.
+  bathroom-gap-shelf-wedge-cabinet:
+    title: Support A
+    tagline: Inner support against the cabinet
+    description: Print two. Slide the top rail into the underside of the tray. Three soft pads protect the cabinet side. Two M4 bolts guide the moving housing.
+    extra_views:
+      title: Tray connection
+      items:
+        - kind: build
+          src: tray-rail.png
+          alt: Straight dovetail on the top of support A
+          caption: Conventional 45-degree dovetail with a short print land
+    warning:
+      title: Prototype only
+      body: Check rail fit and guide retention before use. Prototype only.
+  bathroom-gap-shelf-adjustable-board:
+    title: Tray
+    tagline: Flat-bottom tray with two recessed dovetails
+    description: Print one. The 220 × 154 mm tray has a 7 mm floor and a 3 mm rim. Two underside grooves accept the supports without screws. Three soft pads sit beneath the cabinet overlap.
+    extra_views:
+      title: Recessed mounting grooves
+      items:
+        - kind: build
+          src: underside.png
+          alt: Two recessed dovetail grooves opening at the wall edge
+          caption: Flat bottom with two sliding mounts and no screw holes
+  bathroom-gap-shelf-wall-cover:
+    title: Cover B2
+    tagline: Sliding dovetail cover
+    description: Print two. Slide each cover onto Housing B1 from below. Together they surround the triangular support and move as one part.
+    warning:
+      title: Prototype only
+      body: Verify clearance and retention before use.
+  bathroom-gap-shelf-guide-sleeve:
+    title: Guide sleeve
+    tagline: Print eight identical sleeves
+    description: Print eight. The sleeves fit around the M4 bolts and keep the sliding parts free when the nuts are tightened. Each sleeve is 8 mm in diameter, 6.6 mm long, with a 4.3 mm hole.
