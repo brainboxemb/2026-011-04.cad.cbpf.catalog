@@ -1,69 +1,8 @@
 # Bathroom Gap Shelf — verification specification
 
-The shelf uses two identical patterned brackets and a separate printed tray.
-The wall is X=0 and the vanity top Z=0. The nominal gap is 100 mm for the fixed version and 140 mm for the adjustable version. The first specification below covers the fixed version only.
-The brackets remain inside the gap; only the tray overlaps the vanity
-by 20 mm. Lower cabinet-side clearance is 1 mm and lower wall relief
-is 3 mm. Four direct screws join the tray to the brackets without inserts.
+A removable 220 × 154 mm tray sits on two adjustable supports in a nominal 140 mm gap. Only the tray overlaps the cabinet, by 20 mm. The independent YAML contracts cover the six public CAD targets and the three adjustment states. CAD limits are 0.01 mm and 0.1 mm³; these are not print tolerances.
 
-## Independent nominal CAD expectations
-
-- Brackets: closed solids with 99 × 18 × 100 mm envelopes, X=0–99,
-  Z=-100–0. Four 34 × 34 mm R4 openings have an 8 mm central cross,
-  a 14 mm top border and 10 mm bottom border. Two Ø2.8 × 10 mm screw
-  pilots at X=30 and 72, Y=0, start at Z=0 and retain 4 mm of material
-  below the pilot.
-- Tray: 119 × 180 mm, X=1–120. R5 external corners, 4 mm floor,
-  3 mm raised perimeter rim of width 2.5 mm. Four Ø4 mm through holes
-  with Ø7.5 mm 90° countersinks start at Z=4, at X=30 and 72, Y=±65.
-- Four underside ribs: each 3 × 111 × 5 mm below the floor, from
-  Y=-55.5 to +55.5. Centers X=12, 37.333333, 62.666667 and 88.
-  Their ends clear the bracket faces by 0.5 mm. The ribs stay within
-  the gap (X≤89.5) and do not touch the vanity overlap (X≥100).
-  The full tray envelope is X=1–120, Y=-90–90, Z=-5–7.
-- Assembly: three separate closed bodies, bracket centers at Y=±65.
-  Tray underside and bracket tops meet at Z=0. The 20 mm vanity seat
-  is flat at Z=0. No wall, vanity or fastener geometry is included.
-
-Bracket volume: subtract four rounded rectangular openings from
-(96×100 + 3×12) mm², extrude 18 mm and subtract two Ø2.8 × 10 mm
-cylinders. The nominal opening area is 34²−(4−π)×4². Tray volume:
-outer rounded rectangle (119 × 180, R5) extruded 7 mm minus the
-inner rectangle (114 × 175, R2.5) extruded 3 mm, minus four
-countersunk holes and plus four 3 × 111 × 5 mm external ribs.
-For the countersinks subtract the Ø4 cylinder below a 1.75 mm
-frustum between radii 2 and 3.75 mm. The rib attachment overlap
-inside the floor adds no external volume. CAD limits are 0.01 mm
-and 0.1 mm³; these are not print tolerances.
-
-Edit gap to 110 mm: opening width becomes 39 mm while height stays
-34 mm. Top web remains 14 mm, screw centers become X=32.5 and 79.5,
-tray width becomes 129 mm and rib pitch increases. Edit rim to 5 mm
-and rib depth to 7 mm; check the resulting separate envelopes and
-volumes and restore nominal. No change may consume the vanity seat
-or bracket seats. The valid parameter range is not yet qualified.
-
-## Physical acceptance and remaining checks
-
-- Inspect the openings, pilots, countersinks, rim, ribs and screw
-  alignment, and verify save/reopen and relevant edited states.
-  Envelope and volume alone do not prove these interfaces.
-- Confirm actual gap, vanity edge overhang, available drop and contact
-  fit. Check that the tray itself rests on the vanity without rocking.
-- Trial corrosion-resistant 3.5 × 12 mm countersunk self-tapping or
-  plastic-thread-forming screws, nominally 8 mm engagement in the
-  10 mm pilots. Confirm actual screw head and pilot fit on a sample.
-- Print both brackets flat on their XZ faces. PETG is the trial material.
-  The tray ribs require slicer assessment of bridging and supports;
-  support-free printing is not yet established. Assess layer adhesion,
-  screw retention, deflection, creep and water exposure.
-- Incrementally test the fitted shelf to 2 kg, including eccentric
-  and sustained loading. Agree numerical deflection and dwell limits
-  before acceptance; inspect slip, rotation, marks and damage.
-
-No load rating is established. Keep the owner outside permanent builds until accepted.
-
-## Adjustable housing — experimental alternative
+## Adjustable housing
 
 A slides into the tray's underside dovetail and contacts the cabinet side. Its 12 mm thickness is enclosed by two 6 mm B cheeks with 0.3 mm side clearance. Both B cheeks move together. Nominal pad projection is 1 mm per opposing face; the raw B placement is shifted +2 mm in X and its slot coordinates are shifted -2 mm in X. B1 carries a continuous wall-side bridge. Three longitudinal keys slide along Z into one top-entry groove with a closed lower end. The central top stays open to clear the original tapered A. The guide bolts retain the assembled halves. No separate housing screws are used; fixed guide bolts remain. Guide bolts are fixed to A through Ø4.5 holes at X/Z (86,-106) and (93.5,-76). Their Ø8 spacer envelopes run through identical 8.5 mm slots in B, with cap centers (84,-106) and (101.5,-36). The slots are in B, not A. The separate guide hardware uses nominal M4 × 35 mm screws, two 6.6 mm sleeves, two 1 mm washers and one locking nut per station. The 6.6 mm sleeves provide 0.3 mm inner and 0.3 mm outer axial clearance per cheek. The metal parts are simplified thread-free reference geometry.
 
@@ -84,7 +23,7 @@ X increases from wall to cabinet. Viewed with cabinet left, wall right, the slot
 
 ### Tray attachment and print layout
 
-- Two integral male rails on A engage grooves recessed into the adjustable tray. No screws, holes or pilots connect the tray to A. The fixed square-bracket variant is unchanged. The guide bolt envelopes remain solely for the sliding B mechanism.
+- Two integral male rails on A engage grooves recessed into the adjustable tray. No screws, holes or pilots connect the tray to A. The guide bolt envelopes remain solely for the sliding B mechanism.
 - Support A's rail spans X=12..134. Its symmetric dovetail has a 7 mm root, 12 mm tip and 2.5 mm high 45-degree flanks. A 0.6 mm straight tip land gives an overall height of 3.1 mm. R0.2 tip corners leave a nominal 0.4 mm flat bed-contact land on each broad print face. Inspect its first-layer adhesion in the slicer.
 - The tray has local envelope X=1..155, Y=-110..110, Z=0..10. The 220 mm length along the wall leaves the existing support centers at Y=±65. Floor 7 mm, rim 3 mm, outer R5 and rim width 2.5 mm. No underside ribs. Grooves are centered at Y=±65 and span X=1..129.5, giving assembled X=6..134.5. The 20 mm cabinet overlap stays flat. The groove matches the rail: 7.6 mm entrance, 12.6 mm maximum width at Z=2.5 and a flat roof at Z=3.4. The 0.3 mm side and top clearances are trial dimensions. The roof leaves 3.6 mm of floor material. The 12.6 mm bridge requires slicer and print verification.
 - Insert each support from the wall-side edge before installing the shelf. The closed groove end has 0.5 mm clearance to the male rail. The installed wall/cabinet contacts limit withdrawal; positive retention when removed from the gap is not established.
@@ -108,10 +47,10 @@ Relative to the qualified 100 mm baseline d034ffd, A's rounded outline grows fro
 
 ### Model names
 
-The adjustable CAD definitions are `SupportA`, `HousingB1`, `CoverB2`, `Tray`, `GuideBolt`, `GuideSleeve`, `GuideWasher`, `GuideNut` and `AdjustableShelf`. Assembly occurrences use `Support L/R`, `Housing L/R`, `Cover L/R`, `Bolt L1/L2/R1/R2`, paired sleeve and washer occurrences, and `Nut L1/L2/R1/R2` and `Tray`. The fixed definitions are `FixedBracket`, `FixedTray` and `FixedShelf`. The public catalog IDs and source entry paths are retained.
+The adjustable CAD definitions are `SupportA`, `HousingB1`, `CoverB2`, `Tray`, `GuideBolt`, `GuideSleeve`, `GuideWasher`, `GuideNut` and `AdjustableShelf`. Assembly occurrences use `Support L/R`, `Housing L/R`, `Cover L/R`, `Bolt L1/L2/R1/R2`, paired sleeve and washer occurrences, and `Nut L1/L2/R1/R2` and `Tray`. The six retained catalog IDs and source entry paths are unchanged.
 
 ### Acceptance
 
 - Verify each part has one closed body and the complete assembly has 31 named physical bodies at each travel position. Check actual joint and A-to-B interference, including the assembly insertion path; envelope and volume checks alone do not prove this.
 - Check the saved SolidCraft model for the reported hidden shelf tray. Naming it is not a visibility fix.
-- Print the three parts flat, inspect the dovetail lips and groove ends in the slicer, and check retention using the actual guide hardware. Support-free printing and 2 kg load qualification are not established.
+- Print the three parts flat, inspect the dovetail lips and groove ends in the slicer, and check retention using the actual guide hardware. Support-free printing and 2 kg load qualification are not established. The maintainer accepted the CAD prototype for publication on 2026-12-26; physical acceptance remains open.

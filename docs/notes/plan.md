@@ -16,7 +16,7 @@ reviews. Do not start a parked design without the maintainer's decision.
 
 | Area | Remaining work / restart condition |
 | --- | --- |
-| #670 Bathroom Gap Shelf | Change 0252 prototype; two patterned brackets and separate board. Verify CAD and physical fit/load before activation. |
+| #670 Bathroom Gap Shelf | Change 0252: adjustable 140 mm CAD prototype accepted for catalog publication; fixed design retired. Physical print fit, pad grip, hardware and 2 kg load testing remain open. |
 | #577 Guide Rail Square | CAD active; confirm physical fit and self-clamping behavior. |
 | #420 Simple MFT | The generated chamfer now selects four stock edges with no warning; confirm the original desktop reopen symptom is resolved. |
 | #467 BusPrint | Verify physical clamp seats, lettering and source-reference collisions; review runtime font limitation. |

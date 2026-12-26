@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Fixed-bracket CAD passed; adjustable wedge study and physical acceptance open |
+| Status | Adjustable 140 mm CAD prototype accepted for catalog publication; final cleanup verification pending; physical acceptance open |
 | Author | ChatGPT, at maintainer request, 2026-12-25 |
-| Decision | Two patterned brackets and a printed tray with direct screws |
+| Decision | Retain only the adjustable 140 mm design; supersede the fixed screw-mounted prototype |
 | Issue | [#670](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/670) |
 | Base | `b175d39c1395005dc8daaeb0f20e1f1febe922d1` |
 | Dependency | CBPF step0159, `4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f` |
@@ -166,3 +166,7 @@ Guide hardware verification correction: CI 51834223584 failed the adjustable ass
 ### Resize for the measured 140 mm gap
 
 The maintainer measured the opening at 140 mm. Baseline d034ffd passed all nine targets in CI 51834724905 (13.09 s CAD, 27.44 s pipeline). Update the adjustable default only; the fixed 100 mm variant remains unchanged. Extend A's top seat by 40 mm while keeping the 55 mm lower width and straight diagonal. Extend both B cheeks and their slot locations, both tray dovetails and the tray depth by 40 mm. Add a sixth opening to A and a second three-opening column to B using a rectangular cut pattern. The tray is 220×154 mm with 20 mm cabinet overlap; support height and spacing remain 120 and 130 mm. The three travel states now represent 135/140/145 mm with nominal pad projection. Update independent bounds, volumes, hardware placements and cameras. The unchanged hardware and pad seats still require physical testing; the longer unsupported span requires renewed load testing. No merge or activation.
+
+### Final model selection and public description — 2026-12-26
+
+The maintainer requested removal of the earlier fixed model and integration of the current adjustable design. The 140 mm candidate 5653ef2 passed all nine targets in CI 51836713393 (21.20 s CAD, 38.83 s pipeline). Remove the fixed assembly, fixed tray and fixed bracket sources, project entries, targets and verification contracts. Retain the six adjustable targets and their exact independent geometry checks. Rewrite the public introduction, features, print quantities, hardware and assembly instructions in plain English; remove superseded descriptions. Enable permanent builds of the accepted CAD prototype. Physical fit, support-free printing and the 2 kg load goal are not accepted or rated. The earlier requirements and experiments in this change record are historical; the current specification is the owner's verification.md. Run final six-target CI before normal /merge. No geometry or dependency change.
