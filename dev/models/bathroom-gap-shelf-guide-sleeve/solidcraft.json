@@ -1,0 +1,113 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length_mm",
+        "expression": 6.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "GuideSleeve",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": "length_mm",
+        "base": [
+          0.0,
+          "(0 mm - (length_mm) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.3,
+        "height": "(length_mm + 2 mm)",
+        "base": [
+          0.0,
+          "(0 mm - ((length_mm + 2 mm)) * 0.5)",
+          0.0
+        ],
+        "axis": "Y",
+        "operation": "cut",
+        "targets": [
+          "Cylinder"
+        ]
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Cylinder",
+        "name": "Sleeve"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 2,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    }
+  ]
+}

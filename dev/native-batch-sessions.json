@@ -5,32 +5,51 @@
     {
       "worker": 1,
       "variants": [
-        "star-knob-luxury"
+        "bathroom-gap-shelf-adjustable",
+        "bathroom-gap-shelf-wall-cover"
       ],
-      "estimated_seconds": 23.862,
+      "estimated_seconds": 2.0,
       "returncode": 0,
-      "python_pid": 9,
-      "elapsed_seconds": 12.517942943000008,
+      "python_pid": 10,
+      "elapsed_seconds": 8.776542833000008,
       "process_starts": [
         {
           "role": "build",
-          "pid": 11
+          "pid": 14
         }
       ]
     },
     {
       "worker": 2,
       "variants": [
-        "star-knob"
+        "bathroom-gap-shelf-adjustable-board",
+        "bathroom-gap-shelf-wedge-cabinet"
       ],
-      "estimated_seconds": 6.211,
+      "estimated_seconds": 2.0,
       "returncode": 0,
-      "python_pid": 10,
-      "elapsed_seconds": 2.892781723000013,
+      "python_pid": 12,
+      "elapsed_seconds": 5.687771194999982,
       "process_starts": [
         {
           "role": "build",
-          "pid": 12
+          "pid": 34
+        }
+      ]
+    },
+    {
+      "worker": 3,
+      "variants": [
+        "bathroom-gap-shelf-guide-sleeve",
+        "bathroom-gap-shelf-wedge-wall"
+      ],
+      "estimated_seconds": 2.0,
+      "returncode": 0,
+      "python_pid": 13,
+      "elapsed_seconds": 5.0778914530000065,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 32
         }
       ]
     }
@@ -38,8 +57,8 @@
   "process_starts": [
     {
       "role": "build",
-      "pid": 11,
-      "startup_seconds": 0.006930750999998736,
+      "pid": 14,
+      "startup_seconds": 0.008200514000009207,
       "initialization": [
         {
           "request": {
@@ -94,8 +113,64 @@
     },
     {
       "role": "build",
-      "pid": 12,
-      "startup_seconds": 0.006686223000002656,
+      "pid": 34,
+      "startup_seconds": 0.009284708999985014,
+      "initialization": [
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-06-18",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "forge-dev",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "completions": {},
+                "prompts": {
+                  "listChanged": false
+                },
+                "resources": {
+                  "listChanged": true,
+                  "subscribe": true
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+              "protocolVersion": "2025-06-18",
+              "serverInfo": {
+                "name": "solidcraft",
+                "title": "SolidCraft",
+                "version": "0.61.0"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "pid": 32,
+      "startup_seconds": 0.008954231999950935,
       "initialization": [
         {
           "request": {
@@ -151,146 +226,286 @@
   ],
   "models": [
     {
-      "source": "/workspace/models/basic/star_knob/cbpf/model.py",
-      "document_id": "ba5c0fee22a547dd2b0227b7dfae0ba0-2",
-      "elapsed_seconds": 2.799669286000011,
-      "id": "star-knob"
+      "source": "/workspace/models/subassemblies/bathroom_gap_shelf/cbpf/model.py",
+      "document_id": "92c65623923cfc332f82da6007d46bfa-2",
+      "elapsed_seconds": 7.621711234999907,
+      "id": "bathroom-gap-shelf-adjustable"
     },
     {
-      "source": "/workspace/models/basic/star_knob/cbpf/variants/luxury.py",
-      "document_id": "49031587910f50977a83e759c3ff124b-2",
-      "elapsed_seconds": 12.425825850999985,
-      "id": "star-knob-luxury"
+      "source": "/workspace/models/subassemblies/bathroom_gap_shelf/cbpf/parts/adjustable_board.py",
+      "document_id": "921d2d38941428a49f70a39ad47b8a73-2",
+      "elapsed_seconds": 2.700662274000024,
+      "id": "bathroom-gap-shelf-adjustable-board"
+    },
+    {
+      "source": "/workspace/models/subassemblies/bathroom_gap_shelf/cbpf/parts/guide_sleeve.py",
+      "document_id": "321e2ca37717f5c65a0e28657fe2a685-2",
+      "elapsed_seconds": 2.013639929999954,
+      "id": "bathroom-gap-shelf-guide-sleeve"
+    },
+    {
+      "source": "/workspace/models/subassemblies/bathroom_gap_shelf/cbpf/parts/wall_cover.py",
+      "document_id": "92c65623923cfc332f82da6007d46bfa-3",
+      "elapsed_seconds": 1.026254885999947,
+      "id": "bathroom-gap-shelf-wall-cover"
+    },
+    {
+      "source": "/workspace/models/subassemblies/bathroom_gap_shelf/cbpf/parts/cabinet_wedge.py",
+      "document_id": "921d2d38941428a49f70a39ad47b8a73-3",
+      "elapsed_seconds": 2.807855626999981,
+      "id": "bathroom-gap-shelf-wedge-cabinet"
+    },
+    {
+      "source": "/workspace/models/subassemblies/bathroom_gap_shelf/cbpf/parts/wall_wedge.py",
+      "document_id": "321e2ca37717f5c65a0e28657fe2a685-3",
+      "elapsed_seconds": 2.885939373000042,
+      "id": "bathroom-gap-shelf-wedge-wall"
     }
   ],
   "snapshot_cli_invocations": [],
   "native_snapshots": [
     {
-      "path": "/output/models/star-knob-luxury/model.png",
-      "camera": null,
-      "bytes": 86335,
-      "git_blob": "d660ed6373a5168b8806af59b751f50dd77e7f31",
-      "sha256": "33c26b267c261cdb1df614e4992e107a6460a1f61c66f0d5f4ed9ff2702a14f0",
-      "elapsed_seconds": 0.15512355100000264
-    },
-    {
-      "path": "/output/models/star-knob-luxury/side.png",
+      "path": "/output/models/bathroom-gap-shelf-adjustable/model.png",
       "camera": {
-        "distance": 100,
+        "distance": 360,
         "fov": 0,
-        "pitch": 0,
+        "pitch": 0.45,
         "target": [
+          80,
           0,
-          0,
-          17.5
-        ],
-        "yaw": 0
-      },
-      "bytes": 57167,
-      "git_blob": "451981906ef07205fa1436e2a779b236cc900cd0",
-      "sha256": "805599509279be26718899f76f3c1c5352b2e1f28eee364ed2f54286b12273a8",
-      "elapsed_seconds": 0.13655961599999955
-    },
-    {
-      "path": "/output/models/star-knob-luxury/top.png",
-      "camera": {
-        "distance": 100,
-        "fov": 0,
-        "pitch": 1.57079632679,
-        "target": [
-          0,
-          0,
-          17.5
-        ],
-        "yaw": 0
-      },
-      "bytes": 133379,
-      "git_blob": "c7d7bc77e63d8e1232acc63eb9ddcd88b2e89ee8",
-      "sha256": "f247065ad2f26b787c25e5d3abb09b0dd6bd78da710aa0cd7483e4f245cf380d",
-      "elapsed_seconds": 0.1809703039999988
-    },
-    {
-      "path": "/output/models/star-knob-luxury/underside.png",
-      "camera": {
-        "distance": 100,
-        "fov": 0,
-        "pitch": -0.65,
-        "target": [
-          0,
-          0,
-          17.5
+          -42
         ],
         "yaw": -0.75
       },
-      "bytes": 88620,
-      "git_blob": "944310a45f4dd23c0b6c3a7d3e3ad5f88ed9aa0a",
-      "sha256": "75a9190231fbcbf3e81d53e793c7c6bdd5c8bafa59f44de759b27a73c70e9d20",
-      "elapsed_seconds": 0.15656811299999163
+      "bytes": 173996,
+      "git_blob": "e56d6c9c07fc55e4f2594979977b1cb7dbe9315d",
+      "sha256": "ead02af0f20f122c948186efb55c5ec13bf4183b69d671c8b67bc18497e6455a",
+      "elapsed_seconds": 0.40465737800002444
     },
     {
-      "path": "/output/models/star-knob/model.png",
-      "camera": null,
-      "bytes": 62350,
-      "git_blob": "34b05d197473d72cb791aad77bc37410b58774cb",
-      "sha256": "0ccf6e501747feee55296d4d60595869231fb3a13cadcdb1584d563391830f71",
-      "elapsed_seconds": 0.1591969100000199
-    },
-    {
-      "path": "/output/models/star-knob/side.png",
+      "path": "/output/models/bathroom-gap-shelf-adjustable/side.png",
       "camera": {
-        "distance": 100,
+        "distance": 300,
         "fov": 0,
         "pitch": 0,
         "target": [
+          75,
           0,
-          0,
-          17.5
+          -65
         ],
-        "yaw": 0
+        "yaw": 1.57079632679
       },
-      "bytes": 42488,
-      "git_blob": "99bd1564baf49f6b7551028289b4aba19f97dd16",
-      "sha256": "762697bd06d081780e84235ca1708a94b227f28adaee17ef7a8e23c81cc4bc42",
-      "elapsed_seconds": 0.1542472989999908
+      "bytes": 38372,
+      "git_blob": "c097a41a794aa2f0f23464f201ff919af016af7e",
+      "sha256": "d1d5b55e02fcd2b25e2512d496cb0f363ff7dbe7c42351fa495378363067b9e7",
+      "elapsed_seconds": 0.21928309099996568
     },
     {
-      "path": "/output/models/star-knob/top.png",
+      "path": "/output/models/bathroom-gap-shelf-adjustable/housing.png",
       "camera": {
-        "distance": 100,
+        "distance": 290,
         "fov": 0,
-        "pitch": 1.57079632679,
+        "pitch": 0.18,
         "target": [
+          60,
           0,
-          0,
-          17.5
+          -62
         ],
-        "yaw": 0
+        "yaw": 3.0
       },
-      "bytes": 88527,
-      "git_blob": "159a6c960c32efc6dc8a66b932a7ae8a93fe6630",
-      "sha256": "074fcb16784a004b9e8bccbfaa478da4552d075d33e3c183c0ffe8a6c24c8ced",
-      "elapsed_seconds": 0.1997298869999895
+      "bytes": 120607,
+      "git_blob": "15ba5d44fef865e150f836943f264dd84654d4d6",
+      "sha256": "80e08a6ce01fe23c1f68a201460525e6b9d4157276803ae370fefb7d004c67fe",
+      "elapsed_seconds": 0.47773397800006023
     },
     {
-      "path": "/output/models/star-knob/underside.png",
+      "path": "/output/models/bathroom-gap-shelf-adjustable/narrow.png",
       "camera": {
-        "distance": 100,
+        "distance": 300,
         "fov": 0,
-        "pitch": -0.65,
+        "pitch": 0,
         "target": [
+          75,
           0,
+          -65
+        ],
+        "yaw": 1.57079632679
+      },
+      "bytes": 38522,
+      "git_blob": "98d517cb074d6e78c60496b15e3fd603ab08b67d",
+      "sha256": "4a498e8df01d9c1d6e502c0049a4fd4bb3245a2503f26581aec386b6468075f6",
+      "elapsed_seconds": 0.2332277030000114,
+      "configuration": "Narrow 135 mm",
+      "original_configuration": "Nominal",
+      "configuration_restored": true
+    },
+    {
+      "path": "/output/models/bathroom-gap-shelf-adjustable/wide.png",
+      "camera": {
+        "distance": 300,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          75,
           0,
-          17.5
+          -65
+        ],
+        "yaw": 1.57079632679
+      },
+      "bytes": 39126,
+      "git_blob": "1c6e979c9445c4de0235214342f30abff723db87",
+      "sha256": "e8f81403b168a08d09c42d624551f983eb69136694e093d4c6197554b36309ce",
+      "elapsed_seconds": 0.2343600389999665,
+      "configuration": "Wide 145 mm",
+      "original_configuration": "Nominal",
+      "configuration_restored": true
+    },
+    {
+      "path": "/output/models/bathroom-gap-shelf-wall-cover/model.png",
+      "camera": {
+        "distance": 240,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          58,
+          0,
+          -55
+        ],
+        "yaw": -1.9
+      },
+      "bytes": 54072,
+      "git_blob": "1d18a8724066cf7f06f1616de1d34b1ee47ac9bf",
+      "sha256": "aa85c2f89f8debef06d438667872664290f7ce14f6936891be3eb2f1947edac8",
+      "elapsed_seconds": 0.13214444599998387
+    },
+    {
+      "path": "/output/models/bathroom-gap-shelf-adjustable-board/model.png",
+      "camera": {
+        "distance": 300,
+        "fov": 0,
+        "pitch": 0.75,
+        "target": [
+          78,
+          0,
+          4
         ],
         "yaw": -0.75
       },
-      "bytes": 80535,
-      "git_blob": "c114d3150fedcb5597a40236b07df863b3a7c0f6",
-      "sha256": "4bf9383fd6f0a08c82d1d368086a3c3fbab820081838d704636615d7c408f0ad",
-      "elapsed_seconds": 0.232189223000006
+      "bytes": 104494,
+      "git_blob": "e69b6903847efbf662a3d252adc4302d978427b4",
+      "sha256": "98fca54995b8c75539acf57b49697030aea773033174aed03301708b25acb6b4",
+      "elapsed_seconds": 0.40807707799990567
+    },
+    {
+      "path": "/output/models/bathroom-gap-shelf-adjustable-board/underside.png",
+      "camera": {
+        "distance": 300,
+        "fov": 0,
+        "pitch": -0.75,
+        "target": [
+          78,
+          0,
+          2
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 85945,
+      "git_blob": "98354d19dfdd8bd52df58cc8d85b674066bc0e51",
+      "sha256": "14270d71e6850ab4e1affde429b8ad14b8230908f39b8419432d2cbe7fa6fd0c",
+      "elapsed_seconds": 0.4139901580000469
+    },
+    {
+      "path": "/output/models/bathroom-gap-shelf-wedge-cabinet/model.png",
+      "camera": {
+        "distance": 240,
+        "fov": 0,
+        "pitch": 0,
+        "target": [
+          74,
+          0,
+          -60
+        ],
+        "yaw": 1.57079632679
+      },
+      "bytes": 24452,
+      "git_blob": "3eeba392ef5e7f2f1924713f15a2b129b28bcd28",
+      "sha256": "20e2ec322ad767dd20cb100190db11117120c011a89689b987ac5744ada8067a",
+      "elapsed_seconds": 0.160219583000071
+    },
+    {
+      "path": "/output/models/bathroom-gap-shelf-wedge-cabinet/tray-rail.png",
+      "camera": {
+        "distance": 160,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          73,
+          0,
+          0
+        ],
+        "yaw": 0.35
+      },
+      "bytes": 104918,
+      "git_blob": "2e1a0ad87fd2b882e7ace36aa33d26228f56bf29",
+      "sha256": "456cc02170712647173e6a5bd524fbccd6ce17fa96dfc5f3b1719eda78ad53fc",
+      "elapsed_seconds": 0.5144190449999542
+    },
+    {
+      "path": "/output/models/bathroom-gap-shelf-guide-sleeve/model.png",
+      "camera": {
+        "distance": 23,
+        "fov": 0,
+        "pitch": 0.55,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "yaw": -0.75
+      },
+      "bytes": 46018,
+      "git_blob": "244658826b9d1f53e0a576d67a64cc0784d0cb8b",
+      "sha256": "27b2c348114ae5417afbef0c2ff1ae71bf58f3c7e2954efb8d080dd8ecd79259",
+      "elapsed_seconds": 0.24014382199993634
+    },
+    {
+      "path": "/output/models/bathroom-gap-shelf-wedge-wall/model.png",
+      "camera": {
+        "distance": 240,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          58,
+          6,
+          -55
+        ],
+        "yaw": 2.2
+      },
+      "bytes": 68655,
+      "git_blob": "6099d2acd3bedacf3addd9d8b8e6402d9935d84c",
+      "sha256": "65f9f69b2ea7cd3b4c4f014887d4f714e8909fc8d9d5179dd640b6f29b832b18",
+      "elapsed_seconds": 0.22296489600000768
+    },
+    {
+      "path": "/output/models/bathroom-gap-shelf-wedge-wall/top-joint.png",
+      "camera": {
+        "distance": 80,
+        "fov": 0,
+        "pitch": 0.35,
+        "target": [
+          12,
+          9,
+          -34
+        ],
+        "yaw": 2.2
+      },
+      "bytes": 106673,
+      "git_blob": "1ba7eb81664dd9ca6b95135f1efacd8d17fa2a4b",
+      "sha256": "cf06276d80afdf62cee615cf5ab89fac40a277358f7fca7c762c843a9f507f45",
+      "elapsed_seconds": 0.5746628250000185
     }
   ],
   "version_probe_invocations": 1,
-  "elapsed_seconds": 12.739934462000008,
+  "elapsed_seconds": 9.05466350200004,
   "worker_errors": []
 }

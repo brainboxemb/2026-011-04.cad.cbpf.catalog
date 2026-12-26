@@ -1,0 +1,105 @@
+{
+  "parameters": {
+    "user": {
+      "length_mm": {
+        "comment": "",
+        "display_value": 6.6,
+        "error": null,
+        "expression": "6.6",
+        "favorite": false,
+        "name": "length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2",
+          "d4"
+        ],
+        "uses": [],
+        "value": 6.6
+      }
+    },
+    "all": {
+      "length_mm": {
+        "comment": "",
+        "display_value": 6.6,
+        "error": null,
+        "expression": "6.6",
+        "favorite": false,
+        "name": "length_mm",
+        "source": "user",
+        "unit": "mm",
+        "used_by": [
+          "d2",
+          "d4"
+        ],
+        "uses": [],
+        "value": 6.6
+      },
+      "d1": {
+        "comment": "",
+        "display_value": 4.0,
+        "error": null,
+        "expression": "(8 mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Radius",
+        "name": "d1",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 4.0
+      },
+      "d2": {
+        "comment": "",
+        "display_value": 6.6,
+        "error": null,
+        "expression": "length_mm",
+        "favorite": false,
+        "feature": "Cylinder1",
+        "input": "Height",
+        "name": "d2",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "length_mm"
+        ],
+        "value": 6.6
+      },
+      "d3": {
+        "comment": "",
+        "display_value": 2.15,
+        "error": null,
+        "expression": "(4.3 mm) / 2",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Radius",
+        "name": "d3",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [],
+        "value": 2.15
+      },
+      "d4": {
+        "comment": "",
+        "display_value": 8.6,
+        "error": null,
+        "expression": "(length_mm + 2 mm)",
+        "favorite": false,
+        "feature": "Cylinder2",
+        "input": "Height",
+        "name": "d4",
+        "source": "feature",
+        "unit": "mm",
+        "used_by": [],
+        "uses": [
+          "length_mm"
+        ],
+        "value": 8.6
+      }
+    }
+  },
+  "status": "passed"
+}

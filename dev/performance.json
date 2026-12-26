@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "passed",
-  "source_sha": "b175d39c1395005dc8daaeb0f20e1f1febe922d1",
+  "source_sha": "15f3a83d85a1bfbdfe04af6db384c940d61d660b",
   "forge": {
     "repository": "brainboxemb/lib.py.cad.cbpf",
     "snapshot": "step0159",
@@ -14,232 +14,567 @@
     "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
     "version": "0.61.0"
   },
-  "elapsed_seconds": 12.739934462000008,
+  "elapsed_seconds": 9.05466350200004,
   "workers": [
     {
       "worker": 1,
       "variants": [
-        "star-knob-luxury"
+        "bathroom-gap-shelf-adjustable",
+        "bathroom-gap-shelf-wall-cover"
       ],
-      "estimated_seconds": 23.862,
+      "estimated_seconds": 2.0,
       "returncode": 0,
-      "python_pid": 9,
-      "elapsed_seconds": 12.517942943000008,
+      "python_pid": 10,
+      "elapsed_seconds": 8.776542833000008,
       "process_starts": [
         {
           "role": "build",
-          "pid": 11
+          "pid": 14
         }
       ]
     },
     {
       "worker": 2,
       "variants": [
-        "star-knob"
+        "bathroom-gap-shelf-adjustable-board",
+        "bathroom-gap-shelf-wedge-cabinet"
       ],
-      "estimated_seconds": 6.211,
+      "estimated_seconds": 2.0,
       "returncode": 0,
-      "python_pid": 10,
-      "elapsed_seconds": 2.892781723000013,
+      "python_pid": 12,
+      "elapsed_seconds": 5.687771194999982,
       "process_starts": [
         {
           "role": "build",
-          "pid": 12
+          "pid": 34
+        }
+      ]
+    },
+    {
+      "worker": 3,
+      "variants": [
+        "bathroom-gap-shelf-guide-sleeve",
+        "bathroom-gap-shelf-wedge-wall"
+      ],
+      "estimated_seconds": 2.0,
+      "returncode": 0,
+      "python_pid": 13,
+      "elapsed_seconds": 5.0778914530000065,
+      "process_starts": [
+        {
+          "role": "build",
+          "pid": 32
         }
       ]
     }
   ],
   "verification": "baseline",
   "requested_workers": 3,
-  "actual_workers": 2,
+  "actual_workers": 3,
   "scheduling_weights": {
-    "missing_variants": [],
-    "covered_variants": 2
+    "missing_variants": [
+      "bathroom-gap-shelf-adjustable",
+      "bathroom-gap-shelf-adjustable-board",
+      "bathroom-gap-shelf-guide-sleeve",
+      "bathroom-gap-shelf-wall-cover",
+      "bathroom-gap-shelf-wedge-cabinet",
+      "bathroom-gap-shelf-wedge-wall"
+    ],
+    "covered_variants": 0
   },
   "environment": {
     "logical_cpu_count": 4,
     "cpu_affinity": 4,
-    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_max": "max"
   },
   "models": [
     {
-      "id": "star-knob",
+      "id": "bathroom-gap-shelf-adjustable",
       "status": "passed",
-      "elapsed_seconds": 2.87519050100002,
+      "elapsed_seconds": 7.718183022000062,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.004338842999999315,
+          "elapsed_seconds": 0.00627353699997002,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.09272091500000101,
+          "elapsed_seconds": 0.15387859300005857,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 0.5156164130000036,
-          "failures": 0
-        },
-        "drawing_artifacts": {
-          "count": 1,
-          "elapsed_seconds": 0.7336613639999996,
+          "elapsed_seconds": 2.895301821999965,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.15482677599999306,
+          "elapsed_seconds": 1.3115865890000578,
           "failures": 0
         },
         "baseline_parameter_verification": {
           "count": 1,
-          "elapsed_seconds": 0.03357834800002024,
+          "elapsed_seconds": 0.0060443070000246735,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.0020398769999872,
+          "elapsed_seconds": 0.009246076999943398,
           "failures": 0
         },
         "snapshot": {
-          "count": 4,
-          "elapsed_seconds": 0.7456288799999982,
+          "count": 5,
+          "elapsed_seconds": 1.569603012000016,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
           "count": 2,
-          "elapsed_seconds": 0.0015709820000040509,
+          "elapsed_seconds": 0.002625968999950601,
           "failures": 0
         },
         "file.new": {
           "count": 1,
-          "elapsed_seconds": 0.0006785000000206765,
+          "elapsed_seconds": 0.0010253449999026998,
           "failures": 0
         },
         "parameters.list": {
           "count": 3,
-          "elapsed_seconds": 0.0021961809999879733,
+          "elapsed_seconds": 0.004790130999936082,
           "failures": 0
         },
         "document.inspect": {
           "count": 1,
-          "elapsed_seconds": 0.000504438999996637,
+          "elapsed_seconds": 0.0006337600000279053,
           "failures": 0
         },
         "component.list": {
-          "count": 1,
-          "elapsed_seconds": 0.000462906000024077,
+          "count": 2,
+          "elapsed_seconds": 0.003356029999963539,
           "failures": 0
         },
-        "model.faces": {
+        "assembly.mass_properties": {
           "count": 1,
-          "elapsed_seconds": 0.027688748999992185,
+          "elapsed_seconds": 0.004752612000061163,
           "failures": 0
         },
-        "view.pick": {
+        "inspect.interference": {
           "count": 1,
-          "elapsed_seconds": 0.0031905509999887727,
-          "failures": 0,
-          "items": 1
+          "elapsed_seconds": 0.8856111310000188,
+          "failures": 0
         },
         "file.export": {
           "count": 1,
-          "elapsed_seconds": 0.0019302729999992607,
+          "elapsed_seconds": 0.00910134499997639,
+          "failures": 0
+        },
+        "config.table": {
+          "count": 2,
+          "elapsed_seconds": 0.002061679999997068,
+          "failures": 0
+        },
+        "config.activate": {
+          "count": 4,
+          "elapsed_seconds": 0.019587378999972316,
           "failures": 0
         }
       }
     },
     {
-      "id": "star-knob-luxury",
+      "id": "bathroom-gap-shelf-adjustable-board",
       "status": "passed",
-      "elapsed_seconds": 12.502416834000002,
+      "elapsed_seconds": 2.847273696000002,
       "phases": {
         "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.004347225999993043,
+          "elapsed_seconds": 0.007468336000101772,
           "failures": 0
         },
         "load_model": {
           "count": 1,
-          "elapsed_seconds": 0.09379074299999957,
+          "elapsed_seconds": 0.14922163099993213,
           "failures": 0
         },
         "execute_model": {
           "count": 1,
-          "elapsed_seconds": 4.0063140550000185,
-          "failures": 0
-        },
-        "drawing_artifacts": {
-          "count": 1,
-          "elapsed_seconds": 4.424765194999992,
+          "elapsed_seconds": 0.29816289900008996,
           "failures": 0
         },
         "measure_save": {
           "count": 1,
-          "elapsed_seconds": 0.2273383840000065,
+          "elapsed_seconds": 0.2400397129999874,
           "failures": 0
         },
         "baseline_parameter_verification": {
           "count": 1,
-          "elapsed_seconds": 2.5182053310000185,
+          "elapsed_seconds": 0.00309979899998325,
           "failures": 0
         },
         "export_step": {
           "count": 1,
-          "elapsed_seconds": 0.005530543999981319,
+          "elapsed_seconds": 0.0023466860000098677,
+          "failures": 0
+        },
+        "export_stl": {
+          "count": 1,
+          "elapsed_seconds": 0.14982210400000895,
           "failures": 0
         },
         "snapshot": {
-          "count": 4,
-          "elapsed_seconds": 0.6294524620000175,
+          "count": 2,
+          "elapsed_seconds": 0.822231143999943,
           "failures": 0
         }
       },
       "direct_rpc": {
         "document.revision": {
           "count": 2,
-          "elapsed_seconds": 0.0015455629999792109,
+          "elapsed_seconds": 0.0026156349999837403,
           "failures": 0
         },
         "file.new": {
           "count": 1,
-          "elapsed_seconds": 0.0006812240000044767,
+          "elapsed_seconds": 0.0011425380000673613,
           "failures": 0
         },
         "parameters.list": {
           "count": 3,
-          "elapsed_seconds": 0.002362951999998586,
+          "elapsed_seconds": 0.003352602999939336,
           "failures": 0
         },
         "document.inspect": {
           "count": 1,
-          "elapsed_seconds": 0.0005211830000177997,
+          "elapsed_seconds": 0.0008787799999936396,
           "failures": 0
         },
         "component.list": {
           "count": 1,
-          "elapsed_seconds": 0.0004752149999944777,
+          "elapsed_seconds": 0.0008707549999371622,
           "failures": 0
-        },
-        "model.faces": {
-          "count": 1,
-          "elapsed_seconds": 2.5112409620000165,
-          "failures": 0
-        },
-        "view.pick": {
-          "count": 1,
-          "elapsed_seconds": 0.004100914000019884,
-          "failures": 0,
-          "items": 1
         },
         "file.export": {
+          "count": 2,
+          "elapsed_seconds": 0.15181861199994273,
+          "failures": 0
+        }
+      }
+    },
+    {
+      "id": "bathroom-gap-shelf-guide-sleeve",
+      "status": "passed",
+      "elapsed_seconds": 2.160316734000048,
+      "phases": {
+        "build_document_reset": {
           "count": 1,
-          "elapsed_seconds": 0.005395419999985052,
+          "elapsed_seconds": 0.00633345299991106,
+          "failures": 0
+        },
+        "load_model": {
+          "count": 1,
+          "elapsed_seconds": 0.14675285700002405,
+          "failures": 0
+        },
+        "execute_model": {
+          "count": 1,
+          "elapsed_seconds": 0.07561673600002905,
+          "failures": 0
+        },
+        "measure_save": {
+          "count": 1,
+          "elapsed_seconds": 0.21549817000004623,
+          "failures": 0
+        },
+        "baseline_parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.0025883690000227944,
+          "failures": 0
+        },
+        "export_step": {
+          "count": 1,
+          "elapsed_seconds": 0.0014912999999978638,
+          "failures": 0
+        },
+        "export_stl": {
+          "count": 1,
+          "elapsed_seconds": 0.3030123989999538,
+          "failures": 0
+        },
+        "snapshot": {
+          "count": 1,
+          "elapsed_seconds": 0.24022682700001496,
+          "failures": 0
+        }
+      },
+      "direct_rpc": {
+        "document.revision": {
+          "count": 2,
+          "elapsed_seconds": 0.00184842999999546,
+          "failures": 0
+        },
+        "file.new": {
+          "count": 1,
+          "elapsed_seconds": 0.0008799019999514712,
+          "failures": 0
+        },
+        "parameters.list": {
+          "count": 3,
+          "elapsed_seconds": 0.003311665999945035,
+          "failures": 0
+        },
+        "document.inspect": {
+          "count": 1,
+          "elapsed_seconds": 0.0008595739999464058,
+          "failures": 0
+        },
+        "component.list": {
+          "count": 1,
+          "elapsed_seconds": 0.0008549780000066676,
+          "failures": 0
+        },
+        "file.export": {
+          "count": 2,
+          "elapsed_seconds": 0.3041422800000646,
+          "failures": 0
+        }
+      }
+    },
+    {
+      "id": "bathroom-gap-shelf-wall-cover",
+      "status": "passed",
+      "elapsed_seconds": 1.0262840310000456,
+      "phases": {
+        "build_document_reset": {
+          "count": 1,
+          "elapsed_seconds": 0.025840968000011344,
+          "failures": 0
+        },
+        "load_model": {
+          "count": 1,
+          "elapsed_seconds": 0.0426693570000225,
+          "failures": 0
+        },
+        "execute_model": {
+          "count": 1,
+          "elapsed_seconds": 0.2962337960000241,
+          "failures": 0
+        },
+        "measure_save": {
+          "count": 1,
+          "elapsed_seconds": 0.19496430799995323,
+          "failures": 0
+        },
+        "baseline_parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.002380668999990121,
+          "failures": 0
+        },
+        "export_step": {
+          "count": 1,
+          "elapsed_seconds": 0.0028192420001005303,
+          "failures": 0
+        },
+        "export_stl": {
+          "count": 1,
+          "elapsed_seconds": 0.322039147000055,
+          "failures": 0
+        },
+        "snapshot": {
+          "count": 1,
+          "elapsed_seconds": 0.13220880599999418,
+          "failures": 0
+        }
+      },
+      "direct_rpc": {
+        "document.revision": {
+          "count": 2,
+          "elapsed_seconds": 0.0018430200001375852,
+          "failures": 0
+        },
+        "file.new": {
+          "count": 1,
+          "elapsed_seconds": 0.021305643999994572,
+          "failures": 0
+        },
+        "parameters.list": {
+          "count": 3,
+          "elapsed_seconds": 0.0025025069999173866,
+          "failures": 0
+        },
+        "document.inspect": {
+          "count": 1,
+          "elapsed_seconds": 0.0006031520000533419,
+          "failures": 0
+        },
+        "component.list": {
+          "count": 1,
+          "elapsed_seconds": 0.0006191720000288115,
+          "failures": 0
+        },
+        "file.export": {
+          "count": 2,
+          "elapsed_seconds": 0.32457946400006676,
+          "failures": 0
+        }
+      }
+    },
+    {
+      "id": "bathroom-gap-shelf-wedge-cabinet",
+      "status": "passed",
+      "elapsed_seconds": 2.8079104500000085,
+      "phases": {
+        "build_document_reset": {
+          "count": 1,
+          "elapsed_seconds": 0.00733495600002243,
+          "failures": 0
+        },
+        "load_model": {
+          "count": 1,
+          "elapsed_seconds": 0.05470667700001286,
+          "failures": 0
+        },
+        "execute_model": {
+          "count": 1,
+          "elapsed_seconds": 0.9540899250000621,
+          "failures": 0
+        },
+        "measure_save": {
+          "count": 1,
+          "elapsed_seconds": 0.4955064120000543,
+          "failures": 0
+        },
+        "baseline_parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.0037839230000145108,
+          "failures": 0
+        },
+        "export_step": {
+          "count": 1,
+          "elapsed_seconds": 0.004704886000013175,
+          "failures": 0
+        },
+        "export_stl": {
+          "count": 1,
+          "elapsed_seconds": 0.6018845260000489,
+          "failures": 0
+        },
+        "snapshot": {
+          "count": 2,
+          "elapsed_seconds": 0.6747935380000172,
+          "failures": 0
+        }
+      },
+      "direct_rpc": {
+        "document.revision": {
+          "count": 2,
+          "elapsed_seconds": 0.0015134269999634853,
+          "failures": 0
+        },
+        "file.new": {
+          "count": 1,
+          "elapsed_seconds": 0.0025838200000407596,
+          "failures": 0
+        },
+        "parameters.list": {
+          "count": 3,
+          "elapsed_seconds": 0.0037976099999923463,
+          "failures": 0
+        },
+        "document.inspect": {
+          "count": 1,
+          "elapsed_seconds": 0.0008609999999862339,
+          "failures": 0
+        },
+        "component.list": {
+          "count": 1,
+          "elapsed_seconds": 0.0006081279999534672,
+          "failures": 0
+        },
+        "file.export": {
+          "count": 2,
+          "elapsed_seconds": 0.60627867900007,
+          "failures": 0
+        }
+      }
+    },
+    {
+      "id": "bathroom-gap-shelf-wedge-wall",
+      "status": "passed",
+      "elapsed_seconds": 2.885973235999927,
+      "phases": {
+        "build_document_reset": {
+          "count": 1,
+          "elapsed_seconds": 0.005927808000024015,
+          "failures": 0
+        },
+        "load_model": {
+          "count": 1,
+          "elapsed_seconds": 0.07550742299997637,
+          "failures": 0
+        },
+        "execute_model": {
+          "count": 1,
+          "elapsed_seconds": 1.0305161429999998,
+          "failures": 0
+        },
+        "measure_save": {
+          "count": 1,
+          "elapsed_seconds": 0.36572087299998657,
+          "failures": 0
+        },
+        "baseline_parameter_verification": {
+          "count": 1,
+          "elapsed_seconds": 0.005924427999957516,
+          "failures": 0
+        },
+        "export_step": {
+          "count": 1,
+          "elapsed_seconds": 0.0069874260000233335,
+          "failures": 0
+        },
+        "export_stl": {
+          "count": 1,
+          "elapsed_seconds": 0.5876485900000716,
+          "failures": 0
+        },
+        "snapshot": {
+          "count": 2,
+          "elapsed_seconds": 0.797807207999881,
+          "failures": 0
+        }
+      },
+      "direct_rpc": {
+        "document.revision": {
+          "count": 2,
+          "elapsed_seconds": 0.001669764999974177,
+          "failures": 0
+        },
+        "file.new": {
+          "count": 1,
+          "elapsed_seconds": 0.001099264000004041,
+          "failures": 0
+        },
+        "parameters.list": {
+          "count": 3,
+          "elapsed_seconds": 0.005617852000000312,
+          "failures": 0
+        },
+        "document.inspect": {
+          "count": 1,
+          "elapsed_seconds": 0.0007565209999711442,
+          "failures": 0
+        },
+        "component.list": {
+          "count": 1,
+          "elapsed_seconds": 0.0007320039999285655,
+          "failures": 0
+        },
+        "file.export": {
+          "count": 2,
+          "elapsed_seconds": 0.5942033730000276,
           "failures": 0
         }
       }
