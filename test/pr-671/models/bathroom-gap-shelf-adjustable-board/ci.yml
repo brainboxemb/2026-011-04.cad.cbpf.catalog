@@ -1,31 +1,10 @@
 schema: 1
 id: bathroom-gap-shelf
 builder: forge
-process: false
+process: true
 variants:
-  - id: bathroom-gap-shelf
-    source: cbpf/model.py
-    artifacts: []
-    snapshot:
-      camera: {target: [60, 0, -35], yaw: -0.75, pitch: 0.55, distance: 340, fov: 0}
-  - id: bathroom-gap-shelf-bracket
-    source: cbpf/parts/bracket.py
-    artifacts: [stl]
-    snapshot:
-      camera: {target: [49.5, 0, -50], yaw: -0.75, pitch: 0.45, distance: 215, fov: 0}
-    snapshots:
-      - name: side.png
-        camera: {target: [49.5, 0, -50], yaw: -1.57079632679, pitch: 0, distance: 200, fov: 0}
-  - id: bathroom-gap-shelf-board
-    source: cbpf/parts/board.py
-    artifacts: [stl]
-    snapshot:
-      camera: {target: [60, 0, 4], yaw: -0.75, pitch: 0.75, distance: 270, fov: 0}
-    snapshots:
-      - name: underside.png
-        camera: {target: [60, 0, -1], yaw: -0.75, pitch: -0.75, distance: 270, fov: 0}
   - id: bathroom-gap-shelf-adjustable
-    source: cbpf/variants/adjustable.py
+    source: cbpf/model.py
     artifacts: []
     snapshot:
       camera: {target: [80, 0, -42], yaw: -0.75, pitch: 0.45, distance: 360, fov: 0}
