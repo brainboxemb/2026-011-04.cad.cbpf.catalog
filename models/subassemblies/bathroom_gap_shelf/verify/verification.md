@@ -47,7 +47,7 @@ Relative to the qualified 100 mm baseline d034ffd, A's rounded outline grows fro
 
 ### Model names
 
-The adjustable CAD definitions are `SupportA`, `HousingB1`, `CoverB2`, `Tray`, `GuideBolt`, `GuideSleeve`, `GuideWasher`, `GuideNut` and `AdjustableShelf`. Assembly occurrences use `Support L/R`, `Housing L/R`, `Cover L/R`, `Bolt L1/L2/R1/R2`, paired sleeve and washer occurrences, and `Nut L1/L2/R1/R2` and `Tray`. The six retained catalog IDs and source entry paths are unchanged.
+The adjustable CAD definitions are `SupportA`, `HousingB1`, `CoverB2`, `Tray`, `GuideBolt`, `GuideSleeve`, `GuideWasher`, `GuideNut` and `AdjustableShelf`. Assembly occurrences use `Support L/R`, `Housing L/R`, `Cover L/R`, `Bolt L1/L2/R1/R2`, paired sleeve and washer occurrences, and `Nut L1/L2/R1/R2` and `Tray`. The six retained catalog IDs are unchanged. The sole assembly entry is cbpf/model.py; its matching independent contract is verify/model.expected.yml.
 
 ### Acceptance
 
