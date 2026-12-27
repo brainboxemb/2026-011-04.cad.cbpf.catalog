@@ -260,3 +260,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0257](0257-festool-ct15-open-frame.md) | Open CT 15 frame and outer handle-rim latches |
 | [0258](0258-festool-ct15-recessed-rotary-interlock.md) | Recessed rotary CT 15 dog and interlock |
 | [0259](0259-festool-ct15-latch-study.md) | Isolated recessed rotary latch study |
+| [0260](0260-festool-ct15-vertical-t-loc.md) | Vertical Systainer-style T-Loc |

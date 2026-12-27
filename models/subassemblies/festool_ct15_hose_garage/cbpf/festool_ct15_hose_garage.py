@@ -1,8 +1,9 @@
-"""One low-profile rotary latch, shown against a simplified CT 15 rim.
+"""CT 15 retaining dog with a vertical Systainer-style rotary lock.
 
 The grey parts represent a short section of the original handle. The blue
 carrier drops into the opening from the outside edge. The orange knob
-rotates the wide lower dog; the green T-shaped paddle locks the knob.
+rotates the lower dog about Z. The green lock turns in the vertical XZ
+plane and its curved rear rib blocks the orange knob.
 The sample is not a measured model or a load-rated accessory.
 """
 from enum import Enum
@@ -18,7 +19,9 @@ RIM_WIDTH = (ct15.SURROUND_OUTER_DEPTH_MM - ct15.OPENING_DEPTH_MM) / 2
 GRIP_Y = -ct15.OPENING_DEPTH_MM / 2
 SAMPLE_WIDTH = 100
 AXIS_Y = -19.5
-LOCK_X = 32
+LOCK_X = 29
+LOCK_Y = -35
+LOCK_Z = -2.5
 FLOOR_TOP = RIM_TOP - 4
 FLOOR_BOTTOM = FLOOR_TOP - 5
 DOG_Z = -7
@@ -27,23 +30,16 @@ SHAFT_HEIGHT = FLOOR_TOP - DOG_Z - DOG_THICKNESS
 KEY_HEIGHT = 1.5
 KNOB_THICKNESS = 4
 
-# The notch follows the path of the green tongue as it rotates out.
-# The opening is intentionally asymmetric because the lock opens one way.
-KNOB_NOTCH = [
-    (8.521, 2.927), (8.627, 3.644), (8.821, 3.858),
-    (10, 4.4), (17, 4.4), (17, -18.303), (16.994, -18.299),
-    (15.28, -16.747), (13.701, -15.006), (12.324, -13.148),
-    (11.134, -11.164), (10.144, -9.074), (9.352, -6.861),
-    (8.79, -4.616), (8.452, -2.306), (8.341, -0.005),
-]
-
-# Broad paddle and short locking tongue, not a miniature slide switch.
-LOCK_PROFILE = [
-    (-23, -3.5), (-22, -4), (-6, -4), (-5, -10),
-    (-1, -13), (9, -13), (13, -9), (13, 9),
-    (9, 13), (-1, 13), (-5, 10), (-6, 4),
-    (-22, 4), (-23, 3.5),
-]
+# The two controls have perpendicular axes.
+# The orange disk rotates around Z. The T-Loc front faces -Y, and its
+# curved rear rib rotates around Y into the disk's edge recess.
+LOCK_FACE_THICKNESS = 4
+LOCK_HUB_DEPTH = 2
+LOCK_RIB_DEPTH = 12
+LOCK_RIB_RADIUS = 17
+LOCK_RIB_START = (-13.9255847529, 9.75079941796)
+LOCK_RIB_SWEEP = 12
+LOCK_RIB_WIDTH = 5
 
 
 class ClampPosition(Enum):
@@ -89,13 +85,23 @@ class LatchCarrier:
         flange = Box(68, 16.5, 4, anchor=Anchor.BOTTOM).move(
             x=14, y=5.75, z=RIM_TOP,
         )
-        carrier = ledge + wall + flange
-        for x, diameter in ((0, 10.4), (LOCK_X, 4)):
-            bore = Cylinder(d=diameter, h=7, anchor=Anchor.BOTTOM).move(
-                x=x, y=AXIS_Y, z=FLOOR_BOTTOM - 1,
-            )
-            carrier = carrier - bore
-        return carrier
+        # Open the ledge where the rear locking rib passes down through it.
+        slot = Box(15, 7, 7, anchor=Anchor.BOTTOM).move(
+            x=16.5, y=-24.5, z=FLOOR_BOTTOM - 1,
+        )
+        ledge = ledge - slot
+        # The vertical lock turns on a horizontal shoulder screw.
+        bearing = Box(12, 8, 13.9, anchor=Anchor.BOTTOM).move(
+            x=LOCK_X, y=-29, z=-7.5,
+        )
+        carrier = ledge + wall + flange + bearing
+        dog_bore = Cylinder(d=10.4, h=7, anchor=Anchor.BOTTOM).move(
+            y=AXIS_Y, z=FLOOR_BOTTOM - 1,
+        )
+        lock_bore = Cylinder(d=4.2, h=10, axis=Axis.Y).move(
+            x=LOCK_X, y=-29, z=LOCK_Z,
+        )
+        return carrier - dog_bore - lock_bore
 
 
 @component
@@ -125,7 +131,10 @@ class DogControl:
 
     def build(self):
         knob = Cylinder(d=30, h=KNOB_THICKNESS, anchor=Anchor.BOTTOM)
-        notch = Polygon2D(KNOB_NOTCH).extrude(6).move(z=-1)
+        # The rear rib of the upright T-Loc drops into this edge recess.
+        notch = Box(9, 16, 6, anchor=Anchor.BOTTOM).move(
+            x=13.5, y=-10.5, z=-1,
+        )
         keyway = Box(7.2, 7.2, 2.5, anchor=Anchor.BOTTOM).move(z=-1)
         through = Cylinder(d=4.2, h=6, anchor=Anchor.BOTTOM).move(z=-1)
         head_seat = Cylinder(d=8, h=2.5, anchor=Anchor.BOTTOM).move(z=2.5)
@@ -134,13 +143,40 @@ class DogControl:
 
 @component
 class RotaryTLock:
-    """Wide green paddle with a tongue that blocks the orange knob."""
+    """Rounded Systainer-style front, central hub and rear curved rib.
+
+    The front is built in local XY; the installed face is vertical.
+    Positive local Z points toward the person operating the lock.
+    """
 
     def build(self):
-        lock = Polygon2D(LOCK_PROFILE).extrude(KNOB_THICKNESS)
-        shoulder_bore = Cylinder(d=5.2, h=6, anchor=Anchor.BOTTOM).move(z=-1)
+        # Wide rounded upper edge, sloping shoulders and rounded lower lobe.
+        # This is an independently dimensioned, scaled shape inspired by the
+        # supplied T-Loc photos, not a dimensionally interchangeable spare.
+        outline = Path2D([
+            Start(-18, 13, radius=3),
+            LineTo(18, 13),
+            LineTo(18, 1, radius=3),
+            LineTo(8, -7, radius=3),
+            LineTo(6, -14, radius=2),
+            LineTo(-6, -14, radius=3),
+            LineTo(-8, -7, radius=3),
+            LineTo(-18, 1, radius=2),
+            Close(radius=3),
+        ])
+        front = outline.extrude(LOCK_FACE_THICKNESS)
+        hub = Cylinder(d=10, h=LOCK_HUB_DEPTH, anchor=Anchor.TOP)
+        # A curved raised rib on the back of the lock enters the disk notch.
+        # Its axis is the same as the central hub, so it leaves the recess
+        # by moving downward when the front is turned a quarter turn.
+        rib = SlotArcCenter2D(
+            (0, 0), LOCK_RIB_START, LOCK_RIB_WIDTH,
+            sweep=LOCK_RIB_SWEEP,
+        ).extrude(-LOCK_RIB_DEPTH)
+        lock = front + hub + rib
+        shoulder_bore = Cylinder(d=5.2, h=8, anchor=Anchor.BOTTOM).move(z=-3)
         head_seat = Cylinder(d=9, h=2.8, anchor=Anchor.BOTTOM).move(z=2.2)
-        return (lock - shoulder_bore) - head_seat
+        return lock - shoulder_bore - head_seat
 
 
 @component
@@ -158,9 +194,9 @@ class LockFastener:
     """Shoulder screw envelope, allowing the green paddle to rotate."""
 
     def build(self):
-        shaft = Cylinder(d=4, h=5, anchor=Anchor.BOTTOM)
-        shoulder = Cylinder(d=5, h=2.2, anchor=Anchor.BOTTOM).move(z=5)
-        head = Cylinder(d=8.6, h=1.6, anchor=Anchor.BOTTOM).move(z=7.2)
+        shaft = Cylinder(d=4, h=8, anchor=Anchor.BOTTOM).move(z=-10)
+        shoulder = Cylinder(d=5, h=4.2, anchor=Anchor.BOTTOM).move(z=-2)
+        head = Cylinder(d=8.6, h=1.6, anchor=Anchor.BOTTOM).move(z=2.2)
         return shaft + shoulder + head
 
 
@@ -182,11 +218,13 @@ class CT15LatchStudy:
         LatchCarrier.with_appearance("#3384B5")(name="Recessed carrier")
         dog_angle = 90 if self.position == ClampPosition.RELEASED else 0
         lock_angle = 0 if self.position == ClampPosition.LOCKED else 90
-        # The exploded view separates the parts vertically, without changing
-        # their horizontal alignment or confusing the opening sequence.
+        # Separate the parts along their axes for the exploded view.
         dog_drop = 20 if self.exploded else 0
         control_lift = 12 if self.exploded else 0
         screw_lift = 24 if self.exploded else 0
+        lock_lift = 28 if self.exploded else 0
+        lock_pull = 16 if self.exploded else 0
+        lock_screw_pull = 32 if self.exploded else 0
         LowerRotaryDog.with_appearance("#F3A536")(
             name="Lower rotating tongue",
         ).at(y=AXIS_Y, z=DOG_Z - dog_drop, rotation=(0, 0, dog_angle))
@@ -195,12 +233,13 @@ class CT15LatchStudy:
         ).at(y=AXIS_Y, z=FLOOR_TOP + control_lift,
              rotation=(0, 0, dog_angle))
         RotaryTLock.with_appearance("#65CB25")(
-            name="Green T-lock",
-        ).at(x=LOCK_X, y=AXIS_Y, z=FLOOR_TOP + control_lift,
-             rotation=(0, 0, lock_angle))
+            name="Vertical green T-Loc",
+        ).at(x=LOCK_X, y=LOCK_Y - lock_pull, z=LOCK_Z + lock_lift,
+             rotation=(90, -lock_angle, 0))
         DogFastener.with_appearance("#BCC2C7")(
             name="Knob screw",
         ).at(y=AXIS_Y, z=FLOOR_TOP - 4.5 + screw_lift)
         LockFastener.with_appearance("#BCC2C7")(
             name="Lock shoulder screw",
-        ).at(x=LOCK_X, y=AXIS_Y, z=FLOOR_BOTTOM + screw_lift)
+        ).at(x=LOCK_X, y=LOCK_Y - lock_screw_pull, z=LOCK_Z + lock_lift,
+             rotation=(90, 0, 0))

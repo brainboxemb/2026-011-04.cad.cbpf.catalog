@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Design review; native build pending |
+| Status | CAD passed; rejected by owner; superseded by Change 0260 |
 | Decision | Owner rejected the previous mechanism as incomprehensible |
 | Issue | [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) |
 | Base | `c5968f63192a70eb36a7d9dc79a6939f16a97083` |
@@ -26,3 +26,5 @@ The model-local verification specification records independent dimensions, volum
 ## Open work
 
 Actual rim and grip measurements, real underside access, positive retention of the green paddle, end stops, preload, and validated hardware remain open. No print or load qualification. Do not merge as a finished accessory.
+
+The owner requested a recognisable Systainer lock shape and vertical rotation rather than the horizontal paddle. See [Change 0260](0260-festool-ct15-vertical-t-loc.md). The earlier study passed five native CAD targets in CI 52141238619.
