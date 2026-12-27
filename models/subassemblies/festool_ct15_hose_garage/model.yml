@@ -3,130 +3,93 @@ maturity: low
 license: CC-BY-NC-SA-4.0
 purpose: [example]
 section: subassemblies
-title: Festool CT 15 — Hose Garage Mount
-tagline: Recessed quarter-turn dogs with independent rotary interlocks
+title: Festool CT 15 — Rotary Latch Study
+tagline: One recessed outer-rim latch, shown in its operating positions
 description: >
-  A narrow frame sits over the CT 15 housing. Two orange dogs turn under
-  the outer edges of the handle openings. Separate green rotary interlocks
-  secure the dog actuators. Both controls sit flush with the frame, leaving
-  the middle grip free. Open the green lock before turning the orange control.
-parameters: "415 × 290 mm frame; 90 degree dog and interlock rotation"
+  A short section of the CT 15 handle shows how the latch works.
+  The orange knob turns a broad tongue beneath the outside rim.
+  The green rotary T-lock secures the orange knob. Both controls
+  sit down inside the handle opening, level with the raised rim.
+  The middle grip remains free. The full mounting frame is not shown
+  while the mechanism is being reviewed.
+parameters: "30 mm orange knob; 40 mm lower tongue; 36 × 26 mm green paddle"
 source_files: [cbpf/festool_ct15_hose_garage.py]
 warning:
-  title: Design concept
+  title: Design study
   body: >
-    The dimensions are photo estimates. Axial retention, spring detents,
-    actual rim contact, clamping preload and strength are not verified.
+    The handle section is simplified and dimensions are not physically
+    verified. Detent, end stops, preload, actual fit and strength remain open.
     Do not lift the vacuum using this mount.
 variants:
   festool-ct15-hose-garage:
-    title: Locked
-    description: Both green tongues enter the orange actuator notches; the lower dogs extend under the outer rim.
+    title: "1. Locked"
+    description: The orange tongue reaches below the outer rim. The green T-lock enters the orange knob notch.
     extra_views:
-      title: Geometry and operation
+      title: Operating mechanism
       items:
         - kind: build
           src: top.png
           alt: Top view
-          caption: Recessed controls and open frame
+          caption: Orange knob and green T-lock in the recess
         - kind: build
           src: underside.png
           alt: Underside view
-          caption: Lower retaining dogs
+          caption: Lower retaining tongue and outer rim
         - kind: build
-          src: latch.png
-          alt: Upper controls close-up
-          caption: Orange actuator and separate green rotary interlock
-        - kind: build
-          src: latch-under.png
-          alt: Lower dog close-up
-          caption: Retaining tongue and shaft
+          src: side.png
+          alt: Side view
+          caption: Control height relative to the handle rim
   festool-ct15-hose-garage-unlocked:
-    title: Interlock open, dog engaged
-    description: The green locks are turned away; the lower dogs remain under the rim.
+    title: "2. T-lock open"
+    description: The green paddle is turned away. The orange tongue still sits under the rim.
     extra_views:
-      title: Geometry and operation
+      title: Operating mechanism
       items:
         - kind: build
           src: top.png
           alt: Top view
-          caption: Recessed controls and open frame
+          caption: Orange knob and green T-lock in the recess
         - kind: build
           src: underside.png
           alt: Underside view
-          caption: Lower retaining dogs
+          caption: Lower retaining tongue and outer rim
         - kind: build
-          src: latch.png
-          alt: Upper controls close-up
-          caption: Orange actuator and separate green rotary interlock
-        - kind: build
-          src: latch-under.png
-          alt: Lower dog close-up
-          caption: Retaining tongue and shaft
+          src: side.png
+          alt: Side view
+          caption: Control height relative to the handle rim
   festool-ct15-hose-garage-released:
-    title: Released
-    description: Both dogs have turned 90 degrees to clear the rim for removal.
+    title: "3. Released"
+    description: The orange tongue is turned 90 degrees and clears the rim.
     extra_views:
-      title: Geometry and operation
+      title: Operating mechanism
       items:
         - kind: build
           src: top.png
           alt: Top view
-          caption: Recessed controls and open frame
+          caption: Orange knob and green T-lock in the recess
         - kind: build
           src: underside.png
           alt: Underside view
-          caption: Lower retaining dogs
+          caption: Lower retaining tongue and outer rim
         - kind: build
-          src: latch.png
-          alt: Upper controls close-up
-          caption: Orange actuator and separate green rotary interlock
-        - kind: build
-          src: latch-under.png
-          alt: Lower dog close-up
-          caption: Retaining tongue and shaft
+          src: side.png
+          alt: Side view
+          caption: Control height relative to the handle rim
   festool-ct15-hose-garage-mechanism:
-    title: Mechanism without vacuum
-    description: The vacuum is hidden so the lower dogs, shafts and upper controls are visible.
+    title: "4. Exploded view"
+    description: The upper controls, carrier, lower tongue and fasteners are separated vertically.
     extra_views:
-      title: Geometry and operation
+      title: Operating mechanism
       items:
         - kind: build
           src: top.png
           alt: Top view
-          caption: Recessed controls and open frame
+          caption: Orange knob and green T-lock in the recess
         - kind: build
           src: underside.png
           alt: Underside view
-          caption: Lower retaining dogs
+          caption: Lower retaining tongue and outer rim
         - kind: build
-          src: latch.png
-          alt: Upper controls close-up
-          caption: Orange actuator and separate green rotary interlock
-        - kind: build
-          src: latch-under.png
-          alt: Lower dog close-up
-          caption: Retaining tongue and shaft
-  festool-ct15-hose-garage-plate:
-    title: Open frame
-    description: The perimeter frame has two shallow recesses and no crossbar over the middle grip.
-    extra_views:
-      title: Geometry and operation
-      items:
-        - kind: build
-          src: top.png
-          alt: Top view
-          caption: Recessed controls and open frame
-        - kind: build
-          src: underside.png
-          alt: Underside view
-          caption: Lower retaining dogs
-  festool-ct15-hose-garage-hook:
-    title: Lower rotary dog
-    description: A broad rounded tongue with a vertical shaft and square actuator key.
-  festool-ct15-hose-garage-actuator:
-    title: Dog actuator
-    description: A flat keyed control with an open notch for the green interlock.
-  festool-ct15-hose-garage-interlock:
-    title: Rotary interlock
-    description: A separate rotating paddle with a tongue and provision for a future detent.
+          src: side.png
+          alt: Side view
+          caption: Control height relative to the handle rim

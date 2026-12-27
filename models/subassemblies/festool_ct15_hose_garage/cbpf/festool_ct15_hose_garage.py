@@ -1,8 +1,9 @@
-"""Low-profile CT 15 rotary dog with separate recessed rotary interlock.
+"""One low-profile rotary latch, shown against a simplified CT 15 rim.
 
-The dog turns under the outer handle rim. A second rotary paddle enters
-a notch in its actuator. Neither mechanism touches the central grip.
-All dimensions are trial estimates, not measurements of the vacuum.
+The grey parts represent a short section of the original handle. The blue
+carrier drops into the opening from the outside edge. The orange knob
+rotates the wide lower dog; the green T-shaped paddle locks the knob.
+The sample is not a measured model or a load-rated accessory.
 """
 from enum import Enum
 
@@ -10,97 +11,38 @@ from cbpf import *
 import festool_ct15 as ct15
 
 
-FRAME_WIDTH_MM = ct15.FRAME_WIDTH_MM + 10
-FRAME_DEPTH_MM = 290
-FRAME_RADIUS_MM = 15
-FRAME_THICKNESS_MM = 8
-OPEN_WIDTH_MM = 365
-OPEN_DEPTH_MM = 250
-OPEN_RADIUS_MM = 12
-FRAME_BOTTOM_Z_MM = 40
-FRAME_TOP_Z_MM = FRAME_BOTTOM_Z_MM + FRAME_THICKNESS_MM
-PAD_HEIGHT_MM = FRAME_BOTTOM_Z_MM - ct15.FRAME_HEIGHT_MM
-PAD_WIDTH_MM = 24
-PAD_LENGTH_MM = 60
-PAD_X_MM = 190
-PAD_Y_MM = 75
-SIDE_CLEARANCE_MM = 1
-LIP_THICKNESS_MM = 4
-LIP_DROP_MM = 20
-LIP_X_MM = ct15.FRAME_WIDTH_MM / 2 + SIDE_CLEARANCE_MM + LIP_THICKNESS_MM / 2
-CORD_CHANNEL_RADIUS_MM = 5
+# Local Y=0 is the inner edge of the outer rim; +Y is outwards.
+# Local Z=0 is the underside of the lid.
+RIM_TOP = ct15.PANEL_TOP_MM + ct15.SURROUND_HEIGHT_MM
+RIM_WIDTH = (ct15.SURROUND_OUTER_DEPTH_MM - ct15.OPENING_DEPTH_MM) / 2
+GRIP_Y = -ct15.OPENING_DEPTH_MM / 2
+SAMPLE_WIDTH = 100
+AXIS_Y = -19.5
+LOCK_X = 32
+FLOOR_TOP = RIM_TOP - 4
+FLOOR_BOTTOM = FLOOR_TOP - 5
+DOG_Z = -7
+DOG_THICKNESS = 6
+SHAFT_HEIGHT = FLOOR_TOP - DOG_Z - DOG_THICKNESS
+KEY_HEIGHT = 1.5
+KNOB_THICKNESS = 4
 
-# Local +Y points outward, toward the edge of the handle opening.
-# Offset the stations so the original green lid latch and cord remain clear.
-REAR_X_MM = -6
-FRONT_X_MM = -108
-STATION_Y_MM = 41
-ARM_WIDTH_MM = 64
-ARM_END_Y_MM = 21
-ARM_START_Y_MM = OPEN_DEPTH_MM / 2
-ARM_LENGTH_MM = ARM_START_Y_MM - ARM_END_Y_MM
-POCKET_WIDTH_MM = 49
-POCKET_DEPTH_MM = 46
-POCKET_X_MM = 6.5
-POCKET_Y_MM = 6
-POCKET_FLOOR_MM = 4
-CONTROL_THICKNESS_MM = FRAME_THICKNESS_MM - POCKET_FLOOR_MM
-CONTROL_Z_MM = FRAME_BOTTOM_Z_MM + POCKET_FLOOR_MM
-
-DOG_WIDTH_MM = 14
-DOG_LENGTH_MM = 32
-DOG_RADIUS_MM = 5
-DOG_OFFSET_MM = 10
-DOG_THICKNESS_MM = 6
-DOG_BOTTOM_Z_MM = 20.5
-DOG_SHAFT_DIAMETER_MM = 8
-DOG_BORE_MM = 8.4
-DOG_KEY_MM = 6
-DOG_KEY_CLEARANCE_MM = 6.2
-DOG_SHAFT_HEIGHT_MM = CONTROL_Z_MM - DOG_BOTTOM_Z_MM - DOG_THICKNESS_MM
-
-LOCK_X_MM = 12
-LOCK_Y_MM = 20
-LOCK_SHAFT_DIAMETER_MM = 5
-LOCK_BORE_MM = 5.4
-DETENT_X_MM = 5
-DETENT_Y_MM = 1
-DETENT_BORE_MM = 2.5
-DETENT_SEAT_DIAMETER_MM = 2.8
-DETENT_SEAT_DEPTH_MM = 0.8
-
-# In the closed position the notch is open toward +Y and +X.
-# The separate lock tongue enters that notch; it leaves via +X when opened.
-ACTUATOR_PROFILE = [
-    (-15, -3),
-    (-13, -5),
-    (-5, -5),
-    (-5, -11),
-    (-3, -13),
-    (3, -13),
-    (5, -11),
-    (5, -5),
-    (13, -5),
-    (15, -3),
-    (15, 1.5),
-    (8.5, 1.5),
-    (8.5, 5),
-    (-13, 5),
-    (-15, 3),
+# The notch follows the path of the green tongue as it rotates out.
+# The opening is intentionally asymmetric because the lock opens one way.
+KNOB_NOTCH = [
+    (8.521, 2.927), (8.627, 3.644), (8.821, 3.858),
+    (10, 4.4), (17, 4.4), (17, -18.303), (16.994, -18.299),
+    (15.28, -16.747), (13.701, -15.006), (12.324, -13.148),
+    (11.134, -11.164), (10.144, -9.074), (9.352, -6.861),
+    (8.79, -4.616), (8.452, -2.306), (8.341, -0.005),
 ]
+
+# Broad paddle and short locking tongue, not a miniature slide switch.
 LOCK_PROFILE = [
-    (-3, -17.3),
-    (-2.5, -17.8),
-    (2.5, -17.8),
-    (3, -17.3),
-    (3, -2),
-    (7, 0),
-    (7, 3),
-    (5, 5),
-    (-5, 5),
-    (-7, 3),
-    (-7, 0),
-    (-3, -2),
+    (-23, -3.5), (-22, -4), (-6, -4), (-5, -10),
+    (-1, -13), (9, -13), (13, -9), (13, 9),
+    (9, 13), (-1, 13), (-5, 10), (-6, 4),
+    (-22, 4), (-23, 3.5),
 ]
 
 
@@ -111,172 +53,154 @@ class ClampPosition(Enum):
 
 
 @component
-class CT15MountingPlate:
-    """Open perimeter frame with two recessed rotary latch stations."""
+class HandleRimSample:
+    """Short section of the outer handle rim and adjoining lid."""
 
     def build(self):
-        outer = RoundedRectangle2D(
-            FRAME_WIDTH_MM, FRAME_DEPTH_MM, radius=FRAME_RADIUS_MM,
-        ).extrude(FRAME_THICKNESS_MM)
-        opening = RoundedRectangle2D(
-            OPEN_WIDTH_MM, OPEN_DEPTH_MM, radius=OPEN_RADIUS_MM,
-        ).extrude(FRAME_THICKNESS_MM + 2).move(z=-1)
-        frame = self._add_side_supports(outer - opening)
-        for x, side in ((REAR_X_MM, 1), (FRONT_X_MM, -1)):
-            frame = self._add_station(frame, x, side)
-        return self._cut_cord_channels(frame)
+        rim = Box(SAMPLE_WIDTH, RIM_WIDTH, RIM_TOP,
+                  anchor=Anchor.BOTTOM).move(y=RIM_WIDTH / 2)
+        lid = Box(SAMPLE_WIDTH, 15, ct15.PANEL_TOP_MM,
+                  anchor=Anchor.BOTTOM).move(y=RIM_WIDTH + 7.5)
+        return rim + lid
 
-    def _add_side_supports(self, frame):
-        """Locate the mount on the original housing and overlap the sides."""
-        for side in (-1, 1):
-            for end in (-1, 1):
-                pad = Box(
-                    PAD_WIDTH_MM, PAD_LENGTH_MM, PAD_HEIGHT_MM,
-                    anchor=Anchor.TOP,
-                ).move(x=side * PAD_X_MM, y=end * PAD_Y_MM)
-                lip = Box(
-                    LIP_THICKNESS_MM, PAD_LENGTH_MM, LIP_DROP_MM,
-                    anchor=Anchor.TOP,
-                ).move(x=side * LIP_X_MM, y=end * PAD_Y_MM)
-                frame = frame + pad + lip
-        return frame
 
-    def _add_station(self, frame, x, side):
-        """Support both shafts in a pocket, without a raised hinge."""
-        arm = Box(
-            ARM_WIDTH_MM, ARM_LENGTH_MM, FRAME_THICKNESS_MM,
-            anchor=Anchor.BOTTOM,
-        ).move(x=x, y=side * (ARM_START_Y_MM + ARM_END_Y_MM) / 2)
-        frame = frame + arm
-        pocket = Box(
-            POCKET_WIDTH_MM, POCKET_DEPTH_MM, CONTROL_THICKNESS_MM + 1,
-            anchor=Anchor.BOTTOM,
-        ).move(
-            x=x + side * POCKET_X_MM,
-            y=side * (STATION_Y_MM + POCKET_Y_MM), z=POCKET_FLOOR_MM,
+@component
+class GripSample:
+    """Separate middle grip sample to show the space left free."""
+
+    def build(self):
+        return Box(SAMPLE_WIDTH, ct15.GRIP_DEPTH_MM, ct15.GRIP_HEIGHT_MM,
+                   anchor=Anchor.BOTTOM)
+
+
+@component
+class LatchCarrier:
+    """Stepped support with two low pivot seats inside the finger opening."""
+
+    def build(self):
+        # The lower ledge supports both controls below the rim top.
+        ledge = Box(68, 26.5, 5, anchor=Anchor.BOTTOM).move(
+            x=14, y=-13.75, z=FLOOR_BOTTOM,
         )
-        frame = frame - pocket
-        # The stop prevents the dog actuator rotating in the wrong direction.
-        stop = Box(7, 4.5, CONTROL_THICKNESS_MM, anchor=Anchor.BOTTOM).move(
-            x=x - side * 13.5, y=side * (STATION_Y_MM + 7.75),
-            z=POCKET_FLOOR_MM,
+        # The thin wall connects the ledge to the mounting flange.
+        wall = Box(68, 2, 4, anchor=Anchor.BOTTOM).move(
+            x=14, y=-1.5, z=FLOOR_TOP,
         )
-        frame = frame + stop
-        for dx, dy, diameter in (
-            (0, 0, DOG_BORE_MM), (LOCK_X_MM, LOCK_Y_MM, LOCK_BORE_MM),
-        ):
-            bore = Cylinder(
-                d=diameter, h=POCKET_FLOOR_MM + 2, anchor=Anchor.BOTTOM,
-            ).move(x=x + side * dx, y=side * (STATION_Y_MM + dy), z=-1)
-            frame = frame - bore
-        # Recesses for a future spring plunger, at the two lock positions.
-        for dx, dy in (
-            (DETENT_X_MM, DETENT_Y_MM), (-DETENT_Y_MM, DETENT_X_MM),
-        ):
-            seat = Cylinder(
-                d=DETENT_SEAT_DIAMETER_MM, h=DETENT_SEAT_DEPTH_MM + 1,
-                anchor=Anchor.BOTTOM,
-            ).move(
-                x=x + side * (LOCK_X_MM + dx),
-                y=side * (STATION_Y_MM + LOCK_Y_MM + dy),
-                z=POCKET_FLOOR_MM - DETENT_SEAT_DEPTH_MM,
+        flange = Box(68, 16.5, 4, anchor=Anchor.BOTTOM).move(
+            x=14, y=5.75, z=RIM_TOP,
+        )
+        carrier = ledge + wall + flange
+        for x, diameter in ((0, 10.4), (LOCK_X, 4)):
+            bore = Cylinder(d=diameter, h=7, anchor=Anchor.BOTTOM).move(
+                x=x, y=AXIS_Y, z=FLOOR_BOTTOM - 1,
             )
-            frame = frame - seat
-        return frame
-
-    def _cut_cord_channels(self, frame):
-        """Keep both original elastic paths free across the perimeter rails."""
-        for side in (-1, 1):
-            groove = Cylinder(
-                r=CORD_CHANNEL_RADIUS_MM, h=FRAME_DEPTH_MM + 2, axis=Axis.Y,
-            ).move(
-                x=ct15.CORD_CENTER_X_MM + side * ct15.CORD_SPACING_MM / 2,
-                z=FRAME_THICKNESS_MM,
-            )
-            frame = frame - groove
-        return frame
+            carrier = carrier - bore
+        return carrier
 
 
 @component
-class CT15RotaryDog:
-    """Lower retaining tongue with round shaft and square actuator key."""
+class LowerRotaryDog:
+    """Rounded retaining tongue, with shaft and keyed knob connection."""
 
     def build(self):
-        dog = RoundedRectangle2D(
-            DOG_WIDTH_MM, DOG_LENGTH_MM, radius=DOG_RADIUS_MM,
-        ).extrude(DOG_THICKNESS_MM).move(y=DOG_OFFSET_MM)
-        shaft = Cylinder(
-            d=DOG_SHAFT_DIAMETER_MM, h=DOG_SHAFT_HEIGHT_MM,
-            anchor=Anchor.BOTTOM,
-        ).move(z=DOG_THICKNESS_MM)
-        key = Box(
-            DOG_KEY_MM, DOG_KEY_MM, CONTROL_THICKNESS_MM,
-            anchor=Anchor.BOTTOM,
-        ).move(z=DOG_THICKNESS_MM + DOG_SHAFT_HEIGHT_MM)
-        return dog + shaft + key
-
-
-@component
-class CT15DogActuator:
-    """Flat keyed control with a notch for the separate lock tongue."""
-
-    def build(self):
-        paddle = Polygon2D(ACTUATOR_PROFILE).extrude(CONTROL_THICKNESS_MM)
-        keyway = Box(
-            DOG_KEY_CLEARANCE_MM, DOG_KEY_CLEARANCE_MM,
-            CONTROL_THICKNESS_MM + 2, anchor=Anchor.BOTTOM,
-        ).move(z=-1)
-        return paddle - keyway
-
-
-@component
-class CT15RotaryInterlock:
-    """Separate flat paddle that turns into the dog actuator notch."""
-
-    def build(self):
-        paddle = Polygon2D(LOCK_PROFILE).extrude(CONTROL_THICKNESS_MM)
-        shaft = Cylinder(
-            d=LOCK_SHAFT_DIAMETER_MM, h=POCKET_FLOOR_MM,
-            anchor=Anchor.TOP,
+        # The tongue reaches outward under the rim in the closed position.
+        tongue = RoundedRectangle2D(18, 40, radius=5).extrude(
+            DOG_THICKNESS,
+        ).move(y=11)
+        shaft = Cylinder(d=10, h=SHAFT_HEIGHT, anchor=Anchor.BOTTOM).move(
+            z=DOG_THICKNESS,
         )
-        plunger_bore = Cylinder(
-            d=DETENT_BORE_MM, h=CONTROL_THICKNESS_MM + 2,
-            anchor=Anchor.BOTTOM,
-        ).move(x=DETENT_X_MM, y=DETENT_Y_MM, z=-1)
-        return (paddle + shaft) - plunger_bore
+        key = Box(7, 7, KEY_HEIGHT, anchor=Anchor.BOTTOM).move(
+            z=DOG_THICKNESS + SHAFT_HEIGHT,
+        )
+        # Blind pilot for the axial knob fastener. Threads are not modeled.
+        top = DOG_THICKNESS + SHAFT_HEIGHT + KEY_HEIGHT
+        pilot = Cylinder(d=3.3, h=7, anchor=Anchor.BOTTOM).move(z=top - 6)
+        return (tongue + shaft + key) - pilot
+
+
+@component
+class DogControl:
+    """Broad round knob, keyed to the lower retaining dog."""
+
+    def build(self):
+        knob = Cylinder(d=30, h=KNOB_THICKNESS, anchor=Anchor.BOTTOM)
+        notch = Polygon2D(KNOB_NOTCH).extrude(6).move(z=-1)
+        keyway = Box(7.2, 7.2, 2.5, anchor=Anchor.BOTTOM).move(z=-1)
+        through = Cylinder(d=4.2, h=6, anchor=Anchor.BOTTOM).move(z=-1)
+        head_seat = Cylinder(d=8, h=2.5, anchor=Anchor.BOTTOM).move(z=2.5)
+        return ((knob - notch) - keyway) - through - head_seat
+
+
+@component
+class RotaryTLock:
+    """Wide green paddle with a tongue that blocks the orange knob."""
+
+    def build(self):
+        lock = Polygon2D(LOCK_PROFILE).extrude(KNOB_THICKNESS)
+        shoulder_bore = Cylinder(d=5.2, h=6, anchor=Anchor.BOTTOM).move(z=-1)
+        head_seat = Cylinder(d=9, h=2.8, anchor=Anchor.BOTTOM).move(z=2.2)
+        return (lock - shoulder_bore) - head_seat
+
+
+@component
+class DogFastener:
+    """Axial screw envelope; recessed head and unthreaded core only."""
+
+    def build(self):
+        shaft = Cylinder(d=3.3, h=7, anchor=Anchor.BOTTOM)
+        head = Cylinder(d=7.5, h=1.3, anchor=Anchor.BOTTOM).move(z=7)
+        return shaft + head
+
+
+@component
+class LockFastener:
+    """Shoulder screw envelope, allowing the green paddle to rotate."""
+
+    def build(self):
+        shaft = Cylinder(d=4, h=5, anchor=Anchor.BOTTOM)
+        shoulder = Cylinder(d=5, h=2.2, anchor=Anchor.BOTTOM).move(z=5)
+        head = Cylinder(d=8.6, h=1.6, anchor=Anchor.BOTTOM).move(z=7.2)
+        return shaft + shoulder + head
 
 
 @assembly
-class CT15HoseGarageMount:
-    """Open frame with independent dog and interlock rotations."""
+class CT15LatchStudy:
+    """One latch and a small handle section, in three operating positions."""
 
-    def __init__(self, position=ClampPosition.LOCKED, show_vacuum=True):
+    def __init__(self, position=ClampPosition.LOCKED, exploded=False):
         self.position = position
-        self.show_vacuum = show_vacuum
+        self.exploded = exploded
 
     def build(self):
-        if self.show_vacuum:
-            ct15.FestoolCT15()
-        CT15MountingPlate.with_appearance("#3384B5")(
-            name="Open mounting frame",
-        ).at(z=FRAME_BOTTOM_Z_MM)
+        HandleRimSample.with_appearance("#4C5053")(
+            name="Outer handle rim",
+        ).at(x=15)
+        GripSample.with_appearance("#4C5053")(
+            name="Central grip - not clamped",
+        ).at(x=15, y=GRIP_Y, z=ct15.GRIP_BOTTOM_MM)
+        LatchCarrier.with_appearance("#3384B5")(name="Recessed carrier")
         dog_angle = 90 if self.position == ClampPosition.RELEASED else 0
         lock_angle = 0 if self.position == ClampPosition.LOCKED else 90
-        for x, side, label in (
-            (REAR_X_MM, 1, "Rear outer rim"),
-            (FRONT_X_MM, -1, "Front outer rim"),
-        ):
-            azimuth = 0 if side == 1 else 180
-            CT15RotaryDog.with_appearance("#F3A536").instance(
-                name=label + " lower dog",
-            ).at(x=x, y=side * STATION_Y_MM, z=DOG_BOTTOM_Z_MM,
-                 rotation=(0, 0, azimuth + dog_angle))
-            CT15DogActuator.with_appearance("#F3A536").instance(
-                name=label + " dog actuator",
-            ).at(x=x, y=side * STATION_Y_MM, z=CONTROL_Z_MM,
-                 rotation=(0, 0, azimuth + dog_angle))
-            CT15RotaryInterlock.with_appearance("#65CB25").instance(
-                name=label + " rotary interlock",
-            ).at(x=x + side * LOCK_X_MM,
-                 y=side * (STATION_Y_MM + LOCK_Y_MM), z=CONTROL_Z_MM,
-                 rotation=(0, 0, azimuth + lock_angle))
+        # The exploded view separates the parts vertically, without changing
+        # their horizontal alignment or confusing the opening sequence.
+        dog_drop = 20 if self.exploded else 0
+        control_lift = 12 if self.exploded else 0
+        screw_lift = 24 if self.exploded else 0
+        LowerRotaryDog.with_appearance("#F3A536")(
+            name="Lower rotating tongue",
+        ).at(y=AXIS_Y, z=DOG_Z - dog_drop, rotation=(0, 0, dog_angle))
+        DogControl.with_appearance("#F3A536")(
+            name="Orange rotary knob",
+        ).at(y=AXIS_Y, z=FLOOR_TOP + control_lift,
+             rotation=(0, 0, dog_angle))
+        RotaryTLock.with_appearance("#65CB25")(
+            name="Green T-lock",
+        ).at(x=LOCK_X, y=AXIS_Y, z=FLOOR_TOP + control_lift,
+             rotation=(0, 0, lock_angle))
+        DogFastener.with_appearance("#BCC2C7")(
+            name="Knob screw",
+        ).at(y=AXIS_Y, z=FLOOR_TOP - 4.5 + screw_lift)
+        LockFastener.with_appearance("#BCC2C7")(
+            name="Lock shoulder screw",
+        ).at(x=LOCK_X, y=AXIS_Y, z=FLOOR_BOTTOM + screw_lift)

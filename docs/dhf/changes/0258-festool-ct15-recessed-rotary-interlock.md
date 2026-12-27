@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | CAD concept; native build and physical trials pending |
+| Status | CAD passed; rejected by owner; superseded by Change 0259 |
 | Decision | Owner requested a part that rotates under the outer handle rim, secured with a low-profile T-Loc |
 | Issue | [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) |
 | Base | `d962ae052010871ab7e96e40a8447b8a79478202` |
@@ -32,3 +32,5 @@ The current dog captures the rim with a nominal vertical gap, not clamping prelo
 ## Rollback
 
 Change 0257 is retained in Git history, not as an active hinge variant. The vacuum reference remains unchanged.
+
+The owner rejected the visual and mechanical clarity of this design. See [Change 0259](0259-festool-ct15-latch-study.md). The full frame and its previous controls remain in Git history.

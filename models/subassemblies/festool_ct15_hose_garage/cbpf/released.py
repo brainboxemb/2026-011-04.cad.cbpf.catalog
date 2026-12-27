@@ -1,4 +1,4 @@
-"""released view of the rotary mount."""
-from festool_ct15_hose_garage import ClampPosition, CT15HoseGarageMount
+"""released latch study."""
+from festool_ct15_hose_garage import ClampPosition, CT15LatchStudy
 
-model = CT15HoseGarageMount(position=ClampPosition.RELEASED)
+model = CT15LatchStudy(position=ClampPosition.RELEASED)
