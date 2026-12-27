@@ -4,49 +4,49 @@ license: CC-BY-NC-SA-4.0
 purpose: [example]
 section: subassemblies
 title: Festool CT 15 — Hose Garage Mount
-tagline: A removable base using the original carrying handle and elastic cord
+tagline: Click-on base with spring-loaded catches
 description: >
   A mounting plate sits over the CT 15 upper housing. Four lips locate it
-  against the side edges. The original elastic cord runs in two open channels.
-  Two sliding hooks grip underneath the carrying handle and are tightened from
-  above with hand screws. Loosen the screws, slide the hooks outward and lift
-  the plate away without modifying the vacuum.
-parameters: "415 × 250 mm trial plate; 12 mm release travel; two M6 hand screws"
+  against the side edges and two channels guide the original elastic cord.
+  Two spring-loaded catches are intended to click beneath the carrying grip
+  when the plate is lowered. Slide the orange thumb tabs outward and lift
+  the plate to remove it. No screws need to be tightened during use.
+parameters: "415 × 250 mm trial plate; 12 mm release travel; two compression spring envelopes"
 source_files: [cbpf/festool_ct15_hose_garage.py]
 warning:
   title: Design concept
   body: >
-    The CT 15 dimensions are estimated from photographs. This is a CAD study,
-    not a verified printable or load-bearing mount. The underside clearance,
-    cord tension, hardware, strength and fit need physical testing.
+    Dimensions are based on photographs. Automatic engagement and actual
+    retention have not been tested. Spring envelopes represent space only.
+    Do not use the mount under load or to lift the vacuum.
 variants:
   festool-ct15-hose-garage:
     title: Mount — locked
-    description: The two hooks engage the underside of the carrying grip. The pads rest on the frame, and the side lips keep the plate located.
+    description: Both catches sit beneath the carrying grip. Their flat shoulders retain the plate while the springs push the catches inward.
     extra_views:
       title: Mounting and cord routing
       items:
         - kind: build
           src: top.png
-          alt: Top view with two cord channels and hand screws
-          caption: Both screws are accessible from above
+          alt: Top view with cord channels and two orange thumb tabs
+          caption: Both tabs are accessible from above
         - kind: build
           src: underside.png
           alt: Underneath the carrying grip
-          caption: Orange hook feet in the locked position
+          caption: Catch shoulders overlap the nominal grip
   festool-ct15-hose-garage-released:
     title: Mount — released
-    description: Loosen the hand screws and slide both hooks outward. The feet clear the grip so the plate can be lifted away.
+    description: Both thumb tabs are held outward against the springs. The catch feet clear the grip so the plate can be lifted away.
     extra_views:
       title: Release position
       items:
         - kind: build
           src: top.png
-          alt: Hand screws moved outward
-          caption: The guide openings define the sliding direction
+          alt: Thumb tabs moved outward
+          caption: The guide openings limit the release stroke
   festool-ct15-hose-garage-plate:
     title: Mounting plate
-    description: The plate includes two cord channels, two hook guides, two weight-saving openings and four side locating lips.
+    description: The plate includes cord channels, catch guides, cover mounting pilots, weight-saving openings and four side locating lips.
     extra_views:
       title: Side supports
       items:
@@ -55,5 +55,15 @@ variants:
           alt: Four underside pads and locating lips
           caption: The pads sit on the frame while the lips overlap its sides
   festool-ct15-hose-garage-hook:
-    title: Sliding hook
-    description: Two identical hooks are used. A wide foot catches the grip from below. The rectangular stem slides in the plate and contains a seat for a threaded insert.
+    title: Snap catch
+    description: Two identical catches are used. A sloping lower face guides the catch past the grip, and a flat upper shoulder catches underneath. The wide carriage has a thumb tab and a spring locating pin.
+  festool-ct15-hose-garage-cover:
+    title: Latch cover
+    description: The fixed cover traps the sliding carriage, guides the thumb tab and provides a spring seat. Four small assembly screw holes attach it to the plate.
+    extra_views:
+      title: Inside the guide
+      items:
+        - kind: build
+          src: underside.png
+          alt: Open-bottom guide cover with spring locating pin
+          caption: The carriage slides inside the cavity
