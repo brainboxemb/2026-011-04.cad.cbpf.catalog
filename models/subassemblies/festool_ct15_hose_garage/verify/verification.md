@@ -1,41 +1,38 @@
-# Festool CT 15 rotating mount — verification
+# Festool CT 15 open mounting frame — verification
 
-Two wide jaws at the ends of the carrying grip replace the small sliding mechanisms. Raising the orange levers swings the retaining toes outward and downward. Green pull pins stop the levers rotating when closed. The opening between the latches leaves the centre less obstructed. The plate retains the original side supports and elastic cord channels.
+The frame surrounds the outer housing. It has no crossbars over the lid or central grip. Two local arms reach the outside of the raised handle surround from opposite perimeter rails. Their jaws turn outward under the outer edge of the finger openings, not under the middle grip.
 
-The first trial is positive retention with a nominal 0.5 mm gap, not an adjustable force clamp or an over-centre toggle. The real CT 15 dimensions remain unmeasured.
-
-## Nominal dimensions
+## Nominal design dimensions
 
 | Feature | Trial value |
 | --- | --- |
-| Plate | 415 × 250 × 8 mm, R15 |
-| Windows | Left 36 × 174 mm, central 48 × 150 mm, right 65 × 174 mm |
-| Jaw width | 36 mm (previously 18 mm) |
-| Pivot positions | X=-105 and 0, Y=+25 and -25, Z=56 mm |
-| Jaw foot | 27 mm deep, 8 mm thick, nominal grip overlap 8 mm |
-| Opening rotation | 40 degrees, lever length 36 mm from pivot |
-| Bearings | Two 8 mm cheeks per jaw, 37 mm inner gap, 32 × 16 mm side profile |
-| Pivot and lock | Ø8 and Ø6 pins, Ø8.2 and Ø6.2 bores, lock offset 16 mm |
-| Lock pin travel | 7 mm outward along the pivot axis, toward the middle of the plate |
-| Through-opening | 37 × 30 mm at each jaw |
+| Outside frame | 415 × 290 × 8 mm, R15 |
+| Single opening | 365 × 250 mm, R12 |
+| Local latch arms | 48 × 64 mm, terminating at Y=±61 mm |
+| Pivot centres | X=-97, Y=+66 and X=+4, Y=-66; Z=56 mm |
+| Jaw width and axle | 30 mm; Ø8 mm axle with 8 mm thick cheeks |
+| Locked toe | Y=+65 or -65 mm; shoulder Z=27 mm |
+| Nominal outer opening edge | Y=±57.5 mm |
+| Nominal underside of lid | Z=28.5 mm |
+| Opening rotation | 35 degrees |
+| Cord paths | X=34 and 70 mm |
 
-## Engagement and release
+The 7.5 mm nominal toe overlap is with the lid's outer handle rim. There is 1.5 mm vertical clearance: this is a geometry and retention study, not a preload clamp. The original lid release occupies X=-75 to -15 mm near Y=-98 mm. The front arm occupies X=-20 to +28 mm, so the extreme 5 mm of the front arm overlaps the latch's bounding box in plan. The arm is above the latch, but access is not yet demonstrated; this overlap must be eliminated or reviewed before approval. The cord grooves start at X=29 mm, outside the local arm's X extent.
 
-With both levers down, each toe reaches to Y=4 mm (or -4 mm), and the grip extends to Y=12 mm (or -12 mm). The shoulder top is at Z=29.4 mm, 0.5 mm below the provisional grip. The positive locking pin crosses the inner bearing cheek and enters the jaw by 5.5 mm. An upward pull could otherwise rotate the lever open. Pull each pin 7 mm so its end clears the jaw, then lift the lever 40 degrees. The toe swings clear of the grip. Reverse this sequence after lowering the plate over the housing.
+## Motion and closing stop
 
-The jaws are 36 mm wide and the axle is supported on both sides. The previous narrow stems, springs and separate covers are absent. A central 48 mm opening leaves a clear gap between the fixed bearing stations. The right-hand cord channels stay at X=34 and 70 mm. The levers and pins are accessible from above. The positive pin is a simple concept, not yet a captive spring-return latch. The pivot heads are envelopes of a retained axle, not a specified assembly method.
+The nominal positive-Y jaw section is extruded 30 mm across X. Its pivot lies at Y=66 mm. Its outermost retaining toe is at Y=65 mm locked, and the rim edge is at Y=57.5 mm. Thus an upward pull on the frame, producing a downward reaction on the toe, tends to close the jaw against the stop on the arm. This does not prevent opening when unloaded; a detent or equivalent retention and actual preload still need design.
+
+The 35-degree release swings the toe inward and raises the lever. No separate pull pin is required in this trial. The actual ribbed underside and available access must be measured.
+
+An independent polygon/rectangle clipping calculation sampled the section at 0.1 degree increments. Against the nominal surround (Y=57.5–67.5, Z=28.5–38.9), adjacent lid (Y=67.5–120, Z=28.5–34.4), grip (Y=0–12, Z=29.9–38.9), and arm (Y=61–125, Z=40–48), the maximum sampled intersection area was 0 mm². The minimum positive-Y extent was approximately 24.3 mm, at least 12 mm from the central grip in plan. This is an analytical section study, not a native full-assembly interference check. The real underside may differ substantially.
 
 ## Numerical CAD checks
 
-The comparison tolerance is 0.01 mm for bounds and 0.1 mm³ for volumes. Independently calculated volumes:
-- Plate: rounded 415 × 250 mm area × 8, plus the four support pads and side lips; minus three windows, two semicircular cord channels and two jaw openings; plus four bearing cheeks minus their bores = 663020.38100173 mm³.
-- Jaw: the 12-vertex YZ section has area 1055.2000 mm². Subtract the Ø8.2 and Ø6.2 bore areas, then multiply by 36 mm = 34999.16839532 mm³.
-- Pivot axle: Ø8 × 53 shaft plus two Ø12 × 3 heads = 3342.65458342 mm³.
-- Lock pin: Ø6 × 14 shaft plus Ø12 × 5 grip = 961.32735200 mm³.
-- Released bounds: rotate each independent jaw section vertex by 40 degrees about its pivot in the YZ plane; mirror the second jaw by 180 degrees about Z. The pin translates by 7 mm. Both assemblies contain ten bodies (three vacuum bodies, one plate, two jaws, two axles and two lock pins).
+Independent volumes:
+- Frame: outer rounded rectangle minus inner rounded rectangle, multiplied by 8; add four pads, four lips, two arms and four cheeks; subtract four Ø8.2 bores and two semicircular cord channels over 40 mm of rail = 342612.23386572 mm³.
+- Jaw: 943.5 mm² profile area less Ø8.2 bore area, multiplied by 30 = 26720.69482479 mm³.
+- Axle: Ø8 × 47 shaft and two Ø12 × 3 heads = 3041.06168867 mm³.
+- Assembly: eight closed solids (three unchanged vacuum bodies, frame, two jaws, two axles); rotated bounds calculated from the 14 independent section vertices.
 
-The reference body measurements are retained unchanged. These checks do not prove continuous collision-free motion, elastic deformation, pin retention or physical strength. Inspect the released underside: the jaw swings below the grip and may hit the real internal holders.
-
-## Physical trial
-
-Measure the actual grip cross-section and the opening at both grip ends. Test the swing with a small mechanism before manufacturing the full plate. Confirm a captive pull pin or spring detent, actual axle assembly and retention, contact pads and tolerances. The mechanism requires a deliberate release operation, and does not automatically click closed in this revision. A true eccentric or over-centre clamping lever can be studied after the pivot concept is reviewed. Do not lift the vacuum using this mount.
+The native checks use 0.01 mm linear and 0.1 mm³ volume comparison tolerances. The frame is not strength-qualified. The grip section, actual outer rim thickness, screw/axle retention, cord access, lever detent, and pressure mechanism must be verified before use. Do not lift the vacuum using the mount.

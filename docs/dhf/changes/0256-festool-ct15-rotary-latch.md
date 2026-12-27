@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Concept; CAD and physical tests pending |
+| Status | CAD passed; superseded by Change 0257 |
 | Decision | Owner requested larger, less fragile latches near the handle ends, a more open middle, and a rotating release lever |
 | Issue | [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) |
 | Base | `b80d4a569e4452c6f462ebb1400d0c2535276602` |
@@ -40,3 +40,5 @@ The owner supplied https://www.thingiverse.com/thing:6534132 as an example of a 
 ## Risks and open questions
 
 The real handle and internal space remain unmeasured. The pivoting jaws extend downward during release. Check the real clearance, contact shape and pin strength. A spring-loaded captive pin, lever detent or over-centre linkage may be preferable after reviewing the trial. Do not lift the vacuum using the mount. The previous slider remains available in Git history.
+
+[CI 52136174540](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52136174540) passed. The owner rejected the remaining internal plate and contact with the central grip. See [Change 0257](0257-festool-ct15-open-frame.md).
