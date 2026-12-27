@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Concept; CAD and physical tests pending |
+| Status | CAD passed; superseded by Change 0256 |
 | Decision | Owner requested automatic engagement and manual release, without tightening screws |
 | Issue | [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) |
 | Base | `a22e27faf29bb5736701c5c8aa50df8a34c7c943` |
@@ -47,3 +47,5 @@ Spring preload, friction, tolerances, ramp strength, fatigue, underside clearanc
 - [ ] Spring diameter, free length, solid length, preload and return force.
 - [ ] Guide cover attachment, print orientation, materials and test forces.
 - [ ] Whether to link the two release tabs into one control after the initial mechanism is tested.
+
+The focused [CI 52132230131](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52132230131) passed all six CAD targets (9.16 s CAD, 24.95 s build pipeline). The owner requested larger rotating catches and a less filled centre. See [Change 0256](0256-festool-ct15-rotary-latch.md).
