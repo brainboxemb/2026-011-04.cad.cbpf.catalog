@@ -18,7 +18,7 @@
 
 ## Design
 
-The 415 × 290 mm trial frame has a single 365 × 250 mm opening. Two short arms from opposite rails terminate outside the two finger openings. The front arm is offset to avoid the original green latch. Each jaw passes just inside the outer edge of one finger opening and turns outward under the lid material, away from the central grip. Raising the lever swings the toe inward and clear of the rim. A rigid stop limits the closed position.
+The 415 × 290 mm trial frame has a single 365 × 250 mm opening. Two short arms from opposite rails terminate outside the two finger openings. The front arm is at X=-100 and the rear arm at X=0, leaving the original green latch and cord routes clear in nominal plan. Each jaw passes just inside the outer edge of one finger opening and turns outward under the lid material, away from the central grip. Raising the lever swings the toe inward and clear of the rim. A rigid stop limits the closed position.
 
 The supplied images of the Thingiverse latch show a broad rounded lever with a circular hub and reinforced back. They are visual inspiration only; its mating geometry and locking action are not established from the images. The present trial is an independent pivoting jaw, not a reconstruction of the reference latch or a qualified eccentric clamp. The actual rim cross-section, underside access and clamping preload are unknown.
 

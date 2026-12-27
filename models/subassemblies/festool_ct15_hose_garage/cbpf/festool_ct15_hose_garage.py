@@ -32,8 +32,8 @@ CORD_CHANNEL_RADIUS_MM = 5
 
 # The arms approach the outside of the handle from the perimeter rails.
 # Their staggered X positions avoid the original green lid latch and cord.
-REAR_LATCH_X_MM = ct15.HANDLE_X_MM - 52
-FRONT_LATCH_X_MM = ct15.HANDLE_X_MM + 49
+REAR_LATCH_X_MM = ct15.HANDLE_X_MM + 45
+FRONT_LATCH_X_MM = ct15.HANDLE_X_MM - 55
 ARM_WIDTH_MM = 48
 ARM_END_Y_MM = 61
 ARM_START_Y_MM = OPEN_DEPTH_MM / 2

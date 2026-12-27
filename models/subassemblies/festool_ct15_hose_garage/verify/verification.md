@@ -9,7 +9,7 @@ The frame surrounds the outer housing. It has no crossbars over the lid or centr
 | Outside frame | 415 × 290 × 8 mm, R15 |
 | Single opening | 365 × 250 mm, R12 |
 | Local latch arms | 48 × 64 mm, terminating at Y=±61 mm |
-| Pivot centres | X=-97, Y=+66 and X=+4, Y=-66; Z=56 mm |
+| Pivot centres | X=0, Y=+66 and X=-100, Y=-66; Z=56 mm |
 | Jaw width and axle | 30 mm; Ø8 mm axle with 8 mm thick cheeks |
 | Locked toe | Y=+65 or -65 mm; shoulder Z=27 mm |
 | Nominal outer opening edge | Y=±57.5 mm |
@@ -17,7 +17,7 @@ The frame surrounds the outer housing. It has no crossbars over the lid or centr
 | Opening rotation | 35 degrees |
 | Cord paths | X=34 and 70 mm |
 
-The 7.5 mm nominal toe overlap is with the lid's outer handle rim. There is 1.5 mm vertical clearance: this is a geometry and retention study, not a preload clamp. The original lid release occupies X=-75 to -15 mm near Y=-98 mm. The front arm occupies X=-20 to +28 mm, so the extreme 5 mm of the front arm overlaps the latch's bounding box in plan. The arm is above the latch, but access is not yet demonstrated; this overlap must be eliminated or reviewed before approval. The cord grooves start at X=29 mm, outside the local arm's X extent.
+The 7.5 mm nominal toe overlap is with the lid's outer handle rim. There is 1.5 mm vertical clearance: this is a geometry and retention study, not a preload clamp. The original lid release occupies X=-75 to -15 mm near Y=-98 mm. The front arm occupies X=-124 to -76 mm, leaving 1 mm nominal plan clearance from the latch outline. The rear arm occupies X=-24 to +24 mm; its axle head extends to X=26.5 mm, leaving 2.5 mm nominal clearance from the first cord channel's edge at X=29 mm. Actual access and cord sag remain to be checked.
 
 ## Motion and closing stop
 
