@@ -5,7 +5,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "CT15HoseGarageMount",
+        "name": "CT15LatchStudy",
         "parent": 0,
         "activate": true,
         "grounded": false
@@ -14,17 +14,207 @@
     {
       "command": "component.create",
       "params": {
-        "name": "FestoolCT15",
+        "name": "HandleRimSample",
         "parent": 1,
-        "activate": true,
-        "grounded": false
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 100.0,
+        "width": 10.0,
+        "height": 10.4,
+        "operation": "new",
+        "corner": [
+          -50.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 100.0,
+        "width": 15.0,
+        "height": 5.9,
+        "operation": "join",
+        "corner": [
+          -50.0,
+          10.0,
+          0.0
+        ],
+        "targets": [
+          "Box"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "color": "#4C5053"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
       }
     },
     {
       "command": "component.create",
       "params": {
-        "name": "CT15UpperFrame",
-        "parent": 3,
+        "name": "GripSample",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 100.0,
+        "width": 24.0,
+        "height": 9.0,
+        "operation": "new",
+        "corner": [
+          -50.0,
+          -12.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "color": "#4C5053"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "LatchCarrier",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 68.0,
+        "width": 26.5,
+        "height": 5.0,
+        "operation": "new",
+        "corner": [
+          -20.0,
+          -27.0,
+          1.4000000000000004
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 68.0,
+        "width": 2.0,
+        "height": 4.0,
+        "operation": "join",
+        "corner": [
+          -20.0,
+          -2.5,
+          6.4
+        ],
+        "targets": [
+          "Body2"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 68.0,
+        "width": 16.5,
+        "height": 4.0,
+        "operation": "join",
+        "corner": [
+          -20.0,
+          -2.5,
+          10.4
+        ],
+        "targets": [
+          "Body2"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 10.4,
+        "height": 7.0,
+        "base": [
+          0.0,
+          -19.5,
+          0.40000000000000036
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Body2"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.0,
+        "height": 7.0,
+        "base": [
+          32.0,
+          -19.5,
+          0.40000000000000036
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Body2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body2"
+        ],
+        "color": "#3384B5"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "LowerRotaryDog",
+        "parent": 1,
         "activate": true
       }
     },
@@ -48,2129 +238,12 @@
       "command": "sketch.rectangle.rounded",
       "params": {
         "p0": [
-          -202.5,
-          -150.0
+          -9.0,
+          -20.0
         ],
         "p1": [
-          202.5,
-          150.0
-        ],
-        "radius": 22.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 361.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 256.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 7
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 7,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 34
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile2",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -175.5,
-          -118.5
-        ],
-        "p1": [
-          175.5,
-          118.5
-        ],
-        "radius": 15.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 321.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 207.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 9
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 9,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 36
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body2"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body2"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile5",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -7.0,
-          -11.5
-        ],
-        "p1": [
-          7.0,
-          11.5
-        ],
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 8.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 17.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 13
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 13,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 23
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body3"
-        ],
-        "translate": [
-          34.0,
-          -143.5,
-          12.0
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body3"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile8",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -7.0,
-          -11.5
-        ],
-        "p1": [
-          7.0,
-          11.5
-        ],
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 8.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 17.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 17
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 17,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 23
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body4"
-        ],
-        "translate": [
-          70.0,
-          -143.5,
-          12.0
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body4"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 36.0,
-        "width": 11.0,
-        "height": 23.0,
-        "operation": "cut",
-        "corner": [
-          34.0,
-          -155.0,
-          12.0
-        ],
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile12",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -29.0,
-          -10.0
-        ],
-        "p1": [
-          29.0,
-          10.0
-        ],
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 52.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 14.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 22
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 22,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 15
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body5"
-        ],
-        "translate": [
-          52.0,
-          145.0,
+          9.0,
           20.0
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body1",
-        "tools": [
-          "Body5"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 10.0,
-        "height": 22.0,
-        "base": [
-          34.0,
-          142.5,
-          -1.0
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 10.0,
-        "height": 22.0,
-        "base": [
-          70.0,
-          142.5,
-          -1.0
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "appearance.assign",
-      "params": {
-        "bodies": [
-          "Body1"
-        ],
-        "color": "#3C4043"
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 3
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "CT15Lid",
-        "parent": 3,
-        "activate": true
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile1 (2)",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -175.0,
-          -118.0
-        ],
-        "p1": [
-          175.0,
-          118.0
-        ],
-        "radius": 14.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 322.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 208.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 30
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 30,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 4.5
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile2 (2)",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -164.0,
-          -107.0
-        ],
-        "p1": [
-          164.0,
-          107.0
-        ],
-        "radius": 10.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 308.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 194.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 32
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 32,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 1.4
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body7"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          4.5
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body6",
-        "tools": [
-          "Body7"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile5 (2)",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -175.0,
-          -118.0
-        ],
-        "p1": [
-          175.0,
-          118.0
-        ],
-        "radius": 14.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 322.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 208.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 36
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 36,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 2.8
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body8"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          4.5
-        ]
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile7",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -165.0,
-          -108.0
-        ],
-        "p1": [
-          165.0,
-          108.0
-        ],
-        "radius": 4.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 322.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 208.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 39
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 39,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 4.8
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body9"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          3.5
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body8",
-        "tools": [
-          "Body9"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body6",
-        "tools": [
-          "Body8"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile11",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -82.5,
-          -57.5
-        ],
-        "p1": [
-          82.5,
-          57.5
-        ],
-        "radius": 17.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 131.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 81.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 44
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 44,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 11.7
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body10"
-        ],
-        "translate": [
-          -45.0,
-          0.0,
-          -1.0
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body6",
-        "tools": [
-          "Body10"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile14",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -100.0,
-          -67.5
-        ],
-        "p1": [
-          100.0,
-          67.5
-        ],
-        "radius": 26.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 148.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 83.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 48
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 48,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 4.5
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body11"
-        ],
-        "translate": [
-          -45.0,
-          0.0,
-          5.9
-        ]
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile16",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -82.5,
-          -57.5
-        ],
-        "p1": [
-          82.5,
-          57.5
-        ],
-        "radius": 17.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 131.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 81.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 51
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 51,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 6.5
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body12"
-        ],
-        "translate": [
-          -45.0,
-          0.0,
-          4.9
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body11",
-        "tools": [
-          "Body12"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body6",
-        "tools": [
-          "Body11"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile20",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.draw.dimensioned",
-      "params": {
-        "command": "sketch.slot.overall",
-        "params": {
-          "p0": [
-            -95.0,
-            0
-          ],
-          "p1": [
-            95.0,
-            0
-          ],
-          "width": 24.0,
-          "connect": false
-        },
-        "dimensions": {
-          "width": 24.0,
-          "length": 190.0
-        },
-        "locate": true
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 56
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 56,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 9
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body13"
-        ],
-        "translate": [
-          -45.0,
-          0.0,
-          1.4000000000000004
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "join",
-        "target": "Body6",
-        "tools": [
-          "Body13"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile23",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -30.0,
-          -20.0
-        ],
-        "p1": [
-          30.0,
-          20.0
-        ],
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 54.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 34.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 60
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 60,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 6
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body14"
-        ],
-        "translate": [
-          -45.0,
-          -98.0,
-          2.5
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body6",
-        "tools": [
-          "Body14"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "appearance.assign",
-      "params": {
-        "bodies": [
-          "Body6"
-        ],
-        "color": "#4C5053"
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 3
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "CT15LidLatch",
-        "parent": 3,
-        "activate": true
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile1 (3)",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -30.0,
-          -20.0
-        ],
-        "p1": [
-          30.0,
-          20.0
-        ],
-        "radius": 3.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 54.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 34.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 66
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 66,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 5
-      }
-    },
-    {
-      "command": "appearance.assign",
-      "params": {
-        "bodies": [
-          "Body15"
-        ],
-        "color": "#61D105"
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 3
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 1
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "CT15MountingPlate",
-        "parent": 1,
-        "activate": true
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile1 (4)",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -207.5,
-          -145.0
-        ],
-        "p1": [
-          207.5,
-          145.0
-        ],
-        "radius": 15.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 385.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 260.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 70
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 70,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 8
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile2 (3)",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -182.5,
-          -125.0
-        ],
-        "p1": [
-          182.5,
-          125.0
-        ],
-        "radius": 12.0
-      }
-    },
-    {
-      "command": "sketch.constraint.fix",
-      "params": {
-        "entities": [
-          "p13"
-        ],
-        "fixed": true
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l1"
-        ],
-        "type": "length",
-        "value": 341.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.dimension",
-      "params": {
-        "entities": [
-          "l2"
-        ],
-        "type": "length",
-        "value": 226.0,
-        "scale_sketch": false
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "sketch.inspect",
-      "params": {
-        "sketch": 72
-      }
-    },
-    {
-      "command": "solid.extrude",
-      "params": {
-        "sketch": 72,
-        "direction": "positive",
-        "operation": "new",
-        "distance": 10
-      }
-    },
-    {
-      "command": "solid.move",
-      "params": {
-        "bodies": [
-          "Body17"
-        ],
-        "translate": [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      }
-    },
-    {
-      "command": "solid.combine",
-      "params": {
-        "operation": "cut",
-        "target": "Body16",
-        "tools": [
-          "Body17"
-        ],
-        "keep_tools": false
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 24.0,
-        "width": 60.0,
-        "height": 6.0,
-        "operation": "join",
-        "corner": [
-          -202.0,
-          -105.0,
-          -6.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 4.0,
-        "width": 60.0,
-        "height": 20.0,
-        "operation": "join",
-        "corner": [
-          -207.5,
-          -105.0,
-          -20.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 24.0,
-        "width": 60.0,
-        "height": 6.0,
-        "operation": "join",
-        "corner": [
-          -202.0,
-          45.0,
-          -6.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 4.0,
-        "width": 60.0,
-        "height": 20.0,
-        "operation": "join",
-        "corner": [
-          -207.5,
-          45.0,
-          -20.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 24.0,
-        "width": 60.0,
-        "height": 6.0,
-        "operation": "join",
-        "corner": [
-          178.0,
-          -105.0,
-          -6.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 4.0,
-        "width": 60.0,
-        "height": 20.0,
-        "operation": "join",
-        "corner": [
-          203.5,
-          -105.0,
-          -20.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 24.0,
-        "width": 60.0,
-        "height": 6.0,
-        "operation": "join",
-        "corner": [
-          178.0,
-          45.0,
-          -6.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 4.0,
-        "width": 60.0,
-        "height": 20.0,
-        "operation": "join",
-        "corner": [
-          203.5,
-          45.0,
-          -20.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 64.0,
-        "width": 104.0,
-        "height": 8.0,
-        "operation": "join",
-        "corner": [
-          -38.0,
-          21.0,
-          0.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 49.0,
-        "width": 46.0,
-        "height": 5.0,
-        "operation": "cut",
-        "corner": [
-          -24.0,
-          24.0,
-          4.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 7.0,
-        "width": 4.5,
-        "height": 4.0,
-        "operation": "join",
-        "corner": [
-          -23.0,
-          46.5,
-          4.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 8.4,
-        "height": 6.0,
-        "base": [
-          -6.0,
-          41.0,
-          -1.0
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 5.4,
-        "height": 6.0,
-        "base": [
-          6.0,
-          61.0,
-          -1.0
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 2.8,
-        "height": 1.8,
-        "base": [
-          11.0,
-          62.0,
-          3.2000000000000006
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 2.8,
-        "height": 1.8,
-        "base": [
-          5.0,
-          66.0,
-          3.2000000000000006
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 64.0,
-        "width": 104.0,
-        "height": 8.0,
-        "operation": "join",
-        "corner": [
-          -140.0,
-          -125.0,
-          0.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 49.0,
-        "width": 46.0,
-        "height": 5.0,
-        "operation": "cut",
-        "corner": [
-          -139.0,
-          -70.0,
-          4.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 7.0,
-        "width": 4.5,
-        "height": 4.0,
-        "operation": "join",
-        "corner": [
-          -98.0,
-          -51.0,
-          4.0
-        ],
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 8.4,
-        "height": 6.0,
-        "base": [
-          -108.0,
-          -41.0,
-          -1.0
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 5.4,
-        "height": 6.0,
-        "base": [
-          -120.0,
-          -61.0,
-          -1.0
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 2.8,
-        "height": 1.8,
-        "base": [
-          -125.0,
-          -62.0,
-          3.2000000000000006
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 2.8,
-        "height": 1.8,
-        "base": [
-          -119.0,
-          -66.0,
-          3.2000000000000006
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 10.0,
-        "height": 292.0,
-        "base": [
-          34.0,
-          -146.0,
-          8.0
-        ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 10.0,
-        "height": 292.0,
-        "base": [
-          70.0,
-          -146.0,
-          8.0
-        ],
-        "axis": "Y",
-        "operation": "cut",
-        "targets": [
-          "Body16"
-        ]
-      }
-    },
-    {
-      "command": "appearance.assign",
-      "params": {
-        "bodies": [
-          "Body16"
-        ],
-        "color": "#3384B5"
-      }
-    },
-    {
-      "command": "component.activate",
-      "params": {
-        "component": 1
-      }
-    },
-    {
-      "command": "component.create",
-      "params": {
-        "name": "CT15RotaryDog",
-        "parent": 1,
-        "activate": true
-      }
-    },
-    {
-      "command": "document.inspect",
-      "params": {
-        "timeline": "summary",
-        "bodies": false,
-        "measure": false,
-        "sketch_counts": false
-      }
-    },
-    {
-      "command": "sketch.create",
-      "params": {
-        "name": "Profile1 (5)",
-        "plane": "XY"
-      }
-    },
-    {
-      "command": "sketch.rectangle.rounded",
-      "params": {
-        "p0": [
-          -7.0,
-          -16.0
-        ],
-        "p1": [
-          7.0,
-          16.0
         ],
         "radius": 5.0
       }
@@ -2191,7 +264,7 @@
           "l1"
         ],
         "type": "length",
-        "value": 4.0,
+        "value": 8.0,
         "scale_sketch": false
       }
     },
@@ -2202,7 +275,7 @@
           "l2"
         ],
         "type": "length",
-        "value": 22.0,
+        "value": 30.0,
         "scale_sketch": false
       }
     },
@@ -2213,13 +286,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 102
+        "sketch": 19
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 102,
+        "sketch": 19,
         "direction": "positive",
         "operation": "new",
         "distance": 6
@@ -2229,11 +302,11 @@
       "command": "solid.move",
       "params": {
         "bodies": [
-          "Body18"
+          "Body3"
         ],
         "translate": [
           0.0,
-          10.0,
+          11.0,
           0.0
         ]
       }
@@ -2241,34 +314,51 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 8.0,
-        "height": 17.5,
+        "diameter": 10.0,
+        "height": 7.4,
         "base": [
           0.0,
           0.0,
-          6.0
+          5.999999999999999
         ],
         "axis": "Z",
         "operation": "join",
         "targets": [
-          "Body18"
+          "Body3"
         ]
       }
     },
     {
       "command": "solid.box",
       "params": {
-        "length": 6.0,
-        "width": 6.0,
-        "height": 4.0,
+        "length": 7.0,
+        "width": 7.0,
+        "height": 1.5,
         "operation": "join",
         "corner": [
-          -3.0,
-          -3.0,
-          23.5
+          -3.5,
+          -3.5,
+          13.4
         ],
         "targets": [
-          "Body18"
+          "Body3"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 3.3,
+        "height": 7.0,
+        "base": [
+          0.0,
+          0.0,
+          8.9
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Body3"
         ]
       }
     },
@@ -2276,7 +366,7 @@
       "command": "appearance.assign",
       "params": {
         "bodies": [
-          "Body18"
+          "Body3"
         ],
         "color": "#F3A536"
       }
@@ -2290,9 +380,24 @@
     {
       "command": "component.create",
       "params": {
-        "name": "CT15DogActuator",
+        "name": "DogControl",
         "parent": 1,
         "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 30.0,
+        "height": 4.0,
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder"
       }
     },
     {
@@ -2307,7 +412,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Profile1 (6)",
+        "name": "Profile2",
         "plane": "XY"
       }
     },
@@ -2316,64 +421,68 @@
       "params": {
         "points": [
           [
-            -15,
-            -3
+            8.521,
+            2.927
           ],
           [
-            -13,
-            -5
+            8.627,
+            3.644
           ],
           [
-            -5,
-            -5
+            8.821,
+            3.858
           ],
           [
-            -5,
-            -11
+            10,
+            4.4
           ],
           [
-            -3,
-            -13
+            17,
+            4.4
           ],
           [
-            3,
-            -13
+            17,
+            -18.303
           ],
           [
-            5,
-            -11
+            16.994,
+            -18.299
           ],
           [
-            5,
-            -5
+            15.28,
+            -16.747
           ],
           [
-            13,
-            -5
+            13.701,
+            -15.006
           ],
           [
-            15,
-            -3
+            12.324,
+            -13.148
           ],
           [
-            15,
-            1.5
+            11.134,
+            -11.164
           ],
           [
-            8.5,
-            1.5
+            10.144,
+            -9.074
           ],
           [
-            8.5,
-            5
+            9.352,
+            -6.861
           ],
           [
-            -13,
-            5
+            8.79,
+            -4.616
           ],
           [
-            -15,
-            3
+            8.452,
+            -2.306
+          ],
+          [
+            8.341,
+            -0.005
           ]
         ],
         "closed": true
@@ -2386,26 +495,84 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 109,
+        "sketch": 28,
         "direction": "positive",
         "operation": "new",
-        "distance": 4
+        "distance": 6
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body4"
+        ],
+        "translate": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Cylinder",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
       }
     },
     {
       "command": "solid.box",
       "params": {
-        "length": 6.2,
-        "width": 6.2,
-        "height": 6.0,
+        "length": 7.2,
+        "width": 7.2,
+        "height": 2.5,
         "operation": "cut",
         "corner": [
-          -3.1,
-          -3.1,
+          -3.6,
+          -3.6,
           -1.0
         ],
         "targets": [
-          "Body19"
+          "Cylinder"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.2,
+        "height": 6.0,
+        "base": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Cylinder"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.0,
+        "height": 2.5,
+        "base": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Cylinder"
         ]
       }
     },
@@ -2413,7 +580,7 @@
       "command": "appearance.assign",
       "params": {
         "bodies": [
-          "Body19"
+          "Cylinder"
         ],
         "color": "#F3A536"
       }
@@ -2427,7 +594,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "CT15RotaryInterlock",
+        "name": "RotaryTLock",
         "parent": 1,
         "activate": true
       }
@@ -2444,7 +611,7 @@
     {
       "command": "sketch.create",
       "params": {
-        "name": "Profile1 (7)",
+        "name": "Profile1 (2)",
         "plane": "XY"
       }
     },
@@ -2453,52 +620,60 @@
       "params": {
         "points": [
           [
-            -3,
-            -17.3
+            -23,
+            -3.5
           ],
           [
-            -2.5,
-            -17.8
+            -22,
+            -4
           ],
           [
-            2.5,
-            -17.8
-          ],
-          [
-            3,
-            -17.3
-          ],
-          [
-            3,
-            -2
-          ],
-          [
-            7,
-            0
-          ],
-          [
-            7,
-            3
-          ],
-          [
-            5,
-            5
+            -6,
+            -4
           ],
           [
             -5,
-            5
+            -10
           ],
           [
-            -7,
-            3
+            -1,
+            -13
           ],
           [
-            -7,
-            0
+            9,
+            -13
           ],
           [
-            -3,
-            -2
+            13,
+            -9
+          ],
+          [
+            13,
+            9
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            -1,
+            13
+          ],
+          [
+            -5,
+            10
+          ],
+          [
+            -6,
+            4
+          ],
+          [
+            -22,
+            4
+          ],
+          [
+            -23,
+            3.5
           ]
         ],
         "closed": true
@@ -2511,43 +686,170 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 114,
+        "sketch": 37,
         "direction": "positive",
         "operation": "new",
         "distance": 4
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 5.2,
+        "height": 6.0,
+        "base": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Body5"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 9.0,
+        "height": 2.8,
+        "base": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Body5"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body5"
+        ],
+        "color": "#65CB25"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "DogFastener",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 3.3,
+        "height": 7.0,
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 7.5,
+        "height": 1.3,
+        "base": [
+          0.0,
+          0.0,
+          7.0
+        ],
+        "axis": "Z",
+        "operation": "join",
+        "targets": [
+          "Body6"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body6"
+        ],
+        "color": "#BCC2C7"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 1
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "LockFastener",
+        "parent": 1,
+        "activate": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.0,
+        "height": 5.0,
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder"
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
         "diameter": 5.0,
-        "height": 4.0,
+        "height": 2.2,
         "base": [
           0.0,
           0.0,
-          -4.0
+          5.0
         ],
         "axis": "Z",
         "operation": "join",
         "targets": [
-          "Body20"
+          "Body7"
         ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 2.5,
-        "height": 6.0,
+        "diameter": 8.6,
+        "height": 1.6,
         "base": [
-          5.0,
-          1.0,
-          -1.0
+          0.0,
+          0.0,
+          7.2
         ],
         "axis": "Z",
-        "operation": "cut",
+        "operation": "join",
         "targets": [
-          "Body20"
+          "Body7"
         ]
       }
     },
@@ -2555,9 +857,9 @@
       "command": "appearance.assign",
       "params": {
         "bodies": [
-          "Body20"
+          "Body7"
         ],
-        "color": "#65CB25"
+        "color": "#BCC2C7"
       }
     },
     {
@@ -2573,31 +875,179 @@
       }
     },
     {
-      "command": "occurrence.copy",
+      "command": "occurrence.move",
       "params": {
-        "occurrence": 101
+        "occurrence": 4,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            15
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
       }
-    },
-    {
-      "command": "occurrence.copy",
-      "params": {
-        "occurrence": 108
-      }
-    },
-    {
-      "command": "occurrence.copy",
-      "params": {
-        "occurrence": 113
-      }
-    },
-    {
-      "command": "component.list",
-      "params": {}
     },
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 29,
+        "occurrence": 8,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1,
+            0,
+            0,
+            15
+          ],
+          [
+            0,
+            1,
+            0,
+            -57.5
+          ],
+          [
+            0,
+            0,
+            1,
+            1.4000000000000004
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 18,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -19.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -7
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 26,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -19.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            6.4
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 36,
+        "capture": true,
+        "move_grounded": true,
+        "to_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            32
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -19.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            6.4
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": 42,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2611,13 +1061,13 @@
             0,
             1,
             0,
-            0
+            -19.5
           ],
           [
             0,
             0,
             1,
-            28.5
+            1.9000000000000004
           ],
           [
             0,
@@ -2631,41 +1081,7 @@
     {
       "command": "occurrence.move",
       "params": {
-        "occurrence": 65,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1,
-            0,
-            0,
-            -45
-          ],
-          [
-            0,
-            1,
-            0,
-            -98.0
-          ],
-          [
-            0,
-            0,
-            1,
-            31.0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 69,
+        "occurrence": 46,
         "capture": true,
         "move_grounded": true,
         "to_matrix": [
@@ -2673,19 +1089,19 @@
             1,
             0,
             0,
-            0
+            32
           ],
           [
             0,
             1,
             0,
-            0
+            -19.5
           ],
           [
             0,
             0,
             1,
-            40
+            1.4000000000000004
           ],
           [
             0,
@@ -2695,214 +1111,6 @@
           ]
         ]
       }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 101,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            -6
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            41
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            20.5
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 108,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            -6
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            41
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            44
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 113,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            6
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            61
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            44
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 118,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            -1.0,
-            0.0,
-            0.0,
-            -108
-          ],
-          [
-            0.0,
-            -1.0,
-            0.0,
-            -41
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            20.5
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 119,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            -1.0,
-            0.0,
-            0.0,
-            -108
-          ],
-          [
-            0.0,
-            -1.0,
-            0.0,
-            -41
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            44
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "occurrence.move",
-      "params": {
-        "occurrence": 120,
-        "capture": true,
-        "move_grounded": true,
-        "to_matrix": [
-          [
-            -1.0,
-            0.0,
-            0.0,
-            -120
-          ],
-          [
-            0.0,
-            -1.0,
-            0.0,
-            -61
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            44
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
-        ]
-      }
-    },
-    {
-      "command": "component.list",
-      "params": {}
     }
   ]
 }
