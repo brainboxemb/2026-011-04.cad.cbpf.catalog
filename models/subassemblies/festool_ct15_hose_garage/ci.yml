@@ -1,0 +1,65 @@
+schema: 1
+id: festool-ct15-hose-garage
+builder: forge
+process: false
+dependencies: [festool-ct15]
+execution_dependencies: []
+variants:
+  - id: festool-ct15-hose-garage
+    source: cbpf/model.py
+    artifacts: []
+    snapshot:
+      camera: {target: [15, -20, 4], yaw: -0.75, pitch: 0.65, distance: 150, fov: 0}
+    snapshots:
+      - name: top.png
+        camera: {target: [15, -20, 4], yaw: 0, pitch: 1.57079632679, distance: 150, fov: 0}
+      - name: underside.png
+        camera: {target: [15, -20, 4], yaw: -0.75, pitch: -0.65, distance: 150, fov: 0}
+      - name: side.png
+        camera: {target: [15, -20, 4], yaw: -1.57079632679, pitch: 0.12, distance: 150, fov: 0}
+  - id: festool-ct15-hose-garage-unlocked
+    source: cbpf/unlocked.py
+    artifacts: []
+    snapshot:
+      camera: {target: [15, -20, 4], yaw: -0.75, pitch: 0.65, distance: 150, fov: 0}
+    snapshots:
+      - name: top.png
+        camera: {target: [15, -20, 4], yaw: 0, pitch: 1.57079632679, distance: 150, fov: 0}
+      - name: underside.png
+        camera: {target: [15, -20, 4], yaw: -0.75, pitch: -0.65, distance: 150, fov: 0}
+      - name: side.png
+        camera: {target: [15, -20, 4], yaw: -1.57079632679, pitch: 0.12, distance: 150, fov: 0}
+  - id: festool-ct15-hose-garage-released
+    source: cbpf/released.py
+    artifacts: []
+    snapshot:
+      camera: {target: [15, -20, 4], yaw: -0.75, pitch: 0.65, distance: 150, fov: 0}
+    snapshots:
+      - name: top.png
+        camera: {target: [15, -20, 4], yaw: 0, pitch: 1.57079632679, distance: 150, fov: 0}
+      - name: underside.png
+        camera: {target: [15, -20, 4], yaw: -0.75, pitch: -0.65, distance: 150, fov: 0}
+      - name: side.png
+        camera: {target: [15, -20, 4], yaw: -1.57079632679, pitch: 0.12, distance: 150, fov: 0}
+  - id: festool-ct15-hose-garage-mechanism
+    source: cbpf/mechanism.py
+    artifacts: []
+    snapshot:
+      camera: {target: [15, -25, 10], yaw: -0.75, pitch: 0.65, distance: 235, fov: 0}
+    snapshots:
+      - name: top.png
+        camera: {target: [15, -20, 2], yaw: 0, pitch: 1.57079632679, distance: 235, fov: 0}
+      - name: underside.png
+        camera: {target: [15, -20, 2], yaw: -0.75, pitch: -0.65, distance: 235, fov: 0}
+      - name: side.png
+        camera: {target: [15, -20, 2], yaw: -1.57079632679, pitch: 0.12, distance: 235, fov: 0}
+  - id: festool-ct15-hose-garage-t-loc
+    source: cbpf/t_loc.py
+    artifacts: []
+    snapshot:
+      camera: {target: [0, 0, -3], yaw: -0.75, pitch: 1.15, distance: 80, fov: 0}
+    snapshots:
+      - name: front.png
+        camera: {target: [0, 0, 0], yaw: 0, pitch: 1.57079632679, distance: 75, fov: 0}
+      - name: rear.png
+        camera: {target: [0, 0, -4], yaw: -0.75, pitch: -0.8, distance: 75, fov: 0}
