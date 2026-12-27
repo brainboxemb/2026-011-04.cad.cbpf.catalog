@@ -16,6 +16,21 @@ FRAME_RADIUS_MM = 22
 FRAME_OPENING_RADIUS_MM = 15
 FRAME_LID_CLEARANCE_MM = 0.5
 
+# Elastic hose-retaining cord: estimated from the supplied photos.
+# Both strands run along Y, on the side opposite the offset handle.
+CORD_CENTER_X_MM = 52
+CORD_SPACING_MM = 36
+CORD_SLOT_WIDTH_MM = 14
+CORD_SLOT_DEPTH_MM = 18
+CORD_SLOT_RADIUS_MM = 3
+CORD_SLOT_HEIGHT_MM = 22
+CORD_BRIDGE_RELIEF_MM = 6
+CORD_REAR_POCKET_WIDTH_MM = 58
+CORD_REAR_POCKET_DEPTH_MM = 15
+CORD_REAR_POCKET_HEIGHT_MM = 14
+CORD_ANCHOR_HOLE_DIAMETER_MM = 10
+CUT_OVERHANG_MM = 5
+
 LID_WIDTH_MM = 350
 LID_DEPTH_MM = 236
 LID_RADIUS_MM = 14
@@ -66,10 +81,69 @@ class CT15UpperFrame:
             LID_DEPTH_MM + 2 * FRAME_LID_CLEARANCE_MM,
             radius=FRAME_OPENING_RADIUS_MM,
         ).extrude(FRAME_HEIGHT_MM + 2).move(z=-1)
-        notch = Box(28, 17, 15).move(
-            y=-FRAME_DEPTH_MM / 2 - 1, z=FRAME_HEIGHT_MM - 13,
+        frame = frame - cavity
+        frame = self._cut_front_cord_slots(frame)
+        return self._cut_rear_cord_anchor(frame)
+
+    def _cut_front_cord_slots(self, frame):
+        """Cut the two cord guides, leaving a retaining tab between them."""
+        # Front edge, viewed from above (Y negative):
+        #       slot | central tab | slot
+        # The shallow connecting relief leaves the tab projecting between
+        # the two deeper slots.
+        edge_y = -FRAME_DEPTH_MM / 2
+        floor_z = FRAME_HEIGHT_MM - CORD_SLOT_HEIGHT_MM
+        for side in (-1, 1):
+            slot = RoundedRectangle2D(
+                CORD_SLOT_WIDTH_MM,
+                CORD_SLOT_DEPTH_MM + CUT_OVERHANG_MM,
+                radius=CORD_SLOT_RADIUS_MM,
+            ).extrude(CORD_SLOT_HEIGHT_MM + 1).move(
+                x=CORD_CENTER_X_MM + side * CORD_SPACING_MM / 2,
+                y=edge_y + (CORD_SLOT_DEPTH_MM - CUT_OVERHANG_MM) / 2,
+                z=floor_z,
+            )
+            frame = frame - slot
+        relief = Box(
+            CORD_SPACING_MM,
+            CORD_BRIDGE_RELIEF_MM + CUT_OVERHANG_MM,
+            CORD_SLOT_HEIGHT_MM + 1,
+            anchor=Anchor.BOTTOM,
+        ).move(
+            x=CORD_CENTER_X_MM,
+            y=edge_y + (CORD_BRIDGE_RELIEF_MM - CUT_OVERHANG_MM) / 2,
+            z=floor_z,
         )
-        return (frame - cavity) - notch
+        return frame - relief
+
+    def _cut_rear_cord_anchor(self, frame):
+        """Recess the two cord exits in the rear edge of the housing."""
+        edge_y = FRAME_DEPTH_MM / 2
+        floor_z = FRAME_HEIGHT_MM - CORD_REAR_POCKET_HEIGHT_MM
+        pocket = RoundedRectangle2D(
+            CORD_REAR_POCKET_WIDTH_MM,
+            CORD_REAR_POCKET_DEPTH_MM + CUT_OVERHANG_MM,
+            radius=CORD_SLOT_RADIUS_MM,
+        ).extrude(CORD_REAR_POCKET_HEIGHT_MM + 1).move(
+            x=CORD_CENTER_X_MM,
+            y=edge_y - (CORD_REAR_POCKET_DEPTH_MM - CUT_OVERHANG_MM) / 2,
+            z=floor_z,
+        )
+        frame = frame - pocket
+        # Use vertical clearance holes until the real passage and underside
+        # anchoring geometry have been measured.
+        for side in (-1, 1):
+            bore = Cylinder(
+                d=CORD_ANCHOR_HOLE_DIAMETER_MM,
+                h=floor_z + 2,
+                anchor=Anchor.BOTTOM,
+            ).move(
+                x=CORD_CENTER_X_MM + side * CORD_SPACING_MM / 2,
+                y=edge_y - CORD_REAR_POCKET_DEPTH_MM / 2,
+                z=-1,
+            )
+            frame = frame - bore
+        return frame
 
 
 @component
