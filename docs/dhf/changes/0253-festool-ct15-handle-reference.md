@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Photo-based CAD passed; cord interface revision pending native build and physical fit |
+| Status | Cord interface CAD passed; physical fit open; removable mounting concept in Change 0254 |
 | Author | ChatGPT, at maintainer request, 2026-12-27 |
 | Decision | Use the supplied structured OpenSCAD mount project as the starting point |
 | Issue | [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) |
@@ -80,3 +80,5 @@ Photograph-derived dimensions may not match the real machine. The source does no
 
 - The previous photo-based reference passed [CI 52126522024](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52126522024), head `6252b33dcd3cec20a258602b34ae1488981ae35e`: CAD build and verification 2.83 s; total build pipeline 16.24 s; CI job 44 s. No physical or assembly-contact checks were performed.
 - The maintainer pointed out the missing elastic hose-retaining cord geometry and supplied three additional photographs from a marketplace listing. The prior single centered notch is replaced with two front guide slots and a central tab, plus a recessed hinge-side anchor pocket with two passage envelopes. Position estimates use the previous top-view correction; the depth and bore direction are explicit trial choices. The cord, underside anchoring hardware and final hose garage are not modeled. The verification specification contains the dimensions and independent volume calculation.
+
+- [CI 52128300594](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52128300594) succeeded at head `73207207d9553fd8b7bdc7c918f62d6f02958e7b`. The owner requested a plate with side lips, a cord path and removable handle clamps. See [Change 0254](0254-festool-ct15-removable-mount.md). The reference remains provisional.
