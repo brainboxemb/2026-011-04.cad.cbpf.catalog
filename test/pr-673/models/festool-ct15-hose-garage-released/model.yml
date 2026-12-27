@@ -4,15 +4,16 @@ license: CC-BY-NC-SA-4.0
 purpose: [example]
 section: subassemblies
 title: Festool CT 15 — Rotary Latch Study
-tagline: One recessed outer-rim latch, shown in its operating positions
+tagline: Vertical T-Loc and horizontal retaining tongue
 description: >
   A short section of the CT 15 handle shows how the latch works.
   The orange knob turns a broad tongue beneath the outside rim.
-  The green rotary T-lock secures the orange knob. Both controls
-  sit down inside the handle opening, level with the raised rim.
+  The rounded green T-Loc rotates vertically about a horizontal axis.
+  Its curved rear rib secures the orange knob. Both controls sit in
+  the handle opening, with the closed T-Loc near the rim height.
   The middle grip remains free. The full mounting frame is not shown
   while the mechanism is being reviewed.
-parameters: "30 mm orange knob; 40 mm lower tongue; 36 × 26 mm green paddle"
+parameters: "30 mm orange knob; 40 mm lower tongue; 36 × 27 mm green T-Loc"
 source_files: [cbpf/festool_ct15_hose_garage.py]
 warning:
   title: Design study
@@ -23,14 +24,14 @@ warning:
 variants:
   festool-ct15-hose-garage:
     title: "1. Locked"
-    description: The orange tongue reaches below the outer rim. The green T-lock enters the orange knob notch.
+    description: The orange tongue reaches below the outer rim. The curved rear rib of the upright T-Loc enters the orange knob notch.
     extra_views:
       title: Operating mechanism
       items:
         - kind: build
           src: top.png
           alt: Top view
-          caption: Orange knob and green T-lock in the recess
+          caption: Orange knob and vertical green T-Loc in the recess
         - kind: build
           src: underside.png
           alt: Underside view
@@ -38,17 +39,17 @@ variants:
         - kind: build
           src: side.png
           alt: Side view
-          caption: Control height relative to the handle rim
+          caption: Vertical T-Loc face and height relative to the rim
   festool-ct15-hose-garage-unlocked:
     title: "2. T-lock open"
-    description: The green paddle is turned away. The orange tongue still sits under the rim.
+    description: The green T-Loc is turned vertically through 90 degrees. The orange tongue still sits under the rim.
     extra_views:
       title: Operating mechanism
       items:
         - kind: build
           src: top.png
           alt: Top view
-          caption: Orange knob and green T-lock in the recess
+          caption: Orange knob and vertical green T-Loc in the recess
         - kind: build
           src: underside.png
           alt: Underside view
@@ -56,7 +57,7 @@ variants:
         - kind: build
           src: side.png
           alt: Side view
-          caption: Control height relative to the handle rim
+          caption: Vertical T-Loc face and height relative to the rim
   festool-ct15-hose-garage-released:
     title: "3. Released"
     description: The orange tongue is turned 90 degrees and clears the rim.
@@ -66,7 +67,7 @@ variants:
         - kind: build
           src: top.png
           alt: Top view
-          caption: Orange knob and green T-lock in the recess
+          caption: Orange knob and vertical green T-Loc in the recess
         - kind: build
           src: underside.png
           alt: Underside view
@@ -74,7 +75,7 @@ variants:
         - kind: build
           src: side.png
           alt: Side view
-          caption: Control height relative to the handle rim
+          caption: Vertical T-Loc face and height relative to the rim
   festool-ct15-hose-garage-mechanism:
     title: "4. Exploded view"
     description: The upper controls, carrier, lower tongue and fasteners are separated vertically.
@@ -84,7 +85,7 @@ variants:
         - kind: build
           src: top.png
           alt: Top view
-          caption: Orange knob and green T-lock in the recess
+          caption: Orange knob and vertical green T-Loc in the recess
         - kind: build
           src: underside.png
           alt: Underside view
@@ -92,4 +93,18 @@ variants:
         - kind: build
           src: side.png
           alt: Side view
-          caption: Control height relative to the handle rim
+          caption: Vertical T-Loc face and height relative to the rim
+  festool-ct15-hose-garage-t-loc:
+    title: "5. T-Loc front and rear"
+    description: Broad rounded upper edge, tapered lower lobe, central hub and curved rear locking rib. Independent scaled trial geometry, not an original spare part.
+    extra_views:
+      title: Front and rear details
+      items:
+        - kind: build
+          src: front.png
+          alt: Rounded T-Loc front shape
+          caption: Wide upper edge and rounded lower lobe
+        - kind: build
+          src: rear.png
+          alt: Central hub and curved rear rib
+          caption: Curved locking profile behind the control
