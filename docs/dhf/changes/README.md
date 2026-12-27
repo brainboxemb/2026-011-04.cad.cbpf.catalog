@@ -255,3 +255,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0252](0252-bathroom-gap-shelf.md) | Design a removable bathroom gap shelf |
 | [0253](0253-festool-ct15-handle-reference.md) | Festool CT 15 handle mounting reference |
 | [0254](0254-festool-ct15-removable-mount.md) | Removable CT 15 mounting plate |
+| [0255](0255-festool-ct15-snap-latch.md) | Spring-loaded CT 15 snap latches |

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Concept; CAD review pending |
+| Status | Superseded by Change 0255; screw concept not accepted |
 | Author | ChatGPT, at maintainer request, 2026-12-27 |
 | Decision | Trial two sliding hooks with hand screws |
 | Issue | [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) |
@@ -66,3 +66,5 @@ The grip is curved in reality and its cross-section and underside space have not
 ## Implementation and first build
 
 The four source targets are implemented with the pinned public Box, RoundedRectangle2D, Cylinder, Boolean, component, assembly and placement operations. The two independent poses use the same physical part definitions. The first run [52130354830](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52130354830) failed before CAD execution: the project descriptor listed the local import directory before the dependency directory, contrary to the sorted catalog order. The CI job took 8 s. Correct the import order only; do not change the test scope or geometric expectations.
+
+The corrected descriptor build [52130460426](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52130460426) passed, including Pages review. The owner rejected the screw-operated mechanism in favour of automatic snap engagement. See [Change 0255](0255-festool-ct15-snap-latch.md).
