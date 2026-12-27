@@ -258,3 +258,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0255](0255-festool-ct15-snap-latch.md) | Spring-loaded CT 15 snap latches |
 | [0256](0256-festool-ct15-rotary-latch.md) | Wide rotating CT 15 handle latches |
 | [0257](0257-festool-ct15-open-frame.md) | Open CT 15 frame and outer handle-rim latches |
+| [0258](0258-festool-ct15-recessed-rotary-interlock.md) | Recessed rotary CT 15 dog and interlock |

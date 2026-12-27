@@ -1,38 +1,41 @@
-# Festool CT 15 open mounting frame — verification
+# CT 15 recessed rotary latch — verification
 
-The frame surrounds the outer housing. It has no crossbars over the lid or central grip. Two local arms reach the outside of the raised handle surround from opposite perimeter rails. Their jaws turn outward under the outer edge of the finger openings, not under the middle grip.
+The lower orange dog turns 90 degrees in the horizontal plane. The orange top actuator turns with the dog through a square key. A separate green rotary interlock enters the notch of the orange actuator. Open the green interlock first, then turn the orange actuator to release the lower dog. The top controls are flush with the frame top at Z=48 mm. The centre grip is not used as a contact surface.
 
-## Nominal design dimensions
+## Trial geometry
 
-| Feature | Trial value |
+| Feature | Value |
 | --- | --- |
-| Outside frame | 415 × 290 × 8 mm, R15 |
-| Single opening | 365 × 250 mm, R12 |
-| Local latch arms | 48 × 64 mm, terminating at Y=±61 mm |
-| Pivot centres | X=0, Y=+66 and X=-100, Y=-66; Z=56 mm |
-| Jaw width and axle | 30 mm; Ø8 mm axle with 8 mm thick cheeks |
-| Locked toe | Y=+65 or -65 mm; shoulder Z=27 mm |
-| Nominal outer opening edge | Y=±57.5 mm |
-| Nominal underside of lid | Z=28.5 mm |
-| Opening rotation | 35 degrees |
-| Cord paths | X=34 and 70 mm |
+| Open frame | 415 × 290 × 8 mm; opening 365 × 250 mm |
+| Local arms | 64 × 104 mm; end at Y=±21 mm |
+| Dog axes | X=-6, Y=41 and X=-108, Y=-41 |
+| Lower dog | 14 × 32 × 6 mm, R5; local Y=-6 to +26 mm |
+| Dog shaft | Ø8 mm; 6 mm square key; Ø8.4 floor bore |
+| Upper control | 30 × 18 mm overall, 4 mm thick; 6.2 mm square keyway |
+| Interlock axis | 12 mm sideways and 20 mm outward from dog axis |
+| Interlock | 4 mm thick; Ø5 pivot, Ø5.4 bore |
+| Detent provision | Ø2.5 plunger bore; two Ø2.8 × 0.8 mm seats |
+| Pocket | 49 × 46 × 4 mm; 4 mm floor thickness |
 
-The 7.5 mm nominal toe overlap is with the lid's outer handle rim. There is 1.5 mm vertical clearance: this is a geometry and retention study, not a preload clamp. The original lid release occupies X=-75 to -15 mm near Y=-98 mm. The front arm occupies X=-124 to -76 mm, leaving 1 mm nominal plan clearance from the latch outline. The rear arm occupies X=-24 to +24 mm; its axle head extends to X=26.5 mm, leaving 2.5 mm nominal clearance from the first cord channel's edge at X=29 mm. Actual access and cord sag remain to be checked.
+The dog spans Y=35–67 mm when engaged. Its outward end overlaps the nominal Y=57.5 mm rim edge by 9.5 mm, with 2 mm vertical gap below the nominal lid underside (dog top Z=26.5 mm). In the released position its Y span is 34–48 mm, giving 9.5 mm clearance to the straight opening edge. The rounded opening at the actual station must be checked, as must the unmodeled underside hardware. The front station's released tongue points toward the middle in X, not toward the end of the opening. The two dog stems stay outside the middle grip. The frame arms end at |Y|=21, beyond the nominal |Y|=12 grip boundary.
 
-## Motion and closing stop
+## Independent motion study
 
-The nominal positive-Y jaw section is extruded 30 mm across X. Its pivot lies at Y=66 mm. Its outermost retaining toe is at Y=65 mm locked, and the rim edge is at Y=57.5 mm. Thus an upward pull on the frame, producing a downward reaction on the toe, tends to close the jaw against the stop on the arm. This does not prevent opening when unloaded; a detent or equivalent retention and actual preload still need design.
+The actuator and interlock outlines are independent planar polygons of areas 347.25 and 180.55 mm². The fixed stop occupies local X=-17 to -10, Y=5.5 to 10 mm. A polygon intersection calculation sampled 901 poses at 0.1-degree steps:
+- Interlock opening with the dog closed: zero sampled intersection area.
+- Dog opening after the interlock is open: zero sampled intersection with the interlock or fixed stop; minimum sampled gap to interlock 0.514 mm.
+- Incorrect attempt to close the interlock with the dog fully open: 9.075 mm² nominal intersection, so the tongue cannot enter the closed position.
+- With the interlock closed, a 3-degree attempted positive dog rotation intersects it (0.0387 mm²); a 3-degree negative turn intersects the fixed stop (0.2948 mm²). There is small nominal angular play, not a zero-backlash lock.
 
-The 35-degree release swings the toe inward and raises the lever. No separate pull pin is required in this trial. The actual ribbed underside and available access must be measured.
+These are section checks, not native joint/force tests. The green paddle itself is not yet retained against axial removal or accidental rotation. The modeled detent seats do not constitute an installed spring detent. A captive axle/fastener, detent selection, a deliberate open stop for the dog, actual rim contact/preload, and strength require further design.
 
-An independent polygon/rectangle clipping calculation sampled the section at 0.1 degree increments. Against the nominal surround (Y=57.5–67.5, Z=28.5–38.9), adjacent lid (Y=67.5–120, Z=28.5–34.4), grip (Y=0–12, Z=29.9–38.9), and arm (Y=61–125, Z=40–48), the maximum sampled intersection area was 0 mm². The minimum positive-Y extent was approximately 24.3 mm, at least 12 mm from the central grip in plan. This is an analytical section study, not a native full-assembly interference check. The real underside may differ substantially.
-
-## Numerical CAD checks
+## Native CAD checks
 
 Independent volumes:
-- Frame: outer rounded rectangle minus inner rounded rectangle, multiplied by 8; add four pads, four lips, two arms and four cheeks; subtract four Ø8.2 bores and two semicircular cord channels over 40 mm of rail = 342612.23386572 mm³.
-- Jaw: 943.5 mm² profile area less Ø8.2 bore area, multiplied by 30 = 26720.69482479 mm³.
-- Axle: Ø8 × 47 shaft and two Ø12 × 3 heads = 3041.06168867 mm³.
-- Assembly: eight closed solids (three unchanged vacuum bodies, frame, two jaws, two axles); rotated bounds calculated from the 14 independent section vertices.
+- Frame: perimeter ring + pads + side lips + two arms, less two rectangular pockets, plus their fixed stops, less four pivot bores, four detent seats and two semicircular cord channels = 370931.89607798 mm³.
+- Dog: rounded 14 × 32 profile × 6, plus Ø8 × 17.5 shaft and 6 × 6 × 4 key = 3582.88484104 mm³.
+- Actuator: polygon area minus 6.2² keyway, multiplied by 4 = 1235.24000000 mm³.
+- Interlock: polygon area × 4, plus Ø5 × 4 shaft, less Ø2.5 × 4 plunger bore = 781.10486225 mm³.
+- Installed assemblies: ten closed solids (three unchanged vacuum bodies, frame, two dogs, two actuators and two interlocks). Frame-only mechanism view: seven solids. Quarter-turn bounds calculated independently by swapping axes and signs.
 
-The native checks use 0.01 mm linear and 0.1 mm³ volume comparison tolerances. The frame is not strength-qualified. The grip section, actual outer rim thickness, screw/axle retention, cord access, lever detent, and pressure mechanism must be verified before use. Do not lift the vacuum using the mount.
+Native comparison tolerances are 0.01 mm and 0.1 mm³. Physical fit and retention are unverified. Do not lift the vacuum using the mount.

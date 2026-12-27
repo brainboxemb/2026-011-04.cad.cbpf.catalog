@@ -1,4 +1,4 @@
-"""One outer-rim jaw in its pivot coordinate frame."""
-from festool_ct15_hose_garage import CT15RotaryJaw
+"""Standalone CT15RotaryDog component."""
+from festool_ct15_hose_garage import CT15RotaryDog
 
-model = CT15RotaryJaw.with_appearance("#F3A536")()
+model = CT15RotaryDog.with_appearance("#F3A536")()

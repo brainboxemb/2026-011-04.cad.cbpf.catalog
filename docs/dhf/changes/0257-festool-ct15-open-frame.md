@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Design trial; native build pending |
+| Status | CAD passed; superseded by Change 0258 |
 | Decision | Owner rejected the filled plate and clamps on the middle grip |
 | Issue | [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) |
 | Base | `14cb12fb4a9ad040da55b93f0d8a3664d07c00ab` |
@@ -32,3 +32,5 @@ The supplied images of the Thingiverse latch show a broad rounded lever with a c
 ## Rollback
 
 The previous screw, spring slider and central-grip rotary concepts are retained in Git history, not as active catalog variants.
+
+The owner requested an in-plane low-profile T-Loc mechanism instead of a flip-up hinge. See [Change 0258](0258-festool-ct15-recessed-rotary-interlock.md). Previous [CI 52138125841](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52138125841) passed six targets.
