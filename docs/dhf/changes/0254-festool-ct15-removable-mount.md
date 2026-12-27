@@ -62,3 +62,7 @@ The grip is curved in reality and its cross-section and underside space have not
 - [ ] Accept the proposed sliding-hook mechanism or choose another release mechanism.
 - [ ] Plate material, printed segmentation, cord entry radii, pads and hardware sizes.
 - [ ] Required retention force, safe tightening torque and physical test method.
+
+## Implementation and first build
+
+The four source targets are implemented with the pinned public Box, RoundedRectangle2D, Cylinder, Boolean, component, assembly and placement operations. The two independent poses use the same physical part definitions. The first run [52130354830](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52130354830) failed before CAD execution: the project descriptor listed the local import directory before the dependency directory, contrary to the sorted catalog order. The CI job took 8 s. Correct the import order only; do not change the test scope or geometric expectations.
