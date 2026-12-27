@@ -1,52 +1,41 @@
-# Festool CT 15 snap mount — verification
+# Festool CT 15 rotating mount — verification
 
-The plate sits on four pads over the outer housing. Four side lips locate it and two open channels guide the original elastic cord. Two identical catches slide in opposite directions. Their lower ramps push them outward as the mount is lowered over the grip; their flat upper shoulders engage beneath it. The compression springs push inward. Moving both thumb tabs outward releases the mount.
+Two wide jaws at the ends of the carrying grip replace the small sliding mechanisms. Raising the orange levers swings the retaining toes outward and downward. Green pull pins stop the levers rotating when closed. The opening between the latches leaves the centre less obstructed. The plate retains the original side supports and elastic cord channels.
 
-The CT 15 dimensions in Change 0253 are photo estimates, not physical measurements. All mechanism dimensions below are first-trial values.
+The first trial is positive retention with a nominal 0.5 mm gap, not an adjustable force clamp or an over-centre toggle. The real CT 15 dimensions remain unmeasured.
 
 ## Nominal dimensions
 
-| Feature | Trial dimension |
+| Feature | Trial value |
 | --- | --- |
-| Plate | 415 × 250 × 8 mm, R15; underside Z=40 mm |
-| Supports and lips | Four 24 × 60 × 6 mm pads, four 4 × 60 × 20 mm lips, 1 mm side clearance |
-| Windows and cord channels | Two 65 × 174 mm R12 windows; R5 channels at X=34 and 70 mm |
-| Catch guide openings | 20 × 26 mm, at X=-85, Y=31 and X=-5, Y=-31 |
-| Catch stem and foot | 18 × 12 mm stem, 15 mm inward toe projection, 10 mm ramp rise over 15 mm run |
-| Retaining shoulder | Z=29.4 mm, 0.5 mm below nominal grip underside |
-| Carriage / thumb tab | 28 × 16 × 8 mm carriage; 10 × 10 × 8 mm tab |
-| Cover | 36 × 62 × 12 mm body, 29 mm inner width, 9 mm inner height, 3 mm roof |
-| Cover flanges | 6 mm wide, 4 mm high; four Ø3.5 clearance holes and plate Ø2.5 × 5 pilot holes per cover |
-| Spring space | Ø8 outside, Ø5 inside; 38 mm locked, 26 mm released; Ø4 × 8 mm locating pins |
-| Release stroke | 12 mm outward, no vertical adjustment |
-
-The two guide covers are fixed to the plate. The carriage is wider than the stem opening and the thumb opening, so it remains trapped between the cover and plate. A flat front wall stops the carriage at the locked position. The outer end of the thumb slot limits outward movement. Covers are shown with assembly screw holes; fasteners are not yet selected or modeled. The spring bodies are space envelopes, not actual helical springs. Spring rate, free length and solid length must be selected and tested.
+| Plate | 415 × 250 × 8 mm, R15 |
+| Windows | Left 36 × 174 mm, central 48 × 150 mm, right 65 × 174 mm |
+| Jaw width | 36 mm (previously 18 mm) |
+| Pivot positions | X=-105 and 0, Y=+25 and -25, Z=56 mm |
+| Jaw foot | 27 mm deep, 8 mm thick, nominal grip overlap 8 mm |
+| Opening rotation | 40 degrees, lever length 36 mm from pivot |
+| Bearings | Two 8 mm cheeks per jaw, 37 mm inner gap, 32 × 16 mm side profile |
+| Pivot and lock | Ø8 and Ø6 pins, Ø8.2 and Ø6.2 bores, lock offset 16 mm |
+| Lock pin travel | 7 mm outward along the pivot axis, toward the middle of the plate |
+| Through-opening | 37 × 30 mm at each jaw |
 
 ## Engagement and release
 
-At both catch stations the nominal grip occupies Y=-12 to +12 mm. The positive-Y catch's toe is at Y=4 mm locked and Y=16 mm released. Thus the shoulder has 8 mm overlap under the grip locked and 4 mm plan clearance released. The upper shoulder sits 0.5 mm below the grip when the plate rests on its pads. The sloping lower face rises toward the toe; lowering the mount is intended to push the catch outward against its spring. The spring then returns the shoulder beneath the grip. The opposite catch is rotated 180 degrees.
+With both levers down, each toe reaches to Y=4 mm (or -4 mm), and the grip extends to Y=12 mm (or -12 mm). The shoulder top is at Z=29.4 mm, 0.5 mm below the provisional grip. The positive locking pin crosses the inner bearing cheek and enters the jaw by 5.5 mm. An upward pull could otherwise rotate the lever open. Pull each pin 7 mm so its end clears the jaw, then lift the lever 40 degrees. The toe swings clear of the grip. Reverse this sequence after lowering the plate over the housing.
 
-To release, move the two tabs away from the grip and lift the plate. They must be held outward until the feet clear the grip. The stem stays in the through-slot throughout travel. The cover cavity gives 0.5 mm side clearance per carriage side and 1 mm vertical clearance. At maximum travel the spring locating pins still have 10 mm axial separation. No tightening or threaded clamp adjustment is required.
+The jaws are 36 mm wide and the axle is supported on both sides. The previous narrow stems, springs and separate covers are absent. A central 48 mm opening leaves a clear gap between the fixed bearing stations. The right-hand cord channels stay at X=34 and 70 mm. The levers and pins are accessible from above. The positive pin is a simple concept, not yet a captive spring-return latch. The pivot heads are envelopes of a retained axle, not a specified assembly method.
 
-This is a nominal geometric study only. The ramp may jam or fail to clear the real handle. The internal tool holders, underside curvature, spring force, wear, latch retention and simultaneous release require physical tests.
+## Numerical CAD checks
 
-## Independent CAD checks
+The comparison tolerance is 0.01 mm for bounds and 0.1 mm³ for volumes. Independently calculated volumes:
+- Plate: rounded 415 × 250 mm area × 8, plus the four support pads and side lips; minus three windows, two semicircular cord channels and two jaw openings; plus four bearing cheeks minus their bores = 663020.38100173 mm³.
+- Jaw: the 12-vertex YZ section has area 1055.2000 mm². Subtract the Ø8.2 and Ø6.2 bore areas, then multiply by 36 mm = 34999.16839532 mm³.
+- Pivot axle: Ø8 × 53 shaft plus two Ø12 × 3 heads = 3342.65458342 mm³.
+- Lock pin: Ø6 × 14 shaft plus Ø12 × 5 grip = 961.32735200 mm³.
+- Released bounds: rotate each independent jaw section vertex by 40 degrees about its pivot in the YZ plane; mirror the second jaw by 180 degrees about Z. The pin translates by 7 mm. Both assemblies contain ten bodies (three vacuum bodies, one plate, two jaws, two axles and two lock pins).
 
-| Target | Expected result |
-| --- | --- |
-| Plate | One closed solid; local bounds [-207.5,-125,-20] to [207.5,125,8] |
-| Catch | One closed solid; local bounds [-14,-21,-7] to [14,16,39.6] |
-| Cover | One closed solid; local bounds [-24,-12,0] to [24,50,12] |
-| Locked and released assemblies | Ten closed bodies each; unchanged vacuum and plate, two fixed covers, two catches and two spring envelopes; catch displacement 12 mm |
-| Parameters | No editable saved parameters for these fixed trial targets |
-
-Tolerance for numerical geometry comparisons: 0.01 mm and 0.1 mm³. Nominal volumes are derived from elementary sections:
-- Plate: prior plate volume minus eight cylindrical pilot holes = 675081.33367681 mm³.
-- Catch: extruded five-sided foot (27 × 12 − 15 × 10 / 2) × 18, stem, carriage, thumb tab and pin = 12984.13096491 mm³.
-- Cover: outer box minus cavity and thumb slot, plus two flanges minus four screw bores, plus spring pin = 14784.59292489 mm³.
-- Spring envelope: annular area × installed length = 1163.96007816 mm³ locked or 796.39373769 mm³ released.
-- The unchanged vacuum bodies use the prior independently checked reference bounds and volumes.
+The reference body measurements are retained unchanged. These checks do not prove continuous collision-free motion, elastic deformation, pin retention or physical strength. Inspect the released underside: the jaw swings below the grip and may hit the real internal holders.
 
 ## Physical trial
 
-Before printing the whole plate, measure the real grip and clearance beneath it. Make a small latch test with a real spring and establish whether the entry ramp produces automatic engagement, whether the shoulder holds without spring force carrying the vertical load, and whether both tabs can be deliberately released. Check accidental actuation, friction, wear, print orientation, attachment screws, fit, cord abrasion and spring fatigue. The plate is not designed for a particular printer bed. Do not lift the vacuum using this mount.
+Measure the actual grip cross-section and the opening at both grip ends. Test the swing with a small mechanism before manufacturing the full plate. Confirm a captive pull pin or spring detent, actual axle assembly and retention, contact pads and tolerances. The mechanism requires a deliberate release operation, and does not automatically click closed in this revision. A true eccentric or over-centre clamping lever can be studied after the pivot concept is reviewed. Do not lift the vacuum using this mount.

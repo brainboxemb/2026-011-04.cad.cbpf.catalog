@@ -1,4 +1,4 @@
-"""One snap catch with its integral carriage and release tab."""
-from festool_ct15_hose_garage import CT15SlidingHook
+"""One wide rotating jaw in its pivot coordinate frame."""
+from festool_ct15_hose_garage import CT15RotaryJaw
 
-model = CT15SlidingHook.with_appearance("#F3A536")()
+model = CT15RotaryJaw.with_appearance("#F3A536")()
