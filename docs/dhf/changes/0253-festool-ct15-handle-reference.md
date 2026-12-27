@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | First CBPF candidate committed; native build and physical fit pending |
+| Status | Initial CBPF candidate passed; photo-based revision pending native build and physical fit |
 | Author | ChatGPT, at maintainer request, 2026-12-27 |
 | Decision | Use the supplied structured OpenSCAD mount project as the starting point |
 | Issue | [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) |
@@ -26,7 +26,7 @@ Develop a removable hose garage for the Festool CT 15 E. The supplied OpenSCAD m
 | ID | Requirement |
 | --- | --- |
 | R1 | Preserve the supplied ZIP as the reference; its dimensions are provisional, not verified manufacturer dimensions. |
-| R2 | Represent the 405 × 300 × 34 mm frame, 332 × 236 mm lid, offset 142 × 91 mm handle opening and 124 × 16 × 9 mm grip. Retain the separate green latch and closed lid location. |
+| R2 | Establish the 405 × 300 × 34 mm provisional frame and a closed-lid reference. Preserve the initial source conversion in Git; refine the plan proportions against the supplied top photograph, documenting each revised estimate. Retain the separate green latch. |
 | R3 | Keep the reference components separate from the future clamp, mounting plate and hose garage. |
 | R4 | Keep the new owner out of permanent CAD builds until reviewed and accepted. |
 
@@ -66,4 +66,10 @@ Photograph-derived dimensions may not match the real machine. The source does no
 - The original archive is retained in `models/components/festool_ct15/reference/`; local and repository Git blob SHA match `138cc512103b99baf338a90b2f261a06ec2ee34a`.
 - The first CBPF reference uses three components in a fixed closed-lid assembly. It uses the pinned RoundedRectangle2D, extrude, move, union, cut, component and assembly contracts.
 - The independent expected body bounds and volumes come from the supplied dimensions and integrated planar sections, not the candidate output. The cosmetic panel grooves and latch thumb recess are omitted. The source floor, corner overlap, and latch height are retained as provisional; the photographs do not verify the grip cross-section or underside.
-- Native qualification and TEST publication remain pending. No accessory has been designed.
+- No accessory has been designed.
+
+## Initial conversion evidence and photo review
+
+- [CI run 52125110199](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52125110199), head `947f20697b99d95df8f8b2ddf15ab9bc91ec1493`: one CAD variant passed native bounds, volume and parameter-table checks. CAD build and verification time 2.07 s; total build pipeline time 19.75 s; CI job time 45 s. Pages review and subsequent Pages publication succeeded. No model-specific or physical tests were run. The review image revealed the undersized grip and incorrect latch position.
+- [CI run 52125888128](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52125888128), head `aa2cbb55535f1896558bd46a56c892982e9f89c7`: archive retention revision passed. The archive is byte-identical to the upload.
+- Photo-based revision: approximate projective correction of the supplied top view, assuming the original 405 × 300 mm frame. Update the lid width to 350 mm, opening to 165 × 115 mm, grip to one 190 × 24 mm capsule, latch to 60 × 40 mm aligned with the handle, and remove the placeholder solid floor. Retain the unverified vertical dimensions; place the grip and latch near the rim heights visible in the photo. The source remains in the previous commit and original ZIP. The owner-local verification specification records the original and revised values, method and limitations. These are not measurements of the physical machine. The model remains parked.
