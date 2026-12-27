@@ -1,4 +1,4 @@
-"""Mounting plate installed with both hooks engaged."""
-from festool_ct15_hose_garage import CT15HoseGarageMount
+"""locked view of the rotary mount."""
+from festool_ct15_hose_garage import ClampPosition, CT15HoseGarageMount
 
-model = CT15HoseGarageMount()
+model = CT15HoseGarageMount(position=ClampPosition.LOCKED)

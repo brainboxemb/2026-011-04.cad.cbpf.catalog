@@ -5,7 +5,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "CT15RotaryJaw",
+        "name": "CT15RotaryDog",
         "parent": 0,
         "activate": true
       }
@@ -27,67 +27,48 @@
       }
     },
     {
-      "command": "sketch.line",
+      "command": "sketch.rectangle.rounded",
       "params": {
-        "points": [
-          [
-            -25,
-            -37
-          ],
-          [
-            -1,
-            -37
-          ],
-          [
-            -1,
-            -29
-          ],
-          [
-            -15,
-            -29
-          ],
-          [
-            -15,
-            -8
-          ],
-          [
-            -4,
-            -8
-          ],
-          [
-            5,
-            -5
-          ],
-          [
-            7,
-            0
-          ],
-          [
-            5,
-            5
-          ],
-          [
-            0,
-            7
-          ],
-          [
-            -28,
-            9
-          ],
-          [
-            -31,
-            5
-          ],
-          [
-            -31,
-            -2
-          ],
-          [
-            -25,
-            -8
-          ]
+        "p0": [
+          -7.0,
+          -16.0
         ],
-        "closed": true
+        "p1": [
+          7.0,
+          16.0
+        ],
+        "radius": 5.0
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entities": [
+          "p13"
+        ],
+        "fixed": true
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": 4.0,
+        "scale_sketch": false
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": 22.0,
+        "scale_sketch": false
       }
     },
     {
@@ -95,13 +76,18 @@
       "params": {}
     },
     {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
       "command": "solid.extrude",
       "params": {
         "sketch": 3,
         "direction": "positive",
         "operation": "new",
-        "distance": 15.0,
-        "distance2": 15.0
+        "distance": 6
       }
     },
     {
@@ -110,46 +96,42 @@
         "bodies": [
           "Body1"
         ],
-        "matrix": [
-          [
-            0.0,
-            0.0,
-            1.0,
-            0.0
-          ],
-          [
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
+        "translate": [
+          0.0,
+          10.0,
+          0.0
         ]
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 8.2,
-        "height": 32.0,
+        "diameter": 8.0,
+        "height": 17.5,
         "base": [
-          -16.0,
           0.0,
-          0.0
+          0.0,
+          6.0
         ],
-        "axis": "X",
-        "operation": "cut",
+        "axis": "Z",
+        "operation": "join",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 6.0,
+        "width": 6.0,
+        "height": 4.0,
+        "operation": "join",
+        "corner": [
+          -3.0,
+          -3.0,
+          23.5
+        ],
         "targets": [
           "Body1"
         ]
