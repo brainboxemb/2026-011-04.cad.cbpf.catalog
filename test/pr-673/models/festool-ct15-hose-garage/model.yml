@@ -4,71 +4,67 @@ license: CC-BY-NC-SA-4.0
 purpose: [example]
 section: subassemblies
 title: Festool CT 15 — Hose Garage Mount
-tagline: Open mounting plate with two wide rotating latches
+tagline: Open perimeter frame with outer handle-rim latches
 description: >
-  A mounting plate sits over the CT 15 upper housing. Four lips locate it
-  against the side edges and two channels guide the original elastic cord.
-  Two wide levers near the ends of the carrying grip rotate their hooks
-  underneath it. Pull the green locking pins and lift the levers to remove
-  the plate. The middle of the grip is left open.
-parameters: "415 × 250 mm trial plate; 36 mm wide jaws; 40 degree release"
+  A narrow frame sits over the CT 15 housing. Two short arms carry
+  rotating jaws that reach underneath the outer edges of the handle
+  openings. The central carrying grip is not clamped or covered.
+  The original elastic cord runs across grooves in the frame.
+  Lift the two levers to release the retaining toes.
+parameters: "415 × 290 mm frame; 365 × 250 mm opening; 35 degree release"
 source_files: [cbpf/festool_ct15_hose_garage.py]
 warning:
   title: Design concept
   body: >
-    Dimensions are based on photographs. Actual fit, pin retention, swing
-    clearance and strength have not been tested. The jaws retain the plate
-    but do not yet apply adjustable clamping pressure. Do not lift the vacuum
-    using this mount.
+    Dimensions are based on photographs. Actual fit, clamping pressure,
+    closed-position detent and strength remain unverified. Do not lift
+    the vacuum using this mount.
 variants:
   festool-ct15-hose-garage:
     title: Mount — locked
-    description: Both levers are down and the green pins prevent them opening. The wide jaws overlap the grip underneath.
+    description: The two jaws face outward beneath the handle surround, leaving the central grip untouched.
     extra_views:
-      title: Mounting and latch details
+      title: Open frame and outer rim
       items:
         - kind: build
           src: top.png
-          alt: Top view with an opening between two rotating latches
-          caption: The middle of the plate is open
+          alt: Large central opening with no crossbars
+          caption: The middle of the lid is left open
         - kind: build
           src: underside.png
-          alt: Wide jaws beneath the grip
-          caption: Retaining shoulders in the locked position
+          alt: Jaws facing outward under the handle rim
+          caption: The central grip is not the retaining surface
         - kind: build
           src: latch.png
-          alt: Pivot and green locking pin
-          caption: The pin blocks unintended lever rotation
+          alt: Outer rim jaw and axle
+          caption: Wide pivoting lever
   festool-ct15-hose-garage-released:
     title: Mount — released
-    description: Withdraw each locking pin and raise the lever. The jaw swings away from the grip.
+    description: Raising each lever swings its retaining toe inward and clear of the outer rim.
     extra_views:
       title: Release details
       items:
         - kind: build
           src: underside.png
-          alt: Released jaws clear of the grip
-          caption: The toes swing outward and downward
+          alt: Released outer rim jaws
+          caption: The toes clear the rim
         - kind: build
           src: latch.png
-          alt: Raised lever and withdrawn locking pin
+          alt: Raised lever
           caption: Release position
   festool-ct15-hose-garage-plate:
-    title: Mounting plate
-    description: The plate carries two pairs of integral bearing cheeks, side lips and the original cord channels.
+    title: Open mounting frame
+    description: One large opening, two local latch arms, four side supports and elastic cord channels.
     extra_views:
-      title: Side supports
+      title: Open frame
       items:
         - kind: build
-          src: underside.png
-          alt: Underside of plate
-          caption: Support pads and locating lips
+          src: top.png
+          alt: Perimeter frame without internal crossbars
+          caption: Only the local latch arms extend inward
   festool-ct15-hose-garage-hook:
-    title: Rotating jaw
-    description: A 36 mm wide lever with an 8 mm thick foot, pivot bore and separate locking bore.
+    title: Outer rim jaw
+    description: A wide pivoting lever with a toe facing outward beneath the lid rim.
   festool-ct15-hose-garage-pivot:
     title: Pivot axle
-    description: Nominal 8 mm metal axle envelope. The removable end retainer remains to be designed.
-  festool-ct15-hose-garage-lock-pin:
-    title: Lock pin
-    description: A short pin engages the lever when down. A captive spring-return mechanism remains to be designed.
+    description: Nominal 8 mm metal axle envelope.
