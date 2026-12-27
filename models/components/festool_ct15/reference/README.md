@@ -1,0 +1,7 @@
+# CT 15 reference source
+
+The maintainer provided `festool_ct15_mount_cad_v01.zip` and photographs of the removed upper housing on 2026-12-27. The ZIP is 7350 bytes, SHA-256 `6ffa27489b63010a4c4c93727670fb31b37ca8b519c03b9b2b893fc22f67bee9`. Its README explicitly states that the dimensions are provisional and based on photographs. The archive is the design input, not a manufacturer drawing.
+
+The original `config.scad` specifies the frame, lid, carrying handle and separate latch. The initial CBPF model uses these nominal dimensions, with the visual ribs and latch thumb recess omitted. See the [verification specification](../verify/verification.md) for known simplifications and physical measurements needed. The source photographs show an open underside and curved grip; the reference does not yet reproduce these details. The third-party photographs have not been republished.
+
+The original ZIP is retained in the conversation upload; adding its original bytes to the repository remains pending.
