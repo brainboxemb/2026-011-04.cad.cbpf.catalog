@@ -253,3 +253,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0249](0249-mft-m8-corner-supports.md) | Anchor left MFT corner brackets to existing M8 inserts |
 | [0251](0251-star-knob-reference.md) | Restore Star Knob tutorial thumbnail |
 | [0252](0252-bathroom-gap-shelf.md) | Design a removable bathroom gap shelf |
+| [0253](0253-festool-ct15-handle-reference.md) | Festool CT 15 handle mounting reference |

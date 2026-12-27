@@ -16,6 +16,7 @@ reviews. Do not start a parked design without the maintainer's decision.
 
 | Area | Remaining work / restart condition |
 | --- | --- |
+| [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) Festool CT 15 Hose Garage | Change 0253: convert the supplied mount CAD reference and confirm carrying handle dimensions before designing the removable base. |
 | #670 Bathroom Gap Shelf | Change 0252: adjustable 140 mm CAD prototype accepted for catalog publication; fixed design retired. Physical print fit, pad grip, hardware and 2 kg load testing remain open. |
 | #577 Guide Rail Square | CAD active; confirm physical fit and self-clamping behavior. |
 | #420 Simple MFT | The generated chamfer now selects four stock edges with no warning; confirm the original desktop reopen symptom is resolved. |
