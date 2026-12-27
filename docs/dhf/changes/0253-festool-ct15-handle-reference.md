@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft; reference and physical fit not yet verified |
+| Status | First CBPF candidate committed; native build and physical fit pending |
 | Author | ChatGPT, at maintainer request, 2026-12-27 |
 | Decision | Use the supplied structured OpenSCAD mount project as the starting point |
 | Issue | [#672](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/672) |
@@ -60,3 +60,10 @@ Photograph-derived dimensions may not match the real machine. The source does no
 - [ ] Actual lid, frame and latch clearance.
 - [ ] Whether the SYS-compatible plate from the original project is still required for the hose garage.
 - [ ] Physical fit and retention requirements for the removable mounting base.
+
+## Implementation checkpoint
+
+- The original archive is retained in `models/components/festool_ct15/reference/`; local and repository Git blob SHA match `138cc512103b99baf338a90b2f261a06ec2ee34a`.
+- The first CBPF reference uses three components in a fixed closed-lid assembly. It uses the pinned RoundedRectangle2D, extrude, move, union, cut, component and assembly contracts.
+- The independent expected body bounds and volumes come from the supplied dimensions and integrated planar sections, not the candidate output. The cosmetic panel grooves and latch thumb recess are omitted. The source floor, corner overlap, and latch height are retained as provisional; the photographs do not verify the grip cross-section or underside.
+- Native qualification and TEST publication remain pending. No accessory has been designed.

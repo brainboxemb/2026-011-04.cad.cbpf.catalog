@@ -4,4 +4,4 @@ The maintainer provided `festool_ct15_mount_cad_v01.zip` and photographs of the 
 
 The original `config.scad` specifies the frame, lid, carrying handle and separate latch. The initial CBPF model uses these nominal dimensions, with the visual ribs and latch thumb recess omitted. See the [verification specification](../verify/verification.md) for known simplifications and physical measurements needed. The source photographs show an open underside and curved grip; the reference does not yet reproduce these details. The third-party photographs have not been republished.
 
-The original ZIP is retained in the conversation upload; adding its original bytes to the repository remains pending.
+The [original ZIP](festool_ct15_mount_cad_v01.zip) is retained unchanged; Git blob `138cc512103b99baf338a90b2f261a06ec2ee34a` matches the local archive.
