@@ -5,7 +5,7 @@
     {
       "command": "component.create",
       "params": {
-        "name": "CT15SlidingHook",
+        "name": "CT15RotaryJaw",
         "parent": 0,
         "activate": true
       }
@@ -32,23 +32,51 @@
         "points": [
           [
             -21,
-            3
+            -34.6
+          ],
+          [
+            6,
+            -34.6
+          ],
+          [
+            6,
+            -8
+          ],
+          [
+            14,
+            -8
+          ],
+          [
+            36,
+            -4
+          ],
+          [
+            36,
+            4
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            -8,
+            8
+          ],
+          [
+            -8,
+            -8
+          ],
+          [
+            -6,
+            -8
+          ],
+          [
+            -6,
+            -26.6
           ],
           [
             -21,
-            5
-          ],
-          [
-            6.0,
-            5
-          ],
-          [
-            6.0,
-            -7
-          ],
-          [
-            -6.0,
-            -7
+            -26.6
           ]
         ],
         "closed": true
@@ -64,8 +92,8 @@
         "sketch": 3,
         "direction": "positive",
         "operation": "new",
-        "distance": 9.0,
-        "distance2": 9.0
+        "distance": 18.0,
+        "distance2": 18.0
       }
     },
     {
@@ -103,51 +131,17 @@
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "length": 18.0,
-        "width": 12.0,
-        "height": 18.6,
-        "operation": "join",
-        "corner": [
-          -9.0,
-          -6.0,
-          5.0
+        "diameter": 8.2,
+        "height": 38.0,
+        "base": [
+          -19.0,
+          0.0,
+          0.0
         ],
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 28.0,
-        "width": 16.0,
-        "height": 8.0,
-        "operation": "join",
-        "corner": [
-          -14.0,
-          -8.0,
-          23.6
-        ],
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "solid.box",
-      "params": {
-        "length": 10.0,
-        "width": 10.0,
-        "height": 8.0,
-        "operation": "join",
-        "corner": [
-          -5.0,
-          -5.0,
-          31.6
-        ],
+        "axis": "X",
+        "operation": "cut",
         "targets": [
           "Body1"
         ]
@@ -156,15 +150,15 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 4.0,
-        "height": 8.0,
+        "diameter": 6.2,
+        "height": 38.0,
         "base": [
-          0.0,
-          8.0,
-          27.6
+          -19.0,
+          16.0,
+          0.0
         ],
-        "axis": "Y",
-        "operation": "join",
+        "axis": "X",
+        "operation": "cut",
         "targets": [
           "Body1"
         ]

@@ -237,11 +237,11 @@
       "command": "sketch.rectangle.rounded",
       "params": {
         "p0": [
-          -32.5,
+          -18.0,
           -87.0
         ],
         "p1": [
-          32.5,
+          18.0,
           87.0
         ],
         "radius": 12.0
@@ -263,7 +263,7 @@
           "l1"
         ],
         "type": "length",
-        "value": 41.0,
+        "value": 12.0,
         "scale_sketch": false
       }
     },
@@ -304,7 +304,7 @@
           "Body2"
         ],
         "translate": [
-          -145.0,
+          -158.0,
           0.0,
           -1.0
         ]
@@ -325,6 +325,101 @@
       "command": "sketch.create",
       "params": {
         "name": "Profile13",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -24.0,
+          -75.0
+        ],
+        "p1": [
+          24.0,
+          75.0
+        ],
+        "radius": 10.0
+      }
+    },
+    {
+      "command": "sketch.constraint.fix",
+      "params": {
+        "entities": [
+          "p13"
+        ],
+        "fixed": true
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l1"
+        ],
+        "type": "length",
+        "value": 28.0,
+        "scale_sketch": false
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "l2"
+        ],
+        "type": "length",
+        "value": 130.0,
+        "scale_sketch": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 17
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 17,
+        "direction": "positive",
+        "operation": "new",
+        "distance": 10
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Body3"
+        ],
+        "translate": [
+          -52.5,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profile16",
         "plane": "XY"
       }
     },
@@ -380,13 +475,13 @@
     {
       "command": "sketch.inspect",
       "params": {
-        "sketch": 17
+        "sketch": 21
       }
     },
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": 17,
+        "sketch": 21,
         "direction": "positive",
         "operation": "new",
         "distance": 10
@@ -396,7 +491,7 @@
       "command": "solid.move",
       "params": {
         "bodies": [
-          "Body3"
+          "Body4"
         ],
         "translate": [
           145.0,
@@ -411,7 +506,7 @@
         "operation": "cut",
         "target": "Body1",
         "tools": [
-          "Body3"
+          "Body4"
         ],
         "keep_tools": false
       }
@@ -453,13 +548,13 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 20.0,
-        "width": 26.0,
+        "length": 37.0,
+        "width": 30.0,
         "height": 10.0,
         "operation": "cut",
         "corner": [
-          -15.0,
-          -44.0,
+          -123.5,
+          18.0,
           -1.0
         ],
         "targets": [
@@ -470,13 +565,115 @@
     {
       "command": "solid.box",
       "params": {
-        "length": 20.0,
-        "width": 26.0,
+        "length": 8.0,
+        "width": 32.0,
+        "height": 16.0,
+        "operation": "join",
+        "corner": [
+          -131.5,
+          17.0,
+          8.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.2,
+        "height": 10.0,
+        "base": [
+          -132.5,
+          25.0,
+          16.0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6.2,
+        "height": 10.0,
+        "base": [
+          -132.5,
+          41.0,
+          16.0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 8.0,
+        "width": 32.0,
+        "height": 16.0,
+        "operation": "join",
+        "corner": [
+          -86.5,
+          17.0,
+          8.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.2,
+        "height": 10.0,
+        "base": [
+          -87.5,
+          25.0,
+          16.0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6.2,
+        "height": 10.0,
+        "base": [
+          -87.5,
+          41.0,
+          16.0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 37.0,
+        "width": 30.0,
         "height": 10.0,
         "operation": "cut",
         "corner": [
-          -95.0,
-          18.0,
+          -18.5,
+          -48.0,
           -1.0
         ],
         "targets": [
@@ -485,16 +682,33 @@
       }
     },
     {
+      "command": "solid.box",
+      "params": {
+        "length": 8.0,
+        "width": 32.0,
+        "height": 16.0,
+        "operation": "join",
+        "corner": [
+          -26.5,
+          -49.0,
+          8.0
+        ],
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 2.5,
-        "height": 6.0,
+        "diameter": 8.2,
+        "height": 10.0,
         "base": [
-          -26.0,
+          -27.5,
           -25.0,
-          3.0
+          16.0
         ],
-        "axis": "Z",
+        "axis": "X",
         "operation": "cut",
         "targets": [
           "Body1"
@@ -504,15 +718,32 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 2.5,
-        "height": 6.0,
+        "diameter": 6.2,
+        "height": 10.0,
         "base": [
-          -26.0,
-          -63.0,
-          3.0
+          -27.5,
+          -41.0,
+          16.0
         ],
-        "axis": "Z",
+        "axis": "X",
         "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 8.0,
+        "width": 32.0,
+        "height": 16.0,
+        "operation": "join",
+        "corner": [
+          18.5,
+          -49.0,
+          8.0
+        ],
         "targets": [
           "Body1"
         ]
@@ -521,14 +752,14 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 2.5,
-        "height": 6.0,
+        "diameter": 8.2,
+        "height": 10.0,
         "base": [
-          16.0,
+          17.5,
           -25.0,
-          3.0
+          16.0
         ],
-        "axis": "Z",
+        "axis": "X",
         "operation": "cut",
         "targets": [
           "Body1"
@@ -538,82 +769,14 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": 2.5,
-        "height": 6.0,
+        "diameter": 6.2,
+        "height": 10.0,
         "base": [
-          16.0,
-          -63.0,
-          3.0
+          17.5,
+          -41.0,
+          16.0
         ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 2.5,
-        "height": 6.0,
-        "base": [
-          -106.0,
-          25.0,
-          3.0
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 2.5,
-        "height": 6.0,
-        "base": [
-          -106.0,
-          63.0,
-          3.0
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 2.5,
-        "height": 6.0,
-        "base": [
-          -64.0,
-          25.0,
-          3.0
-        ],
-        "axis": "Z",
-        "operation": "cut",
-        "targets": [
-          "Body1"
-        ]
-      }
-    },
-    {
-      "command": "solid.cylinder",
-      "params": {
-        "diameter": 2.5,
-        "height": 6.0,
-        "base": [
-          -64.0,
-          63.0,
-          3.0
-        ],
-        "axis": "Z",
+        "axis": "X",
         "operation": "cut",
         "targets": [
           "Body1"

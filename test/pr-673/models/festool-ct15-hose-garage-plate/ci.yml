@@ -14,15 +14,19 @@ variants:
       - name: top.png
         camera: {target: [0, 0, 30], yaw: 0, pitch: 1.57079632679, distance: 620, fov: 0}
       - name: underside.png
-        camera: {target: [-45, 0, 26], yaw: -0.65, pitch: -0.75, distance: 400, fov: 0}
+        camera: {target: [-52, 0, 30], yaw: -0.65, pitch: -0.75, distance: 300, fov: 0}
+      - name: latch.png
+        camera: {target: [-105, 25, 45], yaw: -0.75, pitch: 0.45, distance: 160, fov: 0}
   - id: festool-ct15-hose-garage-released
     source: cbpf/released.py
     artifacts: []
     snapshot:
-      camera: {target: [-45, 0, 36], yaw: -0.65, pitch: -0.75, distance: 400, fov: 0}
+      camera: {target: [-52, 0, 36], yaw: -0.65, pitch: 0.55, distance: 400, fov: 0}
     snapshots:
-      - name: top.png
-        camera: {target: [0, 0, 30], yaw: 0, pitch: 1.57079632679, distance: 620, fov: 0}
+      - name: underside.png
+        camera: {target: [-52, 0, 30], yaw: -0.65, pitch: -0.75, distance: 300, fov: 0}
+      - name: latch.png
+        camera: {target: [-105, 25, 45], yaw: -0.75, pitch: 0.45, distance: 160, fov: 0}
   - id: festool-ct15-hose-garage-plate
     source: cbpf/parts/plate.py
     artifacts: []
@@ -35,12 +39,14 @@ variants:
     source: cbpf/parts/hook.py
     artifacts: []
     snapshot:
-      camera: {target: [0, -2, 15], yaw: -0.75, pitch: 0.45, distance: 95, fov: 0}
-  - id: festool-ct15-hose-garage-cover
-    source: cbpf/parts/cover.py
+      camera: {target: [0, 6, -10], yaw: -0.75, pitch: 0.45, distance: 130, fov: 0}
+  - id: festool-ct15-hose-garage-pivot
+    source: cbpf/parts/pivot.py
     artifacts: []
     snapshot:
-      camera: {target: [0, 19, 6], yaw: -0.75, pitch: 0.55, distance: 110, fov: 0}
-    snapshots:
-      - name: underside.png
-        camera: {target: [0, 19, 6], yaw: -0.75, pitch: -0.65, distance: 110, fov: 0}
+      camera: {target: [0, 0, 0], yaw: -0.75, pitch: 0.55, distance: 85, fov: 0}
+  - id: festool-ct15-hose-garage-lock-pin
+    source: cbpf/parts/lock_pin.py
+    artifacts: []
+    snapshot:
+      camera: {target: [0, 0, 0], yaw: -0.75, pitch: 0.55, distance: 40, fov: 0}
