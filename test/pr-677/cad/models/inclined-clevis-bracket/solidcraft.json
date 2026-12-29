@@ -1,0 +1,770 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_width_mm",
+        "expression": 62.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_depth_mm",
+        "expression": 24.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pin_to_front_mm",
+        "expression": 36.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_height_mm",
+        "expression": 8.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "head_radius_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pin_height_mm",
+        "expression": 27.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shoulder_height_mm",
+        "expression": 14.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fork_width_mm",
+        "expression": 28.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fork_gap_mm",
+        "expression": 16.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "boss_diameter_mm",
+        "expression": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "boss_end_mm",
+        "expression": 23.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pin_diameter_mm",
+        "expression": 8.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "small_bore_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_diameter_mm",
+        "expression": 9.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_spacing_mm",
+        "expression": 45.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Mounting plate",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          "((pin_to_front_mm - base_depth_mm) + (base_depth_mm / 2))"
+        ],
+        "corner": [
+          "(0 mm + (base_width_mm) / 2)",
+          "(((pin_to_front_mm - base_depth_mm) + (base_depth_mm / 2)) + (base_depth_mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 1
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 1,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "base_height_mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Ear 1",
+        "plane": {
+          "origin": [
+            "((-((fork_width_mm + fork_gap_mm) / 4)) - (((fork_width_mm - fork_gap_mm) / 2) / 2))",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(pin_to_front_mm - base_depth_mm)",
+            "base_height_mm"
+          ],
+          [
+            "((head_radius_mm * (((pin_to_front_mm - base_depth_mm) / head_radius_mm) - ((-1 * ((base_height_mm - pin_height_mm) / head_radius_mm)) * sqrt((((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / ((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))))",
+            "(pin_height_mm + ((head_radius_mm * (((base_height_mm - pin_height_mm) / head_radius_mm) + ((-1 * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) * sqrt((((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / ((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm)))))"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "((head_radius_mm * (((pin_to_front_mm - base_depth_mm) / head_radius_mm) - ((-1 * ((base_height_mm - pin_height_mm) / head_radius_mm)) * sqrt((((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / ((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))))",
+          "(pin_height_mm + ((head_radius_mm * (((base_height_mm - pin_height_mm) / head_radius_mm) + ((-1 * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) * sqrt((((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / ((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm)))))"
+        ],
+        "end": [
+          "((head_radius_mm * ((pin_to_front_mm / head_radius_mm) - ((1 * ((shoulder_height_mm - pin_height_mm) / head_radius_mm)) * sqrt(((((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / (((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))))",
+          "(pin_height_mm + ((head_radius_mm * (((shoulder_height_mm - pin_height_mm) / head_radius_mm) + ((1 * (pin_to_front_mm / head_radius_mm)) * sqrt(((((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / (((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm)))))"
+        ],
+        "through": [
+          "(-head_radius_mm)",
+          "pin_height_mm"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((head_radius_mm * ((pin_to_front_mm / head_radius_mm) - ((1 * ((shoulder_height_mm - pin_height_mm) / head_radius_mm)) * sqrt(((((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / (((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))))",
+            "(pin_height_mm + ((head_radius_mm * (((shoulder_height_mm - pin_height_mm) / head_radius_mm) + ((1 * (pin_to_front_mm / head_radius_mm)) * sqrt(((((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / (((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm)))))"
+          ],
+          [
+            "pin_to_front_mm",
+            "shoulder_height_mm"
+          ],
+          [
+            "pin_to_front_mm",
+            "base_height_mm"
+          ],
+          [
+            "(pin_to_front_mm - base_depth_mm)",
+            "base_height_mm"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "((fork_width_mm - fork_gap_mm) / 2)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Boss 1",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-boss_end_mm))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "(-((fork_width_mm + fork_gap_mm) / 4))",
+          "pin_height_mm"
+        ],
+        "diameter": "boss_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 6,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "boss_end_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Ear 2",
+        "plane": {
+          "origin": [
+            "(((fork_width_mm + fork_gap_mm) / 4) - (((fork_width_mm - fork_gap_mm) / 2) / 2))",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(pin_to_front_mm - base_depth_mm)",
+            "base_height_mm"
+          ],
+          [
+            "((head_radius_mm * (((pin_to_front_mm - base_depth_mm) / head_radius_mm) - ((-1 * ((base_height_mm - pin_height_mm) / head_radius_mm)) * sqrt((((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / ((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))))",
+            "(pin_height_mm + ((head_radius_mm * (((base_height_mm - pin_height_mm) / head_radius_mm) + ((-1 * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) * sqrt((((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / ((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm)))))"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": [
+          "((head_radius_mm * (((pin_to_front_mm - base_depth_mm) / head_radius_mm) - ((-1 * ((base_height_mm - pin_height_mm) / head_radius_mm)) * sqrt((((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / ((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))))",
+          "(pin_height_mm + ((head_radius_mm * (((base_height_mm - pin_height_mm) / head_radius_mm) + ((-1 * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) * sqrt((((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / ((((pin_to_front_mm - base_depth_mm) / head_radius_mm) * ((pin_to_front_mm - base_depth_mm) / head_radius_mm)) + (((base_height_mm - pin_height_mm) / head_radius_mm) * ((base_height_mm - pin_height_mm) / head_radius_mm)))))"
+        ],
+        "end": [
+          "((head_radius_mm * ((pin_to_front_mm / head_radius_mm) - ((1 * ((shoulder_height_mm - pin_height_mm) / head_radius_mm)) * sqrt(((((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / (((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))))",
+          "(pin_height_mm + ((head_radius_mm * (((shoulder_height_mm - pin_height_mm) / head_radius_mm) + ((1 * (pin_to_front_mm / head_radius_mm)) * sqrt(((((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / (((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm)))))"
+        ],
+        "through": [
+          "(-head_radius_mm)",
+          "pin_height_mm"
+        ],
+        "connect": true
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((head_radius_mm * ((pin_to_front_mm / head_radius_mm) - ((1 * ((shoulder_height_mm - pin_height_mm) / head_radius_mm)) * sqrt(((((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / (((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))))",
+            "(pin_height_mm + ((head_radius_mm * (((shoulder_height_mm - pin_height_mm) / head_radius_mm) + ((1 * (pin_to_front_mm / head_radius_mm)) * sqrt(((((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm))) - 1))))) / (((pin_to_front_mm / head_radius_mm) * (pin_to_front_mm / head_radius_mm)) + (((shoulder_height_mm - pin_height_mm) / head_radius_mm) * ((shoulder_height_mm - pin_height_mm) / head_radius_mm)))))"
+          ],
+          [
+            "pin_to_front_mm",
+            "shoulder_height_mm"
+          ],
+          [
+            "pin_to_front_mm",
+            "base_height_mm"
+          ],
+          [
+            "(pin_to_front_mm - base_depth_mm)",
+            "base_height_mm"
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 9
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 9,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "((fork_width_mm - fork_gap_mm) / 2)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body4"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Boss 2",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-boss_end_mm))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "((fork_width_mm + fork_gap_mm) / 4)",
+          "pin_height_mm"
+        ],
+        "diameter": "boss_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 12,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "boss_end_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body5"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Pin bore",
+        "plane": {
+          "origin": [
+            "((-fork_width_mm) / 2)",
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          "pin_height_mm"
+        ],
+        "diameter": "pin_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 15,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "fork_width_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body6"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Small bore 1",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-boss_end_mm))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "(-((fork_width_mm + fork_gap_mm) / 4))",
+          "pin_height_mm"
+        ],
+        "diameter": "small_bore_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 18,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "boss_end_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Small bore 2",
+        "plane": {
+          "origin": [
+            0,
+            "(-(-boss_end_mm))",
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "((fork_width_mm + fork_gap_mm) / 4)",
+          "pin_height_mm"
+        ],
+        "diameter": "small_bore_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 21,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "boss_end_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body8"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Mounting hole 1",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "((-mount_spacing_mm) / 2)",
+          "((pin_to_front_mm - base_depth_mm) + (base_depth_mm / 2))"
+        ],
+        "diameter": "mount_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 24,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "base_height_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body9"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Mounting hole 2",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "(mount_spacing_mm / 2)",
+          "((pin_to_front_mm - base_depth_mm) + (base_depth_mm / 2))"
+        ],
+        "diameter": "mount_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 27,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "base_height_mm"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body10"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "color": "#FFD21A"
+      }
+    }
+  ]
+}
