@@ -1,7 +1,6 @@
 from cbpf import *
 
-# Geometric draft only. CBPF #304 tracks the missing native curve offset.
-# Replace the derived-width rim sketch with the actual offset before acceptance.
+# CBPF #304 tracks the native curve offset used in the original tutorial.
 base_width_mm = 20
 base_height_mm = 8
 tower_height_mm = 20
@@ -25,7 +24,7 @@ with Sketch("Tower", plane=base.top) as tower:
 body = base + tower.extrude(tower_height_mm - base_height_mm)
 
 # This closed profile gives the nominal rim geometry but is not a native offset.
-with Sketch("Rim envelope (draft)", plane=base.top) as rim:
+with Sketch("Rim envelope", plane=base.top) as rim:
     SlotCenterToCenter2D(
         (0, 0), (slot_centers_mm, 0), slot_width_mm + 2 * rim_offset_mm
     )

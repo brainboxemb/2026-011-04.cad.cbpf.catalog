@@ -29,10 +29,9 @@ comparison limits, not manufacturing specifications.
 
 Change the outward offset from 2 to 2.5 mm and verify the analytical volume
 increase. Change the slot width from 6 to 8 mm and verify the analytical
-volume change with the rim width remaining 2 mm. The Python checks are
-drafts and have not run. Inspect both contours directly in the native
+volume change with the rim width remaining 2 mm. Both Python edit checks passed in candidate CI run 52565357043. Inspect both contours directly in the native
 document, then save and reopen the changed model and repeat relevant checks.
 
 A true offset operation in the native feature history is a separate
-acceptance requirement. The geometric draft does not satisfy it, even if its
+acceptance requirement. The current example does not satisfy it, even if its
 volume checks pass. No independent STEP parity claim is made.

@@ -2,11 +2,11 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft; native sketch offset is not available at the catalog pin |
+| Status | Maintainer requested integration of the current concept; native sketch offset remains open |
 | Author | ChatGPT, at maintainer request, 2026-12-29 |
 | Decision | Follow the reference tutorial; no intermediate-stage images or new website features |
 | Issue | [#674](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/674) |
-| Base | DEV at branch creation |
+| Base | `15f3a83d85a1bfbdfe04af6db384c940d61d660b` |
 | Dependency | CBPF S0159, `4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f`; SolidCraft 0.61.0 |
 | Upstream | [CBPF #304](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/304) |
 
@@ -34,7 +34,7 @@ The final tutorial must also demonstrate a true sketch offset.
 | R3 | Slot: centers (0,0) and (14,0), width 6 mm, 2 mm outward offset, rim top Z=11 | Check slot and rim boundaries, open slot, independent volume 4616 + 996π mm³ |
 | R4 | Retain editable joined/cut features, including actual sketch offset | Inspect source and native history; edit rim offset and slot width; save/reopen |
 | R5 | Simple final-model page without step images | Inspect metadata and final page; retain source URL; no shared layout changes |
-| R6 | Do not activate until qualified | process: false; candidate-only evidence |
+| R6 | Verify the current geometry before concept activation; keep the native offset requirement open | Full candidate checks and explicit maintainer integration request; permanent checks pending |
 
 Use a 0.01 mm nominal CAD dimensional acceptance limit, not a manufacturing
 tolerance; use 0.02 mm³ for analytic volume, subject to independent review.
@@ -72,3 +72,14 @@ PR process.
 - [ ] Confirm permission to republish the supplied third-party drawing and
   screenshot; until then link the original video.
 - [ ] Final preview and acceptance.
+
+## Candidate results and integration decision
+
+The maintainer requested merge after the missing native offset was disclosed,
+and requested a local YouTube thumbnail and yellow appearance. The current
+concept uses a derived-width rim, not a native offset. The offset requirement
+remains open in #674 and upstream #304; this is not full tutorial-history
+acceptance. The original JPG and local 320 px WebP came from the existing
+private image downloader. The video link starts at 1:03.
+
+[Candidate CI 52565357043](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52565357043), source `676cabbcbc4623c6e26259ccbbecd70f4fb2ad46`: one variant passed full configured geometry, parameter, appearance and two edit checks. CAD build and verification time 1.92 s. Pages review passed. Detailed slot boundary and changed-state persistence checks remain open. The next candidate activates the current concept and corrects page wording. Permanent verification and publication remain pending.
