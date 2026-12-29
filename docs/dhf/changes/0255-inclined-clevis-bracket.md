@@ -1,0 +1,55 @@
+# Change 0255 — Add the Inclined Clevis Bracket basic tutorial
+
+| Field | Value |
+| --- | --- |
+| Status | Draft |
+| Author | ChatGPT, at maintainer request, 2026-12-29 |
+| Issue | [#676](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/676) |
+| Dependency | CBPF S0159, SolidCraft 0.61.0 |
+| Reference | [Original tutorial](https://www.youtube.com/watch?v=DmOzxG_VibE), supplied dimensioned drawing and screenshot |
+
+## Summary
+
+Add one basic CAD example with a rectangular mounting plate, two inclined
+clevis ears, transverse pin bores and two small communicating bores.
+Use the existing catalog presentation and yellow appearance.
+
+## Behaviour and requirements
+
+| ID | Requirement | Verification |
+| --- | --- | --- |
+| R1 | Base 62 × 24 × 8 mm; two Ø9 holes, 45 mm center spacing | Nominal native dimensions and bore checks |
+| R2 | Two 6 mm ears, gap 16 mm, outer width 28 mm | Native bounds and pin bore geometry |
+| R3 | R10 rounded heads at Z27; front shoulder Z14; plate spans Y12–36 from pin axis | Independent tangent construction, bounds and volume |
+| R4 | Ø8 transverse bores; Ø6 bosses ending at Y23, with Ø3 communicating bores | Native bore, access and profile inspection; independent volume |
+| R5 | Editable independent dimensions and one closed solid | Native parameter verification; edited-state checks |
+| R6 | Yellow #FFD21A, local tutorial thumbnail linked to original video | Native appearance check and Pages review |
+| R7 | Candidate only until qualified | Explicit selection, process:false |
+
+## Design decisions
+
+X is across the fork, Y points toward the front of the mounting plate,
+and Z is upward. The pin axis is Y=0, Z=27. The two straight sloping sides
+are inferred to be tangent to the R10 head. The small Ø3 holes are interpreted
+as connecting to the Ø8 pin bores, based on the dashed lines in the side
+view. The drawing does not explicitly dimension the tangent angles or the
+exact internal termination of the small bores.
+
+## Rollout
+
+1. Build the owner-local sketches, extrusions, joins and cuts.
+2. Run independent geometry checks and review the native result.
+3. Add a locally stored thumbnail through the established downloader.
+4. Review the final catalog page and qualify before activation.
+
+## Out of scope
+
+No load rating, new website features, intermediate-stage renders, dependency
+changes or release.
+
+## Risks and rollback
+
+Tangent construction and communicating bores are geometric interpretations
+of the drawing. Inspect these features against the reference before acceptance.
+No physical strength or fit claim. Revert the candidate through the normal PR
+process if it does not meet the requirements.
