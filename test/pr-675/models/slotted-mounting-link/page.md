@@ -13,8 +13,6 @@ through the part.
 
 ## Original tutorial
 
-[![Watch the original CAD tutorial on YouTube](https://i.ytimg.com/vi/7B4nJvmEvZY/mqdefault.jpg)](https://www.youtube.com/watch?v=7B4nJvmEvZY&t=63s)
-
 [Watch on YouTube — starting at 1:03](https://www.youtube.com/watch?v=7B4nJvmEvZY&t=63s).
 
 **Draft limitation:** the current CBPF source uses a slot with a derived width
