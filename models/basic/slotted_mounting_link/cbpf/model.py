@@ -41,3 +41,5 @@ with Sketch("Tower bore", plane=Plane.XY, offset=tower_height_mm) as bore:
     Circle2D(d=bore_diameter_mm).move(x=tower_x)
 
 body = body - bore.extrude(-tower_height_mm)
+
+body = body.with_appearance("#FFD21A")
