@@ -1,0 +1,26 @@
+# Inclined Clevis Bracket verification
+
+One closed part with a 62 × 24 × 8 mm plate at X ±31, Y 12–36 and Z 0–8.
+The pin axis is at Y=0, Z=27. Ear centers are X ±11; each ear is 6 mm
+wide. The gap is 16 mm and the outside width is 28 mm.
+The nominal envelope is 62 × 46 × 37 mm.
+
+The independently calculated ear cross-sectional area is 781.6601736001
+mm². The arc joins the tangents from (Y,Z)=(12,8) and (36,14).
+The R10 arc passes through (-10,27). The chord polygon area is
+618.1268829015 mm² and the circular segment sweep is 3.20615165187 radians.
+
+The volume is the plate minus two Ø9 holes plus two ears. Each ear
+adds 6 times the cross-sectional area, plus 157.3659960222 mm³ of exposed
+boss volume, minus the Ø8 pin bore and 134.8092416677 mm³ of small bore
+outside the pin bore. These latter volumes are independent integrals of
+the circular chord width times the exposed or cut length along Y.
+The total is 19707.97378265769 mm³. Nominal CAD tolerances are 0.01 mm
+and 0.05 mm³; these are not manufacturing tolerances.
+
+Verify the nominal dimensions, volume, closure, plate bores and yellow
+appearance. Edit the base width to 64 and mounting hole diameter to 10
+and compare the resulting geometry with independent volume changes.
+Inspect both ear profiles and the connected small bores directly; native
+access, boundary checks and changed-state save/reopen remain pending.
+No independent STEP reference or physical load rating is available.
