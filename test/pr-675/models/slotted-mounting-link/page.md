@@ -11,7 +11,11 @@ through the part.
 - Offset the inner slot boundary outward by 2 mm and raise the rim to 11 mm.
 - Cut the inner slot and the Ø14 mm bore through the part.
 
-[Original video tutorial](https://www.youtube.com/watch?v=7B4nJvmEvZY&t=63s).
+## Original tutorial
+
+[![Watch the original CAD tutorial on YouTube](https://i.ytimg.com/vi/7B4nJvmEvZY/mqdefault.jpg)](https://www.youtube.com/watch?v=7B4nJvmEvZY&t=63s)
+
+[Watch on YouTube — starting at 1:03](https://www.youtube.com/watch?v=7B4nJvmEvZY&t=63s).
 
 **Draft limitation:** the current CBPF source uses a slot with a derived width
 instead of a native sketch offset. The geometry and saved parameter edits
