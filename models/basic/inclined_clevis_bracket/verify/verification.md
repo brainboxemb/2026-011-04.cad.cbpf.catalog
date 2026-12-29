@@ -24,3 +24,15 @@ and compare the resulting geometry with independent volume changes.
 Inspect both ear profiles and the connected small bores directly; native
 access, boundary checks and changed-state save/reopen remain pending.
 No independent STEP reference or physical load rating is available.
+
+## Additional bore edits
+
+For pin radius R and small bore radius a, the material removed by each
+small bore outside the pin opening is the integral from -a to a of
+2 sqrt(a²-z²) × (23 - sqrt(R²-z²)) dz, where z is relative to the pin axis.
+At a=1.5, R=4.5 this is 131.2169406521 mm³; at a=2, R=4 it is
+240.3852445087 mm³. Changing the pin diameter to 9 mm therefore removes
+153.0366233018 mm³ of additional material in total, including the shorter
+small bores. Changing the small bore diameter to 4 mm removes
+211.1520056820 mm³. The corresponding tests start independently from the
+nominal saved model. These are volume checks, not direct access checks.

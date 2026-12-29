@@ -53,3 +53,14 @@ Tangent construction and communicating bores are geometric interpretations
 of the drawing. Inspect these features against the reference before acceptance.
 No physical strength or fit claim. Revert the candidate through the normal PR
 process if it does not meet the requirements.
+
+## Candidate evidence
+
+[CI 52567964948](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52567964948),
+source `e98d55d02f0cc0ae6d9c9e50b926e86b7975de01`: the first CAD build
+passed full configured nominal geometry, parameters, appearance and two
+edit checks. CAD build and verification time 2.35 s, one variant.
+The local thumbnail has since been committed using the private image
+downloader. Additional independent volume checks for the two intersecting
+bore diameter changes have been added; the new head must be verified.
+Direct access, boundary and changed-state save/reopen checks remain open.
