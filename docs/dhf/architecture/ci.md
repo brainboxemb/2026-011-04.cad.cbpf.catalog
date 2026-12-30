@@ -359,7 +359,7 @@ from earlier versions may need one-time cleanup by its owner. Durable model
 reuse remains the responsibility of publication, not the CAD build.
 
 
-Historical experiment fixtures and replay commands remain in [EXP CI documentation](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/122ec9e2055ef0308813921fadf8a3e650f93757/docs/ci.md). No EXP-only test harness is installed on DEV.
+Historical experiment fixtures and replay commands remain in [EXP CI documentation](https://github.com/brainboxemb/catalog.cad.cbpf/blob/122ec9e2055ef0308813921fadf8a3e650f93757/docs/ci.md). No EXP-only test harness is installed on DEV.
 
 ### Build verification report
 

@@ -7,8 +7,8 @@ Read the [accepted delivery reviews](../history/reviews/README.md) for final
 evidence and the [open work plan](../../notes/plan.md) for remaining work.
 
 Numbers 0001–0013 were assigned to the original retrospective inventory.
-The [immutable original inventory](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/tree/c3e95a6ad453bf5a9f3161b463570ffb0b4f93b3/docs/dhf/changes)
-and [previous inventory review](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/2ca360f851de7b5ed39226dc66d00d81ae472ac2/docs/dhf/changes/README.md)
+The [immutable original inventory](https://github.com/brainboxemb/catalog.cad.cbpf/tree/c3e95a6ad453bf5a9f3161b463570ffb0b4f93b3/docs/dhf/changes)
+and [previous inventory review](https://github.com/brainboxemb/catalog.cad.cbpf/blob/2ca360f851de7b5ed39226dc66d00d81ae472ac2/docs/dhf/changes/README.md)
 retain the historical mapping and evidence. Reserved or branch-only numbers
 do not represent missing DEV files. EXP-only Change 0116 links its exact revision.
 
@@ -127,7 +127,7 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0113](0113-ci-architecture.md) | Repository and CI architecture |
 | [0114](0114-restore-exp-lane.md) | Restore isolated EXP architecture |
 | [0115](0115-restore-pages-dispatch.md) | Restore permanent Pages dispatch |
-| [0116](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/6cf99228adae1311e871c209b8901f0963211efc/docs/dhf/changes/0116-exp-reconcile.md) | EXP reconciliation (EXP branch record) |
+| [0116](https://github.com/brainboxemb/catalog.cad.cbpf/blob/6cf99228adae1311e871c209b8901f0963211efc/docs/dhf/changes/0116-exp-reconcile.md) | EXP reconciliation (EXP branch record) |
 | [0117](0117-exp-candidate-plan.md) | Exact EXP candidate plan routing |
 | [0118](0118-corner-bracket-principal-axis.md) | Corner Bracket principal seat axis |
 | [0119](0119-mft-exploded-view.md) | Simple MFT native assembly review view |
@@ -252,3 +252,6 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0248](0248-restore-mft-cut-datum.md) | Restore the original Simple MFT cutting datum |
 | [0249](0249-mft-m8-corner-supports.md) | Anchor left MFT corner brackets to existing M8 inserts |
 | [0251](0251-star-knob-reference.md) | Restore Star Knob tutorial thumbnail |
+| [0252](0252-bathroom-gap-shelf.md) | Design a removable bathroom gap shelf |
+| [0254](0254-slotted-mounting-link.md) | Add the Slotted Mounting Link basic tutorial |
+| [0261](0261-catalog-repository-name.md) | Update catalog URLs after repository rename |
