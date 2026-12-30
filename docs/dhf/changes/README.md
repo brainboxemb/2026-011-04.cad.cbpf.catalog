@@ -126,3 +126,4 @@ Every substantive change starts with a uniquely numbered NNNN-topic.md record: o
 | Notify MAIN after independent EXP rendering | [0198-exp-delivery-notification.md](0198-exp-delivery-notification.md) |
 
 | Align the independent EXP workflow checkout policy | [0206-exp-workflow-architecture.md](0206-exp-workflow-architecture.md) |
+| Update catalog URLs after repository rename | [0261-catalog-repository-name.md](0261-catalog-repository-name.md) |
