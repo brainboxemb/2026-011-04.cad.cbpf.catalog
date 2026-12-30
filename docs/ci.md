@@ -5,7 +5,7 @@ Start with [Repository and CI Architecture](../site/content/architecture.md) for
 Root `ci.yml` defines branch roles, toolchain pins and execution settings. Root `build.yml` selects work for a matching branch; model-local `ci.yml` defines the model sources, variants, dependencies and verification groups. The same build pipeline serves CI and local use.
 
 This manual describes the isolated EXP implementation. For current DEV/MAIN
-and independent TEST reviews, use the [DEV CI manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dev/docs/ci.md).
+and independent TEST reviews, use the [DEV CI manual](https://github.com/brainboxemb/catalog.cad.cbpf/blob/dev/docs/ci.md).
 Historical centralized rendering and the rolling TEST writer were superseded by Changes 0194–0198.
 
 ## EXP checkout and publication contract
@@ -184,7 +184,7 @@ requires all committed scopes; it is not the permanent publication route.
 
 The frozen EXP workflow retains the older rolling TEST proposal as historical
 code. It cannot publish a review. For its original design see
-[the immutable pre-transfer manual](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/dc9c21a91863bb3752b3060b9729449b4935406d/docs/ci.md).
+[the immutable pre-transfer manual](https://github.com/brainboxemb/catalog.cad.cbpf/blob/dc9c21a91863bb3752b3060b9729449b4935406d/docs/ci.md).
 Current reviews belong to the independently rendered DEV TEST route documented
 in the DEV manual. Do not enable the old writer.
 
@@ -217,7 +217,7 @@ from earlier versions may need one-time cleanup by its owner. Durable model
 reuse remains the responsibility of publication, not the CAD build.
 
 
-Historical experiment fixtures and replay commands remain in [EXP CI documentation](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/122ec9e2055ef0308813921fadf8a3e650f93757/docs/ci.md). No EXP-only test harness is installed on DEV.
+Historical experiment fixtures and replay commands remain in [EXP CI documentation](https://github.com/brainboxemb/catalog.cad.cbpf/blob/122ec9e2055ef0308813921fadf8a3e650f93757/docs/ci.md). No EXP-only test harness is installed on DEV.
 
 ### Build verification report
 
