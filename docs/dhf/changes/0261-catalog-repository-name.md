@@ -1,4 +1,4 @@
-# Change 0255 — Update the catalog repository name (EXP)
+# Change 0261 — Update the catalog repository name (EXP)
 
 Status: In progress. Maintainer decision: 2026-12-30. [Issue #678](https://github.com/brainboxemb/catalog.cad.cbpf/issues/678).
 
