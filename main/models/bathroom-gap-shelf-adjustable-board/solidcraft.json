@@ -1,0 +1,376 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gap_mm",
+        "expression": 140.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "overlap_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shelf_length_mm",
+        "expression": 220.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_thickness_mm",
+        "expression": 7.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_height_mm",
+        "expression": 3.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_width_mm",
+        "expression": 2.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bracket_spacing_mm",
+        "expression": 130.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bracket_width_mm",
+        "expression": 18.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Tray",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Outline",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          "(((((gap_mm + overlap_mm) - 5 mm) + 1 mm) / 2) + ((-(((gap_mm + overlap_mm) - 5 mm) - 1 mm))) / 2)",
+          "(0 mm + ((-shelf_length_mm)) / 2)"
+        ],
+        "p1": [
+          "(((((gap_mm + overlap_mm) - 5 mm) + 1 mm) / 2) + ((((gap_mm + overlap_mm) - 5 mm) - 1 mm)) / 2)",
+          "(0 mm + (shelf_length_mm) / 2)"
+        ],
+        "radius": 5.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(board_thickness_mm + rim_height_mm)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Recess",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "(board_thickness_mm + rim_height_mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          "(((((gap_mm + overlap_mm) - 5 mm) + 1 mm) / 2) + ((-((((gap_mm + overlap_mm) - 5 mm) - 1 mm) - (2 * rim_width_mm)))) / 2)",
+          "(0 mm + ((-(shelf_length_mm - (2 * rim_width_mm)))) / 2)"
+        ],
+        "p1": [
+          "(((((gap_mm + overlap_mm) - 5 mm) + 1 mm) / 2) + (((((gap_mm + overlap_mm) - 5 mm) - 1 mm) - (2 * rim_width_mm))) / 2)",
+          "(0 mm + ((shelf_length_mm - (2 * rim_width_mm))) / 2)"
+        ],
+        "radius": "(5 mm - rim_width_mm)"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 5
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(-rim_height_mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Dovetail groove",
+        "plane": "YZ"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(((-bracket_spacing_mm) / 2) - 3.8 mm)",
+            -0.5
+          ],
+          [
+            "((((-bracket_spacing_mm) / 2) - 3.8 mm) + 7.6 mm)",
+            -0.5
+          ],
+          [
+            "((((-bracket_spacing_mm) / 2) - 3.8 mm) + 7.6 mm)",
+            0.0
+          ],
+          [
+            "(((-bracket_spacing_mm) / 2) + ((bracket_width_mm / 3) + 0.3 mm))",
+            2.5
+          ],
+          [
+            "(((-bracket_spacing_mm) / 2) + ((bracket_width_mm / 3) + 0.3 mm))",
+            3.4
+          ],
+          [
+            "((((-bracket_spacing_mm) / 2) + ((bracket_width_mm / 3) + 0.3 mm)) + (-(2 * ((bracket_width_mm / 3) + 0.3 mm))))",
+            3.4
+          ],
+          [
+            "(((-bracket_spacing_mm) / 2) - ((bracket_width_mm / 3) + 0.3 mm))",
+            2.5
+          ],
+          [
+            "(((-bracket_spacing_mm) / 2) - 3.8 mm)",
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 8,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "(((gap_mm - 6 mm) + 0.5 mm) - 5 mm)"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Body3"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 10
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 2,
+        "spacing1": "bracket_spacing_mm",
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine2"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8.4,
+        "height": 1.5,
+        "base": [
+          0.0,
+          0.0,
+          -0.75
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "body_name": "Cylinder7"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "bodies": [
+          "Cylinder7"
+        ],
+        "translate": [
+          "((gap_mm + (overlap_mm / 2)) - 5 mm)",
+          "(((-shelf_length_mm) / 2) + 30 mm)",
+          0.25
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "cut",
+        "target": "Body1",
+        "tools": [
+          "Cylinder7"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 14
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "alignment": "right",
+        "reversed": false,
+        "count1": 3,
+        "spacing1": "((shelf_length_mm - 60 mm) / 2)",
+        "dir1": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "features": [
+          "Combine3"
+        ]
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body1",
+        "name": "Tray"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    }
+  ]
+}

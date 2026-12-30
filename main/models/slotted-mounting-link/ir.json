@@ -1,0 +1,677 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "join",
+                "left": {
+                  "geometry": {
+                    "type": "boolean",
+                    "operation": "join",
+                    "left": {
+                      "geometry": {
+                        "type": "extrude",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Base outline",
+                          "plane": "XY",
+                          "entities": [
+                            {
+                              "type": "straight_slot2d",
+                              "construction": "center_to_center",
+                              "p0": [
+                                0,
+                                0
+                              ],
+                              "p1": [
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "slot_centers_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 14.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "tower_spacing_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 18.0
+                                    }
+                                  }
+                                },
+                                0
+                              ],
+                              "width": {
+                                "type": "parameter",
+                                "name": "base_width_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 20.0
+                                }
+                              },
+                              "position": [
+                                0,
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        "distance": {
+                          "type": "parameter",
+                          "name": "base_height_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 8.0
+                          }
+                        },
+                        "direction": null
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "right": {
+                      "geometry": {
+                        "type": "extrude",
+                        "source": {
+                          "type": "sketch",
+                          "name": "Tower",
+                          "plane": {
+                            "type": "datum",
+                            "owner": {
+                              "geometry": {
+                                "type": "extrude",
+                                "source": {
+                                  "type": "sketch",
+                                  "name": "Base outline",
+                                  "plane": "XY",
+                                  "entities": [
+                                    {
+                                      "type": "straight_slot2d",
+                                      "construction": "center_to_center",
+                                      "p0": [
+                                        0,
+                                        0
+                                      ],
+                                      "p1": [
+                                        {
+                                          "type": "binary",
+                                          "operator": "+",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "slot_centers_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 14.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "tower_spacing_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 18.0
+                                            }
+                                          }
+                                        },
+                                        0
+                                      ],
+                                      "width": {
+                                        "type": "parameter",
+                                        "name": "base_width_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 20.0
+                                        }
+                                      },
+                                      "position": [
+                                        0,
+                                        0
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "distance": {
+                                  "type": "parameter",
+                                  "name": "base_height_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 8.0
+                                  }
+                                },
+                                "direction": null
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "name": "top"
+                          },
+                          "entities": [
+                            {
+                              "type": "circle2d",
+                              "diameter": {
+                                "type": "parameter",
+                                "name": "base_width_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 20.0
+                                }
+                              },
+                              "position": [
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "slot_centers_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 14.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "tower_spacing_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 18.0
+                                    }
+                                  }
+                                },
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        "distance": {
+                          "type": "binary",
+                          "operator": "-",
+                          "left": {
+                            "type": "parameter",
+                            "name": "tower_height_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 20.0
+                            }
+                          },
+                          "right": {
+                            "type": "parameter",
+                            "name": "base_height_mm",
+                            "unit": "mm",
+                            "expression": {
+                              "type": "literal",
+                              "value": 8.0
+                            }
+                          }
+                        },
+                        "direction": null
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Rim envelope",
+                      "plane": {
+                        "type": "datum",
+                        "owner": {
+                          "geometry": {
+                            "type": "extrude",
+                            "source": {
+                              "type": "sketch",
+                              "name": "Base outline",
+                              "plane": "XY",
+                              "entities": [
+                                {
+                                  "type": "straight_slot2d",
+                                  "construction": "center_to_center",
+                                  "p0": [
+                                    0,
+                                    0
+                                  ],
+                                  "p1": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "slot_centers_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 14.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "tower_spacing_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 18.0
+                                        }
+                                      }
+                                    },
+                                    0
+                                  ],
+                                  "width": {
+                                    "type": "parameter",
+                                    "name": "base_width_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 20.0
+                                    }
+                                  },
+                                  "position": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              ]
+                            },
+                            "distance": {
+                              "type": "parameter",
+                              "name": "base_height_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 8.0
+                              }
+                            },
+                            "direction": null
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "name": "top"
+                      },
+                      "entities": [
+                        {
+                          "type": "straight_slot2d",
+                          "construction": "center_to_center",
+                          "p0": [
+                            0,
+                            0
+                          ],
+                          "p1": [
+                            {
+                              "type": "parameter",
+                              "name": "slot_centers_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 14.0
+                              }
+                            },
+                            0
+                          ],
+                          "width": {
+                            "type": "binary",
+                            "operator": "+",
+                            "left": {
+                              "type": "parameter",
+                              "name": "slot_width_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 6.0
+                              }
+                            },
+                            "right": {
+                              "type": "binary",
+                              "operator": "*",
+                              "left": {
+                                "type": "literal",
+                                "value": 2.0
+                              },
+                              "right": {
+                                "type": "parameter",
+                                "name": "rim_offset_mm",
+                                "unit": "mm",
+                                "expression": {
+                                  "type": "literal",
+                                  "value": 2.0
+                                }
+                              }
+                            }
+                          },
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    "distance": {
+                      "type": "binary",
+                      "operator": "-",
+                      "left": {
+                        "type": "parameter",
+                        "name": "rim_height_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 11.0
+                        }
+                      },
+                      "right": {
+                        "type": "parameter",
+                        "name": "base_height_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 8.0
+                        }
+                      }
+                    },
+                    "direction": null
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "right": {
+              "geometry": {
+                "type": "extrude",
+                "source": {
+                  "type": "sketch",
+                  "name": "Slot opening",
+                  "plane": "XY",
+                  "entities": [
+                    {
+                      "type": "straight_slot2d",
+                      "construction": "center_to_center",
+                      "p0": [
+                        0,
+                        0
+                      ],
+                      "p1": [
+                        {
+                          "type": "parameter",
+                          "name": "slot_centers_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 14.0
+                          }
+                        },
+                        0
+                      ],
+                      "width": {
+                        "type": "parameter",
+                        "name": "slot_width_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 6.0
+                        }
+                      },
+                      "position": [
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "offset": {
+                    "type": "parameter",
+                    "name": "rim_height_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 11.0
+                    }
+                  }
+                },
+                "distance": {
+                  "type": "negate",
+                  "operand": {
+                    "type": "parameter",
+                    "name": "rim_height_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 11.0
+                    }
+                  }
+                },
+                "direction": null
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Tower bore",
+              "plane": "XY",
+              "entities": [
+                {
+                  "type": "circle2d",
+                  "diameter": {
+                    "type": "parameter",
+                    "name": "bore_diameter_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 14.0
+                    }
+                  },
+                  "position": [
+                    {
+                      "type": "binary",
+                      "operator": "+",
+                      "left": {
+                        "type": "parameter",
+                        "name": "slot_centers_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 14.0
+                        }
+                      },
+                      "right": {
+                        "type": "parameter",
+                        "name": "tower_spacing_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 18.0
+                        }
+                      }
+                    },
+                    0
+                  ]
+                }
+              ],
+              "offset": {
+                "type": "parameter",
+                "name": "tower_height_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 20.0
+                }
+              }
+            },
+            "distance": {
+              "type": "negate",
+              "operand": {
+                "type": "parameter",
+                "name": "tower_height_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 20.0
+                }
+              }
+            },
+            "direction": null
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "appearance": "#FFD21A"
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "slot_centers_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 14.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "tower_spacing_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 18.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "base_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "base_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 8.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "tower_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "slot_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 6.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rim_offset_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 2.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rim_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 11.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bore_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 14.0
+      }
+    }
+  ]
+}

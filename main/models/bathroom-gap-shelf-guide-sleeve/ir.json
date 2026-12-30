@@ -1,0 +1,105 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "GuideSleeve",
+      "objects": [
+        {
+          "geometry": {
+            "type": "body_rename",
+            "source": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": 8.0,
+                    "height": {
+                      "type": "parameter",
+                      "name": "length_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 6.6
+                      }
+                    },
+                    "axis": "Y"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": 4.3,
+                    "height": {
+                      "type": "binary",
+                      "operator": "+",
+                      "left": {
+                        "type": "parameter",
+                        "name": "length_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 6.6
+                        }
+                      },
+                      "right": {
+                        "type": "literal",
+                        "value": 2.0
+                      }
+                    },
+                    "axis": "Y"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "name": "Sleeve"
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "Sleeve"
+        }
+      ]
+    },
+    {
+      "type": "placement",
+      "target": 0,
+      "operation": "rotate",
+      "xyz": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "length_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 6.6
+      }
+    }
+  ]
+}
