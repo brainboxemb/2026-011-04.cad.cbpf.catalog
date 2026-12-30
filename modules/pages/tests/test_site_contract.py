@@ -506,7 +506,7 @@ class SiteContractTests(unittest.TestCase):
             "brainboxemb/catalog.cad.cbpf",
             config,
         )
-        self.assertIn(\'baseURL = "https://brainboxemb.github.io/catalog.cad.cbpf/"\', config)
+        self.assertIn('baseURL = "https://brainboxemb.github.io/catalog.cad.cbpf/"', config)
         self.assertNotIn("2026-011-04.cad.cbpf.catalog", config)
         self.assertNotIn("2026-011-02.cad.solidcraft.NEW", config)
         self.assertIn('title = "CBPF / SolidCraft Catalog"', config)
