@@ -133,3 +133,16 @@ both mounting holes and bosses visible. Do not rotate CAD geometry or
 change any verification dimensions. The proposed camera must be checked
 against the generated preview. Merge current DEV into the draft to use
 its accepted immutable S0193 dependency, preserving the model source.
+
+## Authored orientation correction — 2027-01-01
+
+The maintainer clarified that the model orientation, not the camera,
+should match the tutorial. The previous explicit camera is removed.
+Choose negative Y as the front and build the ears toward positive Y.
+Reverse the side-profile coordinates and the front-plane extrusion signs
+for the boss and communicating bore. Keep the same centered XY base,
+first ear extent, feature mirror sequence, tangent construction, dimensions
+and volume. Update the independent oriented bounds to [-31,-12,0] and
+[31,34,37]. This is a front/back interpretation of the supplied thumbnail;
+no exact video coordinate triad is available. Verify the default preview
+and all original saved-parameter tests before activation.

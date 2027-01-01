@@ -1,12 +1,12 @@
 # Inclined Clevis Bracket verification
 
 One closed part with a 62 × 24 × 8 mm plate at X ±31, Y ±12 and Z 0–8.
-The pin axis is at Y=-24, Z=27. Ear centers are X ±11; each ear is 6 mm
+The pin axis is at Y=24, Z=27. The front is at Y=-12. Ear centers are X ±11; each ear is 6 mm
 wide. The gap is 16 mm and the outside width is 28 mm.
 The nominal envelope is 62 × 46 × 37 mm.
 
 The independently calculated ear cross-sectional area is 781.6601736001
-mm². In pin-relative Y coordinates, the arc joins the tangents from (Y,Z)=(12,8)
+mm². In a local coordinate measured from the pin toward the front (-Y), the arc joins the tangents from (Y,Z)=(12,8)
 and (36,14), passing through (-10,27). The chord polygon area is
 618.1268829015 mm² and the circular segment sweep is 3.20615165187 radians.
 
@@ -48,12 +48,23 @@ from 22.5 to 23 mm; the volume must remain unchanged.
 
 The first ear spans X=8 to X=14. The outer profile and Ø8 bore are drawn
 in one sketch. The boss extends 13–24 mm inward from the front plane
-(Y=12), corresponding to Y=-1 to -12, with an 11 mm length. The Ø3 bore
-starts at the exposed end (Y=-1) and reaches the pin center (Y=-24),
+(Y=-12), corresponding to Y=1 to 12, with an 11 mm length. The Ø3 bore
+starts at the exposed end (Y=1) and reaches the pin center (Y=24),
 a 23 mm cut. Mirror the applied ear extrusion, boss extrusion and bore
 cut over the central YZ plane. The second ear is not independently drawn.
 The nominal geometry is expected to remain unchanged; verify this rather
 than adjust the volume expectation. The ear sketch is on the central YZ plane. The boss and bore sketches
-are on the front XZ plane at Y=12. Use the S0189 extrusion start offsets
+are on the front XZ plane at Y=-12. Use the S0189 extrusion start offsets
 to keep the sketches on those reference planes. Nominal and saved-edit
 verification of this construction is required before activation.
+
+## Orientation correction
+
+The plate remains centered on XY, with its front at Y=-12. The arms
+rise toward positive Y, reaching the pin center at Y=24. This is a
+change to the authored sketch coordinates and signed extrusion extents,
+not a camera adjustment or a final body rotation. The standard preview
+camera is restored. The nominal oriented bounds are X ±31, Y -12 to 34,
+and Z 0 to 37. The volume and all relative dimensions are unchanged.
+The orientation is inferred from the maintainer's thumbnail comparison;
+check the generated default view against the reference.

@@ -61,12 +61,12 @@ class InclinedClevisBracket:
 
     def _build_ear(self):
         """Extrude the first inclined ear from the inner to outer fork face."""
-        pin_y = self.base_depth_mm / 2 - self.pin_to_front_mm
+        pin_y = self.pin_to_front_mm - self.base_depth_mm / 2
         base_start = self.pin_to_front_mm - self.base_depth_mm
         ear_width = (self.fork_width_mm - self.fork_gap_mm) / 2
 
         # The two straight sides meet the circular head tangentially.
-        # Calculate their endpoints relative to the pin axis.
+        # The tangent calculation measures toward the front (-Y).
         lower = self._tangent_point(base_start, self.base_height_mm, -1)
         upper = self._tangent_point(
             self.pin_to_front_mm, self.shoulder_height_mm, 1,
@@ -74,14 +74,14 @@ class InclinedClevisBracket:
 
         with Sketch("Ear profile", plane=Plane.YZ) as ear:
             Path2D([
-                Start(pin_y + self.pin_to_front_mm, self.base_height_mm),
-                LineTo(pin_y + self.pin_to_front_mm, self.shoulder_height_mm),
-                LineTo(pin_y + upper[0], upper[1]),
+                Start(pin_y - self.pin_to_front_mm, self.base_height_mm),
+                LineTo(pin_y - self.pin_to_front_mm, self.shoulder_height_mm),
+                LineTo(pin_y - upper[0], upper[1]),
                 ArcTo(
-                    through=(pin_y - self.head_radius_mm, self.pin_height_mm),
-                    end=(pin_y + lower[0], lower[1]),
+                    through=(pin_y + self.head_radius_mm, self.pin_height_mm),
+                    end=(pin_y - lower[0], lower[1]),
                 ),
-                LineTo(pin_y + base_start, self.base_height_mm),
+                LineTo(pin_y - base_start, self.base_height_mm),
                 Close(),
             ])
             Circle2D(d=self.pin_diameter_mm).move(
@@ -96,15 +96,15 @@ class InclinedClevisBracket:
         """Extrude the first boss between its two offsets from the front."""
         ear_center = (self.fork_width_mm + self.fork_gap_mm) / 4
 
-        # The XZ normal points away from the front of the plate (-Y).
-        with Sketch("Boss", plane=Plane.XZ, offset=-self.base_depth_mm / 2) as boss:
+        # The front is at negative Y; extrude against the XZ normal.
+        with Sketch("Boss", plane=Plane.XZ, offset=self.base_depth_mm / 2) as boss:
             Circle2D(d=self.boss_diameter_mm).move(
                 x=ear_center, y=self.pin_height_mm,
             )
 
         return boss.extrude(
-            self.boss_end_mm - self.boss_start_mm,
-            start_offset=self.boss_start_mm,
+            self.boss_start_mm - self.boss_end_mm,
+            start_offset=-self.boss_start_mm,
         )
 
     def _build_communicating_bore(self):
@@ -112,15 +112,15 @@ class InclinedClevisBracket:
         ear_center = (self.fork_width_mm + self.fork_gap_mm) / 4
 
         with Sketch(
-            "Communicating bore", plane=Plane.XZ, offset=-self.base_depth_mm / 2,
+            "Communicating bore", plane=Plane.XZ, offset=self.base_depth_mm / 2,
         ) as bore:
             Circle2D(d=self.small_bore_mm).move(
                 x=ear_center, y=self.pin_height_mm,
             )
 
         return bore.extrude(
-            self.pin_to_front_mm - self.boss_start_mm,
-            start_offset=self.boss_start_mm,
+            self.boss_start_mm - self.pin_to_front_mm,
+            start_offset=-self.boss_start_mm,
         )
 
     def _tangent_point(self, y, z, side):
