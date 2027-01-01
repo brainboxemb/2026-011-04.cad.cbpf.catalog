@@ -54,7 +54,36 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
             if getattr(model, "drawings", ()):
                 stage = "drawing_artifacts"
                 with phase("drawing_artifacts"):
-                    export_declared_drawings(engine, model, saved.parent)
+                    session = backend._require_session()
+                    call = session.call
+                    expected = {}
+                    def select_iso_block(name, arguments):
+                        if name == "execute" and arguments.get("command") == "drawing.sheet.set":
+                            params = arguments["params"]
+                            overrides = params.get("title_block_overrides", {})
+                            if "document_status" in overrides:
+                                expected.update(overrides)
+                                arguments = {**arguments, "params": {
+                                    **params, "title_block": "iso-7200",
+                                }}
+                        return call(name, arguments)
+                    session.call = select_iso_block
+                    try:
+                        export_declared_drawings(engine, model, saved.parent)
+                    finally:
+                        session.call = call
+                    if not expected:
+                        raise RuntimeError("ISO 7200 diagnostic did not exercise a status field")
+                    for path in (saved.parent / "drawings").glob("*.json"):
+                        drawing = json.loads(path.read_text(encoding="utf-8"))
+                        sheets = drawing["sheets"]
+                        if len(sheets) != 1:
+                            raise RuntimeError("Unexpected drawing sheet count")
+                        actual = sheets[0]["title_block_overrides"]
+                        for key, value in expected.items():
+                            if actual.get(key) != value:
+                                raise RuntimeError(f"Title block field {key}: {actual.get(key)!r} != {value!r}")
+                        print("ISO 7200 fields verified: " + json.dumps(actual), flush=True)
             stage = "measure_save"
             with phase("measure_save"):
                 measurements = engine.measure()
