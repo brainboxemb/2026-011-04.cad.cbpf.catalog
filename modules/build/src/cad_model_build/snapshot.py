@@ -56,9 +56,12 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
                         return call(name, arguments)
                     def observe():
                         return {
-                            "measure": backend._payload(call("measure", {"summary": True})),
+                            "measure": backend._payload(call("execute", {
+                                "command": "inspect.measure", "params": {}})),
                             "components": backend._payload(call("execute", {
                                 "command": "component.list", "params": {}})),
+                            "history": backend._payload(call("execute", {
+                                "command": "model.body_features", "params": {}})),
                         }
                     before = observe()
                     reply = call(name, arguments)
