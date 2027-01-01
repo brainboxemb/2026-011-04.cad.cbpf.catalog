@@ -43,3 +43,16 @@ The plate sketch is centered on the XY origin. One Ø9 circle at X=22.5
 is mirrored about the Y axis. Extrude the material region containing the
 origin by 8 mm. Check both bores after editing the original circle offset
 from 22.5 to 23 mm; the volume must remain unchanged.
+
+## Ear and boss construction
+
+The first ear spans X=8 to X=14. The outer profile and Ø8 bore are drawn
+in one sketch. The boss extends 13–24 mm inward from the front plane
+(Y=12), corresponding to Y=-1 to -12, with an 11 mm length. The Ø3 bore
+starts at the exposed end (Y=-1) and reaches the pin center (Y=-24),
+a 23 mm cut. Mirror the applied ear extrusion, boss extrusion and bore
+cut over the central YZ plane. The second ear is not independently drawn.
+The nominal geometry is expected to remain unchanged; verify this rather
+than adjust the volume expectation. S159 requires offset sketch planes
+for the two same-side extents; the desired front/center-plane sketch and
+native extrusion start offset remain a later migration.

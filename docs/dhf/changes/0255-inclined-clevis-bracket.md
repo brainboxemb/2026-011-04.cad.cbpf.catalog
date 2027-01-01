@@ -73,3 +73,18 @@ plate region. Remove the two separate mounting-hole cuts. The remaining
 geometry is unchanged except for the coordinate origin. Add a mirror edit
 check and verify the full candidate. The original drawing's relative
 measurements and nominal volume remain unchanged.
+
+### First ear, boss and mirror
+
+The maintainer clarified the remaining tutorial steps: sketch the first ear
+on the center plane, with the Ø8 circle in the same profile. The two-sided
+extrusion distances 14 and -8 create the ear between X=8 and X=14. On the
+front plane sketch a Ø6 circle centered on that ear at Z=27. The two-sided
+distances 24 and -13 create an 11 mm boss, entirely behind the front plane.
+Make the Ø3 bore reach the Ø8 opening before mirroring; the nominal cut
+ends at the pin center. Mirror all three applied operations as one feature
+selection over Plane.YZ. The catalog pin S159 does not support a shifted
+extrusion start, so this candidate uses equivalent offset sketch planes.
+The newer start_offset API must be used when the catalog is upgraded.
+Mixed-profile extrusion with the nested pin circle and the selected
+feature mirror still require native verification.
