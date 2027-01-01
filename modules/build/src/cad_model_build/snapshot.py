@@ -48,46 +48,9 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
                 _write(commands.with_name("ir.json"), model.to_dict())
             stage = "execute_model"
             with phase("execute_model"):
-                session = backend._require_session()
-                call = session.call
-                def observed_call(name, arguments):
-                    if name != "execute" or arguments.get("command") not in (
-                            "solid.pattern.rectangular", "sheet.flange"):
-                        return call(name, arguments)
-                    def observe():
-                        return {
-                            "measure": backend._payload(call("execute", {
-                                "command": "inspect.measure", "params": {}})),
-                            "components": backend._payload(call("execute", {
-                                "command": "component.list", "params": {}})),
-                            "history": backend._payload(call("execute", {
-                                "command": "model.body_features", "params": {}})),
-                        }
-                    before = observe()
-                    reply = call(name, arguments)
-                    after = observe()
-                    payload = backend._payload(reply)
-                    print("ASSEMBLY EFFECT " + json.dumps({
-                        "source": str(source), "command": arguments,
-                        "response": payload, "before": before, "after": after,
-                    }, default=str), flush=True)
-                    return reply
-                session.call = observed_call
-                try:
-                    result = engine.execute(model)
-                    if result.simulated:
-                        raise RuntimeError("Native model execution must not be simulated")
-                except Exception:
-                    for exchange in backend.trace[authored_start:]:
-                        request = exchange.get("request", {})
-                        if request.get("method") == "tools/call" and request.get("params", {}).get("name") == "execute":
-                            print("ASSEMBLY REPLAY " + json.dumps({
-                                "source": str(source),
-                                "command": request["params"]["arguments"],
-                            }, default=str), flush=True)
-                    raise
-                finally:
-                    session.call = call
+                result = engine.execute(model)
+                if result.simulated:
+                    raise RuntimeError("Native model execution must not be simulated")
             if getattr(model, "drawings", ()):
                 stage = "drawing_artifacts"
                 with phase("drawing_artifacts"):
