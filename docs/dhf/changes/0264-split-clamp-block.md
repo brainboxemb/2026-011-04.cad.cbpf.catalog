@@ -45,3 +45,12 @@ General intersecting sketch regions and multi-region joining require native veri
 - [TO CONFIRM] Rib pitch (initial 10 mm), side and centered depth placement.
 - [TO CONFIRM] 48 mm interpreted as total slot length rather than end-center spacing.
 - [TO CONFIRM] Remaining tutorial construction and dimensions.
+
+## Initial verification evidence
+
+Run 53172069386 on 7abc1f98 passed nominal volume 1271623.836135 mm³,
+bounds [-72,-50,0] to [70,50,142] and all three saved edit tests.
+The three ribs use one sketch and a reference-ended extrusion to join
+all three regions directly to the body; the end is 40 mm from the sketch.
+The initial preview still needs visual review. Retained local thumbnail
+in the following revision. Pending user dimensions remain open.
