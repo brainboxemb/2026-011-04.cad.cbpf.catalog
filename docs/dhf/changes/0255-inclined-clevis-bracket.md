@@ -96,3 +96,21 @@ Mixed-profile extrusion and the exact selected feature mirror require
 verification; do not silently substitute a different construction.
 
 Recheck the unchanged complete model on the accepted S0191 snapshot and released runtime v0.3.21. Keep the existing mirror group, original independent geometry and edit checks, and process:false. No rolling TEST publication for this focused compatibility check.
+
+## Class-based authoring — 2027-01-01
+
+The maintainer requests a reusable physical component class. Move the
+16 independent dimensions and existing construction into
+`InclinedClevisBracket` using the public `@component` decorator. Keep
+`model.py` as a short entry point and apply the yellow appearance there.
+Use separate methods for the mounting plate, ear, boss and communicating
+bore; keep the three applied sources together in build() for the final
+mirror. Preserve all dimensions, sketch planes, offsets, feature order,
+parameter names and independent verification criteria. The single solid
+will be owned by a named component rather than be a loose root body.
+
+Read the upstream model-authoring guide and public component decorator,
+sketch, extrusion and mirror records at S0193 candidate
+`3d95ca4464c562d75219dde6dac15ce894dfe9a3`. Re-run nominal geometry,
+appearance and all five saved-parameter tests before activation. Do not
+merge this draft dependency pin before the catalog upgrade is accepted.
