@@ -48,9 +48,38 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
                 _write(commands.with_name("ir.json"), model.to_dict())
             stage = "execute_model"
             with phase("execute_model"):
-                result = engine.execute(model)
-                if result.simulated:
-                    raise RuntimeError("Native model execution must not be simulated")
+                # Isolated research only: collect the exact applied features.
+                from cbpf.backend.solidcraft.executors.context import native_payload
+                session = backend._require_session()
+                call = session.call
+                selected = []
+                def observe_applied(name, arguments):
+                    reply = call(name, arguments)
+                    if name == "execute":
+                        command = arguments.get("command")
+                        params = arguments.get("params", {})
+                        if command in ("solid.extrude", "solid.combine") and params.get("operation") in ("join", "cut"):
+                            payload = native_payload(reply)
+                            selected.append((params["operation"], payload["name"]))
+                            print("CLEVIS APPLIED " + json.dumps({
+                                "command": arguments, "response": payload,
+                            }), flush=True)
+                    return reply
+                session.call = observe_applied
+                try:
+                    result = engine.execute(model)
+                finally:
+                    session.call = call
+                if result.simulated or [op for op, _ in selected] != ["join", "join", "cut"]:
+                    raise RuntimeError(f"Unexpected applied feature group: {selected}")
+                request = {"command": "solid.mirror", "params": {
+                    "features": [name for _, name in selected], "plane": "YZ",
+                }}
+                print("CLEVIS MIRROR REQUEST " + json.dumps(request), flush=True)
+                reply = native_payload(call("execute", request))
+                print("CLEVIS MIRROR REPLY " + json.dumps(reply), flush=True)
+                if reply.get("created_bodies") or reply.get("removed_bodies") or len(reply.get("changed_bodies", [])) != 1:
+                    raise RuntimeError(f"Unexpected mirror material effects: {reply}")
             if getattr(model, "drawings", ()):
                 stage = "drawing_artifacts"
                 with phase("drawing_artifacts"):

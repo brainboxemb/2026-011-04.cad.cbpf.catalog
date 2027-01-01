@@ -91,5 +91,5 @@ bore_cut = bore.extrude(
 )
 body = body - bore_cut
 
-body = body.mirror(Plane.YZ, source=[ear_join, boss_join, bore_cut])
+# Diagnostic only: replay the same selected feature group directly in SolidCraft.
 body = body.with_appearance("#FFD21A")
