@@ -1,23 +1,23 @@
 # Counterbored C-Bracket verification
 
 The independent reference is the dimensioned drawing supplied by the
-maintainer on 2027-01-01. X is symmetric, Y points toward the open front,
+maintainer on 2027-01-01. Y is symmetric, X points toward the open front,
 and the base is at Z=0. Dimensions are millimeters.
 
 ## Nominal geometry
 
-- Central body: X ±58, Y ±72, Z 0–120.
-- Front opening: Y -24 to 72, Z 48 to 88.
-- Rear bevel: Y -72 to -52, Z 90 to 120.
-- Upper front corner bevels: begin at Y=37, end at X ±33 and Y=72.
+- Central body: X ±72, Y ±58, Z 0–120.
+- Front opening: X -24 to 72, Z 48 to 88.
+- Rear bevel: X -72 to -52, Z 90 to 120.
+- Upper front corner bevels: begin at X=37, end at Y ±33 and X=72.
   The lower jaw remains rectangular in plan. This interpretation is
   based on the isometric image and must be confirmed.
-- Mounting ears: centers X ±100, Y=0, radius 42, Z 0–32.
+- Mounting ears: centers Y ±100, X=0, radius 42, Z 0–32.
   Each has a straight section 42 long, a semicircular end and a Ø42 bore.
-- Common bore at X=0, Y=30: Ø32 in Z 0–48 and 88–98.
+- Common bore at X=30, Y=0: Ø32 in Z 0–48 and 88–98.
   The upper counterbore is Ø54 in Z 98–120.
 
-The envelope is 284 × 144 × 120. There must be one closed solid.
+The XYZ envelope is 144 × 284 × 120. There must be one closed solid.
 
 ## Independent volume
 
@@ -46,7 +46,7 @@ No independent STEP or physical load rating is available.
 
 The maintainer supplied two more screenshots and the initial video
 sequence. The XY base is a center-point slot with one circle and its
-sketch mirror. The side section uses two rectangles in one YZ sketch,
+sketch mirror. The side section uses two rectangles in one XZ sketch,
 sharing the front edge. The extrusion selects only the C-shaped region.
 The base and side-section extrusion overlap inside the central body;
 the union has the same independently calculated volume as before.
@@ -68,3 +68,13 @@ construction removes that operation. Verify actual rear chamfer setback
 ordering, shared-edge profile selection, both mirrored triangle regions,
 and through-drilling across the gap. These are not established by the
 public API descriptions alone.
+
+## Authored orientation
+
+The published default preview showed the closed rear wall toward the viewer,
+whereas the original thumbnail shows the open jaws and the nearer mounting
+ear at the lower left. Author the mounting slot along Y and the side section
+on XZ, with the opening toward positive X. Keep Z up and the default camera.
+The expected coordinates above follow this interpretation of the supplied
+reference. The geometry and volume criteria are unchanged. Verify the default
+preview, unequal chamfer setbacks and all saved edits on the new revision.

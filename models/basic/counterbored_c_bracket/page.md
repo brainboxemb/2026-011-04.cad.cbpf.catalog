@@ -6,14 +6,14 @@ jaws, with a larger counterbore in the upper jaw.
 
 ## Construction
 
-The maintainer's video walkthrough starts with a center-point slot on XY.
-Draw one mounting circle, mirror it about the sketch Y axis, and extrude
-the plate by 32 mm. On the central YZ plane draw the 144 × 120 mm outer
+The maintainer's video walkthrough starts with a center-point slot along Y on XY.
+Draw one mounting circle, mirror it about the sketch X axis, and extrude
+the plate by 32 mm. On the central XZ plane draw the 144 × 120 mm outer
 rectangle and the 96 × 40 mm opening rectangle in the same sketch.
 Extrude the remaining C-shaped region symmetrically and join it to the base.
 
 Chamfer the rear upper edge with 20 mm and 30 mm setbacks. On the top
-plane draw one front corner triangle and mirror it about Y. Cut both
+plane draw one front corner triangle and mirror it about X. Cut both
 triangles through the upper jaw. Finish with one Ø32 through counterbored
 hole, with a Ø54 recess 22 mm deep.
 

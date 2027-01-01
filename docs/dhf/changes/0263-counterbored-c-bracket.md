@@ -119,3 +119,20 @@ Try the documented reference end at the underside of the upper jaw, which
 preserves one sketch, one sketch mirror and one cut with the same depth.
 No geometry expectation or test tolerance changes. This alternative needs
 actual verification; the scalar cut remains a separate upstream concern.
+
+## Authored orientation correction
+
+The maintainer rejected the published preview orientation. Compared the
+actual generated PNG against the original locally retained video thumbnail.
+The thumbnail presents the long mounting plate from lower left to upper
+right, with the opening facing the viewer. Use the XY mounting slot along
+Y, the XZ side sketch and the positive X opening. Mirror the mounting circle
+and upper triangle about local X. Move the chamfer selector and the central
+counterbore into the corresponding coordinates. This is a source-level
+change, not a camera override or a final body rotation. The independent XYZ
+bounds become [-72,-142,0] to [72,142,120]; the bore is at (30,0) and the
+mounting bores are at (0,±100). The size check for the mounting-pitch edit
+uses Y. Keep all dimensions, volume, tolerances and the tutorial sequence.
+The coordinate assignment is inferred from the thumbnail; the exact video
+axis triad is unavailable. The existing split-coaxial-wall verification
+failure remains open and is not suppressed by this change.
