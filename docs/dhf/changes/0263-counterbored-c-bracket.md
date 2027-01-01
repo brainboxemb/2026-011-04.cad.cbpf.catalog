@@ -101,3 +101,11 @@ failed before geometry because the prior feature mirror was refused.
 The requested sketch mirror replaces it. No change to independent geometry
 or parameter expectations. Verify setback ordering and all region and hole
 operations on the exact candidate.
+
+## TEST preview request
+
+The owner requests a TEST page. Set output.scope to test for this focused
+one-model draft build. Integrate current DEV without changing the model or
+its independent checks. The local original JPG and WebP are present.
+A failed CAD build may yield a status-only preview; do not activate or
+merge the model until the full checks pass.
