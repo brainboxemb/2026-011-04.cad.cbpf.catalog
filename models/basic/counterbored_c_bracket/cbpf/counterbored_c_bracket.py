@@ -42,7 +42,8 @@ class CounterboredCBracket:
         body = body.chamfer(
             self.rear_bevel_depth_mm,
             distance2=self.rear_bevel_height_mm,
-            edges=FRONT + TOP,
+            # Select the rear upper edge; the joined body has several top faces.
+            edges=[(0, -72, 120)],
         )
         body = body - self._build_front_bevels()
         return body + self._build_counterbore()
