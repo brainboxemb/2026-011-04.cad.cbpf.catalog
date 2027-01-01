@@ -90,3 +90,14 @@ a slot containing mirrored circles require exact consumer verification.
 The initial candidate 53159646785 failed before geometry with
 "Feature mirror requires supported applied feature sources".
 Do not change the drawing-based geometry or test tolerances.
+
+## Remaining walkthrough — 2027-01-01
+
+Use a native unequal-distance chamfer on the rear upper edge. Sketch one
+triangle on the top plane, mirror the sketch about Y, and cut both regions
+through the 32 mm upper jaw. Finish with one through CounterboreHole.
+Read the pinned chamfer and CounterboreHole contracts. Run 53160569269
+failed before geometry because the prior feature mirror was refused.
+The requested sketch mirror replaces it. No change to independent geometry
+or parameter expectations. Verify setback ordering and all region and hole
+operations on the exact candidate.

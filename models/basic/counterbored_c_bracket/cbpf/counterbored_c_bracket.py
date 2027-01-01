@@ -39,13 +39,13 @@ class CounterboredCBracket:
         body = self._build_mounting_plate()
         body = body + self._build_section()
 
-        body = body - self._build_rear_bevel()
-        bevel = self._build_front_bevel()
-        body = body - bevel
-        body = body.mirror(Plane.YZ, source=bevel)
-
-        body = body - self._build_bore()
-        return body - self._build_counterbore()
+        body = body.chamfer(
+            self.rear_bevel_depth_mm,
+            distance2=self.rear_bevel_height_mm,
+            edges=FRONT + TOP,
+        )
+        body = body - self._build_front_bevels()
+        return body + self._build_counterbore()
 
     def _build_mounting_plate(self):
         """Sketch the center-point slot and both holes before extruding."""
@@ -80,51 +80,30 @@ class CounterboredCBracket:
             self.width_mm, dir=Direction.BOTH, profiles=[(0, 20)],
         )
 
-    def _build_rear_bevel(self):
-        """Cut the dimensioned bevel across the upper rear edge."""
-        rear = -self.depth_mm / 2
-        with Sketch("Rear bevel", plane=Plane.YZ) as bevel:
-            Path2D([
-                Start(rear, self.height_mm),
-                LineTo(rear + self.rear_bevel_depth_mm, self.height_mm),
-                LineTo(rear, self.height_mm - self.rear_bevel_height_mm),
-                Close(),
-            ])
-        return bevel.extrude(self.width_mm, dir=Direction.BOTH)
-
-    def _build_front_bevel(self):
-        """Remove one front corner of the upper jaw, leaving the base intact."""
+    def _build_front_bevels(self):
+        """Sketch one upper front corner and mirror it before cutting."""
         side = self.width_mm / 2
         front = self.depth_mm / 2
         with Sketch(
-            "Upper jaw front bevel",
+            "Upper jaw front bevels",
             plane=Plane.XY,
-            offset=self.height_mm - self.upper_jaw_thickness_mm,
-        ) as bevel:
-            Path2D([
+            offset=self.height_mm,
+        ) as bevels:
+            corner = Path2D([
                 Start(side, front - self.front_bevel_depth_mm),
                 LineTo(side, front),
                 LineTo(self.front_width_mm / 2, front),
                 Close(),
             ])
-        return bevel.extrude(self.upper_jaw_thickness_mm)
-
-    def _build_bore(self):
-        """Cut the common opening through both jaws."""
-        with Sketch("Coaxial bore", plane=Plane.XY) as bore:
-            Circle2D(d=self.bore_diameter_mm).move(
-                y=self.depth_mm / 2 - self.bore_from_front_mm,
-            )
-        return bore.extrude(self.height_mm)
+            bevels.mirror(corner, Axis.Y)
+        return bevels.extrude(-self.upper_jaw_thickness_mm)
 
     def _build_counterbore(self):
-        """Enlarge the upper opening to the specified counterbore depth."""
-        with Sketch(
-            "Counterbore",
-            plane=Plane.XY,
-            offset=self.height_mm - self.counterbore_depth_mm,
-        ) as bore:
-            Circle2D(d=self.counterbore_diameter_mm).move(
-                y=self.depth_mm / 2 - self.bore_from_front_mm,
-            )
-        return bore.extrude(self.counterbore_depth_mm)
+        """Drill one counterbored through hole across both jaws."""
+        return CounterboreHole(
+            d=self.bore_diameter_mm,
+            counterbore_d=self.counterbore_diameter_mm,
+            counterbore_depth=self.counterbore_depth_mm,
+            through_all=True,
+            direction=Vector(0, 0, -1),
+        ).at(0, self.depth_mm / 2 - self.bore_from_front_mm, self.height_mm)

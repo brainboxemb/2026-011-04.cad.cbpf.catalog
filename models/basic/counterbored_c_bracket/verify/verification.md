@@ -57,3 +57,14 @@ before producing geometry. The initial construction has now been replaced
 by the requested sketch mirror and base-first sequence. The shared-edge
 rectangle region is not covered by the pinned documented nested-profile
 guarantee; test this exact construction without changing the expectations.
+
+## Completed tutorial sequence
+
+The remaining steps are an unequal native chamfer, a top sketch with one
+triangle and its sketch mirror, a single cut of both triangles, and a
+CounterboreHole through both jaws. Keep the nominal dimensions and
+volume. Run 53160569269 refused the earlier feature mirror; the new
+construction removes that operation. Verify actual rear chamfer setback
+ordering, shared-edge profile selection, both mirrored triangle regions,
+and through-drilling across the gap. These are not established by the
+public API descriptions alone.

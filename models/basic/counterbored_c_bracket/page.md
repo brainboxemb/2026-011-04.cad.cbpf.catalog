@@ -12,10 +12,12 @@ the plate by 32 mm. On the central YZ plane draw the 144 × 120 mm outer
 rectangle and the 96 × 40 mm opening rectangle in the same sketch.
 Extrude the remaining C-shaped region symmetrically and join it to the base.
 
-The later bevels and bores are currently a proposed sequence; their order
-has not yet been confirmed against the video.
+Chamfer the rear upper edge with 20 mm and 30 mm setbacks. On the top
+plane draw one front corner triangle and mirror it about Y. Cut both
+triangles through the upper jaw. Finish with one Ø32 through counterbored
+hole, with a Ø54 recess 22 mm deep.
 
 [Original video tutorial](https://www.youtube.com/watch?v=pPI4t7Eyhlk).
 
-The exact video sequence and local thumbnail remain to be confirmed.
+The construction follows the maintainer's walkthrough. The local thumbnail is pending.
 No physical load rating is assessed.
