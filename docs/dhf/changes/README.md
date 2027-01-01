@@ -258,3 +258,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0261](0261-catalog-repository-name.md) | Update catalog URLs after repository rename |
 | [0262](0262-cbpf-s0189.md) | Update catalog to SolidCraft 0.79.0 |
 | [0263](0263-counterbored-c-bracket.md) | Add the Counterbored C-Bracket basic tutorial |
+| [0264](0264-split-clamp-block.md) | Add the Split Clamp Block basic tutorial |

@@ -1,0 +1,47 @@
+# Change 0264 — Split clamp block tutorial
+
+| Field | Value |
+| --- | --- |
+| Status | Draft, initial tutorial steps |
+| Issue | [#692](https://github.com/brainboxemb/catalog.cad.cbpf/issues/692) |
+| Decision | Maintainer supplied dimensions and sequence on 2027-01-01 |
+| Base | ad57954245f0e3678e62e1175448f7359f0a61e3 |
+| Dependencies | CBPF S0193, SolidCraft 0.79.0 (unchanged) |
+
+## Summary
+
+Add a class-based split clamp block following the initial tutorial instructions. Publish a focused TEST preview for review. Do not activate the incomplete model.
+
+## Problem and intended behavior
+
+There is no catalog model of this tutorial. The new draft reproduces the specified rounded profile, opening, raised top slot and side ribs.
+
+## Requirements and verification
+
+| ID | Requirement | Independent check |
+| --- | --- | --- |
+| R1 | 140 × 140 profile, R20, central Ø90 and 8 mm opening to bottom; extrusion 100 | Closed solid, independently calculated volume and bounds |
+| R2 | Center-point slot 48 × 16, raised 2 | Volume increment and axial bounds |
+| R3 | Three Ø4 side ribs, lowest center 62 below top, 40 mm length | Nominal volume and outer bounds; rib diameter edit |
+| R4 | Retain editable dimensions and requested modeling order | Source review and saved parameter edits |
+| R5 | Focused draft TEST publication | Exact source receipt and preview |
+
+## Out of scope
+
+Four front bores, exterior front/back edge rounding and any remaining details in the final screenshot are not specified yet. Do not invent their sizes or activate the model. No dependency or camera changes.
+
+## Rollout
+
+1. Reserve change and branch from DEV.
+2. Add model owner, independent checks and focused TEST request.
+3. Review actual geometry and pending dimensions before proceeding with the rest of the tutorial.
+
+## Risks and rollback
+
+General intersecting sketch regions and multi-region joining require native verification at the pinned revision. Keep failures visible and preserve the original requirements. Revert the candidate on the draft branch if needed.
+
+## Open questions
+
+- [TO CONFIRM] Rib pitch (initial 10 mm), side and centered depth placement.
+- [TO CONFIRM] 48 mm interpreted as total slot length rather than end-center spacing.
+- [TO CONFIRM] Remaining tutorial construction and dimensions.
