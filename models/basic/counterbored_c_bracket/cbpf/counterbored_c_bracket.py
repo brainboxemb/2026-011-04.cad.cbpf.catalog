@@ -7,20 +7,20 @@ from cbpf import *
 class CounterboredCBracket:
     """Open-sided bracket with two rounded mounting ears."""
 
-    # Central body and opening.
-    width_mm = 116
+    # Mounting plate: center-point slot and mirrored holes.
+    ear_radius_mm = 42
+    mount_pitch_mm = 200
+    mount_from_rear_mm = 72
+    mount_diameter_mm = 42
+    ear_thickness_mm = 32
+
+    # Side sketch: outer rectangle and rectangular opening.
     depth_mm = 144
     height_mm = 120
     slot_depth_mm = 96
     lower_jaw_height_mm = 48
     upper_jaw_thickness_mm = 32
-
-    # Mounting ears and holes.
-    ear_radius_mm = 42
-    mount_pitch_mm = 200
-    mount_from_rear_mm = 72
-    ear_thickness_mm = 32
-    mount_diameter_mm = 42
+    width_mm = 116
 
     # Rear and front bevels.
     rear_bevel_depth_mm = 20
@@ -35,15 +35,11 @@ class CounterboredCBracket:
     counterbore_depth_mm = 22
 
     def build(self):
-        """Extrude the C section and add the symmetric and coaxial features."""
-        body = self._build_section()
+        """Start with the slotted base, then add the rectangular C section."""
+        body = self._build_mounting_plate()
+        body = body + self._build_section()
 
-        ear = self._build_mounting_ear()
-        body = body + ear
-        mount_hole = self._build_mounting_hole()
-        body = body - mount_hole
-        body = body.mirror(Plane.YZ, source=[ear, mount_hole])
-
+        body = body - self._build_rear_bevel()
         bevel = self._build_front_bevel()
         body = body - bevel
         body = body.mirror(Plane.YZ, source=bevel)
@@ -51,53 +47,50 @@ class CounterboredCBracket:
         body = body - self._build_bore()
         return body - self._build_counterbore()
 
+    def _build_mounting_plate(self):
+        """Sketch the center-point slot and both holes before extruding."""
+        center_y = self.mount_from_rear_mm - self.depth_mm / 2
+        with Sketch("Mounting plate", plane=Plane.XY) as plate:
+            SlotCenterPoint2D(
+                (0, center_y),
+                (self.mount_pitch_mm / 2, center_y),
+                2 * self.ear_radius_mm,
+            )
+            hole = Circle2D(d=self.mount_diameter_mm).move(
+                x=self.mount_pitch_mm / 2, y=center_y,
+            )
+            plate.mirror(hole, Axis.Y)
+        return plate.extrude(self.ear_thickness_mm, profiles=[(0, 0)])
+
     def _build_section(self):
-        """Extrude the dimensioned side section symmetrically across X."""
-        rear = -self.depth_mm / 2
-        front = self.depth_mm / 2
-        upper_bottom = self.height_mm - self.upper_jaw_thickness_mm
+        """Draw the outer rectangle and the open-sided inner rectangle."""
+        opening_height = (
+            self.height_mm - self.upper_jaw_thickness_mm
+            - self.lower_jaw_height_mm
+        )
         with Sketch("C section", plane=Plane.YZ) as section:
+            Rectangle2D(self.depth_mm, self.height_mm).move(
+                y=self.height_mm / 2,
+            )
+            Rectangle2D(self.slot_depth_mm, opening_height).move(
+                x=(self.depth_mm - self.slot_depth_mm) / 2,
+                y=self.lower_jaw_height_mm + opening_height / 2,
+            )
+        return section.extrude(
+            self.width_mm, dir=Direction.BOTH, profiles=[(0, 20)],
+        )
+
+    def _build_rear_bevel(self):
+        """Cut the dimensioned bevel across the upper rear edge."""
+        rear = -self.depth_mm / 2
+        with Sketch("Rear bevel", plane=Plane.YZ) as bevel:
             Path2D([
-                Start(rear, 0),
-                LineTo(front, 0),
-                LineTo(front, self.lower_jaw_height_mm),
-                LineTo(front - self.slot_depth_mm, self.lower_jaw_height_mm),
-                LineTo(front - self.slot_depth_mm, upper_bottom),
-                LineTo(front, upper_bottom),
-                LineTo(front, self.height_mm),
+                Start(rear, self.height_mm),
                 LineTo(rear + self.rear_bevel_depth_mm, self.height_mm),
                 LineTo(rear, self.height_mm - self.rear_bevel_height_mm),
                 Close(),
             ])
-        return section.extrude(self.width_mm, dir=Direction.BOTH)
-
-    def _build_mounting_ear(self):
-        """Build the right-hand ear from a straight-sided semicircular profile."""
-        side = self.width_mm / 2
-        center_x = self.mount_pitch_mm / 2
-        center_y = self.mount_from_rear_mm - self.depth_mm / 2
-        radius = self.ear_radius_mm
-        with Sketch("Mounting ear", plane=Plane.XY) as ear:
-            Path2D([
-                Start(side, center_y - radius),
-                LineTo(center_x, center_y - radius),
-                ArcTo(
-                    through=(center_x + radius, center_y),
-                    end=(center_x, center_y + radius),
-                ),
-                LineTo(side, center_y + radius),
-                Close(),
-            ])
-        return ear.extrude(self.ear_thickness_mm)
-
-    def _build_mounting_hole(self):
-        """Cut the first mounting hole before mirroring both operations."""
-        with Sketch("Mounting hole", plane=Plane.XY) as hole:
-            Circle2D(d=self.mount_diameter_mm).move(
-                x=self.mount_pitch_mm / 2,
-                y=self.mount_from_rear_mm - self.depth_mm / 2,
-            )
-        return hole.extrude(self.ear_thickness_mm)
+        return bevel.extrude(self.width_mm, dir=Direction.BOTH)
 
     def _build_front_bevel(self):
         """Remove one front corner of the upper jaw, leaving the base intact."""

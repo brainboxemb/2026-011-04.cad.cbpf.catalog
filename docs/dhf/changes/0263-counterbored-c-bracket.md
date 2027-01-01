@@ -73,3 +73,20 @@ change through the normal PR process.
 - [ ] Confirm the video title and feature sequence.
 - [ ] Confirm upper-only front bevels against the video.
 - [ ] Obtain the local thumbnail and verify CAD output.
+
+## Maintainer walkthrough — 2027-01-01
+
+Use a center-point slot on XY, one mounting circle and its sketch mirror,
+then extrude the selected plate region by 32 mm. Draw an outer 144 × 120
+rectangle and a second 96 × 40 rectangle in one central side sketch.
+The opening reaches the front edge, with the bottom at Z=48 and top at
+Z=88. Extrude the C-shaped region across the 116 mm width and join the
+base. The rear bevel is no longer included in the initial side sketch.
+Later feature order is provisional.
+
+Read the public SlotCenterPoint2D, Rectangle2D, Sketch.mirror and
+Sketch.extrude contracts at S0193. Shared-edge rectangular profiles and
+a slot containing mirrored circles require exact consumer verification.
+The initial candidate 53159646785 failed before geometry with
+"Feature mirror requires supported applied feature sources".
+Do not change the drawing-based geometry or test tolerances.

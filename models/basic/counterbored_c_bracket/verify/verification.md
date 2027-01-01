@@ -41,3 +41,19 @@ Check the volume deltas and both mirrored mounting bore locations.
 Verify the nominal cylindrical surfaces and accessible axes. Source
 quality, section inspection and CAD results remain to be reviewed.
 No independent STEP or physical load rating is available.
+
+## Construction update — 2027-01-01
+
+The maintainer supplied two more screenshots and the initial video
+sequence. The XY base is a center-point slot with one circle and its
+sketch mirror. The side section uses two rectangles in one YZ sketch,
+sharing the front edge. The extrusion selects only the C-shaped region.
+The base and side-section extrusion overlap inside the central body;
+the union has the same independently calculated volume as before.
+The later bevels and bore order remain provisional.
+
+The first candidate run 53159646785 refused an applied feature mirror
+before producing geometry. The initial construction has now been replaced
+by the requested sketch mirror and base-first sequence. The shared-edge
+rectangle region is not covered by the pinned documented nested-profile
+guarantee; test this exact construction without changing the expectations.

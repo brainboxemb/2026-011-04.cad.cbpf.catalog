@@ -6,9 +6,14 @@ jaws, with a larger counterbore in the upper jaw.
 
 ## Construction
 
-The draft starts with a side-section sketch. The right mounting ear and
-its bore are added and mirrored. The upper front corners are beveled,
-then the coaxial opening and counterbore are cut.
+The maintainer's video walkthrough starts with a center-point slot on XY.
+Draw one mounting circle, mirror it about the sketch Y axis, and extrude
+the plate by 32 mm. On the central YZ plane draw the 144 × 120 mm outer
+rectangle and the 96 × 40 mm opening rectangle in the same sketch.
+Extrude the remaining C-shaped region symmetrically and join it to the base.
+
+The later bevels and bores are currently a proposed sequence; their order
+has not yet been confirmed against the video.
 
 [Original video tutorial](https://www.youtube.com/watch?v=pPI4t7Eyhlk).
 
