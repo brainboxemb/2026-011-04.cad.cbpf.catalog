@@ -48,31 +48,9 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
                 _write(commands.with_name("ir.json"), model.to_dict())
             stage = "execute_model"
             with phase("execute_model"):
-                session = backend._require_session()
-                call = session.call
-                def observed_call(name, arguments):
-                    reply = call(name, arguments)
-                    if name == "execute" and arguments.get("command") in (
-                            "solid.pattern.rectangular", "sheet.flange"):
-                        payload = backend._payload(reply)
-                        feature = payload.get("feature")
-                        if type(feature) is int:
-                            detail = backend._payload(call("execute", {
-                                "command": "timeline.inspect",
-                                "params": {"feature": feature},
-                            }))
-                            print("EFFECT COMPARISON " + json.dumps({
-                                "source": str(source), "command": arguments,
-                                "response": payload, "timeline": detail,
-                            }, default=str), flush=True)
-                    return reply
-                session.call = observed_call
-                try:
-                    result = engine.execute(model)
-                    if result.simulated:
-                        raise RuntimeError("Native model execution must not be simulated")
-                finally:
-                    session.call = call
+                result = engine.execute(model)
+                if result.simulated:
+                    raise RuntimeError("Native model execution must not be simulated")
             if getattr(model, "drawings", ()):
                 stage = "drawing_artifacts"
                 with phase("drawing_artifacts"):
