@@ -27,3 +27,10 @@ def test_split_width(model):
     body = model.edit("split_width_mm", 10)
     _volume(body, model.contract["bodies"][0]["volume_mm3"]
             - (opening(5)-opening(4))*100)
+
+
+def test_front_hole_diameter(model):
+    """All four patterned through holes follow the seed diameter."""
+    body = model.edit("front_hole_diameter_mm", 14)
+    _volume(body, model.contract["bodies"][0]["volume_mm3"]
+            - 4 * pi * (7**2 - 6**2) * 100)

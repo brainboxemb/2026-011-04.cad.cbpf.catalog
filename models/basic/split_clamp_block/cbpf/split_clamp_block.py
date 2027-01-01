@@ -24,11 +24,15 @@ class SplitClampBlock:
     rib_count = 3
     rib_pitch_mm = 10  # Provisional until the remaining dimensions are supplied.
 
+    front_hole_diameter_mm = 12
+    front_hole_inset_mm = 20  # Provisional center distance from the outer edges.
+
     def build(self):
-        """Extrude the open profile, then add the top pad and side ribs."""
-        body = self._build_block()
-        body = body + self._build_top_pad()
+        """Build the block, raised details and front hole pattern."""
+        base = self._build_block()
+        body = base + self._build_top_pad()
         body = body + self._build_side_ribs()
+        body = body - self._build_front_holes(base)
         return body.with_appearance("#A0A8AC")
 
     def _build_block(self):
@@ -68,3 +72,21 @@ class SplitClampBlock:
                 direction=Axis.Y,
             )
         return ribs.extrude(self.rib_length_mm, dir=Direction.BOTH)
+
+    def _build_front_holes(self, base):
+        """Pattern the lower-left hole on the original front cap."""
+        with Sketch("Front holes", plane=base.front) as holes:
+            seed = Circle2D(d=self.front_hole_diameter_mm).move(
+                x=-half(self.width_mm) + self.front_hole_inset_mm,
+                y=self.front_hole_inset_mm,
+            )
+            holes.rectangular_pattern(
+                seed,
+                count=(2, 2),
+                spacing=(
+                    self.width_mm - 2 * self.front_hole_inset_mm,
+                    self.height_mm - 2 * self.front_hole_inset_mm,
+                ),
+            )
+        # Provisional through depth until the tutorial dimension is supplied.
+        return holes.extrude(self.depth_mm, dir=Direction.NEGATIVE)

@@ -28,7 +28,7 @@ There is no catalog model of this tutorial. The new draft reproduces the specifi
 
 ## Out of scope
 
-Four front bores, exterior front/back edge rounding and any remaining details in the final screenshot are not specified yet. Do not invent their sizes or activate the model. No camera changes. The accepted S0194 dependency is required for the symmetric join.
+Exterior front/back edge rounding and remaining finishing are not specified yet. Front bores now have the specified diameter; their placement and cut depth remain provisional. Do not activate the model. No camera changes. The accepted S0194 dependency is required for the symmetric join.
 
 ## Rollout
 
@@ -105,3 +105,13 @@ provisional 10 mm pitch. Keep one symmetric extrusion of the entire sketch.
 No geometry or acceptance tolerance change. S0194's detached join planner
 currently excludes sketch patterns; verify the exact public construction
 and report any remaining limitation upstream rather than adding a helper plane.
+
+## Front holes
+
+Maintainer supplied a Ø12 lower front circle and requested the remaining
+holes as a pattern. Use one seed and a 2 × 2 rectangular sketch pattern
+on the original front cap. Provisional 20 mm edge inset and full depth
+are explicit assumptions pending the next dimensions. Add independent
+four-hole volume and diameter edit checks. The side sketch-pattern join
+still fails with Expected exactly one new body (run 53180800942); do not
+replace the pattern or loosen the checks.
