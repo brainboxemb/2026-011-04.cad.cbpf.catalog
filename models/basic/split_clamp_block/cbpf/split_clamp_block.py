@@ -25,14 +25,17 @@ class SplitClampBlock:
     rib_pitch_mm = 10  # Provisional until the remaining dimensions are supplied.
 
     front_hole_diameter_mm = 12
-    front_hole_inset_mm = 20  # Provisional center distance from the outer edges.
+    front_hole_pitch_mm = 100
+    front_hole_depth_mm = 3
 
     def build(self):
         """Build the block, raised details and front hole pattern."""
         base = self._build_block()
         body = base + self._build_top_pad()
         body = body + self._build_side_ribs()
-        body = body - self._build_front_holes(base)
+        front_holes = self._build_front_holes(base)
+        body = body - front_holes
+        body = body.mirror(Plane.XZ, source=front_holes)
         return body.with_appearance("#A0A8AC")
 
     def _build_block(self):
@@ -77,16 +80,12 @@ class SplitClampBlock:
         """Pattern the lower-left hole on the original front cap."""
         with Sketch("Front holes", plane=base.front) as holes:
             seed = Circle2D(d=self.front_hole_diameter_mm).move(
-                x=-half(self.width_mm) + self.front_hole_inset_mm,
-                y=self.front_hole_inset_mm,
+                x=-half(self.front_hole_pitch_mm),
+                y=half(self.height_mm - self.front_hole_pitch_mm),
             )
             holes.rectangular_pattern(
                 seed,
                 count=(2, 2),
-                spacing=(
-                    self.width_mm - 2 * self.front_hole_inset_mm,
-                    self.height_mm - 2 * self.front_hole_inset_mm,
-                ),
+                spacing=self.front_hole_pitch_mm,
             )
-        # Provisional through depth until the tutorial dimension is supplied.
-        return holes.extrude(self.depth_mm, dir=Direction.NEGATIVE)
+        return holes.extrude(self.front_hole_depth_mm, dir=Direction.NEGATIVE)

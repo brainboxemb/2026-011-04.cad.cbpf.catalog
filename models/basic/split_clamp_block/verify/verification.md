@@ -14,19 +14,19 @@ circle π45² and only the portion of the 8 mm slit outside that circle.
 For slit half-width a=4 and bore radius r=45 the removed slit area is
 2a·70 - a√(r²-a²) - r² asin(a/r). Multiply the remaining area by 100.
 The pad adds (32·16 + π8²)·2. Three half cylinders add
-3·π2²·40/2. Before drilling: 1271623.836135052377 mm³. Four Ø12 holes
-subtract 4·π6²·100, giving 1226384.901923359372 mm³.
+3·π2²·40/2. Before drilling: 1271623.836135052377 mm³. Eight Ø12 blind holes
+subtract 8·π6²·3, giving 1268909.500082350802 mm³.
 
 Expected envelope is 142 × 100 × 142 mm with one closed solid.
 Tolerances: 0.01 mm and 0.05 mm³. Verify edits to pad height, rib
-diameter, split width and front hole diameter independently. These calculations are for
+diameter, split width and front hole diameter and depth independently. These calculations are for
 the incomplete stage only; they exclude all unspecified finishing.
 
-## Front hole pattern
+## Front and rear hole pattern
 
-The supplied diameter is 12 mm. The draft uses four circles from one
-rectangular sketch pattern with centers X ±50 and Z 20,120. The 20 mm
-edge inset and full 100 mm cut depth are provisional, not supplied dimensions.
-The front sketch uses the original extrusion cap reference, with one cut
-into the block. The independent volume assumes four nonintersecting through
-holes. The front cap coordinate system and final geometry must be verified.
+The four front centers are X ±50 and Z 20,120: a centered 100 × 100 mm
+pattern. Each Ø12 hole is 3 mm deep. Mirror the applied cut across XZ
+so the rear face has the same four holes. The expected axial intervals
+are Y=-50..-47 and Y=47..50. The centered layout is the existing assumption.
+Verify both end faces and the saved diameter and depth changes. The
+actual front cap frame and feature mirror remain to be verified.

@@ -30,7 +30,13 @@ def test_split_width(model):
 
 
 def test_front_hole_diameter(model):
-    """All four patterned through holes follow the seed diameter."""
+    """All eight shallow holes follow the seed diameter."""
     body = model.edit("front_hole_diameter_mm", 14)
     _volume(body, model.contract["bodies"][0]["volume_mm3"]
-            - 4 * pi * (7**2 - 6**2) * 100)
+            - 8 * pi * (7**2 - 6**2) * 3)
+
+
+def test_front_hole_depth(model):
+    """The mirrored cut follows the same depth as the original."""
+    body = model.edit("front_hole_depth_mm", 4)
+    _volume(body, model.contract["bodies"][0]["volume_mm3"] - 8 * pi * 6**2)
