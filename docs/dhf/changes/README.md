@@ -255,3 +255,4 @@ do not represent missing DEV files. EXP-only Change 0116 links its exact revisio
 | [0252](0252-bathroom-gap-shelf.md) | Design a removable bathroom gap shelf |
 | [0254](0254-slotted-mounting-link.md) | Add the Slotted Mounting Link basic tutorial |
 | [0261](0261-catalog-repository-name.md) | Update catalog URLs after repository rename |
+| [0262](0262-cbpf-s0188.md) | Update catalog to CBPF S0188 / v0.2.3 |
