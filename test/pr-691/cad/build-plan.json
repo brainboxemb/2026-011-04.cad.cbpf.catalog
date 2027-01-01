@@ -14,28 +14,41 @@
     {
       "artifact_options": {},
       "artifacts": [],
-      "built_source_sha": null,
-      "built_toolchain": null,
-      "commands": null,
+      "built_source_sha": "7c263b1760d7c463780a43c1d7729377b8b93bd1",
+      "built_toolchain": {
+        "forge": {
+          "repository": "brainboxemb/lib.py.cad.cbpf",
+          "snapshot": "step0193",
+          "version": "5569896531dc3f8aaf96ba83e9eeef25723c6e47"
+        },
+        "solidcraft": {
+          "allowed_paths": [
+            "/usr/share/fonts"
+          ],
+          "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.21",
+          "version": "0.79.0"
+        }
+      },
+      "commands": "models/counterbored-c-bracket/solidcraft.json",
       "dependencies": [],
       "drawings": [],
       "execution_dependencies": [],
       "id": "counterbored-c-bracket",
       "native": {
-        "png": null,
-        "sc": null,
-        "step": null,
+        "png": "models/counterbored-c-bracket/model.png",
+        "sc": "models/counterbored-c-bracket/model.sc",
+        "step": "models/counterbored-c-bracket/model.step",
         "stl": null
       },
       "owner": "counterbored-c-bracket",
       "priority": 10,
       "review": {
-        "build_status": "failed",
-        "failure_stage": "execute_model",
-        "message": "Expected exactly one new body.",
-        "preview": "unavailable",
-        "source_sha": "0f1a9d54e30e8ef2bb10bf7c4974bddbad1ee442",
-        "verification_status": "not_run"
+        "build_status": "passed",
+        "failure_stage": "verification",
+        "message": "Expected cylindrical wall at [0, 30], radius 16, area 4825.486315913922, got 5830.795965062656",
+        "preview": "current",
+        "source_sha": "7c263b1760d7c463780a43c1d7729377b8b93bd1",
+        "verification_status": "failed"
       },
       "root": "models/basic/counterbored_c_bracket",
       "snapshot": {
@@ -49,8 +62,8 @@
   "namespace": "test",
   "review_run": {
     "attempt": 1,
-    "id": 53162997551,
-    "number": 2251
+    "id": 53163530170,
+    "number": 2252
   },
   "schema": 1,
   "solidcraft": {
@@ -61,6 +74,6 @@
     "version": "0.79.0"
   },
   "source_ref": "issue/690-counterbored-c-bracket",
-  "source_sha": "0f1a9d54e30e8ef2bb10bf7c4974bddbad1ee442",
+  "source_sha": "7c263b1760d7c463780a43c1d7729377b8b93bd1",
   "verification": "full"
 }
