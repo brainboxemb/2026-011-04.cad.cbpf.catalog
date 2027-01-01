@@ -5,7 +5,7 @@
 | Status | Draft |
 | Author | ChatGPT, at maintainer request, 2026-12-29 |
 | Issue | [#676](https://github.com/brainboxemb/catalog.cad.cbpf/issues/676) |
-| Dependency | S0189 diagnostic pin `e062dc4fc74a63790842d57aca37ffa83d65874e`, SolidCraft 0.77.0; requires accepted catalog upgrade #684 |
+| Dependency | S0191 diagnostic pin `a83e4ca6f822621cd4f6f1822def143cdcf9b485`, SolidCraft 0.79.0; requires accepted catalog upgrade #684 |
 | Reference | [Original tutorial](https://www.youtube.com/watch?v=DmOzxG_VibE), supplied dimensioned drawing and screenshot |
 
 ## Summary
@@ -94,3 +94,5 @@ only to test the model independently of the two assembly regressions.
 Do not merge or activate it before dependency PR #684 is accepted.
 Mixed-profile extrusion and the exact selected feature mirror require
 verification; do not silently substitute a different construction.
+
+Recheck the unchanged complete model on the accepted S0191 snapshot and released runtime v0.3.21. Keep the existing mirror group, original independent geometry and edit checks, and process:false. No rolling TEST publication for this focused compatibility check.
