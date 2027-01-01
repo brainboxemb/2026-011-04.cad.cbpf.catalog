@@ -148,3 +148,7 @@ negative Y; the rear upper edge is at Y=72. The nominal bore is at
 (0,-30). Keep the standard camera, original XYZ bounds, volume and
 verification tolerances. No final rotation is applied. Verify the new
 preview against the reference; the prior coaxial-wall issue is unchanged.
+
+## Verification correction
+
+The 180-degree candidate built with exact nominal volume and bounds in run 53164278064. Fix the shared wall matcher for multiple disjoint intervals with identical axis, center and radius: assign observed faces uniquely by axial centroid before existing area and centroid checks. Retain the original expectations and tolerances; add positive and negative regression tests. Run build module tests and the focused model before activation.
