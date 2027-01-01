@@ -107,6 +107,21 @@ def verify_cylindrical_walls(faces: list[dict], expected: list[dict],
                             for a, b in zip(map(abs, cylinder["axis"]),
                                             direction, strict=True))):
                 matches.append(face)
+        # Separate disjoint intervals on the same axis before comparing areas.
+        # Reject any face that cannot be assigned uniquely to a declared interval.
+        intervals = [_wall_frame(other)[2] for other in expected
+                     if _wall_frame(other)[0] == axis
+                     and other["center_mm"] == center
+                     and other["radius_mm"] == radius]
+        if len(intervals) > 1:
+            for face in matches:
+                position = face["centroid"][axis]
+                owners = [interval for interval in intervals
+                          if interval[0] <= position <= interval[1]]
+                if len(owners) != 1:
+                    raise RuntimeError("Ambiguous or unexpected coaxial wall interval")
+            matches = [face for face in matches
+                       if low <= face["centroid"][axis] <= high]
         area = sum(face["area"] for face in matches)
         wanted_area = 2 * pi * radius * (high - low) * wall.get("sweep_deg", 360) / 360
         if not matches or not isclose(area, wanted_area, rel_tol=1e-7, abs_tol=0.01):

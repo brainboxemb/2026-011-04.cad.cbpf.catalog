@@ -46,6 +46,16 @@ class CylindricalVerificationTests(unittest.TestCase):
         self.assertEqual(actual["limits"]["area_relative"], 1e-7)
         self.assertEqual(actual["limits"]["axial_centroid_mm"], 0.01)
 
+    def test_disjoint_coaxial_intervals(self):
+        walls = [self.wall, {**self.wall, "z_interval_mm": [40, 50]}]
+        faces = [self.face(0, 10), self.face(10, 26), self.face(40, 50)]
+        actual = verify_cylindrical_walls(faces, walls, 0.0001)
+        self.assertEqual([len(item["faces"]) for item in actual], [2, 1])
+        for wrong in (faces[:-1], faces + [self.face(30, 35)],
+                      faces[:-1] + [self.face(41, 51)]):
+            with self.assertRaises(RuntimeError):
+                verify_cylindrical_walls(wrong, walls, 0.0001)
+
     def test_partial_depth_wrong_position_or_axis_rejected(self):
         for faces in ([self.face(0, 10)], [self.face(1, 27)],
                       [self.face(x=1)], [self.face(axis=(1, 0, 0))]):

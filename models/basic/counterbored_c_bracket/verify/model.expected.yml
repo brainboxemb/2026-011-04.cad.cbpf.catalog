@@ -1,0 +1,51 @@
+# Geometry calculated independently from the supplied dimensioned drawing.
+tolerance_mm: 0.01
+tolerance_mm3: 0.05
+bodies:
+  - closed: true
+    minimum: [-142, -72, 0]
+    maximum: [142, 72, 120]
+    volume_mm3: 1713669.080356144
+parameters:
+  width_mm: {value: 116, unit: mm}
+  depth_mm: {value: 144, unit: mm}
+  height_mm: {value: 120, unit: mm}
+  slot_depth_mm: {value: 96, unit: mm}
+  lower_jaw_height_mm: {value: 48, unit: mm}
+  upper_jaw_thickness_mm: {value: 32, unit: mm}
+  ear_radius_mm: {value: 42, unit: mm}
+  mount_pitch_mm: {value: 200, unit: mm}
+  mount_from_rear_mm: {value: 72, unit: mm}
+  ear_thickness_mm: {value: 32, unit: mm}
+  mount_diameter_mm: {value: 42, unit: mm}
+  rear_bevel_depth_mm: {value: 20, unit: mm}
+  rear_bevel_height_mm: {value: 30, unit: mm}
+  front_width_mm: {value: 66, unit: mm}
+  front_bevel_depth_mm: {value: 35, unit: mm}
+  bore_from_front_mm: {value: 42, unit: mm}
+  bore_diameter_mm: {value: 32, unit: mm}
+  counterbore_diameter_mm: {value: 54, unit: mm}
+  counterbore_depth_mm: {value: 22, unit: mm}
+appearance:
+  color: "#FFD21A"
+cylindrical_walls:
+  - center_mm: [-100, 0]
+    radius_mm: 21
+    z_interval_mm: [0, 32]
+    through: true
+  - center_mm: [100, 0]
+    radius_mm: 21
+    z_interval_mm: [0, 32]
+    through: true
+  - center_mm: [0, -30]
+    radius_mm: 16
+    z_interval_mm: [0, 48]
+    through: true
+  - center_mm: [0, -30]
+    radius_mm: 16
+    z_interval_mm: [88, 98]
+    through: true
+  - center_mm: [0, -30]
+    radius_mm: 27
+    z_interval_mm: [98, 120]
+model_checks: true
