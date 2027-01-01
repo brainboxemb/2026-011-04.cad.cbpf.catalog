@@ -59,6 +59,12 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
             with phase("measure_save"):
                 measurements = engine.measure()
                 engine.save(saved)
+        except Exception:
+            if stage == "execute_model":
+                print(f"ASSEMBLY FAILURE TRACE: {source}", flush=True)
+                for exchange in backend.trace[trace_start:][-8:]:
+                    print("ASSEMBLY TRACE " + json.dumps(exchange, default=str), flush=True)
+            raise
         finally:
             _write(commands.with_name("session.json"), list(backend.trace[trace_start:]))
         stage = "measurements"
