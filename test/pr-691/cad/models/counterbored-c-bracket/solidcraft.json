@@ -184,12 +184,12 @@
         "command": "sketch.slot.center_point",
         "params": {
           "center": [
-            0,
-            "(mount_from_rear_mm - (depth_mm / 2))"
+            "(mount_from_rear_mm - (depth_mm / 2))",
+            0
           ],
           "end": [
-            "(mount_pitch_mm / 2)",
-            "(mount_from_rear_mm - (depth_mm / 2))"
+            "(mount_from_rear_mm - (depth_mm / 2))",
+            "(mount_pitch_mm / 2)"
           ],
           "width": "(2 * ear_radius_mm)",
           "connect": false
@@ -202,8 +202,8 @@
       "command": "sketch.circle.center",
       "params": {
         "center": [
-          "(mount_pitch_mm / 2)",
-          "(mount_from_rear_mm - (depth_mm / 2))"
+          "(mount_from_rear_mm - (depth_mm / 2))",
+          "(mount_pitch_mm / 2)"
         ],
         "diameter": "mount_diameter_mm"
       }
@@ -214,7 +214,7 @@
         "entities": [
           "c1"
         ],
-        "line": "y"
+        "line": "x"
       }
     },
     {
@@ -248,7 +248,24 @@
       "command": "sketch.create",
       "params": {
         "name": "C section",
-        "plane": "YZ"
+        "plane": {
+          "origin": [
+            0,
+            -0.0,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
       }
     },
     {
@@ -321,8 +338,8 @@
         "body": "Body1",
         "edges": [
           [
-            0,
             -72,
+            0,
             120
           ]
         ],
@@ -360,16 +377,16 @@
       "params": {
         "points": [
           [
-            "(width_mm / 2)",
-            "((depth_mm / 2) - front_bevel_depth_mm)"
+            "((depth_mm / 2) - front_bevel_depth_mm)",
+            "(width_mm / 2)"
           ],
           [
-            "(width_mm / 2)",
-            "(depth_mm / 2)"
+            "(depth_mm / 2)",
+            "(width_mm / 2)"
           ],
           [
-            "(front_width_mm / 2)",
-            "(depth_mm / 2)"
+            "(depth_mm / 2)",
+            "(front_width_mm / 2)"
           ]
         ],
         "closed": true
@@ -383,7 +400,7 @@
           "l2",
           "l3"
         ],
-        "line": "y"
+        "line": "x"
       }
     },
     {
@@ -442,8 +459,8 @@
           "Body1"
         ],
         "position": [
-          0.0,
           "((depth_mm / 2) - bore_from_front_mm)",
+          0.0,
           "height_mm"
         ],
         "direction": [
