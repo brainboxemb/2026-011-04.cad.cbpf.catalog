@@ -1,0 +1,43 @@
+# Counterbored C-Bracket verification
+
+The independent reference is the dimensioned drawing supplied by the
+maintainer on 2027-01-01. X is symmetric, Y points toward the open front,
+and the base is at Z=0. Dimensions are millimeters.
+
+## Nominal geometry
+
+- Central body: X ±58, Y ±72, Z 0–120.
+- Front opening: Y -24 to 72, Z 48 to 88.
+- Rear bevel: Y -72 to -52, Z 90 to 120.
+- Upper front corner bevels: begin at Y=37, end at X ±33 and Y=72.
+  The lower jaw remains rectangular in plan. This interpretation is
+  based on the isometric image and must be confirmed.
+- Mounting ears: centers X ±100, Y=0, radius 42, Z 0–32.
+  Each has a straight section 42 long, a semicircular end and a Ø42 bore.
+- Common bore at X=0, Y=30: Ø32 in Z 0–48 and 88–98.
+  The upper counterbore is Ø54 in Z 98–120.
+
+The envelope is 284 × 144 × 120. There must be one closed solid.
+
+## Independent volume
+
+The central C section has area
+144 × 120 - 96 × 40 - 20 × 30 / 2 = 13140 mm².
+Multiply by width 116 and subtract both upper front corner prisms:
+2 × 25 × 35 / 2 × 32 = 28000 mm³.
+
+Each mounting ear adds (42 × 84 + π × 42² / 2 - π × 21²) × 32.
+Subtract the coaxial bore π × 16² × (48 + 32), then the counterbore
+annulus π × (27² - 16²) × 22.
+
+Total: 1713669.080356144 mm³. Nominal CAD tolerances are 0.01 mm and
+0.05 mm³, not manufacturing tolerances.
+
+## Saved parameter edits
+
+Independently edit mounting diameter, mounting pitch, coaxial bore
+diameter, counterbore diameter and counterbore depth from nominal.
+Check the volume deltas and both mirrored mounting bore locations.
+Verify the nominal cylindrical surfaces and accessible axes. Source
+quality, section inspection and CAD results remain to be reviewed.
+No independent STEP or physical load rating is available.
