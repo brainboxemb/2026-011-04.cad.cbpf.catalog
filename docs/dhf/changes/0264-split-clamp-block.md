@@ -74,3 +74,13 @@ The geometry must remain unchanged, including the 20 mm extent on each
 side of Y=0. Retain all independent checks. Native multi-region symmetric
 join support must be demonstrated by the focused build; do not reinstate
 a construction plane silently if this exposes a library limitation.
+
+## Source presentation and extrusion failure
+
+The TEST page displayed only the entry point because the model metadata
+omitted the existing source_files field. Add the actual class file to
+that field, using the existing Star Knob convention. No shared Pages
+changes are needed. Run 53173271402 failed with Expected exactly one new
+body after changing the multi-region join to a symmetric extrusion.
+Keep the requested direct construction and report the limitation upstream;
+no geometry or test tolerance change is authorized.
