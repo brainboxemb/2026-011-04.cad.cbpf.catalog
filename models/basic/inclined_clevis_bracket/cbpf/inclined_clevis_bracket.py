@@ -7,22 +7,31 @@ from cbpf import *
 class InclinedClevisBracket:
     """Mounting plate, inclined ears and communicating pin bores."""
 
+    # Mounting plate and its two mounting holes.
     base_width_mm = 62
     base_depth_mm = 24
+    mount_offset_mm = 22.5
+    mount_diameter_mm = 9
     base_height_mm = 8
+
+    # Side sketch: front shoulder, round head and pin opening.
+    shoulder_height_mm = 14
     pin_to_front_mm = 36
     pin_height_mm = 27
     head_radius_mm = 10
+    pin_diameter_mm = 8
+
+    # First ear: extrude between the inner and outer fork faces.
     fork_gap_mm = 16
     fork_width_mm = 28
-    shoulder_height_mm = 14
+
+    # Front sketch and offset extrusion of the cylindrical boss.
+    boss_diameter_mm = 6
     boss_start_mm = 13
     boss_end_mm = 24
-    boss_diameter_mm = 6
-    pin_diameter_mm = 8
+
+    # Drill into the pin opening before reflecting the first arm.
     small_bore_mm = 3
-    mount_offset_mm = 22.5
-    mount_diameter_mm = 9
 
     def build(self):
         """Build one arm on the plate and mirror its three applied features."""
@@ -65,14 +74,14 @@ class InclinedClevisBracket:
 
         with Sketch("Ear profile", plane=Plane.YZ) as ear:
             Path2D([
-                Start(pin_y + base_start, self.base_height_mm),
-                LineTo(pin_y + lower[0], lower[1]),
+                Start(pin_y + self.pin_to_front_mm, self.base_height_mm),
+                LineTo(pin_y + self.pin_to_front_mm, self.shoulder_height_mm),
+                LineTo(pin_y + upper[0], upper[1]),
                 ArcTo(
                     through=(pin_y - self.head_radius_mm, self.pin_height_mm),
-                    end=(pin_y + upper[0], upper[1]),
+                    end=(pin_y + lower[0], lower[1]),
                 ),
-                LineTo(pin_y + self.pin_to_front_mm, self.shoulder_height_mm),
-                LineTo(pin_y + self.pin_to_front_mm, self.base_height_mm),
+                LineTo(pin_y + base_start, self.base_height_mm),
                 Close(),
             ])
             Circle2D(d=self.pin_diameter_mm).move(

@@ -114,3 +114,11 @@ sketch, extrusion and mirror records at S0193 candidate
 `3d95ca4464c562d75219dde6dac15ce894dfe9a3`. Re-run nominal geometry,
 appearance and all five saved-parameter tests before activation. Do not
 merge this draft dependency pin before the catalog upgrade is accepted.
+
+Follow the maintainer's tutorial walkthrough in both the parameter declaration
+order and the side sketch. Start the ear profile at the front of the plate,
+reach the 14 mm shoulder first, then follow the tangent and round head back
+to the plate. This reverses the traversal of the previous closed path without
+changing the intended profile. The plate, ear, boss, bore and feature mirror
+remain in the same feature order; cut the communicating bore before mirror.
+Confirm the reversed sketch path in full model verification.
