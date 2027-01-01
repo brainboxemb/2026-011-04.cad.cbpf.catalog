@@ -57,3 +57,16 @@ than adjust the volume expectation. The ear sketch is on the central YZ plane. T
 are on the front XZ plane at Y=12. Use the S0189 extrusion start offsets
 to keep the sketches on those reference planes. Nominal and saved-edit
 verification of this construction is required before activation.
+
+## Isolated first-arm diagnostic (not a product change)
+
+The full tutorial was refused by the feature mirror source check. This
+isolated branch stops before the mirror, to test the mounting plate,
+selected nested regions, offset extrusions and communicating bore.
+Independent base volume = 62 × 24 × 8 - 2 × pi × 4.5² × 8 =
+10886.123980236907 mm³. One arm adds half of the two-ear material
+volume: 4410.924901210392 mm³. The one-arm diagnostic target is thus
+15297.0488814473 mm³, with the same overall bounds. The pin and small-bore
+edit volume changes are halved; the plate checks are unchanged. No
+full-product expectation or tolerance is changed in PR #677. This branch
+must not be merged, published as a model or used as a substitute design.

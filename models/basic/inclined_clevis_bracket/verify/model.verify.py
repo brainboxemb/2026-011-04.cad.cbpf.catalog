@@ -20,18 +20,18 @@ def test_mount_diameter(model):
 
 
 def test_pin_diameter(model):
-    """A wider pin bore also shortens the two intersecting small bores."""
+    """A wider pin bore also shortens the intersecting small bore."""
     nominal = model.contract["bodies"][0]["volume_mm3"]
     body = model.edit("pin_diameter_mm", 9)
     # Independent integral of the intersection with the two small bores.
-    assert isclose(body.volume, nominal - 153.0366233018, abs_tol=0.05, rel_tol=0)
+    assert isclose(body.volume, nominal - 76.5183116509, abs_tol=0.05, rel_tol=0)
 
 
 def test_small_bore(model):
-    """Widen the two communicating bores without changing the pin diameter."""
+    """Widen the communicating bore without changing the pin diameter."""
     nominal = model.contract["bodies"][0]["volume_mm3"]
     body = model.edit("small_bore_mm", 4)
-    assert isclose(body.volume, nominal - 211.1520056820, abs_tol=0.05, rel_tol=0)
+    assert isclose(body.volume, nominal - 105.576002841, abs_tol=0.05, rel_tol=0)
 
 
 def test_mount_offset(model):

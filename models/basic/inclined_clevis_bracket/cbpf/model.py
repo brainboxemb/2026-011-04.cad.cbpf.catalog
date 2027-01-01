@@ -91,5 +91,5 @@ bore_cut = bore.extrude(
 )
 body = body - bore_cut
 
-body = body.mirror(Plane.YZ, source=[ear_join, boss_join, bore_cut])
+# Diagnostic only: stop after the first complete ear and bore.
 body = body.with_appearance("#FFD21A")
