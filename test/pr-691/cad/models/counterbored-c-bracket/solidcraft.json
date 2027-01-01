@@ -5,16 +5,16 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "mount_from_rear_mm",
-        "expression": 72.0,
+        "name": "depth_mm",
+        "expression": 144.0,
         "unit": "mm"
       }
     },
     {
       "command": "parameters.add",
       "params": {
-        "name": "depth_mm",
-        "expression": 144.0,
+        "name": "mount_from_rear_mm",
+        "expression": 72.0,
         "unit": "mm"
       }
     },
@@ -184,12 +184,12 @@
         "command": "sketch.slot.center_point",
         "params": {
           "center": [
-            "(mount_from_rear_mm - (depth_mm / 2))",
-            0
+            0,
+            "((depth_mm / 2) - mount_from_rear_mm)"
           ],
           "end": [
-            "(mount_from_rear_mm - (depth_mm / 2))",
-            "(mount_pitch_mm / 2)"
+            "(mount_pitch_mm / 2)",
+            "((depth_mm / 2) - mount_from_rear_mm)"
           ],
           "width": "(2 * ear_radius_mm)",
           "connect": false
@@ -202,8 +202,8 @@
       "command": "sketch.circle.center",
       "params": {
         "center": [
-          "(mount_from_rear_mm - (depth_mm / 2))",
-          "(mount_pitch_mm / 2)"
+          "(mount_pitch_mm / 2)",
+          "((depth_mm / 2) - mount_from_rear_mm)"
         ],
         "diameter": "mount_diameter_mm"
       }
@@ -214,7 +214,7 @@
         "entities": [
           "c1"
         ],
-        "line": "x"
+        "line": "y"
       }
     },
     {
@@ -248,24 +248,7 @@
       "command": "sketch.create",
       "params": {
         "name": "C section",
-        "plane": {
-          "origin": [
-            0,
-            -0.0,
-            0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "frame": "component"
+        "plane": "YZ"
       }
     },
     {
@@ -285,11 +268,11 @@
       "command": "sketch.rectangle.center",
       "params": {
         "center": [
-          "((depth_mm - slot_depth_mm) / 2)",
+          "((slot_depth_mm - depth_mm) / 2)",
           "(lower_jaw_height_mm + (((height_mm - upper_jaw_thickness_mm) - lower_jaw_height_mm) / 2))"
         ],
         "corner": [
-          "(((depth_mm - slot_depth_mm) / 2) + (slot_depth_mm) / 2)",
+          "(((slot_depth_mm - depth_mm) / 2) + (slot_depth_mm) / 2)",
           "((lower_jaw_height_mm + (((height_mm - upper_jaw_thickness_mm) - lower_jaw_height_mm) / 2)) + (((height_mm - upper_jaw_thickness_mm) - lower_jaw_height_mm)) / 2)"
         ]
       }
@@ -338,8 +321,8 @@
         "body": "Body1",
         "edges": [
           [
-            -72,
             0,
+            72,
             120
           ]
         ],
@@ -377,16 +360,16 @@
       "params": {
         "points": [
           [
-            "((depth_mm / 2) - front_bevel_depth_mm)",
-            "(width_mm / 2)"
+            "(width_mm / 2)",
+            "(((-depth_mm) / 2) + front_bevel_depth_mm)"
           ],
           [
-            "(depth_mm / 2)",
-            "(width_mm / 2)"
+            "(width_mm / 2)",
+            "((-depth_mm) / 2)"
           ],
           [
-            "(depth_mm / 2)",
-            "(front_width_mm / 2)"
+            "(front_width_mm / 2)",
+            "((-depth_mm) / 2)"
           ]
         ],
         "closed": true
@@ -400,7 +383,7 @@
           "l2",
           "l3"
         ],
-        "line": "x"
+        "line": "y"
       }
     },
     {
@@ -459,8 +442,8 @@
           "Body1"
         ],
         "position": [
-          "((depth_mm / 2) - bore_from_front_mm)",
           0.0,
+          "(bore_from_front_mm - (depth_mm / 2))",
           "height_mm"
         ],
         "direction": [
