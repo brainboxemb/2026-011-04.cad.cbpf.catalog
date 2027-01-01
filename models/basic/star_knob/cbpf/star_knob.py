@@ -185,6 +185,7 @@ def add_star_knob_drawing(model, *, luxury=False):
             "part_number": part_number,
             "description": "Star Knob technical drawing",
         },
+        title_block_style="iso-7200",
         title_block={
             "title": title,
             "identification_number": part_number,
