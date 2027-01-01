@@ -56,14 +56,10 @@ class SplitClampBlock:
     def _build_side_ribs(self):
         """Draw three half-embedded circles and join their 40 mm extrusion."""
         lower_z = self.height_mm - self.lower_rib_from_top_mm
-        with Sketch(
-            "Side ribs", plane=Plane.XZ, offset=-self.rib_length_mm / 2,
-        ) as ribs:
+        with Sketch("Side ribs", plane=Plane.XZ) as ribs:
             for index in range(3):
                 Circle2D(d=self.rib_diameter_mm).move(
                     x=-self.width_mm / 2,
                     y=lower_z + index * self.rib_pitch_mm,
                 )
-        # Join the three regions directly to the existing body.
-        end = Plane.XZ.move(y=-self.rib_length_mm / 2)
-        return ribs.extrude((0, ToObject(end)))
+        return ribs.extrude(self.rib_length_mm, dir=Direction.BOTH)

@@ -65,3 +65,12 @@ assign a physical material or density without a material specification.
 Geometry and independent acceptance criteria remain unchanged. Inspect the
 native operation history to check when the appearance is assigned; a final
 render alone cannot prove its placement in the timeline.
+
+## Symmetric rib extrusion
+
+At the maintainer's request, use the central XZ sketch and a symmetric
+40 mm extrusion instead of two offset planes and a reference end.
+The geometry must remain unchanged, including the 20 mm extent on each
+side of Y=0. Retain all independent checks. Native multi-region symmetric
+join support must be demonstrated by the focused build; do not reinstate
+a construction plane silently if this exposes a library limitation.
