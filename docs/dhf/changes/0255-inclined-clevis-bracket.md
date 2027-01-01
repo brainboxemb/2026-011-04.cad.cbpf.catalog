@@ -29,7 +29,7 @@ Use the existing catalog presentation and yellow appearance.
 ## Design decisions
 
 X is across the fork, Y points toward the front of the mounting plate,
-and Z is upward. The pin axis is Y=0, Z=27. The two straight sloping sides
+and Z is upward. The plate is centered on XY; the pin axis is Y=-24, Z=27. The two straight sloping sides
 are inferred to be tangent to the R10 head. The small Ø3 holes are interpreted
 as connecting to the Ø8 pin bores, based on the dashed lines in the side
 view. The drawing does not explicitly dimension the tangent angles or the
@@ -64,3 +64,12 @@ The local thumbnail has since been committed using the private image
 downloader. Additional independent volume checks for the two intersecting
 bore diameter changes have been added; the new head must be verified.
 Direct access, boundary and changed-state save/reopen checks remain open.
+
+## Maintainer construction sequence — 2027-01-01
+
+Use one centered 62 × 24 mm rectangle, one Ø9 circle at X=22.5 mm,
+a native sketch mirror about Y, and one 8 mm extrusion of the surrounding
+plate region. Remove the two separate mounting-hole cuts. The remaining
+geometry is unchanged except for the coordinate origin. Add a mirror edit
+check and verify the full candidate. The original drawing's relative
+measurements and nominal volume remain unchanged.

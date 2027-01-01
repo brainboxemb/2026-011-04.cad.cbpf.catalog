@@ -1,13 +1,13 @@
 # Inclined Clevis Bracket verification
 
-One closed part with a 62 × 24 × 8 mm plate at X ±31, Y 12–36 and Z 0–8.
-The pin axis is at Y=0, Z=27. Ear centers are X ±11; each ear is 6 mm
+One closed part with a 62 × 24 × 8 mm plate at X ±31, Y ±12 and Z 0–8.
+The pin axis is at Y=-24, Z=27. Ear centers are X ±11; each ear is 6 mm
 wide. The gap is 16 mm and the outside width is 28 mm.
 The nominal envelope is 62 × 46 × 37 mm.
 
 The independently calculated ear cross-sectional area is 781.6601736001
-mm². The arc joins the tangents from (Y,Z)=(12,8) and (36,14).
-The R10 arc passes through (-10,27). The chord polygon area is
+mm². In pin-relative Y coordinates, the arc joins the tangents from (Y,Z)=(12,8)
+and (36,14), passing through (-10,27). The chord polygon area is
 618.1268829015 mm² and the circular segment sweep is 3.20615165187 radians.
 
 The volume is the plate minus two Ø9 holes plus two ears. Each ear
@@ -36,3 +36,10 @@ At a=1.5, R=4.5 this is 131.2169406521 mm³; at a=2, R=4 it is
 small bores. Changing the small bore diameter to 4 mm removes
 211.1520056820 mm³. The corresponding tests start independently from the
 nominal saved model. These are volume checks, not direct access checks.
+
+## Mounting plate sketch
+
+The plate sketch is centered on the XY origin. One Ø9 circle at X=22.5
+is mirrored about the Y axis. Extrude the material region containing the
+origin by 8 mm. Check both bores after editing the original circle offset
+from 22.5 to 23 mm; the volume must remain unchanged.

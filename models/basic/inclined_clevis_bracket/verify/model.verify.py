@@ -32,3 +32,18 @@ def test_small_bore(model):
     nominal = model.contract["bodies"][0]["volume_mm3"]
     body = model.edit("small_bore_mm", 4)
     assert isclose(body.volume, nominal - 211.1520056820, abs_tol=0.05, rel_tol=0)
+
+
+def test_mount_offset(model):
+    """Moving the original circle moves its mirrored copy symmetrically."""
+    body = model.edit("mount_offset_mm", 23)
+    assert isclose(
+        body.volume, model.contract["bodies"][0]["volume_mm3"],
+        abs_tol=0.05, rel_tol=0,
+    )
+    body.require_cylindrical_walls([
+        {"center_mm": [-23, 0], "radius_mm": 4.5,
+         "z_interval_mm": [0, 8], "through": True},
+        {"center_mm": [23, 0], "radius_mm": 4.5,
+         "z_interval_mm": [0, 8], "through": True},
+    ])
