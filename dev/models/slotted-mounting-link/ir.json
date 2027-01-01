@@ -175,17 +175,24 @@
                           },
                           "entities": [
                             {
-                              "type": "circle2d",
-                              "diameter": {
-                                "type": "parameter",
-                                "name": "base_width_mm",
-                                "unit": "mm",
-                                "expression": {
-                                  "type": "literal",
-                                  "value": 20.0
-                                }
+                              "type": "move2d",
+                              "source": {
+                                "type": "circle2d",
+                                "diameter": {
+                                  "type": "parameter",
+                                  "name": "base_width_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 20.0
+                                  }
+                                },
+                                "position": [
+                                  0,
+                                  0
+                                ]
                               },
-                              "position": [
+                              "offset": [
                                 {
                                   "type": "binary",
                                   "operator": "+",
@@ -515,17 +522,24 @@
               "plane": "XY",
               "entities": [
                 {
-                  "type": "circle2d",
-                  "diameter": {
-                    "type": "parameter",
-                    "name": "bore_diameter_mm",
-                    "unit": "mm",
-                    "expression": {
-                      "type": "literal",
-                      "value": 14.0
-                    }
+                  "type": "move2d",
+                  "source": {
+                    "type": "circle2d",
+                    "diameter": {
+                      "type": "parameter",
+                      "name": "bore_diameter_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 14.0
+                      }
+                    },
+                    "position": [
+                      0,
+                      0
+                    ]
                   },
-                  "position": [
+                  "offset": [
                     {
                       "type": "binary",
                       "operator": "+",

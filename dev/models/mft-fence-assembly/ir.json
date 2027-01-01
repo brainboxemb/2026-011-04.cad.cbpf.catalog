@@ -24,41 +24,56 @@
                             "type": "hole",
                             "source": {
                               "geometry": {
-                                "type": "box",
-                                "length": 800.0,
-                                "width": 18.0,
-                                "height": {
-                                  "type": "binary",
-                                  "operator": "+",
-                                  "left": {
-                                    "type": "binary",
-                                    "operator": "+",
-                                    "left": {
-                                      "type": "literal",
-                                      "value": 27.0
-                                    },
-                                    "right": {
-                                      "type": "parameter",
-                                      "name": "worktop_thickness_mm",
-                                      "unit": "mm",
-                                      "expression": {
+                                "type": "move3d",
+                                "source": {
+                                  "geometry": {
+                                    "type": "box",
+                                    "length": 800.0,
+                                    "width": 18.0,
+                                    "height": {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "+",
+                                        "left": {
+                                          "type": "literal",
+                                          "value": 27.0
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "worktop_thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 18.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
                                         "type": "literal",
-                                        "value": 18.0
+                                        "value": 20.0
                                       }
                                     }
                                   },
-                                  "right": {
-                                    "type": "literal",
-                                    "value": 20.0
-                                  }
-                                }
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "anchor": "bottom"
+                                },
+                                "offset": [
+                                  0.0,
+                                  0.0,
+                                  -27.0
+                                ]
                               },
                               "position": [
                                 0.0,
                                 0.0,
-                                -27.0
-                              ],
-                              "anchor": "bottom"
+                                0.0
+                              ]
                             },
                             "diameter": 8.5,
                             "depth": "through_all",
@@ -134,15 +149,30 @@
                 },
                 "right": {
                   "geometry": {
-                    "type": "cylinder",
-                    "diameter": 16.0,
-                    "height": 2.0,
-                    "axis": "Y"
+                    "type": "move3d",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": 16.0,
+                        "height": 2.0,
+                        "axis": "Y"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      -248.6,
+                      -9.0,
+                      -13.5
+                    ]
                   },
                   "position": [
-                    -248.6,
-                    -9.0,
-                    -13.5
+                    0.0,
+                    0.0,
+                    0.0
                   ]
                 }
               },
@@ -189,33 +219,63 @@
                     "operation": "join",
                     "left": {
                       "geometry": {
-                        "type": "cone",
-                        "diameter": 16.0,
-                        "height": 4.0,
-                        "top_diameter": 8,
-                        "axis": [
+                        "type": "move3d",
+                        "source": {
+                          "geometry": {
+                            "type": "cone",
+                            "diameter": 16.0,
+                            "height": 4.0,
+                            "top_diameter": 8,
+                            "axis": [
+                              0.0,
+                              -1.0,
+                              0.0
+                            ]
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "offset": [
                           0.0,
-                          -1.0,
-                          0.0
+                          7.0,
+                          -13.5
                         ]
                       },
                       "position": [
                         0.0,
-                        7.0,
-                        -13.5
+                        0.0,
+                        0.0
                       ]
                     },
                     "right": {
                       "geometry": {
-                        "type": "cylinder",
-                        "diameter": 8.0,
-                        "height": 15.35,
-                        "axis": "Y"
+                        "type": "move3d",
+                        "source": {
+                          "geometry": {
+                            "type": "cylinder",
+                            "diameter": 8.0,
+                            "height": 15.35,
+                            "axis": "Y"
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "offset": [
+                          0.0,
+                          -2.575,
+                          -13.5
+                        ]
                       },
                       "position": [
                         0.0,
-                        -2.575,
-                        -13.5
+                        0.0,
+                        0.0
                       ]
                     }
                   },
@@ -227,15 +287,30 @@
                 },
                 "right": {
                   "geometry": {
-                    "type": "cylinder",
-                    "diameter": 6.8,
-                    "height": 5.1,
-                    "axis": "Y"
+                    "type": "move3d",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": 6.8,
+                        "height": 5.1,
+                        "axis": "Y"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      0.0,
+                      -12.7,
+                      -13.5
+                    ]
                   },
                   "position": [
                     0.0,
-                    -12.7,
-                    -13.5
+                    0.0,
+                    0.0
                   ]
                 }
               },
@@ -278,28 +353,58 @@
                 "operation": "cut",
                 "left": {
                   "geometry": {
-                    "type": "box",
-                    "length": 20.0,
-                    "width": 5.0,
-                    "height": 20.0
+                    "type": "move3d",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": 20.0,
+                        "width": 5.0,
+                        "height": 20.0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      0.0,
+                      -12.75,
+                      -13.5
+                    ]
                   },
                   "position": [
                     0.0,
-                    -12.75,
-                    -13.5
+                    0.0,
+                    0.0
                   ]
                 },
                 "right": {
                   "geometry": {
-                    "type": "cylinder",
-                    "diameter": 6.8,
-                    "height": 7.0,
-                    "axis": "Y"
+                    "type": "move3d",
+                    "source": {
+                      "geometry": {
+                        "type": "cylinder",
+                        "diameter": 6.8,
+                        "height": 7.0,
+                        "axis": "Y"
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      0.0,
+                      -12.75,
+                      -13.5
+                    ]
                   },
                   "position": [
                     0.0,
-                    -12.75,
-                    -13.5
+                    0.0,
+                    0.0
                   ]
                 }
               },
@@ -428,41 +533,56 @@
                     "type": "hole",
                     "source": {
                       "geometry": {
-                        "type": "box",
-                        "length": 200.0,
-                        "width": 18.0,
-                        "height": {
-                          "type": "binary",
-                          "operator": "+",
-                          "left": {
-                            "type": "binary",
-                            "operator": "+",
-                            "left": {
-                              "type": "literal",
-                              "value": 27.0
-                            },
-                            "right": {
-                              "type": "parameter",
-                              "name": "worktop_thickness_mm",
-                              "unit": "mm",
-                              "expression": {
+                        "type": "move3d",
+                        "source": {
+                          "geometry": {
+                            "type": "box",
+                            "length": 200.0,
+                            "width": 18.0,
+                            "height": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "literal",
+                                  "value": 27.0
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "worktop_thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 18.0
+                                  }
+                                }
+                              },
+                              "right": {
                                 "type": "literal",
-                                "value": 18.0
+                                "value": 0.0
                               }
                             }
                           },
-                          "right": {
-                            "type": "literal",
-                            "value": 0.0
-                          }
-                        }
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "anchor": "bottom"
+                        },
+                        "offset": [
+                          0.0,
+                          0.0,
+                          -27.0
+                        ]
                       },
                       "position": [
                         0.0,
                         0.0,
-                        -27.0
-                      ],
-                      "anchor": "bottom"
+                        0.0
+                      ]
                     },
                     "diameter": 8.5,
                     "depth": "through_all",
@@ -792,17 +912,32 @@
                                         "kind": "chamfer",
                                         "source": {
                                           "geometry": {
-                                            "type": "box",
-                                            "length": 23.0,
-                                            "width": 16.0,
-                                            "height": 25.0
+                                            "type": "move3d",
+                                            "source": {
+                                              "geometry": {
+                                                "type": "box",
+                                                "length": 23.0,
+                                                "width": 16.0,
+                                                "height": 25.0
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ],
+                                              "anchor": "bottom"
+                                            },
+                                            "offset": [
+                                              -11.5,
+                                              0.0,
+                                              0.0
+                                            ]
                                           },
                                           "position": [
-                                            -11.5,
+                                            0.0,
                                             0.0,
                                             0.0
-                                          ],
-                                          "anchor": "bottom"
+                                          ]
                                         },
                                         "size": 1.0,
                                         "edges": {
@@ -845,17 +980,32 @@
                                 "kind": "chamfer",
                                 "source": {
                                   "geometry": {
-                                    "type": "box",
-                                    "length": 2.0,
-                                    "width": 4.0,
-                                    "height": 14.0
+                                    "type": "move3d",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "box",
+                                        "length": 2.0,
+                                        "width": 4.0,
+                                        "height": 14.0
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "anchor": "bottom"
+                                    },
+                                    "offset": [
+                                      -22.0,
+                                      -1.0,
+                                      -20.0
+                                    ]
                                   },
                                   "position": [
-                                    -22.0,
-                                    -1.0,
-                                    -20.0
-                                  ],
-                                  "anchor": "bottom"
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
                                 },
                                 "size": 0.5,
                                 "edges": {
@@ -989,41 +1139,56 @@
                     "type": "hole",
                     "source": {
                       "geometry": {
-                        "type": "box",
-                        "length": 200.0,
-                        "width": 18.0,
-                        "height": {
-                          "type": "binary",
-                          "operator": "+",
-                          "left": {
-                            "type": "binary",
-                            "operator": "+",
-                            "left": {
-                              "type": "literal",
-                              "value": 27.0
-                            },
-                            "right": {
-                              "type": "parameter",
-                              "name": "worktop_thickness_mm",
-                              "unit": "mm",
-                              "expression": {
+                        "type": "move3d",
+                        "source": {
+                          "geometry": {
+                            "type": "box",
+                            "length": 200.0,
+                            "width": 18.0,
+                            "height": {
+                              "type": "binary",
+                              "operator": "+",
+                              "left": {
+                                "type": "binary",
+                                "operator": "+",
+                                "left": {
+                                  "type": "literal",
+                                  "value": 27.0
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "worktop_thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 18.0
+                                  }
+                                }
+                              },
+                              "right": {
                                 "type": "literal",
-                                "value": 18.0
+                                "value": 0.0
                               }
                             }
                           },
-                          "right": {
-                            "type": "literal",
-                            "value": 0.0
-                          }
-                        }
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "anchor": "bottom"
+                        },
+                        "offset": [
+                          0.0,
+                          0.0,
+                          -27.0
+                        ]
                       },
                       "position": [
                         0.0,
                         0.0,
-                        -27.0
-                      ],
-                      "anchor": "bottom"
+                        0.0
+                      ]
                     },
                     "diameter": 8.5,
                     "depth": "through_all",
@@ -1353,17 +1518,32 @@
                                         "kind": "chamfer",
                                         "source": {
                                           "geometry": {
-                                            "type": "box",
-                                            "length": 23.0,
-                                            "width": 16.0,
-                                            "height": 25.0
+                                            "type": "move3d",
+                                            "source": {
+                                              "geometry": {
+                                                "type": "box",
+                                                "length": 23.0,
+                                                "width": 16.0,
+                                                "height": 25.0
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ],
+                                              "anchor": "bottom"
+                                            },
+                                            "offset": [
+                                              -11.5,
+                                              0.0,
+                                              0.0
+                                            ]
                                           },
                                           "position": [
-                                            -11.5,
+                                            0.0,
                                             0.0,
                                             0.0
-                                          ],
-                                          "anchor": "bottom"
+                                          ]
                                         },
                                         "size": 1.0,
                                         "edges": {
@@ -1406,17 +1586,32 @@
                                 "kind": "chamfer",
                                 "source": {
                                   "geometry": {
-                                    "type": "box",
-                                    "length": 2.0,
-                                    "width": 4.0,
-                                    "height": 14.0
+                                    "type": "move3d",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "box",
+                                        "length": 2.0,
+                                        "width": 4.0,
+                                        "height": 14.0
+                                      },
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "anchor": "bottom"
+                                    },
+                                    "offset": [
+                                      -22.0,
+                                      1.0,
+                                      -20.0
+                                    ]
                                   },
                                   "position": [
-                                    -22.0,
-                                    1.0,
-                                    -20.0
-                                  ],
-                                  "anchor": "bottom"
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
                                 },
                                 "size": 0.5,
                                 "edges": {
@@ -1556,31 +1751,61 @@
                         "operation": "cut",
                         "left": {
                           "geometry": {
-                            "type": "box",
-                            "length": 40.0,
-                            "width": 32.5,
-                            "height": 25.5
+                            "type": "move3d",
+                            "source": {
+                              "geometry": {
+                                "type": "box",
+                                "length": 40.0,
+                                "width": 32.5,
+                                "height": 25.5
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "anchor": "bottom"
+                            },
+                            "offset": [
+                              0.0,
+                              1.0,
+                              0.0
+                            ]
                           },
                           "position": [
                             0.0,
-                            1.0,
+                            0.0,
                             0.0
-                          ],
-                          "anchor": "bottom"
+                          ]
                         },
                         "right": {
                           "geometry": {
-                            "type": "box",
-                            "length": 42.0,
-                            "width": 18.5,
-                            "height": 21.5
+                            "type": "move3d",
+                            "source": {
+                              "geometry": {
+                                "type": "box",
+                                "length": 42.0,
+                                "width": 18.5,
+                                "height": 21.5
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "anchor": "bottom"
+                            },
+                            "offset": [
+                              0.0,
+                              0.0,
+                              -1.0
+                            ]
                           },
                           "position": [
                             0.0,
                             0.0,
-                            -1.0
-                          ],
-                          "anchor": "bottom"
+                            0.0
+                          ]
                         }
                       },
                       "position": [
@@ -1591,15 +1816,30 @@
                     },
                     "right": {
                       "geometry": {
-                        "type": "cylinder",
-                        "diameter": 5.2,
-                        "height": 9.0,
-                        "axis": "Y"
+                        "type": "move3d",
+                        "source": {
+                          "geometry": {
+                            "type": "cylinder",
+                            "diameter": 5.2,
+                            "height": 9.0,
+                            "axis": "Y"
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "offset": [
+                          0.0,
+                          13.25,
+                          10.0
+                        ]
                       },
                       "position": [
                         0.0,
-                        13.25,
-                        10.0
+                        0.0,
+                        0.0
                       ]
                     }
                   },
@@ -1637,28 +1877,58 @@
                     "operation": "join",
                     "left": {
                       "geometry": {
-                        "type": "cylinder",
-                        "diameter": 5.2,
-                        "height": 16.35,
-                        "axis": "Y"
+                        "type": "move3d",
+                        "source": {
+                          "geometry": {
+                            "type": "cylinder",
+                            "diameter": 5.2,
+                            "height": 16.35,
+                            "axis": "Y"
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "offset": [
+                          0.0,
+                          16.925,
+                          10.0
+                        ]
                       },
                       "position": [
                         0.0,
-                        16.925,
-                        10.0
+                        0.0,
+                        0.0
                       ]
                     },
                     "right": {
                       "geometry": {
-                        "type": "cylinder",
-                        "diameter": 22.0,
-                        "height": 10.0,
-                        "axis": "Y"
+                        "type": "move3d",
+                        "source": {
+                          "geometry": {
+                            "type": "cylinder",
+                            "diameter": 22.0,
+                            "height": 10.0,
+                            "axis": "Y"
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "offset": [
+                          0.0,
+                          30.0,
+                          10.0
+                        ]
                       },
                       "position": [
                         0.0,
-                        30.0,
-                        10.0
+                        0.0,
+                        0.0
                       ]
                     }
                   },

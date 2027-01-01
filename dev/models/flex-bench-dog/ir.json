@@ -74,41 +74,56 @@
                                 "kind": "chamfer",
                                 "source": {
                                   "geometry": {
-                                    "type": "cylinder",
-                                    "diameter": {
-                                      "type": "parameter",
-                                      "name": "hole_diameter_mm",
-                                      "unit": "mm",
-                                      "expression": {
-                                        "type": "literal",
-                                        "value": 20.0
-                                      }
-                                    },
-                                    "height": {
-                                      "type": "binary",
-                                      "operator": "-",
-                                      "left": {
-                                        "type": "parameter",
-                                        "name": "above_worktop_mm",
-                                        "unit": "mm",
-                                        "expression": {
-                                          "type": "literal",
-                                          "value": 20.0
-                                        }
+                                    "type": "position3d",
+                                    "source": {
+                                      "geometry": {
+                                        "type": "cylinder",
+                                        "diameter": {
+                                          "type": "parameter",
+                                          "name": "hole_diameter_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 20.0
+                                          }
+                                        },
+                                        "height": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "parameter",
+                                            "name": "above_worktop_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 20.0
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "literal",
+                                            "value": 1.5
+                                          }
+                                        },
+                                        "axis": "Z"
                                       },
-                                      "right": {
-                                        "type": "literal",
-                                        "value": 1.5
-                                      }
+                                      "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ],
+                                      "anchor": "bottom"
                                     },
-                                    "axis": "Z"
+                                    "target": [
+                                      0.0,
+                                      0.0,
+                                      1.5
+                                    ]
                                   },
                                   "position": [
                                     0.0,
                                     0.0,
-                                    1.5
-                                  ],
-                                  "anchor": "bottom"
+                                    0.0
+                                  ]
                                 },
                                 "size": 0.6,
                                 "edges": {
@@ -135,7 +150,7 @@
                         },
                         "right": {
                           "geometry": {
-                            "type": "body_move",
+                            "type": "position3d",
                             "source": {
                               "geometry": {
                                 "type": "cone",
@@ -209,7 +224,7 @@
                               ],
                               "anchor": "bottom"
                             },
-                            "offset": [
+                            "target": [
                               0.0,
                               0.0,
                               {
@@ -4264,59 +4279,66 @@
                       ]
                     },
                     {
-                      "type": "contour",
-                      "vertices": [
-                        {
-                          "point": [
-                            -0.17320508075688773,
-                            -0.3
+                      "type": "mirror2d",
+                      "source": {
+                        "type": "copy2d",
+                        "source": {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                -0.17320508075688773,
+                                0.3
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                1.4803847577293368,
+                                3.1641016151377546
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                -1.8267949192431123,
+                                3.1641016151377546
+                              ],
+                              "name": "vertex3"
+                            },
+                            {
+                              "point": [
+                                -3.480384757729337,
+                                0.3
+                              ],
+                              "name": "vertex4"
+                            }
                           ],
-                          "name": "vertex1"
-                        },
-                        {
-                          "point": [
-                            1.4803847577293368,
-                            -3.1641016151377546
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line4"
+                            }
                           ],
-                          "name": "vertex2"
-                        },
-                        {
-                          "point": [
-                            -1.8267949192431123,
-                            -3.1641016151377546
-                          ],
-                          "name": "vertex3"
-                        },
-                        {
-                          "point": [
-                            -3.480384757729337,
-                            -0.3
-                          ],
-                          "name": "vertex4"
+                          "position": [
+                            0,
+                            0
+                          ]
                         }
-                      ],
-                      "segments": [
-                        {
-                          "type": "line",
-                          "name": "line1"
-                        },
-                        {
-                          "type": "line",
-                          "name": "line2"
-                        },
-                        {
-                          "type": "line",
-                          "name": "line3"
-                        },
-                        {
-                          "type": "line",
-                          "name": "line4"
-                        }
-                      ],
-                      "position": [
-                        0,
-                        0
-                      ]
+                      },
+                      "axis": "X"
                     }
                   ],
                   "origin": [

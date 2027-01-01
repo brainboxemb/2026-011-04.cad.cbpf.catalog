@@ -20,49 +20,64 @@
                         "type": "hole",
                         "source": {
                           "geometry": {
-                            "type": "box",
-                            "length": {
-                              "type": "parameter",
-                              "name": "length_mm",
-                              "unit": "mm",
-                              "expression": {
-                                "type": "literal",
-                                "value": 800.0
-                              }
-                            },
-                            "width": 18.0,
-                            "height": {
-                              "type": "binary",
-                              "operator": "+",
-                              "left": {
-                                "type": "binary",
-                                "operator": "+",
-                                "left": {
-                                  "type": "literal",
-                                  "value": 27.0
-                                },
-                                "right": {
+                            "type": "move3d",
+                            "source": {
+                              "geometry": {
+                                "type": "box",
+                                "length": {
                                   "type": "parameter",
-                                  "name": "worktop_thickness_mm",
+                                  "name": "length_mm",
                                   "unit": "mm",
                                   "expression": {
                                     "type": "literal",
-                                    "value": 18.0
+                                    "value": 800.0
+                                  }
+                                },
+                                "width": 18.0,
+                                "height": {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "+",
+                                    "left": {
+                                      "type": "literal",
+                                      "value": 27.0
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "worktop_thickness_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 18.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 20.0
                                   }
                                 }
                               },
-                              "right": {
-                                "type": "literal",
-                                "value": 20.0
-                              }
-                            }
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "anchor": "bottom"
+                            },
+                            "offset": [
+                              0.0,
+                              0.0,
+                              -27.0
+                            ]
                           },
                           "position": [
                             0.0,
                             0.0,
-                            -27.0
-                          ],
-                          "anchor": "bottom"
+                            0.0
+                          ]
                         },
                         "diameter": 8.5,
                         "depth": "through_all",
@@ -189,7 +204,7 @@
             },
             "right": {
               "geometry": {
-                "type": "body_move",
+                "type": "move3d",
                 "source": {
                   "geometry": {
                     "type": "cylinder",

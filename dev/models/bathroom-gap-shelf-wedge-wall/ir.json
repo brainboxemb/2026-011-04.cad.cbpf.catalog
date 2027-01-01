@@ -407,11 +407,18 @@
                                                           "plane": "XZ",
                                                           "entities": [
                                                             {
-                                                              "type": "rounded_rectangle2d",
-                                                              "length": 16.0,
-                                                              "width": 18.0,
-                                                              "radius": 4.0,
-                                                              "position": [
+                                                              "type": "move2d",
+                                                              "source": {
+                                                                "type": "rounded_rectangle2d",
+                                                                "length": 16.0,
+                                                                "width": 18.0,
+                                                                "radius": 4.0,
+                                                                "position": [
+                                                                  0,
+                                                                  0
+                                                                ]
+                                                              },
+                                                              "offset": [
                                                                 24,
                                                                 -100
                                                               ]
@@ -486,8 +493,9 @@
                                                   false,
                                                   false
                                                 ],
-                                                "feature": null,
-                                                "source_step": 0
+                                                "operation_refs": [
+                                                  0
+                                                ]
                                               },
                                               "position": [
                                                 0.0,
@@ -497,7 +505,7 @@
                                             },
                                             "right": {
                                               "geometry": {
-                                                "type": "body_move",
+                                                "type": "position3d",
                                                 "source": {
                                                   "geometry": {
                                                     "type": "box",
@@ -578,7 +586,7 @@
                                                     0.0
                                                   ]
                                                 },
-                                                "offset": [
+                                                "target": [
                                                   7.5,
                                                   {
                                                     "type": "binary",
@@ -2564,7 +2572,7 @@
                     },
                     "right": {
                       "geometry": {
-                        "type": "body_move",
+                        "type": "position3d",
                         "source": {
                           "geometry": {
                             "type": "cylinder",
@@ -2578,7 +2586,7 @@
                             0.0
                           ]
                         },
-                        "offset": [
+                        "target": [
                           5.25,
                           {
                             "type": "binary",
@@ -2641,8 +2649,9 @@
                 "reversed": [
                   false
                 ],
-                "feature": null,
-                "source_step": 0
+                "operation_refs": [
+                  0
+                ]
               },
               "position": [
                 0.0,

@@ -125,9 +125,16 @@
                                                                       },
                                                                       "entities": [
                                                                         {
-                                                                          "type": "circle2d",
-                                                                          "diameter": 8.0,
-                                                                          "position": [
+                                                                          "type": "move2d",
+                                                                          "source": {
+                                                                            "type": "circle2d",
+                                                                            "diameter": 8.0,
+                                                                            "position": [
+                                                                              0,
+                                                                              0
+                                                                            ]
+                                                                          },
+                                                                          "offset": [
                                                                             -28.0,
                                                                             -0.5
                                                                           ]
@@ -200,9 +207,16 @@
                                                                   },
                                                                   "entities": [
                                                                     {
-                                                                      "type": "circle2d",
-                                                                      "diameter": 8.0,
-                                                                      "position": [
+                                                                      "type": "move2d",
+                                                                      "source": {
+                                                                        "type": "circle2d",
+                                                                        "diameter": 8.0,
+                                                                        "position": [
+                                                                          0,
+                                                                          0
+                                                                        ]
+                                                                      },
+                                                                      "offset": [
                                                                         -35.5,
                                                                         -6.0
                                                                       ]
@@ -215,9 +229,7 @@
                                                                         "kind": "entity",
                                                                         "index": 0
                                                                       },
-                                                                      "count": 2,
                                                                       "spacing": 71.0,
-                                                                      "count2": 2,
                                                                       "spacing2": 12,
                                                                       "direction": [
                                                                         1,
@@ -227,7 +239,9 @@
                                                                       "alignment": "start",
                                                                       "alignment2": "start",
                                                                       "reversed": false,
-                                                                      "reversed2": false
+                                                                      "reversed2": false,
+                                                                      "count": 2,
+                                                                      "count2": 2
                                                                     }
                                                                   ]
                                                                 },
@@ -295,8 +309,9 @@
                                                       false,
                                                       false
                                                     ],
-                                                    "feature": null,
-                                                    "source_step": 0
+                                                    "operation_refs": [
+                                                      0
+                                                    ]
                                                   },
                                                   "position": [
                                                     0.0,
@@ -376,8 +391,9 @@
                                               false,
                                               false
                                             ],
-                                            "feature": null,
-                                            "source_step": 0
+                                            "operation_refs": [
+                                              0
+                                            ]
                                           },
                                           "position": [
                                             0.0,
@@ -425,10 +441,17 @@
                                               },
                                               "entities": [
                                                 {
-                                                  "type": "rectangle2d",
-                                                  "length": 18.0,
-                                                  "width": 14.0,
-                                                  "position": [
+                                                  "type": "move2d",
+                                                  "source": {
+                                                    "type": "rectangle2d",
+                                                    "length": 18.0,
+                                                    "width": 14.0,
+                                                    "position": [
+                                                      0,
+                                                      0
+                                                    ]
+                                                  },
+                                                  "offset": [
                                                     14.0,
                                                     0.5
                                                   ]
@@ -501,64 +524,78 @@
                                           },
                                           "entities": [
                                             {
-                                              "type": "contour",
-                                              "vertices": [
-                                                {
-                                                  "point": [
-                                                    1.0606601717798214,
-                                                    0
-                                                  ],
-                                                  "name": "vertex1"
-                                                },
-                                                {
-                                                  "point": [
-                                                    0,
-                                                    1.0606601717798214
-                                                  ],
-                                                  "name": "vertex2"
-                                                },
-                                                {
-                                                  "point": [
-                                                    -1.0606601717798214,
-                                                    0
-                                                  ],
-                                                  "name": "vertex3"
-                                                },
-                                                {
-                                                  "point": [
-                                                    0,
-                                                    -1.0606601717798214
-                                                  ],
-                                                  "name": "vertex4"
-                                                }
-                                              ],
-                                              "segments": [
-                                                {
-                                                  "type": "line",
-                                                  "name": "line1"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line2"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line3"
-                                                },
-                                                {
-                                                  "type": "line",
-                                                  "name": "line4"
-                                                }
-                                              ],
-                                              "position": [
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "contour",
+                                                "vertices": [
+                                                  {
+                                                    "point": [
+                                                      1.0606601717798214,
+                                                      0
+                                                    ],
+                                                    "name": "vertex1"
+                                                  },
+                                                  {
+                                                    "point": [
+                                                      0,
+                                                      1.0606601717798214
+                                                    ],
+                                                    "name": "vertex2"
+                                                  },
+                                                  {
+                                                    "point": [
+                                                      -1.0606601717798214,
+                                                      0
+                                                    ],
+                                                    "name": "vertex3"
+                                                  },
+                                                  {
+                                                    "point": [
+                                                      0,
+                                                      -1.0606601717798214
+                                                    ],
+                                                    "name": "vertex4"
+                                                  }
+                                                ],
+                                                "segments": [
+                                                  {
+                                                    "type": "line",
+                                                    "name": "line1"
+                                                  },
+                                                  {
+                                                    "type": "line",
+                                                    "name": "line2"
+                                                  },
+                                                  {
+                                                    "type": "line",
+                                                    "name": "line3"
+                                                  },
+                                                  {
+                                                    "type": "line",
+                                                    "name": "line4"
+                                                  }
+                                                ],
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
+                                              },
+                                              "offset": [
                                                 29.0,
                                                 12.5
                                               ]
                                             },
                                             {
-                                              "type": "circle2d",
-                                              "diameter": 1.5,
-                                              "position": [
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "circle2d",
+                                                "diameter": 1.5,
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
+                                              },
+                                              "offset": [
                                                 35.0,
                                                 12.5
                                               ]
@@ -584,7 +621,7 @@
                                             {
                                               "type": "sketch_mirror",
                                               "source": {
-                                                "kind": "pattern",
+                                                "kind": "operation",
                                                 "index": 0
                                               },
                                               "axis": "X"
@@ -608,7 +645,7 @@
                                             {
                                               "type": "sketch_mirror",
                                               "source": {
-                                                "kind": "pattern",
+                                                "kind": "operation",
                                                 "index": 3
                                               },
                                               "axis": "X"
@@ -671,56 +708,63 @@
                                       },
                                       "entities": [
                                         {
-                                          "type": "contour",
-                                          "vertices": [
-                                            {
-                                              "point": [
-                                                1.7677669529663689,
-                                                0
-                                              ],
-                                              "name": "vertex1"
-                                            },
-                                            {
-                                              "point": [
-                                                0,
-                                                1.7677669529663689
-                                              ],
-                                              "name": "vertex2"
-                                            },
-                                            {
-                                              "point": [
-                                                -1.7677669529663689,
-                                                0
-                                              ],
-                                              "name": "vertex3"
-                                            },
-                                            {
-                                              "point": [
-                                                0,
-                                                -1.7677669529663689
-                                              ],
-                                              "name": "vertex4"
-                                            }
-                                          ],
-                                          "segments": [
-                                            {
-                                              "type": "line",
-                                              "name": "line1"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line2"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line3"
-                                            },
-                                            {
-                                              "type": "line",
-                                              "name": "line4"
-                                            }
-                                          ],
-                                          "position": [
+                                          "type": "move2d",
+                                          "source": {
+                                            "type": "contour",
+                                            "vertices": [
+                                              {
+                                                "point": [
+                                                  1.7677669529663689,
+                                                  0
+                                                ],
+                                                "name": "vertex1"
+                                              },
+                                              {
+                                                "point": [
+                                                  0,
+                                                  1.7677669529663689
+                                                ],
+                                                "name": "vertex2"
+                                              },
+                                              {
+                                                "point": [
+                                                  -1.7677669529663689,
+                                                  0
+                                                ],
+                                                "name": "vertex3"
+                                              },
+                                              {
+                                                "point": [
+                                                  0,
+                                                  -1.7677669529663689
+                                                ],
+                                                "name": "vertex4"
+                                              }
+                                            ],
+                                            "segments": [
+                                              {
+                                                "type": "line",
+                                                "name": "line1"
+                                              },
+                                              {
+                                                "type": "line",
+                                                "name": "line2"
+                                              },
+                                              {
+                                                "type": "line",
+                                                "name": "line3"
+                                              },
+                                              {
+                                                "type": "line",
+                                                "name": "line4"
+                                              }
+                                            ],
+                                            "position": [
+                                              0,
+                                              0
+                                            ]
+                                          },
+                                          "offset": [
                                             29.0,
                                             12.5
                                           ]
@@ -746,7 +790,7 @@
                                         {
                                           "type": "sketch_mirror",
                                           "source": {
-                                            "kind": "pattern",
+                                            "kind": "operation",
                                             "index": 0
                                           },
                                           "axis": "X"
@@ -771,13 +815,28 @@
                             },
                             "right": {
                               "geometry": {
-                                "type": "sphere",
-                                "radius": 1.0
+                                "type": "move3d",
+                                "source": {
+                                  "geometry": {
+                                    "type": "sphere",
+                                    "radius": 1.0
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                },
+                                "offset": [
+                                  -35.0,
+                                  -12.5,
+                                  -0.1
+                                ]
                               },
                               "position": [
-                                -35.0,
-                                -12.5,
-                                -0.1
+                                0.0,
+                                0.0,
+                                0.0
                               ]
                             }
                           },
@@ -789,13 +848,28 @@
                         },
                         "right": {
                           "geometry": {
-                            "type": "sphere",
-                            "radius": 1.0
+                            "type": "move3d",
+                            "source": {
+                              "geometry": {
+                                "type": "sphere",
+                                "radius": 1.0
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "offset": [
+                              -35.0,
+                              12.5,
+                              -0.1
+                            ]
                           },
                           "position": [
-                            -35.0,
-                            12.5,
-                            -0.1
+                            0.0,
+                            0.0,
+                            0.0
                           ]
                         }
                       },
@@ -807,13 +881,28 @@
                     },
                     "right": {
                       "geometry": {
-                        "type": "sphere",
-                        "radius": 1.0
+                        "type": "move3d",
+                        "source": {
+                          "geometry": {
+                            "type": "sphere",
+                            "radius": 1.0
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "offset": [
+                          35.0,
+                          -12.5,
+                          -0.1
+                        ]
                       },
                       "position": [
-                        35.0,
-                        -12.5,
-                        -0.1
+                        0.0,
+                        0.0,
+                        0.0
                       ]
                     }
                   },
@@ -825,13 +914,28 @@
                 },
                 "right": {
                   "geometry": {
-                    "type": "sphere",
-                    "radius": 1.0
+                    "type": "move3d",
+                    "source": {
+                      "geometry": {
+                        "type": "sphere",
+                        "radius": 1.0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      35.0,
+                      12.5,
+                      -0.1
+                    ]
                   },
                   "position": [
-                    35.0,
-                    12.5,
-                    -0.1
+                    0.0,
+                    0.0,
+                    0.0
                   ]
                 }
               },
@@ -843,17 +947,32 @@
             },
             "right": {
               "geometry": {
-                "type": "box",
-                "length": 23.0,
-                "width": 27.0,
-                "height": 12.0
+                "type": "move3d",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 23.0,
+                    "width": 27.0,
+                    "height": 12.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "anchor": "bottom_right"
+                },
+                "offset": [
+                  -18.0,
+                  0.0,
+                  -1.0
+                ]
               },
               "position": [
-                -18.0,
                 0.0,
-                -1.0
-              ],
-              "anchor": "bottom_right"
+                0.0,
+                0.0
+              ]
             }
           },
           "position": [

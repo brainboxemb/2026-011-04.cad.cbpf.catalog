@@ -85,12 +85,12 @@
         "length": "((((((rail_channel_offset_mm + 0.25 mm) + 1.906 mm) + rail_slot_width_mm) - 0.428 mm) + 39.781 mm) - (0.09299213127116851 mm - jaw_width_mm))",
         "width": "width_mm",
         "height": 12.0,
-        "operation": "new",
         "center": [
           0.0,
           0.0,
           6.0
         ],
+        "operation": "new",
         "body_name": "Box"
       }
     },
@@ -1735,12 +1735,12 @@
         "length": "jaw_width_mm",
         "width": "width_mm",
         "height": 12.0,
-        "operation": "new",
         "center": [
           0.0,
           0.0,
           6.0
         ],
+        "operation": "new",
         "body_name": "Box"
       }
     },
@@ -1936,6 +1936,16 @@
           "Combine11"
         ]
       }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 57
+      }
+    },
+    {
+      "command": "component.list",
+      "params": {}
     },
     {
       "command": "document.inspect",
@@ -3511,6 +3521,18 @@
       "command": "inspect.interference",
       "params": {
         "budget_s": 120
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
       }
     }
   ]

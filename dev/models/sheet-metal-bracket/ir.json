@@ -19,26 +19,33 @@
                       "plane": "XY",
                       "entities": [
                         {
-                          "type": "rectangle2d",
-                          "length": {
-                            "type": "parameter",
-                            "name": "width_mm",
-                            "unit": "mm",
-                            "expression": {
-                              "type": "literal",
-                              "value": 120.0
-                            }
+                          "type": "move2d",
+                          "source": {
+                            "type": "rectangle2d",
+                            "length": {
+                              "type": "parameter",
+                              "name": "width_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 120.0
+                              }
+                            },
+                            "width": {
+                              "type": "parameter",
+                              "name": "depth_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 60.0
+                              }
+                            },
+                            "position": [
+                              0,
+                              0
+                            ]
                           },
-                          "width": {
-                            "type": "parameter",
-                            "name": "depth_mm",
-                            "unit": "mm",
-                            "expression": {
-                              "type": "literal",
-                              "value": 60.0
-                            }
-                          },
-                          "position": [
+                          "offset": [
                             {
                               "type": "binary",
                               "operator": "/",

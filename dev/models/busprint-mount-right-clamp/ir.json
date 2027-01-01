@@ -78,27 +78,34 @@
                                                   },
                                                   "entities": [
                                                     {
-                                                      "type": "text2d",
-                                                      "text": "R",
-                                                      "height": {
-                                                        "type": "binary",
-                                                        "operator": "*",
-                                                        "left": {
-                                                          "type": "literal",
-                                                          "value": 0.955538
-                                                        },
-                                                        "right": {
-                                                          "type": "parameter",
-                                                          "name": "label_size_mm",
-                                                          "unit": "mm",
-                                                          "expression": {
+                                                      "type": "move2d",
+                                                      "source": {
+                                                        "type": "text2d",
+                                                        "text": "R",
+                                                        "height": {
+                                                          "type": "binary",
+                                                          "operator": "*",
+                                                          "left": {
                                                             "type": "literal",
-                                                            "value": 5.0
+                                                            "value": 0.955538
+                                                          },
+                                                          "right": {
+                                                            "type": "parameter",
+                                                            "name": "label_size_mm",
+                                                            "unit": "mm",
+                                                            "expression": {
+                                                              "type": "literal",
+                                                              "value": 5.0
+                                                            }
                                                           }
-                                                        }
+                                                        },
+                                                        "font": "DejaVu Sans Bold",
+                                                        "position": [
+                                                          0,
+                                                          0
+                                                        ]
                                                       },
-                                                      "font": "DejaVu Sans Bold",
-                                                      "position": [
+                                                      "offset": [
                                                         {
                                                           "type": "binary",
                                                           "operator": "-",
@@ -171,17 +178,32 @@
                                         },
                                         "right": {
                                           "geometry": {
-                                            "type": "box",
-                                            "length": 4.0,
-                                            "width": 10.0,
-                                            "height": 7.0
+                                            "type": "move3d",
+                                            "source": {
+                                              "geometry": {
+                                                "type": "box",
+                                                "length": 4.0,
+                                                "width": 10.0,
+                                                "height": 7.0
+                                              },
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                              ],
+                                              "anchor": "bottom_right"
+                                            },
+                                            "offset": [
+                                              0.0,
+                                              -0.5,
+                                              4.0
+                                            ]
                                           },
                                           "position": [
                                             0.0,
-                                            -0.5,
-                                            4.0
-                                          ],
-                                          "anchor": "bottom_right"
+                                            0.0,
+                                            0.0
+                                          ]
                                         }
                                       },
                                       "position": [
@@ -192,17 +214,32 @@
                                     },
                                     "right": {
                                       "geometry": {
-                                        "type": "cylinder",
-                                        "diameter": 10.0,
-                                        "height": 7.0,
-                                        "axis": "Z"
+                                        "type": "move3d",
+                                        "source": {
+                                          "geometry": {
+                                            "type": "cylinder",
+                                            "diameter": 10.0,
+                                            "height": 7.0,
+                                            "axis": "Z"
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ],
+                                          "anchor": "bottom"
+                                        },
+                                        "offset": [
+                                          -4.0,
+                                          -0.5,
+                                          4.0
+                                        ]
                                       },
                                       "position": [
-                                        -4.0,
-                                        -0.5,
-                                        4.0
-                                      ],
-                                      "anchor": "bottom"
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
                                     }
                                   },
                                   "position": [
@@ -220,17 +257,31 @@
                                       "plane": "XY",
                                       "entities": [
                                         {
-                                          "type": "circle2d",
-                                          "diameter": 7.6,
-                                          "position": [
+                                          "type": "move2d",
+                                          "source": {
+                                            "type": "circle2d",
+                                            "diameter": 7.6,
+                                            "position": [
+                                              0,
+                                              0
+                                            ]
+                                          },
+                                          "offset": [
                                             3.5,
                                             -6.0
                                           ]
                                         },
                                         {
-                                          "type": "circle2d",
-                                          "diameter": 7.6,
-                                          "position": [
+                                          "type": "move2d",
+                                          "source": {
+                                            "type": "circle2d",
+                                            "diameter": 7.6,
+                                            "position": [
+                                              0,
+                                              0
+                                            ]
+                                          },
+                                          "offset": [
                                             3.5,
                                             6.0
                                           ]
@@ -255,17 +306,32 @@
                             },
                             "right": {
                               "geometry": {
-                                "type": "box",
-                                "length": 11.0,
-                                "width": 25.6,
-                                "height": 2.1
+                                "type": "move3d",
+                                "source": {
+                                  "geometry": {
+                                    "type": "box",
+                                    "length": 11.0,
+                                    "width": 25.6,
+                                    "height": 2.1
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "anchor": "bottom_left"
+                                },
+                                "offset": [
+                                  -1.0,
+                                  0.0,
+                                  -0.05
+                                ]
                               },
                               "position": [
-                                -1.0,
                                 0.0,
-                                -0.05
-                              ],
-                              "anchor": "bottom_left"
+                                0.0,
+                                0.0
+                              ]
                             }
                           },
                           "position": [
@@ -276,17 +342,32 @@
                         },
                         "right": {
                           "geometry": {
-                            "type": "box",
-                            "length": 10.1,
-                            "width": 25.6,
-                            "height": 1.75
+                            "type": "move3d",
+                            "source": {
+                              "geometry": {
+                                "type": "box",
+                                "length": 10.1,
+                                "width": 25.6,
+                                "height": 1.75
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "anchor": "bottom_right"
+                            },
+                            "offset": [
+                              0.1,
+                              0.0,
+                              4.0
+                            ]
                           },
                           "position": [
-                            0.1,
                             0.0,
-                            4.0
-                          ],
-                          "anchor": "bottom_right"
+                            0.0,
+                            0.0
+                          ]
                         }
                       },
                       "position": [
@@ -355,8 +436,9 @@
               false,
               false
             ],
-            "feature": null,
-            "source_step": 0
+            "operation_refs": [
+              0
+            ]
           },
           "position": [
             0.0,

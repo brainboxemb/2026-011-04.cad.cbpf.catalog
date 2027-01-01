@@ -178,13 +178,20 @@
                               },
                               "entities": [
                                 {
-                                  "type": "circle2d",
-                                  "diameter": {
-                                    "type": "dimensioned_literal",
-                                    "value": 8.0,
-                                    "unit": "mm"
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "circle2d",
+                                    "diameter": {
+                                      "type": "dimensioned_literal",
+                                      "value": 8.0,
+                                      "unit": "mm"
+                                    },
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
                                   },
-                                  "position": [
+                                  "offset": [
                                     {
                                       "type": "negate",
                                       "operand": {
@@ -297,8 +304,9 @@
                       false,
                       false
                     ],
-                    "feature": null,
-                    "source_step": 0
+                    "operation_refs": [
+                      0
+                    ]
                   },
                   "position": [
                     0.0,
@@ -308,7 +316,7 @@
                 },
                 "right": {
                   "geometry": {
-                    "type": "body_move",
+                    "type": "position3d",
                     "source": {
                       "geometry": {
                         "type": "cylinder",
@@ -331,7 +339,7 @@
                       ],
                       "anchor": "bottom"
                     },
-                    "offset": [
+                    "target": [
                       0.0,
                       0.0,
                       {

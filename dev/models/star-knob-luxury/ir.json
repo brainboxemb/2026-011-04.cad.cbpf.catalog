@@ -839,25 +839,32 @@
                                               "plane": "XY",
                                               "entities": [
                                                 {
-                                                  "type": "circle2d",
-                                                  "diameter": {
-                                                    "type": "binary",
-                                                    "operator": "*",
-                                                    "left": {
-                                                      "type": "parameter",
-                                                      "name": "relief_radius_mm",
-                                                      "unit": "mm",
-                                                      "expression": {
+                                                  "type": "move2d",
+                                                  "source": {
+                                                    "type": "circle2d",
+                                                    "diameter": {
+                                                      "type": "binary",
+                                                      "operator": "*",
+                                                      "left": {
+                                                        "type": "parameter",
+                                                        "name": "relief_radius_mm",
+                                                        "unit": "mm",
+                                                        "expression": {
+                                                          "type": "literal",
+                                                          "value": 17.0
+                                                        }
+                                                      },
+                                                      "right": {
                                                         "type": "literal",
-                                                        "value": 17.0
+                                                        "value": 2.0
                                                       }
                                                     },
-                                                    "right": {
-                                                      "type": "literal",
-                                                      "value": 2.0
-                                                    }
+                                                    "position": [
+                                                      0,
+                                                      0
+                                                    ]
                                                   },
-                                                  "position": [
+                                                  "offset": [
                                                     0,
                                                     {
                                                       "type": "binary",
@@ -927,8 +934,9 @@
                                     "reversed": [
                                       false
                                     ],
-                                    "feature": null,
-                                    "source_step": 0
+                                    "operation_refs": [
+                                      0
+                                    ]
                                   },
                                   "position": [
                                     0.0,
@@ -987,8 +995,9 @@
                             "reversed": [
                               false
                             ],
-                            "feature": null,
-                            "operation_ref": 0
+                            "operation_refs": [
+                              0
+                            ]
                           },
                           "position": [
                             0.0,
@@ -1298,7 +1307,7 @@
         "mass": "Not specified",
         "document_status": "Reference"
       },
-      "title_block_style": null,
+      "title_block_style": "iso-7200",
       "revision": null,
       "notes": [
         {

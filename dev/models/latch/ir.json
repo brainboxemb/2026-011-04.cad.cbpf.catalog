@@ -513,49 +513,91 @@
                                           "plane": "XY",
                                           "entities": [
                                             {
-                                              "type": "circle2d",
-                                              "diameter": 4.2,
-                                              "position": [
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "circle2d",
+                                                "diameter": 4.2,
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
+                                              },
+                                              "offset": [
                                                 38.5,
                                                 0
                                               ]
                                             },
                                             {
-                                              "type": "circle2d",
-                                              "diameter": 4.2,
-                                              "position": [
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "circle2d",
+                                                "diameter": 4.2,
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
+                                              },
+                                              "offset": [
                                                 52.5,
                                                 0
                                               ]
                                             },
                                             {
-                                              "type": "circle2d",
-                                              "diameter": 4.1,
-                                              "position": [
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "circle2d",
+                                                "diameter": 4.1,
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
+                                              },
+                                              "offset": [
                                                 45.5,
                                                 -15.299114857512857
                                               ]
                                             },
                                             {
-                                              "type": "circle2d",
-                                              "diameter": 3.9,
-                                              "position": [
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "circle2d",
+                                                "diameter": 3.9,
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
+                                              },
+                                              "offset": [
                                                 20.5,
                                                 -10.699114857512855
                                               ]
                                             },
                                             {
-                                              "type": "circle2d",
-                                              "diameter": 4.1,
-                                              "position": [
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "circle2d",
+                                                "diameter": 4.1,
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
+                                              },
+                                              "offset": [
                                                 45.5,
                                                 15.299114857512857
                                               ]
                                             },
                                             {
-                                              "type": "circle2d",
-                                              "diameter": 3.9,
-                                              "position": [
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "circle2d",
+                                                "diameter": 3.9,
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
+                                              },
+                                              "offset": [
                                                 20.5,
                                                 10.699114857512855
                                               ]
@@ -718,7 +760,7 @@
             },
             {
               "geometry": {
-                "type": "body_move",
+                "type": "move3d",
                 "source": {
                   "geometry": {
                     "type": "body_rotate",
@@ -732,50 +774,51 @@
                               "type": "sketch",
                               "name": "Locking spring contour",
                               "plane": "XZ",
-                              "entities": [],
-                              "open_chain": {
-                                "type": "open_chain",
-                                "points": [
-                                  [
-                                    43,
-                                    -2
+                              "entities": [
+                                {
+                                  "type": "open_chain",
+                                  "points": [
+                                    [
+                                      43,
+                                      -2
+                                    ],
+                                    [
+                                      56.85,
+                                      -2
+                                    ],
+                                    [
+                                      58.35,
+                                      -3.5
+                                    ],
+                                    [
+                                      58.35,
+                                      -16.3
+                                    ],
+                                    [
+                                      56.41340572836789,
+                                      -14.61654428313933
+                                    ]
                                   ],
-                                  [
-                                    56.85,
-                                    -2
-                                  ],
-                                  [
-                                    58.35,
-                                    -3.5
-                                  ],
-                                  [
-                                    58.35,
-                                    -16.3
-                                  ],
-                                  [
-                                    56.41340572836789,
-                                    -14.61654428313933
+                                  "segments": [
+                                    {
+                                      "type": "line",
+                                      "name": "line1"
+                                    },
+                                    {
+                                      "type": "arc_tangent",
+                                      "name": "arc2"
+                                    },
+                                    {
+                                      "type": "line",
+                                      "name": "line3"
+                                    },
+                                    {
+                                      "type": "arc_tangent",
+                                      "name": "arc4"
+                                    }
                                   ]
-                                ],
-                                "segments": [
-                                  {
-                                    "type": "line",
-                                    "name": "line1"
-                                  },
-                                  {
-                                    "type": "arc_tangent",
-                                    "name": "arc2"
-                                  },
-                                  {
-                                    "type": "line",
-                                    "name": "line3"
-                                  },
-                                  {
-                                    "type": "arc_tangent",
-                                    "name": "arc4"
-                                  }
-                                ]
-                              }
+                                }
+                              ]
                             },
                             "rule": {
                               "name": "Locking spring 0.7 mm",
@@ -840,7 +883,7 @@
             },
             {
               "geometry": {
-                "type": "body_move",
+                "type": "move3d",
                 "source": {
                   "geometry": {
                     "type": "revolve",
@@ -1231,58 +1274,107 @@
                               "plane": "XY",
                               "entities": [
                                 {
-                                  "type": "circle2d",
-                                  "diameter": 4.1,
-                                  "position": [
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "circle2d",
+                                    "diameter": 4.1,
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
                                     33.5,
                                     -14.169026343264143
                                   ]
                                 },
                                 {
-                                  "type": "circle2d",
-                                  "diameter": 4.1,
-                                  "position": [
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "circle2d",
+                                    "diameter": 4.1,
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
                                     45.5,
                                     -12.719026343264144
                                   ]
                                 },
                                 {
-                                  "type": "circle2d",
-                                  "diameter": 3.9,
-                                  "position": [
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "circle2d",
+                                    "diameter": 3.9,
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
                                     20.5,
                                     -12.869026343264142
                                   ]
                                 },
                                 {
-                                  "type": "circle2d",
-                                  "diameter": 4.1,
-                                  "position": [
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "circle2d",
+                                    "diameter": 4.1,
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
                                     33.5,
                                     14.169026343264143
                                   ]
                                 },
                                 {
-                                  "type": "circle2d",
-                                  "diameter": 4.1,
-                                  "position": [
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "circle2d",
+                                    "diameter": 4.1,
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
                                     45.5,
                                     12.719026343264144
                                   ]
                                 },
                                 {
-                                  "type": "circle2d",
-                                  "diameter": 3.9,
-                                  "position": [
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "circle2d",
+                                    "diameter": 3.9,
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
                                     20.5,
                                     12.869026343264142
                                   ]
                                 },
                                 {
-                                  "type": "rectangle2d",
-                                  "length": 3.8,
-                                  "width": 9.0,
-                                  "position": [
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "rectangle2d",
+                                    "length": 3.8,
+                                    "width": 9.0,
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
                                     58.45,
                                     0
                                   ]
@@ -1367,15 +1459,30 @@
             },
             {
               "geometry": {
-                "type": "cylinder",
-                "diameter": 3.8,
-                "height": 16.9,
-                "axis": "Y"
+                "type": "move3d",
+                "source": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": 3.8,
+                    "height": 16.9,
+                    "axis": "Y"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "offset": [
+                  20.5,
+                  0.0,
+                  7.2
+                ]
               },
               "position": [
-                20.5,
                 0.0,
-                7.2
+                0.0,
+                0.0
               ],
               "material": {
                 "name": "Galvanized steel",
@@ -1566,17 +1673,31 @@
                                               "plane": "XY",
                                               "entities": [
                                                 {
-                                                  "type": "circle2d",
-                                                  "diameter": 4.1,
-                                                  "position": [
+                                                  "type": "move2d",
+                                                  "source": {
+                                                    "type": "circle2d",
+                                                    "diameter": 4.1,
+                                                    "position": [
+                                                      0,
+                                                      0
+                                                    ]
+                                                  },
+                                                  "offset": [
                                                     -42.162875475318,
                                                     6.0
                                                   ]
                                                 },
                                                 {
-                                                  "type": "circle2d",
-                                                  "diameter": 4.1,
-                                                  "position": [
+                                                  "type": "move2d",
+                                                  "source": {
+                                                    "type": "circle2d",
+                                                    "diameter": 4.1,
+                                                    "position": [
+                                                      0,
+                                                      0
+                                                    ]
+                                                  },
+                                                  "offset": [
                                                     42.162875475318,
                                                     6.0
                                                   ]
@@ -1769,7 +1890,7 @@
             },
             {
               "geometry": {
-                "type": "body_move",
+                "type": "move3d",
                 "source": {
                   "geometry": {
                     "type": "revolve",
@@ -1943,7 +2064,7 @@
             },
             {
               "geometry": {
-                "type": "body_move",
+                "type": "move3d",
                 "source": {
                   "geometry": {
                     "type": "body_rotate",

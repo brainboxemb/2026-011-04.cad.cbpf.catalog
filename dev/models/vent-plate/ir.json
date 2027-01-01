@@ -146,26 +146,33 @@
                   },
                   "entities": [
                     {
-                      "type": "rectangle2d",
-                      "length": {
-                        "type": "parameter",
-                        "name": "vent_length_mm",
-                        "unit": "mm",
-                        "expression": {
-                          "type": "literal",
-                          "value": 6.0
-                        }
+                      "type": "move2d",
+                      "source": {
+                        "type": "rectangle2d",
+                        "length": {
+                          "type": "parameter",
+                          "name": "vent_length_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 6.0
+                          }
+                        },
+                        "width": {
+                          "type": "parameter",
+                          "name": "vent_width_mm",
+                          "unit": "mm",
+                          "expression": {
+                            "type": "literal",
+                            "value": 14.0
+                          }
+                        },
+                        "position": [
+                          0,
+                          0
+                        ]
                       },
-                      "width": {
-                        "type": "parameter",
-                        "name": "vent_width_mm",
-                        "unit": "mm",
-                        "expression": {
-                          "type": "literal",
-                          "value": 14.0
-                        }
-                      },
-                      "position": [
+                      "offset": [
                         {
                           "type": "binary",
                           "operator": "-",
@@ -307,8 +314,9 @@
           false,
           false
         ],
-        "feature": null,
-        "source_step": 0
+        "operation_refs": [
+          0
+        ]
       },
       "position": [
         0.0,

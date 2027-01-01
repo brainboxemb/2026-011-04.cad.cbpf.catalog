@@ -3661,7 +3661,7 @@
                                                 },
                                                 "right": {
                                                   "geometry": {
-                                                    "type": "body_move",
+                                                    "type": "position3d",
                                                     "source": {
                                                       "geometry": {
                                                         "type": "cylinder",
@@ -3721,7 +3721,7 @@
                                                       ],
                                                       "anchor": "front"
                                                     },
-                                                    "offset": [
+                                                    "target": [
                                                       {
                                                         "type": "parameter",
                                                         "name": "screw_x_mm",
@@ -4878,7 +4878,7 @@
                                         },
                                         "right": {
                                           "geometry": {
-                                            "type": "body_move",
+                                            "type": "position3d",
                                             "source": {
                                               "geometry": {
                                                 "type": "cylinder",
@@ -4909,7 +4909,7 @@
                                               ],
                                               "anchor": "front"
                                             },
-                                            "offset": [
+                                            "target": [
                                               {
                                                 "type": "parameter",
                                                 "name": "screw_x_mm",
@@ -5704,17 +5704,32 @@
                             },
                             "right": {
                               "geometry": {
-                                "type": "box",
-                                "length": 12.5,
-                                "width": 6.6499999999999995,
-                                "height": 18.2
+                                "type": "move3d",
+                                "source": {
+                                  "geometry": {
+                                    "type": "box",
+                                    "length": 12.5,
+                                    "width": 6.6499999999999995,
+                                    "height": 18.2
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "anchor": "bottom"
+                                },
+                                "offset": [
+                                  7.0,
+                                  2.775,
+                                  1.8
+                                ]
                               },
                               "position": [
-                                7.0,
-                                2.775,
-                                1.8
-                              ],
-                              "anchor": "bottom"
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
                             }
                           },
                           "position": [
@@ -5726,15 +5741,30 @@
                         },
                         "right": {
                           "geometry": {
-                            "type": "cylinder",
-                            "diameter": 10.5,
-                            "height": 364.0,
-                            "axis": "X"
+                            "type": "move3d",
+                            "source": {
+                              "geometry": {
+                                "type": "cylinder",
+                                "diameter": 10.5,
+                                "height": 364.0,
+                                "axis": "X"
+                              },
+                              "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            "offset": [
+                              160.0,
+                              8.5,
+                              10.0
+                            ]
                           },
                           "position": [
-                            160.0,
-                            8.5,
-                            10.0
+                            0.0,
+                            0.0,
+                            0.0
                           ]
                         }
                       },

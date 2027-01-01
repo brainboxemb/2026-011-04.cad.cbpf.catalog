@@ -174,25 +174,40 @@
                                     "kind": "chamfer",
                                     "source": {
                                       "geometry": {
-                                        "type": "box",
-                                        "length": 23.0,
-                                        "width": 16.0,
-                                        "height": {
-                                          "type": "parameter",
-                                          "name": "projection_mm",
-                                          "unit": "mm",
-                                          "expression": {
-                                            "type": "literal",
-                                            "value": 25.0
-                                          }
-                                        }
+                                        "type": "move3d",
+                                        "source": {
+                                          "geometry": {
+                                            "type": "box",
+                                            "length": 23.0,
+                                            "width": 16.0,
+                                            "height": {
+                                              "type": "parameter",
+                                              "name": "projection_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 25.0
+                                              }
+                                            }
+                                          },
+                                          "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                          ],
+                                          "anchor": "bottom"
+                                        },
+                                        "offset": [
+                                          -11.5,
+                                          0.0,
+                                          0.0
+                                        ]
                                       },
                                       "position": [
-                                        -11.5,
+                                        0.0,
                                         0.0,
                                         0.0
-                                      ],
-                                      "anchor": "bottom"
+                                      ]
                                     },
                                     "size": 1.0,
                                     "edges": {
@@ -235,17 +250,32 @@
                             "kind": "chamfer",
                             "source": {
                               "geometry": {
-                                "type": "box",
-                                "length": 2.0,
-                                "width": 4.0,
-                                "height": 14.0
+                                "type": "move3d",
+                                "source": {
+                                  "geometry": {
+                                    "type": "box",
+                                    "length": 2.0,
+                                    "width": 4.0,
+                                    "height": 14.0
+                                  },
+                                  "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "anchor": "bottom"
+                                },
+                                "offset": [
+                                  -22.0,
+                                  -1.0,
+                                  -20.0
+                                ]
                               },
                               "position": [
-                                -22.0,
-                                -1.0,
-                                -20.0
-                              ],
-                              "anchor": "bottom"
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
                             },
                             "size": 0.5,
                             "edges": {

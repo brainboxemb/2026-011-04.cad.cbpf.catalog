@@ -35,56 +35,63 @@
                                       "plane": "XY",
                                       "entities": [
                                         {
-                                          "type": "rounded_rectangle2d",
-                                          "length": {
-                                            "type": "binary",
-                                            "operator": "-",
-                                            "left": {
+                                          "type": "move2d",
+                                          "source": {
+                                            "type": "rounded_rectangle2d",
+                                            "length": {
                                               "type": "binary",
                                               "operator": "-",
                                               "left": {
                                                 "type": "binary",
-                                                "operator": "+",
+                                                "operator": "-",
                                                 "left": {
-                                                  "type": "parameter",
-                                                  "name": "gap_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 140.0
+                                                  "type": "binary",
+                                                  "operator": "+",
+                                                  "left": {
+                                                    "type": "parameter",
+                                                    "name": "gap_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 140.0
+                                                    }
+                                                  },
+                                                  "right": {
+                                                    "type": "parameter",
+                                                    "name": "overlap_mm",
+                                                    "unit": "mm",
+                                                    "expression": {
+                                                      "type": "literal",
+                                                      "value": 20.0
+                                                    }
                                                   }
                                                 },
                                                 "right": {
-                                                  "type": "parameter",
-                                                  "name": "overlap_mm",
-                                                  "unit": "mm",
-                                                  "expression": {
-                                                    "type": "literal",
-                                                    "value": 20.0
-                                                  }
+                                                  "type": "literal",
+                                                  "value": 5.0
                                                 }
                                               },
                                               "right": {
                                                 "type": "literal",
-                                                "value": 5.0
+                                                "value": 1.0
                                               }
                                             },
-                                            "right": {
-                                              "type": "literal",
-                                              "value": 1.0
-                                            }
+                                            "width": {
+                                              "type": "parameter",
+                                              "name": "shelf_length_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 220.0
+                                              }
+                                            },
+                                            "radius": 5.0,
+                                            "position": [
+                                              0,
+                                              0
+                                            ]
                                           },
-                                          "width": {
-                                            "type": "parameter",
-                                            "name": "shelf_length_mm",
-                                            "unit": "mm",
-                                            "expression": {
-                                              "type": "literal",
-                                              "value": 220.0
-                                            }
-                                          },
-                                          "radius": 5.0,
-                                          "position": [
+                                          "offset": [
                                             {
                                               "type": "binary",
                                               "operator": "/",
@@ -175,11 +182,10 @@
                                       "plane": "XY",
                                       "entities": [
                                         {
-                                          "type": "rounded_rectangle2d",
-                                          "length": {
-                                            "type": "binary",
-                                            "operator": "-",
-                                            "left": {
+                                          "type": "move2d",
+                                          "source": {
+                                            "type": "rounded_rectangle2d",
+                                            "length": {
                                               "type": "binary",
                                               "operator": "-",
                                               "left": {
@@ -187,42 +193,93 @@
                                                 "operator": "-",
                                                 "left": {
                                                   "type": "binary",
-                                                  "operator": "+",
+                                                  "operator": "-",
                                                   "left": {
-                                                    "type": "parameter",
-                                                    "name": "gap_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 140.0
+                                                    "type": "binary",
+                                                    "operator": "+",
+                                                    "left": {
+                                                      "type": "parameter",
+                                                      "name": "gap_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 140.0
+                                                      }
+                                                    },
+                                                    "right": {
+                                                      "type": "parameter",
+                                                      "name": "overlap_mm",
+                                                      "unit": "mm",
+                                                      "expression": {
+                                                        "type": "literal",
+                                                        "value": 20.0
+                                                      }
                                                     }
                                                   },
                                                   "right": {
-                                                    "type": "parameter",
-                                                    "name": "overlap_mm",
-                                                    "unit": "mm",
-                                                    "expression": {
-                                                      "type": "literal",
-                                                      "value": 20.0
-                                                    }
+                                                    "type": "literal",
+                                                    "value": 5.0
                                                   }
                                                 },
                                                 "right": {
                                                   "type": "literal",
-                                                  "value": 5.0
+                                                  "value": 1.0
                                                 }
                                               },
                                               "right": {
-                                                "type": "literal",
-                                                "value": 1.0
+                                                "type": "binary",
+                                                "operator": "*",
+                                                "left": {
+                                                  "type": "literal",
+                                                  "value": 2.0
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "rim_width_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 2.5
+                                                  }
+                                                }
                                               }
                                             },
-                                            "right": {
+                                            "width": {
                                               "type": "binary",
-                                              "operator": "*",
+                                              "operator": "-",
+                                              "left": {
+                                                "type": "parameter",
+                                                "name": "shelf_length_mm",
+                                                "unit": "mm",
+                                                "expression": {
+                                                  "type": "literal",
+                                                  "value": 220.0
+                                                }
+                                              },
+                                              "right": {
+                                                "type": "binary",
+                                                "operator": "*",
+                                                "left": {
+                                                  "type": "literal",
+                                                  "value": 2.0
+                                                },
+                                                "right": {
+                                                  "type": "parameter",
+                                                  "name": "rim_width_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 2.5
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "radius": {
+                                              "type": "binary",
+                                              "operator": "-",
                                               "left": {
                                                 "type": "literal",
-                                                "value": 2.0
+                                                "value": 5.0
                                               },
                                               "right": {
                                                 "type": "parameter",
@@ -233,56 +290,13 @@
                                                   "value": 2.5
                                                 }
                                               }
-                                            }
-                                          },
-                                          "width": {
-                                            "type": "binary",
-                                            "operator": "-",
-                                            "left": {
-                                              "type": "parameter",
-                                              "name": "shelf_length_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 220.0
-                                              }
                                             },
-                                            "right": {
-                                              "type": "binary",
-                                              "operator": "*",
-                                              "left": {
-                                                "type": "literal",
-                                                "value": 2.0
-                                              },
-                                              "right": {
-                                                "type": "parameter",
-                                                "name": "rim_width_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 2.5
-                                                }
-                                              }
-                                            }
+                                            "position": [
+                                              0,
+                                              0
+                                            ]
                                           },
-                                          "radius": {
-                                            "type": "binary",
-                                            "operator": "-",
-                                            "left": {
-                                              "type": "literal",
-                                              "value": 5.0
-                                            },
-                                            "right": {
-                                              "type": "parameter",
-                                              "name": "rim_width_mm",
-                                              "unit": "mm",
-                                              "expression": {
-                                                "type": "literal",
-                                                "value": 2.5
-                                              }
-                                            }
-                                          },
-                                          "position": [
+                                          "offset": [
                                             {
                                               "type": "binary",
                                               "operator": "/",
@@ -924,8 +938,9 @@
                         "reversed": [
                           false
                         ],
-                        "feature": null,
-                        "source_step": 0
+                        "operation_refs": [
+                          0
+                        ]
                       },
                       "position": [
                         0.0,
@@ -935,7 +950,7 @@
                     },
                     "right": {
                       "geometry": {
-                        "type": "body_move",
+                        "type": "position3d",
                         "source": {
                           "geometry": {
                             "type": "cylinder",
@@ -949,7 +964,7 @@
                             0.0
                           ]
                         },
-                        "offset": [
+                        "target": [
                           {
                             "type": "binary",
                             "operator": "-",
@@ -1076,8 +1091,9 @@
                 "reversed": [
                   false
                 ],
-                "feature": null,
-                "source_step": 0
+                "operation_refs": [
+                  0
+                ]
               },
               "position": [
                 0.0,

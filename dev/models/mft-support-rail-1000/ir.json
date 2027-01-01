@@ -34,18 +34,25 @@
                                       "plane": "XY",
                                       "entities": [
                                         {
-                                          "type": "rectangle2d",
-                                          "length": 65.99557428756428,
-                                          "width": {
-                                            "type": "parameter",
-                                            "name": "length_mm",
-                                            "unit": "mm",
-                                            "expression": {
-                                              "type": "literal",
-                                              "value": 1000.0
-                                            }
+                                          "type": "move2d",
+                                          "source": {
+                                            "type": "rectangle2d",
+                                            "length": 65.99557428756428,
+                                            "width": {
+                                              "type": "parameter",
+                                              "name": "length_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 1000.0
+                                              }
+                                            },
+                                            "position": [
+                                              0,
+                                              0
+                                            ]
                                           },
-                                          "position": [
+                                          "offset": [
                                             0,
                                             {
                                               "type": "binary",
@@ -90,9 +97,16 @@
                                       "plane": "XY",
                                       "entities": [
                                         {
-                                          "type": "circle2d",
-                                          "diameter": 12.5,
-                                          "position": [
+                                          "type": "move2d",
+                                          "source": {
+                                            "type": "circle2d",
+                                            "diameter": 12.5,
+                                            "position": [
+                                              0,
+                                              0
+                                            ]
+                                          },
+                                          "offset": [
                                             0,
                                             12.5
                                           ]
@@ -123,6 +137,17 @@
                                             "kind": "entity",
                                             "index": 0
                                           },
+                                          "spacing": 50.0,
+                                          "spacing2": null,
+                                          "direction": [
+                                            0,
+                                            1
+                                          ],
+                                          "direction2": null,
+                                          "alignment": "start",
+                                          "alignment2": "start",
+                                          "reversed": false,
+                                          "reversed2": false,
                                           "count": {
                                             "type": "binary",
                                             "operator": "+",
@@ -162,8 +187,15 @@
                                               "value": 1.0
                                             }
                                           },
-                                          "spacing": 50.0,
-                                          "count2": 1,
+                                          "count2": 1
+                                        },
+                                        {
+                                          "type": "rectangular_pattern",
+                                          "source": {
+                                            "kind": "entity",
+                                            "index": 1
+                                          },
+                                          "spacing": 100,
                                           "spacing2": null,
                                           "direction": [
                                             0,
@@ -173,14 +205,7 @@
                                           "alignment": "start",
                                           "alignment2": "start",
                                           "reversed": false,
-                                          "reversed2": false
-                                        },
-                                        {
-                                          "type": "rectangular_pattern",
-                                          "source": {
-                                            "kind": "entity",
-                                            "index": 1
-                                          },
+                                          "reversed2": false,
                                           "count": {
                                             "type": "binary",
                                             "operator": "+",
@@ -220,18 +245,7 @@
                                               "value": 1.0
                                             }
                                           },
-                                          "spacing": 100,
-                                          "count2": 1,
-                                          "spacing2": null,
-                                          "direction": [
-                                            0,
-                                            1
-                                          ],
-                                          "direction2": null,
-                                          "alignment": "start",
-                                          "alignment2": "start",
-                                          "reversed": false,
-                                          "reversed2": false
+                                          "count2": 1
                                         }
                                       ]
                                     },
@@ -285,6 +299,17 @@
                                         "kind": "entity",
                                         "index": 0
                                       },
+                                      "spacing": 100,
+                                      "spacing2": null,
+                                      "direction": [
+                                        0,
+                                        1
+                                      ],
+                                      "direction2": null,
+                                      "alignment": "start",
+                                      "alignment2": "start",
+                                      "reversed": false,
+                                      "reversed2": false,
                                       "count": {
                                         "type": "function",
                                         "name": "max",
@@ -334,18 +359,7 @@
                                           }
                                         ]
                                       },
-                                      "spacing": 100,
                                       "count2": 1,
-                                      "spacing2": null,
-                                      "direction": [
-                                        0,
-                                        1
-                                      ],
-                                      "direction2": null,
-                                      "alignment": "start",
-                                      "alignment2": "start",
-                                      "reversed": false,
-                                      "reversed2": false,
                                       "auto_suppress": true
                                     }
                                   ]

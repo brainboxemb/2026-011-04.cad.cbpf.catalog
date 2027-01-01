@@ -38,18 +38,25 @@
                                           "plane": "XY",
                                           "entities": [
                                             {
-                                              "type": "rectangle2d",
-                                              "length": 65.99557428756428,
-                                              "width": {
-                                                "type": "parameter",
-                                                "name": "rail_length_mm",
-                                                "unit": "mm",
-                                                "expression": {
-                                                  "type": "literal",
-                                                  "value": 150.0
-                                                }
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "rectangle2d",
+                                                "length": 65.99557428756428,
+                                                "width": {
+                                                  "type": "parameter",
+                                                  "name": "rail_length_mm",
+                                                  "unit": "mm",
+                                                  "expression": {
+                                                    "type": "literal",
+                                                    "value": 150.0
+                                                  }
+                                                },
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
                                               },
-                                              "position": [
+                                              "offset": [
                                                 0,
                                                 {
                                                   "type": "binary",
@@ -94,9 +101,16 @@
                                           "plane": "XY",
                                           "entities": [
                                             {
-                                              "type": "circle2d",
-                                              "diameter": 12.5,
-                                              "position": [
+                                              "type": "move2d",
+                                              "source": {
+                                                "type": "circle2d",
+                                                "diameter": 12.5,
+                                                "position": [
+                                                  0,
+                                                  0
+                                                ]
+                                              },
+                                              "offset": [
                                                 0,
                                                 12.5
                                               ]
@@ -127,6 +141,17 @@
                                                 "kind": "entity",
                                                 "index": 0
                                               },
+                                              "spacing": 50.0,
+                                              "spacing2": null,
+                                              "direction": [
+                                                0,
+                                                1
+                                              ],
+                                              "direction2": null,
+                                              "alignment": "start",
+                                              "alignment2": "start",
+                                              "reversed": false,
+                                              "reversed2": false,
                                               "count": {
                                                 "type": "binary",
                                                 "operator": "+",
@@ -166,8 +191,15 @@
                                                   "value": 1.0
                                                 }
                                               },
-                                              "spacing": 50.0,
-                                              "count2": 1,
+                                              "count2": 1
+                                            },
+                                            {
+                                              "type": "rectangular_pattern",
+                                              "source": {
+                                                "kind": "entity",
+                                                "index": 1
+                                              },
+                                              "spacing": 100,
                                               "spacing2": null,
                                               "direction": [
                                                 0,
@@ -177,14 +209,7 @@
                                               "alignment": "start",
                                               "alignment2": "start",
                                               "reversed": false,
-                                              "reversed2": false
-                                            },
-                                            {
-                                              "type": "rectangular_pattern",
-                                              "source": {
-                                                "kind": "entity",
-                                                "index": 1
-                                              },
+                                              "reversed2": false,
                                               "count": {
                                                 "type": "binary",
                                                 "operator": "+",
@@ -224,18 +249,7 @@
                                                   "value": 1.0
                                                 }
                                               },
-                                              "spacing": 100,
-                                              "count2": 1,
-                                              "spacing2": null,
-                                              "direction": [
-                                                0,
-                                                1
-                                              ],
-                                              "direction2": null,
-                                              "alignment": "start",
-                                              "alignment2": "start",
-                                              "reversed": false,
-                                              "reversed2": false
+                                              "count2": 1
                                             }
                                           ]
                                         },
@@ -289,6 +303,17 @@
                                             "kind": "entity",
                                             "index": 0
                                           },
+                                          "spacing": 100,
+                                          "spacing2": null,
+                                          "direction": [
+                                            0,
+                                            1
+                                          ],
+                                          "direction2": null,
+                                          "alignment": "start",
+                                          "alignment2": "start",
+                                          "reversed": false,
+                                          "reversed2": false,
                                           "count": {
                                             "type": "function",
                                             "name": "max",
@@ -338,18 +363,7 @@
                                               }
                                             ]
                                           },
-                                          "spacing": 100,
                                           "count2": 1,
-                                          "spacing2": null,
-                                          "direction": [
-                                            0,
-                                            1
-                                          ],
-                                          "direction2": null,
-                                          "alignment": "start",
-                                          "alignment2": "start",
-                                          "reversed": false,
-                                          "reversed2": false,
                                           "auto_suppress": true
                                         }
                                       ]
@@ -1330,8 +1344,9 @@
                             "reversed": [
                               false
                             ],
-                            "feature": null,
-                            "source_step": 0
+                            "operation_refs": [
+                              0
+                            ]
                           },
                           "position": [
                             0.0,
@@ -1525,8 +1540,9 @@
                     "reversed": [
                       false
                     ],
-                    "feature": null,
-                    "source_step": 0
+                    "operation_refs": [
+                      0
+                    ]
                   },
                   "position": [
                     0.0,
@@ -2041,7 +2057,7 @@
                                 },
                                 "right": {
                                   "geometry": {
-                                    "type": "body_move",
+                                    "type": "move3d",
                                     "source": {
                                       "geometry": {
                                         "type": "extrude",
@@ -2157,7 +2173,7 @@
                                     "type": "body_copy",
                                     "source": {
                                       "geometry": {
-                                        "type": "body_move",
+                                        "type": "move3d",
                                         "source": {
                                           "geometry": {
                                             "type": "extrude",
@@ -2268,11 +2284,7 @@
                                 "plane": {
                                   "type": "construction_plane",
                                   "base": "XZ",
-                                  "origin": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                  ],
+                                  "moves": [],
                                   "rotations": [
                                     [
                                       0.0,
@@ -2299,7 +2311,7 @@
                         },
                         "right": {
                           "geometry": {
-                            "type": "body_move",
+                            "type": "move3d",
                             "source": {
                               "geometry": {
                                 "type": "extrude",
@@ -2415,7 +2427,7 @@
                             "type": "body_copy",
                             "source": {
                               "geometry": {
-                                "type": "body_move",
+                                "type": "move3d",
                                 "source": {
                                   "geometry": {
                                     "type": "extrude",
@@ -2526,11 +2538,7 @@
                         "plane": {
                           "type": "construction_plane",
                           "base": "XZ",
-                          "origin": [
-                            0.0,
-                            0.0,
-                            0.0
-                          ],
+                          "moves": [],
                           "rotations": [
                             [
                               0.0,
