@@ -6,7 +6,7 @@
 | Issue | [#692](https://github.com/brainboxemb/catalog.cad.cbpf/issues/692) |
 | Decision | Maintainer supplied dimensions and sequence on 2027-01-01 |
 | Base | ad57954245f0e3678e62e1175448f7359f0a61e3 |
-| Dependencies | CBPF S0193, SolidCraft 0.79.0 (unchanged) |
+| Dependencies | CBPF S0194 (`b94b8531faebe01301f0883dd7144c870e6484e2`), SolidCraft 0.79.0 (unchanged) |
 
 ## Summary
 
@@ -28,7 +28,7 @@ There is no catalog model of this tutorial. The new draft reproduces the specifi
 
 ## Out of scope
 
-Four front bores, exterior front/back edge rounding and any remaining details in the final screenshot are not specified yet. Do not invent their sizes or activate the model. No dependency or camera changes.
+Four front bores, exterior front/back edge rounding and any remaining details in the final screenshot are not specified yet. Do not invent their sizes or activate the model. No camera changes. The accepted S0194 dependency is required for the symmetric join.
 
 ## Rollout
 
@@ -84,3 +84,14 @@ changes are needed. Run 53173271402 failed with Expected exactly one new
 body after changing the multi-region join to a symmetric extrusion.
 Keep the requested direct construction and report the limitation upstream;
 no geometry or test tolerance change is authorized.
+
+## Resume on accepted S0194
+
+Upstream PR #1201 merged at `184f318ad9bf47b8ae961cd575efcee31b3a67c2`.
+Permanent run 53178484443, Extended 53179925349 and archive 53179922775 passed.
+The immutable snapshot tag `snapshot/step0194` resolves to
+`b94b8531faebe01301f0883dd7144c870e6484e2`. Use it for this draft's focused
+TEST preview with the existing symmetric extrusion and gray finish. The
+full active catalog and module regression remains mandatory before integrating
+the root dependency change. Do not activate the incomplete tutorial or change
+its expected geometry.
