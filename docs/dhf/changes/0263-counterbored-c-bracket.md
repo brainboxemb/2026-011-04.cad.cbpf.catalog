@@ -1,0 +1,75 @@
+# Change 0263 — Add the Counterbored C-Bracket tutorial
+
+| Field | Value |
+| --- | --- |
+| Status | Draft |
+| Author | ChatGPT, at maintainer request, 2027-01-01 |
+| Issue | [#690](https://github.com/brainboxemb/catalog.cad.cbpf/issues/690) |
+| Base | `16ec95de9df356af94655469d2dc62c67be18546` |
+| Dependency | S0193 `5569896531dc3f8aaf96ba83e9eeef25723c6e47`, SolidCraft 0.79.0 |
+| Reference | [Original video](https://www.youtube.com/watch?v=pPI4t7Eyhlk), dimensioned drawing and isometric image supplied in chat |
+
+## Summary
+
+Add a reusable C-shaped bracket with two rounded mounting ears and a
+coaxial counterbored opening. The example uses the dimensions in the
+supplied drawing and the existing basic tutorial presentation.
+
+## Problem and behaviour
+
+There is no catalog owner for this tutorial. Add a class-based model with
+editable drawing dimensions and independent geometry checks. Preserve the
+existing catalog and its dependency pin.
+
+## Requirements
+
+| ID | Requirement |
+| --- | --- |
+| R1 | Central body 116 × 144 × 120 mm; front opening 96 deep, lower jaw 48 high and upper jaw 32 thick. |
+| R2 | Two R42 mounting ears, 32 thick, Ø42 bores on a 200 pitch, 72 from rear. |
+| R3 | Rear upper bevel 20 × 30; upper front width 66, with 35 mm long bevels. |
+| R4 | Coaxial Ø32 bore and Ø54 counterbore, depth 22, center 42 behind front. |
+| R5 | One closed solid; independent dimensions and representative saved parameter changes. |
+| R6 | Reusable component, yellow appearance, local linked video thumbnail and no intermediate images. |
+
+## Verification
+
+| Requirement | Method and expected result |
+| --- | --- |
+| R1–R4 | Drawing-based dimensions, sections and bore intervals; nominal envelope 284 × 144 × 120 mm. |
+| R1–R5 | Independent analytic volume 1713669.080356144 mm³ (see owner verification specification); closed solid. |
+| R5 | Change mounting diameter, central bore diameter, counterbore diameter and depth; check independently calculated volume deltas. |
+| R6 | Source review, appearance test and local thumbnail review. |
+
+## Construction and decisions
+
+X is across the bracket, Y points toward the open front, and Z is up.
+The center of the plan is the XY origin. Interpret the front diagonals as
+upper-jaw bevels only, consistent with the supplied isometric view.
+The video itself cannot currently be inspected, so the exact sequence and
+official part title remain unconfirmed. The draft uses a side-profile
+extrusion, mounting ears, upper front bevels, coaxial bore and counterbore.
+
+Public API records read at S0193: model-authoring guide, component
+decorator, sketch extrusion and sketch mirror. The existing clevis
+tutorial provides a comparable mixed-profile extrusion and class example.
+
+## Rollout
+
+1. Add draft owner with process disabled and focused full verification.
+2. Check nominal geometry and saved edits; review source and rendered result.
+3. Add a locally stored thumbnail linked to the video.
+4. Confirm the construction order and activate through the normal merge policy.
+
+## Scope, risks and rollback
+
+No runtime change, physical load claim, intermediate renders or unrelated
+models. Verify the upper-jaw interpretation before accepting the model.
+Keep the draft unmerged until its requirements pass. Revert any accepted
+change through the normal PR process.
+
+## Open questions
+
+- [ ] Confirm the video title and feature sequence.
+- [ ] Confirm upper-only front bevels against the video.
+- [ ] Obtain the local thumbnail and verify CAD output.
