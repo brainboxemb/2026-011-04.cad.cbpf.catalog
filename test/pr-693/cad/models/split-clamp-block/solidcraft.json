@@ -301,7 +301,7 @@
         "plane": {
           "origin": [
             0,
-            "(-((-rib_length_mm) / 2))",
+            -0.0,
             0
           ],
           "x_dir": [
@@ -353,38 +353,12 @@
       "params": {}
     },
     {
-      "command": "construct.plane.offset",
-      "params": {
-        "name": "ConstructionPlane1",
-        "base": {
-          "origin": [
-            0.0,
-            "((-rib_length_mm) / 2)",
-            0.0
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            0,
-            1
-          ]
-        },
-        "offset": 0
-      }
-    },
-    {
       "command": "solid.extrude",
       "params": {
         "sketch": 8,
-        "direction": "positive",
+        "direction": "symmetric",
         "operation": "join",
-        "to": {
-          "plane": 9
-        },
+        "distance": "rib_length_mm",
         "targets": [
           "Body1"
         ]
