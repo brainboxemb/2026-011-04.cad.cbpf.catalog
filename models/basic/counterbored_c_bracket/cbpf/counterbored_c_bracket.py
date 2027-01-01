@@ -97,7 +97,9 @@ class CounterboredCBracket:
                 Close(),
             ])
             bevels.mirror(corner, Axis.Y)
-        return bevels.extrude(-self.upper_jaw_thickness_mm)
+        # End the cut at the underside of the upper jaw.
+        underside = Plane.XY.move(z=self.height_mm - self.upper_jaw_thickness_mm)
+        return bevels.extrude((ToObject(underside), 0))
 
     def _build_counterbore(self):
         """Drill one counterbored through hole across both jaws."""

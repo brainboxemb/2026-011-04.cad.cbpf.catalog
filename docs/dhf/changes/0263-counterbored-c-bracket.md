@@ -109,3 +109,13 @@ one-model draft build. Integrate current DEV without changing the model or
 its independent checks. The local original JPG and WebP are present.
 A failed CAD build may yield a status-only preview; do not activate or
 merge the model until the full checks pass.
+
+## TEST build failure — 2027-01-01
+
+Run 53162997551 published the status page but failed before generating CAD.
+The finite cut of the mirrored triangle sketch is a suspected cause: the
+pinned direct multi-region cut excludes sketches with patterns (#440).
+Try the documented reference end at the underside of the upper jaw, which
+preserves one sketch, one sketch mirror and one cut with the same depth.
+No geometry expectation or test tolerance changes. This alternative needs
+actual verification; the scalar cut remains a separate upstream concern.
