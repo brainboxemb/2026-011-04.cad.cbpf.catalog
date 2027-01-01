@@ -61,7 +61,7 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
                         if name == "execute" and arguments.get("command") == "drawing.sheet.set":
                             params = arguments["params"]
                             overrides = params.get("title_block_overrides", {})
-                            if "document_status" in overrides:
+                            if "identification_number" in overrides:
                                 expected.update(overrides)
                                 arguments = {**arguments, "params": {
                                     **params, "title_block": "iso-7200",
@@ -73,7 +73,7 @@ def execute_model(*, source: Path, saved: Path, commands: Path,
                     finally:
                         session.call = call
                     if not expected:
-                        raise RuntimeError("ISO 7200 diagnostic did not exercise a status field")
+                        raise RuntimeError("ISO 7200 diagnostic did not exercise an identification field")
                     for path in (saved.parent / "drawings").glob("*.json"):
                         drawing = json.loads(path.read_text(encoding="utf-8"))
                         sheets = drawing["sheets"]
