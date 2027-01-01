@@ -17,7 +17,5 @@ boss opens toward the pin bore.
 
 [Original video tutorial](https://www.youtube.com/watch?v=DmOzxG_VibE).
 
-The current CBPF version places the two sketches at their extrusion start
-planes. The video uses offset extrusion extents from the center and front
-planes instead. Physical load capacity is
-not assessed.
+The ear and boss use extrusion start offsets from the center and front
+planes. Physical load capacity is not assessed.

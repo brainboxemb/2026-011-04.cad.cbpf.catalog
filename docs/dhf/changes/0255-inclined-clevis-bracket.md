@@ -4,8 +4,8 @@
 | --- | --- |
 | Status | Draft |
 | Author | ChatGPT, at maintainer request, 2026-12-29 |
-| Issue | [#676](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/676) |
-| Dependency | CBPF S0159, SolidCraft 0.61.0 |
+| Issue | [#676](https://github.com/brainboxemb/catalog.cad.cbpf/issues/676) |
+| Dependency | S0189 diagnostic pin `e062dc4fc74a63790842d57aca37ffa83d65874e`, SolidCraft 0.77.0; requires accepted catalog upgrade #684 |
 | Reference | [Original tutorial](https://www.youtube.com/watch?v=DmOzxG_VibE), supplied dimensioned drawing and screenshot |
 
 ## Summary
@@ -56,7 +56,7 @@ process if it does not meet the requirements.
 
 ## Candidate evidence
 
-[CI 52567964948](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/52567964948),
+[CI 52567964948](https://github.com/brainboxemb/catalog.cad.cbpf/actions/runs/52567964948),
 source `e98d55d02f0cc0ae6d9c9e50b926e86b7975de01`: the first CAD build
 passed full configured nominal geometry, parameters, appearance and two
 edit checks. CAD build and verification time 2.35 s, one variant.
@@ -83,8 +83,14 @@ front plane sketch a Ø6 circle centered on that ear at Z=27. The two-sided
 distances 24 and -13 create an 11 mm boss, entirely behind the front plane.
 Make the Ø3 bore reach the Ø8 opening before mirroring; the nominal cut
 ends at the pin center. Mirror all three applied operations as one feature
-selection over Plane.YZ. The catalog pin S159 does not support a shifted
-extrusion start, so this candidate uses equivalent offset sketch planes.
-The newer start_offset API must be used when the catalog is upgraded.
-Mixed-profile extrusion with the nested pin circle and the selected
-feature mirror still require native verification.
+selection over Plane.YZ.
+
+The S0189 snapshot uses the documented start_offset argument: the ear
+starts at X=8 from its center-plane sketch; the boss and bore start 13 mm
+behind their front-plane sketches. The earlier shifted-sketch candidate
+is retained in Git history. Test the intended construction on the exact
+archived S0189 source. This draft temporarily carries the dependency pin
+only to test the model independently of the two assembly regressions.
+Do not merge or activate it before dependency PR #684 is accepted.
+Mixed-profile extrusion and the exact selected feature mirror require
+verification; do not silently substitute a different construction.

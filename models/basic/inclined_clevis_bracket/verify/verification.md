@@ -53,6 +53,7 @@ starts at the exposed end (Y=-1) and reaches the pin center (Y=-24),
 a 23 mm cut. Mirror the applied ear extrusion, boss extrusion and bore
 cut over the central YZ plane. The second ear is not independently drawn.
 The nominal geometry is expected to remain unchanged; verify this rather
-than adjust the volume expectation. S159 requires offset sketch planes
-for the two same-side extents; the desired front/center-plane sketch and
-native extrusion start offset remain a later migration.
+than adjust the volume expectation. The ear sketch is on the central YZ plane. The boss and bore sketches
+are on the front XZ plane at Y=12. Use the S0189 extrusion start offsets
+to keep the sketches on those reference planes. Nominal and saved-edit
+verification of this construction is required before activation.

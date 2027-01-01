@@ -23,7 +23,6 @@ base_start = pin_to_front_mm - base_depth_mm
 pin_y = base_depth_mm / 2 - pin_to_front_mm
 ear_width = (fork_width_mm - fork_gap_mm) / 2
 ear_center = (fork_width_mm + fork_gap_mm) / 4
-boss_front_y = base_depth_mm / 2 - boss_start_mm
 
 
 def tangent_point(y, z, side):
@@ -52,9 +51,8 @@ body = plate.extrude(base_height_mm, profiles=[(0, 0)])
 lower = tangent_point(base_start, base_height_mm, -1)
 upper = tangent_point(pin_to_front_mm, shoulder_height_mm, 1)
 
-# The tutorial starts on X=0 and extrudes from X=8 to X=14.
-# S159 lacks start_offset, so place the sketch at the extrusion start.
-with Sketch("Ear profile", plane=Plane.YZ, offset=fork_gap_mm / 2) as ear:
+# Start the ear on the central plane and extrude only from X=8 to X=14.
+with Sketch("Ear profile", plane=Plane.YZ) as ear:
     Path2D([
         Start(pin_y + base_start, base_height_mm),
         LineTo(pin_y + lower[0], lower[1]),
@@ -68,24 +66,29 @@ with Sketch("Ear profile", plane=Plane.YZ, offset=fork_gap_mm / 2) as ear:
     ])
     Circle2D(d=pin_diameter_mm).move(x=pin_y, y=pin_height_mm)
 
-ear_join = ear.extrude(ear_width, profiles=[(0, 10)])
+ear_join = ear.extrude(
+    ear_width, start_offset=fork_gap_mm / 2, profiles=[(0, 10)],
+)
 body = body + ear_join
 
-# The XZ normal points toward negative Y. The tutorial starts 13 mm
-# behind the front plane and ends 24 mm behind it. S159 uses a shifted
-# sketch plane instead of the native extrusion start offset.
-with Sketch("Boss", plane=Plane.XZ, offset=-boss_front_y) as boss:
+# The XZ normal points toward negative Y. Start 13 mm behind the front
+# plane and end 24 mm behind it.
+with Sketch("Boss", plane=Plane.XZ, offset=-base_depth_mm / 2) as boss:
     Circle2D(d=boss_diameter_mm).move(x=ear_center, y=pin_height_mm)
 
-boss_join = boss.extrude(boss_end_mm - boss_start_mm)
+boss_join = boss.extrude(
+    boss_end_mm - boss_start_mm, start_offset=boss_start_mm,
+)
 body = body + boss_join
 
 # Finish the first arm before mirroring. The bore extends to the center
 # of the transverse pin opening, rather than only through the boss.
-with Sketch("Communicating bore", plane=Plane.XZ, offset=-boss_front_y) as bore:
+with Sketch("Communicating bore", plane=Plane.XZ, offset=-base_depth_mm / 2) as bore:
     Circle2D(d=small_bore_mm).move(x=ear_center, y=pin_height_mm)
 
-bore_cut = bore.extrude(pin_to_front_mm - boss_start_mm)
+bore_cut = bore.extrude(
+    pin_to_front_mm - boss_start_mm, start_offset=boss_start_mm,
+)
 body = body - bore_cut
 
 body = body.mirror(Plane.YZ, source=[ear_join, boss_join, bore_cut])
