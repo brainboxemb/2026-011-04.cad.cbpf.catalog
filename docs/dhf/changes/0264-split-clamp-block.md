@@ -95,3 +95,13 @@ TEST preview with the existing symmetric extrusion and gray finish. The
 full active catalog and module regression remains mandatory before integrating
 the root dependency change. Do not activate the incomplete tutorial or change
 its expected geometry.
+
+## Native sketch pattern
+
+The maintainer clarified that the side circles are made using a linear
+pattern in the original tutorial. Use one circle at the lowest station,
+then Sketch.linear_pattern with count 3, local Axis.Y and the existing
+provisional 10 mm pitch. Keep one symmetric extrusion of the entire sketch.
+No geometry or acceptance tolerance change. S0194's detached join planner
+currently excludes sketch patterns; verify the exact public construction
+and report any remaining limitation upstream rather than adding a helper plane.

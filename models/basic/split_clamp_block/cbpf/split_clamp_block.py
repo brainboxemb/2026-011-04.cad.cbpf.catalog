@@ -21,6 +21,7 @@ class SplitClampBlock:
     rib_diameter_mm = 4
     rib_length_mm = 40
     lower_rib_from_top_mm = 62
+    rib_count = 3
     rib_pitch_mm = 10  # Provisional until the remaining dimensions are supplied.
 
     def build(self):
@@ -54,12 +55,16 @@ class SplitClampBlock:
         return pad.extrude(self.pad_height_mm)
 
     def _build_side_ribs(self):
-        """Draw three half-embedded circles and join their 40 mm extrusion."""
+        """Pattern one half-embedded circle and extrude the complete row."""
         lower_z = self.height_mm - self.lower_rib_from_top_mm
         with Sketch("Side ribs", plane=Plane.XZ) as ribs:
-            for index in range(3):
-                Circle2D(d=self.rib_diameter_mm).move(
-                    x=-self.width_mm / 2,
-                    y=lower_z + index * self.rib_pitch_mm,
-                )
+            seed = Circle2D(d=self.rib_diameter_mm).move(
+                x=-self.width_mm / 2, y=lower_z,
+            )
+            ribs.linear_pattern(
+                seed,
+                count=self.rib_count,
+                spacing=self.rib_pitch_mm,
+                direction=Axis.Y,
+            )
         return ribs.extrude(self.rib_length_mm, dir=Direction.BOTH)
