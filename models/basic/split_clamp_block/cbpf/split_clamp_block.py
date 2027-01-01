@@ -27,7 +27,8 @@ class SplitClampBlock:
         """Extrude the open profile, then add the top pad and side ribs."""
         body = self._build_block()
         body = body + self._build_top_pad()
-        return body + self._build_side_ribs()
+        body = body + self._build_side_ribs()
+        return body.with_appearance("#A0A8AC")
 
     def _build_block(self):
         """Draw the complete front profile without trimming individual curves."""

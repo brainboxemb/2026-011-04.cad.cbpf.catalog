@@ -54,3 +54,14 @@ The three ribs use one sketch and a reference-ended extrusion to join
 all three regions directly to the body; the end is 40 mm from the sketch.
 The initial preview still needs visual review. Retained local thumbnail
 in the following revision. Pending user dimensions remain open.
+
+## Appearance correction
+
+The maintainer noted that this video uses a neutral gray model, not the
+previous channel's yellow. Apply the display color only to the finished
+body after the last join, rather than setting a component-wide default.
+Use a neutral gray (#A0A8AC), estimated from the supplied image. Do not
+assign a physical material or density without a material specification.
+Geometry and independent acceptance criteria remain unchanged. Inspect the
+native operation history to check when the appearance is assigned; a final
+render alone cannot prove its placement in the timeline.
