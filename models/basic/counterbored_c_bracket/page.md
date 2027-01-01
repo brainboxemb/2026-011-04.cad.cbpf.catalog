@@ -19,5 +19,5 @@ hole, with a Ø54 recess 22 mm deep.
 
 [Original video tutorial](https://www.youtube.com/watch?v=pPI4t7Eyhlk).
 
-The construction follows the maintainer's walkthrough. The local thumbnail is pending.
+The construction follows the maintainer's walkthrough.
 No physical load rating is assessed.
