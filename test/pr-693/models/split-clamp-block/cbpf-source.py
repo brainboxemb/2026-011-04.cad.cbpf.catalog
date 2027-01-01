@@ -3,4 +3,4 @@
 from split_clamp_block import SplitClampBlock
 
 
-model = SplitClampBlock().with_appearance("#FFD21A")
+model = SplitClampBlock()
