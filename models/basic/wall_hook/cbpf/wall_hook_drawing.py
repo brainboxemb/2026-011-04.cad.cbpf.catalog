@@ -23,6 +23,7 @@ def add_wall_hook_drawing(model: Component) -> None:
             "part_number": "wall-hook",
             "description": "Wall Hook technical drawing",
         },
+        title_block_style="iso-7200",
         title_block={
             "title": "Wall Hook",
             "identification_number": "wall-hook",

@@ -122,3 +122,14 @@ to the plate. This reverses the traversal of the previous closed path without
 changing the intended profile. The plate, ear, boss, bore and feature mirror
 remain in the same feature order; cut the communicating bore before mirror.
 Confirm the reversed sketch path in full model verification.
+
+## Primary preview — 2027-01-01
+
+The maintainer supplied the current preview and original video thumbnail.
+The default view looks along the ears from the wrong side, hiding one
+mounting hole and foreshortening the inclined arms. Use an owner-local
+primary camera facing the positive Y side, with a moderate elevation and
+both mounting holes and bosses visible. Do not rotate CAD geometry or
+change any verification dimensions. The proposed camera must be checked
+against the generated preview. Merge current DEV into the draft to use
+its accepted immutable S0193 dependency, preserving the model source.
