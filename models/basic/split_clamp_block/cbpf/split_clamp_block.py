@@ -36,10 +36,10 @@ class SplitClampBlock:
         with Sketch("Open clamp profile", plane=Plane.XZ) as profile:
             RoundedRectangle2D(
                 self.width_mm, self.height_mm, radius=self.corner_radius_mm,
-            ).move(y=self.height_mm / 2)
-            Circle2D(d=self.bore_diameter_mm).move(y=self.height_mm / 2)
-            Rectangle2D(self.split_width_mm, self.height_mm / 2).move(
-                y=self.height_mm / 4,
+            ).move(y=half(self.height_mm))
+            Circle2D(d=self.bore_diameter_mm).move(y=half(self.height_mm))
+            Rectangle2D(self.split_width_mm, half(self.height_mm)).move(
+                y=half(half(self.height_mm)),
             )
         return profile.extrude(
             self.depth_mm, dir=Direction.BOTH, profiles=[(55, 70)],
@@ -49,7 +49,7 @@ class SplitClampBlock:
         """Raise the centered slot-shaped pad on the top surface."""
         with Sketch("Top pad", plane=Plane.XY, offset=self.height_mm) as pad:
             SlotCenterPoint2D(
-                (0, 0), ((self.pad_length_mm - self.pad_width_mm) / 2, 0),
+                (0, 0), (half(self.pad_length_mm - self.pad_width_mm), 0),
                 self.pad_width_mm,
             )
         return pad.extrude(self.pad_height_mm)
@@ -59,7 +59,7 @@ class SplitClampBlock:
         lower_z = self.height_mm - self.lower_rib_from_top_mm
         with Sketch("Side ribs", plane=Plane.XZ) as ribs:
             seed = Circle2D(d=self.rib_diameter_mm).move(
-                x=-self.width_mm / 2, y=lower_z,
+                x=-half(self.width_mm), y=lower_z,
             )
             ribs.linear_pattern(
                 seed,
