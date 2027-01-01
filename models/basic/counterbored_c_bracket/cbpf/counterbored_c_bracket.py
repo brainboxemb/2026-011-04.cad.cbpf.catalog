@@ -43,24 +43,24 @@ class CounterboredCBracket:
             self.rear_bevel_depth_mm,
             distance2=self.rear_bevel_height_mm,
             # Select the rear upper edge; the joined body has several top faces.
-            edges=[(-72, 0, 120)],
+            edges=[(0, 72, 120)],
         )
         body = body - self._build_front_bevels()
         return body + self._build_counterbore()
 
     def _build_mounting_plate(self):
         """Sketch the center-point slot and both holes before extruding."""
-        center_x = self.mount_from_rear_mm - self.depth_mm / 2
+        center_y = self.depth_mm / 2 - self.mount_from_rear_mm
         with Sketch("Mounting plate", plane=Plane.XY) as plate:
             SlotCenterPoint2D(
-                (center_x, 0),
-                (center_x, self.mount_pitch_mm / 2),
+                (0, center_y),
+                (self.mount_pitch_mm / 2, center_y),
                 2 * self.ear_radius_mm,
             )
             hole = Circle2D(d=self.mount_diameter_mm).move(
-                x=center_x, y=self.mount_pitch_mm / 2,
+                x=self.mount_pitch_mm / 2, y=center_y,
             )
-            plate.mirror(hole, Axis.X)
+            plate.mirror(hole, Axis.Y)
         return plate.extrude(self.ear_thickness_mm, profiles=[(0, 0)])
 
     def _build_section(self):
@@ -69,12 +69,12 @@ class CounterboredCBracket:
             self.height_mm - self.upper_jaw_thickness_mm
             - self.lower_jaw_height_mm
         )
-        with Sketch("C section", plane=Plane.XZ) as section:
+        with Sketch("C section", plane=Plane.YZ) as section:
             Rectangle2D(self.depth_mm, self.height_mm).move(
                 y=self.height_mm / 2,
             )
             Rectangle2D(self.slot_depth_mm, opening_height).move(
-                x=(self.depth_mm - self.slot_depth_mm) / 2,
+                x=(self.slot_depth_mm - self.depth_mm) / 2,
                 y=self.lower_jaw_height_mm + opening_height / 2,
             )
         return section.extrude(
@@ -84,19 +84,19 @@ class CounterboredCBracket:
     def _build_front_bevels(self):
         """Sketch one upper front corner and mirror it before cutting."""
         side = self.width_mm / 2
-        front = self.depth_mm / 2
+        front = -self.depth_mm / 2
         with Sketch(
             "Upper jaw front bevels",
             plane=Plane.XY,
             offset=self.height_mm,
         ) as bevels:
             corner = Path2D([
-                Start(front - self.front_bevel_depth_mm, side),
-                LineTo(front, side),
-                LineTo(front, self.front_width_mm / 2),
+                Start(side, front + self.front_bevel_depth_mm),
+                LineTo(side, front),
+                LineTo(self.front_width_mm / 2, front),
                 Close(),
             ])
-            bevels.mirror(corner, Axis.X)
+            bevels.mirror(corner, Axis.Y)
         # End the cut at the underside of the upper jaw.
         underside = Plane.XY.move(z=self.height_mm - self.upper_jaw_thickness_mm)
         return bevels.extrude((ToObject(underside), 0))
@@ -109,4 +109,4 @@ class CounterboredCBracket:
             counterbore_depth=self.counterbore_depth_mm,
             through_all=True,
             direction=Vector(0, 0, -1),
-        ).at(self.depth_mm / 2 - self.bore_from_front_mm, 0, self.height_mm)
+        ).at(0, self.bore_from_front_mm - self.depth_mm / 2, self.height_mm)

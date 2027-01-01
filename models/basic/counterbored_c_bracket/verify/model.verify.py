@@ -11,9 +11,9 @@ def test_mount_diameter(model):
     body = model.edit("mount_diameter_mm", 44)
     _check_volume(model, body, -2 * pi * (22**2 - 21**2) * 32)
     body.require_cylindrical_walls([
-        {"center_mm": [0, -100], "radius_mm": 22,
+        {"center_mm": [-100, 0], "radius_mm": 22,
          "z_interval_mm": [0, 32], "through": True},
-        {"center_mm": [0, 100], "radius_mm": 22,
+        {"center_mm": [100, 0], "radius_mm": 22,
          "z_interval_mm": [0, 32], "through": True},
     ])
 
@@ -22,11 +22,11 @@ def test_mount_pitch(model):
     """Increasing the pitch lengthens both ears and moves both bores."""
     body = model.edit("mount_pitch_mm", 202)
     _check_volume(model, body, 2 * 84 * 32)
-    assert isclose(body.size[1], 286, abs_tol=0.01, rel_tol=0)
+    assert isclose(body.size[0], 286, abs_tol=0.01, rel_tol=0)
     body.require_cylindrical_walls([
-        {"center_mm": [0, -101], "radius_mm": 21,
+        {"center_mm": [-101, 0], "radius_mm": 21,
          "z_interval_mm": [0, 32], "through": True},
-        {"center_mm": [0, 101], "radius_mm": 21,
+        {"center_mm": [101, 0], "radius_mm": 21,
          "z_interval_mm": [0, 32], "through": True},
     ])
 

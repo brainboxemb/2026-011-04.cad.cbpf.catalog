@@ -136,3 +136,15 @@ uses Y. Keep all dimensions, volume, tolerances and the tutorial sequence.
 The coordinate assignment is inferred from the thumbnail; the exact video
 axis triad is unavailable. The existing split-coaxial-wall verification
 failure remains open and is not suppressed by this change.
+
+## Maintainer correction — 180-degree orientation
+
+The maintainer clarified that the original longitudinal axis was correct;
+only front and back should be reversed. Supersede the 90-degree trial.
+Restore the XY slot along X, the YZ side sketch and the Y-axis sketch
+mirrors. Reverse the opening, rear chamfer, corner triangle and coaxial
+hole coordinates from the original candidate 7c263b17. The opening faces
+negative Y; the rear upper edge is at Y=72. The nominal bore is at
+(0,-30). Keep the standard camera, original XYZ bounds, volume and
+verification tolerances. No final rotation is applied. Verify the new
+preview against the reference; the prior coaxial-wall issue is unchanged.
