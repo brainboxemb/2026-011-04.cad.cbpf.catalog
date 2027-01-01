@@ -1,0 +1,1022 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "CounterboredCBracket",
+      "objects": [
+        {
+          "geometry": {
+            "type": "hole",
+            "source": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "cut",
+                "left": {
+                  "geometry": {
+                    "type": "edge_modifier",
+                    "kind": "chamfer",
+                    "source": {
+                      "geometry": {
+                        "type": "boolean",
+                        "operation": "join",
+                        "left": {
+                          "geometry": {
+                            "type": "extrude",
+                            "source": {
+                              "type": "sketch",
+                              "name": "Mounting plate",
+                              "plane": "XY",
+                              "entities": [
+                                {
+                                  "type": "straight_slot2d",
+                                  "construction": "center_point",
+                                  "p0": [
+                                    0,
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "depth_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 144.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "mount_from_rear_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 72.0
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "p1": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "mount_pitch_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 200.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "depth_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 144.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "mount_from_rear_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 72.0
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "width": {
+                                    "type": "binary",
+                                    "operator": "*",
+                                    "left": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    },
+                                    "right": {
+                                      "type": "parameter",
+                                      "name": "ear_radius_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 42.0
+                                      }
+                                    }
+                                  },
+                                  "position": [
+                                    0,
+                                    0
+                                  ]
+                                },
+                                {
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "circle2d",
+                                    "diameter": {
+                                      "type": "parameter",
+                                      "name": "mount_diameter_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 42.0
+                                      }
+                                    },
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "mount_pitch_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 200.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "depth_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 144.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "mount_from_rear_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 72.0
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "patterns": [
+                                {
+                                  "type": "sketch_mirror",
+                                  "source": {
+                                    "kind": "entity",
+                                    "index": 1
+                                  },
+                                  "axis": "Y"
+                                }
+                              ]
+                            },
+                            "distance": {
+                              "type": "parameter",
+                              "name": "ear_thickness_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 32.0
+                              }
+                            },
+                            "direction": null,
+                            "profiles": {
+                              "type": "points",
+                              "points": [
+                                [
+                                  0,
+                                  0
+                                ]
+                              ]
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "right": {
+                          "geometry": {
+                            "type": "extrude",
+                            "source": {
+                              "type": "sketch",
+                              "name": "C section",
+                              "plane": "YZ",
+                              "entities": [
+                                {
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "rectangle2d",
+                                    "length": {
+                                      "type": "parameter",
+                                      "name": "depth_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 144.0
+                                      }
+                                    },
+                                    "width": {
+                                      "type": "parameter",
+                                      "name": "height_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 120.0
+                                      }
+                                    },
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
+                                    0,
+                                    {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 120.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "move2d",
+                                  "source": {
+                                    "type": "rectangle2d",
+                                    "length": {
+                                      "type": "parameter",
+                                      "name": "slot_depth_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 96.0
+                                      }
+                                    },
+                                    "width": {
+                                      "type": "binary",
+                                      "operator": "-",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "height_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 120.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "upper_jaw_thickness_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 32.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "parameter",
+                                        "name": "lower_jaw_height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 48.0
+                                        }
+                                      }
+                                    },
+                                    "position": [
+                                      0,
+                                      0
+                                    ]
+                                  },
+                                  "offset": [
+                                    {
+                                      "type": "binary",
+                                      "operator": "/",
+                                      "left": {
+                                        "type": "binary",
+                                        "operator": "-",
+                                        "left": {
+                                          "type": "parameter",
+                                          "name": "slot_depth_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 96.0
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "parameter",
+                                          "name": "depth_mm",
+                                          "unit": "mm",
+                                          "expression": {
+                                            "type": "literal",
+                                            "value": 144.0
+                                          }
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "literal",
+                                        "value": 2.0
+                                      }
+                                    },
+                                    {
+                                      "type": "binary",
+                                      "operator": "+",
+                                      "left": {
+                                        "type": "parameter",
+                                        "name": "lower_jaw_height_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 48.0
+                                        }
+                                      },
+                                      "right": {
+                                        "type": "binary",
+                                        "operator": "/",
+                                        "left": {
+                                          "type": "binary",
+                                          "operator": "-",
+                                          "left": {
+                                            "type": "binary",
+                                            "operator": "-",
+                                            "left": {
+                                              "type": "parameter",
+                                              "name": "height_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 120.0
+                                              }
+                                            },
+                                            "right": {
+                                              "type": "parameter",
+                                              "name": "upper_jaw_thickness_mm",
+                                              "unit": "mm",
+                                              "expression": {
+                                                "type": "literal",
+                                                "value": 32.0
+                                              }
+                                            }
+                                          },
+                                          "right": {
+                                            "type": "parameter",
+                                            "name": "lower_jaw_height_mm",
+                                            "unit": "mm",
+                                            "expression": {
+                                              "type": "literal",
+                                              "value": 48.0
+                                            }
+                                          }
+                                        },
+                                        "right": {
+                                          "type": "literal",
+                                          "value": 2.0
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "distance": {
+                              "type": "parameter",
+                              "name": "width_mm",
+                              "unit": "mm",
+                              "expression": {
+                                "type": "literal",
+                                "value": 116.0
+                              }
+                            },
+                            "direction": "both",
+                            "profiles": {
+                              "type": "points",
+                              "points": [
+                                [
+                                  0,
+                                  20
+                                ]
+                              ]
+                            }
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "size": {
+                      "type": "parameter",
+                      "name": "rear_bevel_depth_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 20.0
+                      }
+                    },
+                    "edges": {
+                      "kind": "points",
+                      "faces": [],
+                      "points": [
+                        [
+                          0,
+                          72,
+                          120
+                        ]
+                      ]
+                    },
+                    "distance2": {
+                      "type": "parameter",
+                      "name": "rear_bevel_height_mm",
+                      "unit": "mm",
+                      "expression": {
+                        "type": "literal",
+                        "value": 30.0
+                      }
+                    },
+                    "flip": false
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "extrude",
+                    "source": {
+                      "type": "sketch",
+                      "name": "Upper jaw front bevels",
+                      "plane": "XY",
+                      "entities": [
+                        {
+                          "type": "contour",
+                          "vertices": [
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "width_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 116.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "+",
+                                  "left": {
+                                    "type": "binary",
+                                    "operator": "/",
+                                    "left": {
+                                      "type": "negate",
+                                      "operand": {
+                                        "type": "parameter",
+                                        "name": "depth_mm",
+                                        "unit": "mm",
+                                        "expression": {
+                                          "type": "literal",
+                                          "value": 144.0
+                                        }
+                                      }
+                                    },
+                                    "right": {
+                                      "type": "literal",
+                                      "value": 2.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "parameter",
+                                    "name": "front_bevel_depth_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 35.0
+                                    }
+                                  }
+                                }
+                              ],
+                              "name": "vertex1"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "width_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 116.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "parameter",
+                                      "name": "depth_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 144.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex2"
+                            },
+                            {
+                              "point": [
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "parameter",
+                                    "name": "front_width_mm",
+                                    "unit": "mm",
+                                    "expression": {
+                                      "type": "literal",
+                                      "value": 66.0
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                },
+                                {
+                                  "type": "binary",
+                                  "operator": "/",
+                                  "left": {
+                                    "type": "negate",
+                                    "operand": {
+                                      "type": "parameter",
+                                      "name": "depth_mm",
+                                      "unit": "mm",
+                                      "expression": {
+                                        "type": "literal",
+                                        "value": 144.0
+                                      }
+                                    }
+                                  },
+                                  "right": {
+                                    "type": "literal",
+                                    "value": 2.0
+                                  }
+                                }
+                              ],
+                              "name": "vertex3"
+                            }
+                          ],
+                          "segments": [
+                            {
+                              "type": "line",
+                              "name": "line1"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line2"
+                            },
+                            {
+                              "type": "line",
+                              "name": "line3"
+                            }
+                          ],
+                          "position": [
+                            0,
+                            0
+                          ]
+                        }
+                      ],
+                      "offset": {
+                        "type": "parameter",
+                        "name": "height_mm",
+                        "unit": "mm",
+                        "expression": {
+                          "type": "literal",
+                          "value": 120.0
+                        }
+                      },
+                      "patterns": [
+                        {
+                          "type": "sketch_mirror",
+                          "source": {
+                            "kind": "entity",
+                            "index": 0
+                          },
+                          "axis": "Y"
+                        }
+                      ]
+                    },
+                    "distance": [
+                      {
+                        "type": "to_object",
+                        "reference": {
+                          "type": "construction_plane",
+                          "base": "XY",
+                          "moves": [
+                            [
+                              0.0,
+                              0.0,
+                              {
+                                "type": "binary",
+                                "operator": "-",
+                                "left": {
+                                  "type": "parameter",
+                                  "name": "height_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 120.0
+                                  }
+                                },
+                                "right": {
+                                  "type": "parameter",
+                                  "name": "upper_jaw_thickness_mm",
+                                  "unit": "mm",
+                                  "expression": {
+                                    "type": "literal",
+                                    "value": 32.0
+                                  }
+                                }
+                              }
+                            ]
+                          ],
+                          "rotations": []
+                        },
+                        "offset": 0
+                      },
+                      0
+                    ],
+                    "direction": null
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "diameter": {
+              "type": "parameter",
+              "name": "bore_diameter_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 32.0
+              }
+            },
+            "depth": "through_all",
+            "entry": [
+              0.0,
+              {
+                "type": "binary",
+                "operator": "-",
+                "left": {
+                  "type": "parameter",
+                  "name": "bore_from_front_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": 42.0
+                  }
+                },
+                "right": {
+                  "type": "binary",
+                  "operator": "/",
+                  "left": {
+                    "type": "parameter",
+                    "name": "depth_mm",
+                    "unit": "mm",
+                    "expression": {
+                      "type": "literal",
+                      "value": 144.0
+                    }
+                  },
+                  "right": {
+                    "type": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              {
+                "type": "parameter",
+                "name": "height_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 120.0
+                }
+              }
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "options": {
+              "type": "counterbore",
+              "diameter": {
+                "type": "parameter",
+                "name": "counterbore_diameter_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 54.0
+                }
+              },
+              "depth": {
+                "type": "parameter",
+                "name": "counterbore_depth_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 22.0
+                }
+              }
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "appearance": "#FFD21A"
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 144.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mount_from_rear_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 72.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mount_pitch_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 200.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "ear_radius_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 42.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "mount_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 42.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "ear_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 32.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 120.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "slot_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 96.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "upper_jaw_thickness_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 32.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "lower_jaw_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 48.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 116.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rear_bevel_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "rear_bevel_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 30.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "front_bevel_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 35.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "front_width_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 66.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bore_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 32.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "bore_from_front_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 42.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "counterbore_diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 54.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "counterbore_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 22.0
+      }
+    }
+  ]
+}

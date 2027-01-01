@@ -1,0 +1,607 @@
+{
+  "format": "forge-dev-observed-native-commands",
+  "replayable": false,
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "depth_mm",
+        "expression": 144.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_from_rear_mm",
+        "expression": 72.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_pitch_mm",
+        "expression": 200.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ear_radius_mm",
+        "expression": 42.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_diameter_mm",
+        "expression": 42.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ear_thickness_mm",
+        "expression": 32.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height_mm",
+        "expression": 120.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_depth_mm",
+        "expression": 96.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "upper_jaw_thickness_mm",
+        "expression": 32.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lower_jaw_height_mm",
+        "expression": 48.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width_mm",
+        "expression": 116.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rear_bevel_depth_mm",
+        "expression": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rear_bevel_height_mm",
+        "expression": 30.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front_bevel_depth_mm",
+        "expression": 35.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front_width_mm",
+        "expression": 66.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_diameter_mm",
+        "expression": 32.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_from_front_mm",
+        "expression": 42.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_diameter_mm",
+        "expression": 54.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_depth_mm",
+        "expression": 22.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "CounterboredCBracket",
+        "parent": 0,
+        "activate": true
+      }
+    },
+    {
+      "command": "document.inspect",
+      "params": {
+        "timeline": "summary",
+        "bodies": false,
+        "measure": false,
+        "sketch_counts": false
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Mounting plate",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.draw.dimensioned",
+      "params": {
+        "command": "sketch.slot.center_point",
+        "params": {
+          "center": [
+            0,
+            "((depth_mm / 2) - mount_from_rear_mm)"
+          ],
+          "end": [
+            "(mount_pitch_mm / 2)",
+            "((depth_mm / 2) - mount_from_rear_mm)"
+          ],
+          "width": "(2 * ear_radius_mm)",
+          "connect": false
+        },
+        "dimensions": {},
+        "locate": false
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "(mount_pitch_mm / 2)",
+          "((depth_mm / 2) - mount_from_rear_mm)"
+        ],
+        "diameter": "mount_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "line": "y"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 3
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 3,
+        "direction": "positive",
+        "operation": "new",
+        "distance": "ear_thickness_mm",
+        "profiles": [
+          {
+            "point": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "C section",
+        "plane": "YZ"
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          0,
+          "(height_mm / 2)"
+        ],
+        "corner": [
+          "(0 mm + (depth_mm) / 2)",
+          "((height_mm / 2) + (height_mm) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.center",
+      "params": {
+        "center": [
+          "((slot_depth_mm - depth_mm) / 2)",
+          "(lower_jaw_height_mm + (((height_mm - upper_jaw_thickness_mm) - lower_jaw_height_mm) / 2))"
+        ],
+        "corner": [
+          "(((slot_depth_mm - depth_mm) / 2) + (slot_depth_mm) / 2)",
+          "((lower_jaw_height_mm + (((height_mm - upper_jaw_thickness_mm) - lower_jaw_height_mm) / 2)) + (((height_mm - upper_jaw_thickness_mm) - lower_jaw_height_mm)) / 2)"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 5
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 5,
+        "direction": "symmetric",
+        "operation": "new",
+        "distance": "width_mm",
+        "profiles": [
+          {
+            "point": [
+              0,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "operation": "join",
+        "target": "Body1",
+        "tools": [
+          "Body2"
+        ],
+        "keep_tools": false
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            0,
+            72,
+            120
+          ]
+        ],
+        "tangent_chain": false,
+        "distance": "rear_bevel_depth_mm",
+        "distance2": "rear_bevel_height_mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Upper jaw front bevels",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "height_mm"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(width_mm / 2)",
+            "(((-depth_mm) / 2) + front_bevel_depth_mm)"
+          ],
+          [
+            "(width_mm / 2)",
+            "((-depth_mm) / 2)"
+          ],
+          [
+            "(front_width_mm / 2)",
+            "((-depth_mm) / 2)"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.mirror",
+      "params": {
+        "entities": [
+          "l1",
+          "l2",
+          "l3"
+        ],
+        "line": "y"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 9
+      }
+    },
+    {
+      "command": "construct.plane.offset",
+      "params": {
+        "name": "ConstructionPlane1",
+        "base": {
+          "origin": [
+            0.0,
+            0.0,
+            "(height_mm - upper_jaw_thickness_mm)"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "offset": 0
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 9,
+        "direction": "negative",
+        "operation": "cut",
+        "to": {
+          "plane": 10
+        },
+        "targets": [
+          "Body1"
+        ],
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "targets": [
+          "Body1"
+        ],
+        "position": [
+          0.0,
+          "(bore_from_front_mm - (depth_mm / 2))",
+          "height_mm"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "diameter": "bore_diameter_mm",
+        "type": "counterbore",
+        "cb_diameter": "counterbore_diameter_mm",
+        "cb_depth": "counterbore_depth_mm"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Body1"
+        ],
+        "color": "#FFD21A"
+      }
+    },
+    {
+      "command": "component.activate",
+      "params": {
+        "component": 0
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "user"
+      }
+    },
+    {
+      "command": "parameters.list",
+      "params": {
+        "filter": "all"
+      }
+    },
+    {
+      "command": "model.faces",
+      "params": {
+        "body": "Body1"
+      }
+    },
+    {
+      "command": "view.pick",
+      "params": {
+        "rays": [
+          {
+            "origin": [
+              -100,
+              0,
+              33
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              -100,
+              0,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              100,
+              0,
+              33
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              100,
+              0,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              0,
+              -30,
+              49
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              0,
+              -30,
+              -1
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "origin": [
+              0,
+              -30,
+              99
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "origin": [
+              0,
+              -30,
+              87
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "bodies": [
+          "Body1"
+        ],
+        "clouds": false
+      }
+    },
+    {
+      "command": "appearance.list",
+      "params": {
+        "body": "Body1"
+      }
+    }
+  ]
+}
