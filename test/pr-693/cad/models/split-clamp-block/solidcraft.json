@@ -93,6 +93,14 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "rib_count",
+        "expression": 3.0,
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "rib_pitch_mm",
         "expression": 10.0,
         "unit": "mm"
@@ -103,6 +111,30 @@
       "params": {
         "name": "rib_length_mm",
         "expression": 40.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front_hole_diameter_mm",
+        "expression": 12.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front_hole_pitch_mm",
+        "expression": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front_hole_depth_mm",
+        "expression": 3.0,
         "unit": "mm"
       }
     },
@@ -176,11 +208,11 @@
       "params": {
         "center": [
           0,
-          "(height_mm / 4)"
+          "((height_mm / 2) / 2)"
         ],
         "corner": [
           "(0 mm + (split_width_mm) / 2)",
-          "((height_mm / 4) + ((height_mm / 2)) / 2)"
+          "(((height_mm / 2) / 2) + ((height_mm / 2)) / 2)"
         ]
       }
     },
@@ -322,35 +354,40 @@
       "command": "sketch.circle.center",
       "params": {
         "center": [
-          "((-width_mm) / 2)",
-          "((height_mm - lower_rib_from_top_mm) + (0 * rib_pitch_mm))"
+          "(-(width_mm / 2))",
+          "(height_mm - lower_rib_from_top_mm)"
         ],
         "diameter": "rib_diameter_mm"
       }
     },
     {
-      "command": "sketch.circle.center",
+      "command": "sketch.pattern.rectangular",
       "params": {
-        "center": [
-          "((-width_mm) / 2)",
-          "((height_mm - lower_rib_from_top_mm) + (1 * rib_pitch_mm))"
+        "entities": [
+          "c1"
         ],
-        "diameter": "rib_diameter_mm"
-      }
-    },
-    {
-      "command": "sketch.circle.center",
-      "params": {
-        "center": [
-          "((-width_mm) / 2)",
-          "((height_mm - lower_rib_from_top_mm) + (2 * rib_pitch_mm))"
+        "dir": [
+          0,
+          1
         ],
-        "diameter": "rib_diameter_mm"
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false,
+        "count": "rib_count",
+        "spacing": "rib_pitch_mm",
+        "count2": 1
       }
     },
     {
       "command": "sketch.finish",
       "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 8
+      }
     },
     {
       "command": "solid.extrude",
@@ -361,7 +398,99 @@
         "distance": "rib_length_mm",
         "targets": [
           "Body1"
-        ]
+        ],
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Front holes",
+        "plane": {
+          "origin": [
+            0.0,
+            "(-(depth_mm * 0.5))",
+            0.0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frame": "component"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "(-(front_hole_pitch_mm / 2))",
+          "((height_mm - front_hole_pitch_mm) / 2)"
+        ],
+        "diameter": "front_hole_diameter_mm"
+      }
+    },
+    {
+      "command": "sketch.pattern.rectangular",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "dir": [
+          1,
+          0
+        ],
+        "alignment": "right",
+        "alignment2": "right",
+        "reversed": false,
+        "reversed2": false,
+        "count": 2,
+        "spacing": "front_hole_pitch_mm",
+        "count2": 2
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.inspect",
+      "params": {
+        "sketch": 10
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": 10,
+        "direction": "negative",
+        "operation": "cut",
+        "distance": "front_hole_depth_mm",
+        "targets": [
+          "Body1"
+        ],
+        "profiles": "all"
+      }
+    },
+    {
+      "command": "timeline.inspect",
+      "params": {
+        "feature": 11
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "features": [
+          "Extrude4"
+        ],
+        "plane": "XZ"
       }
     },
     {
