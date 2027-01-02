@@ -140,3 +140,26 @@ passed. Immutable snapshot `70a480d8665de1a043962edbd824f617bea98704`
 matches the accepted source tree. Use it for the focused Split Clamp Block
 TEST build, preserving the native sketch patterns and feature mirror.
 Full active-catalog regression is required before integrating the root pin.
+
+
+## Side groove — next tutorial operation (2027-01-02)
+
+The maintainer supplied two tutorial screenshots and the following dimensions.
+Draw the next sketch on the rib-bearing side of the block. Use two centered
+rectangles, one inside the other. The outer rectangle is 56 mm wide along
+the depth of the block. Its lower edge is 70 mm below the original top
+(Z=70 in the current model). The inner rectangle is specified as 1 mm
+smaller than the outer rectangle. The screenshots show the rectangles
+extending above the block and the finished groove following the rounded
+upper surface.
+
+- [TO CONFIRM] Whether the 1 mm difference is the total dimension change
+  or a 1 mm offset at each edge.
+- [TO CONFIRM] Upper extent of the rectangles and the cut method, direction
+  and depth. Do not infer the final groove geometry from a screenshot.
+- Preserve the existing ribs, pad and front/rear bores. Use the existing
+  side face as the sketch reference where the pinned public API permits it.
+  Do not introduce a guessed machining operation or helper plane.
+
+The previous focused run 53267638782 passed. No CAD source or geometry
+expectation is changed for this incomplete next operation.
