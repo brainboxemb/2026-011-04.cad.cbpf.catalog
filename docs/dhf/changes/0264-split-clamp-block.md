@@ -163,3 +163,9 @@ upper surface.
 
 The previous focused run 53267638782 passed. No CAD source or geometry
 expectation is changed for this incomplete next operation.
+
+## Housing seams and subsequent finishing
+
+The maintainer clarified R7 inner and R8 outer lower corners and 3 mm cut depth. Interpret the 1 mm difference as a 1 mm offset at each edge, consistent with the concentric radii. Use two closed Path2D contours with square upper corners outside the housing. The YZ sketch sits directly at the original left wall, derived from the width, because the multi-contour base has no qualified cardinal side datum. No separate construction plane. The second XZ sketch uses one custom outline with R17 inner upper corners, starting at Y=28 and cutting 1 mm toward the center. Mirror that applied cut across XZ. Assume the left overlap starts at Z=78 and the right leg extends below the housing, as shown in the tutorial; the extra outline margin is outside the material. The depth and R17 floor radius derive from the same 3 mm groove depth. Verify analytic volume and saved width/depth edits without changing existing tolerances.
+
+Requested finishing in tutorial order: outer front and rear perimeter R8; lower slit R2; bore rims R2; raised pad R1.5; three rib ends R2 (test exact half diameter before considering 1.99); front and rear shallow hole rims R1; narrow seam edges R1 (test actual feasibility). Finish only after the seam construction is verified. Record any rejected edge operation rather than substituting a smaller radius silently.

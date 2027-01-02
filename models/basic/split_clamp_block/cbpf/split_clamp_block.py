@@ -5,7 +5,7 @@ from cbpf import *
 
 @component
 class SplitClampBlock:
-    """Initial construction of the tutorial block."""
+    """Rounded split block with raised grips and recessed housing seams."""
 
     width_mm = 140
     height_mm = 140
@@ -28,14 +28,24 @@ class SplitClampBlock:
     front_hole_pitch_mm = 100
     front_hole_depth_mm = 3
 
+    groove_span_mm = 56
+    groove_line_width_mm = 1
+    groove_bottom_from_top_mm = 70
+    groove_depth_mm = 3
+    groove_corner_radius_mm = 8
+
     def build(self):
-        """Build the block, raised details and front hole pattern."""
+        """Build the block, raised details, holes and housing seams."""
         base = self._build_block()
         body = base + self._build_top_pad()
         body = body + self._build_side_ribs()
         front_holes = self._build_front_holes(base)
         body = body - front_holes
         body = body.mirror(Plane.XZ, source=front_holes)
+        body = body - self._build_side_groove()
+        wrap_groove = self._build_wrap_groove()
+        body = body - wrap_groove
+        body = body.mirror(Plane.XZ, source=wrap_groove)
         return body.with_appearance("#A0A8AC")
 
     def _build_block(self):
@@ -89,3 +99,55 @@ class SplitClampBlock:
                 spacing=self.front_hole_pitch_mm,
             )
         return holes.extrude(self.front_hole_depth_mm, dir=Direction.NEGATIVE)
+
+
+    def _build_side_groove(self):
+        """Cut the U-shaped seam around the three grip ribs."""
+        bottom = self.height_mm - self.groove_bottom_from_top_mm
+        top = self.height_mm + self.corner_radius_mm
+        span = self.groove_span_mm
+        line = self.groove_line_width_mm
+        radius = self.groove_corner_radius_mm
+        # The YZ sketch is on the original left wall, before the ribs.
+        with Sketch("Grip seam", plane=Plane.YZ, offset=-half(self.width_mm)) as seam:
+            Path2D([
+                Start(-half(span), bottom, radius=radius),
+                Right(span, name="outer_bottom"),
+                Up(top - bottom, radius=radius),
+                Left(span),
+                Close(),
+            ])
+            Path2D([
+                Start(-half(span) + line, bottom + line, radius=radius - line),
+                Right(span - 2 * line, name="inner_bottom"),
+                Up(top - bottom - 2 * line, radius=radius - line),
+                Left(span - 2 * line),
+                Close(),
+            ])
+        return seam.extrude(self.groove_depth_mm, profiles=[(0, 70.5)])
+
+    def _build_wrap_groove(self):
+        """Continue one seam over the top and down the opposite side."""
+        margin = self.corner_radius_mm
+        outside = half(self.width_mm) + margin
+        inside = half(self.width_mm) - self.groove_depth_mm
+        upper = self.height_mm - self.groove_depth_mm
+        radius = self.corner_radius_mm - self.groove_depth_mm
+        left_start = (self.height_mm - self.groove_bottom_from_top_mm
+                      + self.groove_corner_radius_mm)
+        # Start at the outside edge of the side groove, then cut inward
+        # by its width. The inner top corners follow the housing radius.
+        with Sketch("Wrap seam", plane=Plane.XZ,
+                    offset=-half(self.groove_span_mm)) as seam:
+            Path2D([
+                Start(-outside, left_start),
+                Right(outside - inside),
+                Up(upper - left_start),
+                Right(2 * inside, radius=radius, name="inner_top"),
+                Down(upper + margin, radius=radius),
+                Right(outside - inside),
+                Up(self.height_mm + 2 * margin),
+                Left(2 * outside),
+                Close(),
+            ])
+        return seam.extrude(self.groove_line_width_mm)

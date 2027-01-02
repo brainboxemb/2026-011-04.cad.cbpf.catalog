@@ -19,8 +19,8 @@ subtract 8·π6²·3, giving 1268909.500082350802 mm³.
 
 Expected envelope is 142 × 100 × 142 mm with one closed solid.
 Tolerances: 0.01 mm and 0.05 mm³. Verify edits to pad height, rib
-diameter, split width and front hole diameter and depth independently. These calculations are for
-the incomplete stage only; they exclude all unspecified finishing.
+diameter, split width and front hole diameter and depth independently. These calculations describe the stage before the housing seams.
+The current target includes the seams calculated below and excludes final fillets.
 
 ## Front and rear hole pattern
 
@@ -29,7 +29,7 @@ pattern. Each Ø12 hole is 3 mm deep. Mirror the applied cut across XZ
 so the rear face has the same four holes. The expected axial intervals
 are Y=-50..-47 and Y=47..50. The centered layout is the existing assumption.
 Verify both end faces and the saved diameter and depth changes. The
-actual front cap frame and feature mirror remain to be verified.
+front cap frame and feature mirror were verified in run 53267638782.
 
 ## Local geometry checks
 
@@ -39,3 +39,36 @@ their respective blind floors, not pass through the block. The saved
 pitch edits move the walls to independently calculated centers without
 changing the volume; diameter and depth edits also check every affected
 wall and floor. These checks do not infer geometry from the CAD result.
+
+
+## Housing seams before final rounding
+
+The left-side U groove has outside width 56 mm, a 1 mm line, outside
+lower radius 8 mm and inside radius 7 mm. Its outer bottom is at Z=70.
+The two curves are concentric at the lower corners. Cut 3 mm inward.
+The upper ends extend beyond the material; the upper closure is not
+part of the part geometry.
+
+Continue each vertical leg across the top and down the right side.
+The two XZ cutting sections are separated by the 54 mm inner span and
+each is 1 mm thick. The floor is 3 mm inward, with two R17 corners
+concentric to the original R20 corners. The left leg starts at Z=78
+where the U groove becomes straight. The right leg extends beyond the
+bottom; the rounded housing determines where it stops cutting material.
+The second section is a mirror of the applied first wrap cut.
+
+The nominal removal is 2034.220918648 mm³: the lower U area
+(40 + 7.5π) × 3, plus two 1 mm thick sections. Each section removes
+126 + 300 + 300 mm² of straight strips, π/2 × (20² − 17²)
+of upper corner material, and the right lower circular segment
+(400 asin(√111/20) − 17√111)/2. Overlapping cuts at the left
+wall are counted only once. The ribs, pad and holes do not intersect
+these cutting regions. Nominal volume after seams: 1266875.279163703 mm³.
+Use the same envelope and existing tolerances. The saved span and depth
+edits check the independently calculated removed volume, in addition
+to the seven previous edit checks.
+
+The 8 mm end rounding, 2 mm split and bore rounding, 1.5 mm pad
+rounding, 2 mm rib ends (try exact radius), 1 mm hole rims and
+1 mm narrow-groove rounding are the next finishing operations.
+They are not included in the current volume target.
