@@ -34,6 +34,14 @@ class SplitClampBlock:
     groove_depth_mm = 3
     groove_corner_radius_mm = 8
 
+    end_fillet_mm = 8
+    split_fillet_mm = 2
+    bore_fillet_mm = 2
+    pad_fillet_mm = 1.5
+    rib_fillet_mm = 2
+    hole_fillet_mm = 1
+    groove_fillet_mm = 1
+
     def build(self):
         """Build the block, raised details, holes and housing seams."""
         base = self._build_block()
@@ -46,6 +54,7 @@ class SplitClampBlock:
         wrap_groove = self._build_wrap_groove()
         body = body - wrap_groove
         body = body.mirror(Plane.XZ, source=wrap_groove)
+        body = self._finish_edges(body)
         return body.with_appearance("#A0A8AC")
 
     def _build_block(self):
@@ -100,7 +109,6 @@ class SplitClampBlock:
             )
         return holes.extrude(self.front_hole_depth_mm, dir=Direction.NEGATIVE)
 
-
     def _build_side_groove(self):
         """Cut the U-shaped seam around the three grip ribs."""
         bottom = self.height_mm - self.groove_bottom_from_top_mm
@@ -151,3 +159,51 @@ class SplitClampBlock:
                 Close(),
             ])
         return seam.extrude(self.groove_line_width_mm, from_object=start)
+
+
+    def _finish_edges(self, body):
+        """Round the exposed edges in the tutorial's finishing order."""
+        # Pick the outer perimeter only; the bore, slit and holes have
+        # their own smaller radii.
+        body = body.fillet(
+            self.end_fillet_mm,
+            edges=[(0, -50, 140), (0, 50, 140)],
+            tangent_chain=True,
+        )
+        body = body.fillet(
+            self.split_fillet_mm,
+            edges=[(-4, 0, 0), (4, 0, 0)],
+            tangent_chain=True,
+        )
+        body = body.fillet(
+            self.bore_fillet_mm,
+            edges=[(45, -50, 70), (45, 50, 70)],
+            tangent_chain=True,
+        )
+        body = body.fillet(
+            self.pad_fillet_mm,
+            edges=[(0, -8, 142)],
+            tangent_chain=True,
+        )
+        body = body.fillet(
+            self.rib_fillet_mm,
+            edges=[
+                (-72, -20, 78), (-72, 20, 78),
+                (-72, -20, 88), (-72, 20, 88),
+                (-72, -20, 98), (-72, 20, 98),
+            ],
+        )
+        body = body.fillet(
+            self.hole_fillet_mm,
+            edges=[
+                (-44, -50, 20), (56, -50, 20),
+                (-44, -50, 120), (56, -50, 120),
+                (-44, 50, 20), (56, 50, 20),
+                (-44, 50, 120), (56, 50, 120),
+            ],
+        )
+        return body.fillet(
+            self.groove_fillet_mm,
+            edges=[(-70, 0, 70), (-70, 0, 71)],
+            tangent_chain=True,
+        )

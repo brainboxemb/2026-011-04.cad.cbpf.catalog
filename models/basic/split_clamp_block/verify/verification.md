@@ -72,3 +72,7 @@ The 8 mm end rounding, 2 mm split and bore rounding, 1.5 mm pad
 rounding, 2 mm rib ends (try exact radius), 1 mm hole rims and
 1 mm narrow-groove rounding are the next finishing operations.
 They are not included in the current volume target.
+
+## Final edge treatments — candidate
+
+The finishing order and radii follow the tutorial: outer ends R8, bottom split R2, bore rims R2, pad rim R1.5, rib ends R2, eight hole rims R1, seam lips R1. Select the corresponding original edges, not every edge of a cap. Tangent chains include the rest of the outer perimeter and seam lips. Point picks are fixed initial locations in the owner frame; their saved parameter behavior must be checked. The independent CadQuery reference, built from the dimensions without reading CBPF output, accepted R1.99 rib ends but refused the exact R2 nominal fillet. The nominal R2 candidate volume is the analytic limit of the separate rib end blends (1251673.7637018461 mm³). This is a proposed target, not a passed result. The remaining straight rib walls are 36 mm long, and each shallow hole has a 2 mm straight wall below its rounded entrance. Retain all nine parameter checks using independent finished-state reference volumes. Do not approve a different radius or a missing edge without recording it.

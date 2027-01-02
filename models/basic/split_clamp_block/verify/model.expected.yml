@@ -1,11 +1,11 @@
-# Independent analytical target before the final edge treatments.
+# Independent CadQuery construction and analytic limit for R2 rib ends.
 tolerance_mm: 0.01
 tolerance_mm3: 0.05
 bodies:
   - closed: true
     minimum: [-72, -50, 0]
     maximum: [70, 50, 142]
-    volume_mm3: 1266875.279163703
+    volume_mm3: 1251673.7637018461
 parameters:
   width_mm: {value: 140, unit: mm}
   height_mm: {value: 140, unit: mm}
@@ -29,65 +29,72 @@ parameters:
   groove_bottom_from_top_mm: {value: 70, unit: mm}
   groove_depth_mm: {value: 3, unit: mm}
   groove_corner_radius_mm: {value: 8, unit: mm}
+  end_fillet_mm: {value: 8, unit: mm}
+  split_fillet_mm: {value: 2, unit: mm}
+  bore_fillet_mm: {value: 2, unit: mm}
+  pad_fillet_mm: {value: 1.5, unit: mm}
+  rib_fillet_mm: {value: 2, unit: mm}
+  hole_fillet_mm: {value: 1, unit: mm}
+  groove_fillet_mm: {value: 1, unit: mm}
 appearance:
   color: "#A0A8AC"
 cylindrical_walls:
   - axis: y
     center_mm: [-70, 78]
     radius_mm: 2
-    axial_interval_mm: [-20, 20]
+    axial_interval_mm: [-18, 18]
     sweep_deg: 180
     radial_direction: [-1, 0]
   - axis: y
     center_mm: [-70, 88]
     radius_mm: 2
-    axial_interval_mm: [-20, 20]
+    axial_interval_mm: [-18, 18]
     sweep_deg: 180
     radial_direction: [-1, 0]
   - axis: y
     center_mm: [-70, 98]
     radius_mm: 2
-    axial_interval_mm: [-20, 20]
+    axial_interval_mm: [-18, 18]
     sweep_deg: 180
     radial_direction: [-1, 0]
   - axis: y
     center_mm: [-50, 20]
     radius_mm: 6
-    axial_interval_mm: [-50, -47]
+    axial_interval_mm: [-49, -47]
     blind_from: low
   - axis: y
     center_mm: [-50, 20]
     radius_mm: 6
-    axial_interval_mm: [47, 50]
+    axial_interval_mm: [47, 49]
     blind_from: high
   - axis: y
     center_mm: [-50, 120]
     radius_mm: 6
-    axial_interval_mm: [-50, -47]
+    axial_interval_mm: [-49, -47]
     blind_from: low
   - axis: y
     center_mm: [-50, 120]
     radius_mm: 6
-    axial_interval_mm: [47, 50]
+    axial_interval_mm: [47, 49]
     blind_from: high
   - axis: y
     center_mm: [50, 20]
     radius_mm: 6
-    axial_interval_mm: [-50, -47]
+    axial_interval_mm: [-49, -47]
     blind_from: low
   - axis: y
     center_mm: [50, 20]
     radius_mm: 6
-    axial_interval_mm: [47, 50]
+    axial_interval_mm: [47, 49]
     blind_from: high
   - axis: y
     center_mm: [50, 120]
     radius_mm: 6
-    axial_interval_mm: [-50, -47]
+    axial_interval_mm: [-49, -47]
     blind_from: low
   - axis: y
     center_mm: [50, 120]
     radius_mm: 6
-    axial_interval_mm: [47, 50]
+    axial_interval_mm: [47, 49]
     blind_from: high
 model_checks: true
