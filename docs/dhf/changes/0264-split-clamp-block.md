@@ -131,3 +131,12 @@ Add independent cylindrical wall and blind-floor checks at the eight
 front/rear locations and three rib stations. Test editable pitch on both
 patterns without changing the nominal geometry or tolerances. The extra
 checks use the existing shared verifier; no infrastructure change.
+
+## Resume on accepted S0195
+
+CBPF PR #1204 merged on DEV `ea1969e10e9b1f842f2fb8b08a6f0df76257216c`.
+Permanent run 53264044816, Extended 53265149212 and archive 53265146744
+passed. Immutable snapshot `70a480d8665de1a043962edbd824f617bea98704`
+matches the accepted source tree. Use it for the focused Split Clamp Block
+TEST build, preserving the native sketch patterns and feature mirror.
+Full active-catalog regression is required before integrating the root pin.
