@@ -145,7 +145,6 @@ class SplitClampBlock:
                       + self.groove_corner_radius_mm)
         # Start at the outside edge of the side groove, then cut inward
         # by its width. The inner top corners follow the housing radius.
-        start = Plane.XZ.move(y=half(self.groove_span_mm))
         with Sketch("Wrap seam", plane=Plane.XZ) as seam:
             Path2D([
                 Start(-outside, left_start),
@@ -158,7 +157,9 @@ class SplitClampBlock:
                 Left(2 * outside),
                 Close(),
             ])
-        return seam.extrude(self.groove_line_width_mm, from_object=start)
+        return seam.extrude(
+            self.groove_line_width_mm, start_offset=-half(self.groove_span_mm),
+        )
 
 
     def _finish_edges(self, body):
