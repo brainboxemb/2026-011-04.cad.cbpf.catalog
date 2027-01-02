@@ -30,3 +30,12 @@ so the rear face has the same four holes. The expected axial intervals
 are Y=-50..-47 and Y=47..50. The centered layout is the existing assumption.
 Verify both end faces and the saved diameter and depth changes. The
 actual front cap frame and feature mirror remain to be verified.
+
+## Local geometry checks
+
+Check the three half-cylinder walls at their individual stations and all
+eight cylindrical recess walls. Rays from the front and rear must hit
+their respective blind floors, not pass through the block. The saved
+pitch edits move the walls to independently calculated centers without
+changing the volume; diameter and depth edits also check every affected
+wall and floor. These checks do not infer geometry from the CAD result.

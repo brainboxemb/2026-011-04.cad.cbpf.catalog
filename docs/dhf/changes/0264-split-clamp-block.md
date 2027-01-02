@@ -124,3 +124,10 @@ layout (X ±50, Z 20 and 120). Use one pattern and one front cut; do not
 substitute through holes or redraw rear circles. Add independent eight-hole
 volume, diameter and depth checks. The side-rib blocker is now tracked in
 CBPF #1203 / S0195, PR #1204. No finishing dimensions inferred.
+
+## Local verification of patterns and mirror
+
+Add independent cylindrical wall and blind-floor checks at the eight
+front/rear locations and three rib stations. Test editable pitch on both
+patterns without changing the nominal geometry or tolerances. The extra
+checks use the existing shared verifier; no infrastructure change.
