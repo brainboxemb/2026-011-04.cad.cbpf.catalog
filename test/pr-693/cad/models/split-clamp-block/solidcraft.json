@@ -179,6 +179,62 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "end_fillet_mm",
+        "expression": 8.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "split_fillet_mm",
+        "expression": 2.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_fillet_mm",
+        "expression": 2.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pad_fillet_mm",
+        "expression": 1.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rib_fillet_mm",
+        "expression": 1.99,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_fillet_mm",
+        "expression": 1.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "groove_fillet_mm",
+        "expression": 1.0,
+        "unit": "mm"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "SplitClampBlock",
@@ -809,6 +865,198 @@
           "Extrude6"
         ],
         "plane": "XZ"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            0,
+            -50,
+            140
+          ],
+          [
+            0,
+            50,
+            140
+          ]
+        ],
+        "tangent_chain": true,
+        "radius": "end_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            -4,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0
+          ]
+        ],
+        "tangent_chain": true,
+        "radius": "split_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            45,
+            -50,
+            70
+          ],
+          [
+            45,
+            50,
+            70
+          ]
+        ],
+        "tangent_chain": true,
+        "radius": "bore_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            0,
+            -8,
+            142
+          ]
+        ],
+        "tangent_chain": true,
+        "radius": "pad_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            -72,
+            -20,
+            78
+          ],
+          [
+            -72,
+            20,
+            78
+          ],
+          [
+            -72,
+            -20,
+            88
+          ],
+          [
+            -72,
+            20,
+            88
+          ],
+          [
+            -72,
+            -20,
+            98
+          ],
+          [
+            -72,
+            20,
+            98
+          ]
+        ],
+        "tangent_chain": false,
+        "radius": "rib_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            -44,
+            -50,
+            20
+          ],
+          [
+            56,
+            -50,
+            20
+          ],
+          [
+            -44,
+            -50,
+            120
+          ],
+          [
+            56,
+            -50,
+            120
+          ],
+          [
+            -44,
+            50,
+            20
+          ],
+          [
+            56,
+            50,
+            20
+          ],
+          [
+            -44,
+            50,
+            120
+          ],
+          [
+            56,
+            50,
+            120
+          ]
+        ],
+        "tangent_chain": false,
+        "radius": "hole_fillet_mm",
+        "fit": "exact"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "body": "Body1",
+        "edges": [
+          [
+            -70,
+            0,
+            70
+          ],
+          [
+            -70,
+            0,
+            71
+          ]
+        ],
+        "tangent_chain": true,
+        "radius": "groove_fillet_mm",
+        "fit": "exact"
       }
     },
     {
