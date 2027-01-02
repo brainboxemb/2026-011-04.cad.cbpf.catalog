@@ -38,7 +38,7 @@ class SplitClampBlock:
     split_fillet_mm = 2
     bore_fillet_mm = 2
     pad_fillet_mm = 1.5
-    rib_fillet_mm = 2
+    rib_fillet_mm = 1.99
     hole_fillet_mm = 1
     groove_fillet_mm = 1
 
