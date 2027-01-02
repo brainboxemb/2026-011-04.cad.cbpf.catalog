@@ -1,0 +1,39 @@
+name: Finished clamp diagnostic
+on:
+  push:
+    branches: [diagnostic/692-finished-clamp]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: brainboxemb/lib.py.cad.cbpf
+          ref: 70a480d8665de1a043962edbd824f617bea98704
+          path: _cbpf
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v7
+        with:
+          name: cad-review-output-pr-693-53276030648-1
+          run-id: 53276030648
+          github-token: ${{ github.token }}
+          path: diagnostic-output/candidate
+      - name: Run existing saved-design checks independently
+        run: |
+          python -m pip wheel --no-deps ./_cbpf -w wheel
+          WHEEL=$(basename "$(find wheel -name 'cbpf-*.whl' -print -quit)")
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e SOLIDCRAFT_GPU=cpu -e "PYTHONPATH=/forge/$WHEEL:/workspace/modules/build/src" -e CBPF_SOLIDCRAFT_ALLOWED_PATHS=/usr/share/fonts -v "$PWD:/workspace:ro" -v "$PWD/wheel:/forge:ro" -v "$PWD/diagnostic-output:/output" -w /workspace ghcr.io/brainboxemb/cad-solidcraft:v0.3.21 python -u diagnostics/finished_clamp.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: finished-clamp-diagnostic
+          path: |
+            diagnostic-output/diagnostic-results.json
+            diagnostic-output/*.step
